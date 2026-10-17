@@ -675,6 +675,9 @@ int main(int argc, char *argv[]) {
     d0_sub = user.d0_sub0 / rho_rhovs;
     beta_sub = user.beta_sub0 / rho_rhovs;
     lambda_sub = a1 * user.eps / d0_sub;
+    PetscBool thin_iface_corr = PETSC_TRUE;   /* diag branch: -thin_iface_corr 0 drops the a2 counter-terms */
+    ierr = PetscOptionsGetBool(NULL, NULL, "-thin_iface_corr", &thin_iface_corr, NULL); CHKERRQ(ierr);
+    if (!thin_iface_corr) a2 = 0.0;
     tau_sub = user.eps * lambda_sub * (beta_sub / a1 + a2 * user.eps / user.diff_sub + a2 * user.eps / user.dif_vap);
     user.mob_sub = 1 * user.eps / 3.0 / tau_sub; /* Mobility parameter for sublimation */
     user.alph_sub = lambda_sub / tau_sub;  /* Phase change rate parameter, eq.(9) Moure & Fu (2024) SI */
@@ -1169,6 +1172,39 @@ int main(int argc, char *argv[]) {
     }
 
     /* Solve the system */
+    /* diag branch: node-wise upper bound phi_i <= 1 - phi_s (phi_s is frozen, so known after the IC).
+     * Because B-spline basis functions sum to one, c_i + c_s <= 1 for every coefficient gives
+     * phi_i(x) + phi_s(x) <= 1 pointwise, i.e. the derived air phi_a >= 0 exactly. */
+    {
+        PetscBool vi_sed = PETSC_FALSE;
+        PetscReal vi_sed_slack = 0.0;
+        ierr = PetscOptionsGetBool(NULL, NULL, "-vi_sed_bound", &vi_sed, NULL); CHKERRQ(ierr);
+        ierr = PetscOptionsGetReal(NULL, NULL, "-vi_sed_slack", &vi_sed_slack, NULL); CHKERRQ(ierr);
+        if (vi_bounds && vi_sed && user.dof == 4) {
+            Vec Xl2, Xu2;
+            ierr = IGACreateVec(iga, &Xl2); CHKERRQ(ierr);
+            ierr = IGACreateVec(iga, &Xu2); CHKERRQ(ierr);
+            ierr = VecStrideSet(Xl2, 0, vi_lo);           CHKERRQ(ierr);
+            ierr = VecStrideSet(Xl2, 1, PETSC_NINFINITY); CHKERRQ(ierr);
+            ierr = VecStrideSet(Xu2, 1, PETSC_INFINITY);  CHKERRQ(ierr);
+            ierr = VecStrideSet(Xl2, 2, PETSC_NINFINITY); CHKERRQ(ierr);
+            ierr = VecStrideSet(Xu2, 2, PETSC_INFINITY);  CHKERRQ(ierr);
+            ierr = VecStrideSet(Xl2, 3, PETSC_NINFINITY); CHKERRQ(ierr);
+            ierr = VecStrideSet(Xu2, 3, PETSC_INFINITY);  CHKERRQ(ierr);
+            const PetscScalar *u; PetscScalar *xu; PetscInt nloc;
+            ierr = VecGetLocalSize(U, &nloc); CHKERRQ(ierr);
+            ierr = VecGetArrayRead(U, &u);    CHKERRQ(ierr);
+            ierr = VecGetArray(Xu2, &xu);     CHKERRQ(ierr);
+            for (PetscInt k = 0; k < nloc / 4; k++)
+                xu[4*k] = PetscMin(vi_hi, 1.0 - PetscRealPart(u[4*k + 3]) + vi_sed_slack);
+            ierr = VecRestoreArray(Xu2, &xu);     CHKERRQ(ierr);
+            ierr = VecRestoreArrayRead(U, &u);    CHKERRQ(ierr);
+            ierr = SNESVISetVariableBounds(nonlin, Xl2, Xu2); CHKERRQ(ierr);
+            ierr = VecDestroy(&Xl2); CHKERRQ(ierr);
+            ierr = VecDestroy(&Xu2); CHKERRQ(ierr);
+            PetscPrintf(PETSC_COMM_WORLD, "   VI bound on ice: phi_i <= 1 - phi_s + %g (sediment-aware)\n", (double)vi_sed_slack);
+        }
+    }
     ierr = TSSolve(ts, U); CHKERRQ(ierr);
 
     PetscPrintf(PETSC_COMM_WORLD, "Solution completed. \n");

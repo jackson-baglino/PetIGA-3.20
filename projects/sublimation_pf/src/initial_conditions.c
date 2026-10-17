@@ -760,6 +760,13 @@ PetscErrorCode FormInitialSedSlabGrain2D(IGA iga, Vec U, AppCtx *user)
              * contact at t=0, and the ice-sed interface is complementary
              * (phi_s = 1-phi_i there), so the widths match automatically. */
             PetscReal sed = slab * (1.0 - ice);
+            /* diag branch: -ic_clip_ice 1 keeps only the cap above the slab surface (ice sits ON a flat
+             * sediment slab) instead of a full disc embedded in it. phi_i + phi_s <= 1 everywhere. */
+            {
+                PetscBool clip = PETSC_FALSE;
+                PetscOptionsGetBool(NULL, NULL, "-ic_clip_ice", &clip, NULL);
+                if (clip) { ice = ice * (1.0 - slab); sed = slab; }
+            }
 
             u[j][i].ice = ice;
             u[j][i].sed = sed;
