@@ -1165,9 +1165,11 @@ int main(int argc, char *argv[]) {
             ierr = FormInitialMultiGrains2D(iga, U, &user); CHKERRQ(ierr);
         } else if (strcmp(ic_type, "sed_slab_grain") == 0) {
             ierr = FormInitialSedSlabGrain2D(iga, U, &user); CHKERRQ(ierr);
+        } else if (strcmp(ic_type, "sed_core_pair") == 0) {
+            ierr = FormInitialSedCorePair2D(iga, U, &user); CHKERRQ(ierr);
         } else {
             SETERRQ(PETSC_COMM_WORLD, PETSC_ERR_ARG_WRONG,
-                    "Unknown -ic_type. Valid: two_ice_grains_boundary ice_slab single_ice multi_grains sed_slab_grain");
+                    "Unknown -ic_type. Valid: two_ice_grains_boundary ice_slab single_ice multi_grains sed_slab_grain sed_core_pair");
         }
     }
 

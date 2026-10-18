@@ -1,0 +1,20 @@
+# geometry/2D_sed_core_pair.opts: two tangent ice grains, each with a perfectly centred sediment core (3-phase, dof=4).
+# Diagnostic geometry for the spurious-air bubbles seen to form in the ice and move to the ice-sediment interface.
+-dof 4
+-ic_type sed_core_pair
+-dim 2
+-Nx 304
+-Ny 190
+-Nz 1
+-Lx 1.0e-04
+-Ly 6.25e-05
+-Lz 0
+-RCice 1.875e-5
+-sed_core_R 9.375e-6
+-Sigma_i 0.109
+-Sigma_a 0.109
+-Sigma_s 0.031
+-Lambda 1.0
+-delt_t 1.0e-4
+-eps 4.6648e-07
+-periodic 0

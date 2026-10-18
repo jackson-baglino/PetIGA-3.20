@@ -788,6 +788,61 @@ PetscErrorCode FormInitialSedSlabGrain2D(IGA iga, Vec U, AppCtx *user)
 
 
 /* =========================================================================
+ * FormInitialSedCorePair2D  (diagnostic branch)
+ *
+ * Two circular ice grains of radius RCice, centred on the horizontal mid-line and tangent at x = Lx/2, each holding a
+ * concentric (perfectly centred) sediment grain of radius -sed_core_R. phi_s = union of the cores, phi_i = ice*(1 - phi_s),
+ * so phi_a = (1 - ice)(1 - sed) >= 0: no air anywhere inside the ice or at an ice-sediment contact at t = 0.
+ * This is the configuration in which the spurious air bubbles were seen to form inside the ice and migrate to the
+ * ice-sediment interface.
+ * ========================================================================= */
+PetscErrorCode FormInitialSedCorePair2D(IGA iga, Vec U, AppCtx *user)
+{
+    PetscErrorCode ierr;
+    PetscFunctionBegin;
+    const PetscReal Lx = user->Lx, Ly = user->Ly, eps = user->eps, R = user->RCice;
+    PetscReal Rs = 0.5 * R;
+    ierr = PetscOptionsGetReal(NULL, NULL, "-sed_core_R", &Rs, NULL); CHKERRQ(ierr);
+    const PetscReal tc = 0.5 / eps, cy = 0.5 * Ly;
+    const PetscReal cx1 = 0.5 * Lx - R, cx2 = 0.5 * Lx + R;
+    if (cx1 - R < 0.0 || cx2 + R > Lx)
+        SETERRQ(PETSC_COMM_WORLD, PETSC_ERR_ARG_OUTOFRANGE, "two grains of radius %.2e do not fit in Lx=%.2e", R, Lx);
+    PetscPrintf(PETSC_COMM_WORLD,
+        "--- INITIAL CONDITIONS (2D tangent ice grain pair, each with a centred sediment core, 3-phase) ---\n"
+        "  ice grain centres = (%.4e, %.4e) and (%.4e, %.4e) m, RCice = %.4e m; sediment core radius = %.4e m\n",
+        cx1, cy, cx2, cy, R, Rs);
+    DM da;
+    ierr = IGACreateNodeDM(iga, user->dof, &da); CHKERRQ(ierr);
+    FieldSed **u;
+    ierr = DMDAVecGetArray(da, U, &u); CHKERRQ(ierr);
+    DMDALocalInfo info;
+    ierr = DMDAGetLocalInfo(da, &info); CHKERRQ(ierr);
+    PetscInt per = (user->periodic == 1) ? user->p - 1 : -1;
+    for (PetscInt i = info.xs; i < info.xs + info.xm; i++) {
+        for (PetscInt j = info.ys; j < info.ys + info.ym; j++) {
+            PetscReal x = Lx * (PetscReal)i / (PetscReal)(info.mx + per);
+            PetscReal y = Ly * (PetscReal)j / (PetscReal)(info.my + per);
+            PetscReal d1 = PetscSqrtReal(SQ(x - cx1) + SQ(y - cy)), d2 = PetscSqrtReal(SQ(x - cx2) + SQ(y - cy));
+            PetscReal ice = PetscMin(1.0, (0.5 - 0.5 * PetscTanhReal(tc * (d1 - R))) + (0.5 - 0.5 * PetscTanhReal(tc * (d2 - R))));
+            PetscReal sed = PetscMin(1.0, (0.5 - 0.5 * PetscTanhReal(tc * (d1 - Rs))) + (0.5 - 0.5 * PetscTanhReal(tc * (d2 - Rs))));
+            ice = PetscMin(PetscMax(ice, 0.0), 1.0);
+            sed = PetscMin(PetscMax(sed, 0.0), 1.0);
+            u[j][i].ice = ice * (1.0 - sed);
+            u[j][i].sed = sed;
+            u[j][i].tem = user->temp0 + user->grad_temp0[0] * (x - 0.5 * Lx) + user->grad_temp0[1] * (y - 0.5 * Ly);
+            PetscScalar rho_vs, temp_loc = u[j][i].tem;
+            RhoVS_I(user, temp_loc, &rho_vs, NULL);
+            PetscReal pa = PetscMax(0.0, 1.0 - u[j][i].ice - sed);
+            u[j][i].rhov = rho_vs * (user->hum0 * pa + (1.0 - pa));
+        }
+    }
+    ierr = DMDAVecRestoreArray(da, U, &u); CHKERRQ(ierr);
+    ierr = DMDestroy(&da);                 CHKERRQ(ierr);
+    PetscFunctionReturn(0);
+}
+
+
+/* =========================================================================
  * FormInitialSedIce1D  —  1D 3-phase (dof=4) initial condition.
  *
  * A three-layer stack along x:  SEDIMENT [0, x_sed] | ICE [x_sed, x_ice] | AIR.
