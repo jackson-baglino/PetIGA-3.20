@@ -518,6 +518,7 @@ int main(int argc, char *argv[]) {
              "Lower bound for phase fields phi_ice, phi_air "
              "(simulation aborts if any phi falls below this; default -0.05)",
              "", user.phase_lo, &user.phase_lo, NULL); CHKERRQ(ierr);
+    ierr = PetscOptionsGetReal(NULL, NULL, "-air_lim", &user.air_lim, NULL); CHKERRQ(ierr);   /* diag branch: floor of the air fraction in the vapor equation */
     ierr = PetscOptionsReal("-phase_hi",
              "Upper bound for phase fields phi_ice, phi_air "
              "(simulation aborts if any phi exceeds this; default 1.05)",
