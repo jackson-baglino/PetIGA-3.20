@@ -33,7 +33,7 @@ res = {}
 
 # ---------------------------------------------------------------- A4
 a4 = {}
-fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.7))
+fig, axes = plt.subplots(1, 2, figsize=(6.5, 3.5))
 for mix in MIXES:
     for D in SIZES:
         a = mixing.to_area_fraction(WT / 100, "mass", mix, D, 70.0, 920.0, 2900.0)
@@ -67,7 +67,8 @@ axes[0].set_ylabel("Ice area fraction (cross-section)")
 axes[1].set_xlabel("Ice mass fraction (wt%)")
 axes[1].set_ylabel("2 µm band depth, 2BD")
 axes[0].legend(frameon=False, loc="lower right")
-axes[1].legend(frameon=False, loc="lower right", ncol=1, fontsize=7)
+h, lab = axes[1].get_legend_handles_labels()
+axes[1].legend(h, lab, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2)
 fig.tight_layout()
 check_figure(fig, FIG / "a4_clustering.png")
 res["A4"] = a4
@@ -77,7 +78,7 @@ print("A4:", json.dumps(a4, indent=1))
 P0 = 0.70
 s = np.linspace(0, 0.6, 61)
 a5 = {"P0": P0, "valid_s_max_10um": float(1 - 0.60 / P0), "valid_s_max_1mm": float(1 - 0.50 / P0)}
-fig, ax = plt.subplots(figsize=(4.2, 2.8))
+fig, ax = plt.subplots(figsize=(4.6, 3.0))
 for D in (10, 100):
     bd = []
     for si in s:
@@ -88,12 +89,18 @@ for D in (10, 100):
         bd.append(rr_["metrics"][0]["BD2"])
     bd = np.array(bd)
     m_wt = 100 * mixing.volume_prime_to_mass(s * P0 / (s * P0 + 1 - P0), 920.0, 2900.0)
-    smax = 1 - (0.60 if D == 10 else 0.50) / P0
-    a5[f"D{D}"] = dict(BD2_at_valid_limit=float(np.interp(smax, s, bd)), wt_at_valid_limit=float(np.interp(smax, s, m_wt)),
+    s_lo, s_hi = 1 - 0.60 / P0, 1 - 0.50 / P0     # paper p. 22: P > 60 % for 10-um grains, P > 50 % for 1-mm grains
+    smax = s_lo if D == 10 else s_hi             # 100 um: between the two limits; the upper one is optimistic
+    a5[f"D{D}"] = dict(BD2_at_s_lo=float(np.interp(s_lo, s, bd)), wt_at_s_lo=float(np.interp(s_lo, s, m_wt)),
+                       BD2_at_s_hi=float(np.interp(s_hi, s, bd)), wt_at_s_hi=float(np.interp(s_hi, s, m_wt)),
                        BD2_at_s05=float(np.interp(0.5, s, bd)))
-    ok = s <= smax
+    ok = s <= s_lo
+    mid = (s >= s_lo) & (s <= smax)
+    out_ = s >= smax
     ax.plot(s[ok] * 100, bd[ok], color=MIX_COLOR["intimate"], ls=SIZE_LS[D], label=f"{D} µm ice, valid")
-    ax.plot(s[~ok] * 100, bd[~ok], color="#a8a7a1", ls=SIZE_LS[D], label=f"{D} µm ice, outside validity")
+    if mid.sum() > 1:
+        ax.plot(s[mid] * 100, bd[mid], color="#f2a27f", ls=SIZE_LS[D], label=f"{D} µm ice, validity uncertain")
+    ax.plot(s[out_] * 100, bd[out_], color="#a8a7a1", ls=SIZE_LS[D], label=f"{D} µm ice, outside validity")
 for smax in (a5["valid_s_max_10um"], a5["valid_s_max_1mm"]):
     ax.axvline(smax * 100, color=INK2, lw=0.8, ls=":")
 ax.set_xlabel("Pore space filled with ice, s (%)")

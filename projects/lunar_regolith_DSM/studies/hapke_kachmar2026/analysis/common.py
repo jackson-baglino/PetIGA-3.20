@@ -55,7 +55,15 @@ def check_figure(fig, path, min_pt=7.0):
     fig.savefig(path, bbox_inches="tight")
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
-    texts = [t for t in fig.findobj(matplotlib.text.Text) if t.get_visible() and t.get_text().strip()]
+    hidden = set()          # tick labels of ticks outside the view interval are created but never drawn
+    for ax in fig.axes:
+        for axis in (ax.xaxis, ax.yaxis):
+            lo, hi = sorted(axis.get_view_interval())
+            for tk in axis.get_major_ticks():
+                if not (lo - 1e-9 * (hi - lo) <= tk.get_loc() <= hi + 1e-9 * (hi - lo)):
+                    hidden.update({id(tk.label1), id(tk.label2)})
+    texts = [t for t in fig.findobj(matplotlib.text.Text)
+             if t.get_visible() and t.get_text().strip() and id(t) not in hidden]
     small = [(t.get_text(), t.get_fontsize()) for t in texts if t.get_fontsize() < min_pt]
     boxes = [(t.get_text(), t.get_window_extent(r)) for t in texts]
     overl = []
