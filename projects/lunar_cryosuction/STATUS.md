@@ -7,7 +7,7 @@ weeks (LOG.md keeps the history), and never let it pass about 150 lines.
 Run-level detail lives in `studies/cryosuction/RUNS.md`; session history in
 `LOG.md`; the plan itself in the iCloud folder below.
 
-**Last updated:** 2026-11-17 (session 6475a664)
+**Last updated:** 2026-11-22 (session a5ef046c)
 
 ## Goal and deadline
 
@@ -150,6 +150,11 @@ Hypotheses: the user writes them; none recorded yet.
   pair in the shakedown. The enceladus 200k optimum is for 24 M DoF meshes.
 
 ## Done recently
+- 2026-11-22: ME295 assignment 5 on Kachmar & Ehlmann 2026 (Hapke ice-regolith spectra): summary, writeup and
+  transcript in the course folder (Assignments/Assignment5). Hapke model reproduced from the paper (spectra within
+  4e-5 of the authors' CaltechDATA outputs) in lunar_regolith_DSM/studies/hapke_kachmar2026 on branch
+  agents-hapke-trial (worktree .claude/worktrees/hapke-agents), with new mathematician tasks T41/T42 and a D1
+  discovery prototype: awaiting the user's review before merge. Reading list on the retreating ice front (Q5).
 - 2026-11-17: type 7 v5 (13 runs) downloaded, postprocessed, low-res movies; results in RUNS.md (ice
   empties from the collector inward; G 20 changes harvest time by -7..+18 %; C1 warm dead end to resume).
   Type 7S built (21 runs, `type7sat_tests.txt`, preflight OK): saturated vapor, collector saturated at its
