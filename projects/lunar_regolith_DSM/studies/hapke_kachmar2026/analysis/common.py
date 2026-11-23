@@ -50,8 +50,16 @@ def read_table(path):
     return out
 
 
+FIGCHECK = Path("/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_cryosuction/postprocess")
+
+
 def check_figure(fig, path, min_pt=7.0):
-    """Save fig, then fail loudly if any text is < min_pt at the saved size or two texts overlap."""
+    """Save fig, then fail loudly if any text is < min_pt at the saved size or two texts overlap.
+    Also runs the project's figcheck.py (lunar_cryosuction/postprocess), which adds legend/text-vs-data checks."""
+    sys.path.insert(0, str(FIGCHECK))
+    from figcheck import check_figure as project_check
+    probs = project_check(fig, min_pt=min_pt)
+    print(f"figcheck.py {Path(path).name}: {'OK' if not probs else probs}")
     fig.savefig(path, bbox_inches="tight")
     fig.canvas.draw()
     r = fig.canvas.get_renderer()

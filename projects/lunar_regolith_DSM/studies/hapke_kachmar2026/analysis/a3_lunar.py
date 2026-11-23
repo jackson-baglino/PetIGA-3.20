@@ -77,7 +77,7 @@ def main():
                 ax.plot(v[w]["IBD2"], v[w]["BD2"], ls="none", marker="o", ms=2.5, color=MIX_COLOR[mix])
         for crater, m in obs.items():
             ax.plot(m["IBD2"], m["BD2"], ls="none", marker="*", ms=9, color=INK, mec="white", mew=0.6)
-            lab, off = {"R": ("Rozh", (-30, 3)), "F": ("Faus", (6, -9)), "d": ("deG", (6, -9))}[crater[0]]
+            lab, off = {"R": ("Rozh", (-30, 6)), "F": ("Faus", (-30, -5)), "d": ("deG", (-26, 4))}[crater[0]]
             ax.annotate(lab, (m["IBD2"], m["BD2"]), xytext=off, textcoords="offset points", fontsize=7.5, color=INK)
         ax.set_title(label)
         ax.set_xlabel("2 µm band area, 2IBD (µm)")
