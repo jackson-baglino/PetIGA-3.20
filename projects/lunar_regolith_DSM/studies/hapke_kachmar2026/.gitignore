@@ -1,0 +1,7 @@
+# Public dataset (CaltechDATA 10.22002/a9brj-t5d68): fetched by fetch_data.sh, not committed
+data/inputs/
+data/reference_hidden/
+# Regenerable outputs (run_default.py, analysis/*.py, checks/*.py)
+results/ours_default/
+results/*.log
+checks/out/

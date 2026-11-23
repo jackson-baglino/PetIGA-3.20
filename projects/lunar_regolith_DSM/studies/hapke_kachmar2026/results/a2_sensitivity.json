@@ -1,0 +1,270 @@
+{
+ "crystallinity": {
+  "paper_table2": "<<10 wt% / Y / Y (1.5 um band)",
+  "2BD vs 2IBD": {
+   "median_abs_wt": 5.5,
+   "p90_abs_wt": 25.100000000000016,
+   "max_abs_wt": 46.0,
+   "D_wrong": 0.06666666666666667,
+   "mix_wrong": 0.38333333333333336
+  },
+  "NIR slope vs 2BD": {
+   "median_abs_wt": 4.0,
+   "p90_abs_wt": 37.1,
+   "max_abs_wt": 77.0,
+   "D_wrong": 0.15,
+   "mix_wrong": 0.11666666666666667
+  },
+  "1.5BD vs 2BD": {
+   "median_abs_wt": 4.0,
+   "p90_abs_wt": 16.500000000000007,
+   "max_abs_wt": 58.0,
+   "D_wrong": 0.11666666666666667,
+   "mix_wrong": 0.21666666666666667
+  }
+ },
+ "regolith (highlands->maria)": {
+  "paper_table2": "<~10 wt% / N / N",
+  "2BD vs 2IBD": {
+   "median_abs_wt": 4.0,
+   "p90_abs_wt": 9.0,
+   "max_abs_wt": 49.0,
+   "D_wrong": 0.016666666666666666,
+   "mix_wrong": 0.06666666666666667
+  },
+  "NIR slope vs 2BD": {
+   "median_abs_wt": 4.5,
+   "p90_abs_wt": 9.800000000000011,
+   "max_abs_wt": 83.0,
+   "D_wrong": 0.11666666666666667,
+   "mix_wrong": 0.08333333333333333
+  },
+  "1.5BD vs 2BD": {
+   "median_abs_wt": 4.5,
+   "p90_abs_wt": 9.0,
+   "max_abs_wt": 50.0,
+   "D_wrong": 0.05,
+   "mix_wrong": 0.08333333333333333
+  }
+ },
+ "porosity 70->90 %": {
+  "paper_table2": "<~20 wt% / N / N",
+  "2BD vs 2IBD": {
+   "median_abs_wt": 8.0,
+   "p90_abs_wt": 48.400000000000006,
+   "max_abs_wt": 71.0,
+   "D_wrong": 0.18333333333333332,
+   "mix_wrong": 0.23333333333333334
+  },
+  "NIR slope vs 2BD": {
+   "median_abs_wt": 4.0,
+   "p90_abs_wt": 50.400000000000006,
+   "max_abs_wt": 83.0,
+   "D_wrong": 0.13333333333333333,
+   "mix_wrong": 0.13333333333333333
+  },
+  "1.5BD vs 2BD": {
+   "median_abs_wt": 3.5,
+   "p90_abs_wt": 50.300000000000004,
+   "max_abs_wt": 69.0,
+   "D_wrong": 0.16666666666666666,
+   "mix_wrong": 0.16666666666666666
+  }
+ },
+ "temperature 150->20 K": {
+  "paper_table2": "<<10 wt% / N / N",
+  "2BD vs 2IBD": {
+   "median_abs_wt": 2.0,
+   "p90_abs_wt": 10.0,
+   "max_abs_wt": 75.0,
+   "D_wrong": 0.05,
+   "mix_wrong": 0.11666666666666667
+  },
+  "NIR slope vs 2BD": {
+   "median_abs_wt": 3.5,
+   "p90_abs_wt": 35.400000000000006,
+   "max_abs_wt": 61.0,
+   "D_wrong": 0.13333333333333333,
+   "mix_wrong": 0.36666666666666664
+  },
+  "1.5BD vs 2BD": {
+   "median_abs_wt": 2.5,
+   "p90_abs_wt": 40.1,
+   "max_abs_wt": 52.0,
+   "D_wrong": 0.06666666666666667,
+   "mix_wrong": 0.2
+  }
+ },
+ "temperature 160->270 K (I&Y)": {
+  "paper_table2": "<<10 wt% / N / N",
+  "2BD vs 2IBD": {
+   "median_abs_wt": 2.0,
+   "p90_abs_wt": 40.300000000000004,
+   "max_abs_wt": 77.0,
+   "D_wrong": 0.08333333333333333,
+   "mix_wrong": 0.2833333333333333
+  },
+  "NIR slope vs 2BD": {
+   "median_abs_wt": 1.0,
+   "p90_abs_wt": 4.0,
+   "max_abs_wt": 42.0,
+   "D_wrong": 0.0,
+   "mix_wrong": 0.06666666666666667
+  },
+  "1.5BD vs 2BD": {
+   "median_abs_wt": 1.0,
+   "p90_abs_wt": 2.0,
+   "max_abs_wt": 3.0,
+   "D_wrong": 0.0,
+   "mix_wrong": 0.05
+  }
+ },
+ "optical constants (M 150 K -> I&Y 160 K)": {
+  "paper_table2": ">10 wt% / Y / Y",
+  "2BD vs 2IBD": {
+   "median_abs_wt": 14.0,
+   "p90_abs_wt": 32.1,
+   "max_abs_wt": 44.0,
+   "D_wrong": 0.06666666666666667,
+   "mix_wrong": 0.43333333333333335
+  },
+  "NIR slope vs 2BD": {
+   "median_abs_wt": 14.5,
+   "p90_abs_wt": 48.2,
+   "max_abs_wt": 57.0,
+   "D_wrong": 0.6,
+   "mix_wrong": 0.5166666666666667
+  },
+  "1.5BD vs 2BD": {
+   "median_abs_wt": 17.5,
+   "p90_abs_wt": 57.1,
+   "max_abs_wt": 62.0,
+   "D_wrong": 0.06666666666666667,
+   "mix_wrong": 0.15
+  }
+ },
+ "illumination (sun -> shadow)": {
+  "paper_table2": "<~10 wt% / Y / Y (NIR slope)",
+  "2BD vs 2IBD": {
+   "median_abs_wt": 3.0,
+   "p90_abs_wt": 28.500000000000007,
+   "max_abs_wt": 59.0,
+   "D_wrong": 0.03333333333333333,
+   "mix_wrong": 0.13333333333333333
+  },
+  "NIR slope vs 2BD": {
+   "median_abs_wt": 26.0,
+   "p90_abs_wt": 57.2,
+   "max_abs_wt": 78.0,
+   "D_wrong": 0.48333333333333334,
+   "mix_wrong": 0.5166666666666667
+  },
+  "1.5BD vs 2BD": {
+   "median_abs_wt": 2.0,
+   "p90_abs_wt": 17.500000000000007,
+   "max_abs_wt": 68.0,
+   "D_wrong": 0.016666666666666666,
+   "mix_wrong": 0.06666666666666667
+  }
+ },
+ "anisotropic, g = 15 deg": {
+  "paper_table2": ">10 wt% / N / N",
+  "2BD vs 2IBD": {
+   "median_abs_wt": 14.5,
+   "p90_abs_wt": 49.70000000000001,
+   "max_abs_wt": 65.0,
+   "D_wrong": 0.31666666666666665,
+   "mix_wrong": 0.3333333333333333
+  },
+  "NIR slope vs 2BD": {
+   "median_abs_wt": 13.0,
+   "p90_abs_wt": 63.300000000000004,
+   "max_abs_wt": 79.0,
+   "D_wrong": 0.21666666666666667,
+   "mix_wrong": 0.2833333333333333
+  },
+  "1.5BD vs 2BD": {
+   "median_abs_wt": 15.0,
+   "p90_abs_wt": 53.1,
+   "max_abs_wt": 64.0,
+   "D_wrong": 0.36666666666666664,
+   "mix_wrong": 0.2833333333333333
+  }
+ },
+ "anisotropic, g = 90 deg": {
+  "paper_table2": ">10 wt% / N / N",
+  "2BD vs 2IBD": {
+   "median_abs_wt": 10.0,
+   "p90_abs_wt": 47.300000000000004,
+   "max_abs_wt": 66.0,
+   "D_wrong": 0.3,
+   "mix_wrong": 0.3333333333333333
+  },
+  "NIR slope vs 2BD": {
+   "median_abs_wt": 14.0,
+   "p90_abs_wt": 61.2,
+   "max_abs_wt": 80.0,
+   "D_wrong": 0.23333333333333334,
+   "mix_wrong": 0.26666666666666666
+  },
+  "1.5BD vs 2BD": {
+   "median_abs_wt": 10.0,
+   "p90_abs_wt": 51.50000000000001,
+   "max_abs_wt": 70.0,
+   "D_wrong": 0.3,
+   "mix_wrong": 0.3
+  }
+ },
+ "anisotropic, g = 150 deg": {
+  "paper_table2": ">10 wt% / N / N",
+  "2BD vs 2IBD": {
+   "median_abs_wt": 20.5,
+   "p90_abs_wt": 65.1,
+   "max_abs_wt": 76.0,
+   "D_wrong": 0.11666666666666667,
+   "mix_wrong": 0.35
+  },
+  "NIR slope vs 2BD": {
+   "median_abs_wt": 16.5,
+   "p90_abs_wt": 49.400000000000006,
+   "max_abs_wt": 81.0,
+   "D_wrong": 0.38333333333333336,
+   "mix_wrong": 0.4666666666666667
+  },
+  "1.5BD vs 2BD": {
+   "median_abs_wt": 20.0,
+   "p90_abs_wt": 58.50000000000001,
+   "max_abs_wt": 77.0,
+   "D_wrong": 0.05,
+   "mix_wrong": 0.26666666666666666
+  }
+ },
+ "noise baseline (correct model, SNR 30, +-1 sigma)": {
+  "paper_table2": "-",
+  "2BD vs 2IBD": {
+   "median_abs_wt": 1.0,
+   "p90_abs_wt": 13.099999999999994,
+   "max_abs_wt": 75.0,
+   "D_wrong": 0.025,
+   "mix_wrong": 0.15
+  },
+  "NIR slope vs 2BD": {
+   "median_abs_wt": 1.0,
+   "p90_abs_wt": 6.0,
+   "max_abs_wt": 86.0,
+   "D_wrong": 0.041666666666666664,
+   "mix_wrong": 0.08333333333333333
+  },
+  "1.5BD vs 2BD": {
+   "median_abs_wt": 1.0,
+   "p90_abs_wt": 4.0,
+   "max_abs_wt": 58.0,
+   "D_wrong": 0.004166666666666667,
+   "mix_wrong": 0.07916666666666666
+  }
+ },
+ "control (no wrong assumption)": {
+  "max_abs_wt": 0.0,
+  "D_wrong": 0.0
+ }
+}
