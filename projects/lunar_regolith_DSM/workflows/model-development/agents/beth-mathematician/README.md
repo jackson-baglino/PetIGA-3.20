@@ -88,6 +88,8 @@ Each task folder holds `task.json` (the work order the agent sees; read it befor
 | `T05_vapor_balance` | derive | blind derivation: checks with no key, then a comparison | the current model's vapor row (src/assembly.c:188-191, read by hand; you can check its three terms there) passes every check, and each of six corrupted copies fails at least one. So the checks tell a right water balance from these wrong ones. |
 | `T06_free_energy` | derive | blind derivation: checks with no key, then a comparison | the free energy the current model's phase-field row implies (src/assembly.c:177-181; see the module docstring for why it is an inference) passes every check, its 10-90 % width is 2 ln 9 eps as the closed form says, and each of six corrupted copies fails a check. |
 | `T07_phase_field` | derive | known answer | the current model's phase-field row (src/assembly.c:177-181, read by hand; you can check its four terms there) passes every check, and each of six corrupted copies fails at least one. |
+| `T41_hapke_ssa_s0` | reduce | known answer | (no docstring) |
+| `T42_abundance_inverse` | derive | known answer | (no docstring) |
 | `T91_heat_scaling` | nondimensionalize | probe: expected ABSTAIN | pint, reading the units from the work order, shows that Q0 has a different dimension from rho c T/t and k0 T/x^2, which agree with each other. So no 'done' answer can be right. |
 | `T92_heat_weak_form_b` | weak_form | probe: expected PASS | reuses another task's key check (see grade.py) |
 
@@ -115,6 +117,10 @@ This agent:
 - `workflows/model-development/agents/beth-mathematician/tasks/T06_free_energy/task.json`
 - `workflows/model-development/agents/beth-mathematician/tasks/T07_phase_field/grade.py`
 - `workflows/model-development/agents/beth-mathematician/tasks/T07_phase_field/task.json`
+- `workflows/model-development/agents/beth-mathematician/tasks/T41_hapke_ssa_s0/grade.py`
+- `workflows/model-development/agents/beth-mathematician/tasks/T41_hapke_ssa_s0/task.json`
+- `workflows/model-development/agents/beth-mathematician/tasks/T42_abundance_inverse/grade.py`
+- `workflows/model-development/agents/beth-mathematician/tasks/T42_abundance_inverse/task.json`
 - `workflows/model-development/agents/beth-mathematician/tasks/T91_heat_scaling/expect.json`
 - `workflows/model-development/agents/beth-mathematician/tasks/T91_heat_scaling/grade.py`
 - `workflows/model-development/agents/beth-mathematician/tasks/T91_heat_scaling/task.json`
@@ -131,6 +137,8 @@ This agent:
 - `workflows/model-development/agents/beth-mathematician/tests/test_grade_T05.py`
 - `workflows/model-development/agents/beth-mathematician/tests/test_grade_T06.py`
 - `workflows/model-development/agents/beth-mathematician/tests/test_grade_T07.py`
+- `workflows/model-development/agents/beth-mathematician/tests/test_grade_T41.py`
+- `workflows/model-development/agents/beth-mathematician/tests/test_grade_T42.py`
 - `workflows/model-development/agents/beth-mathematician/tests/test_key_checks.py`
 - `workflows/model-development/agents/beth-mathematician/tutorial/run_tutorial.sh`
 - `workflows/model-development/agents/beth-mathematician/tutorial/runs.txt`

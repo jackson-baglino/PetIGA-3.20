@@ -1,0 +1,6 @@
+{
+  "check": "T42_abundance_inverse",
+  "pass": true,
+  "details": "inverts the forward map symbolically and equals the reference at 8 random points",
+  "exit": 0
+}

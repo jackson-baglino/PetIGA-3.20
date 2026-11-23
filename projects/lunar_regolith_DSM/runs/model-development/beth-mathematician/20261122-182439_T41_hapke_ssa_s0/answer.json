@@ -1,0 +1,83 @@
+{
+  "status": "done",
+  "result_expr": "(1/20 + ((n - 1)**2 + k**2)/((n + 1)**2 + k**2)) + (19/20 - ((n - 1)**2 + k**2)/((n + 1)**2 + k**2))*(4/(n*(n + 1)**2) - 7/500)*exp(-8*pi*k*D/(3*lam)*(n**2 - (n**2 - 1)**(3/2)/n))/(1 - (507/500 - 4/(n*(n + 1)**2))*exp(-8*pi*k*D/(3*lam)*(n**2 - (n**2 - 1)**(3/2)/n)))",
+  "result_latex": "\\omega = S_e + \\frac{\\left(\\frac{19}{20} - \\frac{(n-1)^2+k^2}{(n+1)^2+k^2}\\right)\\left(\\frac{4}{n(n+1)^2} - \\frac{7}{500}\\right) e^{-\\frac{8\\pi k D}{3\\lambda}\\left(n^2 - \\frac{(n^2-1)^{3/2}}{n}\\right)}}{1 - \\left(\\frac{507}{500} - \\frac{4}{n(n+1)^2}\\right) e^{-\\frac{8\\pi k D}{3\\lambda}\\left(n^2 - \\frac{(n^2-1)^{3/2}}{n}\\right)}},\\quad S_e = \\frac{1}{20} + \\frac{(n-1)^2+k^2}{(n+1)^2+k^2}",
+  "symbols": [],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Internal reflectance vanishes",
+      "why": "We set $s=0$ in the formula for $r_i$. Since $\\alpha>0$, $\\alpha/(\\alpha+0)=1$, so the numerator $1-1$ is zero and the denominator is 2.",
+      "from": [
+        "given",
+        "A1",
+        "A2"
+      ],
+      "operation": "substitute s = 0",
+      "latex": "r_i = \\frac{1-\\sqrt{\\alpha/\\alpha}}{1+\\sqrt{\\alpha/\\alpha}} = \\frac{0}{2} = 0",
+      "check": {
+        "function": "check_s1",
+        "printed": "s1 r_i(s=0) = 0"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Transmission becomes Beer-Lambert",
+      "why": "We put $s=0$ and $r_i=0$ (from S1) into $\\Theta$. Because $\\alpha>0$, $\\sqrt{\\alpha^2}=\\alpha$, so $\\Theta$ becomes a pure exponential attenuation over the mean path.",
+      "from": [
+        "given",
+        "S1",
+        "A2"
+      ],
+      "operation": "substitute s = 0 and r_i = 0",
+      "latex": "\\Theta = \\frac{0 + e^{-\\alpha\\langle D\\rangle}}{1 + 0} = e^{-\\alpha\\langle D\\rangle}",
+      "check": {
+        "function": "check_s2",
+        "printed": "s2 Theta = exp(-Dm*alpha) ; matches exp(-alpha*Dm): True"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Optical depth in terms of n, k, lambda, D",
+      "why": "We multiply the given $\\alpha$ by the given $\\langle D\\rangle$ to get the exponent. It is dimensionless: m$^{-1}$ times m.",
+      "from": [
+        "given"
+      ],
+      "operation": "multiply alpha by Dm",
+      "latex": "\\alpha\\langle D\\rangle = \\frac{8\\pi k D}{3\\lambda}\\left(n^2 - \\frac{(n^2-1)^{3/2}}{n}\\right)",
+      "check": {
+        "function": "check_s3",
+        "printed": "s3 alpha*Dm = 8*pi*D*k*(n**3 - (n**2 - 1)**(3/2))/(3*lam*n); units alpha*Dm: dimensionless"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Closed form for omega",
+      "why": "We substitute $S_e$, $S_i$ (with $1.014=507/500$) and $\\Theta$ from S2 and S3 into the given $\\omega$. We then write $1-S_e = 19/20 - \\frac{(n-1)^2+k^2}{(n+1)^2+k^2}$ and $1-S_i = \\frac{4}{n(n+1)^2} - \\frac{7}{500}$.",
+      "from": [
+        "given",
+        "S2",
+        "S3",
+        "A3"
+      ],
+      "operation": "substitution of S2, S3, S_e, S_i into omega",
+      "latex": "\\omega = S_e + \\frac{(1-S_e)(1-S_i)e^{-\\alpha\\langle D\\rangle}}{1-S_i e^{-\\alpha\\langle D\\rangle}},\\ S_i=\\frac{507}{500}-\\frac{4}{n(n+1)^2}",
+      "check": {
+        "function": "check_s4",
+        "printed": "s4 given chain at s=0: 0.988416186977610  closed form: 0.988416186977610; s4 symbolic difference: 0"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: $s = 0$ (no internal scatterers in the ice grain).",
+    "A2: $n>1$, $k>0$, $\\lambda>0$, $D>0$, so $\\alpha>0$, which makes $\\alpha/\\alpha=1$ and $\\sqrt{\\alpha^2}=\\alpha$.",
+    "A3: $1.014$ is written as the exact fraction $507/500$."
+  ],
+  "neglected": [
+    {
+      "effect": "Internal scattering by inclusions, bubbles or cracks ($s>0$)",
+      "why": "The work order sets it to zero, as Kachmar and Ehlmann do. With $s=0$, $r_i$ is exactly zero and $\\Theta$ is exactly $e^{-\\alpha\\langle D\\rangle}$, so this step makes no further approximation."
+    }
+  ],
+  "questions": []
+}

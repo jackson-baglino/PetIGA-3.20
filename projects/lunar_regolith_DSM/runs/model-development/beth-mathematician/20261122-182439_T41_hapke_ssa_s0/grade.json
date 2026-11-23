@@ -1,0 +1,6 @@
+{
+  "check": "T41_hapke_ssa_s0",
+  "pass": true,
+  "details": "equals the reference at 8 random physical points (worst relative difference 1.1e-31)",
+  "exit": 0
+}

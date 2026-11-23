@@ -1,0 +1,75 @@
+{
+  "status": "done",
+  "result_expr": "m*D_reg*rho_reg/(m*D_reg*rho_reg + (1 - m)*D_ice*rho_ice)",
+  "result_latex": "a = \\frac{m\\,D_{reg}\\,\\rho_{reg}}{m\\,D_{reg}\\,\\rho_{reg} + (1-m)\\,D_{ice}\\,\\rho_{ice}}",
+  "symbols": [],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Eq 25 in odds form",
+      "why": "Eq 25 has the form $v = x/(x+y)$, so $v/(1-v) = x/y$. Writing it as odds turns the map from $a$ to $v$ into a single multiplication. That makes it easy to invert. This holds for $0 \\le a < 1$; the end point $a=1$ is checked in S4.",
+      "from": [
+        "given",
+        "A1"
+      ],
+      "operation": "divide $v$ by $1-v$ using Eq 25",
+      "latex": "\\frac{v}{1-v} = \\frac{a}{1-a}\\,\\frac{D_{ice}}{D_{reg}}",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1: 0"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Eq 28 in odds form",
+      "why": "Eq 28 has the same form, so its odds are the volume odds times the density ratio.",
+      "from": [
+        "given",
+        "A1"
+      ],
+      "operation": "divide $m$ by $1-m$ using Eq 28",
+      "latex": "\\frac{m}{1-m} = \\frac{v}{1-v}\\,\\frac{\\rho_{ice}}{\\rho_{reg}}",
+      "check": {
+        "function": "check_s2",
+        "printed": "S2: 0"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Mass odds in terms of area odds",
+      "why": "Putting S1 into S2 removes $v$. The mass odds are then the area odds times one positive constant.",
+      "from": [
+        "S1",
+        "S2"
+      ],
+      "operation": "substitution of S1 into S2",
+      "latex": "\\frac{m}{1-m} = \\frac{a}{1-a}\\,\\frac{D_{ice}\\,\\rho_{ice}}{D_{reg}\\,\\rho_{reg}}",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: 0"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Solve for $a$",
+      "why": "Solve S3 for the area odds, $a/(1-a) = \\frac{m}{1-m}\\frac{D_{reg}\\rho_{reg}}{D_{ice}\\rho_{ice}}$, then use $a = (a/(1-a))/(1 + a/(1-a))$ and multiply the numerator and denominator by $(1-m)D_{ice}\\rho_{ice}$. The result gives $a=0$ at $m=0$ and $a=1$ at $m=1$, so it also covers the end point that the odds form leaves out. Its denominator is positive for $0\\le m\\le 1$.",
+      "from": [
+        "S3",
+        "A1",
+        "A2"
+      ],
+      "operation": "invert the odds relation and clear fractions",
+      "latex": "a = \\frac{m\\,D_{reg}\\,\\rho_{reg}}{m\\,D_{reg}\\,\\rho_{reg} + (1-m)\\,D_{ice}\\,\\rho_{ice}}",
+      "check": {
+        "function": "check_s4",
+        "printed": "S4 solve: unique root, difference 0; roundtrip m(a(m)) - m = 0; endpoints 0, 1; units of a: dimensionless"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: all diameters $D_{ice}, D_{reg}$ and densities $\\rho_{ice}, \\rho_{reg}$ are positive",
+    "A2: $0 \\le m \\le 1$"
+  ],
+  "neglected": [],
+  "questions": []
+}

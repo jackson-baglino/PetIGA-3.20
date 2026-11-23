@@ -1,0 +1,39 @@
+{
+  "task_id": "T41_hapke_ssa_s0",
+  "goal": "reduce",
+  "statement": "The single-scattering albedo omega of an equant ice grain of diameter D in the geometric-optics (equivalent-slab) approximation is given by the system of equations below (Hapke's model as used by Kachmar and Ehlmann 2026, their Eqs 17-23). Set the internal scattering coefficient s to zero, as those authors do. Eliminate every intermediate quantity (S_e, S_i, Theta, alpha, the mean free path Dm and r_i) and return omega as one closed-form expression in n, k, lam and D only. State in your steps what happens to r_i and to Theta when s = 0.",
+  "symbols": [
+    {"name": "omega", "meaning": "single-scattering albedo of one grain", "units": "1"},
+    {"name": "n", "meaning": "real part of the refractive index of ice, n > 1", "units": "1"},
+    {"name": "k", "meaning": "imaginary part of the refractive index of ice, k > 0", "units": "1"},
+    {"name": "lam", "meaning": "wavelength of light", "units": "m"},
+    {"name": "D", "meaning": "grain diameter", "units": "m"},
+    {"name": "s", "meaning": "internal scattering coefficient", "units": "m^-1"},
+    {"name": "S_e", "meaning": "scattering coefficient for externally incident light", "units": "1"},
+    {"name": "S_i", "meaning": "scattering coefficient for internally incident light", "units": "1"},
+    {"name": "Theta", "meaning": "internal transmission coefficient", "units": "1"},
+    {"name": "alpha", "meaning": "internal absorption coefficient", "units": "m^-1"},
+    {"name": "Dm", "meaning": "photon mean free path inside the grain (written <D> in the paper)", "units": "m"},
+    {"name": "r_i", "meaning": "internal diffuse reflectance", "units": "1"}
+  ],
+  "given": [
+    "omega = S_e + (1 - S_e)*(1 - S_i)*Theta/(1 - S_i*Theta)",
+    "S_e = 1/20 + ((n - 1)**2 + k**2)/((n + 1)**2 + k**2)",
+    "S_i = 1.014 - 4/(n*(n + 1)**2)",
+    "Theta = (r_i + exp(-sqrt(alpha*(alpha + s))*Dm))/(1 + r_i*exp(-sqrt(alpha*(alpha + s))*Dm))",
+    "alpha = 4*pi*k/lam",
+    "Dm = 2/3*(n**2 - (n**2 - 1)**(3/2)/n)*D",
+    "r_i = (1 - sqrt(alpha/(alpha + s)))/(1 + sqrt(alpha/(alpha + s)))"
+  ],
+  "assumptions": [
+    "s = 0",
+    "n > 1, k > 0, lam > 0, D > 0, so alpha > 0",
+    "1.014 may be written as the exact fraction 507/500"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": ["n", "k", "lam", "D", "pi", "exp", "sqrt"],
+    "notes": "Return omega only (not an equation). Use only the allowed names, numbers, + - * / ** and parentheses."
+  },
+  "hand_estimate": null
+}

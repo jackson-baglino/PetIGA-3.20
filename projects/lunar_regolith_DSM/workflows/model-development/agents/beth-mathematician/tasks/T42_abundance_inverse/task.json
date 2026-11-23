@@ -1,0 +1,28 @@
+{
+  "task_id": "T42_abundance_inverse",
+  "goal": "derive",
+  "statement": "In a two-component intimate mixture of ice grains (diameter D_ice, density rho_ice) and regolith grains (diameter D_reg, density rho_reg), the ice volume fraction v (voids excluded) follows from the ice cross-sectional area fraction a, and the ice mass fraction m follows from v, by the two equations below (Kachmar and Ehlmann 2026, Eqs 25 and 28). A model is to be run on a grid of ice mass fractions, so it needs the inverse. Derive the ice area fraction a as a function of the ice mass fraction m and the four material parameters, and return it as one expression.",
+  "symbols": [
+    {"name": "a", "meaning": "ice cross-sectional area fraction, 0 <= a <= 1", "units": "1"},
+    {"name": "v", "meaning": "ice volume fraction of the solids (voids excluded)", "units": "1"},
+    {"name": "m", "meaning": "ice mass fraction, 0 <= m <= 1", "units": "1"},
+    {"name": "D_ice", "meaning": "ice grain diameter", "units": "m"},
+    {"name": "D_reg", "meaning": "regolith grain diameter", "units": "m"},
+    {"name": "rho_ice", "meaning": "ice grain density", "units": "kg m^-3"},
+    {"name": "rho_reg", "meaning": "regolith grain density", "units": "kg m^-3"}
+  ],
+  "given": [
+    "v = a*D_ice/(a*D_ice + (1 - a)*D_reg)",
+    "m = v*rho_ice/(v*rho_ice + (1 - v)*rho_reg)"
+  ],
+  "assumptions": [
+    "all diameters and densities are positive",
+    "0 <= m <= 1"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": ["m", "D_ice", "D_reg", "rho_ice", "rho_reg"],
+    "notes": "Return a only (not an equation). Use only the allowed names, numbers, + - * / ** and parentheses."
+  },
+  "hand_estimate": null
+}
