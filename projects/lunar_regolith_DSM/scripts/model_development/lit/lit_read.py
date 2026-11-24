@@ -89,6 +89,19 @@ def mineru_equations(content):
     return out
 
 
+def page_offsets(claims):
+    """{found page - cited page: count} for quotes found on exactly one page. A diagnostic only (the E3 verdict
+    is unchanged): one nonzero offset for every claim means the reader cited printed page numbers, as happens
+    when a publisher's cover page shifts the PDF pages by one."""
+    out = {}
+    for c in claims:
+        f = c["quote_check"]["found_on"]
+        if len(f) == 1:
+            k = str(f[0] - c["page_pdf"])
+            out[k] = out.get(k, 0) + 1
+    return dict(sorted(out.items(), key=lambda kv: int(kv[0])))
+
+
 def read(pages, qgroup, ledger, paper_id, gi):
     """E1 for one group of up to three questions: (claims, symbols, sections, nothing_relevant, flags)."""
     label = {f"Q{k}": q["id"] for k, q in enumerate(qgroup, 1)}
@@ -165,6 +178,9 @@ def main(argv=None):
                "quote_on_cited_page": sum(c["quote_check"]["on_cited_page"] for c in claims),
                "symbols": len(res["symbols"]), "flags": len(res["flags"]),
                "equations_mineru": len(eqs), "equations_mineru_numbered": sum(1 for e in eqs if e["number"]),
+               "quote_found_on_one_other_page": sum(len(c["quote_check"]["found_on"]) == 1
+                                                    and not c["quote_check"]["on_cited_page"] for c in claims),
+               "page_offsets": page_offsets(claims),
                "reader_calls": len(calls), "usage_total": ac.usage_total(calls)}
     (out / "read_summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps(summary, indent=1))

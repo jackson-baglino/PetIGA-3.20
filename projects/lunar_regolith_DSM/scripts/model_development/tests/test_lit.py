@@ -261,6 +261,12 @@ class ReadAdapterTest(unittest.TestCase):
         self.assertTrue(all(e["source"] == "mineru-extraction" and e["quote_checked"] is False for e in eqs))
         self.assertEqual((eqs[0]["number"], eqs[0]["page_pdf"]), ("12", 3))
 
+    def test_page_offsets(self):
+        def c(cited, found):
+            return {"page_pdf": cited, "quote_check": {"found_on": found}}
+        self.assertEqual(R.page_offsets([c(2, [3]), c(5, [6]), c(4, [4]), c(7, []), c(1, [1, 2])]),
+                         {"0": 1, "1": 2})
+
     def test_library_copy_picks_latest(self):
         with tempfile.TemporaryDirectory() as tmp:
             lib = Path(tmp)
