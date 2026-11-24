@@ -68,6 +68,8 @@ def main(argv):
         checks.append({"check": "parses", "pass": False, "details": str(r)})
     except KeyError as k:
         checks.append({"check": "parses", "pass": False, "details": f"units missing for {k}"})
+    except Exception as e:                          # noqa: BLE001 - any grader-side error is a failed, named check
+        checks.append({"check": "units", "pass": False, "details": f"{type(e).__name__}: {str(e)[:300]}"})
     n_ok, n, rows = common.step_checks(answer, ws)
     checks.append({"check": "steps checked by rerun", "pass": n >= 1 and n_ok >= 1 and
                    all(r.get("rerun_ok", True) for r in rows), "details": f"{n_ok} of {n} steps; {rows}"[:1500]})

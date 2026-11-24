@@ -36,7 +36,13 @@ class Reject(Exception):
     pass
 
 
+OFFSET = re.compile(r"(degC|degree_Celsius|degrees_Celsius|°C|celsius|Celsius|degF|degree_Fahrenheit)")
+
+
 def quantity(text):
+    """Units for dimensional analysis. A temperature in degrees C has the dimension of a kelvin; pint's offset units
+    cannot be multiplied, so they are read as kelvin (found in the first full run, 2026-11-23)."""
+    text = OFFSET.sub("kelvin", str(text))
     try:
         q = UREG(str(text).replace("^", "**"))
     except Exception as e:
