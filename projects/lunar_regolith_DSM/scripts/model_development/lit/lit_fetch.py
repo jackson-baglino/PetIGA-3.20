@@ -8,7 +8,9 @@
 For each pick, in order:
   1. Skip it if the library already has its DOI (journal or arXiv DOI).
   2. The PDF: the published PDF stored in Zotero first (local API, read only; zotero_pull.Local finds the
-     stored file); else the arXiv PDF (export.arxiv.org, rate-limited, generic User-Agent), saved under
+     stored file); else the publisher's PDF of its journal DOI, fetched from this machine (the Caltech
+     subscription grants access by campus IP; added 2026-11-24, user's instruction), saved under
+     <out>/untrusted/downloads/<doi>/; else the arXiv PDF (export.arxiv.org, rate-limited, generic User-Agent), saved under
      <out>/untrusted/downloads/<arxiv id>/.
   3. Check it: PDF signature, %%EOF marker, size. Skip it if the library already has a copy with this sha256.
   4. Add it with add_paper.py's main(), in this process, unchanged: MinerU2.5-Pro extraction (pages,
@@ -29,6 +31,7 @@ import getpass
 import io
 import json
 import sys
+import urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -84,6 +87,36 @@ def zotero_pdf(c, z):
                 return path, att
             why = f"Zotero attachment {att}: {reason}"
     return None, why
+
+
+def publisher_pdf(c, out):
+    """(path, None) of the publisher's PDF of a journal DOI, fetched from this machine (campus access by IP), or
+    (None, reason). A publisher that answers scripts with a block page is reported as needing the user (add the
+    PDF to Zotero, which this script reads first)."""
+    doi = L.norm_doi(c.get("doi"))
+    if not doi or doi.startswith("10.48550/"):
+        return None, "no journal DOI"
+    urls, notes = L.publisher_pdf_urls(doi)
+    d = Path(out) / "untrusted" / "downloads" / doi.replace("/", "_")
+    d.mkdir(parents=True, exist_ok=True)
+    dest = d / "publisher.pdf"
+    for u in urls:
+        try:
+            _final, _ctype, data = L.publisher_get(u, timeout=120)
+        except Exception as e:  # noqa: BLE001
+            notes.append(f"{urllib.parse.urlparse(u).hostname}: {type(e).__name__}: {str(e)[:100]}")
+            continue
+        tmp = dest.with_suffix(".part")
+        tmp.write_bytes(data)
+        tmp.replace(dest)
+        ok, reason = L.check_pdf(dest)
+        if ok:
+            return dest, None
+        notes.append(f"{urllib.parse.urlparse(u).hostname}: not a PDF ({reason})")
+    if dest.exists():
+        dest.unlink()
+    return None, ("publisher PDF not reachable by script; NEEDS THE USER (add the PDF to Zotero): "
+                  + "; ".join(notes or ["no PDF link found"]))[:400]
 
 
 def arxiv_pdf(c, out):
@@ -172,6 +205,12 @@ def fetch(cands, picks, out, library=L.LIBRARY, index=L.INDEX, dry_run=False, z=
             path, att = zotero_pdf(c, z)
         source = "zotero" if path else None
         zwhy = None if path else att
+        if not path and c.get("doi") and not dry_run:
+            path, why = publisher_pdf(c, out)
+            source = "publisher" if path else None
+            att = None
+            if not path:
+                zwhy = f"{zwhy}; {why}"
         if not path and c.get("arxiv_id") and dry_run:
             r.update(status="would_add", source="arxiv", message=f"{zwhy}; would download arXiv:{c['arxiv_id']}")
             results.append(r)
@@ -197,7 +236,7 @@ def fetch(cands, picks, out, library=L.LIBRARY, index=L.INDEX, dry_run=False, z=
             results.append(r)
             log(f"{pick}: same file already in library as {have}")
             continue
-        doi = c.get("doi") if source == "zotero" else L.arxiv_doi(L.norm_arxiv(c["arxiv_id"]))
+        doi = c.get("doi") if source in ("zotero", "publisher") else L.arxiv_doi(L.norm_arxiv(c["arxiv_id"]))
         if source == "zotero" and not doi and c.get("arxiv_id"):
             doi = L.arxiv_doi(L.norm_arxiv(c["arxiv_id"]))
         if not doi:

@@ -200,6 +200,71 @@ def arxiv_get(url, timeout=60):
         return r.read()
 
 
+# ---- publisher PDFs (added 2026-11-24, user's instruction: get published versions through the Caltech
+# subscription). From the campus network, publishers grant access by IP; off campus, the Caltech route is the
+# OpenAthens redirector, which needs a browser login and is not automated here. One paper at a time, only papers
+# an agent asked for, and a pause between requests to one host: bulk downloading gets an institution blocked.
+
+PUBLISHER_HOSTS = ("doi.org", "dx.doi.org", "journals.aps.org", "link.springer.com", "pubs.acs.org",
+                   "onlinelibrary.wiley.com", "iopscience.iop.org", "www.pnas.org", "epubs.siam.org",
+                   "www.cambridge.org", "www.intlpress.com", "intlpress.com", "www.sciencedirect.com",
+                   "linkinghub.elsevier.com", "pubs.aip.org", "royalsocietypublishing.org", "www.tandfonline.com",
+                   "academic.oup.com", "www.annualreviews.org", "agupubs.onlinelibrary.wiley.com")
+BROWSER_UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 14_4) AppleWebKit/605.1.15 (KHTML, like Gecko) "
+              "Version/17.4 Safari/605.1.15")
+PUBLISHER_GAP_S = 5.0
+_LAST_HOST_REQUEST = {}
+# PDF links by DOI prefix, for publishers whose landing pages give no citation_pdf_url
+PDF_PATTERNS = {"10.1021": "https://pubs.acs.org/doi/pdf/{doi}", "10.1007": "https://link.springer.com/content/pdf/{doi}.pdf",
+                "10.1002": "https://onlinelibrary.wiley.com/doi/pdfdirect/{doi}",
+                "10.1111": "https://onlinelibrary.wiley.com/doi/pdfdirect/{doi}",
+                "10.1029": "https://agupubs.onlinelibrary.wiley.com/doi/pdfdirect/{doi}",
+                "10.1088": "https://iopscience.iop.org/article/{doi}/pdf", "10.1073": "https://www.pnas.org/doi/pdf/{doi}",
+                "10.1137": "https://epubs.siam.org/doi/pdf/{doi}"}
+CITATION_PDF = re.compile(r"""<meta[^>]+name=["']citation_pdf_url["'][^>]+content=["']([^"']+)["']""", re.I)
+CITATION_PDF_REV = re.compile(r"""<meta[^>]+content=["']([^"']+)["'][^>]+name=["']citation_pdf_url["']""", re.I)
+
+
+def publisher_get(url, timeout=60):
+    """(final url, content type, bytes) of one request to an allowed publisher host, paced per host."""
+    host = urllib.parse.urlparse(url).hostname or ""
+    if host not in PUBLISHER_HOSTS:
+        raise ValueError(f"publisher_get talks only to known publisher hosts, not {host}")
+    wait = PUBLISHER_GAP_S - (time.time() - _LAST_HOST_REQUEST.get(host, 0.0))
+    if wait > 0:
+        time.sleep(wait)
+    _LAST_HOST_REQUEST[host] = time.time()
+    req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA, "Accept": "text/html,application/pdf,*/*"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        final = r.geturl()
+        if (urllib.parse.urlparse(final).hostname or "") not in PUBLISHER_HOSTS:
+            raise ValueError(f"redirected to an unlisted host: {urllib.parse.urlparse(final).hostname}")
+        return final, r.headers.get("Content-Type", ""), r.read()
+
+
+def publisher_pdf_urls(doi):
+    """Candidate PDF links for a journal DOI: the landing page's citation_pdf_url (most publishers), then a
+    known pattern for the DOI prefix. Returns (urls, notes)."""
+    urls, notes = [], []
+    try:
+        final, ctype, body = publisher_get("https://doi.org/" + urllib.parse.quote(doi, safe="/"))
+        if body[:5] == b"%PDF-":
+            return [final], notes
+        html = body[:400000].decode("utf-8", "replace")
+        m = CITATION_PDF.search(html) or CITATION_PDF_REV.search(html)
+        if m:
+            urls.append(urllib.parse.urljoin(final, m.group(1).replace("&amp;", "&")))
+        if "journals.aps.org" in final and "/abstract/" in final:
+            urls.append(final.replace("/abstract/", "/pdf/"))
+    except Exception as e:  # noqa: BLE001 - every failure is a note; the pattern may still work
+        notes.append(f"landing page: {type(e).__name__}: {str(e)[:120]}")
+    pat = PDF_PATTERNS.get(doi.split("/")[0])
+    if pat:
+        urls.append(pat.format(doi=doi))
+    seen = set()
+    return [u for u in urls if not (u in seen or seen.add(u))], notes
+
+
 ATOM = {"a": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom"}
 
 

@@ -333,3 +333,25 @@ class UniformOffsetTest(unittest.TestCase):
         claims = [self.claim(p, [p + 1]) for p in (2, 3, 5)] + [self.claim(6, [7], words=5)]
         R.apply_offset(claims, R.uniform_offset(claims))
         self.assertFalse(claims[-1]["quote_check"]["ok"])
+
+
+class TestPublisherRoute(unittest.TestCase):
+    """The publisher-PDF route (2026-11-24), offline: link discovery and the host allowlist."""
+
+    def test_citation_pdf_url_and_pattern(self):
+        import litlib as LL
+        html = b'<html><meta name="citation_pdf_url" content="https://journals.aps.org/pre/pdf/10.1103/X"></html>'
+        orig = LL.publisher_get
+        LL.publisher_get = lambda url, timeout=60: ("https://journals.aps.org/pre/abstract/10.1103/X", "text/html", html)
+        try:
+            urls, notes = LL.publisher_pdf_urls("10.1103/X")
+            self.assertEqual(urls, ["https://journals.aps.org/pre/pdf/10.1103/X"])
+            urls, _ = LL.publisher_pdf_urls("10.1021/acs.x")
+            self.assertEqual(urls[-1], "https://pubs.acs.org/doi/pdf/10.1021/acs.x")
+        finally:
+            LL.publisher_get = orig
+
+    def test_unlisted_host_refused(self):
+        import litlib as LL
+        with self.assertRaises(ValueError):
+            LL.publisher_get("https://example.com/paper.pdf")
