@@ -102,6 +102,35 @@ def page_offsets(claims):
     return dict(sorted(out.items(), key=lambda kv: int(kv[0])))
 
 
+MIN_FOR_OFFSET = 3       # quotes needed before a uniform page offset is accepted
+SHARE_FOR_OFFSET = 0.8   # share of single-page quotes that must agree on it
+
+
+def uniform_offset(claims):
+    """The one nonzero page offset that the reader applied to the whole paper, or 0.
+
+    A publisher's cover page shifts PDF pages by one from the printed page numbers, and the reader sometimes
+    cites the printed number. That is a numbering convention, not a misplaced quote, so a script may correct it:
+    only when at least MIN_FOR_OFFSET quotes are each found verbatim on exactly one page, at least
+    SHARE_FOR_OFFSET of them at the same nonzero offset, and none of them on the page the reader cited."""
+    single = [c for c in claims if len(c["quote_check"]["found_on"]) == 1]
+    if len(single) < MIN_FOR_OFFSET or any(c["quote_check"]["on_cited_page"] for c in single):
+        return 0
+    offs = page_offsets(single)
+    k, n = max(offs.items(), key=lambda kv: kv[1])
+    return int(k) if int(k) != 0 and n >= SHARE_FOR_OFFSET * len(single) else 0
+
+
+def apply_offset(claims, k):
+    """Mark the quotes found verbatim on exactly the cited page + k as passing, with the correction recorded."""
+    for c in claims:
+        q = c["quote_check"]
+        if k and not q["ok"] and q["found_on"] == [c["page_pdf"] + k] and q["words"] >= 8:
+            q.update(ok=True, page_pdf_corrected=c["page_pdf"] + k,
+                     correction=f"uniform page offset {k:+d} for this paper (cover page); verbatim and unique there")
+    return claims
+
+
 def read(pages, qgroup, ledger, paper_id, gi):
     """E1 for one group of up to three questions: (claims, symbols, sections, nothing_relevant, flags)."""
     label = {f"Q{k}": q["id"] for k, q in enumerate(qgroup, 1)}
@@ -159,6 +188,8 @@ def main(argv=None):
                                             "on_cited_page": chk["on_cited_page"], "found_on": chk["found_on"],
                                             "method": "read_check.check_quotes (E3): PDF text layer, cited page "
                                                       "only, >= 8 words"}})
+    offset = uniform_offset(claims)
+    apply_offset(claims, offset)
     eqs = mineru_equations(content)
     copy = content.name
     doc = {"made": datetime.datetime.now().isoformat(timespec="seconds"), "tool": "lit_read.py",
@@ -181,6 +212,7 @@ def main(argv=None):
                "quote_found_on_one_other_page": sum(len(c["quote_check"]["found_on"]) == 1
                                                     and not c["quote_check"]["on_cited_page"] for c in claims),
                "page_offsets": page_offsets(claims),
+               "uniform_offset_applied": offset,
                "reader_calls": len(calls), "usage_total": ac.usage_total(calls)}
     (out / "read_summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps(summary, indent=1))

@@ -94,3 +94,8 @@ runs/**/transcript*.jsonl
 # Literature review: paper text and images never enter git (WORKFLOW.md §8, untrusted/)
 runs/literature-review/**/untrusted/
 runs/literature-review/p1-dev/
+
+# Search index over the paper library: holds paper text (built by library_search.py)
+/index/
+# Untrusted paper text inside model-development runs (claims with verbatim quotes, page images)
+/runs/model-development/**/untrusted/

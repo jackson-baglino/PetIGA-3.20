@@ -1,0 +1,24 @@
+{
+ "paper_id": "bouvet_2022_d195",
+ "doi": "10.1029/2022ms002998",
+ "copy_sha256": "d20e04297567336ef94fc90ad1733c4003ff9164f815ce5c41b3fb6e6c12313e",
+ "pages": 19,
+ "equations": 13,
+ "numbered_equations": 13,
+ "headings": 26,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": null,
+ "seconds": 267.4,
+ "event": {
+  "time": "2026-11-23T17:00:01",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "bouvet_2022_d195",
+  "doi": "10.1029/2022ms002998",
+  "copy_sha256": "d20e04297567336ef94fc90ad1733c4003ff9164f815ce5c41b3fb6e6c12313e",
+  "card_sha256": "e132ed9661b389656bc278420f68473380353541e859e170196e6fd0571fb306",
+  "manifest_sha256": "c6c38ced69244b4209b51e74fc5550136ccd100b1229b02726b17a3da191f280",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}

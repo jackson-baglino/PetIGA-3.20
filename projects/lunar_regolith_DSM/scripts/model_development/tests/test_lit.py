@@ -303,3 +303,33 @@ class LiveTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UniformOffsetTest(unittest.TestCase):
+    """A cover page shifts every quote by one page; a scattered set of misplaced quotes is not corrected."""
+
+    @staticmethod
+    def claim(cited, found, words=12):
+        return {"page_pdf": cited, "quote_check": {"ok": False, "words": words, "on_cited_page": cited in found,
+                                                   "found_on": found}}
+
+    def test_cover_page_offset_is_corrected(self):
+        claims = [self.claim(p, [p + 1]) for p in (2, 3, 5, 7)]
+        k = lit_read.uniform_offset(claims)
+        self.assertEqual(k, 1)
+        lit_read.apply_offset(claims, k)
+        self.assertTrue(all(c["quote_check"]["ok"] for c in claims))
+        self.assertTrue(all("correction" in c["quote_check"] for c in claims))
+
+    def test_mixed_offsets_are_not_corrected(self):
+        claims = [self.claim(2, [3]), self.claim(4, [6]), self.claim(5, [9]), self.claim(8, [7])]
+        self.assertEqual(lit_read.uniform_offset(claims), 0)
+
+    def test_any_quote_on_its_cited_page_blocks_the_correction(self):
+        claims = [self.claim(p, [p + 1]) for p in (2, 3, 5, 7)] + [self.claim(9, [9])]
+        self.assertEqual(lit_read.uniform_offset(claims), 0)
+
+    def test_short_quote_stays_failed(self):
+        claims = [self.claim(p, [p + 1]) for p in (2, 3, 5)] + [self.claim(6, [7], words=5)]
+        lit_read.apply_offset(claims, lit_read.uniform_offset(claims))
+        self.assertFalse(claims[-1]["quote_check"]["ok"])
