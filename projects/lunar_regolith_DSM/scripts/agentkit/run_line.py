@@ -138,6 +138,24 @@ def state_of(ledger, goal):
     return st
 
 
+FETCHED_OK = ("added", "already_in_library")
+
+
+def fetched_papers(state):
+    """{paper_id: title} for the papers that passing fetch steps of THIS run brought into the library. Only these
+    may be read: every paper, including any the user held back, has to be found by searching in the run."""
+    out = {}
+    for e in state["steps"]:
+        if e["kind"] == "fetch" and e["verdict"] == "PASS" and "fetch.json" in (e.get("outputs") or {}):
+            try:
+                for p in json.loads(Path(e["outputs"]["fetch.json"]).read_text()).get("papers", []):
+                    if p.get("status") in FETCHED_OK and p.get("paper_id"):
+                        out[p["paper_id"]] = (p.get("title") or "")[:160]
+            except (OSError, ValueError):
+                continue
+    return out
+
+
 def signature(step_end):
     """What 'the same failure' means: the same grader or test and the same failed check names, numbers ignored."""
     checks = sorted(c.get("check", "?") for c in step_end.get("checks", []) if not c.get("pass"))
@@ -164,6 +182,9 @@ def summary_for_foreman(state, goal, ledger):
             "milestones": [f"{i + 1}. {m['name']}" for i, m in enumerate(goal["milestones"])],
             "acceptance_tests": {t: state["tests"].get(t, "not run") for t in goal["tests"]["ids"]},
             "budget_left": left, "last_steps": last, "passed_steps": passed[-40:],
+            "papers_fetched_in_this_run": fetched_papers(state),
+            "papers_read": sorted({e.get("paper_id_read") for e in state["steps"]
+                                   if e["kind"] == "read" and e["verdict"] == "PASS"} - {None}),
             "step_kinds": goal["step_kinds"]}
 
 
@@ -322,6 +343,9 @@ def validate_decision(d, goal, state):
     need = [f for f in spec.get("needs", []) if not s.get(f)]
     if need:
         return [f"kind {s['kind']} needs {need}"]
+    if s["kind"] == "read" and s.get("paper_id") not in fetched_papers(state):
+        return [f"paper {s.get('paper_id')!r} was not fetched in this run; fetch it first (papers fetched: "
+                f"{sorted(fetched_papers(state))})"]
     if s.get("test_id") and s["test_id"] not in goal["tests"]["ids"] + [goal["tests"].get("demo")]:
         return [f"test {s['test_id']!r} is not in the locked list"]
     return []
@@ -363,9 +387,13 @@ def execute(step, sid, sdir, goal, state, rdir, fake=None):
         if r.get("raise") == "usage_limit":
             raise Stop("usage_limit", "fake usage limit")
         out = sdir / f"{kind}.json"
-        out.write_text(json.dumps({"fake": True}) + "\n")
+        body = {"fake": True}
+        if kind == "fetch":
+            body["papers"] = [{"pick": pid, "status": "added", "paper_id": pid, "title": f"fake {pid}"}
+                              for pid in fake.get("fetch_papers", [f"p{i}" for i in range(10)])]
+        out.write_text(json.dumps(body) + "\n")
         return {"verdict": r.get("verdict", "PASS"), "message": r.get("message", ""), "checks": r.get("checks", []),
-                "outputs": {spec.get("output", kind): str(out)}, "counts": r.get("counts", {}),
+                "outputs": {next(iter(spec.get("outputs") or {kind: 0})): str(out)}, "counts": r.get("counts", {}),
                 "agent_calls": 1 if spec["by"] == "agent" else 0}
     inputs = {}
     for i in step.get("inputs", []):
@@ -453,6 +481,15 @@ def grade_script_step(kind, spec, code, text, outputs, sdir):
                 checks.append({"check": "verdict", "pass": ok, "details": str(summ.get("details", ""))[:400]})
         except (OSError, ValueError) as e:
             checks.append({"check": "summary", "pass": False, "details": f"unreadable: {e}"})
+    if kind == "fetch" and "fetch.json" in outputs:
+        try:
+            papers = json.loads(Path(outputs["fetch.json"]).read_text()).get("papers", [])
+            usable = [p for p in papers if p.get("status") in FETCHED_OK and p.get("paper_id")]
+            counts["papers"] = len(usable)
+            checks.append({"check": "papers fetched", "pass": bool(usable),
+                           "details": ", ".join(f"{p.get('pick')}: {p.get('status')}" for p in papers)[:400]})
+        except (OSError, ValueError) as e:
+            checks.append({"check": "fetch.json", "pass": False, "details": str(e)})
     ok = all(c["pass"] for c in checks)
     tail = " ".join(text.strip().splitlines()[-3:])[:400]
     msg = "; ".join(f"{c['check']}: {'pass' if c['pass'] else 'FAIL'} ({c['details']})" for c in checks)
@@ -565,7 +602,7 @@ def loop(rdir, goal, ledger, fake=None):
                  "counts": {}, "agent_calls": 1, "error": e.why}
         end = ledger.add("step_end", step_id=sid, milestone_id=m["id"], kind=step["kind"],
                          objective=step["objective"], objective_key=objective_key(step),
-                         test_id=step.get("test_id", ""), **r)
+                         test_id=step.get("test_id", ""), paper_id_read=step.get("paper_id"), **r)
         state = state_of(ledger, goal)
         after_step(state, goal, end)
         if step["kind"] in ("model",) and r["verdict"] == "PASS":
@@ -607,6 +644,14 @@ def report(rdir, goal, ledger, stop=None):
     rej = ledger.of("rejected")
     if rej:
         lines += ["", "## Decisions the runner rejected", ""] + [f"- {r['reasons']}" for r in rej]
+    held = goal.get("held_back") or []
+    if held:
+        fetched = fetched_papers(st)
+        lines += ["", "## Papers held back from the starting library (the run had to find them)", ""]
+        for h in held:
+            hit = sorted(pid for pid in fetched if pid.startswith(h["paper_id_prefix"]))
+            lines.append(f"- {h['label']}: {'found and fetched as ' + ', '.join(hit) if hit else 'not fetched'}"
+                         " (matched by paper id prefix)")
     lines += ["", "## Not checked by any script", "",
               "- Whether the chosen model type is the best one (the scores are the mathematician's judgment).",
               "- Whether a quoted claim supports the use made of it (the quote is checked, the paraphrase is not).",

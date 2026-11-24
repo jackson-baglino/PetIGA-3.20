@@ -83,12 +83,19 @@ class Runner(unittest.TestCase):
         self.assertEqual(led.of("stop")[-1]["kind"], "stuck")
         self.assertEqual(led.of("step_end"), [])
 
+    def test_read_of_a_paper_not_fetched_in_this_run_is_refused(self):
+        foreman = [go(read(1))] + [{"action": "stuck", "reason": "x", "question": "q"}]
+        _, _, led = self.run_with(foreman)
+        self.assertEqual(len(led.of("rejected")), 1)
+        self.assertIn("was not fetched in this run", led.of("rejected")[0]["reasons"][0])
+        self.assertEqual(led.of("step_end"), [])
+
     def test_same_failure_twice_stops(self):
         fail = {"verdict": "FAIL", "checks": [{"check": "quote_ok", "pass": False}], "message": "no quotes"}
-        foreman = [go(read(1))] * 3
+        foreman = [go(SEARCH), go(FETCH)] + [go(read(1))] * 3
         _, _, led = self.run_with(foreman, steps={"read": fail})
         self.assertEqual(led.of("stop")[-1]["kind"], "repeat")
-        self.assertEqual(len(led.of("step_end")), 2)
+        self.assertEqual(len(led.of("step_end")), 4)
 
     def test_usage_limit_stops_and_resume_continues(self):
         foreman = HAPPY
