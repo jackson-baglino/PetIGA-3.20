@@ -1,0 +1,6 @@
+{
+  "comment": "Grain material for the first full run: the user's choice, 2026-11-23 (basalt / regolith simulant). Typical handbook values, NOT verified against a source; replace with measured or cited values when available.",
+  "k_g": {"value": 1.7, "source": "user choice 2026-11-23: basalt, typical handbook value (unverified)"},
+  "rho_g": {"value": 2900, "source": "user choice 2026-11-23: basalt, typical handbook value (unverified)"},
+  "C_g": {"value": 2436000, "source": "user choice 2026-11-23: basalt, rho_g * c_g = 2900 * 840 (c_g a typical handbook value, unverified)"}
+}
