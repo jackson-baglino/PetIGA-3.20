@@ -122,6 +122,7 @@
     "tests_json": "studies/full_run/tests/tests.json",
     "ids": [
       "W1",
+      "E1",
       "GT1_R5",
       "GT1_R10",
       "F1",
@@ -234,7 +235,7 @@
       ],
       "extra_inputs": {
         "model_format.schema.json": "../../.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/model.schema.json",
-        "model_example.json": "../../.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/models/heat_psi.json"
+        "model_example.json": "../../.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/models/calibration/calib_heat_psi.json"
       }
     },
     "codegen": {

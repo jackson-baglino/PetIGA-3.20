@@ -46,6 +46,12 @@ def main(argv):
         model = json.loads(mfile.read_text())
     except (OSError, ValueError) as e:
         return common.emit("model", False, f"model.json unreadable: {e}")
+    names = [f.get("name") for f in model.get("fields", [])]
+    checks.append({"check": "fields include T and rho_v (the tests fix them by name)",
+                   "pass": "T" in names and "rho_v" in names, "details": names})
+    bad = unsourced_numbers(model, ws / "inputs" / "parameters.json")
+    checks.append({"check": "every physical number is a value from parameters.json", "pass": not bad,
+                   "details": bad[:12] or "ok"})
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         m = dict(model, name="graded")
@@ -100,6 +106,41 @@ def main(argv):
                    "details": f"{n_ok} of {n} steps; {rows}"[:1200]})
     return common.emit("model", all(c["pass"] for c in checks), {"fields": [f.get("name") for f in model.get(
         "fields", [])]}, checks)
+
+
+NUM = __import__("re").compile(r"(?<![A-Za-z_0-9.])(\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+(?:[eE][-+]?\d+)?)")
+
+
+def simple(v):
+    """An integer or a simple fraction up to 12 in size (1/2, 1/3, 3/4, 5/6, ...): structure, not physics."""
+    return abs(v) <= 12 and abs(v * 12 - round(v * 12)) < 1e-9
+
+
+def unsourced_numbers(model, params_file):
+    """Numbers in equations, functions and params that are neither simple nor a value of parameters.json (within
+    1e-6). Every physical number must come from the parameter file, so that no agent can tune a constant to pass
+    a test (blind review, 2026-11-23)."""
+    try:
+        known = [float(p["value"]) for p in json.loads(Path(params_file).read_text())["parameters"].values()
+                 if isinstance(p.get("value"), (int, float))]
+    except (OSError, ValueError, KeyError):
+        known = []
+
+    def ok(v):
+        return simple(v) or any(abs(v - k) <= 1e-6 * max(abs(k), 1e-300) for k in known)
+    bad = []
+    texts = [("functions." + f.get("name", "?"), f.get("expr", "")) for f in model.get("functions", [])]
+    for fld, eq in (model.get("equations") or {}).items():
+        for part, val in (eq or {}).items():
+            texts.append((f"equations.{fld}.{part}", json.dumps(val) if not isinstance(val, str) else val))
+    for where, text in texts:
+        for tok in NUM.findall(str(text)):
+            if not ok(float(tok)):
+                bad.append(f"{where}: {tok}")
+    for p in model.get("params", []):
+        if "value" in p and isinstance(p["value"], (int, float)) and not ok(float(p["value"])):
+            bad.append(f"params.{p.get('name')}: {p['value']}")
+    return bad
 
 
 def eval_num(v, par):

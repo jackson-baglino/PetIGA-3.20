@@ -33,18 +33,23 @@ from code_step import DEFAULT_CHECKOUT, DEFAULT_TESTS, ROOT  # noqa: E402
 
 PLAN = [
     {"label": "A1", "model": "A1.json", "edit": None,
-     "tests": ["JAC", "W1", "GT1_R5", "GT1_R10", "F1", "DEMO_bridge"], "expect": "pass"},
+     "tests": ["JAC", "W1", "E1", "GT1_R5", "GT1_R10", "F1", "DEMO_bridge"], "expect": "pass"},
     {"label": "A1_exchange_sign", "model": "A1.json",
      "edit": ["equations.rho_v.F0", "(xi_v*rho_ice - rho_v)*phi_t", "-(xi_v*rho_ice - rho_v)*phi_t"],
-     "tests": ["W1"], "expect": "fail"},
+     "tests": ["W1", "E1"], "expect": "fail"},
     {"label": "A1_exchange_double", "model": "A1.json",
      "edit": ["equations.rho_v.F0", "(xi_v*rho_ice - rho_v)*phi_t", "2*(xi_v*rho_ice - rho_v)*phi_t"],
      "tests": ["W1"], "expect": "fail"},
+    {"label": "A1_latent_double", "model": "A1.json",
+     "edit": ["equations.T.F0", "xi_T*rho_ice*lat_sub*phi_t", "2*xi_T*rho_ice*lat_sub*phi_t"],
+     "tests": ["E1"], "expect": "fail"},
     {"label": "A1_coupling_half", "model": "A1.json",
      "edit": ["equations.phi.F0", "(alph_sub/rho_ice)", "(alph_sub/(2*rho_ice))"],
      "tests": ["GT1_R5", "GT1_R10"], "expect": "fail"},
     {"label": "A1_diffusivity_half", "model": "A1.json",
      "edit": ["equations.rho_v.F1", "xi_v*D_v*phi_aef", "xi_v*(D_v/2)*phi_aef"], "tests": ["F1"], "expect": "fail"},
+    {"label": "A1_relaxation_double", "model": "A1.json",
+     "edit": ["equations.phi.F0", "phi_t + ", "2*phi_t + "], "tests": ["F1"], "expect": "fail"},
     {"label": "heat_psi", "model": "calibration/calib_heat_psi.json", "edit": None,
      "tests": ["K1_series", "K1_par_w05", "K1_par_w025"], "expect": "pass"},
     {"label": "heat_no_psi", "model": "calibration/calib_heat_psi.json",
@@ -128,7 +133,15 @@ def main(argv=None):
                 res = json.loads(Path(json.loads(p.stdout.strip().splitlines()[-1])["result"]).read_text())
             except (ValueError, IndexError, KeyError, OSError) as e:
                 res = {"pass": False, "error": f"no result: {e}: {p.stderr.strip()[-300:]}"}
-            outcome = "pass" if res.get("pass") else "fail"
+            chk = res.get("check") or {}
+            # A setup crash, a run that never produced a check, or a check that crashed is an error, never a catch
+            # (blind review, 2026-11-23: the first pass counted setup crashes as caught planted errors).
+            if res.get("pass"):
+                outcome = "pass"
+            elif res.get("error") or not chk or chk.get("error") or res.get("timed_out"):
+                outcome = "error"
+            else:
+                outcome = "fail"
             matched = outcome == entry["expect"]
             rows.append({"label": entry["label"], "edit": entry["edit"], "test": t, "expect": entry["expect"],
                          "outcome": outcome, "matched": matched, "check": res.get("check"),

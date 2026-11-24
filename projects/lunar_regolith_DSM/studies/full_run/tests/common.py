@@ -19,6 +19,7 @@ import glob
 import importlib.util
 import json
 import os
+import sys
 import re
 
 import numpy as np
@@ -251,8 +252,26 @@ def emit(out):
     return 0 if out["pass"] else 1
 
 
+def incomplete(run):
+    """A reason when the run stopped before its -t_final (a truncated run is not graded), else None.
+    Added 2026-11-23 by the main session after the blind review of the tests."""
+    try:
+        t_final = float(run_opts(run).get("-t_final"))
+        ev = Evo(run)
+        t_end = float(ev.data[-1, ev.time_col()])
+    except Exception as e:                          # noqa: BLE001
+        return f"cannot tell whether the run finished: {type(e).__name__}: {e}"
+    return None if t_end >= 0.999 * t_final else f"run stopped at t = {t_end:.6g} s before t_final = {t_final:.6g} s"
+
+
 def run_check(fn, argv=None):
-    """Run a check main; any exception (missing file, missing column) is a FAIL that carries its message."""
+    """Run a check main; any exception (missing file, missing column) is a FAIL that carries its message.
+    A run that stopped before its t_final is a FAIL too."""
+    args = list(argv if argv is not None else sys.argv[1:])
+    if "--run-folder" in args:
+        why = incomplete(args[args.index("--run-folder") + 1])
+        if why:
+            return emit({"pass": False, "error": why})
     try:
         return fn(argv)
     except Exception as e:                          # noqa: BLE001

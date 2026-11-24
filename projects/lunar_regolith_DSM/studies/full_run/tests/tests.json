@@ -2,9 +2,9 @@
  "tests": [
   {
    "id": "JAC",
-   "claim": "The generated Jacobian of the candidate model matches central finite differences in U, U_t and both (worst relative difference below 1e-6) on a random state.",
+   "claim": "The generated Jacobian of the candidate model matches central finite differences in U, U_t and both (worst relative difference below 1e-6) on a random state. A grain field (two disks) is read, so the terms in psi and grad psi are differentiated too.",
    "runner": "solver",
-   "geometry": "sinterpair_2D_L120um_eps0.86um",
+   "geometry": "fr_JAC_sinterpair",
    "experiment": "dtlad60_T-20_sealed_ac1e-3_dt2tau",
    "flags": [
     "-residual_model",
@@ -12,7 +12,9 @@
     "-generated_model",
     "candidate",
     "-test_generated",
-    "1"
+    "1",
+    "-psi_file",
+    "studies/full_run/data/JAC/psi.dat"
    ],
    "ranks": 1,
    "wall_minutes": 10,
@@ -21,7 +23,9 @@
     "--jacobian-tol",
     "1e-6"
    ],
-   "author": "main session (not the tester): needs no physics; checks code against equations"
+   "author": "main session (not the tester): needs no physics; checks code against equations",
+   "setup": "setup_JAC.py",
+   "setup_args": []
   },
   {
    "id": "W1",
@@ -56,6 +60,48 @@
     "--tol",
     "0.02",
     "--sat-tol",
+    "0.05"
+   ]
+  },
+  {
+   "id": "E1",
+   "claim": "Energy is conserved through phase change: in the W1 box without the grain (psi = 1), the change of sensible heat plus latent heat of the water that changed phase is zero to 5 % of the latent part, while water is conserved as in W1. Added 2026-11-23 by the main session after the blind review: no other test gates latent heat.",
+   "runner": "solver",
+   "geometry": "fr_W1_box20um_N80",
+   "experiment": "fr_W1_closed_20s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "candidate",
+    "-xi_T",
+    "1",
+    "-xi_v",
+    "1",
+    "-psi_file",
+    "studies/full_run/data/E1/psi.dat",
+    "-initial_cond",
+    "studies/full_run/data/E1/state.dat",
+    "-t_start",
+    "0",
+    "-dt_start",
+    "1e-6"
+   ],
+   "ranks": 1,
+   "wall_minutes": 20,
+   "setup": "setup_W1.py",
+   "setup_args": [
+    "--no-grain",
+    "--id",
+    "E1"
+   ],
+   "check": "check_W1.py",
+   "check_args": [
+    "--tol",
+    "0.02",
+    "--sat-tol",
+    "0.05",
+    "--energy-tol",
     "0.05"
    ]
   },
@@ -99,7 +145,7 @@
     "--radius",
     "5e-6",
     "--tol",
-    "0.15",
+    "0.08",
     "--settle-tol",
     "0.1"
    ]
@@ -144,14 +190,14 @@
     "--radius",
     "1e-5",
     "--tol",
-    "0.15",
+    "0.08",
     "--settle-tol",
     "0.1"
    ]
   },
   {
    "id": "F1",
-   "claim": "A flat ice front grows into vapor held at 1.01 rho_vs a distance l away at v = (rho_inf - rho_vs)/(rho_i (beta' + l/D)) to 5 % in every time window, and the measured resistance grows with l at slope 1/D to 30 %.",
+   "claim": "A flat ice front grows into vapor held at 1.01 rho_vs a distance l away at v = (rho_inf - rho_vs)/(rho_i (beta' + l/D)) to 5 % in every time window, and the measured resistance grows with l at slope 1/D to 30 %. Run at supersaturation 1e-3 (relocked 2026-11-23): at 1e-2 the reference phase-field front moved 3 interface widths per relaxation time and its speed was 40 % below the sharp-interface value, while at 1e-3 and 1e-4 it is within 3 % and 1 % (calibration 20261123-221606).",
    "runner": "solver",
    "geometry": "fr_F1_1D_L140um_N700",
    "experiment": "fr_F1_front_6e4s",
@@ -173,16 +219,19 @@
     "-dt_start",
     "1e-4",
     "-gen_dirichlet",
-    "rho_v:x1=8.5717213e-04,T:x0=-20,T:x1=-20"
+    "rho_v:x1=8.4953396240e-04,T:x0=-20,T:x1=-20"
    ],
    "ranks": 1,
    "wall_minutes": 20,
    "setup": "setup_F1.py",
-   "setup_args": [],
+   "setup_args": [
+    "--sigma",
+    "0.001"
+   ],
    "check": "check_F1.py",
    "check_args": [
     "--rho-inf",
-    "8.5717213e-04",
+    "8.4953396240e-04",
     "--tol",
     "0.05",
     "--slope-tol",

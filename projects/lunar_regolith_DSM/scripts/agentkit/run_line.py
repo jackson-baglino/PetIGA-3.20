@@ -420,6 +420,12 @@ def execute(step, sid, sdir, goal, state, rdir, fake=None):
                     "outputs": {}, "counts": {}, "agent_calls": 0}
         outputs = {n: str(sdir / f) for n, f in spec.get("outputs", {}).items() if (sdir / f).exists()}
         grade = grade_script_step(kind, spec, code, text, outputs, sdir)
+        if kind in ("test", "demo") and grade["verdict"] != "PASS":
+            # The agents never see a test's measured or expected numbers (they would be an answer key to tune
+            # constants against; blind review 2026-11-23): only which test failed and what it claims.
+            grade["message"] = (f"locked test {step.get('test_id')} FAILED. It checks: "
+                                f"{test_claim(goal, step.get('test_id'))} The measured and expected numbers are in the "
+                                "run record and are not shown to agents.")
         return {**grade, "outputs": outputs if grade["verdict"] == "PASS" else outputs, "agent_calls":
                 spec.get("agent_calls_per_step", 0), "seconds": secs}
     # an agent step: the mathematician through the launcher, with a work order filled from the template
@@ -465,6 +471,14 @@ def execute(step, sid, sdir, goal, state, rdir, fake=None):
                                                               .get("questions", [])),
             "checks": checks, "outputs": outputs, "counts": {}, "agent_calls": 1,
             "run": agentlib.rel(run_dir)}
+
+
+def test_claim(goal, test_id):
+    try:
+        tests = json.loads((ROOT / goal["tests"]["tests_json"]).read_text())["tests"]
+        return next(t.get("claim", "") for t in tests if t["id"] == test_id)
+    except (OSError, ValueError, StopIteration, KeyError):
+        return "(claim not found)"
 
 
 def grade_script_step(kind, spec, code, text, outputs, sdir):

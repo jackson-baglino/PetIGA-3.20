@@ -83,14 +83,18 @@ The code is generated from `model.json` by a script. No agent writes C.
   first order in time and second order in space. Expressions are SymPy text, using only declared names,
   numbers, `+ - * / **`, parentheses and the declared functions. Names may not begin with an underscore.
 - **Names and normalization the tests rely on:**
-  - if temperature is an unknown field, name it `T` (degrees C, as in the solver);
-  - if vapor density is an unknown field, name it `rho_v` (kg m$^{-3}$);
+  - the unknowns must include the temperature, named `T` (degrees C, as in the solver), and the vapor
+    density, named `rho_v` (kg m$^{-3}$); other unknowns are free;
   - write the energy equation per unit volume (J m$^{-3}$ s$^{-1}$), so that its $F_1$ is the heat flux
     (W m$^{-2}$);
   - write the water equation per unit volume (kg m$^{-3}$ s$^{-1}$), so that its $F_1$ is the vapor mass flux
     (kg m$^{-2}$ s$^{-1}$).
 
-  (Added 2026-11-23 for the locked tests, which fix boundary values by field name and read these fluxes.)
+  - every physical number in the model is a value from `parameters.json` (directly, or through a parameter
+    whose value is one); only integers and simple fractions may appear bare.
+
+  (Added 2026-11-23 for the locked tests, which fix boundary values by field name and read these fluxes, and so
+  that no constant can be tuned to pass a test.)
 - **Contract translation:**
   - for each contract quantity, an expression in the model's fields;
   - for each field, an expression from the contract quantities and $\psi$.
@@ -134,12 +138,14 @@ The initial state is written by a script from the contract quantities.
 
 Locked acceptance tests exist, and the agents do not see them:
 - water conservation;
+- energy conservation through phase change;
 - Gibbs–Thomson along a curved ice surface;
 - the speed of a flat front;
 - conduction and vapor diffusion through layers of grain and pore;
 - the Jacobian.
 
-The foreman sees each test's pass or fail and its message.
+The foreman sees whether each test passed and what it checks, but not its measured or expected numbers: the
+tests are a check on the model, not a target to fit.
 
 ## 10. Milestones (enforced order) and budgets
 

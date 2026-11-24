@@ -20,11 +20,13 @@ from common import PAR, Setup, rho_vs, tanh_step  # noqa: E402
 def main(argv=None):
     ap = Setup.parser(__doc__)
     ap.add_argument("--rho-v-frac", type=float, default=0.2, help="initial rho_v / rho_vs")
+    ap.add_argument("--no-grain", action="store_true", help="psi = 1 everywhere (the energy test E1)")
+    ap.add_argument("--id", default="W1", help="test id: the data folder (added 2026-11-23 by the main session)")
     a = ap.parse_args(argv)
-    s = Setup("W1", "fr_W1_box20um_N80", a)
+    s = Setup(a.id, "fr_W1_box20um_N80", a)
     um = 1e-6
     rg = np.hypot(s.X - 10 * um, s.Y - 10 * um)
-    psi = 1.0 - tanh_step(rg, 5 * um, 0.5 * um)
+    psi = np.ones_like(rg) if a.no_grain else 1.0 - tanh_step(rg, 5 * um, 0.5 * um)
     ri = np.hypot(s.X - 5.5 * um, s.Y - 10 * um)
     ice = psi * tanh_step(ri, 3 * um, PAR["eps"])
     s.write_psi(psi)

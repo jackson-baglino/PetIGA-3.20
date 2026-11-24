@@ -63,6 +63,27 @@
    "value": 101325.0,
    "source": "src/material_properties.c (Patm = 101325.0)"
   },
+  "k_B": {
+   "symbol": "k_B",
+   "meaning": "Boltzmann constant",
+   "units": "J K^-1",
+   "value": 1.380649e-23,
+   "source": "include/NASA_types.h (K_BOLTZ    1.380649e-23)"
+  },
+  "m_w": {
+   "symbol": "m_w",
+   "meaning": "mass of one water molecule",
+   "units": "kg",
+   "value": 2.9915e-26,
+   "source": "include/NASA_types.h (M_H2O_KG   2.9915e-26)"
+  },
+  "R_v": {
+   "symbol": "R_v",
+   "meaning": "specific gas constant of water vapor, k_B/m_w",
+   "units": "J kg^-1 K^-1",
+   "value": 461.5239846230988,
+   "source": "computed: k_B/m_w from include/NASA_types.h"
+  },
   "L_sub": {
    "symbol": "L",
    "meaning": "latent heat of sublimation",

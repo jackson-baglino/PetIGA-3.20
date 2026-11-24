@@ -34,6 +34,8 @@ def main(argv=None):
     ap = check_parser(__doc__)
     ap.add_argument("--tol", type=float, default=0.02)
     ap.add_argument("--sat-tol", type=float, default=0.05)
+    ap.add_argument("--energy-tol", type=float, default=None,
+                    help="gate |energy_balance| <= this (test E1; added 2026-11-23 by the main session)")
     ap.add_argument("--rho-i", type=float, default=PAR["rho_i"])
     a = ap.parse_args(argv)
     run = a.run_folder
@@ -93,6 +95,10 @@ def main(argv=None):
         out["energy_error"] = f"{type(e).__name__}: {e}"
 
     ok = abs(ratio) <= a.tol and abs(u_end) <= a.sat_tol and dV > 0
+    if a.energy_tol is not None:
+        eb = out.get("energy_balance")
+        out["energy_tol"] = a.energy_tol
+        ok = ok and eb is not None and abs(eb) <= a.energy_tol
     out.update(source=src, dW_over_dV=ratio, tol=a.tol, u_start=u_start, u_end=u_end, sat_tol=a.sat_tol,
                dV_expected_from_saturation=dV_expected, dV_over_expected=dV / dV_expected if dV_expected else None,
                **{"pass": ok})

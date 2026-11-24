@@ -1,0 +1,94 @@
+{
+ "tests": [
+  {
+   "id": "F1_s0.001",
+   "claim": "A flat ice front grows into vapor held at 1.01 rho_vs a distance l away at v = (rho_inf - rho_vs)/(rho_i (beta' + l/D)) to 5 % in every time window, and the measured resistance grows with l at slope 1/D to 30 %.",
+   "runner": "solver",
+   "geometry": "fr_F1_1D_L140um_N700",
+   "experiment": "fr_F1_front_6e4s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "candidate",
+    "-xi_T",
+    "1",
+    "-xi_v",
+    "1",
+    "-psi_file",
+    "studies/full_run/data/F1/psi.dat",
+    "-initial_cond",
+    "studies/full_run/data/F1/state.dat",
+    "-t_start",
+    "0",
+    "-dt_start",
+    "1e-4",
+    "-gen_dirichlet",
+    "rho_v:x1=8.4953396240e-04,T:x0=-20,T:x1=-20"
+   ],
+   "ranks": 1,
+   "wall_minutes": 20,
+   "setup": "setup_F1.py",
+   "setup_args": [
+    "--sigma",
+    "0.001"
+   ],
+   "check": "check_F1.py",
+   "check_args": [
+    "--rho-inf",
+    "8.4953396240e-04",
+    "--tol",
+    "0.05",
+    "--slope-tol",
+    "0.3",
+    "--t-skip",
+    "1.2e4"
+   ]
+  },
+  {
+   "id": "F1_s0.0001",
+   "claim": "A flat ice front grows into vapor held at 1.01 rho_vs a distance l away at v = (rho_inf - rho_vs)/(rho_i (beta' + l/D)) to 5 % in every time window, and the measured resistance grows with l at slope 1/D to 30 %.",
+   "runner": "solver",
+   "geometry": "fr_F1_1D_L140um_N700",
+   "experiment": "fr_F1_front_6e4s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "candidate",
+    "-xi_T",
+    "1",
+    "-xi_v",
+    "1",
+    "-psi_file",
+    "studies/full_run/data/F1/psi.dat",
+    "-initial_cond",
+    "studies/full_run/data/F1/state.dat",
+    "-t_start",
+    "0",
+    "-dt_start",
+    "1e-4",
+    "-gen_dirichlet",
+    "rho_v:x1=8.4877014565e-04,T:x0=-20,T:x1=-20"
+   ],
+   "ranks": 1,
+   "wall_minutes": 20,
+   "setup": "setup_F1.py",
+   "setup_args": [
+    "--sigma",
+    "0.0001"
+   ],
+   "check": "check_F1.py",
+   "check_args": [
+    "--rho-inf",
+    "8.4877014565e-04",
+    "--tol",
+    "0.05",
+    "--slope-tol",
+    "0.3",
+    "--t-skip",
+    "1.2e4"
+   ]
+  }
+ ]
+}

@@ -79,6 +79,12 @@ def main(argv=None):
     P["rho_a"] = const("rho_air_kg_per_m3", "rho_a", "density of air", "kg m^-3")
     P["gamma"] = const("gamma_iv_j_per_m2", "gamma", "ice-vapor surface energy", "J m^-2")
     P["p_atm"] = const("p_atm_pa", "p_atm", "air pressure in the pores", "Pa")
+    P["k_B"] = {"symbol": "k_B", "meaning": "Boltzmann constant", "units": "J K^-1", "value": C.k_b_d0_j_per_k,
+                "source": LINKS.get("k_b_d0_j_per_k", MIRROR)}
+    P["m_w"] = {"symbol": "m_w", "meaning": "mass of one water molecule", "units": "kg", "value": C.m_h2o_d0_kg,
+                "source": LINKS.get("m_h2o_d0_kg", MIRROR)}
+    P["R_v"] = {"symbol": "R_v", "meaning": "specific gas constant of water vapor, k_B/m_w", "units": "J kg^-1 K^-1",
+                "value": C.k_b_d0_j_per_k / C.m_h2o_d0_kg, "source": "computed: k_B/m_w from include/NASA_types.h"}
     P["L_sub"] = {"symbol": "L", "meaning": "latent heat of sublimation", "units": "J kg^-1", "value": 2.83e6,
                   "source": "src/lunar_main.c (lat_sub = 2.83e6)"}
     comp = "computed by preprocess/mesh_params/physics.py at the stated temperature"
