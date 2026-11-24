@@ -146,6 +146,76 @@ class Runner(unittest.TestCase):
         path.write_text("\n".join(lines) + "\n")
         self.assertTrue(RL.Ledger(path).verify())
 
+    # ---- questions (added 2026-11-24: the first run's mathematician asked the right question and nobody read it)
+    PRE_DERIVE = HAPPY[:13]                 # search .. choose, advance; S012 is the derive step below
+    DERIVE = {"kind": "derive", "objective": "phi equation", "inputs": ["S011"]}
+    ASKS = {"read": {"counts": {"quote_ok": 3}}, "S012": {"questions": ["Which convention does tau follow?"]}}
+
+    def test_open_question_blocks_advance_until_a_step_closes_it(self):
+        foreman = self.PRE_DERIVE + [go(self.DERIVE), advance(),
+                                     go(dict(self.DERIVE, objective="derive tau", closes=["S012.Q1"])), advance(),
+                                     go({"kind": "model", "objective": "write model.json", "inputs": ["S012"]}),
+                                     advance()]
+        _, rdir, led = self.run_with(foreman, steps=self.ASKS)
+        self.assertIn("open questions", led.of("rejected")[0]["reasons"][0])
+        self.assertEqual(led.of("stop")[-1]["kind"], "success")
+        self.assertIn("settled by step S013", (rdir / "REPORT.md").read_text())
+
+    def test_model_step_refused_while_a_question_is_open(self):
+        foreman = self.PRE_DERIVE + [go(self.DERIVE), advance(), {"action": "stuck", "reason": "x", "question": "q"}]
+        g = json.loads(self.goal_file.read_text())
+        _, _, led = self.run_with(foreman, steps=self.ASKS)
+        st = RL.state_of(led, g)
+        errs = RL.validate_decision(go({"kind": "model", "objective": "m", "inputs": ["S012"]}), g,
+                                    dict(st, milestone=3))
+        self.assertIn("every question closed", errs[0])
+
+    def test_answer_needs_a_brief_section_and_closes(self):
+        bad = {"action": "answer", "reason": "r", "answers": [{"id": "S012.Q1", "answer": "the code's form"}]}
+        good = {"action": "answer", "reason": "r", "answers": [{"id": "S012.Q1", "answer": "derive your own",
+                                                                 "brief_section": "4"}]}
+        foreman = self.PRE_DERIVE + [go(self.DERIVE), bad, good, advance(),
+                                     go({"kind": "model", "objective": "write", "inputs": ["S012"]}), advance()]
+        _, _, led = self.run_with(foreman, steps=self.ASKS)
+        self.assertIn("brief_section", led.of("rejected")[0]["reasons"][0])
+        self.assertEqual(led.of("question_closed")[0]["how"], "answer")
+        self.assertEqual(led.of("stop")[-1]["kind"], "success")
+
+    def test_ask_user_stops_and_resume_with_answer_continues(self):
+        ask = {"action": "ask_user", "reason": "outside the brief", "question_ids": ["S012.Q1"]}
+        foreman = self.PRE_DERIVE + [go(self.DERIVE), ask, advance(),
+                                     go({"kind": "model", "objective": "write", "inputs": ["S012"]}), advance()]
+        rc, rdir, led = self.run_with(foreman, steps=self.ASKS)
+        self.assertEqual(led.of("stop")[-1]["kind"], "needs_user")
+        self.assertNotEqual(rc, 0)
+        scen = self.dir / "scenario.json"
+        with self.assertRaises(SystemExit):           # an answer to a question that is not open is refused
+            RL.main(["resume", "--run", str(rdir), "--fake", str(scen), "--answer", "S099.Q1=x"])
+        rc2 = RL.main(["resume", "--run", str(rdir), "--fake", str(scen), "--answer", "S012.Q1=use KP's form"])
+        led2 = RL.Ledger(rdir / "ledger.jsonl")
+        self.assertEqual(led2.of("question_closed")[-1]["how"], "user")
+        self.assertEqual(led2.of("stop")[-1]["kind"], "success")
+        self.assertEqual(rc2, 0)
+        self.assertEqual(led2.verify(), [])
+
+    def test_failure_kind_names_a_setup_crash_without_numbers(self):
+        sdir = self.dir / "S027_test"
+        sdir.mkdir()
+        log = sdir / "x_setup.log"
+        log.write_text("RuntimeWarning: invalid value 1.5e-3\nfrom_contract returned non-finite values at psi 0\n")
+        (sdir / "result.json").write_text(json.dumps({"pass": False, "check": None,
+                                                      "error": f"setup failed (exit 1); see {log}"}))
+        kind = RL.failure_kind(sdir)
+        self.assertTrue(kind.startswith("setup crashed"))
+        self.assertIn("from_contract returned non-finite values at psi #", kind)
+        (sdir / "result.json").write_text(json.dumps({"pass": False, "check": {"pass": False, "v_ratio": 1.35}}))
+        self.assertEqual(RL.failure_kind(sdir), "the physics check failed")
+
+    def test_wait_time_from_clock_reset(self):
+        w = RL.usage_wait_seconds("You've hit your limit · resets 2:30am (America/Los_Angeles)")
+        self.assertTrue(300 <= w <= 6 * 3600 or w == 6 * 3600, w)
+        self.assertNotEqual(w, RL.WAIT_DEFAULT_S)
+
     def test_classify_failure_text(self):
         with self.assertRaises(RL.Stop):
             RL.raise_for("Claude AI usage limit reached|1764000000", "x")

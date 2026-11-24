@@ -249,18 +249,18 @@
   },
   "a1": {
    "symbol": "a_1",
-   "meaning": "constant of the current code's thin-interface relation (Moure & Fu 2024 SI, per the mirror's comment; see defined_by: valid only for that form of the phi equation)",
+   "meaning": "constant of the current code's thin-interface relation (see defined_by: valid only for that form of the phi equation)",
    "units": "1",
    "value": 5.0,
-   "source": "src/lunar_main.c (a1 = 5.0)",
+   "source": "src/lunar_main.c (a1 = 5.0); printed as a1 ~ 5, a2 ~ 0.1581 in Moure & Fu 2024, Cryst. Growth Des. 24, 7808, SI p. 3, Eq. (9) and footnote 1 ('computed by following the same procedure as in Karma and Rappel', PRE 57, 4323, 1998)",
    "defined_by": "valid only for the current code's phi equation, tau dphi/dt = eps^2 lap phi - phi(1-phi)(1-2phi) + lambda phi^2(1-phi)^2 (rho_v - rho_vs(T))/rho_i, whose parameters the code sets as lambda = a1 eps rho_i/(d0 rho_vs) and tau = eps lambda [beta/a1 + a2 eps (1/D_heat + 1/D_v)], with beta in density form and D_heat = (k_i/C_i + k_a/C_a)/2 (src/lunar_main.c:1029-1103). Another way of writing the phi equation has other constants; converting them is a derivation step"
   },
   "a2": {
    "symbol": "a_2",
-   "meaning": "constant of the current code's thin-interface relation (Moure & Fu 2024 SI, per the mirror's comment; see defined_by: valid only for that form of the phi equation)",
+   "meaning": "constant of the current code's thin-interface relation (see defined_by: valid only for that form of the phi equation)",
    "units": "1",
    "value": 0.1581,
-   "source": "src/lunar_main.c (a2 = 0.1581)",
+   "source": "src/lunar_main.c (a2 = 0.1581); printed as a1 ~ 5, a2 ~ 0.1581 in Moure & Fu 2024, Cryst. Growth Des. 24, 7808, SI p. 3, Eq. (9) and footnote 1 ('computed by following the same procedure as in Karma and Rappel', PRE 57, 4323, 1998)",
    "defined_by": "valid only for the current code's phi equation, tau dphi/dt = eps^2 lap phi - phi(1-phi)(1-2phi) + lambda phi^2(1-phi)^2 (rho_v - rho_vs(T))/rho_i, whose parameters the code sets as lambda = a1 eps rho_i/(d0 rho_vs) and tau = eps lambda [beta/a1 + a2 eps (1/D_heat + 1/D_v)], with beta in density form and D_heat = (k_i/C_i + k_a/C_a)/2 (src/lunar_main.c:1029-1103). Another way of writing the phi equation has other constants; converting them is a derivation step"
   },
   "theta": {

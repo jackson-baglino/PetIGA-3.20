@@ -102,9 +102,6 @@ def main(argv=None):
     dv = physics.dv_m2_per_s(t)
     beta = physics.beta_hk_s_per_m(t, a.alpha_c)
     d0 = physics.capillary_length_m(t)
-    alpha_i = C.k_ice_w_per_m_k / C.c_ice_j_per_m3_k
-    alpha_a = C.k_air_w_per_m_k / C.c_air_j_per_m3_k
-    pf = physics.derived_pf_params(eps, t, d0, beta, alpha_i, alpha_a, dv)
     P = {}
     P["rho_i"] = const("rho_ice_kg_per_m3", "rho_i", "density of ice", "kg m^-3")
     P["k_i"] = const("k_ice_w_per_m_k", "k_i", "thermal conductivity of ice", "W m^-1 K^-1")
@@ -174,9 +171,12 @@ def main(argv=None):
                        "units": "s m^-1", "value": beta * C.rho_ice_kg_per_m3 / rho_vs,
                        "source": f"{comp}: beta_hk_s_per_m * rho_i / rho_vs_sat_kg_per_m3"}
     for name, sym in (("a1", "a_1"), ("a2", "a_2")):
-        P[name] = {"symbol": sym, "meaning": "constant of the current code's thin-interface relation (Moure & Fu "
-                   "2024 SI, per the mirror's comment; see defined_by: valid only for that form of the phi equation)",
-                   "units": "1", "value": getattr(C, name), "source": LINKS.get(name, f"{MIRROR}: {name}")}
+        P[name] = {"symbol": sym, "meaning": "constant of the current code's thin-interface relation (see "
+                   "defined_by: valid only for that form of the phi equation)",
+                   "units": "1", "value": getattr(C, name),
+                   "source": f"{LINKS.get(name, MIRROR + ': ' + name)}; printed as a1 ~ 5, a2 ~ 0.1581 in Moure & Fu "
+                             "2024, Cryst. Growth Des. 24, 7808, SI p. 3, Eq. (9) and footnote 1 ('computed by "
+                             "following the same procedure as in Karma and Rappel', PRE 57, 4323, 1998)"}
     P["theta"] = {"symbol": "theta", "meaning": "equilibrium (Young) contact angle of ice on the grain surface, "
                   "measured through the ice", "units": "degree", "value": a.contact_angle,
                   "source": "user decision (2026-10-18, confirmed for the full run 2026-11-23)"}

@@ -108,7 +108,8 @@ def state_of(ledger, goal):
     """Everything the loop and the foreman need, computed from the ledger alone (so resume needs nothing else)."""
     ms = goal["milestones"]
     st = {"milestone": 0, "steps_in_milestone": {m["id"]: 0 for m in ms}, "agent_calls": 0, "steps": [],
-          "attempts": {}, "last_fail": {}, "outputs": {}, "tests": {}, "started": None, "seconds": 0.0}
+          "attempts": {}, "last_fail": {}, "outputs": {}, "tests": {}, "started": None, "seconds": 0.0,
+          "questions": {}}
     for e in ledger.events:
         if e["event"] == "run_start":
             st["started"] = e.get("epoch")
@@ -133,6 +134,19 @@ def state_of(ledger, goal):
             st["agent_calls"] += 1
         elif e["event"] == "tests_reset":
             st["tests"] = {}
+        elif e["event"] == "question_closed":
+            q = st["questions"].get(e["qid"])
+            if q:
+                q.update(status=e["how"], closed_by=e.get("by"), answer=e.get("answer"))
+        if e["event"] == "step_end":
+            for i, q in enumerate(e.get("questions") or []):
+                qid = f"{e['step_id']}.Q{i + 1}"
+                st["questions"][qid] = {"id": qid, "from_step": e["step_id"], "to": q.get("to", "foreman"),
+                                        "text": q["text"], "status": "open"}
+            if e["verdict"] == "PASS":
+                for qid in e.get("closes") or []:
+                    if st["questions"].get(qid, {}).get("status") == "open":
+                        st["questions"][qid].update(status="step", closed_by=e["step_id"])
     if st["started"]:
         st["seconds"] = time.time() - st["started"]
     return st
@@ -174,6 +188,33 @@ def search_candidates(state, n_steps=3, per_step=25):
     return out
 
 
+MAX_QUESTIONS_PER_STEP = 5      # more are cut, with a note, so that one answer cannot flood the foreman
+MAX_STEPS_PER_QUESTION = 2      # derive steps the foreman may spend on one question before it must answer or ask
+QUESTION_GATED_MILESTONES = ("choice", "derivation", "model")
+
+
+def open_questions(state):
+    """Questions from agent answers that nobody has closed yet. Added after the first full run, whose
+    mathematician asked exactly the question that would have found its factor-of-2 error, and nobody read it."""
+    return [q for q in state["questions"].values() if q["status"] == "open"]
+
+
+def normalize_questions(raw):
+    """[{text, to}] from an answer's `questions` (strings count as questions for the foreman)."""
+    out = []
+    for q in raw or []:
+        if isinstance(q, str):
+            q = {"text": q, "to": "foreman"}
+        if isinstance(q, dict) and str(q.get("text", "")).strip():
+            out.append({"text": str(q["text"])[:1500], "to": q.get("to") if q.get("to") in ("foreman", "user")
+                        else "foreman"})
+    if len(out) > MAX_QUESTIONS_PER_STEP:
+        cut = len(out) - MAX_QUESTIONS_PER_STEP
+        out = out[:MAX_QUESTIONS_PER_STEP]
+        out[-1]["text"] += f" [the runner cut {cut} further question(s) from this answer]"
+    return out
+
+
 def signature(step_end):
     """What 'the same failure' means: the same grader or test and the same failed check names, numbers ignored."""
     checks = sorted(c.get("check", "?") for c in step_end.get("checks", []) if not c.get("pass"))
@@ -206,6 +247,13 @@ def summary_for_foreman(state, goal, ledger):
             "papers_fetched_in_this_run": fetched_papers(state),
             "papers_read": sorted({e.get("paper_id_read") for e in state["steps"]
                                    if e["kind"] == "read" and e["verdict"] == "PASS"} - {None}),
+            "open_questions": [{k: q[k] for k in ("id", "from_step", "to", "text")} for q in open_questions(state)],
+            "how_to_close_questions": (
+                "Every open question must be closed before a model step or advancing past the choice, derivation "
+                "or model milestone. Close questions with action 'answer' (each answer cites the brief section it "
+                "rests on, or defers a question to the user's after-run list), with a derive step whose `closes` "
+                f"names them (at most {MAX_STEPS_PER_QUESTION} per question; they close when it passes), or with "
+                "action 'ask_user', which stops the run until the user answers."),
             "step_kinds": goal["step_kinds"]}
 
 
@@ -243,9 +291,21 @@ def foreman_schema(goal):
     kinds = sorted({k for m in goal["milestones"] for k in m["kinds"]})
     return {"type": "object", "additionalProperties": False, "required": ["action", "reason"],
             "properties": {
-                "action": {"enum": ["dispatch", "advance", "stuck"]},
+                "action": {"enum": ["dispatch", "advance", "stuck", "answer", "ask_user"]},
                 "reason": {"type": "string", "maxLength": 900},
                 "question": {"type": "string"},
+                "question_ids": {"type": "array", "items": {"type": "string"},
+                                 "description": "for ask_user: the open question ids the user must answer"},
+                "answers": {"type": "array", "items": {
+                    "type": "object", "additionalProperties": False, "required": ["id"],
+                    "properties": {"id": {"type": "string"},
+                                   "answer": {"type": "string", "maxLength": 1200},
+                                   "brief_section": {"type": "string",
+                                                     "description": "the section of the goal brief the answer "
+                                                                    "rests on, e.g. '4' or '6'"},
+                                   "defer_to_user": {"type": "boolean",
+                                                     "description": "true: not needed for this run; listed for "
+                                                                    "the user after it"}}}},
                 "step": {"type": "object", "additionalProperties": False, "required": ["kind", "objective"],
                          "properties": {
                              "kind": {"enum": kinds},
@@ -257,6 +317,9 @@ def foreman_schema(goal):
                              "picks": {"type": "array", "items": {"type": "string"}},
                              "paper_id": {"type": "string"},
                              "questions": {"type": "array", "items": {"type": "string"}},
+                             "closes": {"type": "array", "items": {"type": "string"},
+                                        "description": "open question ids this step settles (closed when it "
+                                                       "passes)"},
                              "test_id": {"type": "string"}}}}}
 
 
@@ -362,14 +425,39 @@ def validate_decision(d, goal, state):
     if errs:
         return errs
     m = goal["milestones"][state["milestone"]]
+    opened = {q["id"] for q in open_questions(state)}
     if d["action"] == "advance":
+        if opened and m["id"] in QUESTION_GATED_MILESTONES:
+            return [f"advance refused: open questions {sorted(opened)} must be closed first"]
         return [] if milestone_done(state, goal, state["milestone"]) else \
             [f"advance refused: the done condition of milestone {m['id']} is not met ({m['done_when']})"]
     if d["action"] == "stuck":
         return [] if d.get("question") else ["stuck needs a question"]
+    if d["action"] == "answer":
+        errs = []
+        for a in d.get("answers") or []:
+            if a["id"] not in opened:
+                errs.append(f"question {a['id']!r} is not open (open: {sorted(opened)})")
+            elif not a.get("defer_to_user") and not (a.get("answer") and a.get("brief_section")):
+                errs.append(f"answer to {a['id']} needs both `answer` and the `brief_section` it rests on, or "
+                            "defer_to_user")
+        return errs or ([] if d.get("answers") else ["answer needs `answers`"])
+    if d["action"] == "ask_user":
+        bad = [q for q in d.get("question_ids") or [] if q not in opened]
+        if bad or not d.get("question_ids"):
+            return [f"ask_user needs open question ids (open: {sorted(opened)}; not open: {bad})"]
+        return []
     s = d.get("step") or {}
     if s.get("kind") not in m["kinds"]:
         return [f"kind {s.get('kind')!r} is not allowed in milestone {m['id']} (allowed: {m['kinds']})"]
+    if s["kind"] == "model" and opened:
+        return [f"a model step needs every question closed first; open: {sorted(opened)}"]
+    for qid in s.get("closes") or []:
+        if qid not in opened:
+            return [f"closes: question {qid!r} is not open"]
+        tried = sum(1 for e in state["steps"] if qid in (e.get("closes") or []))
+        if tried >= MAX_STEPS_PER_QUESTION:
+            return [f"question {qid} already had {tried} steps; answer it from the brief or ask the user"]
     missing = [i for i in s.get("inputs", []) if i not in state["outputs"]]
     if missing:
         return [f"inputs {missing} are not passing steps"]
@@ -429,7 +517,8 @@ def execute(step, sid, sdir, goal, state, rdir, fake=None):
         out.write_text(json.dumps(body) + "\n")
         return {"verdict": r.get("verdict", "PASS"), "message": r.get("message", ""), "checks": r.get("checks", []),
                 "outputs": {next(iter(spec.get("outputs") or {kind: 0})): str(out)}, "counts": r.get("counts", {}),
-                "agent_calls": 1 if spec["by"] == "agent" else 0}
+                "agent_calls": 1 if spec["by"] == "agent" else 0,
+                "questions": normalize_questions(r.get("questions"))}
     inputs = {}
     for i in step.get("inputs", []):
         for path in state["outputs"][i].values():
@@ -455,7 +544,7 @@ def execute(step, sid, sdir, goal, state, rdir, fake=None):
         if kind in ("test", "demo") and grade["verdict"] != "PASS":
             # The agents never see a test's measured or expected numbers (they would be an answer key to tune
             # constants against; blind review 2026-11-23): only which test failed and what it claims.
-            grade["message"] = (f"locked test {step.get('test_id')} FAILED. It checks: "
+            grade["message"] = (f"locked test {step.get('test_id')} FAILED ({failure_kind(sdir)}). It checks: "
                                 f"{test_claim(goal, step.get('test_id'))} The measured and expected numbers are in the "
                                 "run record and are not shown to agents.")
         return {**grade, "outputs": outputs if grade["verdict"] == "PASS" else outputs, "agent_calls":
@@ -498,11 +587,41 @@ def execute(step, sid, sdir, goal, state, rdir, fake=None):
                                       "details": str(grade.get("details", ""))[:400]}]
     msg = "; ".join(f"{c.get('check')}: {'pass' if c.get('pass') else 'FAIL'} {str(c.get('details', ''))[:200]}"
                     for c in checks)
+    try:
+        questions = normalize_questions(json.loads((run_dir / "answer.json").read_text()).get("questions"))
+    except (OSError, ValueError):
+        questions = []
     return {"verdict": "PASS" if verdict == "PASS" else "FAIL", "message": msg if verdict != "ABSTAIN" else
-            "the mathematician returned blocked: " + "; ".join(json.loads((run_dir / "answer.json").read_text())
-                                                              .get("questions", [])),
+            "the mathematician returned blocked: " + "; ".join(q["text"] for q in questions),
             "checks": checks, "outputs": outputs, "counts": {}, "agent_calls": 1,
-            "run": agentlib.rel(run_dir)}
+            "run": agentlib.rel(run_dir), "questions": questions}
+
+
+NUMBER_RE = re.compile(r"[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
+
+
+def failure_kind(sdir):
+    """What kind of failure a locked test had, in words, with no measured or expected number (added after the
+    first full run, whose foreman read five setup crashes as a physics failure):
+    - 'setup crashed: <the setup's last message>' (the test never reached a simulation);
+    - 'the simulation did not finish' (a timeout, or a solver exit without a check);
+    - 'the physics check failed' (the run finished and the check judged it)."""
+    try:
+        r = json.loads((sdir / "result.json").read_text())
+    except (OSError, ValueError):
+        return "no result was written"
+    err = str(r.get("error") or "")
+    if err.startswith("setup failed"):
+        why = ""
+        m = re.search(r"see (\S+_setup\.log)", err)
+        if m and Path(m.group(1)).exists():
+            lines = [x.strip() for x in Path(m.group(1)).read_text().splitlines() if x.strip()]
+            why = NUMBER_RE.sub("#", lines[-1])[:200] if lines else ""
+        return f"setup crashed before any simulation: {why or 'no message'}"
+    chk = r.get("check")
+    if not chk or (isinstance(chk, dict) and chk.get("error")):
+        return "the simulation did not finish, or its check could not read it"
+    return "the physics check failed"
 
 
 def test_claim(goal, test_id):
@@ -641,6 +760,15 @@ def loop(rdir, goal, ledger, fake=None):
             if d["action"] == "advance":
                 ledger.add("advance", to=state["milestone"] + 1, by="foreman", reason=d["reason"])
                 continue
+            if d["action"] == "answer":
+                for a in d["answers"]:
+                    ledger.add("question_closed", qid=a["id"], how="deferred" if a.get("defer_to_user") else "answer",
+                               by="foreman", answer=a.get("answer"), brief_section=a.get("brief_section"))
+                continue
+            if d["action"] == "ask_user":
+                ids = d["question_ids"]
+                raise Stop("needs_user", f"questions {ids} need the user ({d['reason'][:300]}); answer with: "
+                           f"run_line.py resume --run {rdir} " + " ".join(f'--answer "{q}=..."' for q in ids))
             step = d["step"]
             step.setdefault("inputs", [])
         sid = f"S{len(ledger.of('step_end')) + 1:03d}"
@@ -653,7 +781,8 @@ def loop(rdir, goal, ledger, fake=None):
                  "counts": {}, "agent_calls": 1, "error": e.why}
         end = ledger.add("step_end", step_id=sid, milestone_id=m["id"], kind=step["kind"],
                          objective=step["objective"], objective_key=objective_key(step),
-                         test_id=step.get("test_id", ""), paper_id_read=step.get("paper_id"), **r)
+                         test_id=step.get("test_id", ""), paper_id_read=step.get("paper_id"),
+                         closes=step.get("closes") or [], **r)
         state = state_of(ledger, goal)
         after_step(state, goal, end)
         if step["kind"] in ("model",) and r["verdict"] == "PASS":
@@ -695,6 +824,18 @@ def report(rdir, goal, ledger, stop=None):
     rej = ledger.of("rejected")
     if rej:
         lines += ["", "## Decisions the runner rejected", ""] + [f"- {r['reasons']}" for r in rej]
+    qs = list(state_of(ledger, goal)["questions"].values())
+    if qs:
+        lines += ["", "## Questions the agents asked, and how each was closed", ""]
+        for q in qs:
+            how = {"open": "OPEN", "answer": "answered by the foreman", "deferred": "deferred to the user",
+                   "step": f"settled by step {q.get('closed_by')}", "user": "answered by the user"}[q["status"]]
+            ans = f" Answer: {q['answer']}" if q.get("answer") else ""
+            lines.append(f"- {q['id']} (to {q['to']}; {how}): {q['text'][:600]}{ans[:600]}")
+        later = [q for q in qs if q["status"] in ("open", "deferred") or q["to"] == "user"]
+        if later:
+            lines += ["", "### Scooby-Doo, where are you? (questions for the user)", ""] + \
+                     [f"- {q['id']}: {q['text'][:600]}" for q in later]
     held = goal.get("held_back") or []
     if held:
         fetched = fetched_papers(st)
@@ -767,6 +908,15 @@ def usage_wait_seconds(text):
     m = re.search(r"\|(\d{10})\b", text or "")
     if m:
         return max(300, min(6 * 3600, int(m.group(1)) - time.time() + 120))
+    # 'resets 2:30am' (local clock time; the form the first full run met, 2026-11-24)
+    m = re.search(r"resets?\s+(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*([ap]m)\b", text or "", re.I)
+    if m:
+        hour = int(m.group(1)) % 12 + (12 if m.group(3).lower() == "pm" else 0)
+        now = time.localtime()
+        target = time.mktime((now.tm_year, now.tm_mon, now.tm_mday, hour, int(m.group(2) or 0), 0, 0, 0, -1))
+        if target <= time.time():
+            target += 24 * 3600
+        return max(300, min(6 * 3600, target - time.time() + 120))
     return WAIT_DEFAULT_S
 
 
@@ -786,6 +936,8 @@ def main(argv=None):
         if name == "resume":
             p.add_argument("--fake")
             p.add_argument("--auto-resume", action="store_true")
+            p.add_argument("--answer", action="append", default=[], metavar="QID=TEXT",
+                           help="the user's answer to an open question (after a needs_user stop); repeatable")
     a = ap.parse_args(argv)
     if a.cmd == "start":
         goal = load_goal(a.goal, a.dev)
@@ -799,6 +951,13 @@ def main(argv=None):
         if agentlib.sha256(rdir / "goal.json") != goal["_goal_sha"]:
             sys.exit("the goal file changed since the run started; refusing")
     ledger = Ledger(rdir / "ledger.jsonl")
+    if getattr(a, "answer", None):
+        st = state_of(ledger, goal)
+        for item in a.answer:
+            qid, _, text = item.partition("=")
+            if st["questions"].get(qid.strip(), {}).get("status") != "open" or not text.strip():
+                sys.exit(f"--answer {item!r}: {qid!r} is not an open question, or the answer is empty")
+            ledger.add("question_closed", qid=qid.strip(), how="user", by="user", answer=text.strip())
     if a.cmd == "status":
         status(rdir, goal, ledger)
         return 0
@@ -830,7 +989,7 @@ def main(argv=None):
 def finish(rdir, goal, ledger, e, fake):
     ledger.add("stop", kind=e.kind, why=e.why)
     report(rdir, goal, ledger)
-    msg = ("Scooby-Doo, where are you? " if e.kind in ("stuck", "repeat", "attempts", "milestone") else
+    msg = ("Scooby-Doo, where are you? " if e.kind in ("stuck", "repeat", "attempts", "milestone", "needs_user") else
            "Ruh-roh: " if e.kind != "success" else "Scooby-Dooby-Doo! ") + f"{e.kind}: {e.why}"
     print(msg)
     if e.kind == "usage_limit":
