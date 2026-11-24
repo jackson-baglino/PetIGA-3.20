@@ -30,6 +30,53 @@ LINKS = {name: f"{f} ({text})" for name, _value, f, text in C_SOURCE_LINKS}
 MIRROR = "preprocess/mesh_params/constants.py"
 
 
+# The equation or definition that fixes what each value means (2026-11-24). Two values may only be combined in one
+# formula when their defining equations are in the same form: the first full run combined d0 (supersaturation form)
+# with beta (density form). sigma = (rho_v - rho_vs(T))/rho_vs(T) at the interface; kappa > 0 for convex ice;
+# v_n > 0 for growth.
+DEFINED_BY_ASHRAE = "p_vs(T) = exp(K0/T + K1 + K2 T + K3 T^2 + K4 T^3 + K5 ln T) in Pa, T in K (saturation over ice)"
+DEFINED_BY = {
+    "rho_i": "mass of ice per unit volume",
+    "k_i": "Fourier's law in ice: heat flux q = -k_i grad T",
+    "k_a": "Fourier's law in air: heat flux q = -k_a grad T",
+    "C_i": "heat stored per unit volume of ice per kelvin: dE = C_i dT",
+    "C_a": "heat stored per unit volume of air per kelvin: dE = C_a dT",
+    "rho_a": "mass of air per unit volume in the pores",
+    "gamma": "excess free energy per unit area of the ice-vapor interface",
+    "p_atm": "total gas pressure in the pores",
+    "k_B": "Boltzmann constant",
+    "m_w": "mass of one water molecule",
+    "R_v": "R_v = k_B/m_w (ideal gas: p = rho R_v T)",
+    "b_vs": "rho_vs(T) = rho_a b p_vs(T)/(p_atm - p_vs(T))",
+    "D_exp": "D_v(T) = D_v0 (T/T_abs0)^n_D, T in K",
+    "D_v0": "D_v(T) = D_v0 (T/T_abs0)^n_D, T in K; vapor mass flux in air j = -D_v grad rho_v",
+    "T_abs0": "T[K] = T[degrees C] + T_abs0",
+    "L_sub": "heat absorbed per unit mass of ice sublimated",
+    "T0": "reference temperature of the run, in K",
+    "rho_vs": "rho_vs(T0) from rho_vs(T) = rho_a b p_vs(T)/(p_atm - p_vs(T)) with the ASHRAE p_vs(T)",
+    "D_v": "D_v(T0) = D_v0 (T0/T_abs0)^n_D; vapor mass flux in air j = -D_v grad rho_v",
+    "d0": "supersaturation form: at equilibrium sigma = d0 kappa on the interface, i.e. "
+          "rho_v = rho_vs(T)(1 + d0 kappa); d0 = gamma a^3/(k_B T0), a^3 the volume of one molecule in ice",
+    "beta_sigma": "supersaturation form: sigma = d0 kappa + beta_sigma v_n on a moving interface; "
+                  "beta_sigma = sqrt(2 pi m_w/(k_B T0))/alpha_c * rho_i/rho_vs(T0)",
+    "beta": "density form: rho_i v_n = (rho_v - rho_vs(T)(1 + d0 kappa))/beta, i.e. the Hertz-Knudsen flux; "
+            "beta = sqrt(2 pi m_w/(k_B T0))/alpha_c = beta_sigma rho_vs(T0)/rho_i. Do not combine with d0 without "
+            "converting one of them",
+    "alpha_c": "fraction of impinging vapor molecules that attach to the ice (Hertz-Knudsen)",
+    "eps": "the current model's interface decay length: its 1D equilibrium profile is phi = 1/(1 + exp(-x/eps))",
+    "a1": "valid only for the current code's phi equation, tau dphi/dt = eps^2 lap phi - phi(1-phi)(1-2phi) + "
+          "lambda phi^2(1-phi)^2 (rho_v - rho_vs(T))/rho_i, whose parameters the code sets as "
+          "lambda = a1 eps rho_i/(d0 rho_vs) and tau = eps lambda [beta/a1 + a2 eps (1/D_heat + 1/D_v)], with beta "
+          "in density form and D_heat = (k_i/C_i + k_a/C_a)/2 (src/lunar_main.c:1029-1103). Another way of writing "
+          "the phi equation has other constants; converting them is a derivation step",
+    "theta": "Young's law: cos(theta) = (gamma_grain-vapor - gamma_grain-ice)/gamma, theta measured through the ice",
+    "k_g": "Fourier's law in the grain: heat flux q = -k_g grad T",
+    "C_g": "heat stored per unit volume of grain per kelvin: dE = C_g dT",
+    "rho_g": "mass of grain material per unit volume",
+}
+DEFINED_BY["a2"] = DEFINED_BY["a1"]
+
+
 def const(name, symbol, meaning, units):
     return {"symbol": symbol, "meaning": meaning, "units": units, "value": getattr(C, name),
             "source": LINKS.get(name, f"{MIRROR}: {name}")}
@@ -89,7 +136,7 @@ def main(argv=None):
     for i, name in enumerate(("K0", "K1", "K2", "K3", "K4", "K5")):
         P[f"ashrae_{name}"] = {"symbol": name, "meaning": f"coefficient {i} of the ASHRAE saturation pressure over "
                                "ice, p_vs = exp(K0/T + K1 + K2 T + K3 T^2 + K4 T^3 + K5 ln T) Pa, T in K (the solver's "
-                               "law, src/material_properties.c)", "units": "(see meaning)", "value": k[i],
+                               "law, src/material_properties.c)", "units": ("K", "1", "K^-1", "K^-2", "K^-3", "1")[i], "value": k[i],
                                "source": f"{MIRROR}: ashrae_kj[{i}] (drift-tested against src/)"}
     P["b_vs"] = {"symbol": "b", "meaning": "ratio of the molar masses of water and dry air in the humidity ratio "
                  "(ASHRAE): rho_vs = rho_a b p_vs/(p_atm - p_vs)", "units": "1", "value": C.bb, "source": LINKS["bb"]}
@@ -113,18 +160,23 @@ def main(argv=None):
                "units": "m", "value": d0, "source": f"{comp}: capillary_length_m (= D0_CAPILLARY in include/)"}
     P["alpha_c"] = {"symbol": "alpha_c", "meaning": "condensation (attachment) coefficient", "units": "1",
                     "value": a.alpha_c, "source": "run setting (all existing experiments use 1e-3)"}
-    P["beta"] = {"symbol": "beta", "meaning": "Hertz-Knudsen kinetic coefficient, scaled form (KP beta')",
+    P["beta"] = {"symbol": "beta", "meaning": "Hertz-Knudsen kinetic coefficient in density form (Kaempfer & "
+                 "Plapp's beta')",
                  "units": "s m^-1", "value": beta, "source": f"{comp}: beta_hk_s_per_m"}
     P["eps"] = {"symbol": "epsilon", "meaning": "interface parameter of the current model (a decay length; the "
                 "visible 5-95 % band is about 5.9 epsilon)", "units": "m", "value": eps,
                 "source": f"{a.geometry} (-eps), made with preprocess/comp_eps.py"}
-    for key, sym, meaning, units in (("tau_sub", "tau", "phase-field relaxation time of the current model", "s"),
-                                     ("M_sub", "M_code", "phase-field mobility of the current model, eps/(3 tau)",
-                                      "m s^-1"),
-                                     ("alpha_src", "alpha_code", "coupling rate of the current model, lambda/tau",
-                                      "s^-1")):
-        P[key] = {"symbol": sym, "meaning": meaning, "units": units, "value": pf[key],
-                  "source": f"{comp}: derived_pf_params (Moure & Fu SI Eq. 9, with the thin-interface terms)"}
+    # The current code's numerical phase-field parameters (tau, mobility, coupling) are NOT given (2026-11-24): they
+    # belong to the code's own way of writing the phi equation, and the first full run took them for Kaempfer &
+    # Plapp's, which doubled every term of its phi equation. A model derives its own. Only the two constants of the
+    # code's thin-interface relation are recorded (user, 2026-11-24), with the equation they belong to.
+    P["beta_sigma"] = {"symbol": "beta_sigma", "meaning": "Hertz-Knudsen kinetic coefficient in supersaturation form",
+                       "units": "s m^-1", "value": beta * C.rho_ice_kg_per_m3 / rho_vs,
+                       "source": f"{comp}: beta_hk_s_per_m * rho_i / rho_vs_sat_kg_per_m3"}
+    for name, sym in (("a1", "a_1"), ("a2", "a_2")):
+        P[name] = {"symbol": sym, "meaning": "constant of the current code's thin-interface relation (Moure & Fu "
+                   "2024 SI, per the mirror's comment; see defined_by: valid only for that form of the phi equation)",
+                   "units": "1", "value": getattr(C, name), "source": LINKS.get(name, f"{MIRROR}: {name}")}
     P["theta"] = {"symbol": "theta", "meaning": "equilibrium (Young) contact angle of ice on the grain surface, "
                   "measured through the ice", "units": "degree", "value": a.contact_angle,
                   "source": "user decision (2026-10-18, confirmed for the full run 2026-11-23)"}
@@ -136,6 +188,15 @@ def main(argv=None):
         g = grain.get(key) or {}
         P[key] = {"symbol": sym, "meaning": meaning, "units": units, "value": g.get("value"),
                   "source": g.get("source") or "user (not in the code; the current model has no grains)"}
+    for key, text in DEFINED_BY.items():
+        if key in P:
+            P[key]["defined_by"] = text
+    for key in P:
+        if key.startswith("ashrae_"):
+            P[key]["defined_by"] = DEFINED_BY_ASHRAE
+    undefined = [k for k, v in P.items() if not v.get("defined_by")]
+    if undefined:
+        sys.exit(f"no defining equation for: {undefined}")
     missing = [k for k, v in P.items() if v["value"] is None]
     if missing and not a.allow_missing:
         sys.exit(f"missing values: {missing}; give --grain <file> or --allow-missing")
