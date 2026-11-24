@@ -384,9 +384,10 @@ static PetscErrorCode RandomFields(Vec v, PetscRandom rnd, PetscInt nf, const Pe
  * U_t of size rate_scale,
  *   1. if the model says compare_with A1: per field ||F_gen - F_A1|| / ||F_A1||;
  *   2. per field, worst over 3 random directions v of ||J v - FD|| / ||J v||, central differences with h = 1e-7
- *      (h_t = 1e-4 for U_t alone; v of size test_range width):
+ *      (h_t = 1 for U_t alone: exact for F up to quadratic in U_t; v of size test_range width):
  *        "U"     J(shift 0) v                      vs [F(U + h v, V) - F(U - h v, V)] / 2h
- *        "U_t"   [J(shift 1) - J(shift 0)] v       vs [F(U, V + h_t v) - F(U, V - h_t v)] / 2h_t
+ *        "U_t"   [J(shift s) - J(shift 0)] v / s   vs [F(U, V + h_t v) - F(U, V - h_t v)] / 2h_t, s = 1e4
+ *                (s large so the stiffness part, which cancels, leaves little round-off)
  *        "both"  J(shift a) v, a = 10              vs [F(U + h v, V + a h v) - F(U - h v, V - a h v)] / 2h
  * Prints the numbers (lines start with TEST_GENERATED) and returns; studies/codegen/tests/check_selftest.py
  * grades them. */
@@ -394,7 +395,7 @@ static PetscErrorCode SelfTest(GenCtx *g)
 {
     const GenModel *M = g->model;
     const PetscInt nf = M->nf;
-    const PetscReal h = 1.0e-7, h_t = 1.0e-4, a_shift = 10.0, t = 0.0;
+    const PetscReal h = 1.0e-7, h_t = 1.0, s_t = 1.0e4, a_shift = 10.0, t = 0.0;
     PetscReal nlo[GEN_MAX_FIELDS] = {0.0}, nhi[GEN_MAX_FIELDS] = {0.0}, vlo[GEN_MAX_FIELDS] = {0.0}, vhi[GEN_MAX_FIELDS] = {0.0};
     Vec U, V, F, Fa, Fp, Fm, Up, Vp, v, Jv, Jv1;
     Mat J0, J1, Ja;
@@ -450,15 +451,16 @@ static PetscErrorCode SelfTest(GenCtx *g)
     }
 
     ierr = IGAComputeIJacobian(g->iga, 0.0, V, t, U, J0); CHKERRQ(ierr);
-    ierr = IGAComputeIJacobian(g->iga, 1.0, V, t, U, J1); CHKERRQ(ierr);
+    ierr = IGAComputeIJacobian(g->iga, s_t, V, t, U, J1); CHKERRQ(ierr);
     ierr = IGAComputeIJacobian(g->iga, a_shift, V, t, U, Ja); CHKERRQ(ierr);
     const char *mode[3] = {"U", "U_t", "both"};
     for (PetscInt md = 0; md < 3; md++) {
         PetscReal worst[GEN_MAX_FIELDS] = {0.0};
         for (PetscInt k = 0; k < 3; k++) {
             ierr = RandomFields(v, rnd, nf, vlo, vhi); CHKERRQ(ierr);
-            /* U_t alone: F is usually affine in U_t, and a 1e-7 step drowns in the round-off of the gradient
-             * terms (|F| >> |dF/dU_t v|), so this mode uses h_t = 1e-4 (O(h_t^2) truncation if not affine). */
+            /* U_t alone: the gradient terms make |F| >> |dF/dU_t v|, so a small step drowns in their round-off
+             * (1e-7: 3e-6 relative on A1, worse on heat_psi). A central difference is exact for F up to
+             * quadratic in U_t, so this mode uses h_t = 1 (v is already of the size of the test range). */
             const PetscReal hm = (md == 1) ? h_t : h;
             const PetscReal su = (md == 1) ? 0.0 : hm, sv = (md == 0) ? 0.0 : (md == 1 ? hm : a_shift * hm);
             ierr = VecWAXPY(Up, su, v, U); CHKERRQ(ierr);
@@ -475,6 +477,7 @@ static PetscErrorCode SelfTest(GenCtx *g)
                 ierr = MatMult(J1, v, Jv); CHKERRQ(ierr);
                 ierr = MatMult(J0, v, Jv1); CHKERRQ(ierr);
                 ierr = VecAXPY(Jv, -1.0, Jv1); CHKERRQ(ierr);
+                ierr = VecScale(Jv, 1.0 / s_t); CHKERRQ(ierr);
             }
             ierr = WorstRel(Jv, Fp, nf, worst); CHKERRQ(ierr);
         }

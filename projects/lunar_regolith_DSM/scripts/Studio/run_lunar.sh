@@ -375,6 +375,12 @@ copy_source_code() {
         echo "⚠️  Warning: src/ directory not found at $SRC_DIR"
     fi
 
+    # Models compiled from model.json (-residual_model generated); each file embeds its model.json
+    if [ -d "$SRC_DIR/generated" ]; then
+        cp -r "$SRC_DIR/generated" "$src_dest/"
+        rm -rf "$src_dest/generated/__pycache__"
+    fi
+
     # Copy include/ directory if present
     if [ -d "$PROJECT_ROOT/include" ]; then
         cp -r "$PROJECT_ROOT/include" "$src_dest/"
