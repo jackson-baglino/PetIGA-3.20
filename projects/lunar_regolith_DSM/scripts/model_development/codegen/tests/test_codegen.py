@@ -109,9 +109,8 @@ class TestGeneration(unittest.TestCase):
             self.assertEqual(codegen.main([str(MODELS / "A1.json"), "--out", tmp, "--check"]), 1)
 
     def test_committed_files_are_current(self):
-        for name in ("A1", "heat_psi"):
-            self.assertEqual(codegen.main([str(MODELS / f"{name}.json"), "--out", str(ROOT / "src" / "generated"),
-                                           "--check"]), 0)
+        for path in sorted(MODELS.glob("*.json")):
+            self.assertEqual(codegen.main([str(path), "--out", str(ROOT / "src" / "generated"), "--check"]), 0)
 
     def test_header_holds_sha_and_model(self):
         files, _ = codegen.build(MODELS / "heat_psi.json", "/nonexistent")
