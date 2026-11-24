@@ -1,0 +1,36 @@
+{
+ "id": "DEMO_bridge",
+ "claim": "Demonstration, not a test: two grains (R = 20 um, gap 3 um) with an ice bridge, isothermal -20 C, alpha_c = 1e-3, one day; the run finishes and writes >= 20 contract snapshots without NaN.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 4,
+  "wall_minutes": 30.0,
+  "grid": [
+   300,
+   160,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 144000,
+  "dofs_per_rank": 36000
+ },
+ "started": "20261123-215308",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 1,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215241/A1/DEMO_bridge/20261123-215308_setup.log"
+ },
+ "pass": false,
+ "error": "setup failed (exit 1); see /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215241/A1/DEMO_bridge/20261123-215308_setup.log",
+ "wall_seconds": 0.1
+}

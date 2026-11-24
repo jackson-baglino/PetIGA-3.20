@@ -1,0 +1,94 @@
+{
+ "id": "F1",
+ "claim": "A flat ice front grows into vapor held at 1.01 rho_vs a distance l away at v = (rho_inf - rho_vs)/(rho_i (beta' + l/D)) to 5 % in every time window, and the measured resistance grows with l at slope 1/D to 30 %.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 20.0,
+  "grid": [
+   700,
+   1,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 2100,
+  "dofs_per_rank": 2100
+ },
+ "started": "20261123-220014",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215750/A1/F1/20261123-220014_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215750/A1/F1/runs/fr_F1_1D_L140um_N700/2026-11-23__22.00.15_fr_F1_front_6e4s_md_F1",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215750/A1/F1/runs/fr_F1_1D_L140um_N700/2026-11-23__22.00.15_fr_F1_front_6e4s_md_F1",
+  "L": 0.00014,
+  "drho": 8.486852876337303e-06,
+  "s_start": 2.0000000000065765e-05,
+  "s_end": 4.6508944124414705e-05,
+  "t_end": 60026.87247984238,
+  "window_t": [
+   12093.604378093629,
+   20082.482395051753,
+   28071.36041200988,
+   36060.238428968005,
+   44049.11644592613,
+   52037.99446288426,
+   60026.87247984238
+  ],
+  "l_mid_um": [
+   112.50623306079211,
+   109.08718687268768,
+   105.65313380237426,
+   102.20098468621474,
+   98.73015948557943,
+   95.24054554006827
+  ],
+  "v_measured": [
+   4.2720424838658767e-10,
+   4.2874728344222477e-10,
+   4.309611920217684e-10,
+   4.3327759315722344e-10,
+   4.3563671327422414e-10,
+   4.379813187206811e-10
+  ],
+  "v_predicted": [
+   6.963926337846602e-10,
+   7.05983028548533e-10,
+   7.158851374052019e-10,
+   7.261234035375157e-10,
+   7.367165923862695e-10,
+   7.47683359904535e-10
+  ],
+  "v_ratio": [
+   0.6134531407445768,
+   0.6073053686909563,
+   0.6019976802198057,
+   0.5966996670901792,
+   0.5913219788673016,
+   0.5857844940893201
+  ],
+  "max_abs_ratio_err": 0.4142155059106799,
+  "tol": 0.05,
+  "slope_times_D": 0.5962562767404648,
+  "slope_tol": 0.3,
+  "intercept_over_beta": 2.4681456874655914,
+  "pass": false,
+  "exit": 1
+ },
+ "pass": false,
+ "wall_seconds": 2.7
+}

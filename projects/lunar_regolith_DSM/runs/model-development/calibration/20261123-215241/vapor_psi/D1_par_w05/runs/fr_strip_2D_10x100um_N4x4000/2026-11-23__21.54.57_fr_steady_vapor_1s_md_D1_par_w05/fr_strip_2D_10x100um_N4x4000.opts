@@ -1,0 +1,14 @@
+# Full-run acceptance tests K1_par_* and D1_par_*. 2D strip, 10 um (x) by 100 um (y), 4 x 4000
+# quadratic elements (h_y = 0.025 um: 10 elements per edge width at w = 0.25 um); 6 x 4002 nodes x 3
+# = 72,036 unknowns on 1 rank. Transport along x; layers vary in y. No ice: -eps is unused.
+-ic_type ice_slab
+-dim 2
+-Lx 1.0e-5
+-Ly 1.0e-4
+-Lz 0
+-Nx 4
+-Ny 4000
+-Nz 1
+-periodic 0
+-eps 8.584e-7
+-delt_t 1.0e-6

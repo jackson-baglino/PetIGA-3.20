@@ -1,0 +1,36 @@
+{
+ "id": "GT1_R5",
+ "claim": "Vapor in a closed box equilibrates with an ice disk of radius 5 um at rho_v/rho_vs - 1 = d0/R (2.03e-4) to 15 %, and stays settled to 10 % of d0/R between the last two snapshots.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 20.0,
+  "grid": [
+   88,
+   88,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 23232,
+  "dofs_per_rank": 23232
+ },
+ "started": "20261123-215314",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 1,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215241/A1_coupling_half/GT1_R5/20261123-215314_setup.log"
+ },
+ "pass": false,
+ "error": "setup failed (exit 1); see /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215241/A1_coupling_half/GT1_R5/20261123-215314_setup.log",
+ "wall_seconds": 0.1
+}

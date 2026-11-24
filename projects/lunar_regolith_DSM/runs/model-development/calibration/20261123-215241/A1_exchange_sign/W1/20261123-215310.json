@@ -1,0 +1,36 @@
+{
+ "id": "W1",
+ "claim": "In a closed box with a grain, an ice cap on it and gas at 20 % of saturation, the ice sublimates until the gas saturates (|u_end| <= 0.05) and total water rho_i int(ice_fraction) + int(gas_fraction rho_v) changes by at most 2 % of the mass that changed phase.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 20.0,
+  "grid": [
+   80,
+   80,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 19200,
+  "dofs_per_rank": 19200
+ },
+ "started": "20261123-215310",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 1,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215241/A1_exchange_sign/W1/20261123-215310_setup.log"
+ },
+ "pass": false,
+ "error": "setup failed (exit 1); see /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215241/A1_exchange_sign/W1/20261123-215310_setup.log",
+ "wall_seconds": 0.1
+}
