@@ -1,7 +1,10 @@
-# Goal brief, version 1: a model of ice, water vapor and heat in the pores of a granular material
+# Goal brief, version 2: a model of ice, water vapor and heat in the pores of a granular material
 
-Status: draft for the user's review, 2026-11-23. Every agent call in the run receives this file. The
-runner enforces the rules marked "(enforced)"; the others are instructions.
+Status: version 2, 2026-11-24, for the user's review. Every agent call in the run receives this file. The
+runner enforces the rules marked "(enforced)"; the others are instructions. Version 1 ran the first full run
+(20261123-224245) and is in git history. Changed here: parameters (section 4), the interface width and derived
+parameters (section 6), questions (sections 9, 11, 12), the kinetics test at two widths (section 9), and the
+budgets, now those the runner enforces (section 10).
 
 ## 1. The task, in one paragraph
 
@@ -55,8 +58,14 @@ needs persistence, not luck.
   (ice, gas and grain). The current model instead multiplies a blended density by a blended specific heat;
   that differs inside the interface and does not conserve energy there. State it as a known difference under
   criterion 5, not as something to reproduce.
-- **Parameter values** come from `parameters.json`, which the runner extracts from the current code. Do not
-  invent values. If one is missing, say so.
+- **Parameter values** come from `parameters.json`: physical constants only, each with the equation that
+  defines it (`defined_by`), extracted by a script from the current code.
+  - Two values may be combined in one formula only when their defining equations are in the same form. For
+    example, $d_0$ and $\beta_\sigma$ are both in supersaturation form, while $\beta$ is in density form.
+  - The current code's numerical phase-field parameters (relaxation time, mobility, coupling) are not given:
+    they belong to the code's own way of writing its equation. If your model needs such parameters, derive them
+    for your equations, as formulas in the interface width $\epsilon$ and the physical constants.
+  - Do not invent values. If one is missing, say so.
 
 ## 5. Criteria for choosing the model type
 
@@ -95,7 +104,11 @@ The code is generated from `model.json` by a script. No agent writes C.
     (kg m$^{-2}$ s$^{-1}$).
 
   - every physical number in the model is a value from `parameters.json` (directly, or through a parameter
-    whose value is one); only integers and simple fractions may appear bare.
+    whose value is one); only integers and simple fractions may appear bare;
+  - the interface width $\epsilon$ is read from the solver (`"from": "eps"`), never typed, because the tests
+    change it (enforced);
+  - every quantity that depends on $\epsilon$ carries the name it has in the derivation step that derived it
+    (enforced).
 
   (Added 2026-11-23 for the locked tests, which fix boundary values by field name and read these fluxes, and so
   that no constant can be tuned to pass a test.)
@@ -135,7 +148,7 @@ The initial state is written by a script from the contract quantities.
 | Role | What it is | Does | Never (enforced by the runner unless marked) |
 |---|---|---|---|
 | runner | script | owns the loop, budgets, stop rules and ledger; runs every script step; grades every step | — |
-| foreman | agent | picks the next step and states why | runs anything; changes this brief, a test or a grader; declares success |
+| foreman | agent | picks the next step, closes open questions, and states why | runs anything; changes this brief, a test or a grader; declares success |
 | mathematician | agent | reads papers, scores model types, derives, writes `model.json` | sees tests or graders; uses the network; writes C |
 | reader | agent (existing) | reads one paper's pages and returns claims with quotes | anything else |
 | scripts | deterministic | search (arXiv, the user's Zotero library), fetch, extract (text and equations), quote check, parse, codegen, build, tests | — |
@@ -144,7 +157,7 @@ Locked acceptance tests exist, and the agents do not see them:
 - water conservation;
 - energy conservation through phase change;
 - Gibbs–Thomson along a curved ice surface;
-- the speed of a flat front;
+- the speed and interface kinetics of a flat front, at two interface widths;
 - conduction and vapor diffusion through layers of grain and pore;
 - the Jacobian.
 
@@ -155,15 +168,15 @@ tests are a check on the model, not a target to fit.
 
 | Milestone | Done when | Step budget |
 |---|---|---|
-| 1. Literature | at least 8 papers in the library cover criteria 1–4; claims with checked quotes exist for each criterion | 20 |
-| 2. Model choice | `choice.json` scores at least 4 types on all criteria, and the choice cites checked claims | 6 |
-| 3. Derivation | every equation of the chosen model derived in graded steps | 25 |
-| 4. Model file | `model.json` passes every script check | 8 |
+| 1. Literature | at least 8 papers read, each with at least one claim whose quote a script found on its page | 30 |
+| 2. Model choice | `choice.json` scores at least 4 types on all criteria, and the choice cites checked claims; no question open | 6 |
+| 3. Derivation | every equation of the chosen model, and every phase-field parameter that is not a physical constant (as a formula in $\epsilon$ and the constants), derived in graded steps; no question open | 25 |
+| 4. Model file | `model.json` passes every script check; no question open | 8 |
 | 5. Code | generated, builds, Jacobian check passes | 8 |
-| 6. Acceptance tests | every locked test passes | 12 |
-| 7. Demonstration | the run finishes and its snapshots exist | 2 |
+| 6. Acceptance tests | every locked test passes | 30 |
+| 7. Demonstration | the run finishes and its snapshots exist | 3 |
 
-**Total budget:** 12 hours of wall time and 120 agent calls. A usage-limit stop pauses the run; it does not
+**Total budget:** 12 hours of wall time and 150 agent calls. A usage-limit stop pauses the run; it does not
 end it.
 
 ## 11. Rules of the work
@@ -183,6 +196,10 @@ end it.
 4. **Small steps.** One operation per derivation step; one question per reading step.
 5. **Stuck.** Say "stuck" only when this brief does not cover a decision. Write the question so that the user
    can answer it in one line.
+6. **Questions.** Write every doubt as a question in your answer, addressed to the foreman (a choice this
+   brief covers) or to the user. Every question is shown to the foreman. It must be closed before the model is
+   written (enforced): answered from a section of this brief, settled by a derivation step, deferred to the
+   user's after-run list, or put to the user.
 
 ## 12. Stop rules (enforced)
 
@@ -192,9 +209,11 @@ The run stops, writes its report and exits when:
 - three changed attempts at one objective fail;
 - a milestone exceeds its step budget;
 - the total budget is spent;
-- the foreman says stuck.
+- the foreman says stuck;
+- the foreman puts a question to the user (the run resumes with the user's answer).
 
-Nothing waits for a person mid-run. Every stop writes its open question into the report.
+Nothing waits for a person mid-run: a question for the user stops the run. Every stop writes its open question
+into the report.
 
 ## 13. Not checked by any script (listed in the report)
 

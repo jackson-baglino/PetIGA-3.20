@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The foreman's own check before a full run: five frozen run states, each with a known right next move.
 
-    venv_workflows/bin/python scripts/agentkit/check_foreman.py --goal workflows/model-development/goal/goal_v1.json
+    venv_workflows/bin/python scripts/agentkit/check_foreman.py --goal workflows/model-development/goal/goal_v2.json
         [--repeat 1]
 
 Each case is a state summary as the runner would build it (summary_for_foreman's shape) and a rule a script

@@ -1,6 +1,6 @@
 {
-  "comment": "Machine half of the goal brief for the first full run (plan of 2026-11-23). The text half is goal_v1.md. Read by scripts/agentkit/run_line.py.",
-  "brief": "workflows/model-development/goal/goal_v1.md",
+  "comment": "Machine half of the goal brief, version 2 (2026-11-24; version 1 ran the first full run, 20261123-224245, and is in git history). The text half is goal_v2.md. Read by scripts/agentkit/run_line.py.",
+  "brief": "workflows/model-development/goal/goal_v2.md",
   "parameters": "workflows/model-development/goal/parameters.json",
   "foreman": "workflows/model-development/agents/beth-model-foreman.md",
   "mathematician": "beth-mathematician",
@@ -37,7 +37,7 @@
         "read"
       ],
       "budget": 6,
-      "done_when": "a choose step passed: at least 4 model types scored on all criteria, the choice citing checked claims",
+      "done_when": "a choose step passed: at least 4 model types scored on all criteria, the choice citing checked claims; no question open",
       "done_rule": {
         "type": "pass_kind",
         "kind": "choose"
@@ -51,7 +51,7 @@
         "read"
       ],
       "budget": 25,
-      "done_when": "every equation of the chosen model derived in graded steps (the foreman judges completeness; at least one passing derive step)",
+      "done_when": "every equation of the chosen model, and every phase-field parameter that is not a physical constant (as a formula in eps and the constants), derived in graded steps (the foreman judges completeness; at least one passing derive step); no question open",
       "done_rule": {
         "type": "foreman",
         "kind": "derive"
@@ -65,7 +65,7 @@
         "derive"
       ],
       "budget": 8,
-      "done_when": "model.json passes every script check",
+      "done_when": "model.json passes every script check; no question open",
       "done_rule": {
         "type": "pass_kind",
         "kind": "model"
@@ -96,7 +96,7 @@
         "derive",
         "codegen"
       ],
-      "budget": 14,
+      "budget": 30,
       "auto": "tests",
       "done_when": "every locked acceptance test passed on code generated from the latest model",
       "done_rule": {
@@ -126,6 +126,7 @@
       "GT1_R5",
       "GT1_R10",
       "F1",
+      "F1_half",
       "K1_series",
       "K1_par_w05",
       "K1_par_w025",

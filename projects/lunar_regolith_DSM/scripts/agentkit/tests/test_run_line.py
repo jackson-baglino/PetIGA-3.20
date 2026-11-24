@@ -13,7 +13,7 @@ ROOT = KIT.parents[1]
 sys.path.insert(0, str(KIT))
 import run_line as RL  # noqa: E402
 
-GOAL = ROOT / "workflows" / "model-development" / "goal" / "goal_v1.json"
+GOAL = ROOT / "workflows" / "model-development" / "goal" / "goal_v2.json"
 
 
 def go(step, reason="next"):

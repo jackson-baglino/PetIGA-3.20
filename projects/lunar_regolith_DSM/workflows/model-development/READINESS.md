@@ -15,7 +15,7 @@ the evidence for each. "Open" marks what is not yet done.
 
 ## 1. Specification: task, range of validity, consequence class
 
-- **Task and scope:** `workflows/model-development/goal/goal_v1.md`, approved by the user on 2026-11-23,
+- **Task and scope:** `workflows/model-development/goal/goal_v2.md` (version 1 approved by the user on 2026-11-23; version 2 drafted 2026-11-24 for review),
   with one later format rule (field names and flux units, for the tests).
 - **Range of validity:** Earth-laboratory vapor (air at 1 atm), around $-20\,^\circ$C,
   $\alpha_c = 10^{-3}$, basalt grains. The grain values are the user's choice; they are typical handbook
