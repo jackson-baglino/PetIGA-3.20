@@ -717,7 +717,10 @@ def check_stops(state, goal, ledger, version, fake):
     if state["agent_calls"] >= goal["budget"]["agent_calls"]:
         raise Stop("budget", f"{state['agent_calls']} agent calls of {goal['budget']['agent_calls']}")
     m = goal["milestones"][state["milestone"]]
-    if state["steps_in_milestone"][m["id"]] >= milestone_budget(state, m):
+    # A milestone whose done condition is met is never stopped for its budget: the foreman still has to advance
+    # (run 2, S028 passed the model file on the last step and the run stopped anyway).
+    if state["steps_in_milestone"][m["id"]] >= milestone_budget(state, m) and \
+            not milestone_done(state, goal, state["milestone"]):
         raise Stop("milestone", f"milestone {m['id']} used its {milestone_budget(state, m)} steps")
     if not fake:
         now = claude_version()

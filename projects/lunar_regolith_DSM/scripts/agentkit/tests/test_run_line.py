@@ -249,6 +249,15 @@ class Runner(unittest.TestCase):
         self.assertEqual(rc2, 0)
         self.assertEqual(led2.verify(), [])
 
+    def test_done_milestone_is_not_stopped_for_its_budget(self):
+        g = json.loads(self.goal_file.read_text())
+        for m in g["milestones"]:
+            if m["id"] == "model":
+                m["budget"] = 1
+        self.goal_file.write_text(json.dumps(g))
+        _, _, led = self.run_with(HAPPY)            # the one model step passes and uses the whole budget
+        self.assertEqual(led.of("stop")[-1]["kind"], "success")
+
     def test_blocked_step_shows_its_questions_and_answers_reach_the_foreman(self):
         e = {"verdict": "FAIL", "kind": "derive", "checks": [{"check": "grade", "pass": False, "details": ""}],
              "message": "the mathematician returned blocked: which angle units?"}
