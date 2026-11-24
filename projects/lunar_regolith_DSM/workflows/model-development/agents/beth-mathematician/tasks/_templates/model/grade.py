@@ -72,7 +72,10 @@ def main(argv):
             try:
                 spec.loader.exec_module(mod)
                 rng = np.random.default_rng(7)
-                par = {k: (-20.0 if k == "temp0" else 1.0) for k, v in mod.PARAM_DEFAULT.items() if v is None}
+                # solver-side params get placeholders (temp0 = -20 C); the model's own params keep their values, so
+                # a test_range such as 9/10*rho_vs can be evaluated (found in the first full run, step S019)
+                par = {k: (v if v is not None else (-20.0 if k == "temp0" else 1.0))
+                       for k, v in mod.PARAM_DEFAULT.items()}
                 worst_rt, worst_vol, bad_range = 0.0, 0.0, []
                 for f in model["fields"]:
                     if not f.get("test_range"):
