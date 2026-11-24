@@ -42,6 +42,11 @@ files: `workflows.md` (workflows, their scripts and runs), `solver-c.md`
   "text read from files" in this sense.)
 - Do not create report or summary files unless the user asks for one. Answer
   in the conversation instead.
+- How to write to the user: top-down. Objectives or the answer first, as short
+  bullets; then the details as a linear series of steps (say which run in
+  parallel). Explain every term where it is used; never cite an internal label
+  (F7, M3, §1.4) without saying what it is. Write for a reader new to the
+  project. (User, 2026-11-23.)
 - Before creating any new file, look for an existing one that already does the
   job. Keep one place for each kind of thing.
 
