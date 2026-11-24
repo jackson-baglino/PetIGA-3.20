@@ -116,7 +116,9 @@ The code is generated from `model.json` by a script. No agent writes C.
   - for each contract quantity, an expression in the model's fields;
   - for each field, an expression from the contract quantities and $\psi$.
 
-  A script checks that the round trip returns the same values.
+  A script checks that the round trip returns the same values, and that every map is finite inside a grain
+  ($\psi = 0$). A field that has no meaning inside a grain states its value there (`grain_value`), which is
+  used only where $\psi = 0$ (added 2026-11-24).
 - **Scripts check:**
   - the units of every term;
   - the form above;

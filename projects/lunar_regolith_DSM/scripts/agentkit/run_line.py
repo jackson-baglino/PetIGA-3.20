@@ -109,7 +109,7 @@ def state_of(ledger, goal):
     ms = goal["milestones"]
     st = {"milestone": 0, "steps_in_milestone": {m["id"]: 0 for m in ms}, "agent_calls": 0, "steps": [],
           "attempts": {}, "last_fail": {}, "outputs": {}, "tests": {}, "started": None, "seconds": 0.0,
-          "questions": {}}
+          "questions": {}, "extra_budget": {}}
     for e in ledger.events:
         if e["event"] == "run_start":
             st["started"] = e.get("epoch")
@@ -134,6 +134,8 @@ def state_of(ledger, goal):
             st["agent_calls"] += 1
         elif e["event"] == "tests_reset":
             st["tests"] = {}
+        elif e["event"] == "budget_extended":
+            st["extra_budget"][e["milestone"]] = st["extra_budget"].get(e["milestone"], 0) + int(e["extra"])
         elif e["event"] == "question_raised":
             st["questions"][e["qid"]] = {"id": e["qid"], "from_step": e.get("by", "foreman"), "to": e.get("to", "user"),
                                          "text": e["text"], "status": "open"}
@@ -250,7 +252,7 @@ def summary_for_foreman(state, goal, ledger):
                "outputs": sorted((e.get("outputs") or {}).keys())} for e in state["steps"] if e["verdict"] == "PASS"]
     left = {"hours": round(goal["budget"]["hours"] - state["seconds"] / 3600, 2),
             "agent_calls": goal["budget"]["agent_calls"] - state["agent_calls"],
-            "steps_in_this_milestone": ms["budget"] - state["steps_in_milestone"][ms["id"]]}
+            "steps_in_this_milestone": milestone_budget(state, ms) - state["steps_in_milestone"][ms["id"]]}
     return {"milestone": {"index": state["milestone"] + 1, "id": ms["id"], "name": ms["name"],
                           "done_when": ms["done_when"], "allowed_kinds": ms["kinds"],
                           "done_now": milestone_done(state, goal, state["milestone"])},
@@ -688,14 +690,19 @@ def objective_key(step):
     return f"{step['kind']}:{step.get('test_id') or step.get('paper_id') or step['objective'][:80]}"
 
 
+def milestone_budget(state, m):
+    """A milestone's step budget: the goal's, plus any extension the user granted on resume (in the ledger)."""
+    return m["budget"] + (state.get("extra_budget") or {}).get(m["id"], 0)
+
+
 def check_stops(state, goal, ledger, version, fake):
     if state["seconds"] > goal["budget"]["hours"] * 3600:
         raise Stop("budget", f"wall time {state['seconds'] / 3600:.1f} h of {goal['budget']['hours']} h")
     if state["agent_calls"] >= goal["budget"]["agent_calls"]:
         raise Stop("budget", f"{state['agent_calls']} agent calls of {goal['budget']['agent_calls']}")
     m = goal["milestones"][state["milestone"]]
-    if state["steps_in_milestone"][m["id"]] >= m["budget"]:
-        raise Stop("milestone", f"milestone {m['id']} used its {m['budget']} steps")
+    if state["steps_in_milestone"][m["id"]] >= milestone_budget(state, m):
+        raise Stop("milestone", f"milestone {m['id']} used its {milestone_budget(state, m)} steps")
     if not fake:
         now = claude_version()
         if now != version:
@@ -958,6 +965,10 @@ def main(argv=None):
             p.add_argument("--auto-resume", action="store_true")
             p.add_argument("--answer", action="append", default=[], metavar="QID=TEXT",
                            help="the user's answer to an open question (after a needs_user stop); repeatable")
+            p.add_argument("--extend", action="append", default=[], metavar="MILESTONE=STEPS",
+                           help="the user grants a milestone more steps (after a milestone stop); recorded in the "
+                                "ledger with --reason")
+            p.add_argument("--reason", help="why the user granted the extension (required with --extend)")
     a = ap.parse_args(argv)
     if a.cmd == "start":
         goal = load_goal(a.goal, a.dev)
@@ -971,6 +982,15 @@ def main(argv=None):
         if agentlib.sha256(rdir / "goal.json") != goal["_goal_sha"]:
             sys.exit("the goal file changed since the run started; refusing")
     ledger = Ledger(rdir / "ledger.jsonl")
+    if getattr(a, "extend", None):
+        if not a.reason:
+            sys.exit("--extend needs --reason (it is recorded in the ledger as the user's decision)")
+        ids = {m["id"] for m in goal["milestones"]}
+        for item in a.extend:
+            mid, _, n = item.partition("=")
+            if mid not in ids or not n.isdigit() or not 0 < int(n) <= 20:
+                sys.exit(f"--extend {item!r}: need MILESTONE=STEPS with a milestone id {sorted(ids)} and 1-20 steps")
+            ledger.add("budget_extended", milestone=mid, extra=int(n), by="user", reason=a.reason)
     if getattr(a, "answer", None):
         st = state_of(ledger, goal)
         for item in a.answer:

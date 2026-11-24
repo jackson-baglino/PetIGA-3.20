@@ -129,7 +129,10 @@ def main(argv):
                             if not ok:
                                 nonfinite.append(f"psi={psi:g}, ice share {ice_share:g}: {back}")
                 checks.append({"check": "contract maps finite inside and at the edge of a grain (psi = 0, 1e-12, "
-                               "1e-6, 1e-3)", "pass": not nonfinite, "details": "; ".join(nonfinite)[:600] or "ok"})
+                               "1e-6, 1e-3)", "pass": not nonfinite,
+                               "details": ("; ".join(nonfinite)[:500] + " -- a field with no meaning inside a grain "
+                                           "may state its value there with 'grain_value' (model_format.schema.json)")
+                               if nonfinite else "ok"})
             except Exception as e:  # noqa: BLE001 - any failure of the agent's maps is a failed check
                 checks.append({"check": "contract round trip", "pass": False, "details": f"{type(e).__name__}: {e}"})
     n_ok, n, rows = common.step_checks(answer, ws)

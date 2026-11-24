@@ -227,6 +227,28 @@ class Runner(unittest.TestCase):
         self.assertTrue(300 <= w <= 6 * 3600 or w == 6 * 3600, w)
         self.assertNotEqual(w, RL.WAIT_DEFAULT_S)
 
+    def test_user_extension_resumes_after_a_milestone_stop(self):
+        g = json.loads(self.goal_file.read_text())
+        for m in g["milestones"]:
+            if m["id"] == "model":
+                m["budget"] = 1
+        self.goal_file.write_text(json.dumps(g))
+        model = {"kind": "model", "objective": "write model.json", "inputs": ["S012"]}
+        fail = {"verdict": "FAIL", "checks": [{"check": "grain", "pass": False}], "message": "x"}
+        foreman = HAPPY[:15] + [go(model), go(dict(model, objective="again")), advance()]
+        rc, rdir, led = self.run_with(foreman, steps={"read": {"counts": {"quote_ok": 3}}, "S013": fail})
+        self.assertEqual(led.of("stop")[-1]["kind"], "milestone")
+        scen = self.dir / "scenario.json"
+        with self.assertRaises(SystemExit):              # an extension needs a reason
+            RL.main(["resume", "--run", str(rdir), "--fake", str(scen), "--extend", "model=2"])
+        rc2 = RL.main(["resume", "--run", str(rdir), "--fake", str(scen), "--extend", "model=2",
+                       "--reason", "harness fix: grain_value"])
+        led2 = RL.Ledger(rdir / "ledger.jsonl")
+        self.assertEqual(led2.of("budget_extended")[0]["by"], "user")
+        self.assertEqual(led2.of("stop")[-1]["kind"], "success")
+        self.assertEqual(rc2, 0)
+        self.assertEqual(led2.verify(), [])
+
     def test_foreman_sees_the_failed_check_first(self):
         checks = [{"check": f"passing check {i}", "pass": True, "details": "x" * 200} for i in range(8)]
         checks.append({"check": "contract maps finite at psi = 0", "pass": False, "details": "ZeroDivisionError"})
