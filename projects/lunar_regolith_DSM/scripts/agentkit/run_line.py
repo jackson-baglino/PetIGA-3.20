@@ -237,11 +237,13 @@ def foreman_schema(goal):
                              "test_id": {"type": "string"}}}}}
 
 
-def call_foreman(rdir, goal, state, ledger, fake=None):
-    """One decision, from a tool-less headless session in an empty folder. Returns (decision, info)."""
+def call_foreman(rdir, goal, state, ledger, fake=None, summary=None):
+    """One decision, from a tool-less headless session in an empty folder. Returns (decision, info).
+    `summary` replaces the state computed from the ledger (used by the foreman's frozen-state check)."""
     n = len(ledger.of("foreman")) + 1
+    summ = summary if summary is not None else summary_for_foreman(state, goal, ledger)
     prompt = ("# The goal brief\n\n" + (ROOT / goal["brief"]).read_text() + "\n\n# The run's state (JSON, written by "
-              "the runner from its ledger)\n\n```json\n" + json.dumps(summary_for_foreman(state, goal, ledger), indent=1)
+              "the runner from its ledger)\n\n```json\n" + json.dumps(summ, indent=1)
               + "\n```\n\nReturn your one decision in the required JSON form.")
     (rdir / "foreman").mkdir(exist_ok=True)
     (rdir / "foreman" / f"{n:03d}_prompt.md").write_text(prompt)
