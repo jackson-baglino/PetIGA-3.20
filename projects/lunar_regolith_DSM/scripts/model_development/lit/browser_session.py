@@ -62,7 +62,8 @@ def login(timeout_s=300):
         ctx = _context(p, headless=False)
         page = ctx.new_page()
         page.goto(REDIRECTOR + urllib.parse.quote(TEST_URL, safe=""), wait_until="domcontentloaded")
-        print("A browser window is open. Sign in with your access.caltech account (and Duo). "
+        print("A browser window is open. Sign in with your access.caltech account (and Duo) if asked; on the "
+              "campus network the redirector goes straight to the publisher. "
               f"Waiting up to {timeout_s // 60} min for the publisher page...", flush=True)
         t0 = time.time()
         while time.time() - t0 < timeout_s:
@@ -70,10 +71,37 @@ def login(timeout_s=300):
                 print("signed in: the session is saved in the private browser profile", flush=True)
                 ctx.close()
                 return 0
-            time.sleep(2)
+            page.wait_for_timeout(2000)     # not time.sleep: the page's URL updates only while Playwright runs
         ctx.close()
         print("timed out before reaching the publisher page; run login again", flush=True)
         return 1
+
+
+def _navigate_for_pdf(page, url, dest, settle_ms=8000):
+    """Open url in the page, as a reader would, and keep the PDF it returns: as a download (headless Chrome) or as
+    the document the PDF viewer shows (a visible window). Waits a few seconds so that a publisher's browser check
+    can finish. True when a file starting with %PDF- was written."""
+    responses, downloads = [], []
+    page.on("response", lambda r: responses.append(r))
+    page.on("download", lambda d: downloads.append(d))
+    try:
+        page.goto(url, wait_until="load", timeout=90000)
+    except Exception:  # noqa: BLE001 - a navigation that turns into a download raises; the download is kept
+        pass
+    page.wait_for_timeout(settle_ms)
+    if downloads:
+        downloads[-1].save_as(str(dest))
+        return dest.read_bytes()[:5] == b"%PDF-"
+    for r in reversed(responses):
+        if "application/pdf" in (r.headers.get("content-type") or ""):
+            try:
+                body = r.body()
+            except Exception:  # noqa: BLE001
+                continue
+            if body[:5] == b"%PDF-":
+                dest.write_bytes(body)
+                return True
+    return False
 
 
 def fetch(doi, out, headless=True):
@@ -89,9 +117,12 @@ def fetch(doi, out, headless=True):
         ctx = _context(p, headless=headless)
         try:
             page = ctx.new_page()
-            page.goto(REDIRECTOR + urllib.parse.quote("https://doi.org/" + doi, safe=""), wait_until="domcontentloaded",
+            page.goto(REDIRECTOR + urllib.parse.quote("https://doi.org/" + doi, safe=""), wait_until="load",
                       timeout=90000)
-            page.wait_for_timeout(3000)
+            for _ in range(10):                 # follow redirect hops (doi.org -> link.aps.org -> journals.aps.org)
+                page.wait_for_timeout(1500)
+                if page.evaluate(CITATION_PDF_JS) or _on_login_page(page.url):
+                    break
             if _on_login_page(page.url):
                 return None, "the Caltech session has expired: NEEDS THE USER (run browser_session.py login)"
             pdf_url = page.evaluate(CITATION_PDF_JS)
@@ -102,23 +133,14 @@ def fetch(doi, out, headless=True):
             notes = []
             for u in urls:
                 u = urllib.parse.urljoin(page.url, u)
-                r = ctx.request.get(u, timeout=120000)          # the browser's cookies go with the request
-                body = r.body()
-                if body[:5] == b"%PDF-":
-                    dest.write_bytes(body)
-                else:                                          # some sites serve the PDF only as a download
-                    try:
-                        with page.expect_download(timeout=60000) as dl:
-                            page.goto(u)
-                        dl.value.save_as(str(dest))
-                    except Exception as e:  # noqa: BLE001
-                        notes.append(f"{urllib.parse.urlparse(u).hostname}: HTTP {r.status}, not a PDF "
-                                     f"({type(e).__name__})")
-                        continue
-                ok, why = L.check_pdf(dest)
-                if ok:
-                    return dest, None
-                notes.append(f"{urllib.parse.urlparse(u).hostname}: {why}")
+                if _navigate_for_pdf(page, u, dest):
+                    ok, why = L.check_pdf(dest)
+                    if ok:
+                        return dest, None
+                    notes.append(f"{urllib.parse.urlparse(u).hostname}: {why}")
+                else:
+                    notes.append(f"{urllib.parse.urlparse(u).hostname}: no PDF came back (landed on "
+                                 f"{urllib.parse.urlparse(page.url).hostname})")
             return None, "; ".join(notes)[:400]
         finally:
             ctx.close()
