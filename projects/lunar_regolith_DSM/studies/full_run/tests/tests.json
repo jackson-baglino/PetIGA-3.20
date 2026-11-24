@@ -199,7 +199,7 @@
   },
   {
    "id": "F1",
-   "claim": "A flat ice front grows into vapor held at 1.001 rho_vs a distance l away at v = (rho_inf - rho_vs)/(rho_i (beta' + l/D)) to 8 % in every time window (the slope 1/D of resistance against l is reported). Run at supersaturation 1e-3 (relocked 2026-11-23): at 1e-2 the reference phase-field front moved 3 interface widths per relaxation time and its speed was 40 % below the sharp-interface value, while at 1e-3 and 1e-4 it is within 3 % and 1 % (calibration 20261123-221606). Gate: speed within 8 % in every window; the slope of resistance against gap length is reported only (slope tolerance 1.0), because at 1e-3 the front moves only a few um and the fit is fragile (round-2 blind review). The broken copies fail the speed gate at 4-5 times the tolerance.",
+   "claim": "A flat ice front grows into vapor held at 1.001 rho_vs a distance l away at v = (rho_inf - rho_vs)/(rho_i (beta' + l/D)) to 8 % in every time window (the slope 1/D of resistance against l is reported). Run at supersaturation 1e-3 (relocked 2026-11-23): at 1e-2 the reference phase-field front moved 3 interface widths per relaxation time and its speed was 40 % below the sharp-interface value, while at 1e-3 and 1e-4 it is within 3 % and 1 % (calibration 20261123-221606). Gate: speed within 8 % in every window; the slope of resistance against gap length is reported only (slope tolerance 1.0), because at 1e-3 the front moves only a few um and the fit is fragile (round-2 blind review). The broken copies fail the speed gate at 4-5 times the tolerance. Kinetic gate (added 2026-11-24): in every window the kinetic resistance R - l/D, with the physical D, is within 12 % of beta' (reference A1: 1.059; the first full run's model: 0.518; calibration 20261124-101112).",
    "runner": "solver",
    "geometry": "fr_F1_1D_L140um_N700",
    "experiment": "fr_F1_front_6e4s",
@@ -239,7 +239,62 @@
     "--slope-tol",
     "1.0",
     "--t-skip",
-    "1.2e4"
+    "1.2e4",
+    "--kin-tol",
+    "0.12"
+   ]
+  },
+  {
+   "id": "F1_half",
+   "claim": "As F1, at half the interface width (eps = 0.4292 um, mesh doubled; the model reads eps from the solver). With F1 it checks that the model's phase-field parameters follow its own equations as the width changes: the kinetic resistance R - l/D must stay near beta' at both widths (added 2026-11-24). Kinetic gate within 12 % as in F1 (reference A1 at this width: 1.020; a copy of A1 whose relaxation time scales as eps instead of eps^2: 2.055, though it passes F1).",
+   "runner": "solver",
+   "geometry": "fr_F1_1D_L140um_N1400_eps0.43um",
+   "experiment": "fr_F1_front_6e4s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "candidate",
+    "-xi_T",
+    "1",
+    "-xi_v",
+    "1",
+    "-psi_file",
+    "studies/full_run/data/F1_half/psi.dat",
+    "-initial_cond",
+    "studies/full_run/data/F1_half/state.dat",
+    "-t_start",
+    "0",
+    "-dt_start",
+    "1e-4",
+    "-gen_dirichlet",
+    "rho_v:x1=8.4953396240e-04,T:x0=-20,T:x1=-20"
+   ],
+   "ranks": 1,
+   "wall_minutes": 20,
+   "setup": "setup_F1.py",
+   "setup_args": [
+    "--sigma",
+    "0.001",
+    "--test-id",
+    "F1_half",
+    "--geometry",
+    "fr_F1_1D_L140um_N1400_eps0.43um",
+    "--eps",
+    "4.292e-7"
+   ],
+   "check": "check_F1.py",
+   "check_args": [
+    "--rho-inf",
+    "8.4953396240e-04",
+    "--tol",
+    "0.08",
+    "--slope-tol",
+    "1.0",
+    "--t-skip",
+    "1.2e4",
+    "--kin-tol",
+    "0.12"
    ]
   },
   {

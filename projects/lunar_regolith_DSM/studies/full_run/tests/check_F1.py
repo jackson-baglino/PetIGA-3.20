@@ -18,7 +18,12 @@ PASS when
   1. every window has |v / v_pred(l) - 1| <= tol;
   2. the slope of R(l) = (rho_inf - rho_vs)/(rho_i v) against l, which is 1/D, gives |slope D - 1| <= slope_tol
      (diffusion resistance measured separately from the kinetic one; intercept/beta' is reported);
-  3. the ice grew.
+  3. the ice grew;
+  4. (when --kin-tol is given) the kinetic resistance, measured in each window as R - l/D with the physical D,
+     is within kin-tol of beta' in every window: |(R - l/D)/beta' - 1| <= kin-tol. This isolates the interface
+     kinetics from the diffusion resistance that dilutes them in the speed (added 2026-11-24, after the first
+     full run's model had half the kinetic resistance; run at two interface widths, F1 and F1_half, it fails a
+     model whose phase-field parameters do not follow its equations as the width changes).
 """
 import os
 import sys
@@ -40,6 +45,7 @@ def main(argv=None):
     ap.add_argument("--beta", type=float, default=PAR["beta"])
     ap.add_argument("--D", type=float, default=PAR["D_v"])
     ap.add_argument("--rho-i", type=float, default=PAR["rho_i"])
+    ap.add_argument("--kin-tol", type=float, default=None, help="gate on the kinetic resistance (see 4.)")
     a = ap.parse_args(argv)
     run = a.run_folder
     L = float(run_opts(run)["-Lx"])
@@ -58,12 +64,16 @@ def main(argv=None):
     ratio = v / v_pred
     R = drho / (a.rho_i * v)
     slope, icpt = linfit(l_mid, R)
-    ok = bool(np.all(np.abs(ratio - 1) <= a.tol) and abs(slope * a.D - 1) <= a.slope_tol and s[-1] > s[0])
+    kin = (R - l_mid / a.D) / a.beta
+    kin_ok = a.kin_tol is None or bool(np.all(np.abs(kin - 1) <= a.kin_tol))
+    ok = bool(np.all(np.abs(ratio - 1) <= a.tol) and abs(slope * a.D - 1) <= a.slope_tol and s[-1] > s[0]
+              and kin_ok)
     return emit({"run_folder": run, "L": L, "drho": drho, "s_start": s[0], "s_end": s[-1], "t_end": t[-1],
                  "window_t": tb, "l_mid_um": l_mid * 1e6, "v_measured": v, "v_predicted": v_pred,
                  "v_ratio": ratio, "max_abs_ratio_err": float(np.max(np.abs(ratio - 1))), "tol": a.tol,
                  "slope_times_D": slope * a.D, "slope_tol": a.slope_tol, "intercept_over_beta": icpt / a.beta,
-                 "pass": ok})
+                 "kinetic_over_beta": kin, "max_abs_kinetic_err": float(np.max(np.abs(kin - 1))),
+                 "kin_tol": a.kin_tol, "pass": ok})
 
 
 if __name__ == "__main__":

@@ -1,0 +1,9 @@
+# Full-run acceptance test F1 (flat front speed). 1D bar, 140 um, 700 quadratic elements
+# (h = 0.2 um = eps/4.3); 702 nodes x 3 = 2,106 unknowns (1D on one rank may be smaller).
+# Ice slab [0, 20 um] against x0; rho_v held at x1 by -gen_dirichlet. psi = 1 (no grains).
+-dim 1
+-Lx 1.4e-4
+-Nx 700
+-periodic 0
+-eps 8.584e-7
+-delt_t 1.0e-4

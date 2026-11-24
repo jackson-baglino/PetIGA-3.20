@@ -19,8 +19,11 @@ def main(argv=None):
     ap = Setup.parser(__doc__)
     ap.add_argument("--s0", type=float, default=20e-6)
     ap.add_argument("--sigma", type=float, default=0.01, help="rho_inf/rho_vs - 1")
+    ap.add_argument("--test-id", default="F1", help="names the data folder (F1, F1_half)")
+    ap.add_argument("--geometry", default="fr_F1_1D_L140um_N700")
+    ap.add_argument("--eps", type=float, default=PAR["eps"], help="interface parameter of the initial profile")
     a = ap.parse_args(argv)
-    s = Setup("F1", "fr_F1_1D_L140um_N700", a)
+    s = Setup(a.test_id, a.geometry, a)
     x = s.X
     L = float(x.max())
     rvs = float(rho_vs(PAR["T0_C"]))
@@ -28,7 +31,7 @@ def main(argv=None):
     l0 = L - a.s0
     rint = rvs + (rinf - rvs) * PAR["beta"] / (PAR["beta"] + l0 / PAR["D_v"])
     rho = rint + (rinf - rint) * np.clip((x - a.s0) / l0, 0.0, 1.0)
-    ice = tanh_step(x, a.s0, PAR["eps"])
+    ice = tanh_step(x, a.s0, a.eps)
     psi = np.ones(s.shape3)
     s.write_psi(psi)
     s.write_state(psi, ice, PAR["T0_C"], rho)

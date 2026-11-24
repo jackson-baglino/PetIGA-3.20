@@ -65,7 +65,8 @@ PLAN = [
 
 def apply_edit(model, edit):
     """Replace exactly one occurrence of a text in the named place: equations.<field>.<F0|F1> or functions.<name>;
-    or replace a whole parameter: ["params.<name>", null, {new parameter}]. A list of edits applies each in turn."""
+    or replace (or add) a whole parameter: ["params.<name>", null, {new parameter}]. A list of edits applies each
+    in turn."""
     if edit and isinstance(edit[0], list):
         for e in edit:
             model = apply_edit(model, e)
@@ -74,9 +75,12 @@ def apply_edit(model, edit):
     if where.startswith("params."):
         name = where.split(".", 1)[1]
         idx = [i for i, q in enumerate(model["params"]) if q["name"] == name]
-        if len(idx) != 1:
+        if len(idx) > 1:
             raise SystemExit(f"edit {where}: parameter {name!r} found {len(idx)} times")
-        model["params"][idx[0]] = new
+        if idx:
+            model["params"][idx[0]] = new
+        else:
+            model["params"].append(new)                 # a planted copy may add a parameter
         return model
     kind, key, *rest = where.split(".")
     if kind == "equations":

@@ -1,0 +1,43 @@
+{
+ "id": "F1_half",
+ "claim": "As F1, at half the interface width (eps = 0.4292 um, mesh doubled; the model reads eps from the solver). With F1 it checks that the model's phase-field parameters follow its own equations as the width changes: the kinetic resistance R - l/D must stay near beta' at both widths (added 2026-11-24). Kinetic gate within 12 % as in F1 (reference A1 at this width: 1.020; a copy of A1 whose relaxation time scales as eps instead of eps^2: 2.055, though it passes F1).",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 20.0,
+  "grid": [
+   1400,
+   1,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 4200,
+  "dofs_per_rank": 4200
+ },
+ "started": "20261124-101323",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261124-101309/fullrun1_as_written/F1_half/20261124-101323_setup.log"
+ },
+ "exit": 91,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261124-101309/fullrun1_as_written/F1_half/runs/fr_F1_1D_L140um_N1400_eps0.43um/2026-11-24__10.13.23_fr_F1_front_6e4s_md_F1_half",
+ "check": {
+  "pass": false,
+  "error": "run stopped at t = 0 s before t_final = 60000 s",
+  "exit": 1
+ },
+ "pass": false,
+ "wall_seconds": 0.5
+}

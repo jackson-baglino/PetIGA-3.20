@@ -1,0 +1,13 @@
+[{"label": "A1", "model": "A1.json", "edit": null, "tests": ["F1", "F1_half"], "expect": "pass"},
+ {"label": "fullrun1_as_written", "model": "calibration/fullrun1_S033.json", "edit": null,
+  "tests": ["F1", "F1_half"], "expect": "fail"},
+ {"label": "A1_tau_wrong_eps_power_at_eps", "model": "A1.json",
+  "edit": [["equations.phi.F0", "phi_t + ", "(eps0/eps)*phi_t + "],
+           ["params.eps0", null, {"name": "eps0", "units": "m", "value": 8.584e-7,
+                                  "description": "planted error: tau scales as eps, not eps^2"}]],
+  "tests": ["F1"], "expect": "pass"},
+ {"label": "A1_tau_wrong_eps_power_at_half_eps", "model": "A1.json",
+  "edit": [["equations.phi.F0", "phi_t + ", "(eps0/eps)*phi_t + "],
+           ["params.eps0", null, {"name": "eps0", "units": "m", "value": 8.584e-7,
+                                  "description": "planted error: tau scales as eps, not eps^2"}]],
+  "tests": ["F1_half"], "expect": "fail"}]

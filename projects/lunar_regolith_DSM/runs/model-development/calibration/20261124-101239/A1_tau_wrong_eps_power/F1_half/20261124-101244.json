@@ -1,0 +1,104 @@
+{
+ "id": "F1_half",
+ "claim": "As F1, at half the interface width (eps = 0.4292 um, mesh doubled; the model reads eps from the solver). With F1 it checks that the model's phase-field parameters follow its own equations as the width changes: the kinetic resistance R - l/D must stay near beta' at both widths (added 2026-11-24).",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 20.0,
+  "grid": [
+   1400,
+   1,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 4200,
+  "dofs_per_rank": 4200
+ },
+ "started": "20261124-101244",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261124-101239/A1_tau_wrong_eps_power/F1_half/20261124-101244_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261124-101239/A1_tau_wrong_eps_power/F1_half/runs/fr_F1_1D_L140um_N1400_eps0.43um/2026-11-24__10.12.44_fr_F1_front_6e4s_md_F1_half",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261124-101239/A1_tau_wrong_eps_power/F1_half/runs/fr_F1_1D_L140um_N1400_eps0.43um/2026-11-24__10.12.44_fr_F1_front_6e4s_md_F1_half",
+  "L": 0.00014,
+  "drho": 8.486852763373194e-07,
+  "s_start": 2.0000000000000032e-05,
+  "s_end": 2.258869793481183e-05,
+  "t_end": 60026.87247984238,
+  "window_t": [
+   12093.604378093629,
+   20082.482395051753,
+   28071.36041200988,
+   36060.238428968005,
+   44049.11644592613,
+   52037.99446288426,
+   60026.87247984238
+  ],
+  "l_mid_um": [
+   119.3158915523352,
+   118.97022618772976,
+   118.62428852618713,
+   118.27807085624869,
+   117.93156574122057,
+   117.58477153155759
+  ],
+  "v_measured": [
+   4.32513804566702e-11,
+   4.328526808689234e-11,
+   4.3319549462781493e-11,
+   4.3355367641601815e-11,
+   4.339151077926948e-11,
+   4.3427741918503963e-11
+  ],
+  "v_predicted": [
+   6.78047415975397e-11,
+   6.789553205817264e-11,
+   6.798663778936696e-11,
+   6.807806239011493e-11,
+   6.816980941896898e-11,
+   6.8261880927935e-11
+  ],
+  "v_ratio": [
+   0.6378813551623296,
+   0.6375274892875967,
+   0.6371774053159108,
+   0.6368478496517419,
+   0.6365209342538565,
+   0.6361931626869647
+  ],
+  "max_abs_ratio_err": 0.3638068373130353,
+  "tol": 0.08,
+  "slope_times_D": 0.9520916350813092,
+  "slope_tol": 1.0,
+  "intercept_over_beta": 2.0954932565145756,
+  "kinetic_over_beta": [
+   2.0543506014273323,
+   2.054554675305951,
+   2.0547378487292347,
+   2.0548237118549446,
+   2.0548938703965276,
+   2.054964257101037
+  ],
+  "max_abs_kinetic_err": 1.054964257101037,
+  "kin_tol": null,
+  "pass": false,
+  "exit": 1
+ },
+ "pass": false,
+ "wall_seconds": 4.9
+}
