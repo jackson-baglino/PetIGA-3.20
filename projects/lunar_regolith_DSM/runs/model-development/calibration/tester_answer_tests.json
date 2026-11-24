@@ -1,0 +1,178 @@
+[
+ {
+  "id": "W1",
+  "checks": "Water conservation with grains. A closed 20 x 20 um box (2D, 82^2 nodes, 20,172 unknowns, 1 rank) holds a grain disk (R = 5 um, edge width w_g = 0.5 um) and an ice lens on its left side (R = 3 um, eps = 0.8584 um), so there are two ice-grain-gas contact lines. The gas starts at rho_v = 0.2 rho_vs. The ice sublimates until the gas saturates. Run length 20 s.",
+  "expected": "Total water per unit depth, W = rho_i int(ice_fraction) + int(gas_fraction rho_v) [kg/m], is constant. The change is judged against the phase-changed mass dV = change of int(gas_fraction rho_v), expected 0.8 rho_vs x 302 um^2 = 2.05e-13 kg/m (1.2e-5 of the ice). Gates: |dW|/|dV| <= tol; the gas saturated, |u_end| = |<rho_v>_gas/rho_vs(T_gas) - 1| <= 0.05 (it starts at -0.8); and dV > 0. The integrals come from the first and last gen_evo rows when the printed digits resolve W to tol/10 of dV. Otherwise the check falls back to exact B-spline integrals of the first and last snapshots. Reported but not gated: an energy balance (sensible heat + L dV)/(L dV).",
+  "source": "Mass conservation of water (ice + vapor) in a closed domain with no-flux walls (brief, section 5, criterion 2). Saturation end state: flat-ice equilibrium; the Gibbs-Thomson shift (~3e-4) and the sublimation cooling (2.5 mK, so 2.4e-4 in rho_vs) are negligible against 0.05. Areas and dV come from quadrature in scratch/calc.py.",
+  "catches": "Each error below moves dW/dV by far more than the 0.02 tolerance. (1) A doubled or missing ice-vapor source term in one equation only: dW/dV = 1.0 (synthetic check: 1.0). (2) Vapor stored in the grain (psi factor missing from the vapor storage), so the model's conserved water is not the contract water: dW/dV ~ 0.25 (synthetic: -0.25). (3) Exchange too slow or blocked: u_end stays near -0.8 instead of within 0.05.",
+  "tolerance_proposed": "--tol 0.02 (|dW|/|dV|); --sat-tol 0.05 (|u_end|)",
+  "tolerance_why": "The discrete equations conserve water exactly when written in conservation form with natural no-flux walls, so the error budget is (a) the nonlinear solver residual, (b) the printed resolution of gen_evo.dat (at 7 digits: 0.4 % of dV for this ice/gas ratio, which is why the ice is a small cap and the gas area is large), and (c) in the snapshot fallback, the nodal-product approximation of int(gas rho_v), which is uniform at the end. Two percent bounds these with a margin and still sits 10x below the smallest planted conservation error considered (0.25). The saturation tolerance of 0.05 is 16x the sum of the physical offsets (Gibbs-Thomson plus cooling, ~5e-4), and 16x smaller than the starting deficit.",
+  "files": [
+   "tests/setup_W1.py",
+   "tests/check_W1.py",
+   "tests/common.py",
+   "tests/opts/geometry/fr_W1_box20um_N80.opts",
+   "tests/opts/experiment/fr_W1_closed_20s.opts"
+  ]
+ },
+ {
+  "id": "GT1_R5",
+  "checks": "Gibbs-Thomson at a curved ice surface. One ice disk, R = 5 um, sits centered in a closed 22 x 22 um box with psi = 1 (24,300 unknowns, 1 rank). The gas starts at flat-ice saturation (u = 0) and must rise to the curved-surface value. Run length 2e4 s (3.4 tau).",
+  "expected": "u = rho_v/rho_vs(T_gas) - 1 = d0/R_half = 2.03e-4, with d0 = 1.01517e-9 m. u is the mean over pure-gas nodes (gas_fraction > 0.99) of the last snapshot. R_half is the 0.5 level of ice_fraction, from a line fit of atanh(1 - 2 ice) against r over the band nodes. Gates: |u/(d0/R_half) - 1| <= 0.15; settled, |u_last - u_prev| <= 0.1 d0/R; the disk survived, |R_half/5 um - 1| <= 0.1.",
+  "source": "Gibbs-Thomson relation rho_v = rho_vs (1 + d0 kappa) with kappa = 1/R for a disk in 2D (brief, section 5, criterion 3; Kaempfer & Plapp 2009, Eq. 13 for d0). The closed-box equilibrium is stable, not a balance that holds only for a while: the gas holds about 1e-6 of the ice mass, so any shrinkage raises the gas supersaturation by about 1e6 times more than it raises the Gibbs-Thomson value, and the disk stops. Vapor equilibration time ~ (gas area/perimeter) beta' ~ 1e-3 s, far shorter than the run.",
+  "catches": "(1) Doubled d0 or gamma: err = +1.0. (2) Missing curvature coupling: err = -1.0. (3) Curvature sign flipped: err = -2.0. Synthetic checks reproduce all three. A kinetic-coefficient error does not move this test (it measures equilibrium), so F1 covers kinetics separately.",
+  "tolerance_proposed": "--tol 0.15; --settle-tol 0.1",
+  "tolerance_why": "The diffuse interface makes the radius ambiguous at order (eps/R)^2. For a tanh profile, R_area^2 = R_half^2 + pi^2 eps^2/3, which differs by 4.7 % at R = 5 um (scratch/calc.py). Thin-interface corrections of the phase-field calibration are of the same order. The signal is only 1.7e-7 kg/m^3 (2e-4 relative), so the solver tolerance on rho_v adds up to a few percent. Fifteen percent covers these and still rejects every planted error by a factor of 6 or more. The settle tolerance of 0.1 d0/R requires that u is no longer drifting at the end.",
+  "files": [
+   "tests/setup_GT1.py",
+   "tests/check_GT1.py",
+   "tests/common.py",
+   "tests/opts/geometry/fr_GT_box22um_N88.opts",
+   "tests/opts/experiment/fr_GT_isothermal_2e4s.opts"
+  ]
+ },
+ {
+  "id": "GT1_R10",
+  "checks": "Same as GT1_R5 with R = 10 um in a 32 x 32 um box (50,700 unknowns, 1 rank). With GT1_R5, this checks the 1/R dependence.",
+  "expected": "u = d0/R_half = 1.015e-4, within 15 %. Taken together, u(5 um)/u(10 um) must be ~2. A model with an R-independent excess c fails at least one of the two entries, because d0/R differs by 2x while the tolerance is 15 %.",
+  "source": "Gibbs-Thomson, as for GT1_R5.",
+  "catches": "The errors listed for GT1_R5, plus an offset that does not depend on R (a constant shift of the equilibrium vapor), which cannot fit both radii within 15 %.",
+  "tolerance_proposed": "--tol 0.15; --settle-tol 0.1",
+  "tolerance_why": "The radius ambiguity is smaller here (1.2 % at R = 10 um), but the signal is half as large (8.6e-8 kg/m^3), so the solver-tolerance share doubles. The same 15 % keeps the pair consistent.",
+  "files": [
+   "tests/setup_GT1.py",
+   "tests/check_GT1.py",
+   "tests/common.py",
+   "tests/opts/geometry/fr_GT_box32um_N128.opts",
+   "tests/opts/experiment/fr_GT_isothermal_2e4s.opts"
+  ]
+ },
+ {
+  "id": "F1",
+  "checks": "Speed of a flat ice front in 1D (L = 140 um, h = 0.2 um, psi = 1). An ice slab occupies [0, 20 um]. rho_v is held at rho_inf = 1.01 rho_vs at x = L by -gen_dirichlet, and T is held at -20 C at both ends. The run lasts 6e4 s (10 tau), during which the front advances ~44 um and the vapor gap l shrinks from 120 to ~76 um, so the speed rises by ~17 %.",
+  "expected": "v = (rho_inf - rho_vs)/(rho_i (beta' + l/D)), with beta' = 7.3333 s/m, D = 1.898e-5 m^2/s, rho_i = 919 kg/m^3. At l = 120 um: R = 13.66 s/m, v = 6.76e-10 m/s; at l = 80 um: v = 8.00e-10 m/s. v is measured as d/dt of int(ice_fraction) (the front position) over 6 equal time windows after t_skip = 1.2e4 s (2 tau). Gates: every window has |v/v_pred(l_mid) - 1| <= 0.05; the slope of R(l) = drho/(rho_i v) against l gives slope x D = 1 +- 0.3; the ice grew. The intercept/beta' is reported.",
+  "source": "Derived here from the sharp-interface problem. The Hertz-Knudsen kinetic condition is u_int = beta0 v, with beta0 = rho_i beta'/rho_vs = 7.9408e6 s/m, which matches -beta_sub0 (Kaempfer & Plapp 2009; checked in scratch/calc.py from 1/(alpha_c sqrt(kT/2 pi m)) = 7.3334 s/m). Quasi-steady diffusion through the gap gives D (rho_inf - rho_int)/l = (rho_i - rho_int) v, and rho_int/rho_i ~ 1e-6 is dropped. The result holds when (a) the profile is quasi-steady: Peclet v l/D = 4e-9 and the profile time l^2/D = 8e-4 s are tiny against the run; (b) the front is flat; (c) the front is isothermal: latent heat 1.8 W/m^2 through 20 um of ice gives dT = 1.5e-5 K, which shifts rho_vs by 1.5e-6, i.e. 1.5e-4 of the driving force; (d) the phase-field profile has settled, so the first 2 tau are skipped.",
+  "catches": "(1) Doubled kinetic coefficient beta: v drops to 0.63x, ratio error -0.37 (synthetic). (2) Doubled D: v rises 26 % (synthetic +0.28), and the slope x D drops to 0.5. (3) Kinetics missing: v rises 2.4x at l = 100 um (synthetic ratio error +5.5). (4) A wrong rho_i in the growth rate scales v by the same factor.",
+  "tolerance_proposed": "--tol 0.05 (speed ratio in each window); --slope-tol 0.3 (slope x D)",
+  "tolerance_why": "The diffuse front position int(ice) is uncertain to O(eps) ~ 1 um. In l/D that is 0.05 s/m out of R ~ 12 s/m, about 0.4 %. The thin-interface calibration of the kinetic coefficient adds a few percent. Moving across grid cells adds a ripple, which averaging over windows of ~7 um removes. Five percent sits clear of these and below the smallest planted effect (+26 % for doubled D). The slope is a difference of R across l = 76-120 um (dR ~ 2.3 s/m), so 1 % noise in v gives ~10 % in the slope. Thirty percent keeps it stable while still failing a doubled D (slope x D = 0.5).",
+  "files": [
+   "tests/setup_F1.py",
+   "tests/check_F1.py",
+   "tests/common.py",
+   "tests/opts/geometry/fr_F1_1D_L140um_N700.opts",
+   "tests/opts/experiment/fr_F1_front_6e4s.opts"
+  ]
+ },
+ {
+  "id": "K1_series",
+  "checks": "Steady conduction across grain|pore|grain layers, no ice. One 1D bar of 300 um (h = 0.05 um) holds three 100 um sections, each grain 25 | pore 50 | grain 25 um, with pore-edge widths w = 1.0, 0.5 and 0.25 um. T is held at -20.5 and -19.5 C at the two ends. Everything is measured from contract T only.",
+  "expected": "(1) Pore slope / grain slope = k_g/k_a = 85 in every pore. (2) For each section, k_eff/k_g = g_grain x 100 um / dT_section, compared with the sharp series value 1/(f k_g/k_a + 1 - f) = 1/43 (f = 0.5, so k_sharp = 0.03953 W/(m K)). (3) Width convergence: |err| does not grow as w halves (with a floor of 0.005); |err(0.25 um)| <= 0.08; and Richardson extrapolation to w -> 0, using the observed order when it lies in [0.5, 3], gives |err| <= 0.02. (4) Steady state, and the four grain slopes agree to 1e-3 (a single flux). Independent quadrature for k = psi k_a + (1 - psi) k_g gives err = 0.210, 0.095, 0.045, observed order 1.21, extrapolated 0.008. A harmonic law gives 0 at every width. Reported: q from int_F1_T_x/L against k_g g_grain.",
+  "source": "Steady 1D Fourier conduction through a composite wall (Carslaw & Jaeger): the flux is uniform, so dT/dx = q/k in each layer, and the effective conductivity is the harmonic (series) mean. Grain conductivity k_g = 1.7 and air k_a = 0.02 W/(m K) come from parameters.json.",
+  "catches": "(1) Doubled k_a: slope ratio 42.5 (err -0.5) and extrapolated k_eff error +0.99. (2) psi missing from k (grain conducts like air): ratio error -0.99. (3) Doubled k_g: slope ratio 170. (4) k_a and k_g swapped: ratio 1/85. (5) A mixing law whose diffuse error does not shrink with w fails the convergence gate. Synthetic checks cover cases 1 and 2, the linear law and the harmonic law.",
+  "tolerance_proposed": "--ratio-tol 0.01; --fine-tol 0.08; --extrap-tol 0.02; --floor 0.005; steady 1e-6 of dT; one-flux 1e-3",
+  "tolerance_why": "In the layer interiors T is exactly linear, and quadratic B-spline control values equal T at the Greville points there, so the slopes are exact up to the solver tolerance. Psi at the fit windows is within 1e-6 of 0 or 1, so 1 % is generous. The fine and extrapolation tolerances are about 1.7x and 2.5x the worst plausible law computed (psi^1.5: 0.050 and 0.009), so a consistent diffuse-interface model passes, while errors of order 1 in the physics fail. The 0.005 floor admits a law that is already exact (harmonic), whose errors are ~3e-5.",
+  "files": [
+   "tests/setup_layers.py",
+   "tests/check_K1_series.py",
+   "tests/common.py",
+   "tests/opts/geometry/fr_K1_series_1D_L300um_N6000.opts",
+   "tests/opts/experiment/fr_steady_heat_100s.opts"
+  ]
+ },
+ {
+  "id": "K1_par_w05",
+  "checks": "Steady conduction along layers. A 2D strip, 10 x 100 um (h_y = 0.025 um), has a pore layer at y = [20, 80] um (pore fraction 0.6) with edge width 0.5 um and no ice. T is held at -20.5 and -19.5 C on the x faces, and the y faces are insulated. k_eff comes from the heat-flux column int_F1_T_x.",
+  "expected": "k_eff = int F1_x dA/(dT Ly) = f k_a + (1 - f) k_g = 0.012 + 0.68 = 0.692 W/(m K), within 0.02 + 0.2 w/um = 0.12. The flux column must be steady (last two rows agree to 1e-6). Reported: the deviation of contract T from linear in x.",
+  "source": "Exact steady solution for parallel layers with uniform Dirichlet faces: T is linear in x in every layer whatever k(y), so the total flux is the arithmetic (parallel) mean. The pore fraction is 0.6, not 0.5, so that swapping k_a and k_g changes the answer.",
+  "catches": "(1) psi missing from k: -0.97. (2) Doubled k_g: +0.98. (3) k_a and k_g swapped: +0.49. A doubled k_a (+1.7 %) is not caught here; K1_series catches it.",
+  "tolerance_proposed": "--tol-a 0.02 --tol-b 0.2 (tol = 0.12 at w = 0.5 um)",
+  "tolerance_why": "A mixing law linear in psi is exact for any w, because the tanh edge is symmetric. A harmonic law loses 0.174 per um of w (scratch/calc.py: -0.087 at 0.5 um), and psi^1.5 gains 0.012. The term tol_b = 0.2/um covers the worst plausible width error. tol_a = 0.02 covers numerics: flux quadrature, steadiness, and the solver tolerance. The tolerance is set by the width, which is why the 0.25 um entry exists.",
+  "files": [
+   "tests/setup_layers.py",
+   "tests/check_strip.py",
+   "tests/common.py",
+   "tests/opts/geometry/fr_strip_2D_10x100um_N4x4000.opts",
+   "tests/opts/experiment/fr_steady_heat_100s.opts"
+  ]
+ },
+ {
+  "id": "K1_par_w025",
+  "checks": "Same as K1_par_w05 with edge width 0.25 um (10 elements per w).",
+  "expected": "k_eff = 0.692 W/(m K) within 0.07. Taken together with K1_par_w05, the error must shrink (about halve) as w halves.",
+  "source": "Parallel-layer exact solution, as above.",
+  "catches": "The errors listed for K1_par_w05, now with a tolerance of 0.07. A mixing-law error that does not converge with w shows as equal errors in the two entries.",
+  "tolerance_proposed": "--tol-a 0.02 --tol-b 0.2 (tol = 0.07 at w = 0.25 um)",
+  "tolerance_why": "Same formula as K1_par_w05. The harmonic law gives -0.054 here, inside the tolerance; the linear law gives 0.",
+  "files": [
+   "tests/setup_layers.py",
+   "tests/check_strip.py",
+   "tests/common.py",
+   "tests/opts/geometry/fr_strip_2D_10x100um_N4x4000.opts",
+   "tests/opts/experiment/fr_steady_heat_100s.opts"
+  ]
+ },
+ {
+  "id": "D1_series",
+  "checks": "Vapor flux across an impermeable grain layer. A 1D bar of 100 um is pore [0, 30] | grain [30, 70] | pore [70, 100] um, edge width 1 um. rho_v is held at 1.1 rho_vs and 0.9 rho_vs at the ends; the run is isothermal with no ice. It starts from the free-gas linear profile, which an impermeable grain must flatten within each pore.",
+  "expected": "Leak = max |rho_v slope in the pore interiors [3, 20] and [80, 97] um| / |free slope (rho1 - rho0)/L|. It is 1 for free gas and ~0 for an impermeable grain; the gate is <= 0.01. Steady: the last two snapshots differ by <= 1e-3 of drho. Reported: the same leak from int_F1_rho_v_x/(D drho). Quadrature gives 1.3e-7 for D ~ psi, and 3.8e-3 for a floor D (psi + 1e-3).",
+  "source": "Grains are impermeable to vapor (brief, section 4). With no ice there is no source, so the steady flux across the grain is zero, and with no flux rho_v is flat in each pore (Fick's law).",
+  "catches": "(1) psi missing from the vapor diffusivity: leak = 1.0, 100x the tolerance (synthetic). (2) A regularization floor above ~2.5e-3 on a 40 um grain fails. (3) A grain that stores and passes vapor fails.",
+  "tolerance_proposed": "--tol 0.01; --steady-tol 1e-3",
+  "tolerance_why": "The exact diffuse model with D ~ psi leaks 1e-7. A pragmatic floor of 1e-3, which a solver may need to keep the matrix nonsingular, leaks 4e-3. One percent admits such a floor and is still 100x below a missing-psi error. The slopes in the pore interiors are exact up to the solver tolerance, because rho_v is linear there.",
+  "files": [
+   "tests/setup_layers.py",
+   "tests/check_D1_series.py",
+   "tests/common.py",
+   "tests/opts/geometry/fr_D1_series_1D_L100um_N2000.opts",
+   "tests/opts/experiment/fr_steady_vapor_1s.opts"
+  ]
+ },
+ {
+  "id": "D1_par_w05",
+  "checks": "Vapor diffusion along pore channels between impermeable grain layers. Same 2D strip as K1_par, pore fraction 0.6, edge width 0.5 um, isothermal, no ice. rho_v is held at 1.1 and 0.9 rho_vs on the x faces. The flux comes from int_F1_rho_v_x.",
+  "expected": "f_eff = int F1_x dA/(D drho Ly) = 0.6, the pore fraction times the free-gas flux, within 0.12. Steady, as in K1_par.",
+  "source": "Fick's law in parallel channels: rho_v is linear in x in every channel, and the grain carries no flux, so the total flux is f D drho/Lx per unit width.",
+  "catches": "(1) psi missing from D (grains permeable): f_eff = 1.0, err +0.67. (2) Doubled D: +1.0.",
+  "tolerance_proposed": "--tol-a 0.02 --tol-b 0.2 (tol = 0.12 at w = 0.5 um)",
+  "tolerance_why": "Same reasoning as K1_par. D linear in psi is exact at any w. A nonlinear law (psi^n, harmonic) has a width error of up to ~0.17 per um of w. tol_a = 0.02 covers numerics.",
+  "files": [
+   "tests/setup_layers.py",
+   "tests/check_strip.py",
+   "tests/common.py",
+   "tests/opts/geometry/fr_strip_2D_10x100um_N4x4000.opts",
+   "tests/opts/experiment/fr_steady_vapor_1s.opts"
+  ]
+ },
+ {
+  "id": "D1_par_w025",
+  "checks": "Same as D1_par_w05 with edge width 0.25 um.",
+  "expected": "f_eff = 0.6 within 0.07. With D1_par_w05, the error must shrink as w halves.",
+  "source": "As D1_par_w05.",
+  "catches": "As D1_par_w05, with a tolerance of 0.07.",
+  "tolerance_proposed": "--tol-a 0.02 --tol-b 0.2 (tol = 0.07 at w = 0.25 um)",
+  "tolerance_why": "Same formula as D1_par_w05.",
+  "files": [
+   "tests/setup_layers.py",
+   "tests/check_strip.py",
+   "tests/common.py",
+   "tests/opts/geometry/fr_strip_2D_10x100um_N4x4000.opts",
+   "tests/opts/experiment/fr_steady_vapor_1s.opts"
+  ]
+ },
+ {
+  "id": "DEMO_bridge",
+  "checks": "The demonstration, not a physics test. A 90 x 48 um box (h = 0.3 um, 146,772 unknowns on 4 ranks = 36.7k per rank) holds two grains (R = 20 um, gap 3 um, w_g = 0.4 um). An ice bridge fills the neck over |x - 45| < 6 um, |y - 24| < 8 um, with flat faces that must round off. The rest of the pore space is gas at rho_vs(-20 C). Isothermal, -20 C, alpha_c = 1e-3, one day, 41 snapshots.",
+  "expected": "The run reaches t_final (last gen_evo time >= 0.999 t_final), writes >= 20 contract snapshots, and none contains NaN or Inf. Reported: the ice area at the first and last snapshot and the largest change of ice_fraction at any node.",
+  "source": "Work order: the check only confirms that the run completed. The run length comes from a kinetic estimate of the corner speed, (d0 kappa)/beta0 ~ 6e-11 m/s for kappa ~ 1/(2 um), i.e. a few um per day, which is visible.",
+  "catches": "A crash, a NaN, or a run that stops early (synthetic checks cover all three).",
+  "tolerance_proposed": "--min-snapshots 20",
+  "tolerance_why": "This is the work order's requirement for a movie. Nothing physical is gated.",
+  "files": [
+   "tests/setup_DEMO_bridge.py",
+   "tests/check_DEMO_bridge.py",
+   "tests/common.py",
+   "tests/opts/geometry/fr_demo_2D_90x48um_N300x160.opts",
+   "tests/opts/experiment/fr_demo_bridge_1d.opts"
+  ]
+ }
+]
