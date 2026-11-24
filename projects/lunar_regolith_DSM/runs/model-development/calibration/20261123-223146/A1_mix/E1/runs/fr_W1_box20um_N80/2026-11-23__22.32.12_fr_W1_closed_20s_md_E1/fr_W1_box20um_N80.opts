@@ -1,0 +1,14 @@
+# Full-run acceptance test W1 (water conservation with grains). Closed 20 x 20 um box,
+# 80 x 80 quadratic elements (h = 0.25 um = eps/3.4); 82^2 nodes x 3 = 20,172 unknowns on 1 rank.
+# psi and the initial state come from tests/setup_W1.py (-psi_file, -initial_cond).
+-ic_type ice_slab
+-dim 2
+-Lx 2.0e-5
+-Ly 2.0e-5
+-Lz 0
+-Nx 80
+-Ny 80
+-Nz 1
+-periodic 0
+-eps 8.584e-7
+-delt_t 1.0e-6

@@ -1,0 +1,88 @@
+{
+ "id": "GT1_R10",
+ "claim": "As GT1_R5 with R = 10 um: u = d0/R = 1.02e-4 to 15 %; with GT1_R5 this checks the 1/R dependence (an R-independent excess fails one of the two).",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 30.0,
+  "grid": [
+   128,
+   128,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 49152,
+  "dofs_per_rank": 49152
+ },
+ "started": "20261123-221938",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/A1/GT1_R10/20261123-221938_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/A1/GT1_R10/runs/fr_GT_box32um_N128/2026-11-23__22.19.38_fr_GT_isothermal_2e4s_md_GT1_R10",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/A1/GT1_R10/runs/fr_GT_box32um_N128/2026-11-23__22.19.38_fr_GT_isothermal_2e4s_md_GT1_R10",
+  "radius_setup": 1e-05,
+  "u_measured": 0.00010169376139068653,
+  "u_expected": 0.00010153404465155534,
+  "err": 0.0015730363119021984,
+  "tol": 0.08,
+  "err_vs_R_area": 0.013761316697194603,
+  "u_first_snapshot": 2.220446049250313e-16,
+  "u_prev_snapshot": 0.0001017661187407981,
+  "settle": 0.0007126412658915517,
+  "settle_tol": 0.1,
+  "R_half_first": 1.0000000000000013e-05,
+  "last": {
+   "u": 0.00010169376139068653,
+   "T_gas": -19.999999592377904,
+   "rho_gas": 0.000848771616354871,
+   "rho_spread_over_rhovs": 1.166847210101258e-09,
+   "R_half": 9.998321383645165e-06,
+   "R_area": 1.0119992335226356e-05,
+   "centre": [
+    1.5999999997467567e-05,
+    1.5999999998552508e-05
+   ],
+   "n_gas_nodes": 7216,
+   "n_band_nodes": 5104
+  },
+  "u_evo_t": [
+   12998.308035299802,
+   13998.3080352998,
+   14998.308035299799,
+   15998.308035299797,
+   16998.308035299797,
+   17998.308035299797,
+   18998.308035299797,
+   20000.0
+  ],
+  "u_evo": [
+   0.00010275939320369964,
+   0.00010250790502852603,
+   0.00010230360740015598,
+   0.00010213769465639011,
+   0.0001020029999498906,
+   0.00010189368889967909,
+   0.00010180501342538228,
+   0.00010173300010274389
+  ],
+  "pass": true,
+  "exit": 0
+ },
+ "pass": true,
+ "wall_seconds": 80.1
+}

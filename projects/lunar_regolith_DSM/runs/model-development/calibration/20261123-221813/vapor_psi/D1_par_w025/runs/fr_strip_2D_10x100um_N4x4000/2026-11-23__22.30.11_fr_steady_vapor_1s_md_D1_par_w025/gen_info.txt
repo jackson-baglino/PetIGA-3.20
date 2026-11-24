@@ -1,0 +1,11 @@
+model candidate
+sha256 8a736f1a029517a0d69d1f1c42c9048d3b7dd5a9d4fd2ac1406880ac0d9a055b
+fields rho_v
+aux psi
+aux_from_file 1
+contract ice_fraction gas_fraction T rho_v
+param D_free 1.8979543001120101e-05
+param rhovs 0.00084868527712366273
+param psi_floor 9.9999999999999995e-07
+param temp0 -20
+files sol_NNNNN.dat (fields, dof 1), contract_NNNNN.dat (dof 4), aux.dat (dof 1), igasol.dat (mesh); PETSc binary, natural node order, x fastest, dof interleaved

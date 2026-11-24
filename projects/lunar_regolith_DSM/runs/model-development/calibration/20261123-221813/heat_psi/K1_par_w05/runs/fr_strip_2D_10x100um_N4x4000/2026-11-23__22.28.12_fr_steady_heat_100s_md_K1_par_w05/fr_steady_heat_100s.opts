@@ -1,0 +1,10 @@
+# K1: steady conduction, no ice. Slowest diffusion time: (300 um)^2 / (k_g/C_g = 7.0e-7 m^2/s) = 0.13 s,
+# so 100 s is steady to round-off.
+-temp -20.0
+-humidity 1.0
+-grad_temp0 0.0,0.0,0.0
+-beta_sub0 7.9408e6                     # K&P beta0 at -20 C (alpha_c = 1e-3); no ice here
+-t_final 100.0
+-dtmax 10.0
+-outp 0
+-n_out 5

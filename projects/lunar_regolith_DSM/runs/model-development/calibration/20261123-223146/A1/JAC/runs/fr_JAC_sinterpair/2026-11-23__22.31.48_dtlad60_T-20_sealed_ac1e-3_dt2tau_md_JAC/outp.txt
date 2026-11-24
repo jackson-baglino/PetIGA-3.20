@@ -1,0 +1,81 @@
+Running on 1 processes.
+
+
+  -beta_sub0 override: 9.9000e+05 -> 7.9408e+06 (factor 0.12)
+
+================================================================================
+ GENERATED MODEL candidate  (model.json sha256 91689fd531cc84522625cc4e8c1cab4de5c731cf874c444b24a8d1a221535f20)
+   fields: phi [1] T [K] rho_v [kg/m^3]
+   param eps            = 8.5840000000e-07
+   param mob_sub        = 4.8824774849e-11
+   param alph_sub       = 7.8119880846e+05
+   param rho_ice        = 9.1900000000e+02
+   param rho_air        = 1.3410000000e+00
+   param cp_ice         = 1.9600000000e+03
+   param cp_air         = 1.0440000000e+03
+   param thcond_ice     = 2.2900000000e+00
+   param thcond_air     = 2.0000000000e-02
+   param lat_sub        = 2.8300000000e+06
+   param dif_vap        = 2.1780000000e-05
+   param air_lim        = 1.0000000000e-06
+   param xi_T           = 1.0000000000e+00
+   param xi_v           = 1.0000000000e-03
+   param phase_lo       = -5.0000000000e-02
+   param phase_hi       = 1.0500000000e+00
+   param temp0          = -2.0000000000e+01
+   param rhovs0         = 8.4868527712e-04
+   param T_abs0         = 2.7315000000e+02
+   param T_unit         = 1.0000000000e+00
+   param P_unit         = 1.0000000000e+00
+   param D_exp          = 1.8100000000e+00
+   param P_atm          = 1.0132500000e+05
+   param b_vs           = 6.2000000000e-01
+   param K0             = -5.8650000000e+03
+   param K1             = 2.2240000000e+01
+   param K2             = 1.3750000000e-02
+   param K3             = -3.4030000000e-05
+   param K4             = 2.6970000000e-08
+   param K5             = 6.9180000000e-01
+   aux psi from studies/full_run/data/JAC/psi.dat: range [2.06115e-09, 1]
+   dim 2, planar
+
+ TEST_GENERATED model candidate sha256 91689fd531cc84522625cc4e8c1cab4de5c731cf874c444b24a8d1a221535f20 fields 3 aux_file 1
+ TEST_GENERATED range phi      [2.000000e-02, 9.800000e-01]  rate 1.000e-04
+ TEST_GENERATED range T        [-2.100000e+01, -1.900000e+01]  rate 1.000e-03
+ TEST_GENERATED range rho_v    [7.638167e-04, 9.335538e-04]  rate 8.487e-07
+ TEST_GENERATED residual_vs_A1 phi      ||F_A1|| = 7.497796e-14  rel = 1.147119e-14
+ TEST_GENERATED residual_vs_A1 T        ||F_A1|| = 1.358412e+02  rel = 1.027044e-16
+ TEST_GENERATED residual_vs_A1 rho_v    ||F_A1|| = 9.603406e-11  rel = 1.393407e-16
+ TEST_GENERATED jacobian U    phi      worst ||Jv-FD||/||Jv|| = 2.995615e-08
+ TEST_GENERATED jacobian U    T        worst ||Jv-FD||/||Jv|| = 9.089281e-09
+ TEST_GENERATED jacobian U    rho_v    worst ||Jv-FD||/||Jv|| = 3.414051e-09
+ TEST_GENERATED jacobian U_t  phi      worst ||Jv-FD||/||Jv|| = 2.613790e-16
+ TEST_GENERATED jacobian U_t  T        worst ||Jv-FD||/||Jv|| = 2.896559e-13
+ TEST_GENERATED jacobian U_t  rho_v    worst ||Jv-FD||/||Jv|| = 6.367435e-16
+ TEST_GENERATED jacobian both phi      worst ||Jv-FD||/||Jv|| = 3.459802e-11
+ TEST_GENERATED jacobian both T        worst ||Jv-FD||/||Jv|| = 9.125415e-09
+ TEST_GENERATED jacobian both rho_v    worst ||Jv-FD||/||Jv|| = 2.879525e-09
+WARNING! There are options you set that were not used!
+WARNING! could be spelling mistake, etc!
+There are 21 unused database options. They are:
+Option left: name:-ksp_atol value: 1e-30 source: file
+Option left: name:-ksp_converged_reason value: ::failed source: file
+Option left: name:-ksp_gmres_restart value: 200 source: file
+Option left: name:-ksp_max_it value: 1000 source: file
+Option left: name:-ksp_rtol value: 1e-08 source: file
+Option left: name:-ksp_type value: bcgs source: file
+Option left: name:-Lz value: 0 source: file
+Option left: name:-Nz value: 1 source: file
+Option left: name:-pc_asm_overlap value: 1 source: file
+Option left: name:-pc_type value: asm source: file
+Option left: name:-snes_atol value: 1e-06 source: file
+Option left: name:-snes_converged_reason value: ::failed source: file
+Option left: name:-snes_linesearch_type value: basic source: file
+Option left: name:-snes_max_it value: 50 source: file
+Option left: name:-snes_rtol value: 1e-06 source: file
+Option left: name:-snes_stol value: 1e-06 source: file
+Option left: name:-snes_type value: newtonls source: file
+Option left: name:-sub_pc_factor_levels value: 3 source: file
+Option left: name:-sub_pc_type value: ilu source: file
+Option left: name:-ts_alpha_radius value: 0.5 source: file
+Option left: name:-vi_bounds value: 0 source: file

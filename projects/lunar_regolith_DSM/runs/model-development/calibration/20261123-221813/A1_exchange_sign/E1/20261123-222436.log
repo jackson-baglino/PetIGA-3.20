@@ -1,0 +1,357 @@
+
+=========================================================================
+  Lunar regolith DSM simulation workflow
+  Project root : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM
+  Geometry     : fr_W1_box20um_N80  (/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/geometry/full_run/fr_W1_box20um_N80.opts)
+  Experiment   : fr_W1_closed_20s  (/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/experiment/full_run/fr_W1_closed_20s.opts)
+  Title        : md_E1
+=========================================================================
+------------------------------------------------------------
+Grid from -Nx/-Ny/-Nz; ranks set by LUNAR_NPROCS: Nx=80, Ny=80, Nz=1
+Total DoFs:     3 × Nx × Ny × Nz = 19200
+Target/core:    200000 DoFs
+Chosen NPROCS:  1  (cap: 12 logical cores)
+------------------------------------------------------------
+
+--- Compiling ---
+Project root: /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM
+make: Nothing to be done for `all'.
+✅ Compilation successful.
+
+--- Creating output folder ---
+Output folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/A1_exchange_sign/E1/runs/fr_W1_box20um_N80/2026-11-23__22.24.36_fr_W1_closed_20s_md_E1
+
+--- Staging output folder ---
+  Copied postprocess/ → /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/A1_exchange_sign/E1/runs/fr_W1_box20um_N80/2026-11-23__22.24.36_fr_W1_closed_20s_md_E1/postprocess/ (scratch/ excluded)
+✅ Staging complete.
+
+--- Running simulation ---
+Executable   : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/lunar_regolith_dsm
+Solver       : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/solver.opts
+Geometry     : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/geometry/full_run/fr_W1_box20um_N80.opts
+Experiment   : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/experiment/full_run/fr_W1_closed_20s.opts
+Output path  : /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/A1_exchange_sign/E1/runs/fr_W1_box20um_N80/2026-11-23__22.24.36_fr_W1_closed_20s_md_E1
+Processes    : 1
+
+Extra opts   : -residual_model generated -generated_model candidate -xi_T 1 -xi_v 1 -psi_file studies/full_run/data/E1/psi.dat -initial_cond studies/full_run/data/E1/state.dat -t_start 0 -dt_start 1e-6
+Running on 1 processes.
+
+
+OUTPUT DATA ERROR: Reduce maximum time step, or increase t_interval 
+
+  -beta_sub0 override: 9.9000e+05 -> 7.9408e+06 (factor 0.12)
+
+================================================================================
+ GENERATED MODEL candidate  (model.json sha256 385f39c666c1b8189d07b9e7b3151e480ff84b3585f58bc49c40879d0a9a0fc3)
+   fields: phi [1] T [K] rho_v [kg/m^3]
+   param eps            = 8.5840000000e-07
+   param mob_sub        = 4.8824774849e-11
+   param alph_sub       = 7.8119880846e+05
+   param rho_ice        = 9.1900000000e+02
+   param rho_air        = 1.3410000000e+00
+   param cp_ice         = 1.9600000000e+03
+   param cp_air         = 1.0440000000e+03
+   param thcond_ice     = 2.2900000000e+00
+   param thcond_air     = 2.0000000000e-02
+   param lat_sub        = 2.8300000000e+06
+   param dif_vap        = 2.1780000000e-05
+   param air_lim        = 1.0000000000e-06
+   param xi_T           = 1.0000000000e+00
+   param xi_v           = 1.0000000000e+00
+   param phase_lo       = -5.0000000000e-02
+   param phase_hi       = 1.0500000000e+00
+   param temp0          = -2.0000000000e+01
+   param rhovs0         = 8.4868527712e-04
+   param T_abs0         = 2.7315000000e+02
+   param T_unit         = 1.0000000000e+00
+   param P_unit         = 1.0000000000e+00
+   param D_exp          = 1.8100000000e+00
+   param P_atm          = 1.0132500000e+05
+   param b_vs           = 6.2000000000e-01
+   param K0             = -5.8650000000e+03
+   param K1             = 2.2240000000e+01
+   param K2             = 1.3750000000e-02
+   param K3             = -3.4030000000e-05
+   param K4             = 2.6970000000e-08
+   param K5             = 6.9180000000e-01
+   aux psi from studies/full_run/data/E1/psi.dat: range [1, 1]
+   dim 2, planar
+   initial state from studies/full_run/data/E1/state.dat; t = 0.000000e+00 s, dt = 1.000000e-06 s
+GEN step     0  t 0.000000e+00  dt 1.0000e-06  int(ice) 3.546312e-11  int(T) -8.000000e-09
+Increase time step: 1.000e-06 -> 1.334e-06 
+GEN step     1  t 1.000000e-06  dt 1.3335e-06  int(ice) 3.546312e-11  int(T) -8.000024e-09
+Increase time step: 1.334e-06 -> 1.778e-06 
+GEN step     2  t 2.333521e-06  dt 1.7783e-06  int(ice) 3.546312e-11  int(T) -8.000061e-09
+Increase time step: 1.778e-06 -> 2.371e-06 
+GEN step     3  t 4.111801e-06  dt 2.3714e-06  int(ice) 3.546311e-11  int(T) -8.000117e-09
+Increase time step: 2.371e-06 -> 3.162e-06 
+GEN step     4  t 6.483175e-06  dt 3.1623e-06  int(ice) 3.546311e-11  int(T) -8.000194e-09
+Increase time step: 3.162e-06 -> 4.217e-06 
+GEN step     5  t 9.645452e-06  dt 4.2170e-06  int(ice) 3.546310e-11  int(T) -8.000301e-09
+Increase time step: 4.217e-06 -> 5.623e-06 
+GEN step     6  t 1.386242e-05  dt 5.6234e-06  int(ice) 3.546310e-11  int(T) -8.000447e-09
+Increase time step: 5.623e-06 -> 7.499e-06 
+GEN step     7  t 1.948583e-05  dt 7.4989e-06  int(ice) 3.546309e-11  int(T) -8.000648e-09
+Increase time step: 7.499e-06 -> 1.000e-05 
+GEN step     8  t 2.698477e-05  dt 1.0000e-05  int(ice) 3.546307e-11  int(T) -8.000928e-09
+Increase time step: 1.000e-05 -> 1.334e-05 
+GEN step     9  t 3.698477e-05  dt 1.3335e-05  int(ice) 3.546305e-11  int(T) -8.001321e-09
+Increase time step: 1.334e-05 -> 1.778e-05 
+GEN step    10  t 5.031999e-05  dt 1.7783e-05  int(ice) 3.546303e-11  int(T) -8.001882e-09
+Increase time step: 1.778e-05 -> 2.371e-05 
+GEN step    11  t 6.810278e-05  dt 2.3714e-05  int(ice) 3.546299e-11  int(T) -8.002703e-09
+Increase time step: 2.371e-05 -> 3.162e-05 
+GEN step    12  t 9.181652e-05  dt 3.1623e-05  int(ice) 3.546293e-11  int(T) -8.003943e-09
+Increase time step: 3.162e-05 -> 4.217e-05 
+GEN step    13  t 1.234393e-04  dt 4.2170e-05  int(ice) 3.546283e-11  int(T) -8.005897e-09
+Increase time step: 4.217e-05 -> 5.623e-05 
+GEN step    14  t 1.656089e-04  dt 5.6234e-05  int(ice) 3.546267e-11  int(T) -8.009157e-09
+Increase time step: 5.623e-05 -> 7.499e-05 
+GEN step    15  t 2.218431e-04  dt 7.4989e-05  int(ice) 3.546238e-11  int(T) -8.015034e-09
+Increase time step: 7.499e-05 -> 1.000e-04 
+GEN step    16  t 2.968325e-04  dt 1.0000e-04  int(ice) 3.546180e-11  int(T) -8.026829e-09
+Increase time step: 1.000e-04 -> 1.334e-04 
+GEN step    17  t 3.968325e-04  dt 1.3335e-04  int(ice) 3.546045e-11  int(T) -8.054350e-09
+Increase time step: 1.334e-04 -> 1.778e-04 
+GEN step    18  t 5.301846e-04  dt 1.7783e-04  int(ice) 3.545652e-11  int(T) -8.134276e-09
+Increase time step: 1.778e-04 -> 2.371e-04 
+GEN step    19  t 7.080126e-04  dt 2.3714e-04  int(ice) 3.544048e-11  int(T) -8.461026e-09
+Increase time step: 2.371e-04 -> 3.162e-04 
+GEN step    20  t 9.451500e-04  dt 3.1623e-04  int(ice) 3.531722e-11  int(T) -1.097828e-08
+  Nonlinear solve did not converge due to DIVERGED_LINE_SEARCH iterations 0
+Reduce time step: 3.162e-04 --> 2.371e-04 (rtol*=10 next time iteration)
+GEN step    21  t 1.182287e-03  dt 2.3714e-04  int(ice) 3.454098e-11  int(T) -2.711591e-08
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 8
+Reduce time step: 2.371e-04 --> 1.778e-04 (rtol*=10 next time iteration)
+GEN step    22  t 1.360115e-03  dt 1.7783e-04  int(ice) 3.232275e-11  int(T) -7.585374e-08
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 1.778e-04 --> 1.334e-04 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 1.334e-04 --> 1.000e-04 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 1.000e-04 --> 7.499e-05 (rtol*=10 next time iteration)
+    Linear solve did not converge due to DIVERGED_ITS iterations 1000
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 1
+Reduce time step: 7.499e-05 --> 5.623e-05 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 1
+Reduce time step: 5.623e-05 --> 4.217e-05 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 22
+Reduce time step: 4.217e-05 --> 3.162e-05 (rtol*=10 next time iteration)
+GEN step    23  t 1.391738e-03  dt 3.1623e-05  int(ice) 3.158303e-11  int(T) -9.257963e-08
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 3.162e-05 --> 2.371e-05 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 2.371e-05 --> 1.778e-05 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 1
+Reduce time step: 1.778e-05 --> 1.334e-05 (rtol*=10 next time iteration)
+GEN step    24  t 1.405073e-03  dt 1.3335e-05  int(ice) 3.104450e-11  int(T) -1.044406e-07
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 1.334e-05 --> 1.000e-05 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 1.000e-05 --> 7.499e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 7.499e-06 --> 5.623e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 5.623e-06 --> 4.217e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 4.217e-06 --> 3.162e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 3.162e-06 --> 2.371e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 2.371e-06 --> 1.778e-06 (rtol*=10 next time iteration)
+GEN step    25  t 1.406852e-03  dt 1.7783e-06  int(ice) 3.094781e-11  int(T) -1.065069e-07
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 1.778e-06 --> 1.334e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 1.334e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 1.000e-06 --> 7.499e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 7.499e-07 --> 5.623e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 5.623e-07 --> 4.217e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 4.217e-07 --> 3.162e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 3.162e-07 --> 2.371e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 2.371e-07 --> 1.778e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 1.778e-07 --> 1.334e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 1.334e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 1.000e-07 --> 7.499e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 7.499e-08 --> 5.623e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 5.623e-08 --> 4.217e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 4.217e-08 --> 3.162e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 3.162e-08 --> 2.371e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 2.371e-08 --> 1.778e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 1.778e-08 --> 1.334e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Reduce time step: 1.334e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_FNORM_NAN iterations 0
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+[0]PETSC ERROR: --------------------- Error Message --------------------------------------------------------------
+[0]PETSC ERROR: TSStep has failed due to DIVERGED_STEP_REJECTED
+[0]PETSC ERROR: WARNING! There are unused option(s) set! Could be the program crashed before usage or a spelling mistake, etc!
+[0]PETSC ERROR:   Option left: name:-ksp_gmres_restart value: 200 source: file
+[0]PETSC ERROR:   Option left: name:-Lz value: 0 source: file
+[0]PETSC ERROR:   Option left: name:-Nz value: 1 source: file
+[0]PETSC ERROR:   Option left: name:-vi_bounds value: 0 source: file
+[0]PETSC ERROR: See https://petsc.org/release/faq/ for trouble shooting.
+[0]PETSC ERROR: Petsc Release Version 3.20.1, unknown 
+[0]PETSC ERROR: /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/lunar_regolith_dsm on a MAC_Si-M2_MPICH-4.3.0_PETSC-3.20_GCC-12.4.0_DEBUG named dhcp-101-103.caltech.edu by jacksonbaglino Mon Nov 23 22:24:36 2026
+[0]PETSC ERROR: Configure options --with-cc=gcc --with-cxx=g++ --with-fc=gfortran-12 --with-debugging=yes --with-cuda=no --with-mpi=yes --with-shared-libraries=0 --with-64-bit-indices=0 COPTFLAGS="-O3 -march=native -mtune=native" CXXOPTFLAGS="-O3 -march=native -mtune=native" --download-mpich --download-fblaslapack --download-metis --download-parmetis --download-superlu_dist --download-cmake PETSC_ARCH=MAC_Si-M2_MPICH-4.3.0_PETSC-3.20_GCC-12.4.0_DEBUG
+[0]PETSC ERROR: #1 TSStep() at /Users/jacksonbaglino/Petsc-3.20/src/ts/interface/ts.c:3398
+[0]PETSC ERROR: #2 TSSolve() at /Users/jacksonbaglino/Petsc-3.20/src/ts/interface/ts.c:4015
+[0]PETSC ERROR: #3 GenRun() at src/generated_driver.c:606
+[0]PETSC ERROR: #4 main() at src/lunar_main.c:1183
+[0]PETSC ERROR: PETSc Option Table entries:
+[0]PETSC ERROR: -adap 1 (source: file)
+[0]PETSC ERROR: -beta_sub0 7.9408e6 (source: file)
+[0]PETSC ERROR: -C 1 (source: file)
+[0]PETSC ERROR: -delt_t 1.0e-6 (source: file)
+[0]PETSC ERROR: -dim 2 (source: file)
+[0]PETSC ERROR: -dof 3 (source: file)
+[0]PETSC ERROR: -dt_start 1e-6 (source: command line)
+[0]PETSC ERROR: -dtCFL 1 (source: file)
+[0]PETSC ERROR: -dtCFL_dphimax 0.2 (source: file)
+[0]PETSC ERROR: -dtmax 2.0 (source: file)
+[0]PETSC ERROR: -eps 8.584e-7 (source: file)
+[0]PETSC ERROR: -flag_BC_rhovfix 0 (source: file)
+[0]PETSC ERROR: -flag_BC_Tfix 0 (source: file)
+[0]PETSC ERROR: -flag_Tdep 0 (source: file)
+[0]PETSC ERROR: -generated_model candidate (source: command line)
+[0]PETSC ERROR: -grad_temp0 0.0,0.0,0.0 (source: file)
+[0]PETSC ERROR: -humidity 1.0 (source: file)
+[0]PETSC ERROR: -ic_type ice_slab (source: file)
+[0]PETSC ERROR: -initial_cond studies/full_run/data/E1/state.dat (source: command line)
+[0]PETSC ERROR: -ksp_atol 1e-30 (source: file)
+[0]PETSC ERROR: -ksp_converged_reason ::failed (source: file)
+[0]PETSC ERROR: -ksp_gmres_restart 200 (source: file)
+[0]PETSC ERROR: -ksp_max_it 1000 (source: file)
+[0]PETSC ERROR: -ksp_rtol 1e-08 (source: file)
+[0]PETSC ERROR: -ksp_type bcgs (source: file)
+[0]PETSC ERROR: -Lambda 0.0 (source: file)
+[0]PETSC ERROR: -Lx 2.0e-5 (source: file)
+[0]PETSC ERROR: -Ly 2.0e-5 (source: file)
+[0]PETSC ERROR: -Lz 0 (source: file)
+[0]PETSC ERROR: -max_rej 50 (source: file)
+[0]PETSC ERROR: -n_out 11 (source: file)
+[0]PETSC ERROR: -NRmax 15 (source: file)
+[0]PETSC ERROR: -NRmin 5 (source: file)
+[0]PETSC ERROR: -Nx 80 (source: file)
+[0]PETSC ERROR: -Ny 80 (source: file)
+[0]PETSC ERROR: -Nz 1 (source: file)
+[0]PETSC ERROR: -outp 0 (source: file)
+[0]PETSC ERROR: -output_path /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/A1_exchange_sign/E1/runs/fr_W1_box20um_N80/2026-11-23__22.24.36_fr_W1_closed_20s_md_E1 (source: command line)
+[0]PETSC ERROR: -p 2 (source: file)
+[0]PETSC ERROR: -pc_asm_overlap 1 (source: file)
+[0]PETSC ERROR: -pc_type asm (source: file)
+[0]PETSC ERROR: -periodic 0 (source: file)
+[0]PETSC ERROR: -pf_monitor 1 (source: file)
+[0]PETSC ERROR: -pf_output 1 (source: file)
+[0]PETSC ERROR: -phase_hi 1.05 (source: file)
+[0]PETSC ERROR: -phase_lo -0.05 (source: file)
+[0]PETSC ERROR: -psi_file studies/full_run/data/E1/psi.dat (source: command line)
+[0]PETSC ERROR: -residual_model generated (source: command line)
+[0]PETSC ERROR: -snes_atol 1e-06 (source: file)
+[0]PETSC ERROR: -snes_converged_reason ::failed (source: file)
+[0]PETSC ERROR: -snes_linesearch_type basic (source: file)
+[0]PETSC ERROR: -snes_max_it 50 (source: file)
+[0]PETSC ERROR: -snes_rtol 1e-06 (source: file)
+[0]PETSC ERROR: -snes_stol 1e-06 (source: file)
+[0]PETSC ERROR: -snes_type newtonls (source: file)
+[0]PETSC ERROR: -sub_pc_factor_levels 3 (source: file)
+[0]PETSC ERROR: -sub_pc_type ilu (source: file)
+[0]PETSC ERROR: -t_final 20.0 (source: file)
+[0]PETSC ERROR: -t_start 0 (source: command line)
+[0]PETSC ERROR: -temp -20.0 (source: file)
+[0]PETSC ERROR: -ts_alpha_radius 0.5 (source: file)
+[0]PETSC ERROR: -vi_bounds 0 (source: file)
+[0]PETSC ERROR: -xi_T 1 (source: command line)
+[0]PETSC ERROR: -xi_v 1 (source: command line)
+[0]PETSC ERROR: ----------------End of Error Message -------send entire error message to petsc-maint@mcs.anl.gov----------
+application called MPI_Abort(MPI_COMM_SELF, 91) - process 0
+⚠️  Simulation exited with code 91 (continuing to post-processing)
+
+--- Copying source code ---
+✅ Source code copied to /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/A1_exchange_sign/E1/runs/fr_W1_box20um_N80/2026-11-23__22.24.36_fr_W1_closed_20s_md_E1/src
+
+=========================================================================
+  ⚠️  Workflow completed with simulation errors (exit code 91)
+  Results: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/A1_exchange_sign/E1/runs/fr_W1_box20um_N80/2026-11-23__22.24.36_fr_W1_closed_20s_md_E1
+  Figures: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/A1_exchange_sign/E1/runs/fr_W1_box20um_N80/2026-11-23__22.24.36_fr_W1_closed_20s_md_E1/plots
+=========================================================================
+

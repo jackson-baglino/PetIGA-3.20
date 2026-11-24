@@ -1,0 +1,59 @@
+{
+ "id": "DEMO_bridge",
+ "claim": "Demonstration, not a test: two grains (R = 20 um, gap 3 um) with an ice bridge, isothermal -20 C, alpha_c = 1e-3, one day; the run finishes and writes >= 20 contract snapshots without NaN.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 4,
+  "wall_minutes": 30.0,
+  "grid": [
+   300,
+   160,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 144000,
+  "dofs_per_rank": 36000
+ },
+ "started": "20261123-222101",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/A1/DEMO_bridge/20261123-222101_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/A1/DEMO_bridge/runs/fr_demo_2D_90x48um_N300x160/2026-11-23__22.21.01_fr_demo_bridge_1d_md_DEMO_bridge",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/A1/DEMO_bridge/runs/fr_demo_2D_90x48um_N300x160/2026-11-23__22.21.01_fr_demo_bridge_1d_md_DEMO_bridge",
+  "t_final": 86400.0,
+  "t_end": 86555.78749959791,
+  "n_snapshots": 42,
+  "nan_files": [],
+  "min_snapshots": 20,
+  "ice_area_first_um2": 67.05241635601168,
+  "ice_area_last_um2": 67.05244639931425,
+  "max_node_change_ice_fraction": 0.6743362719737748,
+  "contact_nodes_first": 1148,
+  "gas_over_psi_where_ice_meets_grain_max_first": 18.965265045396134,
+  "ice_inside_grain_max_first": 0.0445921898884887,
+  "ice_plus_gas_minus_psi_max_first": 1.0,
+  "contact_nodes_last": 868,
+  "gas_over_psi_where_ice_meets_grain_max_last": 16.386511444975223,
+  "ice_inside_grain_max_last": 0.6728203983301143,
+  "ice_plus_gas_minus_psi_max_last": 1.0,
+  "pass": true,
+  "exit": 0
+ },
+ "pass": true,
+ "wall_seconds": 175.5
+}
