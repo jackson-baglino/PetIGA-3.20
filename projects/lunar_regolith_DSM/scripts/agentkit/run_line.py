@@ -204,6 +204,17 @@ def open_questions(state):
     return [q for q in (state.get("questions") or {}).values() if q["status"] == "open"]
 
 
+def answered_questions(state, n_other=8):
+    """Closed questions with their answers, for the foreman: every answer by the user, and the latest n_other
+    answered by the foreman or settled by a step."""
+    closed = [q for q in (state.get("questions") or {}).values() if q["status"] != "open"]
+    user = [q for q in closed if q["status"] == "user"]
+    other = [q for q in closed if q["status"] != "user"][-n_other:]
+    return [{"id": q["id"], "question": q["text"][:600], "closed_by": q["status"],
+             "answer": (q.get("answer") or (f"settled by step {q.get('closed_by')}" if q["status"] == "step" else ""))[:800]}
+            for q in user + other]
+
+
 def normalize_questions(raw):
     """[{text, to}] from an answer's `questions` (strings count as questions for the foreman)."""
     out = []
@@ -232,6 +243,8 @@ def foreman_message(e):
     cut at 600 characters, so the foreman never saw the failing one and repaired the wrong thing.) Locked tests
     keep their own message, which states only the claim and the failure kind, never a number."""
     failed = [c for c in e.get("checks") or [] if not c.get("pass")]
+    if str(e.get("message", "")).startswith("the mathematician returned blocked"):
+        return e["message"][:1800]          # its questions are the message (run 2, S026/S027 showed 'grade: ')
     if e["verdict"] == "PASS" or not failed or e["kind"] in ("test", "demo"):
         return e.get("message", "")[:900]
     text = "FAILED: " + "; ".join(f"{c.get('check')}: {str(c.get('details', ''))[:500]}" for c in failed)
@@ -266,6 +279,9 @@ def summary_for_foreman(state, goal, ledger):
             "papers_read": sorted({e.get("paper_id_read") for e in state["steps"]
                                    if e["kind"] == "read" and e["verdict"] == "PASS"} - {None}),
             "open_questions": [{k: q[k] for k in ("id", "from_step", "to", "text")} for q in open_questions(state)],
+            # Answers reach the foreman (run 2: the user's answer to S026.Q1 was in the ledger but never shown, and
+            # the foreman asked the same question again). The user's answers always; the last 8 others.
+            "answered_questions": answered_questions(state),
             "how_to_close_questions": (
                 "Every open question must be closed before a model step or advancing past the choice, derivation "
                 "or model milestone. Close questions with action 'answer' (each answer cites the brief section it "

@@ -249,6 +249,16 @@ class Runner(unittest.TestCase):
         self.assertEqual(rc2, 0)
         self.assertEqual(led2.verify(), [])
 
+    def test_blocked_step_shows_its_questions_and_answers_reach_the_foreman(self):
+        e = {"verdict": "FAIL", "kind": "derive", "checks": [{"check": "grade", "pass": False, "details": ""}],
+             "message": "the mathematician returned blocked: which angle units?"}
+        self.assertIn("which angle units?", RL.foreman_message(e))
+        st = {"questions": {"S026.Q1": {"id": "S026.Q1", "text": "units?", "status": "user", "answer": "cos_theta"},
+                            "S026.Q2": {"id": "S026.Q2", "text": "zero?", "status": "open"}}}
+        a = RL.answered_questions(st)
+        self.assertEqual([x["id"] for x in a], ["S026.Q1"])
+        self.assertEqual(a[0]["answer"], "cos_theta")
+
     def test_foreman_sees_the_failed_check_first(self):
         checks = [{"check": f"passing check {i}", "pass": True, "details": "x" * 200} for i in range(8)]
         checks.append({"check": "contract maps finite at psi = 0", "pass": False, "details": "ZeroDivisionError"})
