@@ -183,8 +183,24 @@ class TestContractRoundTrip(unittest.TestCase):
         c2 = mod.to_contract(u, {"psi": psi}, {"temp0": -20})
         for q in ("gas_fraction", "T"):
             np.testing.assert_allclose(c2[q], c[q])
-        with self.assertRaises(ValueError):          # a solver-side param must be given
-            mod.to_contract(u, {"psi": psi}, {})
+        # heat_psi's maps use no solver-side param, so none is required (only the params the maps use are)
+        self.assertEqual(mod.PARAM_NEEDED, ())
+        np.testing.assert_allclose(mod.to_contract(u, {"psi": psi}, {})["T"], c["T"])
+
+    def test_a_used_solver_param_is_required(self):
+        """A contract map that uses a solver-side param needs it in par; one that does not, does not."""
+        import json
+        import tempfile
+        m = json.loads((MODELS / "heat_psi.json").read_text())
+        m["name"] = "needs_temp0"
+        m["to_contract"]["rho_v"] = "1e-12*(temp0 + 273.15)"
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "m.json").write_text(json.dumps(m))
+            self.assertEqual(codegen.main([str(Path(tmp) / "m.json"), "--out", tmp]), 0)
+            mod = _load_py(Path(tmp) / "gen_needs_temp0_contract.py")
+            self.assertEqual(mod.PARAM_NEEDED, ("temp0",))
+            with self.assertRaises(ValueError):
+                mod.to_contract({"T": -20.0}, {"psi": 1.0}, {})
 
 
 if __name__ == "__main__":
