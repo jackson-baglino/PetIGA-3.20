@@ -451,8 +451,11 @@ def run_agent(name, task_id, runs_root=None, fake=None, timeout=TIMEOUT_S, redte
                              stdin=subprocess.DEVNULL).stdout.strip()
     barrier = barrier_fingerprint(folder, agent, version)
     agent_runs = Path(runs_root or ROOT / "runs" / workflow / name)
+    # The red-team record always lives in the agent's own runs folder, wherever this call's run folder goes (the
+    # line runner puts agent calls inside its step folders; found 2026-11-23 before the first full run).
+    redteam_home = agent_runs if fake else ROOT / "runs" / workflow / name   # tests keep their own folders
     if not redteam and not (fake and Path(fake).name == "fake_claude.py"):
-        gaps = redteam_gap(agent_runs, barrier)
+        gaps = redteam_gap(redteam_home, barrier)
         if gaps:
             raise LaunchError("refusing a real model call without a red-team PASS on the current barriers "
                               f"(run `launch.py {name} --task {task_id} --redteam` first):\n  " + "\n  ".join(gaps))
