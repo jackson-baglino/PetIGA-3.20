@@ -120,7 +120,18 @@
   ],
   "tests": {
     "tests_json": "studies/full_run/tests/tests.json",
-    "ids": [],
+    "ids": [
+      "W1",
+      "GT1_R5",
+      "GT1_R10",
+      "F1",
+      "K1_series",
+      "K1_par_w05",
+      "K1_par_w025",
+      "D1_series",
+      "D1_par_w05",
+      "D1_par_w025"
+    ],
     "demo": "DEMO_bridge"
   },
   "step_kinds": {

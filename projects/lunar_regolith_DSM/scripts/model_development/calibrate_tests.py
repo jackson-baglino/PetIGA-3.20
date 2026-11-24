@@ -32,7 +32,8 @@ sys.path.insert(0, str(HERE))
 from code_step import DEFAULT_CHECKOUT, DEFAULT_TESTS, ROOT  # noqa: E402
 
 PLAN = [
-    {"label": "A1", "model": "A1.json", "edit": None, "tests": ["W1", "GT1", "F1", "DEMO_bridge"], "expect": "pass"},
+    {"label": "A1", "model": "A1.json", "edit": None,
+     "tests": ["JAC", "W1", "GT1_R5", "GT1_R10", "F1", "DEMO_bridge"], "expect": "pass"},
     {"label": "A1_exchange_sign", "model": "A1.json",
      "edit": ["equations.rho_v.F0", "(xi_v*rho_ice - rho_v)*phi_t", "-(xi_v*rho_ice - rho_v)*phi_t"],
      "tests": ["W1"], "expect": "fail"},
@@ -40,16 +41,20 @@ PLAN = [
      "edit": ["equations.rho_v.F0", "(xi_v*rho_ice - rho_v)*phi_t", "2*(xi_v*rho_ice - rho_v)*phi_t"],
      "tests": ["W1"], "expect": "fail"},
     {"label": "A1_coupling_half", "model": "A1.json",
-     "edit": ["equations.phi.F0", "(alph_sub/rho_ice)", "(alph_sub/(2*rho_ice))"], "tests": ["GT1"], "expect": "fail"},
+     "edit": ["equations.phi.F0", "(alph_sub/rho_ice)", "(alph_sub/(2*rho_ice))"],
+     "tests": ["GT1_R5", "GT1_R10"], "expect": "fail"},
     {"label": "A1_diffusivity_half", "model": "A1.json",
      "edit": ["equations.rho_v.F1", "xi_v*D_v*phi_aef", "xi_v*(D_v/2)*phi_aef"], "tests": ["F1"], "expect": "fail"},
-    {"label": "heat_psi", "model": "calib_heat_psi.json", "edit": None, "tests": ["K1"], "expect": "pass"},
+    {"label": "heat_psi", "model": "calib_heat_psi.json", "edit": None,
+     "tests": ["K1_series", "K1_par_w05", "K1_par_w025"], "expect": "pass"},
     {"label": "heat_no_psi", "model": "calib_heat_psi.json",
-     "edit": ["functions.k", "psi*k_pore + (1 - psi)*k_grain", "k_pore"], "tests": ["K1"], "expect": "fail"},
-    {"label": "vapor_psi", "model": "calib_vapor_psi.json", "edit": None, "tests": ["D1"], "expect": "pass"},
+     "edit": ["functions.k", "psi*k_pore + (1 - psi)*k_grain", "k_pore"],
+     "tests": ["K1_series", "K1_par_w05"], "expect": "fail"},
+    {"label": "vapor_psi", "model": "calib_vapor_psi.json", "edit": None,
+     "tests": ["D1_series", "D1_par_w05", "D1_par_w025"], "expect": "pass"},
     {"label": "vapor_no_psi", "model": "calib_vapor_psi.json",
-     "edit": ["equations.rho_v.F1", "D_free*w*grad_rho_v_i", "D_free*grad_rho_v_i"], "tests": ["D1"],
-     "expect": "fail"},
+     "edit": ["equations.rho_v.F1", "D_free*w*grad_rho_v_i", "D_free*grad_rho_v_i"],
+     "tests": ["D1_series", "D1_par_w05"], "expect": "fail"},
 ]
 
 

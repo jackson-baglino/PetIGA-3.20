@@ -82,6 +82,15 @@ The code is generated from `model.json` by a script. No agent writes C.
 
   first order in time and second order in space. Expressions are SymPy text, using only declared names,
   numbers, `+ - * / **`, parentheses and the declared functions. Names may not begin with an underscore.
+- **Names and normalization the tests rely on:**
+  - if temperature is an unknown field, name it `T` (degrees C, as in the solver);
+  - if vapor density is an unknown field, name it `rho_v` (kg m$^{-3}$);
+  - write the energy equation per unit volume (J m$^{-3}$ s$^{-1}$), so that its $F_1$ is the heat flux
+    (W m$^{-2}$);
+  - write the water equation per unit volume (kg m$^{-3}$ s$^{-1}$), so that its $F_1$ is the vapor mass flux
+    (kg m$^{-2}$ s$^{-1}$).
+
+  (Added 2026-11-23 for the locked tests, which fix boundary values by field name and read these fluxes.)
 - **Contract translation:**
   - for each contract quantity, an expression in the model's fields;
   - for each field, an expression from the contract quantities and $\psi$.
