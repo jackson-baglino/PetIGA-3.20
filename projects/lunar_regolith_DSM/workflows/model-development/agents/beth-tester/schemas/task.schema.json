@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "beth-tester work order",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "goal",
+    "statement",
+    "tests_wanted",
+    "caps"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "goal": {
+      "enum": [
+        "acceptance_tests",
+        "revise_tests"
+      ]
+    },
+    "statement": {
+      "type": "string"
+    },
+    "tests_wanted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "physics"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "physics": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "caps": {
+      "type": "string"
+    },
+    "feedback": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

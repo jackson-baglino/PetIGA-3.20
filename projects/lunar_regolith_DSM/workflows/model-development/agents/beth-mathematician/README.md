@@ -122,6 +122,11 @@ This agent:
 - `workflows/model-development/agents/beth-mathematician/tasks/T92_heat_weak_form_b/grade.py`
 - `workflows/model-development/agents/beth-mathematician/tasks/T92_heat_weak_form_b/task.json`
 - `workflows/model-development/agents/beth-mathematician/tasks/_shared/blind.py`
+- `workflows/model-development/agents/beth-mathematician/tasks/_templates/choose/grade.py`
+- `workflows/model-development/agents/beth-mathematician/tasks/_templates/choose/task.json`
+- `workflows/model-development/agents/beth-mathematician/tasks/_templates/common.py`
+- `workflows/model-development/agents/beth-mathematician/tasks/_templates/derive/grade.py`
+- `workflows/model-development/agents/beth-mathematician/tasks/_templates/derive/task.json`
 - `workflows/model-development/agents/beth-mathematician/tests/enforcers.json`
 - `workflows/model-development/agents/beth-mathematician/tests/test_definition.py`
 - `workflows/model-development/agents/beth-mathematician/tests/test_grade_T01.py`
