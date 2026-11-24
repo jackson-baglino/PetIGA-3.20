@@ -14,6 +14,7 @@ Not checked here (listed in the run report): that the equations are physically r
 the user's sign-off decide that.
 """
 import importlib.util
+import re
 import json
 import shutil
 import subprocess
@@ -52,6 +53,9 @@ def main(argv):
     bad = unsourced_numbers(model, ws / "inputs" / "parameters.json")
     checks.append({"check": "every physical number is a value from parameters.json", "pass": not bad,
                    "details": bad[:12] or "ok"})
+    bad = underived_width_quantities(model, ws / "inputs")
+    checks.append({"check": "every quantity that depends on eps is named in a derivation step given as input",
+                   "pass": not bad, "details": bad[:8] or "ok"})
     bad = solver_reads(model, ws / "inputs" / "parameters.json")
     checks.append({"check": "the interface width eps is read from the solver; 'from' names only " +
                    ", ".join(FROM_ALLOWED), "pass": not bad, "details": bad[:8] or "ok"})
@@ -144,6 +148,34 @@ def simple(v):
 
 
 FROM_ALLOWED = ("eps", "temp0", "phase_lo", "phase_hi")
+NAME = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
+
+
+def underived_width_quantities(model, inputs):
+    """Model functions whose value depends on eps (directly or through other functions) and whose name appears in
+    no derivation answer given as input (added 2026-11-24). The phase-field parameters (relaxation time, coupling,
+    mobility) are no longer in parameters.json: each must come from a graded derivation step, under the same
+    name, so that the user can trace it."""
+    derived = set()
+    for f in sorted(Path(inputs).glob("*answer.json")):
+        try:
+            a = json.loads(f.read_text())
+        except (OSError, ValueError):
+            continue
+        derived |= {str(s.get("name", "")).split("(")[0].strip() for s in a.get("symbols") or []}
+        derived |= set(NAME.findall(str(a.get("result_expr", ""))))
+    funcs = {f.get("name"): str(f.get("expr", "")) for f in model.get("functions", [])}
+    eps_names = {p["name"] for p in model.get("params", []) if p.get("from") == "eps"}
+    depends = set(eps_names)
+    changed = True
+    while changed:
+        changed = False
+        for name, expr in funcs.items():
+            if name not in depends and set(NAME.findall(expr)) & depends:
+                depends.add(name)
+                changed = True
+    return [f"functions.{n}: depends on eps but is not named in any input derivation"
+            for n in sorted(depends - eps_names) if n in funcs and n not in derived]
 
 
 def solver_reads(model, params_file):
