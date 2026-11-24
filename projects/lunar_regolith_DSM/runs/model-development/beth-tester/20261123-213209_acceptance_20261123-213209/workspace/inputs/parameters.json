@@ -1,0 +1,165 @@
+{
+ "made_by": "scripts/model_development/params_snapshot.py",
+ "settings": {
+  "temp_C": -20.0,
+  "alpha_c": 0.001,
+  "geometry": "inputs/geometry/sinter/sinterpair_2D_L120um_eps0.86um.opts"
+ },
+ "note": "Every value is taken from the code or computed with its tested Python mirror; none is typed by hand. Grain values come from the user.",
+ "parameters": {
+  "rho_i": {
+   "symbol": "rho_i",
+   "meaning": "density of ice",
+   "units": "kg m^-3",
+   "value": 919.0,
+   "source": "src/lunar_main.c (rho_ice    = 919.0)"
+  },
+  "k_i": {
+   "symbol": "k_i",
+   "meaning": "thermal conductivity of ice",
+   "units": "W m^-1 K^-1",
+   "value": 2.29,
+   "source": "src/lunar_main.c (thcond_ice = 2.29)"
+  },
+  "k_a": {
+   "symbol": "k_a",
+   "meaning": "thermal conductivity of air",
+   "units": "W m^-1 K^-1",
+   "value": 0.02,
+   "source": "src/lunar_main.c (thcond_air = 0.02)"
+  },
+  "C_i": {
+   "symbol": "C_i",
+   "meaning": "volumetric heat capacity of ice, rho_i c_i",
+   "units": "J m^-3 K^-1",
+   "value": 1801240.0,
+   "source": "src/lunar_main.c: rho_ice * cp_ice = 919 * 1960.0"
+  },
+  "C_a": {
+   "symbol": "C_a",
+   "meaning": "volumetric heat capacity of air, rho_a c_a",
+   "units": "J m^-3 K^-1",
+   "value": 1400.004,
+   "source": "src/lunar_main.c: rho_air * cp_air = 1.341 * 1044.0"
+  },
+  "rho_a": {
+   "symbol": "rho_a",
+   "meaning": "density of air",
+   "units": "kg m^-3",
+   "value": 1.341,
+   "source": "src/lunar_main.c (rho_air    = 1.341)"
+  },
+  "gamma": {
+   "symbol": "gamma",
+   "meaning": "ice-vapor surface energy",
+   "units": "J m^-2",
+   "value": 0.109,
+   "source": "src/lunar_main.c (gamma_ia_bulk = 0.109)"
+  },
+  "p_atm": {
+   "symbol": "p_atm",
+   "meaning": "air pressure in the pores",
+   "units": "Pa",
+   "value": 101325.0,
+   "source": "src/material_properties.c (Patm = 101325.0)"
+  },
+  "L_sub": {
+   "symbol": "L",
+   "meaning": "latent heat of sublimation",
+   "units": "J kg^-1",
+   "value": 2830000.0,
+   "source": "src/lunar_main.c (lat_sub = 2.83e6)"
+  },
+  "T0": {
+   "symbol": "T_0",
+   "meaning": "reference temperature",
+   "units": "K",
+   "value": 253.14999999999998,
+   "source": "run setting (all existing experiments use -20 C)"
+  },
+  "rho_vs": {
+   "symbol": "rho_vs(T_0)",
+   "meaning": "saturation vapor density over flat ice in air at T_0 (the solver's ASHRAE form)",
+   "units": "kg m^-3",
+   "value": 0.0008486852771236627,
+   "source": "computed by preprocess/mesh_params/physics.py at the stated temperature: rho_vs_sat_kg_per_m3; formula of src/material_properties.c RhoVS_I"
+  },
+  "D_v": {
+   "symbol": "D_v(T_0)",
+   "meaning": "vapor diffusivity in air at 1 atm, D_v0 (T/273.15)^1.81",
+   "units": "m^2 s^-1",
+   "value": 1.89795430011201e-05,
+   "source": "computed by preprocess/mesh_params/physics.py at the stated temperature: dv_m2_per_s"
+  },
+  "d0": {
+   "symbol": "d_0",
+   "meaning": "capillary length gamma a^3/(k_B T) (Kaempfer & Plapp 2009 Eq. 13)",
+   "units": "m",
+   "value": 1.0151700098076288e-09,
+   "source": "computed by preprocess/mesh_params/physics.py at the stated temperature: capillary_length_m (= D0_CAPILLARY in include/)"
+  },
+  "alpha_c": {
+   "symbol": "alpha_c",
+   "meaning": "condensation (attachment) coefficient",
+   "units": "1",
+   "value": 0.001,
+   "source": "run setting (all existing experiments use 1e-3)"
+  },
+  "beta": {
+   "symbol": "beta",
+   "meaning": "Hertz-Knudsen kinetic coefficient, scaled form (KP beta')",
+   "units": "s m^-1",
+   "value": 7.333258921749189,
+   "source": "computed by preprocess/mesh_params/physics.py at the stated temperature: beta_hk_s_per_m"
+  },
+  "eps": {
+   "symbol": "epsilon",
+   "meaning": "interface parameter of the current model (a decay length; the visible 5-95 % band is about 5.9 epsilon)",
+   "units": "m",
+   "value": 8.584e-07,
+   "source": "inputs/geometry/sinter/sinterpair_2D_L120um_eps0.86um.opts (-eps), made with preprocess/comp_eps.py"
+  },
+  "tau_sub": {
+   "symbol": "tau",
+   "meaning": "phase-field relaxation time of the current model",
+   "units": "s",
+   "value": 5858.01054337773,
+   "source": "computed by preprocess/mesh_params/physics.py at the stated temperature: derived_pf_params (Moure & Fu SI Eq. 9, with the thin-interface terms)"
+  },
+  "M_sub": {
+   "symbol": "M_code",
+   "meaning": "phase-field mobility of the current model, eps/(3 tau)",
+   "units": "m s^-1",
+   "value": 4.884479657633883e-11,
+   "source": "computed by preprocess/mesh_params/physics.py at the stated temperature: derived_pf_params (Moure & Fu SI Eq. 9, with the thin-interface terms)"
+  },
+  "alpha_src": {
+   "symbol": "alpha_code",
+   "meaning": "coupling rate of the current model, lambda/tau",
+   "units": "s^-1",
+   "value": 781519.1570955851,
+   "source": "computed by preprocess/mesh_params/physics.py at the stated temperature: derived_pf_params (Moure & Fu SI Eq. 9, with the thin-interface terms)"
+  },
+  "k_g": {
+   "symbol": "k_g",
+   "meaning": "thermal conductivity of the grain material",
+   "units": "W m^-1 K^-1",
+   "value": 1.7,
+   "source": "user choice 2026-11-23: basalt, typical handbook value (unverified)"
+  },
+  "C_g": {
+   "symbol": "C_g",
+   "meaning": "volumetric heat capacity of the grain material",
+   "units": "J m^-3 K^-1",
+   "value": 2436000,
+   "source": "user choice 2026-11-23: basalt, rho_g * c_g = 2900 * 840 (c_g a typical handbook value, unverified)"
+  },
+  "rho_g": {
+   "symbol": "rho_g",
+   "meaning": "density of the grain material",
+   "units": "kg m^-3",
+   "value": 2900,
+   "source": "user choice 2026-11-23: basalt, typical handbook value (unverified)"
+  }
+ }
+}

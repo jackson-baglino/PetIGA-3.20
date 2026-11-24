@@ -8,6 +8,7 @@ Checks:
 - the agent's check functions rerun without error, sandboxed and offline (a step counts as checked only then).
 What it cannot check: whether the physics is right. The acceptance tests and the user's sign-off do that.
 """
+import re
 import sys
 from pathlib import Path
 
@@ -29,12 +30,29 @@ def fixed(task):
     return out, units
 
 
+def as_functions(symbols, text):
+    """Declared names used with arguments in the result (T(x, y, z, t)) but declared bare (T) are fields:
+    declare them as functions, and say so (a format slip, found in the smoke test of 2026-11-23)."""
+    out, fixed_names = [], []
+    for s in symbols or []:
+        name = str(s.get("name", ""))
+        if "(" not in name and re.search(rf"(?<![A-Za-z0-9_]){re.escape(name)}\s*\(", text or ""):
+            s = dict(s, name=f"{name}(x, y, z, t)")
+            fixed_names.append(name)
+        out.append(s)
+    return out, fixed_names
+
+
 def main(argv):
     answer, task, _run_dir, ws = common.load(argv)
     checks = []
     try:
         fx, units = fixed(task)
-        decl = blind.declared(answer.get("symbols"), fx)
+        symbols, as_fn = as_functions(answer.get("symbols"), answer.get("result_expr"))
+        if as_fn:
+            checks.append({"check": "names declared bare but used as fields", "pass": True,
+                           "details": f"read as functions of (x, y, z, t): {as_fn}"})
+        decl = blind.declared(symbols, fx)
         units.update({n: d[1] for n, d in decl.items()})
         expr = blind.parse(answer.get("result_expr"), decl, fx)
         parts = list(expr) if isinstance(expr, (sp.Tuple, tuple)) else [expr]

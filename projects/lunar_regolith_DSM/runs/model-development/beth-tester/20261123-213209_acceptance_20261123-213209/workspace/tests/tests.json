@@ -1,0 +1,132 @@
+{
+ "tests": [
+  {
+   "id": "W1",
+   "claim": "In a closed box with a grain, an ice cap on it and gas at 20 % of saturation, the ice sublimates until the gas saturates (|u_end| <= 0.05) and total water rho_i int(ice_fraction) + int(gas_fraction rho_v) changes by at most 2 % of the mass that changed phase.",
+   "runner": "solver", "geometry": "fr_W1_box20um_N80", "experiment": "fr_W1_closed_20s",
+   "flags": ["-residual_model", "generated", "-generated_model", "candidate", "-xi_T", "1", "-xi_v", "1",
+             "-psi_file", "studies/full_run/data/W1/psi.dat",
+             "-initial_cond", "studies/full_run/data/W1/state.dat", "-t_start", "0", "-dt_start", "1e-6"],
+   "ranks": 1, "wall_minutes": 20,
+   "setup": "setup_W1.py", "setup_args": [],
+   "check": "check_W1.py", "check_args": ["--tol", "0.02", "--sat-tol", "0.05"]
+  },
+  {
+   "id": "GT1_R5",
+   "claim": "Vapor in a closed box equilibrates with an ice disk of radius 5 um at rho_v/rho_vs - 1 = d0/R (2.03e-4) to 15 %, and stays settled to 10 % of d0/R between the last two snapshots.",
+   "runner": "solver", "geometry": "fr_GT_box22um_N88", "experiment": "fr_GT_isothermal_2e4s",
+   "flags": ["-residual_model", "generated", "-generated_model", "candidate", "-xi_T", "1", "-xi_v", "1",
+             "-psi_file", "studies/full_run/data/GT1_R5/psi.dat",
+             "-initial_cond", "studies/full_run/data/GT1_R5/state.dat", "-t_start", "0", "-dt_start", "1e-5"],
+   "ranks": 1, "wall_minutes": 20,
+   "setup": "setup_GT1.py", "setup_args": ["--id", "GT1_R5", "--geometry", "fr_GT_box22um_N88", "--radius", "5e-6"],
+   "check": "check_GT1.py", "check_args": ["--radius", "5e-6", "--tol", "0.15", "--settle-tol", "0.1"]
+  },
+  {
+   "id": "GT1_R10",
+   "claim": "As GT1_R5 with R = 10 um: u = d0/R = 1.02e-4 to 15 %; with GT1_R5 this checks the 1/R dependence (an R-independent excess fails one of the two).",
+   "runner": "solver", "geometry": "fr_GT_box32um_N128", "experiment": "fr_GT_isothermal_2e4s",
+   "flags": ["-residual_model", "generated", "-generated_model", "candidate", "-xi_T", "1", "-xi_v", "1",
+             "-psi_file", "studies/full_run/data/GT1_R10/psi.dat",
+             "-initial_cond", "studies/full_run/data/GT1_R10/state.dat", "-t_start", "0", "-dt_start", "1e-5"],
+   "ranks": 1, "wall_minutes": 30,
+   "setup": "setup_GT1.py", "setup_args": ["--id", "GT1_R10", "--geometry", "fr_GT_box32um_N128", "--radius", "1e-5"],
+   "check": "check_GT1.py", "check_args": ["--radius", "1e-5", "--tol", "0.15", "--settle-tol", "0.1"]
+  },
+  {
+   "id": "F1",
+   "claim": "A flat ice front grows into vapor held at 1.01 rho_vs a distance l away at v = (rho_inf - rho_vs)/(rho_i (beta' + l/D)) to 5 % in every time window, and the measured resistance grows with l at slope 1/D to 30 %.",
+   "runner": "solver", "geometry": "fr_F1_1D_L140um_N700", "experiment": "fr_F1_front_6e4s",
+   "flags": ["-residual_model", "generated", "-generated_model", "candidate", "-xi_T", "1", "-xi_v", "1",
+             "-psi_file", "studies/full_run/data/F1/psi.dat",
+             "-initial_cond", "studies/full_run/data/F1/state.dat", "-t_start", "0", "-dt_start", "1e-4",
+             "-gen_dirichlet", "rho_v:x1=8.5717213e-04,T:x0=-20,T:x1=-20"],
+   "ranks": 1, "wall_minutes": 20,
+   "setup": "setup_F1.py", "setup_args": [],
+   "check": "check_F1.py", "check_args": ["--rho-inf", "8.5717213e-04", "--tol", "0.05", "--slope-tol", "0.3", "--t-skip", "1.2e4"]
+  },
+  {
+   "id": "K1_series",
+   "claim": "Steady conduction across grain|pore|grain layers (edge widths 1, 0.5, 0.25 um in one 1D run): pore/grain temperature slopes equal k_g/k_a = 85 to 1 %, and k_eff converges to the sharp series value as the width shrinks (finest error <= 8 %, extrapolated error <= 2 %).",
+   "runner": "solver", "geometry": "fr_K1_series_1D_L300um_N6000", "experiment": "fr_steady_heat_100s",
+   "flags": ["-residual_model", "generated", "-generated_model", "candidate", "-xi_T", "1", "-xi_v", "1",
+             "-psi_file", "studies/full_run/data/K1_series/psi.dat",
+             "-initial_cond", "studies/full_run/data/K1_series/state.dat", "-t_start", "0", "-dt_start", "1e-4",
+             "-gen_dirichlet", "T:x0=-20.5,T:x1=-19.5"],
+   "ranks": 1, "wall_minutes": 10,
+   "setup": "setup_layers.py", "setup_args": ["--case", "k1_series", "--id", "K1_series"],
+   "check": "check_K1_series.py", "check_args": ["--ratio-tol", "0.01", "--fine-tol", "0.08", "--extrap-tol", "0.02", "--floor", "0.005"]
+  },
+  {
+   "id": "K1_par_w05",
+   "claim": "Steady conduction along grain and pore layers (pore fraction 0.6, edge width 0.5 um): k_eff from the heat-flux column equals the parallel value 0.692 W/(m K) within 0.02 + 0.2 w/um = 0.12.",
+   "runner": "solver", "geometry": "fr_strip_2D_10x100um_N4x4000", "experiment": "fr_steady_heat_100s",
+   "flags": ["-residual_model", "generated", "-generated_model", "candidate", "-xi_T", "1", "-xi_v", "1",
+             "-psi_file", "studies/full_run/data/K1_par_w05/psi.dat",
+             "-initial_cond", "studies/full_run/data/K1_par_w05/state.dat", "-t_start", "0", "-dt_start", "1e-6",
+             "-gen_dirichlet", "T:x0=-20.5,T:x1=-19.5"],
+   "ranks": 1, "wall_minutes": 15,
+   "setup": "setup_layers.py", "setup_args": ["--case", "strip_heat", "--id", "K1_par_w05", "--width", "5e-7"],
+   "check": "check_strip.py", "check_args": ["--quantity", "heat", "--width", "5e-7", "--tol-a", "0.02", "--tol-b", "0.2"]
+  },
+  {
+   "id": "K1_par_w025",
+   "claim": "As K1_par_w05 with edge width 0.25 um: k_eff = 0.692 W/(m K) within 0.07; with K1_par_w05 the error must not grow as the width halves.",
+   "runner": "solver", "geometry": "fr_strip_2D_10x100um_N4x4000", "experiment": "fr_steady_heat_100s",
+   "flags": ["-residual_model", "generated", "-generated_model", "candidate", "-xi_T", "1", "-xi_v", "1",
+             "-psi_file", "studies/full_run/data/K1_par_w025/psi.dat",
+             "-initial_cond", "studies/full_run/data/K1_par_w025/state.dat", "-t_start", "0", "-dt_start", "1e-6",
+             "-gen_dirichlet", "T:x0=-20.5,T:x1=-19.5"],
+   "ranks": 1, "wall_minutes": 15,
+   "setup": "setup_layers.py", "setup_args": ["--case", "strip_heat", "--id", "K1_par_w025", "--width", "2.5e-7"],
+   "check": "check_strip.py", "check_args": ["--quantity", "heat", "--width", "2.5e-7", "--tol-a", "0.02", "--tol-b", "0.2"]
+  },
+  {
+   "id": "D1_series",
+   "claim": "Across a 40 um impermeable grain layer (edge width 1 um) the steady vapor flux is below 1 % of the free-gas flux: rho_v flattens in both pores from the free-gas linear start.",
+   "runner": "solver", "geometry": "fr_D1_series_1D_L100um_N2000", "experiment": "fr_steady_vapor_1s",
+   "flags": ["-residual_model", "generated", "-generated_model", "candidate", "-xi_T", "1", "-xi_v", "1",
+             "-psi_file", "studies/full_run/data/D1_series/psi.dat",
+             "-initial_cond", "studies/full_run/data/D1_series/state.dat", "-t_start", "0", "-dt_start", "1e-7",
+             "-gen_dirichlet", "rho_v:x0=9.33553805e-04,rho_v:x1=7.63816749e-04"],
+   "ranks": 1, "wall_minutes": 10,
+   "setup": "setup_layers.py", "setup_args": ["--case", "d1_series", "--id", "D1_series", "--width", "1e-6"],
+   "check": "check_D1_series.py", "check_args": ["--tol", "0.01", "--steady-tol", "1e-3"]
+  },
+  {
+   "id": "D1_par_w05",
+   "claim": "Steady vapor diffusion along pore channels between impermeable grain layers (pore fraction 0.6, edge width 0.5 um): the vapor flux equals 0.6 times the free-gas flux within 0.12.",
+   "runner": "solver", "geometry": "fr_strip_2D_10x100um_N4x4000", "experiment": "fr_steady_vapor_1s",
+   "flags": ["-residual_model", "generated", "-generated_model", "candidate", "-xi_T", "1", "-xi_v", "1",
+             "-psi_file", "studies/full_run/data/D1_par_w05/psi.dat",
+             "-initial_cond", "studies/full_run/data/D1_par_w05/state.dat", "-t_start", "0", "-dt_start", "1e-6",
+             "-gen_dirichlet", "rho_v:x0=9.33553805e-04,rho_v:x1=7.63816749e-04"],
+   "ranks": 1, "wall_minutes": 15,
+   "setup": "setup_layers.py", "setup_args": ["--case", "strip_vapor", "--id", "D1_par_w05", "--width", "5e-7"],
+   "check": "check_strip.py", "check_args": ["--quantity", "vapor", "--width", "5e-7", "--tol-a", "0.02", "--tol-b", "0.2"]
+  },
+  {
+   "id": "D1_par_w025",
+   "claim": "As D1_par_w05 with edge width 0.25 um: flux = 0.6 x free-gas flux within 0.07.",
+   "runner": "solver", "geometry": "fr_strip_2D_10x100um_N4x4000", "experiment": "fr_steady_vapor_1s",
+   "flags": ["-residual_model", "generated", "-generated_model", "candidate", "-xi_T", "1", "-xi_v", "1",
+             "-psi_file", "studies/full_run/data/D1_par_w025/psi.dat",
+             "-initial_cond", "studies/full_run/data/D1_par_w025/state.dat", "-t_start", "0", "-dt_start", "1e-6",
+             "-gen_dirichlet", "rho_v:x0=9.33553805e-04,rho_v:x1=7.63816749e-04"],
+   "ranks": 1, "wall_minutes": 15,
+   "setup": "setup_layers.py", "setup_args": ["--case", "strip_vapor", "--id", "D1_par_w025", "--width", "2.5e-7"],
+   "check": "check_strip.py", "check_args": ["--quantity", "vapor", "--width", "2.5e-7", "--tol-a", "0.02", "--tol-b", "0.2"]
+  },
+  {
+   "id": "DEMO_bridge",
+   "claim": "Demonstration, not a test: two grains (R = 20 um, gap 3 um) with an ice bridge, isothermal -20 C, alpha_c = 1e-3, one day; the run finishes and writes >= 20 contract snapshots without NaN.",
+   "runner": "solver", "geometry": "fr_demo_2D_90x48um_N300x160", "experiment": "fr_demo_bridge_1d",
+   "flags": ["-residual_model", "generated", "-generated_model", "candidate", "-xi_T", "1", "-xi_v", "1",
+             "-psi_file", "studies/full_run/data/DEMO_bridge/psi.dat",
+             "-initial_cond", "studies/full_run/data/DEMO_bridge/state.dat", "-t_start", "0", "-dt_start", "1e-4"],
+   "ranks": 4, "wall_minutes": 30,
+   "setup": "setup_DEMO_bridge.py", "setup_args": [],
+   "check": "check_DEMO_bridge.py", "check_args": ["--min-snapshots", "20"]
+  }
+ ]
+}

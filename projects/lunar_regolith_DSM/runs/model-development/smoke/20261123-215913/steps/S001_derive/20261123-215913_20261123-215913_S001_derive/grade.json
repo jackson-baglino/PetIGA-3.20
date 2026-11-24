@@ -1,0 +1,20 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 0
+  },
+  "checks": [
+    {
+      "check": "parses",
+      "pass": false,
+      "details": "does not parse: TypeError: 'Symbol' object is not callable"
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "6 of 6 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1 units lhs kilogram / second ** 3 | rhs kilogram / second ** 3 | equal: True\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2 q units 1.0 watt / meter ** 2\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3 d/dt(C T + e0) - C dT/dt = 0\\nS3 units C T: 1.0 joule / meter ** 3\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4 q(a)-q(b) + int dq/dx = 0\\nS4 d/db int_a^b g = g(b)\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5 difference = 0\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'S6 difference = 0\\nS6 term units: 1.0 joule / meter ** 3 / second | 1.0 joule / meter ** 3 / second\\nS6 mode residual = 0\\nS6 kappa_ice = 1.2713464058093314e-06 m^2/s\\n', 'rerun_error': None}]"
+    }
+  ],
+  "exit": 1
+}

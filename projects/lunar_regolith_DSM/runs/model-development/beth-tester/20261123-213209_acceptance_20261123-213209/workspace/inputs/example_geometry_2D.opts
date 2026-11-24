@@ -1,0 +1,15 @@
+# Layered-composite checks of -residual_model generated (studies/codegen/README.md).
+# 2D strip, 10 um (x) by 100 um (y), 4 x 2000 quadratic elements. Heat flows along
+# x; the layers vary in y (parallel case); psi comes from -psi_file. No ice: -eps is
+# unused, -ic_type is never built (the generated path has its own initial state).
+-ic_type ice_slab
+-dim 2
+-Lx 1.0e-5
+-Ly 1.0e-4
+-Lz 0
+-Nx 4
+-Ny 2000
+-Nz 1
+-periodic 0
+-eps 1.0e-6
+-delt_t 1.0e-4
