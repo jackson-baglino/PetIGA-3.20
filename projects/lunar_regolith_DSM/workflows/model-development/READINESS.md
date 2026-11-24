@@ -47,7 +47,13 @@ the evidence for each. "Open" marks what is not yet done.
 ## 4. Testing: repeated runs with intervals, invariance and directional tests, a failure audit
 
 - **Each acceptance test is calibrated:** it must pass on a correct reference model and fail on a copy with one
-  planted error. The results are in `runs/model-development/calibration/<time>/calibration.json`.
+  planted error. All 13 entries are calibrated, after two blind reviews by beth-critic. The results are in
+  `runs/model-development/calibration/`; the tolerances and their margins are in
+  `studies/full_run/tests/TOLERANCES.md`.
+- **The whole pipeline has been run piece by piece on real runs:**
+  - a real mathematician step through the runner (`runs/model-development/smoke/`);
+  - the code step from model file to the passing locked Jacobian test;
+  - a locked acceptance test with its setup script (E1 passes on the mixture-heat-capacity reference).
 - **Open:**
   - repeated full runs (k = 3) with a pass rate and its interval;
   - invariance tests (the same answer with symbols renamed or units changed);
