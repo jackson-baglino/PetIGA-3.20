@@ -162,7 +162,7 @@
         "picks",
         "inputs"
       ],
-      "what": "fetch picked candidates (ids from a search step's candidates.json, given as inputs) into the library and extract text and equations; Zotero first, then arXiv; at most 4 picks per step",
+      "what": "fetch picked candidates into the library and extract text and equations; picks are candidate ids (e.g. c03) from search_candidates in the state, and inputs is the one search step id they came from (e.g. [\"S001\"]); Zotero first, then arXiv; at most 4 picks per step",
       "input_file": "candidates.json",
       "argv": [
         "{py}",

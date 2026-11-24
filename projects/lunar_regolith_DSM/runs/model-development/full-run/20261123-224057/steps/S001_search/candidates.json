@@ -1,0 +1,1267 @@
+{
+ "made": "2026-11-23T22:41:32",
+ "tool": "lit_search.py",
+ "queries": [
+  "phase field snow metamorphism vapor diffusion sublimation Kaempfer Plapp",
+  "smoothed boundary method phase field fixed solid contact angle",
+  "diffuse domain method phase field solidification complex geometry wetting",
+  "ice sublimation deposition porous medium pore scale model grains",
+  "phase field crystal growth vapor diffusion Gibbs-Thomson thin interface kinetics"
+ ],
+ "max": 25,
+ "ranking": "reciprocal-rank fusion, k=60",
+ "counts": {
+  "queries": 5,
+  "per_query": [
+   {
+    "query": "phase field snow metamorphism vapor diffusion sublimation Kaempfer Plapp",
+    "arxiv": 25,
+    "zotero": 25
+   },
+   {
+    "query": "smoothed boundary method phase field fixed solid contact angle",
+    "arxiv": 25,
+    "zotero": 25
+   },
+   {
+    "query": "diffuse domain method phase field solidification complex geometry wetting",
+    "arxiv": 25,
+    "zotero": 25
+   },
+   {
+    "query": "ice sublimation deposition porous medium pore scale model grains",
+    "arxiv": 25,
+    "zotero": 25
+   },
+   {
+    "query": "phase field crystal growth vapor diffusion Gibbs-Thomson thin interface kinetics",
+    "arxiv": 25,
+    "zotero": 25
+   }
+  ],
+  "records": 329,
+  "unique": 195,
+  "kept": 25,
+  "in_zotero": 24,
+  "arxiv_only": 1,
+  "zotero_only": 19,
+  "both": 5,
+  "has_pdf": 21,
+  "in_library": 7
+ },
+ "candidates": [
+  {
+   "id": "c01",
+   "title": "Phase-field modeling of dry snow metamorphism",
+   "authors": [
+    "Kaempfer, Thomas U.",
+    "Plapp, Mathis"
+   ],
+   "year": 2009,
+   "doi": "10.1103/physreve.79.031502",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Physical Review E",
+   "abstract": "Snow on the ground is a complex three-dimensional porous medium consisting of an ice matrix formed by sintered snow crystals and a pore space filled with air and water vapor. If a temperature gradient is imposed on the snow, a water vapor gradient in the pore space is induced and the snow microstructure changes due to diffusion, sublimation, and resublimation: the snow metamorphoses. The snow microstructure, in turn, determines macroscopic snow properties such as the thermal conductivity of a snowpack. We develop a phase-field model for snow metamorphism that operates on natural snow microstructures as observed by computed x-ray microtomography. The model takes into account heat and mass diffusion within the ice matrix and pore space, as well as phase changes at the ice-air interfaces. Its construction is inspired by phase-field models for alloy solidification, which allows us to relate the phase-field to a sharp-interface formulation of the problem without performing formal matched asymptotics. To overcome the computational difficulties created by the large difference between diffusional and interface-migration time scales, we introduce a method for accelerating the numerical simulations that formally amounts to reducing the heat- and mass-diffusion coefficients while maintaining the correct interface velocities. The model is validated by simulations for simple one- and two-dimensional test cases. Furthermore, we perform qualitative metamorphism simulations on natural snow structures to demonstrate the potential of the approach.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "6KI8RYQB"
+    ],
+    "pdf_attachment_keys": [
+     "DRHZVWBS"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "kaempfer_plapp_2009",
+   "score": 0.073193,
+   "hits": [
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "zotero",
+     "rank": 12
+    },
+    {
+     "query": "ice sublimation deposition porous medium pore scale model grains",
+     "source": "zotero",
+     "rank": 8
+    },
+    {
+     "query": "phase field crystal growth vapor diffusion Gibbs-Thomson thin interface kinetics",
+     "source": "zotero",
+     "rank": 5
+    },
+    {
+     "query": "phase field snow metamorphism vapor diffusion sublimation Kaempfer Plapp",
+     "source": "zotero",
+     "rank": 1
+    },
+    {
+     "query": "smoothed boundary method phase field fixed solid contact angle",
+     "source": "zotero",
+     "rank": 18
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "title": "Quantitative phase-field modeling of two-phase growth",
+   "authors": [
+    "Folch, R.",
+    "Plapp, M."
+   ],
+   "year": 2005,
+   "doi": "10.1103/physreve.72.011602",
+   "arxiv_id": "cond-mat/0502267",
+   "arxiv_version": 1,
+   "journal_ref": null,
+   "venue": "Physical Review E",
+   "abstract": "A phase-field model that allows for quantitative simulations of low-speed eutectic and peritectic solidification under typical experimental conditions is developed. Its cornerstone is a smooth free-energy functional, specifically designed so that the stable solutions that connect any two phases are completely free of the third phase. For the simplest choice for this functional, the equations of motion for each of the two solid-liquid interfaces can be mapped to the standard phase-field model of single-phase solidification with its quartic double-well potential. By applying the thin-interface asymptotics and by extending the antitrapping current previously developed for this model, all spurious corrections to the dynamics of the solid-liquid interfaces linear in the interface thickness 𝑊 can be eliminated. This means that, for small enough values of 𝑊, simulation results become independent of it. As a consequence, accurate results can be obtained using values of 𝑊 much larger than the physical interface thickness, which yields a tremendous gain in computational power and makes simulations for realistic experimental parameters feasible. Convergence of the simulation outcome with decreasing 𝑊 is explicitly demonstrated. Furthermore, the results are compared to a boundary-integral formulation of the corresponding free-boundary problem. Excellent agreement is found, except in the immediate vicinity of bifurcation points, a very sensitive situation where noticeable differences arise. These differences reveal that, in contrast to the standard assumptions of the free-boundary problem, out of equilibrium the diffuse trijunction region of the phase-field model can (i) slightly deviate from Young’s law for the contact angles, and (ii) advance in a direction that forms a finite angle with the solid-solid interface at each instant. While the deviation (i) extrapolates to zero in the limit of vanishing interface thickness, the small angle in (ii) remains roughly constant, which indicates that it might be a genuine physical effect, present even for an atomic-scale interface thickness.",
+   "sources": [
+    "arxiv",
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "KZ6B6TFX"
+    ],
+    "pdf_attachment_keys": [
+     "9QQPQWFH"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": true,
+   "in_library": "folch_plapp_2005",
+   "score": 0.057268,
+   "hits": [
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "arxiv",
+     "rank": 16
+    },
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "zotero",
+     "rank": 15
+    },
+    {
+     "query": "phase field crystal growth vapor diffusion Gibbs-Thomson thin interface kinetics",
+     "source": "zotero",
+     "rank": 4
+    },
+    {
+     "query": "smoothed boundary method phase field fixed solid contact angle",
+     "source": "zotero",
+     "rank": 6
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "title": "A Phase-Field Model for Wet Snow Metamorphism",
+   "authors": [
+    "Moure, Adrian",
+    "Fu, Xiaojing"
+   ],
+   "year": 2024,
+   "doi": "10.1021/acs.cgd.4c00539",
+   "arxiv_id": "2407.21213",
+   "arxiv_version": 1,
+   "journal_ref": null,
+   "venue": "Crystal Growth & Design",
+   "abstract": "The microstructure of snow determines its fundamental properties such as the mechanical strength, reflectivity, or the thermo-hydraulic properties. Snow undergoes continuous microstructural changes due to local gradients in temperature, humidity or curvature, in a process known as snow metamorphism. In this work, we focus on wet snow metamorphism, which occurs when temperature is close to the melting point and involves phase transitions amongst liquid water, water vapor, and solid ice. We propose a pore-scale phase-field model that simultaneously captures the three relevant phase-change phenomena: sublimation (deposition), evaporation (condensation), and melting (solidification). The phase-field formulation allows one to track the temperature evolution amongst the three phases and the water vapor concentration in the air. Our three-phase model recovers the corresponding two-phase transition model when one phase is not present in the system. 2D simulations of the model unveils the impact of humidity and temperature on the dynamics of wet snow metamorphism at the pore scale. We also explore the role of liquid melt content in controlling the dynamics of snow metamorphism in contrast to the dry regime, before percolation onsets. The model can be readily extended to incorporate two-phase flow and may be the basis for investigating other problems involving water phase transitions in a vapor-solid-liquid system such as airplane icing or thermal spray coating.",
+   "sources": [
+    "arxiv",
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "25GB2AS2"
+    ],
+    "pdf_attachment_keys": [
+     "7663PFVQ"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": true,
+   "in_library": "moure_fu_2024",
+   "score": 0.056559,
+   "hits": [
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "zotero",
+     "rank": 21
+    },
+    {
+     "query": "phase field snow metamorphism vapor diffusion sublimation Kaempfer Plapp",
+     "source": "arxiv",
+     "rank": 1
+    },
+    {
+     "query": "phase field snow metamorphism vapor diffusion sublimation Kaempfer Plapp",
+     "source": "zotero",
+     "rank": 4
+    },
+    {
+     "query": "smoothed boundary method phase field fixed solid contact angle",
+     "source": "zotero",
+     "rank": 22
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "title": "Cohesive Elements or Phase-Field Fracture: Which Method Is Better for Dynamic Fracture Analyses?",
+   "authors": [
+    "Dally, Tim",
+    "Bilgen, Carola",
+    "Werner, Marek",
+    "Weinberg, Kerstin"
+   ],
+   "year": 2020,
+   "doi": "10.5772/intechopen.92180",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": null,
+   "abstract": "Numerical techniques to simulate crack propagation can roughly be divided into sharp and diffuse interface methods. Two prominent approaches to quantitative dynamic fracture analysis are compared here. Specifically, an adaptive cohesive element technique and a phase-field fracture approach are applied to simulate Hopkinson bar experiments on the fracture toughness of high-performance concrete. The experimental results are validated numerically in the sense of an inverse analysis. Both methods allow predictive numerical simulations of crack growth with an a priori unknown path and determine the related material parameter in a quantitative manner. Reliability, precision, and numerical costs differ however.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "TJAYJRDY"
+    ],
+    "pdf_attachment_keys": [
+     "2TRD4WXA"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.05549,
+   "hits": [
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "zotero",
+     "rank": 7
+    },
+    {
+     "query": "phase field crystal growth vapor diffusion Gibbs-Thomson thin interface kinetics",
+     "source": "zotero",
+     "rank": 14
+    },
+    {
+     "query": "phase field snow metamorphism vapor diffusion sublimation Kaempfer Plapp",
+     "source": "zotero",
+     "rank": 21
+    },
+    {
+     "query": "smoothed boundary method phase field fixed solid contact angle",
+     "source": "zotero",
+     "rank": 8
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "title": "A free-energy-based and interfacially consistent phase-field model for solid-state sintering without artificial void generation",
+   "authors": [
+    "Yang, Qingcheng",
+    "Gao, Yongxin",
+    "Kirshtein, Arkadz",
+    "Zhen, Qiang",
+    "Liu, Chun"
+   ],
+   "year": 2023,
+   "doi": "10.1016/j.commatsci.2023.112387",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Computational Materials Science",
+   "abstract": "In this work, a new free-energy-based and interfacially consistent phase-field model for solid-state sintering has been proposed. A phase-field model is considered interfacially consistent if it does not generate any spurious voids at the junctions of grain boundaries in fully dense powder compacts during sintering. A mathematical analysis of Model I, a well-known and widely employed free-energy-based phase-field model, found that it may produce a spurious driving force at the junctions of grain boundaries, which could impede the kinetic pathway of grain growth. The locally generated non-physical porosity is significantly affected by the ratio of specific grain boundary energy to specific surface energy. Building on Model I, a novel free-energy-based phase-field model, termed Model II, has been proposed to protect interfacial consistency by decoupling the respective surface energy and grain boundary energy contributions to the overall free energy of the system. The theoretical analysis of both models has been numerically confirmed. Finally, Model II has been validated by comparing the phase-field dihedral angles and dynamic neck growth with those obtained from analytical models and experiments. Given the freedom in formulating free energies as a function of phase-field variables, interfacial consistency could serve as a criterion for constructing phase-field models free from artificial phase generation.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "6L9W5STQ"
+    ],
+    "pdf_attachment_keys": [
+     "JDIQGX9C"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.055388,
+   "hits": [
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "zotero",
+     "rank": 19
+    },
+    {
+     "query": "phase field crystal growth vapor diffusion Gibbs-Thomson thin interface kinetics",
+     "source": "zotero",
+     "rank": 13
+    },
+    {
+     "query": "phase field snow metamorphism vapor diffusion sublimation Kaempfer Plapp",
+     "source": "zotero",
+     "rank": 16
+    },
+    {
+     "query": "smoothed boundary method phase field fixed solid contact angle",
+     "source": "zotero",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "title": "A phase‐field based model for coupling two‐phase flow with the motion of immersed rigid bodies",
+   "authors": [
+    "Reder, Martin",
+    "Hoffrogge, Paul W.",
+    "Schneider, Daniel",
+    "Nestler, Britta"
+   ],
+   "year": 2022,
+   "doi": "10.1002/nme.6988",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "International Journal for Numerical Methods in Engineering",
+   "abstract": "Abstract\n            The interaction of immersed rigid bodies with two‐phase flow is of high interest in many applications. A model for the coupling of a Hohenberg–Halperin type model for two‐phase flow and a fictitious domain method for consideration of rigid bodies is introduced leading to a full multiphase‐field method to address the overall problem. A normalized phase variable is used alongside a method for application of wetting boundary conditions over a diffuse fluid‐solid interface. This enables the representation of capillary effects and different wetting behavior based on Young's law. A number of simulations is conducted in order to validate the model and highlight its ability to handle a variety of setups for two‐phase particulate flow. This includes dynamic wetting situations, the motion of multiple particles within the two‐phase flow and the interaction with arbitrarily shaped solid structures inside the domain.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "9N6F8XDP"
+    ],
+    "pdf_attachment_keys": [
+     "JCE4GIQK"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.055243,
+   "hits": [
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "zotero",
+     "rank": 6
+    },
+    {
+     "query": "phase field crystal growth vapor diffusion Gibbs-Thomson thin interface kinetics",
+     "source": "zotero",
+     "rank": 21
+    },
+    {
+     "query": "phase field snow metamorphism vapor diffusion sublimation Kaempfer Plapp",
+     "source": "zotero",
+     "rank": 18
+    },
+    {
+     "query": "smoothed boundary method phase field fixed solid contact angle",
+     "source": "zotero",
+     "rank": 7
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "title": "The diffuse solid method for wetting and multiphase fluid simulations in complex geometries",
+   "authors": [
+    "Oktasendra, Fandi",
+    "Rennick, Michael",
+    "Avis, Samuel J.",
+    "Panter, Jack R.",
+    "Kusumaatmaja, Halim"
+   ],
+   "year": 2025,
+   "doi": "10.1063/5.0267171",
+   "arxiv_id": "2504.19941",
+   "arxiv_version": 1,
+   "journal_ref": null,
+   "venue": "Physics of Fluids",
+   "abstract": "We develop a diffuse solid method that is versatile and accurate for modeling wetting and multiphase flows in highly complex geometries. In this scheme, we harness N+1-component phase field models to investigate interface shapes and flow dynamics of N fluid components, and we optimize how to constrain the evolution of the component employed as the solid phase to conform to any pre-defined geometry. Implementations for phase field energy minimization and lattice Boltzmann method are presented. Our approach does not need special treatment for the fluid–solid wetting boundary condition, which makes it simple to implement. To demonstrate its broad applicability, we employ the diffuse solid method to explore wide-ranging examples, including droplet contact angle on a flat surface, particle adsorption on a fluid–fluid interface, critical pressure on micropillars and on Salvinia leaf structures, capillary rise against gravity, Lucas-Washburn's law for capillary filling, and droplet motion on a sinusoidally undulated surface. Our proposed approach can be beneficial to computationally study multiphase fluid interactions with textured solid surfaces that are ubiquitous in nature and engineering applications.",
+   "sources": [
+    "arxiv",
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "YIGL8LAP"
+    ],
+    "pdf_attachment_keys": []
+   },
+   "has_pdf": false,
+   "arxiv_pdf": true,
+   "in_library": null,
+   "score": 0.048172,
+   "hits": [
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "arxiv",
+     "rank": 1
+    },
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "zotero",
+     "rank": 1
+    },
+    {
+     "query": "smoothed boundary method phase field fixed solid contact angle",
+     "source": "zotero",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "title": "Phase-field method for computationally efficient modeling of solidification with arbitrary interface kinetics",
+   "authors": [
+    "Karma, Alain",
+    "Rappel, Wouter-Jan"
+   ],
+   "year": 1996,
+   "doi": "10.1103/physreve.53.r3017",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Physical Review E",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "VDNFM873"
+    ],
+    "pdf_attachment_keys": [
+     "TLG94CRV"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.04604,
+   "hits": [
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "zotero",
+     "rank": 4
+    },
+    {
+     "query": "phase field crystal growth vapor diffusion Gibbs-Thomson thin interface kinetics",
+     "source": "zotero",
+     "rank": 2
+    },
+    {
+     "query": "smoothed boundary method phase field fixed solid contact angle",
+     "source": "zotero",
+     "rank": 10
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "title": "Snow Equi‐Temperature Metamorphism Described by a Phase‐Field Model Applicable on Micro‐Tomographic Images: Prediction of Microstructural and Transport Properties",
+   "authors": [
+    "Bouvet, L.",
+    "Calonne, N.",
+    "Flin, F.",
+    "Geindreau, C."
+   ],
+   "year": 2022,
+   "doi": "10.1029/2022ms002998",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Advances in Modeling Earth Systems",
+   "abstract": "Abstract\n            \n              Representing snow equi‐temperature metamorphism (ETM) is key to model the evolution and properties of the snow cover. Recently, a phase‐field model describing mean curvature flow evolution on 3D microstructures was proposed (Bretin et al., 2019,\n              https://doi.org/10.1051/m2an/2018075\n              ). In the present work, this model is used to simulate snow ETM at the pore scale, considering the only process of moving interfaces by sublimation‐deposition driven by curvatures. We take 3D micro‐tomographic images of snow as input in the model and obtain a time series of simulated microstructures as output. Relating the numerical time, as defined in the model, to the real physical time involves the condensation coefficient\n              α\n              , a poorly constrained parameter in literature. A calibration was performed by fitting simulations to experimental data through the evolution of specific surface area (SSA) of snow under ETM at −2°C. A value of the condensation coefficient was obtained: (9.8 ± 0.7) × 10\n              −4\n              and was used in all the following simulations. We then show that the calibrated model enables to well reproduce an independent time series of ETM at −2°C in terms of SSA, covariance length, and mean curvature distribution. Finally, the calibrated model was used to investigate the effect of ETM on microstructure and effective transport properties (thermal conductivity, vapor diffusion, and permeability) for four different samples. As an interesting preliminary result, simulations show an enhancement of the structural anisotropy of snow in the case of initially anisotropic microstructures, such as depth hoar. Results highlight the potential of such microscale models for the development of snow property predictions for large‐scale snowpack models.\n            \n          , \n            Plain Language Summary\n            \n              Snow on the ground is a skeleton of ice in air evolving continuously under different environmental constraints. When the temperature gradient within the snowpack is weak, the snow grains tend to gradually become smoother and rounder. This so‐called equi‐temperature metamorphism (ETM) is one of the main mechanisms of snow evolution and its correct representation is crucial for snow modeling. Here, we use a mean curvature flow model, describing the smoothing of 3D microstructures, to simulate snow ETM. 3D micro‐tomographic images of snow samples are used as input; the output is a time series of 3D images showing ETM evolution. Describing ETM classically relies on the condensation coefficient\n              α\n              , a poorly constrained parameter, which drives the intensity of the evolution. We estimate this parameter for ETM at −2°C by fitting simulations to experimental data. Based on comparisons with an independent data set, we show that the model enables to well reproduce ETM at −2°C when no significant densification occurs. Finally, we use the model to investigate the effect of ETM on microstructure and effective transport properties of snow for four different samples. Overall, this work presents promising tools for snow metamorphism study and the development of predictive means for large‐scale snow models.\n            \n          , \n            Key Points\n            \n              \n                \n                  A phase‐field model of mean curvature flow is applied on the process of sublimation‐deposition, describing equi‐temperature metamorphism\n                \n                \n                  The model is calibrated through the condensation coefficient parameter by fitting experimental and simulated data at −2°C\n                \n                \n                  Equi‐temperature metamorphism is predicted on different snow microstructures; morphological and transport property changes are analyzed",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "G9TUP8Z8"
+    ],
+    "pdf_attachment_keys": [
+     "MD76TP8K"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "bouvet_2022_d195",
+   "score": 0.045891,
+   "hits": [
+    {
+     "query": "ice sublimation deposition porous medium pore scale model grains",
+     "source": "zotero",
+     "rank": 3
+    },
+    {
+     "query": "phase field crystal growth vapor diffusion Gibbs-Thomson thin interface kinetics",
+     "source": "zotero",
+     "rank": 12
+    },
+    {
+     "query": "phase field snow metamorphism vapor diffusion sublimation Kaempfer Plapp",
+     "source": "zotero",
+     "rank": 2
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "title": "Modified multi-phase diffuse-interface model for compound droplets in contact with solid",
+   "authors": [
+    "Yang, Junxiang",
+    "Li, Yibao",
+    "Kim, Junseok"
+   ],
+   "year": 2023,
+   "doi": "10.1016/j.jcp.2023.112345",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Computational Physics",
+   "abstract": "In this study, a novel diffuse-interface (phase-field) model is developed to efficiently describe the dynamics of compound droplets in contact with a solid object. Based on a classical four-component Cahn–Hilliard-type system, we propose modified governing equations, in which the solid is represented by an initially fixed phase. By considering Young's equality between surface tensions and microscale contact angles, equilibrium profiles of diffuse interfaces, and horizontal force balance between contact and interfacial angles, a correction term is derived and added into the phase-field equations to reflect the accurate contact line property for each component. The proposed model can be implemented on Eulerian grids in the absence of complicated treatment on the liquid-solid boundary. The standard finite difference method (FDM) is adopted to perform discretization in space. The linear second-order time-accurate method based on the two-step backward differentiation formula (BDF2) and a stabilization technique are adopted to update the phase-field variables. To accelerate convergence in solving the resulting fully discrete system, we use the linear multigrid method. At each time step, the calculations are completely decoupled. The numerical experiments not only indicate the desired accuracy but also show superior capability in complex geometries. Furthermore, the numerical and analytical results for the compound droplets on a flat solid are in good agreement with each other.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "8BZ63VJ7"
+    ],
+    "pdf_attachment_keys": [
+     "FI654RY4"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.04267,
+   "hits": [
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "zotero",
+     "rank": 9
+    },
+    {
+     "query": "phase field crystal growth vapor diffusion Gibbs-Thomson thin interface kinetics",
+     "source": "zotero",
+     "rank": 23
+    },
+    {
+     "query": "smoothed boundary method phase field fixed solid contact angle",
+     "source": "zotero",
+     "rank": 2
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "title": "Unified derivation of phase-field models for alloy solidification from a grand-potential functional",
+   "authors": [
+    "Plapp, Mathis"
+   ],
+   "year": 2011,
+   "doi": "10.1103/physreve.84.031601",
+   "arxiv_id": "1105.1670",
+   "arxiv_version": 1,
+   "journal_ref": "Phys. Rev. E 84, 031601 (2011)",
+   "venue": "Physical Review E",
+   "abstract": "In the literature, two quite different phase-field formulations for the problem of alloy solidification can be found. In the first, the material in the diffuse interfaces is assumed to be in an intermediate state between solid and liquid, with a unique local composition. In the second, the interface is seen as a mixture of two phases that each retain their macroscopic properties, and a separate concentration field for each phase is introduced. It is shown here that both types of models can be obtained by the standard variational procedure if a grand-potential functional is used as a starting point instead of a free energy functional. The dynamical variable is then the chemical potential instead of the composition. In this framework, a complete analogy with phase-field models for the solidification of a pure substance can be established. This analogy is then exploited to formulate quantitative phase-field models for alloys with arbitrary phase diagrams. The precision of the method is illustrated by numerical simulations with varying interface thickness.",
+   "sources": [
+    "arxiv",
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "A5JQ825S"
+    ],
+    "pdf_attachment_keys": [
+     "8LSUVADQ"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": true,
+   "in_library": "plapp_2011",
+   "score": 0.041218,
+   "hits": [
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "arxiv",
+     "rank": 20
+    },
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "zotero",
+     "rank": 5
+    },
+    {
+     "query": "smoothed boundary method phase field fixed solid contact angle",
+     "source": "zotero",
+     "rank": 15
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "title": "Phase-Field Models for Multi-Component Fluid Flows",
+   "authors": [
+    "Kim, Junseok"
+   ],
+   "year": 2012,
+   "doi": "10.4208/cicp.301110.040811a",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Communications in Computational Physics",
+   "abstract": "In this paper, we review the recent development of phase-field models and their numerical methods for multi-component fluid flows with interfacial phenomena. The models consist of a Navier-Stokes system coupled with a multi-component Cahn-Hilliard system through a phase-field dependent surface tension force, variable density and viscosity, and the advection term. The classical infinitely thin boundary of separation between two immiscible fluids is replaced by a transition region of a small but finite width, across which the composition of the mixture changes continuously. A constant level set of the phase-field is used to capture the interface between two immiscible fluids. Phase-field methods are capable of computing topological changes such as splitting and merging, and thus have been applied successfully to multi-component fluid flows involving large interface deformations. Practical applications are provided to illustrate the usefulness of using a phase-field method. Computational results of various experiments show the accuracy and effectiveness of phase-field models.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "6HBGBJP6"
+    ],
+    "pdf_attachment_keys": [
+     "C7A6ITMN"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.039321,
+   "hits": [
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "zotero",
+     "rank": 17
+    },
+    {
+     "query": "phase field crystal growth vapor diffusion Gibbs-Thomson thin interface kinetics",
+     "source": "zotero",
+     "rank": 18
+    },
+    {
+     "query": "smoothed boundary method phase field fixed solid contact angle",
+     "source": "zotero",
+     "rank": 14
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "title": "A generalized field method for multiphase transformations using interface fields",
+   "authors": [
+    "Steinbach, I.",
+    "Pezzolla, F."
+   ],
+   "year": 1999,
+   "doi": "10.1016/s0167-2789(99",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Physica D: Nonlinear Phenomena",
+   "abstract": "The recently developed multiphase field method, describing the interaction between an arbitrary number of individual phase fields with individual characteristics, is reformulated by the use of interface fields. This reformulation allows for the decomposition of the nonlinear multiphase field interactions into pairwise interaction of interface fields. This removes some difficulties in the treatment of triple points or higher order interactions that occurred in the original model. The interface fields being defined in a (2Ñ) dimensional space, where Ñ is the order of the multiple point, can be interpreted being the generalized coordinates for this variational problem. The considered example of a multiphase change problem indicates clearly that a relaxation ansatz for the evolution of the field variables towards the minimum of the free energy is warranted only for generalized coordinates, while a relaxation ansatz using functionally dependent variables and the Lagrange formalism in general mixes time and energy scales.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "GQD8WMEA"
+    ],
+    "pdf_attachment_keys": [
+     "QMS6L9LS"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.038974,
+   "hits": [
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "zotero",
+     "rank": 16
+    },
+    {
+     "query": "phase field crystal growth vapor diffusion Gibbs-Thomson thin interface kinetics",
+     "source": "zotero",
+     "rank": 19
+    },
+    {
+     "query": "smoothed boundary method phase field fixed solid contact angle",
+     "source": "zotero",
+     "rank": 16
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "title": "Computational Treatment of Interface Dynamics via Phase-Field Modeling",
+   "authors": [
+    "Bures, Miguel",
+    "Moure, Adrian",
+    "Gomez, Hector"
+   ],
+   "year": 2021,
+   "doi": "10.1007/978-3-030-62543-6_2",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": null,
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "VLMKQZK5"
+    ],
+    "pdf_attachment_keys": []
+   },
+   "has_pdf": false,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.038519,
+   "hits": [
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "zotero",
+     "rank": 25
+    },
+    {
+     "query": "phase field crystal growth vapor diffusion Gibbs-Thomson thin interface kinetics",
+     "source": "zotero",
+     "rank": 8
+    },
+    {
+     "query": "phase field snow metamorphism vapor diffusion sublimation Kaempfer Plapp",
+     "source": "zotero",
+     "rank": 23
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "title": "Phase-field models in materials science",
+   "authors": [
+    "Steinbach, Ingo"
+   ],
+   "year": 2009,
+   "doi": "10.1088/0965-0393/17/7/073001",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Modelling and Simulation in Materials Science and Engineering",
+   "abstract": "The phase-field method is reviewed against its historical and theoretical background. Starting from Van der Waals considerations on the structure of interfaces in materials the concept of the phase-field method is developed along historical lines. Basic relations are summarized in a comprehensive way. Special emphasis is given to the multi-phase-field method with extension to elastic interactions and fluid flow which allows one to treat multi-grain multi-phase structures in multicomponent materials. Examples are collected demonstrating the applicability of the different variants of the phase-field method in different fields of materials science.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "H27ACVME"
+    ],
+    "pdf_attachment_keys": [
+     "57KIMZAG"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "steinbach_2009",
+   "score": 0.037384,
+   "hits": [
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "zotero",
+     "rank": 18
+    },
+    {
+     "query": "phase field crystal growth vapor diffusion Gibbs-Thomson thin interface kinetics",
+     "source": "zotero",
+     "rank": 24
+    },
+    {
+     "query": "smoothed boundary method phase field fixed solid contact angle",
+     "source": "zotero",
+     "rank": 19
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "title": "A review of phase-field models, fundamentals and their applications to composite laminates",
+   "authors": [
+    "Bui, Tinh Quoc",
+    "Hu, Xiaofei"
+   ],
+   "year": 2021,
+   "doi": "10.1016/j.engfracmech.2021.107705",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Engineering Fracture Mechanics",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "HENZVRFU"
+    ],
+    "pdf_attachment_keys": [
+     "6CYKRBKF"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.036902,
+   "hits": [
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "zotero",
+     "rank": 22
+    },
+    {
+     "query": "phase field snow metamorphism vapor diffusion sublimation Kaempfer Plapp",
+     "source": "zotero",
+     "rank": 19
+    },
+    {
+     "query": "smoothed boundary method phase field fixed solid contact angle",
+     "source": "zotero",
+     "rank": 23
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "title": "A review on phase-field models of brittle fracture and a new fast hybrid formulation",
+   "authors": [
+    "Ambati, Marreddy",
+    "Gerasimov, Tymofiy",
+    "De Lorenzis, Laura"
+   ],
+   "year": 2015,
+   "doi": "10.1007/s00466-014-1109-y",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Computational Mechanics",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "W2GANLGW"
+    ],
+    "pdf_attachment_keys": [
+     "BKBMHBCW"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.036313,
+   "hits": [
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "zotero",
+     "rank": 23
+    },
+    {
+     "query": "phase field snow metamorphism vapor diffusion sublimation Kaempfer Plapp",
+     "source": "zotero",
+     "rank": 20
+    },
+    {
+     "query": "smoothed boundary method phase field fixed solid contact angle",
+     "source": "zotero",
+     "rank": 25
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "title": "Phase-Field Crystal Model with a Vapor Phase",
+   "authors": [
+    "Edwin J. Schwalbach",
+    "James A. Warren",
+    "Kuo-An Wu",
+    "Peter W. Voorhees"
+   ],
+   "year": 2013,
+   "doi": "10.1103/physreve.88.023306",
+   "arxiv_id": "1306.2997",
+   "arxiv_version": 1,
+   "journal_ref": null,
+   "venue": null,
+   "abstract": "Phase-Field Crystal (PFC) models are able to resolve atomic length scale features of materials during temporal evolution over diffusive time scales. Traditional PFC models contain solid and liquid phases, however many important materials processing phenomena involve a vapor phase as well. In this work, we add a vapor phase to an existing PFC model and show realistic interfacial phenomena near the triple point temperature. For example, the PFC model exhibits density oscillations at liquid-vapor interfaces that compare favorably to data available for interfaces in metallic systems from both experiment and molecular dynamics simulations. We also quantify the anisotropic solid-vapor surface energy for a 2D PFC hexagonal crystal and find well defined step energies from measurements on the faceted interfaces. Additionally, the strain field beneath a stepped interface is characterized and shown to qualitatively reproduce predictions from continuum models, simulations, and experimental data. Finally, we examine the dynamic case of step-flow growth of a crystal into a supersaturated vapor phase. The ability to model such a wide range of surface and bulk defects makes this PFC model a useful tool to study processing techniques such as Chemical Vapor Deposition or Vapor-Liquid-Solid growth of nanowires.",
+   "sources": [
+    "arxiv"
+   ],
+   "in_zotero": false,
+   "zotero": {
+    "item_keys": [],
+    "pdf_attachment_keys": []
+   },
+   "has_pdf": false,
+   "arxiv_pdf": true,
+   "in_library": null,
+   "score": 0.031545,
+   "hits": [
+    {
+     "query": "phase field crystal growth vapor diffusion Gibbs-Thomson thin interface kinetics",
+     "source": "arxiv",
+     "rank": 1
+    },
+    {
+     "query": "phase field snow metamorphism vapor diffusion sublimation Kaempfer Plapp",
+     "source": "arxiv",
+     "rank": 6
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "title": "Analysis of the diffuse-domain method for solving PDEs in complex geometries",
+   "authors": [
+    "Lervåg, Karl Yngve",
+    "Lowengrub, John"
+   ],
+   "year": 2015,
+   "doi": "10.4310/cms.2015.v13.n6.a6",
+   "arxiv_id": "1407.7480",
+   "arxiv_version": 3,
+   "journal_ref": "Communications in mathematical sciences, Vol. 13 (6), 2015 1473-1500",
+   "venue": "Communications in Mathematical Sciences",
+   "abstract": "In recent work, Li et al.\\ (Comm.\\ Math.\\ Sci., 7:81-107, 2009) developed a diffuse-domain method (DDM) for solving partial differential equations in complex, dynamic geometries with Dirichlet, Neumann, and Robin boundary conditions. The diffuse-domain method uses an implicit representation of the geometry where the sharp boundary is replaced by a diffuse layer with thickness $ε$ that is typically proportional to the minimum grid size. The original equations are reformulated on a larger regular domain and the boundary conditions are incorporated via singular source terms. The resulting equations can be solved with standard finite difference and finite element software packages. Here, we present a matched asymptotic analysis of general diffuse-domain methods for Neumann and Robin boundary conditions. Our analysis shows that for certain choices of the boundary condition approximations, the DDM is second-order accurate in $ε$. However, for other choices the DDM is only first-order accurate. This helps to explain why the choice of boundary-condition approximation is important for rapid global convergence and high accuracy. Our analysis also suggests correction terms that may be added to yield more accurate diffuse-domain methods. Simple modifications of first-order boundary condition approximations are proposed to achieve asymptotically second-order accurate schemes. Our analytic results are confirmed numerically in the $L^2$ and $L^\\infty$ norms for selected test problems.",
+   "sources": [
+    "arxiv",
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "LWYYHR2T"
+    ],
+    "pdf_attachment_keys": [
+     "CGTLZK54"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": true,
+   "in_library": "lervag_lowengrub_2015",
+   "score": 0.031514,
+   "hits": [
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "arxiv",
+     "rank": 5
+    },
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "zotero",
+     "rank": 2
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "title": "Orientation selective grain sublimation–deposition in snow under temperature gradient metamorphism observed with diffraction contrast tomography",
+   "authors": [
+    "Granger, Rémi",
+    "Flin, Frédéric",
+    "Ludwig, Wolfgang",
+    "Hammad, Ismail",
+    "Geindreau, Christian"
+   ],
+   "year": 2021,
+   "doi": "10.5194/tc-15-4381-2021",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "The Cryosphere",
+   "abstract": "In this study on temperature gradient metamorphism in snow, we investigate the hypothesis that there exists a favourable crystalline orientation relative to the temperature gradient, giving rise to a faster formation of crystallographic facets. We applied in situ time-lapse diffraction contrast tomography on a snow sample with a density of 476 kg m−3 subject to a temperature gradient of 52 ∘Cm-1 at mean temperatures in the range between −4.1 and −2.1 ∘C for 3 d. The orientations of about 900 grains along with their microstructural evolution are followed over time. Faceted crystals appear during the evolution, and from the analysis of the material fluxes, we observe higher sublimation–deposition rates for grains with their c axis in the horizontal plane at the beginning of the metamorphism. This remains the case up to the end of the experiment for what concerns sublimation while the differences vanish for deposition. The latter observation is explained in terms of geometrical interactions between grains.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "DVZG73EN"
+    ],
+    "pdf_attachment_keys": [
+     "M3G2ESNP"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.030835,
+   "hits": [
+    {
+     "query": "ice sublimation deposition porous medium pore scale model grains",
+     "source": "zotero",
+     "rank": 2
+    },
+    {
+     "query": "phase field snow metamorphism vapor diffusion sublimation Kaempfer Plapp",
+     "source": "zotero",
+     "rank": 8
+    }
+   ]
+  },
+  {
+   "id": "c21",
+   "title": "Numerical Modeling of Localized Corrosion Using Phase-Field and Smoothed Boundary Methods",
+   "authors": [
+    "Chadwick, Alexander F.",
+    "Stewart, James A.",
+    "Enrique, Raúl A.",
+    "Du, Sicen",
+    "Thornton, Katsuyo"
+   ],
+   "year": 2018,
+   "doi": "10.1149/2.0701810jes",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of The Electrochemical Society",
+   "abstract": "Numerical Modeling of Localized Corrosion Using Phase-Field and Smoothed Boundary Methods, Chadwick, Alexander F., Stewart, James A., Enrique, Raúl A., Du, Sicen, Thornton, Katsuyo",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "MH96KU6P"
+    ],
+    "pdf_attachment_keys": [
+     "L2ZIKWZ9"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.030679,
+   "hits": [
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "zotero",
+     "rank": 10
+    },
+    {
+     "query": "smoothed boundary method phase field fixed solid contact angle",
+     "source": "zotero",
+     "rank": 1
+    }
+   ]
+  },
+  {
+   "id": "c22",
+   "title": "Smoothed Boundary Method for Diffusion-Related Partial Differential Equations in Complex Geometries",
+   "authors": [
+    "Poulsen, S. O.",
+    "Voorhees, P. W."
+   ],
+   "year": 2018,
+   "doi": "10.1142/s0219876218500147",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "International Journal of Computational Methods",
+   "abstract": "The smoothed boundary method has emerged as an attractive method for solving partial differential equations in domains of complex morphology. In the current work, we present two schemes for incorporating Dirichlet boundary conditions on complex domains into partial differential equations through an energy penalty formulation of the smoothed boundary method, which may be straightforwardly combined with, e.g., variational phase-field methods. Convergence to the exact solution is guaranteed in a certain limit, and it is shown how parameters of the smoothed boundary method should be chosen to minimize error, and avoid additional error introduced by poor spatial resolution during numerical solution. An example demonstrating the simplicity of the implementation of the methods is presented, and the scheme believed to have most general merit is determined.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "ZVL6VA62"
+    ],
+    "pdf_attachment_keys": []
+   },
+   "has_pdf": false,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.029139,
+   "hits": [
+    {
+     "query": "diffuse domain method phase field solidification complex geometry wetting",
+     "source": "zotero",
+     "rank": 14
+    },
+    {
+     "query": "smoothed boundary method phase field fixed solid contact angle",
+     "source": "zotero",
+     "rank": 4
+    }
+   ]
+  },
+  {
+   "id": "c23",
+   "title": "A mean field model of the decrease of the specific surface area of dry snow during isothermal metamorphism",
+   "authors": [
+    "Legagneux, Loïc",
+    "Domine, Florent"
+   ],
+   "year": 2005,
+   "doi": "10.1029/2004jf000181",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Geophysical Research: Earth Surface",
+   "abstract": "The surface area of snow that is accessible to gases is an essential parameter for quantifying the exchange of trace gases between the snowpack and the atmosphere and is called the specific surface area (SSA). Snow SSA decreases during metamorphism, but this is not described in current snow models owing to the complexity of the physics and geometry of snow. In this paper, we test whether it is possible to model snow SSA changes during isothermal metamorphism without accounting for all the complexity of the three‐dimensional (3‐D) structure of real snow. We have developed a mean field model of snow metamorphism under isothermal conditions, grounded in the theoretical framework of transient Ostwald ripening and representing snow as a distribution of spherical particles. Analytical expressions of the growth rates of these spheres are obtained, and the evolution of two measurable parameters that characterize snow geometry, the SSA and the distribution of radii of curvature (DRC), are simulated and compared to experimental data obtained by X‐ray tomography. The qualitative effects of temperature, snow density, and the condensation coefficient on the rate of SSA decrease are examined. The model predicts very well the rate of evolution of the particle size distribution, which validates our physical description of isothermal metamorphism. In particular, we find that vapor phase diffusion is rate limiting. However, the calculation of the SSA from the DRC appears delicate and evidences too crude approximations in our description of the 3‐D geometry of snow. Finally, it is stressed that the initial DRC can greatly influence the rate of SSA decrease, while experimental measurements of the rate of SSA decrease suggest that all snow types evolve in a similar way. It is thus proposed that most natural fresh snows have similar DRCs.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "B3B2KD6F"
+    ],
+    "pdf_attachment_keys": [
+     "4MCJFN3M"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.028373,
+   "hits": [
+    {
+     "query": "phase field crystal growth vapor diffusion Gibbs-Thomson thin interface kinetics",
+     "source": "zotero",
+     "rank": 20
+    },
+    {
+     "query": "phase field snow metamorphism vapor diffusion sublimation Kaempfer Plapp",
+     "source": "zotero",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "id": "c24",
+   "title": "Macroscopic water vapor diffusion is not enhanced in snow",
+   "authors": [
+    "Fourteau, Kévin",
+    "Domine, Florent",
+    "Hagenmuller, Pascal"
+   ],
+   "year": 2021,
+   "doi": "10.5194/tc-15-389-2021",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "The Cryosphere",
+   "abstract": "Water vapor transport in dry snowpacks plays a significant role for snow metamorphism and the mass and energy balance of snowpacks. The molecular diffusion of water vapor in the interstitial pores is usually considered to be the main or only transport mechanism, and current detailed snow physics models therefore rely on the knowledge of the effective diffusion coefficient of water vapor in snow. Numerous previous studies have concluded that water vapor diffusion in snow is enhanced relative to that in air. Various field observations also indicate that for vapor transport in snow to be explained by diffusion alone, the effective diffusion coefficient should be larger than that in air. Here we show using theory and numerical simulations of idealized and measured snow microstructures that, although sublimation and deposition of water vapor onto snow crystal surfaces do enhance microscopic diffusion in the pore space, this effect is more than countered by the restriction of diffusion space due to ice. The interaction of water vapor with the ice results in water vapor diffusing more than inert molecules in snow but still less than in free air, regardless of the value of the sticking coefficient of water molecules on ice. Our results imply that processes other than diffusion play a predominant role in water vapor transport in dry snowpacks.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "ZAG28AA6"
+    ],
+    "pdf_attachment_keys": [
+     "M8QJKW8P"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.028372,
+   "hits": [
+    {
+     "query": "phase field crystal growth vapor diffusion Gibbs-Thomson thin interface kinetics",
+     "source": "zotero",
+     "rank": 17
+    },
+    {
+     "query": "phase field snow metamorphism vapor diffusion sublimation Kaempfer Plapp",
+     "source": "zotero",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "id": "c25",
+   "title": "Growth kinetics and morphology of snowflakes in supersaturated atmosphere using a three-dimensional phase-field model",
+   "authors": [
+    "Demange, G.",
+    "Zapolsky, H.",
+    "Patte, R.",
+    "Brunel, M."
+   ],
+   "year": 2017,
+   "doi": "10.1103/physreve.96.022803",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Physical Review E",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "JZEYTPXS"
+    ],
+    "pdf_attachment_keys": [
+     "HZZ2I3YT"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.028158,
+   "hits": [
+    {
+     "query": "phase field crystal growth vapor diffusion Gibbs-Thomson thin interface kinetics",
+     "source": "zotero",
+     "rank": 1
+    },
+    {
+     "query": "phase field snow metamorphism vapor diffusion sublimation Kaempfer Plapp",
+     "source": "zotero",
+     "rank": 25
+    }
+   ]
+  }
+ ]
+}

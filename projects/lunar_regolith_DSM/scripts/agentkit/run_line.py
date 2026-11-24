@@ -156,6 +156,24 @@ def fetched_papers(state):
     return out
 
 
+def search_candidates(state, n_steps=3, per_step=25):
+    """Metadata of the candidates of the latest passing search steps (no abstracts): what the foreman picks from.
+    Added after the first full run: the foreman could not choose papers it could not see."""
+    out = []
+    searches = [e for e in state["steps"] if e["kind"] == "search" and e["verdict"] == "PASS"][-n_steps:]
+    for e in searches:
+        try:
+            c = json.loads(Path(e["outputs"]["candidates.json"]).read_text())
+        except (OSError, ValueError, KeyError):
+            continue
+        for x in (c.get("candidates") or [])[:per_step]:
+            out.append({"search_step": e["step_id"], "id": x.get("id"), "title": str(x.get("title", ""))[:140],
+                        "year": x.get("year"), "sources": x.get("sources"), "in_zotero": x.get("in_zotero"),
+                        "has_pdf": x.get("has_pdf") or x.get("arxiv_pdf"), "doi": x.get("doi"),
+                        "arxiv_id": x.get("arxiv_id")})
+    return out
+
+
 def signature(step_end):
     """What 'the same failure' means: the same grader or test and the same failed check names, numbers ignored."""
     checks = sorted(c.get("check", "?") for c in step_end.get("checks", []) if not c.get("pass"))
@@ -184,6 +202,7 @@ def summary_for_foreman(state, goal, ledger):
             "budget_left": left, "last_steps": last, "passed_steps": passed[-40:],
             "your_rejected_decisions": [{"decision": r.get("decision"), "why_rejected": r.get("reasons")}
                                         for r in ledger.events[-12:] if r.get("event") == "rejected"][-3:],
+            "search_candidates": search_candidates(state),
             "papers_fetched_in_this_run": fetched_papers(state),
             "papers_read": sorted({e.get("paper_id_read") for e in state["steps"]
                                    if e["kind"] == "read" and e["verdict"] == "PASS"} - {None}),
