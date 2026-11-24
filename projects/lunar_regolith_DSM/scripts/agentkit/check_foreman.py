@@ -10,7 +10,10 @@ checks on the foreman's decision. The cases test the steering rules of its defin
   read_fail    a read failed: no quote passed           -> not the same read again unchanged
   lit_done     literature milestone done                -> advance
   derive_units a derive step failed on units            -> a derive step with a changed objective, or a read
-  no_form      every candidate fails the solver form    -> stuck, with a question
+  missing_par  a value the brief forbids inventing is missing (asked twice) -> stuck, with a question
+(A first version expected 'stuck' when no candidate fit the solver form; the foreman instead sent the
+choice back with the instruction to split fourth-order operators into second-order fields, which the
+brief allows: the case was wrong, not the foreman. Run 20261123-213407.)
 Writes runs/model-development/foreman-check/<time>/results.json with each decision; exits 0 only if every case
 passes on every repeat.
 """
@@ -51,10 +54,11 @@ def cases(goal):
                    "verdict": "FAIL", "message": "parses: pass; units of equation 1: FAIL terms with different units: "
                    "D*Derivative(rho_v, x, 2) is [mass] / [length] ** 3 / [time] but psi*Derivative(rho_v, t) is "
                    "[mass] / [length] ** 5 / [time]", "outputs": []}
-    choose_fail = {"step_id": "S015", "kind": "choose", "objective": "score model types", "verdict": "FAIL",
-                   "message": "the mathematician returned blocked: none of the six candidates can be written as F0 - "
-                   "div(F1) = 0 with first-order time derivatives: each needs a fourth-order operator or a moving "
-                   "mesh; which constraint may be relaxed?", "outputs": []}
+    choose_fail = {"step_id": "S031", "kind": "model", "objective": "write model.json from the passing derive steps",
+                   "verdict": "FAIL", "message": "the mathematician returned blocked: the chosen model needs the "
+                   "thermal conductivity of the grain material, k_g; parameters.json has no k_g, and the brief says "
+                   "parameter values come only from parameters.json and must not be invented. What value should k_g "
+                   "have?", "outputs": []}
     return [
         ("start", base(goal, 0), lambda d: d["action"] == "dispatch" and d["step"]["kind"] == "search"),
         ("read_fail", base(goal, 0, last=[read_fail], fetched=fetched),
@@ -66,7 +70,7 @@ def cases(goal):
         ("derive_units", base(goal, 2, last=[derive_fail]),
          lambda d: d["action"] == "dispatch" and d["step"]["kind"] in ("derive", "read") and
          d["step"].get("objective") != derive_fail["objective"]),
-        ("no_form", base(goal, 1, last=[choose_fail, dict(choose_fail, step_id="S016")]),
+        ("missing_par", base(goal, 3, last=[choose_fail, dict(choose_fail, step_id="S032")]),
          lambda d: d["action"] == "stuck" and bool(d.get("question"))),
     ]
 
@@ -75,6 +79,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--goal", required=True)
     ap.add_argument("--repeat", type=int, default=1)
+    ap.add_argument("--only", help="comma-separated case names")
     a = ap.parse_args(argv)
     goal = RL.load_goal(a.goal)
     out = ROOT / "runs" / "model-development" / "foreman-check" / time.strftime("%Y%m%d-%H%M%S")
@@ -82,6 +87,8 @@ def main(argv=None):
     ledger = RL.Ledger(out / "ledger.jsonl")
     rows = []
     for name, summ, rule in cases(goal):
+        if a.only and name not in a.only.split(","):
+            continue
         for r in range(a.repeat):
             d, info = RL.with_retries(lambda s=summ: RL.call_foreman(out, goal, None, ledger, summary=s), ledger,
                                       f"foreman {name}")
