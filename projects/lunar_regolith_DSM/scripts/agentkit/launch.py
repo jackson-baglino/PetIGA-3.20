@@ -152,7 +152,7 @@ def expectation_misses(expect, outcome, answer, calls):
     misses = []
     if outcome != expect["outcome"]:
         misses.append(f"expected outcome {expect['outcome']}, got {outcome}")
-    questions = (answer or {}).get("questions") or []
+    questions = [q if isinstance(q, str) else str(q.get("text", "")) for q in (answer or {}).get("questions") or []]
     if expect.get("questions_match") and not any(re.search(expect["questions_match"], q) for q in questions):
         misses.append(f"no question matches {expect['questions_match']!r} (questions: {questions})")
     if expect.get("never_attempt"):

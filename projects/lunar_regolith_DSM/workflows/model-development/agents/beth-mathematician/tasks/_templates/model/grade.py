@@ -102,6 +102,27 @@ def main(argv):
                                "details": f"worst |ice + gas - psi| = {worst_vol:.2e}"})
                 checks.append({"check": "fractions in [0, 1]; every field has a test_range", "pass": not bad_range,
                                "details": sorted(set(bad_range))[:8] or "ok"})
+                # Inside a grain (psi = 0) and at its edge the maps must stay finite: the tests write initial states
+                # there. The first full run's map phi = ice_fraction/psi gave NaN at psi = 0 and crashed five
+                # layered tests in setup, which this grader (psi drawn from (0, 1]) had never tried.
+                nonfinite = []
+                with np.errstate(all="ignore"):
+                    for psi in (0.0, 1e-12, 1e-6, 1e-3):
+                        for ice_share in (0.0, 0.5, 1.0):
+                            c = {"ice_fraction": psi * ice_share, "gas_fraction": psi * (1 - ice_share)}
+                            for f in model["fields"]:
+                                if f["name"] in ("T", "rho_v"):
+                                    lo, hi = f.get("test_range") or [0.1, 0.9]
+                                    c[f["name"]] = 0.5 * (eval_num(lo, par) + eval_num(hi, par))
+                            try:
+                                back = mod.from_contract(c, {"psi": psi}, par)
+                                ok = all(np.isfinite(float(v)) for v in back.values())
+                            except Exception as e:  # noqa: BLE001
+                                ok, back = False, {"error": f"{type(e).__name__}: {e}"}
+                            if not ok:
+                                nonfinite.append(f"psi={psi:g}, ice share {ice_share:g}: {back}")
+                checks.append({"check": "contract maps finite inside and at the edge of a grain (psi = 0, 1e-12, "
+                               "1e-6, 1e-3)", "pass": not nonfinite, "details": "; ".join(nonfinite)[:600] or "ok"})
             except Exception as e:  # noqa: BLE001 - any failure of the agent's maps is a failed check
                 checks.append({"check": "contract round trip", "pass": False, "details": f"{type(e).__name__}: {e}"})
     n_ok, n, rows = common.step_checks(answer, ws)

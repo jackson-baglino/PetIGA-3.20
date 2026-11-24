@@ -155,9 +155,33 @@
     "questions": {
       "type": "array",
       "items": {
-        "type": "string"
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "to"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "to": {
+                "enum": [
+                  "foreman",
+                  "user"
+                ],
+                "description": "foreman: a choice the goal brief covers; user: a choice only the user can make"
+              }
+            }
+          }
+        ]
       },
-      "description": "What stopped the work, or what the user should decide. Empty when done."
+      "description": "What stopped the work, what you assumed and are unsure of, or what someone should decide. Each question is shown to the foreman, and must be answered or settled before the model is written. Empty when nothing is open."
     },
     "result_latex": {
       "type": "string",
