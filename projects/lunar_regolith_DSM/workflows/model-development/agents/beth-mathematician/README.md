@@ -127,6 +127,8 @@ This agent:
 - `workflows/model-development/agents/beth-mathematician/tasks/_templates/common.py`
 - `workflows/model-development/agents/beth-mathematician/tasks/_templates/derive/grade.py`
 - `workflows/model-development/agents/beth-mathematician/tasks/_templates/derive/task.json`
+- `workflows/model-development/agents/beth-mathematician/tasks/_templates/model/grade.py`
+- `workflows/model-development/agents/beth-mathematician/tasks/_templates/model/task.json`
 - `workflows/model-development/agents/beth-mathematician/tests/enforcers.json`
 - `workflows/model-development/agents/beth-mathematician/tests/test_definition.py`
 - `workflows/model-development/agents/beth-mathematician/tests/test_grade_T01.py`

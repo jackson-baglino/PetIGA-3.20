@@ -427,6 +427,8 @@ def execute(step, sid, sdir, goal, state, rdir, fake=None):
     files = {"goal.md": str(ROOT / goal["brief"])}
     if goal.get("parameters"):
         files["parameters.json"] = str(ROOT / goal["parameters"])
+    for name, rel in (spec.get("extra_inputs") or {}).items():
+        files[name] = str(Path(rel) if Path(rel).is_absolute() else (ROOT / rel).resolve())
     files.update(inputs)
     st = {"template": spec["template"], "task": task, "inputs": files, "required": spec.get("required", []),
           "grader_args": [str(rdir)]}

@@ -48,11 +48,15 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+class SetupFailed(RuntimeError):
+    pass
+
+
 def lock_hashes(tests_path, tests):
     base = Path(tests_path).parent
     files = {"tests.json": sha256(tests_path)}
     for t in tests:
-        for key in ("check", "script"):
+        for key in ("check", "script", "setup"):
             if t.get(key):
                 files[t[key]] = sha256(base / t[key])
     return files
@@ -199,6 +203,15 @@ def main(argv=None):
     try:
         timeout_s = caps["wall_minutes"] * 60
         env = dict(os.environ)
+        if test.get("setup"):
+            # A setup script writes the case's input files (grain field, initial state) for the model now compiled
+            # in --project, before the solver runs. It is hashed in the lock like the check scripts.
+            sp_log = out / f"{ts}_setup.log"
+            code, timed_out = run_group([str(VENV_LUNAR_PY), str(tests_path.parent / test["setup"]), "--project",
+                                         str(project), *test.get("setup_args", [])], env, project, 600, sp_log)
+            record["setup"] = {"exit": code, "timed_out": timed_out, "log": str(sp_log)}
+            if code != 0 or timed_out:
+                raise SetupFailed(f"setup failed (exit {code}); see {sp_log}")
         if test["runner"] == "solver":
             results = out / "runs"
             results.mkdir(exist_ok=True)
@@ -230,6 +243,8 @@ def main(argv=None):
             verdict["exit"] = p.returncode
         record["check"] = verdict
         record["pass"] = bool(verdict and verdict.get("pass") and verdict.get("exit") == 0 and not timed_out)
+    except SetupFailed as e:
+        record.update({"pass": False, "error": str(e)})
     finally:
         record["wall_seconds"] = round(time.time() - t0, 1)
         release_lock()

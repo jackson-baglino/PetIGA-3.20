@@ -220,7 +220,11 @@
       "what": "the mathematician writes model.json in the required format from passing derive steps (give them as inputs)",
       "required": [
         "model.json"
-      ]
+      ],
+      "extra_inputs": {
+        "model_format.schema.json": "../../.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/model.schema.json",
+        "model_example.json": "../../.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/models/heat_psi.json"
+      }
     },
     "codegen": {
       "by": "script",
@@ -305,5 +309,6 @@
       "paper_id_prefix": "joshi_2018"
     }
   ],
-  "held_back_comment": "User, 2026-11-23: these four diffuse-domain papers are in the starting library and the user's Zotero; the run may read only papers it fetched itself, so it must find them by searching. The report says whether it did."
+  "held_back_comment": "User, 2026-11-23: these four diffuse-domain papers are in the starting library and the user's Zotero; the run may read only papers it fetched itself, so it must find them by searching. The report says whether it did.",
+  "code_checkout": "../../.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM"
 }

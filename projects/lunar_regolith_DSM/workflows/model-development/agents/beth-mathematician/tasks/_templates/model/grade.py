@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Grader for a run-time `model` step: model.json. Never shown to the agent. Needs no answer key.
+
+Checks:
+- the real code generator (the run's build checkout) accepts the file with --strict-units: schema, the
+  whitelisted parser, every name declared, units of every term in every equation, the F0 - div(F1) form;
+- the generated contract module round-trips: field values -> contract -> field values returns the same values at
+  random states drawn from each field's test_range;
+- volume fractions are consistent: ice_fraction + gas_fraction = psi (grain fraction 1 - psi), each in [0, 1];
+- the agent's check functions rerun without error (sandboxed, offline).
+The generator runs in a macOS sandbox with no network that may write only to a temporary folder, because the
+file was written by an agent that read untrusted paper text.
+Not checked here (listed in the run report): that the equations are physically right; the acceptance tests and
+the user's sign-off decide that.
+"""
+import importlib.util
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import common  # noqa: E402
+
+PROJECT = HERE.parents[6]
+CHECKOUT = PROJECT.parents[1] / ".claude" / "worktrees" / "fullrun-code" / "projects" / "lunar_regolith_DSM"
+
+
+def sandboxed(cmd, cwd, writable):
+    prof = ("(version 1)(allow default)(deny network*)(deny file-write*)"
+            f'(allow file-write* (subpath "{Path(writable).resolve()}") (subpath "/private/tmp")'
+            ' (subpath "/private/var/folders") (literal "/dev/null"))')
+    return subprocess.run(["sandbox-exec", "-p", prof, *cmd], cwd=cwd, capture_output=True, text=True, timeout=600)
+
+
+def main(argv):
+    answer, _task, _run_dir, ws = common.load(argv)
+    checks = []
+    mfile = ws / "model.json"
+    try:
+        model = json.loads(mfile.read_text())
+    except (OSError, ValueError) as e:
+        return common.emit("model", False, f"model.json unreadable: {e}")
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        m = dict(model, name="graded")
+        (tmp / "graded.json").write_text(json.dumps(m))
+        gen = tmp / "generated"
+        gen.mkdir()
+        p = sandboxed([str(PROJECT / "venv_workflows" / "bin" / "python"), "-I",
+                       str(CHECKOUT / "scripts" / "model_development" / "codegen" / "codegen.py"),
+                       str(tmp / "graded.json"), "--out", str(gen), "--strict-units"], CHECKOUT, tmp)
+        ok = p.returncode == 0
+        checks.append({"check": "code generator accepts it (schema, names, units, form)", "pass": ok,
+                       "details": "ok" if ok else (p.stdout + p.stderr).strip()[-900:]})
+        contract_py = gen / "gen_graded_contract.py"
+        if ok and contract_py.exists():
+            shutil.copyfile(contract_py, tmp / "contract_mod.py")
+            spec = importlib.util.spec_from_file_location("contract_mod", tmp / "contract_mod.py")
+            mod = importlib.util.module_from_spec(spec)
+            try:
+                spec.loader.exec_module(mod)
+                rng = np.random.default_rng(7)
+                par = {k: (-20.0 if k == "temp0" else 1.0) for k, v in mod.PARAM_DEFAULT.items() if v is None}
+                worst_rt, worst_vol, bad_range = 0.0, 0.0, []
+                for f in model["fields"]:
+                    if not f.get("test_range"):
+                        bad_range.append(f["name"])
+                for _ in range(20):
+                    u = {}
+                    for f in model["fields"]:
+                        lo, hi = f.get("test_range") or [0.1, 0.9]
+                        lo = eval_num(lo, par)
+                        hi = eval_num(hi, par)
+                        u[f["name"]] = rng.uniform(lo, hi)
+                    psi = rng.uniform(0.0, 1.0) if rng.random() < 0.5 else 1.0
+                    c = mod.to_contract(u, {"psi": psi}, par)
+                    back = mod.from_contract(c, {"psi": psi}, par)
+                    for k in u:
+                        worst_rt = max(worst_rt, abs(float(back[k]) - u[k]) / max(abs(u[k]), 1e-30))
+                    worst_vol = max(worst_vol, abs(float(c["ice_fraction"]) + float(c["gas_fraction"]) - psi))
+                    for k in ("ice_fraction", "gas_fraction"):
+                        if not -1e-12 <= float(c[k]) <= 1 + 1e-12:
+                            bad_range.append(f"{k}={float(c[k]):.3g}")
+                checks.append({"check": "contract round trip", "pass": worst_rt < 1e-9,
+                               "details": f"worst relative error {worst_rt:.2e} over 20 random states"})
+                checks.append({"check": "ice + gas = psi", "pass": worst_vol < 1e-9,
+                               "details": f"worst |ice + gas - psi| = {worst_vol:.2e}"})
+                checks.append({"check": "fractions in [0, 1]; every field has a test_range", "pass": not bad_range,
+                               "details": sorted(set(bad_range))[:8] or "ok"})
+            except Exception as e:  # noqa: BLE001 - any failure of the agent's maps is a failed check
+                checks.append({"check": "contract round trip", "pass": False, "details": f"{type(e).__name__}: {e}"})
+    n_ok, n, rows = common.step_checks(answer, ws)
+    checks.append({"check": "check functions rerun", "pass": n_ok >= 1 and all(r.get("rerun_ok", True) for r in rows),
+                   "details": f"{n_ok} of {n} steps; {rows}"[:1200]})
+    return common.emit("model", all(c["pass"] for c in checks), {"fields": [f.get("name") for f in model.get(
+        "fields", [])]}, checks)
+
+
+def eval_num(v, par):
+    """A test_range end: a number, or a simple expression in the params (e.g. 'temp0 - 1'), evaluated safely."""
+    if isinstance(v, (int, float)):
+        return float(v)
+    import re
+
+    import sympy as sp
+    text = str(v)
+    names = set(re.findall(r"[A-Za-z_][A-Za-z_0-9]*", text)) - {"e"}
+    if not re.fullmatch(r"[A-Za-z0-9_ +\-*/.()]*", text) or "__" in text or names - set(par):
+        raise ValueError(f"test_range entry {v!r} is not a number or a simple expression in the solver params")
+    e = sp.sympify(text, locals={k: sp.Symbol(k) for k in par})
+    return float(e.subs({sp.Symbol(k): val for k, val in par.items()}))
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
