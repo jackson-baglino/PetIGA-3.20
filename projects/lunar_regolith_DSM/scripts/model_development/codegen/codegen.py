@@ -1,0 +1,589 @@
+#!/usr/bin/env python3
+"""Turn a model written as data (model.json) into C kernels with an exact Jacobian.
+
+    venv_workflows/bin/python scripts/model_development/codegen/codegen.py <model.json> --out src/generated/
+    venv_workflows/bin/python scripts/model_development/codegen/codegen.py <model.json> --out src/generated/ --check
+
+Writes, for a model named <name>:
+  <out>/gen_<name>.c        F0, F1 and their exact derivatives (sympy.diff, sympy.cse, C99 printer), the
+                            contract maps, bounds and test ranges, and `const GenModel gen_model_<name>`;
+  <out>/gen_<name>_contract.py   to_contract / from_contract for test scripts (numpy only);
+  <out>/gen_registry.c      the list of every gen_*.c model in <out>, rebuilt from the files present.
+The C file's header holds the sha256 of model.json and the model text itself. --check regenerates in memory
+and exits 1 if any of the three files differs from what is on disk. Format: model.schema.json.
+"""
+import argparse
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+import sympy as sp
+from sympy.printing.c import C99CodePrinter
+from sympy.printing.numpy import NumPyPrinter
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from exprparse import Reject, check_name, parse  # noqa: E402
+from schema_check import validate  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+SCHEMA = HERE / "model.schema.json"
+CONTRACT = ("ice_fraction", "gas_fraction", "T", "rho_v")
+XYZ = "xyz"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Building the symbolic model
+# ---------------------------------------------------------------------------------------------------------------
+class Model:
+    """Parsed model: sympy expressions over internal symbols that map one to one onto C array entries."""
+
+    def __init__(self, data):
+        validate(data, json.loads(SCHEMA.read_text()))
+        self.data = data
+        self.name = data["name"]
+        self.fields = [f["name"] for f in data["fields"]]
+        self.aux = [a["name"] for a in data["aux"]]
+        self.params = [p["name"] for p in data["params"]]
+        nf = len(self.fields)
+        if "psi" not in self.aux:
+            raise Reject("aux must contain psi (grain indicator)")
+        declared = self.fields + self.aux + self.params + [f["name"] for f in data.get("functions", [])]
+        for n in declared:
+            check_name(n)
+        derived = [f"{u}_t" for u in self.fields] + [f"grad_{u}_{c}" for u in self.fields + self.aux for c in XYZ]
+        seen = {}
+        for n in declared + derived:
+            if n in seen:
+                raise Reject(f"name {n!r} is declared twice (or collides with a derived name such as u_t, grad_u_x)")
+            seen[n] = True
+
+        # Internal symbols; names start with '__' so they cannot meet a model name, and the printers map them
+        # onto C array entries.
+        R = dict(real=True)
+        self.u = [sp.Symbol(f"__u{i}", **R) for i in range(nf)]
+        self.ut = [sp.Symbol(f"__ut{i}", **R) for i in range(nf)]
+        self.g = [[sp.Symbol(f"__g{i}_{m}", **R) for m in range(3)] for i in range(nf)]
+        self.a = [sp.Symbol(f"__a{k}", **R) for k in range(len(self.aux))]
+        self.ga = [[sp.Symbol(f"__ga{k}_{m}", **R) for m in range(3)] for k in range(len(self.aux))]
+        self.p = [sp.Symbol(f"__p{k}", **R) for k in range(len(self.params))]
+        self.X = [sp.Symbol(f"__X{m}", **R) for m in range(3)]
+        self.t = sp.Symbol("__t", **R)
+        self.c = [sp.Symbol(f"__c{k}", **R) for k in range(4)]
+        self.cmap = {}
+        for i in range(nf):
+            self.cmap[self.u[i]] = f"u[{i}]"
+            self.cmap[self.ut[i]] = f"ut[{i}]"
+            for m in range(3):
+                self.cmap[self.g[i][m]] = f"gu[{3 * i + m}]"
+        for k in range(len(self.aux)):
+            self.cmap[self.a[k]] = f"aux[{k}]"
+            for m in range(3):
+                self.cmap[self.ga[k][m]] = f"gaux[{3 * k + m}]"
+        for k in range(len(self.params)):
+            self.cmap[self.p[k]] = f"par[{k}]"
+        for m in range(3):
+            self.cmap[self.X[m]] = f"X[{m}]"
+        self.cmap[self.t] = "t"
+        for k in range(4):
+            self.cmap[self.c[k]] = f"c[{k}]"
+
+        base = {"x": self.X[0], "y": self.X[1], "z": self.X[2], "t": self.t}
+        base.update({n: s for n, s in zip(self.params, self.p)})
+        base.update({n: s for n, s in zip(self.aux, self.a)})
+        for k, n in enumerate(self.aux):
+            base.update({f"grad_{n}_{c}": self.ga[k][m] for m, c in enumerate(XYZ)})
+        # Scope of field equations and functions.
+        full = dict(base)
+        full.update({n: s for n, s in zip(self.fields, self.u)})
+        full.update({f"{n}_t": s for n, s in zip(self.fields, self.ut)})
+        for i, n in enumerate(self.fields):
+            full.update({f"grad_{n}_{c}": self.g[i][m] for m, c in enumerate(XYZ)})
+
+        # Functions, substituted in order.
+        self.functions = {}
+        for f in data.get("functions", []):
+            e = parse(f["expr"], {**full, **self.functions}, f"function {f['name']}")
+            self.functions[f["name"]] = e
+        full_f = {**full, **self.functions}
+
+        # Equations.
+        eqs = data["equations"]
+        if set(eqs) != set(self.fields):
+            raise Reject(f"equations must have exactly one entry per field: missing {sorted(set(self.fields) - set(eqs))}"
+                         f", extra {sorted(set(eqs) - set(self.fields))}")
+        self.F0, self.F1 = [], []
+        for n in self.fields:
+            eq = eqs[n]
+            self.F0.append(parse(eq["F0"], full_f, f"{n}.F0"))
+            self.F1.append([parse(s, full_f, f"{n}.F1{c}") for s, c in zip(self._f1_strings(n, eq), XYZ)])
+
+        # Contract maps (no derivatives allowed).
+        nograd = {**base, **{n: s for n, s in zip(self.fields, self.u)}}
+        nograd = {k: v for k, v in nograd.items() if not k.startswith("grad_")}
+        fun_nograd = {}
+        for k, e in self.functions.items():
+            if e.free_symbols <= set(nograd.values()):
+                fun_nograd[k] = e
+        self.to_c = [parse(data["to_contract"][q], {**nograd, **fun_nograd}, f"to_contract.{q}") for q in CONTRACT]
+        fc_scope = {k: v for k, v in base.items() if not k.startswith("grad_")}
+        for q, s in zip(CONTRACT, self.c):
+            if q in fc_scope:
+                raise Reject(f"from_contract: contract name {q!r} collides with a param or aux name")
+            fc_scope[q] = s
+        fc = data["from_contract"]
+        if set(fc) != set(self.fields):
+            raise Reject(f"from_contract must give every field: missing {sorted(set(self.fields) - set(fc))}, "
+                         f"extra {sorted(set(fc) - set(self.fields))}")
+        self.from_c = [parse(fc[n], fc_scope, f"from_contract.{n}") for n in self.fields]
+
+        # Bounds and test ranges: expressions in params only.
+        pscope = {n: s for n, s in zip(self.params, self.p)}
+        self.test_lo, self.test_hi, self.rate, self.lo, self.hi = [], [], [], [], []
+        for f in data["fields"]:
+            lo, hi = (self._num(v, pscope, f"{f['name']}.test_range") for v in f["test_range"])
+            self.test_lo.append(lo)
+            self.test_hi.append(hi)
+            self.rate.append(self._num(f["rate_scale"], pscope, f"{f['name']}.rate_scale")
+                             if "rate_scale" in f else sp.Rational(1, 1000) * (hi - lo))
+            b = f.get("bounds")
+            self.lo.append(self._num(b[0], pscope, f"{f['name']}.bounds") if b else -sp.oo)
+            self.hi.append(self._num(b[1], pscope, f"{f['name']}.bounds") if b else sp.oo)
+        if data.get("compare_with") == "A1" and self.fields != ["phi", "T", "rho_v"]:
+            raise Reject("compare_with A1 needs the fields phi, T, rho_v in that order")
+
+    def _f1_strings(self, n, eq):
+        has_vec = "F1" in eq
+        has_cmp = any(k in eq for k in ("F1x", "F1y", "F1z"))
+        if has_vec and has_cmp:
+            raise Reject(f"{n}: give F1 or F1x/F1y/F1z, not both")
+        if has_cmp:
+            return [eq.get(f"F1{c}", "0") for c in XYZ]
+        v = eq.get("F1", "0")
+        if isinstance(v, list):
+            return list(v) + ["0"] * (3 - len(v))
+        if re.search(r"\bgrad_[A-Za-z0-9_]+_i\b", v):
+            return [re.sub(r"\b(grad_[A-Za-z0-9_]+)_i\b", rf"\1_{c}", v) for c in XYZ]
+        if v.strip() == "0":
+            return ["0", "0", "0"]
+        raise Reject(f"{n}: a single-string F1 must use grad_<name>_i for the component (or give a list)")
+
+    @staticmethod
+    def _num(v, scope, where):
+        if isinstance(v, (int, float)):
+            return sp.Float(repr(float(v)), 17) if isinstance(v, float) else sp.Integer(v)
+        return parse(v, scope, where)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Printing
+# ---------------------------------------------------------------------------------------------------------------
+class CPrinter(C99CodePrinter):
+    def __init__(self, cmap):
+        super().__init__()
+        self.cmap = cmap
+
+    def _print_Symbol(self, s):
+        if s in self.cmap:
+            return self.cmap[s]
+        return super()._print_Symbol(s)
+
+    def _print_Heaviside(self, e):
+        # Step at a kink: 0 at the kink itself (as A1's Jacobian: "above = phi_ac > air_lim").
+        return f"(({self._print(e.args[0])}) > 0.0 ? 1.0 : 0.0)"
+
+    def _print_Pow(self, e):
+        b, x = e.base, e.exp
+        if x.is_Integer and 1 < abs(int(x)) <= 4:
+            s = "*".join([f"({self._print(b)})"] * abs(int(x)))
+            return f"({s})" if x > 0 else f"(1.0/({s}))"
+        if x == -1:
+            return f"(1.0/({self._print(b)}))"
+        return super()._print_Pow(e)
+
+    def _print_Infinity(self, e):
+        return "PETSC_INFINITY"
+
+    def _print_NegativeInfinity(self, e):
+        return "PETSC_NINFINITY"
+
+
+def c_block(exprs, outs, cmap, indent="    "):
+    """C statements computing exprs into the output names, with common subexpressions shared."""
+    pr = CPrinter(cmap)
+    syms = sp.numbered_symbols("__s")
+    repl, red = sp.cse(exprs, symbols=syms, optimizations="basic", order="canonical")
+    lines = []
+    for s, e in repl:
+        pr.cmap[s] = s.name.replace("__s", "s")
+        lines.append(f"{indent}const PetscReal {pr.cmap[s]} = {pr.doprint(e)};")
+    for o, e in zip(outs, red):
+        lines.append(f"{indent}{o} = {pr.doprint(e)};")
+    return lines
+
+
+def jacobian_terms(M):
+    """[(output name, expression)] for every nonzero derivative, in a fixed order."""
+    nf = len(M.fields)
+    out = []
+    for i in range(nf):
+        for j in range(nf):
+            out.append((f"J0u[{i * nf + j}]", sp.diff(M.F0[i], M.u[j])))
+            out.append((f"J0ut[{i * nf + j}]", sp.diff(M.F0[i], M.ut[j])))
+            for m in range(3):
+                out.append((f"J0g[{(i * nf + j) * 3 + m}]", sp.diff(M.F0[i], M.g[j][m])))
+    for i in range(nf):
+        for l in range(3):
+            for j in range(nf):
+                k = (i * 3 + l) * nf + j
+                out.append((f"J1u[{k}]", sp.diff(M.F1[i][l], M.u[j])))
+                out.append((f"J1ut[{k}]", sp.diff(M.F1[i][l], M.ut[j])))
+                for m in range(3):
+                    out.append((f"J1g[{k * 3 + m}]", sp.diff(M.F1[i][l], M.g[j][m])))
+    return [(o, e) for o, e in out if e != 0]
+
+
+def generate_c(M, text, sha):
+    nf, na, npar = len(M.fields), len(M.aux), len(M.params)
+    name = M.name
+    body = []
+    esc = text.replace("*/", "* /")
+    body.append("/* Generated by scripts/model_development/codegen/codegen.py. Do not edit; regenerate.")
+    body.append(f" * GEN_MODEL_NAME: {name}")
+    body.append(f" * model.json sha256: {sha}")
+    body.append(f" * sympy {sp.__version__}")
+    body.append(" * Weak residual of field i at a quadrature point: N_a F0_i + sum_l dN_a/dx_l F1_il.")
+    body.append(" * model.json:")
+    for line in esc.splitlines():
+        body.append(" *   " + line.rstrip())
+    body.append(" */")
+    body.append('#include "gen_model.h"')
+    body.append("")
+
+    # Parameters.
+    body.append("static void FillParams(const AppCtx *user, PetscReal *par)")
+    body.append("{")
+    body.append("    (void)user;")
+    for k, p in enumerate(M.data["params"]):
+        if "from" in p:
+            body.append(f"    par[{k}] = user->{p['from']};")
+        else:
+            body.append(f"    par[{k}] = {float(p['value'])!r};")
+    body.append("}")
+    body.append("")
+
+    sig_in = ("const PetscReal *par, const PetscReal *X, PetscReal t, const PetscReal *u, const PetscReal *ut, "
+              "const PetscReal *gu, const PetscReal *aux, const PetscReal *gaux")
+    unused = "    (void)par; (void)X; (void)t; (void)u; (void)ut; (void)gu; (void)aux; (void)gaux;"
+
+    # Residual integrands.
+    body.append(f"static void Point({sig_in}, PetscReal *F0, PetscReal *F1)")
+    body.append("{")
+    body.append(unused)
+    outs, exprs = [], []
+    for i in range(nf):
+        outs.append(f"F0[{i}]")
+        exprs.append(M.F0[i])
+        for l in range(3):
+            outs.append(f"F1[{3 * i + l}]")
+            exprs.append(M.F1[i][l])
+    body += c_block(exprs, outs, M.cmap)
+    body.append("}")
+    body.append("")
+
+    # Jacobian integrands.
+    terms = jacobian_terms(M)
+    body.append(f"static void PointJac({sig_in},")
+    body.append("                     PetscReal *J0u, PetscReal *J0ut, PetscReal *J0g,")
+    body.append("                     PetscReal *J1u, PetscReal *J1ut, PetscReal *J1g)")
+    body.append("{")
+    body.append(unused)
+    body.append(f"    for (PetscInt k = 0; k < {nf * nf}; k++) {{ J0u[k] = 0.0; J0ut[k] = 0.0; }}")
+    body.append(f"    for (PetscInt k = 0; k < {nf * nf * 3}; k++) {{ J0g[k] = 0.0; J1u[k] = 0.0; J1ut[k] = 0.0; }}")
+    body.append(f"    for (PetscInt k = 0; k < {nf * nf * 9}; k++) J1g[k] = 0.0;")
+    if terms:
+        body += c_block([e for _, e in terms], [o for o, _ in terms], M.cmap)
+    body.append("}")
+    body.append("")
+
+    # Contract maps.
+    body.append("static void ToContract(const PetscReal *par, const PetscReal *X, const PetscReal *u, "
+                "const PetscReal *aux, PetscReal *c)")
+    body.append("{")
+    body.append("    (void)par; (void)X; (void)u; (void)aux;")
+    body += c_block(M.to_c, [f"c[{k}]" for k in range(4)], M.cmap)
+    body.append("}")
+    body.append("")
+    body.append("static void FromContract(const PetscReal *par, const PetscReal *X, const PetscReal *c, "
+                "const PetscReal *aux, PetscReal *u)")
+    body.append("{")
+    body.append("    (void)par; (void)X; (void)c; (void)aux;")
+    body += c_block(M.from_c, [f"u[{i}]" for i in range(nf)], M.cmap)
+    body.append("}")
+    body.append("")
+    body.append("static void Ranges(const PetscReal *par, PetscReal *lo, PetscReal *hi, PetscReal *tlo, "
+                "PetscReal *thi, PetscReal *rate)")
+    body.append("{")
+    body.append("    (void)par;")
+    outs = [f"lo[{i}]" for i in range(nf)] + [f"hi[{i}]" for i in range(nf)] + \
+        [f"tlo[{i}]" for i in range(nf)] + [f"thi[{i}]" for i in range(nf)] + [f"rate[{i}]" for i in range(nf)]
+    body += c_block(M.lo + M.hi + M.test_lo + M.test_hi + M.rate, outs, M.cmap)
+    body.append("}")
+    body.append("")
+
+    def strs(xs):
+        return "{" + ", ".join(json.dumps(x) for x in xs) + "}"
+
+    units_f = [f["units"] for f in M.data["fields"]]
+    aux_def = [repr(float(a["default"])) for a in M.data["aux"]]
+    body.append(f"static const char *const field_names[{nf}] = {strs(M.fields)};")
+    body.append(f"static const char *const field_units[{nf}] = {strs(units_f)};")
+    body.append(f"static const char *const aux_names[{na}] = {strs(M.aux)};")
+    body.append(f"static const PetscReal aux_default[{na}] = {{{', '.join(aux_def)}}};")
+    if npar:
+        body.append(f"static const char *const param_names[{npar}] = {strs(M.params)};")
+    else:
+        body.append("static const char *const *const param_names = NULL;")
+    body.append("")
+    body.append(f"const GenModel gen_model_{name} = {{")
+    body.append(f'    "{name}", "{sha}",')
+    body.append(f"    {nf}, {na}, {npar},")
+    body.append("    field_names, field_units, aux_names, aux_default, param_names,")
+    body.append(f'    "{M.data.get("compare_with", "")}",')
+    body.append("    FillParams, Point, PointJac, ToContract, FromContract, Ranges")
+    body.append("};")
+    return "\n".join(body) + "\n"
+
+
+class PyPrinter(NumPyPrinter):
+    def __init__(self, cmap):
+        super().__init__({"fully_qualified_modules": True})
+        self.cmap = cmap
+
+    def _print_Symbol(self, s):
+        return self.cmap.get(s, super()._print_Symbol(s))
+
+    def _print_Max(self, e):
+        out = self._print(e.args[0])
+        for a in e.args[1:]:
+            out = f"numpy.maximum({out}, {self._print(a)})"
+        return out
+
+    def _print_Min(self, e):
+        out = self._print(e.args[0])
+        for a in e.args[1:]:
+            out = f"numpy.minimum({out}, {self._print(a)})"
+        return out
+
+
+def generate_py(M, sha):
+    nf = len(M.fields)
+    cmap = {}
+    for i, n in enumerate(M.fields):
+        cmap[M.u[i]] = f"u[{n!r}]"
+    for k, n in enumerate(M.aux):
+        cmap[M.a[k]] = f"aux[{n!r}]"
+    for k, n in enumerate(M.params):
+        cmap[M.p[k]] = f"par[{n!r}]"
+    for m, c in enumerate(XYZ):
+        cmap[M.X[m]] = c
+    for k, q in enumerate(CONTRACT):
+        cmap[M.c[k]] = f"c[{q!r}]"
+    pr = PyPrinter(cmap)
+    par_default = {p["name"]: (float(p["value"]) if "value" in p else None) for p in M.data["params"]}
+    par_from = {p["name"]: p["from"] for p in M.data["params"] if "from" in p}
+    L = [f'"""Generated by scripts/model_development/codegen/codegen.py from model {M.name!r}. Do not edit.',
+         "",
+         f"model.json sha256: {sha}",
+         "Contract maps for test scripts (numpy only). Arguments are dicts of arrays or numbers; params whose",
+         "value comes from the solver (PARAM_FROM) must be given in `par`.",
+         '"""',
+         "import numpy",
+         "",
+         f"NAME = {M.name!r}",
+         f"SHA256 = {sha!r}",
+         f"FIELDS = {tuple(M.fields)!r}",
+         f"AUX = {tuple(M.aux)!r}",
+         f"AUX_DEFAULT = { {a['name']: float(a['default']) for a in M.data['aux']}!r}",
+         f"PARAM_DEFAULT = {par_default!r}",
+         f"PARAM_FROM = {par_from!r}",
+         f"CONTRACT = {CONTRACT!r}",
+         "",
+         "",
+         "def _par(par):",
+         "    p = dict(PARAM_DEFAULT)",
+         "    p.update(par or {})",
+         "    missing = sorted(k for k, v in p.items() if v is None)",
+         "    if missing:",
+         "        raise ValueError(f'give the solver-side params {missing} in par')",
+         "    return p",
+         "",
+         "",
+         "def _aux(aux):",
+         "    a = dict(AUX_DEFAULT)",
+         "    a.update(aux or {})",
+         "    return a",
+         "",
+         "",
+         "def to_contract(u, aux=None, par=None, x=0.0, y=0.0, z=0.0):",
+         '    """{contract name: value} from {field name: value}."""',
+         "    aux, par = _aux(aux), _par(par)",
+         "    one = 0.0 * sum(numpy.asarray(v, dtype=float) for v in list(u.values()) + list(aux.values()))",
+         "    return {"]
+    for q, e in zip(CONTRACT, M.to_c):
+        L.append(f"        {q!r}: one + ({pr.doprint(e)}),")
+    L += ["    }", "", "",
+          "def from_contract(c, aux=None, par=None, x=0.0, y=0.0, z=0.0):",
+          '    """{field name: value} from {contract name: value}."""',
+          "    aux, par = _aux(aux), _par(par)",
+          "    one = 0.0 * sum(numpy.asarray(v, dtype=float) for v in list(c.values()) + list(aux.values()))",
+          "    return {"]
+    for i in range(nf):
+        L.append(f"        {M.fields[i]!r}: one + ({pr.doprint(M.from_c[i])}),")
+    L += ["    }", ""]
+    return "\n".join(L)
+
+
+def generate_registry(out_dir, extra):
+    """gen_registry.c from the gen_*.c files in out_dir plus `extra` ({filename: text} about to be written)."""
+    names = set()
+    files = {p.name: p.read_text() for p in sorted(Path(out_dir).glob("gen_*.c")) if p.name != "gen_registry.c"}
+    files.update(extra)
+    for fname, text in files.items():
+        m = re.search(r"^ \* GEN_MODEL_NAME: ([A-Za-z0-9_]+)$", text, re.M)
+        if not m:
+            raise Reject(f"{fname} has no GEN_MODEL_NAME line")
+        names.add(m.group(1))
+    names = sorted(names)
+    L = ["/* Generated by scripts/model_development/codegen/codegen.py: every model in src/generated/. Do not edit. */",
+         '#include "gen_model.h"', ""]
+    L += [f"extern const GenModel gen_model_{n};" for n in names]
+    L += ["", "const GenModel *const gen_registry[] = {"]
+    L += [f"    &gen_model_{n}," for n in names]
+    L += ["    NULL", "};", ""]
+    return "\n".join(L)
+
+
+def build(model_path, out_dir):
+    """{path: text} for the three outputs."""
+    raw = Path(model_path).read_bytes()
+    sha = hashlib.sha256(raw).hexdigest()
+    text = raw.decode()
+    M = Model(json.loads(text))
+    out = Path(out_dir)
+    cname = f"gen_{M.name}.c"
+    ctext = generate_c(M, text, sha)
+    return {
+        out / cname: ctext,
+        out / f"gen_{M.name}_contract.py": generate_py(M, sha),
+        out / "gen_registry.c": generate_registry(out, {cname: ctext}),
+    }, M
+
+
+def units_report(M):
+    """Warnings about unit consistency (pint). Never fatal: constants written as plain numbers have no units."""
+    try:
+        import pint
+    except ImportError:
+        return ["pint not available: units not checked"]
+    ureg = pint.UnitRegistry()
+
+    def q(s):
+        return ureg.Quantity(1, str(s).replace("^", "**")) if str(s) != "1" else ureg.Quantity(1, "dimensionless")
+
+    units = {}
+    for f, s in zip(M.data["fields"], M.u):
+        units[s] = q(f["units"])
+    for f, s in zip(M.data["fields"], M.ut):
+        units[s] = q(f["units"]) / ureg.second
+    for i, f in enumerate(M.data["fields"]):
+        for m in range(3):
+            units[M.g[i][m]] = q(f["units"]) / ureg.meter
+    for k, a in enumerate(M.data["aux"]):
+        units[M.a[k]] = q(a["units"])
+        for m in range(3):
+            units[M.ga[k][m]] = q(a["units"]) / ureg.meter
+    for p, s in zip(M.data["params"], M.p):
+        units[s] = q(p["units"])
+    for s in M.X:
+        units[s] = ureg.Quantity(1, "meter")
+    units[M.t] = ureg.Quantity(1, "second")
+    warn = []
+
+    def dims(e, where):
+        if e.is_Number:
+            return ureg.Quantity(1, "dimensionless")
+        if isinstance(e, sp.Symbol):
+            return units[e]
+        if isinstance(e, (sp.Add, sp.Max, sp.Min)):
+            qs = [dims(a, where) for a in e.args]
+            nonnum = [x for a, x in zip(e.args, qs) if not a.is_Number] or qs
+            if any(x.dimensionality != nonnum[0].dimensionality for x in qs):
+                warn.append(f"{where}: terms with different units in {str(e)[:100]}: "
+                            f"{sorted({str(x.dimensionality) for x in qs})}")
+            return nonnum[0]
+        if isinstance(e, sp.Mul):
+            r = ureg.Quantity(1, "dimensionless")
+            for a in e.args:
+                r = r * dims(a, where)
+            return r
+        if isinstance(e, sp.Pow):
+            b = dims(e.base, where)
+            if e.exp.is_Number:
+                return b ** float(e.exp)
+            if not b.dimensionless:
+                warn.append(f"{where}: non-numeric power of a dimensional base in {str(e)[:100]}")
+            return ureg.Quantity(1, "dimensionless")
+        if isinstance(e, sp.Abs):
+            return dims(e.args[0], where)
+        if isinstance(e, sp.Function):
+            for a in e.args:
+                if not dims(a, where).dimensionless:
+                    warn.append(f"{where}: {type(e).__name__} of a dimensional argument {str(a)[:80]}")
+            return ureg.Quantity(1, "dimensionless")
+        warn.append(f"{where}: cannot take units of {type(e).__name__}")
+        return ureg.Quantity(1, "dimensionless")
+
+    for i, n in enumerate(M.fields):
+        u0 = dims(M.F0[i], f"{n}.F0")
+        for l in range(3):
+            if M.F1[i][l] == 0:
+                continue
+            u1 = dims(M.F1[i][l], f"{n}.F1{XYZ[l]}")
+            if (u1 / ureg.meter).dimensionality != u0.dimensionality and M.F0[i] != 0:
+                warn.append(f"{n}: F1{XYZ[l]} has units {u1.units}, expected F0 units times m ({u0.units} m)")
+    return warn
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
+    ap.add_argument("model")
+    ap.add_argument("--out", required=True, help="output folder (src/generated/)")
+    ap.add_argument("--check", action="store_true", help="regenerate in memory; exit 1 if anything differs")
+    ap.add_argument("--strict-units", action="store_true", help="treat unit warnings as errors")
+    a = ap.parse_args(argv)
+    try:
+        files, M = build(a.model, a.out)
+    except Reject as e:
+        print(f"REJECTED: {e}", file=sys.stderr)
+        return 2
+    warns = units_report(M)
+    for w in warns:
+        print(f"units warning: {w}", file=sys.stderr)
+    if warns and a.strict_units:
+        return 2
+    if a.check:
+        bad = [str(p) for p, t in files.items() if not p.exists() or p.read_text() != t]
+        print(json.dumps({"model": M.name, "check": "differs" if bad else "identical", "files": bad}))
+        return 1 if bad else 0
+    Path(a.out).mkdir(parents=True, exist_ok=True)
+    for p, t in files.items():
+        p.write_text(t)
+    print(json.dumps({"model": M.name, "fields": M.fields, "aux": M.aux, "params": len(M.params),
+                      "written": [str(p) for p in files], "unit_warnings": len(warns)}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

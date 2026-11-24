@@ -1,0 +1,33 @@
+{
+  "name": "heat_psi",
+  "description": "Heat conduction only, through grains (psi = 0) and pore space (psi = 1). Conductivity and heat capacity are blended linearly in psi. Used to check the psi path against layered composites. T is in degrees Celsius.",
+  "fields": [
+    {"name": "T", "units": "K", "test_range": ["temp0 - 1", "temp0 + 1"], "rate_scale": 1e-3}
+  ],
+  "aux": [
+    {"name": "psi", "units": "1", "default": 1, "description": "grain indicator: 1 = pore space, 0 = grain"}
+  ],
+  "params": [
+    {"name": "temp0", "units": "K", "from": "temp0"},
+    {"name": "k_pore", "units": "W/(m*K)", "value": 0.02, "description": "pore gas conductivity"},
+    {"name": "k_grain", "units": "W/(m*K)", "value": 2.0, "description": "grain conductivity"},
+    {"name": "C_pore", "units": "J/(m^3*K)", "value": 1400.0, "description": "pore gas heat capacity per volume"},
+    {"name": "C_grain", "units": "J/(m^3*K)", "value": 2.4e6, "description": "grain heat capacity per volume"}
+  ],
+  "functions": [
+    {"name": "k", "expr": "psi*k_pore + (1 - psi)*k_grain"},
+    {"name": "C", "expr": "psi*C_pore + (1 - psi)*C_grain"}
+  ],
+  "equations": {
+    "T": {"F0": "C*T_t", "F1": "k*grad_T_i"}
+  },
+  "to_contract": {
+    "ice_fraction": "0",
+    "gas_fraction": "psi",
+    "T": "T",
+    "rho_v": "0"
+  },
+  "from_contract": {
+    "T": "T"
+  }
+}
