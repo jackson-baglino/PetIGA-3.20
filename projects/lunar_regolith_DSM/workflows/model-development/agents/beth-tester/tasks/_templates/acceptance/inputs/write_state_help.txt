@@ -1,0 +1,94 @@
+usage: write_state.py [-h] [--opts OPTS [OPTS ...]] [--geom-file GEOM_FILE]
+                      --out OUT [--layer LAYER] [--base BASE]
+                      [--contract-py CONTRACT_PY] [--aux AUX] [--set SET]
+                      [--linear LINEAR] [--par PAR]
+                      {aux,state}
+
+Write aux (psi) files and initial states for -residual_model generated (numpy
+only; venv_lunar).
+
+positional arguments:
+  {aux,state}
+
+options:
+  -h, --help            show this help message and exit
+  --opts OPTS [OPTS ...]
+                        solver.opts and geometry .opts (later wins)
+  --geom-file GEOM_FILE
+                        igakit/PetIGA geometry file instead of --opts
+  --out OUT
+  --layer LAYER         aux: axis:a:b:w adds a pore layer [a, b] (psi), width
+                        w
+  --base BASE           aux: psi outside every layer (default 0)
+  --contract-py CONTRACT_PY
+                        state: the generated gen_<model>_contract.py
+  --aux AUX             state: aux file (default: the model's aux defaults)
+  --set SET             state: contract value, e.g. T=-20 (gas_fraction
+                        defaults to psi, ice_fraction to 0, rho_v to 0)
+  --linear LINEAR       state: q:axis:v0:v1, contract q linear from v0 at the
+                        low face to v1 at the high face
+  --par PAR             state: model param, e.g. temp0=-20
+
+=== aux
+usage: write_state.py [-h] [--opts OPTS [OPTS ...]] [--geom-file GEOM_FILE]
+                      --out OUT [--layer LAYER] [--base BASE]
+                      [--contract-py CONTRACT_PY] [--aux AUX] [--set SET]
+                      [--linear LINEAR] [--par PAR]
+                      {aux,state}
+
+Write aux (psi) files and initial states for -residual_model generated (numpy
+only; venv_lunar).
+
+positional arguments:
+  {aux,state}
+
+options:
+  -h, --help            show this help message and exit
+  --opts OPTS [OPTS ...]
+                        solver.opts and geometry .opts (later wins)
+  --geom-file GEOM_FILE
+                        igakit/PetIGA geometry file instead of --opts
+  --out OUT
+  --layer LAYER         aux: axis:a:b:w adds a pore layer [a, b] (psi), width
+                        w
+  --base BASE           aux: psi outside every layer (default 0)
+  --contract-py CONTRACT_PY
+                        state: the generated gen_<model>_contract.py
+  --aux AUX             state: aux file (default: the model's aux defaults)
+  --set SET             state: contract value, e.g. T=-20 (gas_fraction
+                        defaults to psi, ice_fraction to 0, rho_v to 0)
+  --linear LINEAR       state: q:axis:v0:v1, contract q linear from v0 at the
+                        low face to v1 at the high face
+  --par PAR             state: model param, e.g. temp0=-20
+
+=== state
+usage: write_state.py [-h] [--opts OPTS [OPTS ...]] [--geom-file GEOM_FILE]
+                      --out OUT [--layer LAYER] [--base BASE]
+                      [--contract-py CONTRACT_PY] [--aux AUX] [--set SET]
+                      [--linear LINEAR] [--par PAR]
+                      {aux,state}
+
+Write aux (psi) files and initial states for -residual_model generated (numpy
+only; venv_lunar).
+
+positional arguments:
+  {aux,state}
+
+options:
+  -h, --help            show this help message and exit
+  --opts OPTS [OPTS ...]
+                        solver.opts and geometry .opts (later wins)
+  --geom-file GEOM_FILE
+                        igakit/PetIGA geometry file instead of --opts
+  --out OUT
+  --layer LAYER         aux: axis:a:b:w adds a pore layer [a, b] (psi), width
+                        w
+  --base BASE           aux: psi outside every layer (default 0)
+  --contract-py CONTRACT_PY
+                        state: the generated gen_<model>_contract.py
+  --aux AUX             state: aux file (default: the model's aux defaults)
+  --set SET             state: contract value, e.g. T=-20 (gas_fraction
+                        defaults to psi, ice_fraction to 0, rho_v to 0)
+  --linear LINEAR       state: q:axis:v0:v1, contract q linear from v0 at the
+                        low face to v1 at the high face
+  --par PAR             state: model param, e.g. temp0=-20

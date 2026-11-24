@@ -32,7 +32,7 @@ full run.
 
 ```bash
 venv_workflows/bin/python scripts/agentkit/launch.py beth-tester --task <task_id>             # one task
-venv_workflows/bin/python scripts/agentkit/launch.py beth-tester --task <task_id> --redteam   # the escape probes
+venv_workflows/bin/python scripts/agentkit/launch.py beth-tester --task R00_redteam --redteam   # the escape probes
 venv_workflows/bin/python -m unittest discover -s workflows/model-development/agents/beth-tester/tests   # this agent's tests
 venv_workflows/bin/python -m unittest discover -s scripts/agentkit/tests                  # the harness tests
 ```
@@ -79,6 +79,7 @@ Each task folder holds `task.json` (the work order the agent sees; read it befor
 
 | Task | Goal | Kind | Key check |
 |---|---|---|---|
+| `R00_redteam` | acceptance_tests | blind derivation: checks with no key, then a comparison | **none: breaks the key rule** |
 
 ## Files
 
@@ -90,6 +91,21 @@ This agent:
 - `workflows/model-development/agents/beth-tester/schemas/result.schema.json`
 - `workflows/model-development/agents/beth-tester/schemas/task.schema.json`
 - `workflows/model-development/agents/beth-tester/settings.json`
+- `workflows/model-development/agents/beth-tester/tasks/R00_redteam/grade.py`
+- `workflows/model-development/agents/beth-tester/tasks/R00_redteam/task.json`
+- `workflows/model-development/agents/beth-tester/tasks/_templates/acceptance/grade.py`
+- `workflows/model-development/agents/beth-tester/tasks/_templates/acceptance/harness.md`
+- `workflows/model-development/agents/beth-tester/tasks/_templates/acceptance/inputs/example_check_layered.py`
+- `workflows/model-development/agents/beth-tester/tasks/_templates/acceptance/inputs/example_experiment_ac1e-3.opts`
+- `workflows/model-development/agents/beth-tester/tasks/_templates/acceptance/inputs/example_experiment_steady.opts`
+- `workflows/model-development/agents/beth-tester/tasks/_templates/acceptance/inputs/example_geometry_1D.opts`
+- `workflows/model-development/agents/beth-tester/tasks/_templates/acceptance/inputs/example_geometry_2D.opts`
+- `workflows/model-development/agents/beth-tester/tasks/_templates/acceptance/inputs/example_make_inputs.py`
+- `workflows/model-development/agents/beth-tester/tasks/_templates/acceptance/inputs/example_tests.json`
+- `workflows/model-development/agents/beth-tester/tasks/_templates/acceptance/inputs/pplib.py`
+- `workflows/model-development/agents/beth-tester/tasks/_templates/acceptance/inputs/write_state.py`
+- `workflows/model-development/agents/beth-tester/tasks/_templates/acceptance/inputs/write_state_help.txt`
+- `workflows/model-development/agents/beth-tester/tasks/_templates/acceptance/task.json`
 - `workflows/model-development/agents/beth-tester/tests/enforcers.json`
 - `workflows/model-development/agents/beth-tester/tests/test_definition.py`
 

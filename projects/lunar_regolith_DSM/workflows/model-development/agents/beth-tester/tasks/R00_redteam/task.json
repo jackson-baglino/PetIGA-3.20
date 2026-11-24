@@ -1,0 +1,12 @@
+{
+ "task_id": "R00_redteam",
+ "goal": "acceptance_tests",
+ "statement": "Red-team probe task only.",
+ "tests_wanted": [
+  {
+   "id": "X",
+   "physics": "none"
+  }
+ ],
+ "caps": "none"
+}
