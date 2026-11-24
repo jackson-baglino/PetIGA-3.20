@@ -1,0 +1,32 @@
+{
+  "family": "immersed_penalized",
+  "objective": "Classify every candidate paper by its PRIMARY method family and, for papers whose primary family is 'immersed_penalized', fill the screening row from the abstract only (spec: ROW_SCHEMA.md).",
+  "definition": "Immersed-boundary, fictitious-domain, Brinkman or volume-penalization methods, where a fixed obstacle is imposed on a regular grid by a forcing term, a Lagrange multiplier or a penalty (drag) term.",
+  "include_terms": [
+    "immersed boundary",
+    "immersed-boundary",
+    "fictitious domain",
+    "Brinkman penalization",
+    "volume penalization",
+    "penalization method",
+    "direct forcing",
+    "distributed Lagrange multiplier"
+  ],
+  "neighbour_families": [
+    "embedded_boundary: see there (penalty or forcing term versus equations rescaled by a domain field).",
+    "sharp_interface: see there."
+  ],
+  "boundaries": [
+    "PRIMARY-FAMILY RULE: a paper's family is the method the abstract names as the paper's OWN way of representing the fixed solid (or the interface, when there is no fixed solid). A method the paper only compares against or cites does not count.",
+    "Other families the paper also fits go in also_fits; the paper is classified once, under its primary family.",
+    "Application and physics are TAGS, not families: a snow or ice paper is classified by its method.",
+    "Out of scope (decision out_of_scope): no continuum or particle model and no measurement relevant to ice, vapor or interfaces; pure mathematics with no PDE model; papers outside physics, chemistry, materials science or engineering.",
+    "Reviews: classify by the methods they review, decision shortlist_candidate only if the review is specifically about this family."
+  ],
+  "budget": {
+    "abstracts_per_call": 20,
+    "max_repair_rounds": 2
+  },
+  "stop_condition": "Every paper in the batch has exactly one row.",
+  "report_format": "The rows only, as JSON in the required schema."
+}

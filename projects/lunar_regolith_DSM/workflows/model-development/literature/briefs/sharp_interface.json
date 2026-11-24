@@ -1,0 +1,35 @@
+{
+  "family": "sharp_interface",
+  "objective": "Classify every candidate paper by its PRIMARY method family and, for papers whose primary family is 'sharp_interface', fill the screening row from the abstract only (spec: ROW_SCHEMA.md).",
+  "definition": "Sharp-interface models and methods for moving interfaces near fixed solids: level set, front tracking, volume of fluid (VOF), cut-cell and embedded-boundary finite volume or finite element methods with an explicit interface, Stefan problems, sharp-interface sublimation or deposition models, moving-mesh methods.",
+  "include_terms": [
+    "level set",
+    "level-set",
+    "front tracking",
+    "volume of fluid",
+    "VOF",
+    "cut cell",
+    "cut-cell",
+    "Stefan problem",
+    "sharp interface",
+    "moving boundary",
+    "ghost fluid"
+  ],
+  "neighbour_families": [
+    "embedded_boundary: 'embedded boundary' in the finite-volume (cut-cell) sense is sharp_interface; a smooth indicator field rescaling the equations is embedded_boundary.",
+    "immersed_penalized: immersed boundary with a sharp interface reconstruction (e.g. ghost-cell immersed boundary) is immersed_penalized."
+  ],
+  "boundaries": [
+    "PRIMARY-FAMILY RULE: a paper's family is the method the abstract names as the paper's OWN way of representing the fixed solid (or the interface, when there is no fixed solid). A method the paper only compares against or cites does not count.",
+    "Other families the paper also fits go in also_fits; the paper is classified once, under its primary family.",
+    "Application and physics are TAGS, not families: a snow or ice paper is classified by its method.",
+    "Out of scope (decision out_of_scope): no continuum or particle model and no measurement relevant to ice, vapor or interfaces; pure mathematics with no PDE model; papers outside physics, chemistry, materials science or engineering.",
+    "Reviews: classify by the methods they review, decision shortlist_candidate only if the review is specifically about this family."
+  ],
+  "budget": {
+    "abstracts_per_call": 20,
+    "max_repair_rounds": 2
+  },
+  "stop_condition": "Every paper in the batch has exactly one row.",
+  "report_format": "The rows only, as JSON in the required schema."
+}

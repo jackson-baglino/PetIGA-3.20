@@ -1,0 +1,35 @@
+{
+  "family": "other_method",
+  "objective": "Classify every candidate paper by its PRIMARY method family and, for papers whose primary family is 'other_method', fill the screening row from the abstract only (spec: ROW_SCHEMA.md).",
+  "definition": "Everything else that is in scope: lattice Boltzmann, pore-network models, volume-averaged or continuum porous-media models (mixture theory, homogenized sublimation in regolith or snow), kinetic Monte Carlo, discrete element models, molecular dynamics of ice surfaces, and experiments or theory without a numerical method of their own (sublimation kinetics measurements, Gibbs-Thomson measurements, vapor diffusion in porous media, snow and ice microstructure observation).",
+  "include_terms": [
+    "lattice Boltzmann",
+    "pore network",
+    "volume averaging",
+    "homogenization porous",
+    "regolith ice",
+    "sublimation rate",
+    "vapor diffusion porous",
+    "snow microstructure",
+    "ice sublimation kinetics",
+    "Hertz-Knudsen",
+    "condensation coefficient",
+    "Gibbs-Thomson"
+  ],
+  "neighbour_families": [
+    "any family above: a paper with one of the methods above is classified there, even if it also has experiments."
+  ],
+  "boundaries": [
+    "PRIMARY-FAMILY RULE: a paper's family is the method the abstract names as the paper's OWN way of representing the fixed solid (or the interface, when there is no fixed solid). A method the paper only compares against or cites does not count.",
+    "Other families the paper also fits go in also_fits; the paper is classified once, under its primary family.",
+    "Application and physics are TAGS, not families: a snow or ice paper is classified by its method.",
+    "Out of scope (decision out_of_scope): no continuum or particle model and no measurement relevant to ice, vapor or interfaces; pure mathematics with no PDE model; papers outside physics, chemistry, materials science or engineering.",
+    "Reviews: classify by the methods they review, decision shortlist_candidate only if the review is specifically about this family."
+  ],
+  "budget": {
+    "abstracts_per_call": 20,
+    "max_repair_rounds": 2
+  },
+  "stop_condition": "Every paper in the batch has exactly one row.",
+  "report_format": "The rows only, as JSON in the required schema."
+}
