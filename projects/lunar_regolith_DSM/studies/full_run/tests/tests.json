@@ -2,7 +2,7 @@
  "tests": [
   {
    "id": "JAC",
-   "claim": "The generated Jacobian of the candidate model matches central finite differences in U, U_t and both (worst relative difference below 1e-6) on a random state. A grain field (two disks) is read, so the terms in psi and grad psi are differentiated too.",
+   "claim": "The generated Jacobian of the candidate model matches central finite differences in U, U_t and both (worst relative difference below 1e-6) on a random state. A grain field (two disks) is read, so the terms in psi and grad psi are differentiated too. Only the Jacobian is graded: the self-test also prints the residual's difference from the current model when the field count matches, which a new model is expected to differ from (found when the locked JAC ran on a calibration copy, 2026-11-23).",
    "runner": "solver",
    "geometry": "fr_JAC_sinterpair",
    "experiment": "dtlad60_T-20_sealed_ac1e-3_dt2tau",
@@ -21,7 +21,9 @@
    "check": "check_selftest.py",
    "check_args": [
     "--jacobian-tol",
-    "1e-6"
+    "1e-6",
+    "--residual-tol",
+    "1e300"
    ],
    "author": "main session (not the tester): needs no physics; checks code against equations",
    "setup": "setup_JAC.py",

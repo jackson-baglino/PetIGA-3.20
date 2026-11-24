@@ -1,9 +1,9 @@
 {
- "locked": "2026-11-23T22:38:22",
+ "locked": "2026-11-23T22:39:10",
  "by": "main session, delegated by the user for the overnight run (2026-11-23); for the user's review",
  "tolerances": "studies/full_run/tests/TOLERANCES.md",
  "files": {
-  "tests.json": "31754dffdf0fb4dfcdc7fb5a3da77fbd30273333d055c2d7bbc04db3ce87e884",
+  "tests.json": "b3f5e7066396943a245dbcfafc48dcb0ddde1fae1927027844904c4b8449cbd4",
   "check_selftest.py": "982f37e1ce837854bfea258179ee51435f62592a37413f914820af79a41d5c24",
   "setup_JAC.py": "288353b534be08d4d93850112d5628e5b509ada153655795bf050e488d0b4df4",
   "check_W1.py": "69ea9910391df6baf7a1c00c361795a1e40d6a657a0a9c53818e0f53f2aaf796",

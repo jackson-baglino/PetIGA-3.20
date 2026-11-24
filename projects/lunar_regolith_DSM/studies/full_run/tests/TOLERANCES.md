@@ -20,7 +20,7 @@ session set the tolerances on 2026-11-23. They are listed here for the user's re
 
 | Test | Checks | Gate | Reference result | Broken copies |
 |---|---|---|---|---|
-| JAC | generated Jacobian against finite differences, with a grain field read | worst relative difference ≤ 1e-6 | 3.0e-8 | none run (code check, not physics) |
+| JAC | generated Jacobian against finite differences, with a grain field read (only the Jacobian is graded) | worst relative difference ≤ 1e-6 | 3.0e-8 | none run (code check, not physics) |
 | W1 | water conserved with a grain, judged against the mass that changed phase; the gas ends saturated | $\lvert\Delta W/\Delta V\rvert$ ≤ 0.02; $\lvert u_{end}\rvert$ ≤ 0.05 | 3.1e-7; 5.7e-4 | exchange sign flipped: 2.16; doubled: 0.50 |
 | E1 | energy conserved through phase change (W1's box without the grain) | $\lvert$energy balance$\rvert$ ≤ 0.05, plus W1's gates | 0.014 (with the volume-mixture heat capacity) | latent heat doubled: −0.99; removed: +1.01 |
 | GT1_R5, GT1_R10 | Gibbs–Thomson: vapor in equilibrium with an ice disk of radius 5 or 10 µm, against $d_0/R$ | relative error ≤ 0.08 | −0.0046; +0.0016 | coupling halved: +0.99; +1.00 |
