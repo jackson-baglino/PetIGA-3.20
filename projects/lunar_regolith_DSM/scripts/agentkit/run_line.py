@@ -675,7 +675,12 @@ def report(rdir, goal, ledger, stop=None):
               "- Whether the chosen model type is the best one (the scores are the mathematician's judgment).",
               "- Whether a quoted claim supports the use made of it (the quote is checked, the paraphrase is not).",
               "- Terms of model.json that no acceptance test is sensitive to: every term is 'consistent, not "
-              "validated' until removing it makes a locked test fail.", ""]
+              "validated' until removing it makes a locked test fail.",
+              "- The ice-grain contact angle, the absence of a gas film between ice and grain, and ice staying out "
+              "of grains: NOT VALIDATED by any locked test; the demonstration's check reports them (film_gas_over_psi, "
+              "ice_inside_grain) for the user to read.",
+              "- Transport in a temperature gradient, the ice conductivity, and front kinetics above supersaturation "
+              "1e-3: not tested.", ""]
     (rdir / "REPORT.md").write_text("\n".join(lines) + "\n")
 
 

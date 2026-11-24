@@ -85,6 +85,20 @@ def main(argv=None):
                 "source": LINKS.get("m_h2o_d0_kg", MIRROR)}
     P["R_v"] = {"symbol": "R_v", "meaning": "specific gas constant of water vapor, k_B/m_w", "units": "J kg^-1 K^-1",
                 "value": C.k_b_d0_j_per_k / C.m_h2o_d0_kg, "source": "computed: k_B/m_w from include/NASA_types.h"}
+    k = C.ashrae_kj
+    for i, name in enumerate(("K0", "K1", "K2", "K3", "K4", "K5")):
+        P[f"ashrae_{name}"] = {"symbol": name, "meaning": f"coefficient {i} of the ASHRAE saturation pressure over "
+                               "ice, p_vs = exp(K0/T + K1 + K2 T + K3 T^2 + K4 T^3 + K5 ln T) Pa, T in K (the solver's "
+                               "law, src/material_properties.c)", "units": "(see meaning)", "value": k[i],
+                               "source": f"{MIRROR}: ashrae_kj[{i}] (drift-tested against src/)"}
+    P["b_vs"] = {"symbol": "b", "meaning": "ratio of the molar masses of water and dry air in the humidity ratio "
+                 "(ASHRAE): rho_vs = rho_a b p_vs/(p_atm - p_vs)", "units": "1", "value": C.bb, "source": LINKS["bb"]}
+    P["D_exp"] = {"symbol": "n_D", "meaning": "exponent of the vapor diffusivity in air, D_v = D_v0 (T/273.15)^n_D",
+                  "units": "1", "value": 1.81, "source": "preprocess/mesh_params/physics.py dv_m2_per_s (as the solver)"}
+    P["D_v0"] = {"symbol": "D_v0", "meaning": "vapor diffusivity in air at 273.15 K and 1 atm", "units": "m^2 s^-1",
+                 "value": C.dv0_m2_per_s, "source": LINKS["dv0_m2_per_s"]}
+    P["T_abs0"] = {"symbol": "T_abs0", "meaning": "0 degrees C in kelvin", "units": "K", "value": 273.15,
+                   "source": "definition"}
     P["L_sub"] = {"symbol": "L", "meaning": "latent heat of sublimation", "units": "J kg^-1", "value": 2.83e6,
                   "source": "src/lunar_main.c (lat_sub = 2.83e6)"}
     comp = "computed by preprocess/mesh_params/physics.py at the stated temperature"

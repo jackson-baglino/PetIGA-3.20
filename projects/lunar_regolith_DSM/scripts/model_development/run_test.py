@@ -59,6 +59,9 @@ def lock_hashes(tests_path, tests):
         for key in ("check", "script", "setup"):
             if t.get(key):
                 files[t[key]] = sha256(base / t[key])
+    # Shared helpers the scripts import (common.py) are part of the tests too (2026-11-23).
+    for f in sorted(base.glob("*.py")):
+        files.setdefault(f.name, sha256(f))
     return files
 
 

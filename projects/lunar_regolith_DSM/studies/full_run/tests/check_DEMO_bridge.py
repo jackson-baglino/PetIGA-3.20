@@ -35,17 +35,32 @@ def main(argv=None):
         out["ice_area_first_um2"] = mesh.integral(c0["ice_fraction"]) * 1e12
         out["ice_area_last_um2"] = mesh.integral(c1["ice_fraction"]) * 1e12
         out["max_node_change_ice_fraction"] = float(np.max(np.abs(c1["ice_fraction"] - c0["ice_fraction"])))
-        # Reported, not gated (main session, 2026-11-23, after the blind review): the physics the new model exists
+        # Reported, not gated (main session, 2026-11-23, after two blind reviews): the physics the new model exists
         # for. A gas film where ice meets a grain, and ice inside a grain, are the failures of the abandoned
-        # three-phase attempt; no locked test checks them yet.
+        # three-phase attempt; no locked test checks them yet. The film is measured where it would sit: at grain-
+        # edge nodes (0.05 < psi < 0.95) whose pore-side neighbor, 2 um along grad psi, is ice (ice/psi > 0.9).
+        # There a good contact has gas/psi near 0 and a film has gas/psi near 1.
         try:
+            from scipy.interpolate import RegularGridInterpolator
             psi = load_psi(run, mesh)
+            if mesh.dim != 2:
+                raise ValueError("film measure needs 2D")
+            gx, gy = np.gradient(psi, mesh.axes[0], mesh.axes[1])
+            gn = np.hypot(gx, gy) + 1e-30
+            step = 2e-6
             for tag, c in (("first", c0), ("last", c1)):
-                contact = (psi > 0.05) & (psi < 0.95) & (c["ice_fraction"] > 0.05 * np.maximum(psi, 1e-12))
-                near = contact & (c["ice_fraction"] > 0.5 * psi)
-                out[f"contact_nodes_{tag}"] = int(np.count_nonzero(contact))
-                out[f"gas_over_psi_where_ice_meets_grain_max_{tag}"] = (
-                    float(np.max(c["gas_fraction"][near] / psi[near])) if np.any(near) else None)
+                ratio = np.where(psi > 1e-6, c["ice_fraction"] / np.maximum(psi, 1e-6), 0.0)
+                interp = RegularGridInterpolator((mesh.axes[0], mesh.axes[1]), ratio, bounds_error=False,
+                                                 fill_value=0.0)
+                edge = (psi > 0.05) & (psi < 0.95)
+                px = mesh.X[edge] + step * gx[edge] / gn[edge]
+                py = mesh.Y[edge] + step * gy[edge] / gn[edge]
+                pore_ice = interp(np.column_stack([px, py]))
+                touch = pore_ice > 0.9
+                gas_over_psi = c["gas_fraction"][edge] / np.maximum(psi[edge], 1e-6)
+                out[f"contact_edge_nodes_{tag}"] = int(np.count_nonzero(touch))
+                out[f"film_gas_over_psi_max_{tag}"] = float(np.max(gas_over_psi[touch])) if np.any(touch) else None
+                out[f"film_gas_over_psi_mean_{tag}"] = float(np.mean(gas_over_psi[touch])) if np.any(touch) else None
                 inside = psi < 0.05
                 out[f"ice_inside_grain_max_{tag}"] = float(np.max(c["ice_fraction"][inside])) if np.any(inside) else 0.0
                 out[f"ice_plus_gas_minus_psi_max_{tag}"] = float(np.max(np.abs(c["ice_fraction"] + c["gas_fraction"]

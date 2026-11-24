@@ -51,6 +51,10 @@ needs persistence, not luck.
 - **Grains:** fixed, rigid and impermeable to vapor. They conduct heat with their own conductivity and heat
   capacity. Their shape is given as a field $\psi$ (1 in pore space, 0 in grain), which does not change in
   time.
+- **Heat capacity:** the heat capacity per unit volume is the volume-fraction sum of the phases' $\rho c$
+  (ice, gas and grain). The current model instead multiplies a blended density by a blended specific heat;
+  that differs inside the interface and does not conserve energy there. State it as a known difference under
+  criterion 5, not as something to reproduce.
 - **Parameter values** come from `parameters.json`, which the runner extracts from the current code. Do not
   invent values. If one is missing, say so.
 
