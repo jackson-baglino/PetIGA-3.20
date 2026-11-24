@@ -14,6 +14,7 @@ AUX_DEFAULT = {'psi': 1.0}
 PARAM_DEFAULT = {'temp0': None, 'k_pore': 0.02, 'k_grain': 2.0, 'C_pore': 1400.0, 'C_grain': 2400000.0}
 PARAM_FROM = {'temp0': 'temp0'}
 PARAM_NEEDED = ()
+GRAIN_FIELDS = ()
 CONTRACT = ('ice_fraction', 'gas_fraction', 'T', 'rho_v')
 
 
@@ -45,9 +46,16 @@ def to_contract(u, aux=None, par=None, x=0.0, y=0.0, z=0.0):
 
 
 def from_contract(c, aux=None, par=None, x=0.0, y=0.0, z=0.0):
-    """{field name: value} from {contract name: value}."""
+    """{field name: value} from {contract name: value}. Where psi == 0 (inside the grain), a field with a
+    stated grain value takes it; elsewhere, and for fields without one, the pore map (which may be NaN
+    in the grain, so that a check sees it)."""
     aux, par = _aux(aux), _par(par)
-    one = 0.0 * sum(numpy.asarray(v, dtype=float) for v in list(c.values()) + list(aux.values()))
-    return {
-        'T': one + (c['T']),
-    }
+    c = {k: numpy.asarray(v, dtype=float) for k, v in c.items()}
+    aux = {k: numpy.asarray(v, dtype=float) for k, v in aux.items()}
+    one = 0.0 * sum(list(c.values()) + list(aux.values()))
+    grain = aux['psi'] == 0.0
+    with numpy.errstate(divide='ignore', invalid='ignore'):
+        out = {
+            'T': one + (c['T']),
+        }
+    return out

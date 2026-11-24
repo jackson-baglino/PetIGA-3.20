@@ -110,6 +110,8 @@ class TestGeneration(unittest.TestCase):
 
     def test_committed_files_are_current(self):
         for path in sorted(MODELS.glob("*.json")):
+            if path.stem == "candidate":        # the full run's working copy, not a committed model
+                continue
             self.assertEqual(codegen.main([str(path), "--out", str(ROOT / "src" / "generated"), "--check"]), 0)
 
     def test_header_holds_sha_and_model(self):

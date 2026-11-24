@@ -14,6 +14,7 @@ AUX_DEFAULT = {'psi': 1.0}
 PARAM_DEFAULT = {'eps': None, 'mob_sub': None, 'alph_sub': None, 'rho_ice': None, 'rho_air': None, 'cp_ice': None, 'cp_air': None, 'thcond_ice': None, 'thcond_air': None, 'lat_sub': None, 'dif_vap': None, 'air_lim': None, 'xi_T': None, 'xi_v': None, 'phase_lo': None, 'phase_hi': None, 'temp0': None, 'rhovs0': None, 'T_abs0': 273.15, 'T_unit': 1.0, 'P_unit': 1.0, 'D_exp': 1.81, 'P_atm': 101325.0, 'b_vs': 0.62, 'K0': -5865.0, 'K1': 22.24, 'K2': 0.01375, 'K3': -3.403e-05, 'K4': 2.697e-08, 'K5': 0.6918}
 PARAM_FROM = {'eps': 'eps', 'mob_sub': 'mob_sub', 'alph_sub': 'alph_sub', 'rho_ice': 'rho_ice', 'rho_air': 'rho_air', 'cp_ice': 'cp_ice', 'cp_air': 'cp_air', 'thcond_ice': 'thcond_ice', 'thcond_air': 'thcond_air', 'lat_sub': 'lat_sub', 'dif_vap': 'dif_vap', 'air_lim': 'air_lim', 'xi_T': 'xi_T', 'xi_v': 'xi_v', 'phase_lo': 'phase_lo', 'phase_hi': 'phase_hi', 'temp0': 'temp0', 'rhovs0': 'rhovs0'}
 PARAM_NEEDED = ()
+GRAIN_FIELDS = ()
 CONTRACT = ('ice_fraction', 'gas_fraction', 'T', 'rho_v')
 
 
@@ -45,11 +46,18 @@ def to_contract(u, aux=None, par=None, x=0.0, y=0.0, z=0.0):
 
 
 def from_contract(c, aux=None, par=None, x=0.0, y=0.0, z=0.0):
-    """{field name: value} from {contract name: value}."""
+    """{field name: value} from {contract name: value}. Where psi == 0 (inside the grain), a field with a
+    stated grain value takes it; elsewhere, and for fields without one, the pore map (which may be NaN
+    in the grain, so that a check sees it)."""
     aux, par = _aux(aux), _par(par)
-    one = 0.0 * sum(numpy.asarray(v, dtype=float) for v in list(c.values()) + list(aux.values()))
-    return {
-        'phi': one + (c['ice_fraction']),
-        'T': one + (c['T']),
-        'rho_v': one + (c['rho_v']),
-    }
+    c = {k: numpy.asarray(v, dtype=float) for k, v in c.items()}
+    aux = {k: numpy.asarray(v, dtype=float) for k, v in aux.items()}
+    one = 0.0 * sum(list(c.values()) + list(aux.values()))
+    grain = aux['psi'] == 0.0
+    with numpy.errstate(divide='ignore', invalid='ignore'):
+        out = {
+            'phi': one + (c['ice_fraction']),
+            'T': one + (c['T']),
+            'rho_v': one + (c['rho_v']),
+        }
+    return out

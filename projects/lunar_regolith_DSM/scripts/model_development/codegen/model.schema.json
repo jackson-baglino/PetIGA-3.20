@@ -31,6 +31,10 @@
             "description": "Size of the random time derivative in -test_generated [units/s]. Default 1e-3 (hi - lo).",
             "$ref": "#/$defs/number_or_expr"
           },
+          "grain_value": {
+            "description": "Optional (2026-11-24). Value of this field inside the grain (psi = 0), where the pore map of from_contract may be undefined (e.g. phi = ice_fraction/psi). from_contract uses it at points with psi == 0 exactly, and the pore map everywhere else. Number or expression in params and the contract quantities.",
+            "$ref": "#/$defs/number_or_expr"
+          },
           "bounds": {
             "description": "[lo, hi]: a trial state with this field outside is a SNES domain error (the line search backs off). Numbers or expressions in params; omit for none.",
             "type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/number_or_expr"}
