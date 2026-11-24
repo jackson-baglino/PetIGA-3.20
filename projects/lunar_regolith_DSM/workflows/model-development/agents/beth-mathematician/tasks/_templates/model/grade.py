@@ -52,6 +52,9 @@ def main(argv):
     bad = unsourced_numbers(model, ws / "inputs" / "parameters.json")
     checks.append({"check": "every physical number is a value from parameters.json", "pass": not bad,
                    "details": bad[:12] or "ok"})
+    bad = solver_reads(model, ws / "inputs" / "parameters.json")
+    checks.append({"check": "the interface width eps is read from the solver; 'from' names only " +
+                   ", ".join(FROM_ALLOWED), "pass": not bad, "details": bad[:8] or "ok"})
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         m = dict(model, name="graded")
@@ -138,6 +141,29 @@ NUM = __import__("re").compile(r"(?<![A-Za-z_0-9.])(\d+\.?\d*(?:[eE][-+]?\d+)?|\
 def simple(v):
     """An integer or a simple fraction up to 12 in size (1/2, 1/3, 3/4, 5/6, ...): structure, not physics."""
     return abs(v) <= 12 and abs(v * 12 - round(v * 12)) < 1e-9
+
+
+FROM_ALLOWED = ("eps", "temp0", "phase_lo", "phase_hi")
+
+
+def solver_reads(model, params_file):
+    """Problems with the model's solver-read parameters (added 2026-11-24).
+    - eps must be read from the solver ("from": "eps"), never typed as a value: the tests change eps (F1, F1_half),
+      and a model whose eps is fixed would simply run at the old width.
+    - 'from' may name only eps, the run temperature and the phase-field bounds: reading the current code's own
+      parameters (mob_sub, alph_sub, ...), which the C code recomputes from eps, would pass any eps test without
+      deriving anything (blind review, 2026-11-24)."""
+    bad = [f"params.{p.get('name')}: from {p['from']!r} is not allowed" for p in model.get("params", [])
+           if "from" in p and p["from"] not in FROM_ALLOWED]
+    try:
+        eps = float(json.loads(Path(params_file).read_text())["parameters"]["eps"]["value"])
+    except (OSError, ValueError, KeyError):
+        eps = None
+    if eps:
+        for p in model.get("params", []):
+            if isinstance(p.get("value"), (int, float)) and abs(float(p["value"]) - eps) <= 1e-6 * eps:
+                bad.append(f"params.{p.get('name')}: the value of eps is typed; read it with \"from\": \"eps\"")
+    return bad
 
 
 def unsourced_numbers(model, params_file):
