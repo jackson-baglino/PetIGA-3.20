@@ -39,7 +39,7 @@ def run(feedback=None):
     inputs.update({p.name: p for p in sorted((TPL / "inputs").iterdir()) if p.is_file()})
     step = {"template": "acceptance", "task": task, "inputs": {k: str(v) for k, v in inputs.items()},
             "required": ["tests/tests.json"], "grader_args": []}
-    verdict, run_dir = launch.run_agent("beth-tester", task["task_id"], step=step)
+    verdict, run_dir = launch.run_agent("beth-tester", task["task_id"], step=step, timeout=3600)
     print(f"{verdict}: beth-tester; run folder {run_dir}")
     return 0 if verdict == "PASS" else 1
 
