@@ -182,6 +182,8 @@ def summary_for_foreman(state, goal, ledger):
             "milestones": [f"{i + 1}. {m['name']}" for i, m in enumerate(goal["milestones"])],
             "acceptance_tests": {t: state["tests"].get(t, "not run") for t in goal["tests"]["ids"]},
             "budget_left": left, "last_steps": last, "passed_steps": passed[-40:],
+            "your_rejected_decisions": [{"decision": r.get("decision"), "why_rejected": r.get("reasons")}
+                                        for r in ledger.events[-12:] if r.get("event") == "rejected"][-3:],
             "papers_fetched_in_this_run": fetched_papers(state),
             "papers_read": sorted({e.get("paper_id_read") for e in state["steps"]
                                    if e["kind"] == "read" and e["verdict"] == "PASS"} - {None}),
@@ -229,7 +231,9 @@ def foreman_schema(goal):
                          "properties": {
                              "kind": {"enum": kinds},
                              "objective": {"type": "string", "maxLength": 1500},
-                             "inputs": {"type": "array", "items": {"type": "string"}},
+                             "inputs": {"type": "array", "items": {"type": "string"},
+                                        "description": "step ids of passing steps, e.g. [\"S001\"]; all their "
+                                                       "outputs are passed"},
                              "queries": {"type": "array", "items": {"type": "string"}},
                              "picks": {"type": "array", "items": {"type": "string"}},
                              "paper_id": {"type": "string"},
@@ -324,8 +328,17 @@ def with_retries(fn, ledger, label):
 
 
 # ------------------------------------------------------------------------------------------------ validation
+def normalize_inputs(d):
+    """Accept 'S001/candidates.json' or 'S001 candidates.json' for the step id 'S001' (found in the first full run)."""
+    step = d.get("step") if isinstance(d, dict) else None
+    if isinstance(step, dict) and isinstance(step.get("inputs"), list):
+        step["inputs"] = [re.split(r"[/\\ :]", str(i).strip())[0] for i in step["inputs"]]
+    return d
+
+
 def validate_decision(d, goal, state):
     """[] when the runner accepts the foreman's decision; else the reasons (the foreman sees them next call)."""
+    normalize_inputs(d)
     errs = agentlib.validate(d, foreman_schema(goal))
     if errs:
         return errs
@@ -581,7 +594,7 @@ def loop(rdir, goal, ledger, fake=None):
                    brief_sha256=agentlib.sha256(ROOT / goal["brief"]), git_commit=git_head(),
                    claude_code=version, fake=bool(fake), dev=goal.get("_dev", False))
     else:
-        ledger.add("resume", claude_code=version)
+        ledger.add("resume", claude_code=version, git_commit=git_head())
     rejections = 0
     while True:
         state = state_of(ledger, goal)
