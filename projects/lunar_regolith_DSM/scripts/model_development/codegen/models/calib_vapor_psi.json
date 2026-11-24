@@ -1,0 +1,73 @@
+{
+ "name": "calib_vapor_psi",
+ "description": "Calibration reference for the full run's layered vapor-diffusion test: vapor diffusion in the pore gas only (grains impermeable), no ice; storage and flux weighted by psi. rho_v in kg m^-3; T fixed.",
+ "fields": [
+  {
+   "name": "rho_v",
+   "units": "kg/m^3",
+   "test_range": [
+    "0.9*rhovs",
+    "1.1*rhovs"
+   ],
+   "rate_scale": 1e-06,
+   "bounds": [
+    0,
+    1
+   ]
+  }
+ ],
+ "aux": [
+  {
+   "name": "psi",
+   "units": "1",
+   "default": 1,
+   "description": "grain indicator: 1 = pore space, 0 = grain"
+  }
+ ],
+ "params": [
+  {
+   "name": "D_free",
+   "units": "m^2/s",
+   "value": 1.89795430011201e-05,
+   "description": "vapor diffusivity in air at -20 C (parameters.json D_v)"
+  },
+  {
+   "name": "rhovs",
+   "units": "kg/m^3",
+   "value": 0.0008486852771236627,
+   "description": "saturation vapor density at -20 C"
+  },
+  {
+   "name": "psi_floor",
+   "units": "1",
+   "value": 1e-06,
+   "description": "keeps the storage term nonzero inside grains"
+  },
+  {
+   "name": "temp0",
+   "units": "K",
+   "from": "temp0"
+  }
+ ],
+ "functions": [
+  {
+   "name": "w",
+   "expr": "Max(psi, psi_floor)"
+  }
+ ],
+ "equations": {
+  "rho_v": {
+   "F0": "w*rho_v_t",
+   "F1": "D_free*w*grad_rho_v_i"
+  }
+ },
+ "to_contract": {
+  "ice_fraction": "0",
+  "gas_fraction": "psi",
+  "T": "temp0",
+  "rho_v": "rho_v"
+ },
+ "from_contract": {
+  "rho_v": "rho_v"
+ }
+}
