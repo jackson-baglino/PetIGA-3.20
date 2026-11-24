@@ -836,7 +836,7 @@ def report(rdir, goal, ledger, stop=None):
               "## Milestones", ""]
     for i, m in enumerate(goal["milestones"]):
         mark = "done" if i < st["milestone"] else "current" if i == st["milestone"] else "not reached"
-        lines.append(f"{i + 1}. {m['name']}: {mark}; steps used {st['steps_in_milestone'][m['id']]} of {m['budget']}")
+        lines.append(f"{i + 1}. {m['name']}: {mark}; steps used {st['steps_in_milestone'][m['id']]} of {milestone_budget(st, m)}")
     lines += ["", "## Acceptance tests", ""]
     lines += [f"- {t}: {st['tests'].get(t, 'not run')}" for t in goal["tests"]["ids"]]
     lines += ["", "## Steps", "", "| Step | Kind | Objective | Verdict | Message |", "|---|---|---|---|---|"]
@@ -890,7 +890,7 @@ def status(rdir, goal, ledger):
     print(f"run {rdir.name}   {st['seconds'] / 3600:.2f} h of {goal['budget']['hours']} h   "
           f"agent calls {st['agent_calls']} of {goal['budget']['agent_calls']}")
     print(f"milestone {st['milestone'] + 1}/{len(goal['milestones'])}: {m['name']}  "
-          f"(steps {st['steps_in_milestone'][m['id']]} of {m['budget']})")
+          f"(steps {st['steps_in_milestone'][m['id']]} of {milestone_budget(st, m)})")
     starts, ends = ledger.of("step_start"), ledger.of("step_end")
     if len(starts) > len(ends):
         s = starts[-1]

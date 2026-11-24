@@ -17,6 +17,7 @@ script refuses to write a file in which they are missing unless --allow-missing 
 """
 import argparse
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -70,6 +71,8 @@ DEFINED_BY = {
           "in density form and D_heat = (k_i/C_i + k_a/C_a)/2 (src/lunar_main.c:1029-1103). Another way of writing "
           "the phi equation has other constants; converting them is a derivation step",
     "theta": "Young's law: cos(theta) = (gamma_grain-vapor - gamma_grain-ice)/gamma, theta measured through the ice",
+    "theta_rad": "theta_rad = theta * pi/180",
+    "cos_theta": "cos_theta = cos(theta); Young's law: cos(theta) = (gamma_grain-vapor - gamma_grain-ice)/gamma",
     "k_g": "Fourier's law in the grain: heat flux q = -k_g grad T",
     "C_g": "heat stored per unit volume of grain per kelvin: dE = C_g dT",
     "rho_g": "mass of grain material per unit volume",
@@ -180,6 +183,18 @@ def main(argv=None):
     P["theta"] = {"symbol": "theta", "meaning": "equilibrium (Young) contact angle of ice on the grain surface, "
                   "measured through the ice", "units": "degree", "value": a.contact_angle,
                   "source": "user decision (2026-10-18, confirmed for the full run 2026-11-23)"}
+    if a.contact_angle is not None:
+        # Added 2026-11-24 (full run 2, question S026.Q1, user's choice): cos(theta) needs pi and 180, which the
+        # model's number rule forbids, so the script gives the angle in radians and its cosine. cos(90 deg) is
+        # written as exactly 0 (the float 6.1e-17 is rounding).
+        rad = math.radians(a.contact_angle)
+        cos = math.cos(rad)
+        P["theta_rad"] = {"symbol": "theta_rad", "meaning": "the contact angle theta in radians", "units": "rad",
+                          "value": rad, "source": "computed by scripts/model_development/params_snapshot.py from theta"}
+        P["cos_theta"] = {"symbol": "cos(theta)", "meaning": "cosine of the contact angle theta", "units": "1",
+                          "value": 0.0 if abs(cos) < 1e-12 else cos,
+                          "source": "computed by scripts/model_development/params_snapshot.py from theta "
+                                    "(|cos| < 1e-12 written as 0)"}
     grain = json.loads(Path(a.grain).read_text()) if a.grain else {}
     for key, sym, meaning, units in (("k_g", "k_g", "thermal conductivity of the grain material", "W m^-1 K^-1"),
                                      ("C_g", "C_g", "volumetric heat capacity of the grain material",
