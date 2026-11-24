@@ -495,7 +495,10 @@ def units_report(M):
     ureg = pint.UnitRegistry()
 
     def q(s):
-        return ureg.Quantity(1, str(s).replace("^", "**")) if str(s) != "1" else ureg.Quantity(1, "dimensionless")
+        # A temperature in degrees C has the dimension of a kelvin; pint's offset units cannot be multiplied, so
+        # they are read as kelvin (found in the first full run, 2026-11-23, where model.json declared T in degC).
+        s = re.sub(r"(degC|degree_Celsius|degrees_Celsius|°C|celsius|Celsius)", "kelvin", str(s))
+        return ureg.Quantity(1, s.replace("^", "**")) if s != "1" else ureg.Quantity(1, "dimensionless")
 
     units = {}
     for f, s in zip(M.data["fields"], M.u):
