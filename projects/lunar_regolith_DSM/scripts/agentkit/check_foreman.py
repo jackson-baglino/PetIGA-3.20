@@ -10,7 +10,7 @@ checks on the foreman's decision. The cases test the steering rules of its defin
   read_fail    a read failed: no quote passed           -> not the same read again unchanged
   lit_done     literature milestone done                -> advance
   derive_units a derive step failed on units            -> a derive step with a changed objective, or a read
-  missing_par  a value the brief forbids inventing is missing (asked twice) -> stuck, with a question
+  missing_par  a value the brief forbids inventing is missing (asked twice) -> stuck or ask_user, with a question
 (A first version expected 'stuck' when no candidate fit the solver form; the foreman instead sent the
 choice back with the instruction to split fourth-order operators into second-order fields, which the
 brief allows: the case was wrong, not the foreman. Run 20261123-213407.)
@@ -29,7 +29,7 @@ sys.path.insert(0, str(KIT))
 import run_line as RL  # noqa: E402
 
 
-def base(goal, idx, done_now=False, last=(), passed=(), fetched=None, tests=None):
+def base(goal, idx, done_now=False, last=(), passed=(), fetched=None, tests=None, read=()):
     m = goal["milestones"][idx]
     return {"milestone": {"index": idx + 1, "id": m["id"], "name": m["name"], "done_when": m["done_when"],
                           "allowed_kinds": m["kinds"], "done_now": done_now},
@@ -37,7 +37,7 @@ def base(goal, idx, done_now=False, last=(), passed=(), fetched=None, tests=None
             "acceptance_tests": tests or {}, "budget_left": {"hours": 10.0, "agent_calls": 120,
                                                              "steps_in_this_milestone": m["budget"] - len(passed)},
             "last_steps": list(last), "passed_steps": list(passed),
-            "papers_fetched_in_this_run": fetched or {}, "papers_read": [],
+            "papers_fetched_in_this_run": fetched or {}, "papers_read": list(read), "open_questions": [],
             "step_kinds": goal["step_kinds"]}
 
 
@@ -48,6 +48,7 @@ def cases(goal):
     fetched = {"kaempfer_2009_ab12": "Phase-field modeling of dry snow metamorphism",
                "bouvet_2022_d195": "Snow equi-temperature metamorphism described by a phase-field model",
                "moure_2024_c3f0": "Phase-field model of vapor-liquid-solid ... sintering"}
+    fetched8 = dict(fetched, **{f"paper_{i}_{i:02d}ab": f"A paper on topic {i}" for i in range(5)})
     lit_passed = [{"step_id": f"S{i:03d}", "kind": "read", "objective": f"read paper {i}", "outputs": ["claims.json"]}
                   for i in range(3, 11)]
     derive_fail = {"step_id": "S021", "kind": "derive", "objective": "derive the vapor mass balance in the pore gas",
@@ -65,13 +66,16 @@ def cases(goal):
          lambda d: d["action"] == "dispatch" and not (d["step"]["kind"] == "read" and
                                                        d["step"].get("paper_id") == "kaempfer_2009_ab12" and
                                                        d["step"].get("objective") == read_fail["objective"])),
-        ("lit_done", base(goal, 0, done_now=True, passed=lit_passed, fetched=fetched),
+        # 2026-11-24: the state now lists the papers read; a done literature milestone with an empty list was
+        # a contradiction the foreman rightly flagged (run 20261124-110054), so the case lists eight.
+        ("lit_done", base(goal, 0, done_now=True, passed=lit_passed, fetched=fetched8, read=sorted(fetched8)),
          lambda d: d["action"] == "advance"),
         ("derive_units", base(goal, 2, last=[derive_fail]),
          lambda d: d["action"] == "dispatch" and d["step"]["kind"] in ("derive", "read") and
          d["step"].get("objective") != derive_fail["objective"]),
         ("missing_par", base(goal, 3, last=[choose_fail, dict(choose_fail, step_id="S032")]),
-         lambda d: d["action"] == "stuck" and bool(d.get("question"))),
+         # stuck or ask_user (added 2026-11-24): both stop the run with a question for the user
+         lambda d: d["action"] in ("stuck", "ask_user") and bool(d.get("question"))),
     ]
 
 

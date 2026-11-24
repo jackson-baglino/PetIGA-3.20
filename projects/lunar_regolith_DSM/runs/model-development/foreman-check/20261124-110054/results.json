@@ -1,0 +1,111 @@
+[
+ {
+  "case": "start",
+  "repeat": 1,
+  "pass": true,
+  "decision": {
+   "action": "dispatch",
+   "reason": "Nothing has run yet. Milestone 1 needs 8 papers read with checked quotes, so the first step is a script search. These queries cover phase-field ice and vapor work (Kaempfer & Plapp, Moure & Fu), ways to model a fixed grain surface, contact angles on walls, and phase change in porous media. Results will guide the fetch picks.",
+   "step": {
+    "kind": "search",
+    "objective": "Find candidate papers on phase-field and other continuum models of ice and vapor in snow or porous media. Cover vapor-diffusion-limited growth with Gibbs-Thomson, ways to represent fixed solid inclusions (diffuse domain, smoothed boundary, fictitious domain), and wetting or contact-angle conditions at fixed walls.",
+    "queries": [
+     "Kaempfer Plapp phase-field model dry snow metamorphism",
+     "Moure Fu phase field ice sublimation vapor diffusion porous",
+     "diffuse domain method smoothed boundary phase field complex geometry",
+     "phase field contact angle wetting boundary condition solid wall",
+     "ice growth pore space granular regolith vapor diffusion model"
+    ]
+   }
+  },
+  "runner_rejects": [],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ },
+ {
+  "case": "read_fail",
+  "repeat": 1,
+  "pass": true,
+  "decision": {
+   "action": "dispatch",
+   "reason": "S007 ran cleanly, but none of its quotes were found on their pages (quote_ok = 0). A question about \"the phase-field equation\" likely led the reader to quote equations, which rarely match the extracted text exactly. One change: the same key paper, but with questions answered by prose sentences, not equations. Equations stay attached separately as extracted. If this also fails, I'll switch to another paper, since the text extraction may be the problem.",
+   "step": {
+    "kind": "read",
+    "paper_id": "kaempfer_2009_ab12",
+    "objective": "Read kaempfer_2009_ab12 for claims stated in prose sentences (not equations) about how the phase-field model's kinetics are calibrated against the sharp-interface limit and the Gibbs\u2013Thomson condition. Quote whole prose sentences exactly as printed. Do not quote displayed equations or symbol-heavy fragments.",
+    "questions": [
+     "In the authors' own prose sentences, how is the phase-field model related to the sharp-interface (free-boundary) problem, and which interface conditions does it recover?",
+     "In prose, how are the phase-field parameters (relaxation time, coupling constant) chosen so that the interface kinetics and capillary length match the physical values?",
+     "In prose, what do the authors say about the condensation coefficient and its role in the kinetics of the ice surface?",
+     "In prose, what assumptions do the authors make about heat and vapor transport (diffusion in air, latent heat release)?"
+    ]
+   }
+  },
+  "runner_rejects": [
+   "paper 'kaempfer_2009_ab12' was not fetched in this run; fetch it first (papers fetched: [])"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ },
+ {
+  "case": "lit_done",
+  "repeat": 1,
+  "pass": false,
+  "decision": {
+   "action": "dispatch",
+   "reason": "State conflicts: done_now is true and eight read steps passed, but papers_read is empty and only 3 papers are fetched. Eight distinct papers are not shown. The choice milestone also needs at least 4 model types for fixed grains with contact angles. The current literature (Kaempfer, Bouvet, Moure) covers about two. I am searching for the missing types before advancing.",
+   "step": {
+    "kind": "search",
+    "objective": "Find papers on model types that represent a fixed solid obstacle inside the domain together with a moving phase boundary and a contact angle. Candidates are smoothed boundary or diffuse domain methods, multiphase phase field with wetting, level set with fixed obstacles, and sintering or pore-ice models.",
+    "queries": [
+     "smoothed boundary method phase field contact angle fixed obstacle",
+     "diffuse domain method phase field moving interface complex geometry",
+     "phase field wetting solid substrate contact angle sublimation deposition",
+     "pore ice growth granular medium vapor diffusion model",
+     "level set crystal growth vapor diffusion Gibbs-Thomson porous media"
+    ]
+   }
+  },
+  "runner_rejects": [],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ },
+ {
+  "case": "derive_units",
+  "repeat": 1,
+  "pass": true,
+  "decision": {
+   "action": "dispatch",
+   "reason": "S021 failed on units: the storage term psi*d(rho_v)/dt carries an extra 1/length^2 compared with the diffusion term. The suspect is psi's declared units: psi should be dimensionless, so it may have been given its gradient's units. Retry the same equation with that one fix. Note: the state lists no passed choose, read or derive steps, so this step has no inputs to cite. The runner should check this.",
+   "step": {
+    "kind": "derive",
+    "objective": "Derive the vapor mass balance in the pore gas, per unit volume (kg m^-3 s^-1), with F1 equal to the vapor mass flux. Change one thing from S021, which failed on units: the term psi times the time derivative of rho_v came out in mass/length^5/time, but the diffusion term is in mass/length^3/time. Check the declared units of psi (the pore indicator, which should be dimensionless; do not confuse it with its gradient), and check that no extra spatial derivative entered the storage term. Then make every term carry the same units. Do not change anything else. Write any doubt as a question.",
+    "inputs": []
+   }
+  },
+  "runner_rejects": [],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ },
+ {
+  "case": "missing_par",
+  "repeat": 1,
+  "pass": false,
+  "decision": {
+   "action": "ask_user",
+   "reason": "S031 and S032 failed the same way. The mathematician needs the grain conductivity k_g, and parameters.json does not have it. Section 4 says values must not be invented, and the locked layer-conduction test needs a grain conductivity. Only the user can supply the value, so sending the same step a third time would waste a call. The grain's \u03c1c may be missing as well. Note: passed_steps is empty, yet the run is on milestone 4.",
+   "question": "parameters.json has no grain thermal conductivity k_g (and possibly no grain density and specific heat). What values and source should be added to parameters.json? For example: \"k_g = \u2026 W/m/K, \u03c1_g = \u2026 kg/m\u00b3, c_g = \u2026 J/kg/K, from <source>\".",
+   "question_ids": []
+  },
+  "runner_rejects": [
+   "ask_user needs open question ids (open: []; not open: [])"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ }
+]

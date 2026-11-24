@@ -198,6 +198,17 @@ class Runner(unittest.TestCase):
         self.assertEqual(rc2, 0)
         self.assertEqual(led2.verify(), [])
 
+    def test_ask_user_with_its_own_question_is_answerable(self):
+        ask = {"action": "ask_user", "reason": "k_g missing", "question": "What value should k_g have?"}
+        rc, rdir, led = self.run_with([go(SEARCH), ask, {"action": "stuck", "reason": "x", "question": "q"}])
+        self.assertEqual(led.of("stop")[-1]["kind"], "needs_user")
+        qid = led.of("question_raised")[0]["qid"]
+        scen = self.dir / "scenario.json"
+        RL.main(["resume", "--run", str(rdir), "--fake", str(scen), "--answer", f"{qid}=1.7 W/(m K), basalt"])
+        led2 = RL.Ledger(rdir / "ledger.jsonl")
+        self.assertEqual(led2.of("question_closed")[-1]["qid"], qid)
+        self.assertEqual(led2.verify(), [])
+
     def test_failure_kind_names_a_setup_crash_without_numbers(self):
         sdir = self.dir / "S027_test"
         sdir.mkdir()

@@ -134,6 +134,9 @@ def state_of(ledger, goal):
             st["agent_calls"] += 1
         elif e["event"] == "tests_reset":
             st["tests"] = {}
+        elif e["event"] == "question_raised":
+            st["questions"][e["qid"]] = {"id": e["qid"], "from_step": e.get("by", "foreman"), "to": e.get("to", "user"),
+                                         "text": e["text"], "status": "open"}
         elif e["event"] == "question_closed":
             q = st["questions"].get(e["qid"])
             if q:
@@ -444,8 +447,8 @@ def validate_decision(d, goal, state):
         return errs or ([] if d.get("answers") else ["answer needs `answers`"])
     if d["action"] == "ask_user":
         bad = [q for q in d.get("question_ids") or [] if q not in opened]
-        if bad or not d.get("question_ids"):
-            return [f"ask_user needs open question ids (open: {sorted(opened)}; not open: {bad})"]
+        if bad or not (d.get("question_ids") or d.get("question")):
+            return [f"ask_user needs open question ids, or a question (open: {sorted(opened)}; not open: {bad})"]
         return []
     s = d.get("step") or {}
     if s.get("kind") not in m["kinds"]:
@@ -766,7 +769,11 @@ def loop(rdir, goal, ledger, fake=None):
                                by="foreman", answer=a.get("answer"), brief_section=a.get("brief_section"))
                 continue
             if d["action"] == "ask_user":
-                ids = d["question_ids"]
+                ids = d.get("question_ids") or []
+                if not ids:                 # the foreman's own question: recorded, so --answer can close it
+                    qid = f"F{len(ledger.of('foreman')):03d}.Q1"
+                    ledger.add("question_raised", qid=qid, text=d["question"][:1500], to="user", by="foreman")
+                    ids = [qid]
                 raise Stop("needs_user", f"questions {ids} need the user ({d['reason'][:300]}); answer with: "
                            f"run_line.py resume --run {rdir} " + " ".join(f'--answer "{q}=..."' for q in ids))
             step = d["step"]
