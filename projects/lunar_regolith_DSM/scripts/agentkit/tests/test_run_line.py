@@ -227,6 +227,16 @@ class Runner(unittest.TestCase):
         self.assertTrue(300 <= w <= 6 * 3600 or w == 6 * 3600, w)
         self.assertNotEqual(w, RL.WAIT_DEFAULT_S)
 
+    def test_foreman_sees_the_failed_check_first(self):
+        checks = [{"check": f"passing check {i}", "pass": True, "details": "x" * 200} for i in range(8)]
+        checks.append({"check": "contract maps finite at psi = 0", "pass": False, "details": "ZeroDivisionError"})
+        e = {"verdict": "FAIL", "kind": "model", "checks": checks, "message": "; ".join(c["check"] for c in checks)}
+        msg = RL.foreman_message(e)
+        self.assertTrue(msg.startswith("FAILED: contract maps finite at psi = 0: ZeroDivisionError"))
+        t = {"verdict": "FAIL", "kind": "test", "checks": [{"check": "verdict", "pass": False, "details": "v=1.35"}],
+             "message": "locked test F1 FAILED (the physics check failed). It checks: ..."}
+        self.assertNotIn("1.35", RL.foreman_message(t))
+
     def test_classify_failure_text(self):
         with self.assertRaises(RL.Stop):
             RL.raise_for("Claude AI usage limit reached|1764000000", "x")

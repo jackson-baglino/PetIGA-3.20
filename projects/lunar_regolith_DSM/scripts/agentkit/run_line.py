@@ -224,6 +224,19 @@ def signature(step_end):
     return f"{step_end['kind']}:{step_end.get('test_id', '')}:{','.join(checks) or step_end.get('error', '')[:60]}"
 
 
+def foreman_message(e):
+    """A step's grade as the foreman sees it. For a failed step, the FAILED checks come first and in full, then
+    the names of the checks that passed. (Run 2, steps S017-S018: the grade listed the passing checks first and was
+    cut at 600 characters, so the foreman never saw the failing one and repaired the wrong thing.) Locked tests
+    keep their own message, which states only the claim and the failure kind, never a number."""
+    failed = [c for c in e.get("checks") or [] if not c.get("pass")]
+    if e["verdict"] == "PASS" or not failed or e["kind"] in ("test", "demo"):
+        return e.get("message", "")[:900]
+    text = "FAILED: " + "; ".join(f"{c.get('check')}: {str(c.get('details', ''))[:500]}" for c in failed)
+    passed = [str(c.get("check")) for c in e.get("checks") or [] if c.get("pass")]
+    return (text + (" | passed: " + ", ".join(passed) if passed else ""))[:1800]
+
+
 def summary_for_foreman(state, goal, ledger):
     """The state the foreman sees: milestone, done conditions, the last five steps with their grader messages,
     budgets left and the allowed step kinds. Paper text never appears here, only counts and ids."""
@@ -231,7 +244,7 @@ def summary_for_foreman(state, goal, ledger):
     last = []
     for e in state["steps"][-5:]:
         last.append({"step_id": e["step_id"], "kind": e["kind"], "objective": e.get("objective"),
-                     "verdict": e["verdict"], "message": e.get("message", "")[:600],
+                     "verdict": e["verdict"], "message": foreman_message(e),
                      "outputs": sorted((e.get("outputs") or {}).keys())})
     passed = [{"step_id": e["step_id"], "kind": e["kind"], "objective": e.get("objective", "")[:160],
                "outputs": sorted((e.get("outputs") or {}).keys())} for e in state["steps"] if e["verdict"] == "PASS"]
