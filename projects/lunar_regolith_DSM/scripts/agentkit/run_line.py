@@ -654,6 +654,18 @@ def failure_kind(sdir):
         return f"setup crashed before any simulation: {why or 'no message'}"
     chk = r.get("check")
     if not chk or (isinstance(chk, dict) and chk.get("error")):
+        # Say why, without a physics number (run 2: the foreman read a solver divergence as a kinetics error):
+        # how far the simulation got, and the nonlinear solver's own reason from the run log.
+        m = re.search(r"stopped at t = ([0-9.eE+-]+) s before t_final = ([0-9.eE+-]+) s", str((chk or {}).get("error")))
+        reasons = []
+        for log in sorted(Path(sdir).glob("*/*.log")):
+            if not log.name.endswith("_setup.log"):
+                reasons += re.findall(r"DIVERGED_[A-Z_]+", log.read_text(errors="replace"))
+        if m:
+            pct = 100 * float(m.group(1)) / float(m.group(2))
+            why = (f"the nonlinear solver did not converge ({reasons[-1]}, {len(reasons)} failed solves)"
+                   if reasons else "no solver message")
+            return f"the simulation stopped at {pct:.0f} % of its simulated time: {why}"
         return "the simulation did not finish, or its check could not read it"
     return "the physics check failed"
 
