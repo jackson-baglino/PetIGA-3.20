@@ -131,6 +131,19 @@ def dims(e, units):
         return q
     if isinstance(e, sp.Pow) and e.exp.is_Number:
         return dims(e.base, units) ** float(e.exp)
+    if isinstance(e, sp.Pow):
+        # a symbolic exponent (a parameter such as D_exp): base and exponent must both be dimensionless
+        # (found in the first full run, 2026-11-23: D0*(1 + T/T_abs0)**D_exp)
+        qb, qe = dims(e.base, units), dims(e.exp, units)
+        if not qb.dimensionless or not qe.dimensionless:
+            raise Reject(f"a power with a symbolic exponent needs a dimensionless base and exponent: {str(e)[:80]}")
+        return UREG.Quantity(1, "dimensionless")
+    if isinstance(e, sp.Function) and not isinstance(e, AppliedUndef):
+        # exp, log, tanh, ...: every argument must be dimensionless, and so is the value
+        for a in e.args:
+            if not dims(a, units).dimensionless:
+                raise Reject(f"the argument of {type(e).__name__} must be dimensionless: {str(a)[:80]}")
+        return UREG.Quantity(1, "dimensionless")
     raise Reject(f"cannot take the units of {type(e).__name__}: {str(e)[:80]}")
 
 
