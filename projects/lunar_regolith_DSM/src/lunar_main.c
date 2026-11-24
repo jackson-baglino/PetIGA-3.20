@@ -1,4 +1,5 @@
 #include "NASA_main.h" // Need to change name later
+#include "assembly_generated.h"
 
 /* SNESSetFunctionDomainError() is logically collective, but Residual()
  * (assembly.c) flags it per quadrature point — i.e. only on the rank that
@@ -16,7 +17,7 @@
  * allreduce that makes the flag uniform across ranks; the wrapper runs
  * inside SNESComputeFunction, so its VecSetInf tagging then also fires
  * consistently on all ranks. */
-static PetscErrorCode SNESTSFormFunction_DomainErrSync(SNES snes, Vec X, Vec F, void *ctx)
+PetscErrorCode SNESTSFormFunction_DomainErrSync(SNES snes, Vec X, Vec F, void *ctx)
 {
     PetscErrorCode ierr;
     PetscBool derr_loc = PETSC_FALSE, derr_glob = PETSC_FALSE;
@@ -205,6 +206,7 @@ int main(int argc, char *argv[]) {
     PetscBool test_wall_measure = PETSC_FALSE;
     PetscBool test_wall_jacobian = PETSC_FALSE;
     PetscBool test_derived = PETSC_FALSE;
+    PetscBool test_generated = PETSC_FALSE;
     char      residual_model[32] = "A1";
 
     /* Define common variables (can be overridden by PETSc options) */
@@ -762,7 +764,8 @@ int main(int argc, char *argv[]) {
     ierr = PetscOptionsBool("-phi_open_bc", "Let ice pass through vapor-reservoir faces that are not regolith (0: dphi/dn = 0 there, as before 2026-10-07)", "", user.phi_open_bc, &user.phi_open_bc, NULL); CHKERRQ(ierr);
     ierr = PetscOptionsInt("-stall_limit", "Abort if ||U|| is bit-identical for this many consecutive steps (0 disables)", "", user.stall_limit, &user.stall_limit, NULL); CHKERRQ(ierr);
     ierr = PetscOptionsBool("-test_wall_measure", "DEBUG: assemble the wall term on a uniform phi=1/2 field, check its surface measure, and exit", "", test_wall_measure, &test_wall_measure, NULL); CHKERRQ(ierr);
-    ierr = PetscOptionsString("-residual_model", "Residual and Jacobian: A1 (default) or derived (assembly_derived.c, blind rederivation 2026-11-18)", "", residual_model, residual_model, sizeof(residual_model), NULL); CHKERRQ(ierr);
+    ierr = PetscOptionsString("-residual_model", "Residual and Jacobian: A1 (default), derived (assembly_derived.c, blind rederivation 2026-11-18) or generated (a model.json compiled by scripts/model_development/codegen/; see generated_driver.c)", "", residual_model, residual_model, sizeof(residual_model), NULL); CHKERRQ(ierr);
+    ierr = PetscOptionsBool("-test_generated", "DEBUG: with -residual_model generated, compare with Residual_A1 when the model asks for it, check the Jacobian by finite differences, and exit", "", test_generated, &test_generated, NULL); CHKERRQ(ierr);
     ierr = PetscOptionsBool("-derived_cp_mix", "derived model: heat capacity sum_k phi_k rho_k c_k (1) or rho(phi)*cp(phi) as A1 (0)", "", user.derived_cp_mix, &user.derived_cp_mix, NULL); CHKERRQ(ierr);
     ierr = PetscOptionsBool("-derived_frozen", "derived model: take T/rho_vs(T) in the coupling at temp0, as A1 does (1), or locally (0)", "", user.derived_frozen, &user.derived_frozen, NULL); CHKERRQ(ierr);
     ierr = PetscOptionsReal("-derived_M", "derived model: Allen-Cahn mobility M [m^3/(J s)] (default mob_sub/(2 gamma))", "", user.derived_M, &user.derived_M, NULL); CHKERRQ(ierr);
@@ -1157,11 +1160,36 @@ int main(int argc, char *argv[]) {
      * M = mob_sub/(2 gamma) every A1 coefficient is reproduced (studies/derived_model/README.md). */
     if (!strcmp(residual_model, "A1")) user.residual_model = 0;
     else if (!strcmp(residual_model, "derived")) user.residual_model = 1;
-    else SETERRQ(PETSC_COMM_WORLD, PETSC_ERR_ARG_WRONG, "-residual_model %s: expected A1 or derived", residual_model);
+    else if (!strcmp(residual_model, "generated")) user.residual_model = 2;
+    else SETERRQ(PETSC_COMM_WORLD, PETSC_ERR_ARG_WRONG, "-residual_model %s: expected A1, derived or generated", residual_model);
     if (user.derived_M < 0.0) user.derived_M = user.mob_sub / (2.0 * user.gamma_ia_bulk);
     /* CLI overrides for xi_T and xi_v. */
     ierr = PetscOptionsGetReal(NULL, NULL, "-xi_T", &user.xi_T, NULL); CHKERRQ(ierr);
     ierr = PetscOptionsGetReal(NULL, NULL, "-xi_v", &user.xi_v, NULL); CHKERRQ(ierr);
+
+    /* -residual_model generated: a model compiled from model.json, with its own number of fields, run by
+     * src/generated_driver.c on the same mesh, time and output settings. The 3-field set-up below is skipped. */
+    if (user.residual_model == 2) {
+        GenRunOpts gopt;
+        ierr = PetscMemzero(&gopt, sizeof(gopt)); CHKERRQ(ierr);
+        gopt.dim = dim; gopt.p = p; gopt.C = C; gopt.Nx = Nx; gopt.Ny = Ny; gopt.Nz = Nz;
+        gopt.periodic = user.periodic; gopt.Lx = Lx; gopt.Ly = Ly; gopt.Lz = Lz;
+        ierr = PetscStrncpy(gopt.geom_file, geom_file, sizeof(gopt.geom_file)); CHKERRQ(ierr);
+        ierr = PetscStrncpy(gopt.initial_cond, user.initial_cond, sizeof(gopt.initial_cond)); CHKERRQ(ierr);
+        gopt.delt_t = delt_t; gopt.t_final = t_final; gopt.t_start = t_start; gopt.dt_start = dt_start;
+        gopt.dtmin = dtmin; gopt.dtmax = dtmax; gopt.factor = factor;
+        gopt.adap = adap; gopt.NRmin = NRmin; gopt.NRmax = NRmax; gopt.max_rej = max_rej;
+        gopt.restarting = restarting; gopt.test = test_generated;
+        ierr = GenRun(&user, &gopt); CHKERRQ(ierr);
+        for (PetscInt d = 0; d < 3; d++) { ierr = PetscFree(user.cent[d]); CHKERRQ(ierr); }
+        ierr = PetscFree(user.radius);       CHKERRQ(ierr);
+        ierr = PetscFree(user.ice_grain_ax); CHKERRQ(ierr);
+        ierr = PetscFree(user.ice_grain_ay); CHKERRQ(ierr);
+        ierr = PetscFinalize(); CHKERRQ(ierr);
+        return 0;
+    }
+    if (test_generated)
+        SETERRQ(PETSC_COMM_WORLD, PETSC_ERR_ARG_INCOMP, "-test_generated needs -residual_model generated");
 
     /* Create IGA and set up problem */
     IGA iga;
