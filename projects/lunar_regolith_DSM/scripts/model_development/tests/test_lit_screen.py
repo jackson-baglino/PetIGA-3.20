@@ -103,3 +103,23 @@ class TestCoverageAndShortlist(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestMapAndGate(unittest.TestCase):
+    def test_gate_lists_what_needs_a_person(self):
+        import json
+        import tempfile
+        import lit_map as MAP
+        rows = [row()]
+        short = S.shortlist(rows, MANIFEST, n=5, floor=1)
+        table, valid, gate = MAP.build(MANIFEST, rows, short, {}, [])
+        self.assertEqual(gate["verdict"], "NEEDS_PERSON")
+        self.assertEqual(gate["missing_rows"], ["P002"])                 # the orphan
+        self.assertEqual(gate["shortlisted_but_not_read"], ["P001"])      # not read yet
+        reads = {"P001": ({"paper_id": "P001", "quote_ok": 4, "claims": 5}, {"claims": []})}
+        table, valid, gate = MAP.build(MANIFEST, rows, short, reads, ["P002"])
+        self.assertEqual(gate["verdict"], "PASS")
+        with tempfile.TemporaryDirectory() as d:
+            MAP.write(d, table, valid, reads, MANIFEST, ["P002"], gate)
+            self.assertEqual(json.loads((Path(d) / "gate.json").read_text())["verdict"], "PASS")
+            self.assertIn("embedded_boundary | 1 | 1", (Path(d) / "matrix.md").read_text())
