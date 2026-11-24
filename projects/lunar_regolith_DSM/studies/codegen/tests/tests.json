@@ -49,6 +49,30 @@
    ]
   },
   {
+   "id": "G04",
+   "claim": "A two-field test model unlike A1 and heat_psi (mixed form, grad psi, a coordinate, Min/Abs) runs through the same generic loop, and its Jacobian matches central finite differences in U, U_t and both.",
+   "runner": "solver",
+   "geometry": "layers_2D_L10x100um_N4x2000",
+   "experiment": "steady_T-20_100s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "check_two_field",
+    "-psi_file",
+    "studies/codegen/tests/data/parallel_w0.5.dat",
+    "-test_generated",
+    "1"
+   ],
+   "ranks": 1,
+   "wall_minutes": 10,
+   "check": "check_selftest.py",
+   "check_args": [
+    "--jacobian-tol",
+    "1e-7"
+   ]
+  },
+  {
    "id": "G03",
    "claim": "Regression: -test_derived 1 with the matched options still gives D1 = A1 to round-off and both Jacobians pass the finite-difference check (studies/derived_model/README.md).",
    "runner": "solver",

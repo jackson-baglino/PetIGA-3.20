@@ -1,0 +1,192 @@
+"""Tests of the model.json pipeline (run in venv_workflows: sympy, numpy).
+
+    venv_workflows/bin/python -m unittest discover -s scripts/model_development/codegen/tests -p 'test_codegen.py'
+"""
+import copy
+import importlib.util
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+import sympy as sp
+
+HERE = Path(__file__).resolve().parent
+CG = HERE.parent
+ROOT = CG.parents[2]
+sys.path.insert(0, str(CG))
+import codegen  # noqa: E402
+from exprparse import Reject, parse  # noqa: E402
+from schema_check import validate  # noqa: E402
+
+MODELS = CG / "models"
+SCHEMA = json.loads((CG / "model.schema.json").read_text())
+
+
+def load(name):
+    return json.loads((MODELS / f"{name}.json").read_text())
+
+
+class TestParser(unittest.TestCase):
+    def setUp(self):
+        self.s = {"phi": sp.Symbol("phi"), "k": sp.Symbol("k")}
+
+    def test_accepts_arithmetic_functions_and_exponents(self):
+        e = parse("Max(phi, 1e-6)*exp(-k*2.5e-3) + phi**2/3", self.s)
+        self.assertIn(sp.Symbol("phi"), e.free_symbols)
+
+    def test_rejects(self):
+        bad = {
+            "undeclared": "phi + q",
+            "underscore": "_phi + 1",
+            "dunder": "__import__",
+            "attribute": "phi.real",
+            "string or brackets": "phi[0]",
+            "quote": "'phi'",
+            "semicolon": "phi; k",
+            "equals": "phi = 1",
+            "lambda": "lambda",
+            "non-whitelisted function": "Integral(phi, k)",
+            "empty": "  ",
+            "too long": "phi+" * 2000 + "phi",
+        }
+        for why, text in bad.items():
+            with self.subTest(why), self.assertRaises(Reject):
+                parse(text, self.s)
+
+    def test_number_exponent_is_not_a_name(self):
+        parse("2.0e4*phi", self.s)          # 'e4' must not be read as an undeclared name
+
+
+class TestSchema(unittest.TestCase):
+    def test_models_validate(self):
+        for name in ("A1", "heat_psi"):
+            validate(load(name), SCHEMA)
+
+    def test_violations(self):
+        m = load("heat_psi")
+        cases = []
+        x = copy.deepcopy(m); del x["fields"]; cases.append(("missing fields", x))
+        x = copy.deepcopy(m); x["extra"] = 1; cases.append(("extra key", x))
+        x = copy.deepcopy(m); x["fields"][0]["name"] = "_T"; cases.append(("name pattern", x))
+        x = copy.deepcopy(m); x["params"][1] = {"name": "k_pore", "units": "W", "value": 1, "from": "eps"}
+        cases.append(("value and from", x))
+        x = copy.deepcopy(m); x["params"][0]["from"] = "not_a_member"; cases.append(("unknown AppCtx name", x))
+        x = copy.deepcopy(m); x["fields"][0]["test_range"] = [1]; cases.append(("short range", x))
+        x = copy.deepcopy(m); del x["to_contract"]["rho_v"]; cases.append(("contract incomplete", x))
+        for why, bad in cases:
+            with self.subTest(why), self.assertRaises(Reject):
+                validate(bad, SCHEMA)
+
+    def test_semantic_rejections(self):
+        m = load("heat_psi")
+        cases = []
+        x = copy.deepcopy(m); x["params"].append({"name": "T_t", "units": "K", "value": 1}); cases.append(x)
+        x = copy.deepcopy(m); x["aux"][0]["name"] = "chi"; cases.append(x)                  # no psi
+        x = copy.deepcopy(m); x["equations"]["T"]["F1"] = "k*T"; cases.append(x)           # vector F1 without _i
+        x = copy.deepcopy(m); x["from_contract"] = {}; cases.append(x)
+        x = copy.deepcopy(m); x["to_contract"]["T"] = "grad_T_x"; cases.append(x)          # no derivatives
+        x = copy.deepcopy(m); x["compare_with"] = "A1"; cases.append(x)                    # wrong fields
+        for bad in cases:
+            with self.assertRaises(Reject):
+                codegen.Model(bad)
+
+
+class TestGeneration(unittest.TestCase):
+    def test_deterministic_and_check_mode(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ("A1", "heat_psi"):
+                codegen.main([str(MODELS / f"{name}.json"), "--out", tmp])
+            first = {p.name: p.read_text() for p in Path(tmp).iterdir()}
+            for name in ("heat_psi", "A1"):
+                codegen.main([str(MODELS / f"{name}.json"), "--out", tmp])
+            second = {p.name: p.read_text() for p in Path(tmp).iterdir()}
+            self.assertEqual(first, second)
+            self.assertEqual(codegen.main([str(MODELS / "A1.json"), "--out", tmp, "--check"]), 0)
+            (Path(tmp) / "gen_A1.c").write_text(first["gen_A1.c"] + "\n")
+            self.assertEqual(codegen.main([str(MODELS / "A1.json"), "--out", tmp, "--check"]), 1)
+
+    def test_committed_files_are_current(self):
+        for name in ("A1", "heat_psi"):
+            self.assertEqual(codegen.main([str(MODELS / f"{name}.json"), "--out", str(ROOT / "src" / "generated"),
+                                           "--check"]), 0)
+
+    def test_header_holds_sha_and_model(self):
+        files, _ = codegen.build(MODELS / "heat_psi.json", "/nonexistent")
+        c = next(t for p, t in files.items() if p.name == "gen_heat_psi.c")
+        import hashlib
+        self.assertIn(hashlib.sha256((MODELS / "heat_psi.json").read_bytes()).hexdigest(), c)
+        self.assertIn('"k*grad_T_i"', c)
+
+    def test_jacobian_is_the_derivative(self):
+        M = codegen.Model(load("A1"))
+        terms = dict(codegen.jacobian_terms(M))
+        # dF0_phi/drho_v = alph_sub/rho_ice phi_c^2 phi_ac^2 * (-1)
+        self.assertEqual(sp.simplify(terms["J0u[2]"] - sp.diff(M.F0[0], M.u[2])), 0)
+        # dF1_T,x / d(grad T)_x = xi_T k(phi)
+        k = (1 * 3 + 0) * 3 + 1
+        self.assertEqual(sp.simplify(terms[f"J1g[{k * 3 + 0}]"] - sp.diff(M.F1[1][0], M.g[1][0])), 0)
+
+    def test_new_model_type(self):
+        """A two-field model unlike either committed one: psi gradient, coordinates, Min/Abs, list F1."""
+        m = {
+            "name": "toy2", "fields": [
+                {"name": "c", "units": "1", "test_range": [0.1, 0.9]},
+                {"name": "w", "units": "J/m^3", "test_range": [-1, 1]}],
+            "aux": [{"name": "psi", "units": "1", "default": 1}],
+            "params": [{"name": "D", "units": "m^2/s", "value": 1e-9}, {"name": "eps", "units": "m", "from": "eps"}],
+            "functions": [{"name": "mob", "expr": "D*Min(Abs(c), 1)*psi"}],
+            "equations": {
+                "c": {"F0": "psi*c_t", "F1": ["mob*grad_w_x + c*grad_psi_x", "mob*grad_w_y", "0"]},
+                "w": {"F0": "w - c**3 + c + x*0", "F1x": "-eps**2*grad_c_x", "F1y": "-eps**2*grad_c_y"}},
+            "to_contract": {"ice_fraction": "psi*c", "gas_fraction": "psi*(1 - c)", "T": "0", "rho_v": "0"},
+            "from_contract": {"c": "ice_fraction/psi", "w": "0"}}
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "toy2.json"
+            p.write_text(json.dumps(m))
+            self.assertEqual(codegen.main([str(p), "--out", tmp]), 0)
+            c = (Path(tmp) / "gen_toy2.c").read_text()
+            self.assertIn("const GenModel gen_model_toy2", c)
+            self.assertIn("gaux[0]", c)                          # grad psi reached the kernel
+            mod = _load_py(Path(tmp) / "gen_toy2_contract.py")
+            psi = np.array([0.5, 1.0])
+            u = mod.from_contract({"ice_fraction": np.array([0.2, 0.3]), "gas_fraction": 0, "T": 0, "rho_v": 0},
+                                  {"psi": psi}, {"eps": 1e-6})
+            np.testing.assert_allclose(u["c"], [0.4, 0.3])
+
+
+def _load_py(path):
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+class TestContractRoundTrip(unittest.TestCase):
+    def test_A1(self):
+        mod = _load_py(ROOT / "src" / "generated" / "gen_A1_contract.py")
+        rng = np.random.default_rng(1)
+        u = {"phi": rng.uniform(0, 1, 50), "T": rng.uniform(-30, -10, 50), "rho_v": rng.uniform(1e-4, 1e-3, 50)}
+        par = {k: 1.0 for k, v in mod.PARAM_DEFAULT.items() if v is None}
+        c = mod.to_contract(u, None, par)
+        np.testing.assert_allclose(c["ice_fraction"] + c["gas_fraction"], 1.0)
+        back = mod.from_contract(c, None, par)
+        for f in mod.FIELDS:
+            np.testing.assert_allclose(back[f], u[f], rtol=1e-15)
+
+    def test_heat_psi(self):
+        mod = _load_py(ROOT / "src" / "generated" / "gen_heat_psi_contract.py")
+        psi = np.linspace(0, 1, 11)
+        c = {"ice_fraction": 0.0, "gas_fraction": psi, "T": np.linspace(-21, -19, 11), "rho_v": 0.0}
+        u = mod.from_contract(c, {"psi": psi}, {"temp0": -20})
+        c2 = mod.to_contract(u, {"psi": psi}, {"temp0": -20})
+        for q in ("gas_fraction", "T"):
+            np.testing.assert_allclose(c2[q], c[q])
+        with self.assertRaises(ValueError):          # a solver-side param must be given
+            mod.to_contract(u, {"psi": psi}, {})
+
+
+if __name__ == "__main__":
+    unittest.main()
