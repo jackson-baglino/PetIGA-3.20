@@ -196,7 +196,7 @@ QUESTION_GATED_MILESTONES = ("choice", "derivation", "model")
 def open_questions(state):
     """Questions from agent answers that nobody has closed yet. Added after the first full run, whose
     mathematician asked exactly the question that would have found its factor-of-2 error, and nobody read it."""
-    return [q for q in state["questions"].values() if q["status"] == "open"]
+    return [q for q in (state.get("questions") or {}).values() if q["status"] == "open"]
 
 
 def normalize_questions(raw):
