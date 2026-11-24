@@ -1,0 +1,714 @@
+#!/usr/bin/env python3
+"""The line runner: one unattended full run of the model line (plan of 2026-11-23).
+
+The runner owns the loop. On each pass it
+ 1. summarizes its ledger into the run's state;
+ 2. asks the foreman agent (no tools) for the next step;
+ 3. checks that decision against fixed rules (allowed kind for the milestone, inputs exist, budgets);
+ 4. runs the step: a script (search, fetch, read, codegen, test) or the mathematician through the launcher;
+ 5. grades the step with scripts and appends everything to the ledger;
+ 6. applies the stop rules, and loops.
+
+    venv_workflows/bin/python scripts/agentkit/run_line.py start  --goal <goal.json> [--dev] [--fake <scenario.json>]
+    venv_workflows/bin/python scripts/agentkit/run_line.py resume --run <run folder>
+    venv_workflows/bin/python scripts/agentkit/run_line.py status --run <run folder>
+    venv_workflows/bin/python scripts/agentkit/run_line.py report --run <run folder>
+
+The ledger (ledger.jsonl) is the record: one JSON line per event, each with the hash of the line before it, so an
+edit shows. The runner is its only writer; agents work in their own folders and cannot reach it. Everything else
+(status, REPORT.md, the resume point) is computed from it.
+
+Stops (each writes REPORT.md and exits; nothing waits for a person mid-run):
+  success      every locked acceptance test passed and the demonstration ran;
+  repeat       the same check failed twice in a row on the same objective;
+  attempts     three attempts at one objective failed;
+  milestone    a milestone used up its step budget;
+  budget       the total wall time or agent-call budget is spent;
+  stuck        the foreman said it is stuck;
+  usage_limit  the account's usage limit was reached (resume later: `run_line.py resume --run <folder>`);
+  version      the Claude Code version changed during the run.
+Retries: an overloaded API or a network error is retried after 60 s and again after 300 s; an answer that is not
+valid against its schema is retried once; nothing that a grader or test failed is ever resent unchanged.
+"""
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+KIT = Path(__file__).resolve().parent
+ROOT = KIT.parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(KIT))
+import agentlib  # noqa: E402
+
+PY = ROOT / "venv_workflows" / "bin" / "python"
+CLAUDE_BIN = shutil.which("claude") or "claude"
+LIMIT_RE = re.compile(r"(usage limit|hit your .*limit|5-hour limit|weekly limit|limit reached|resets? at)", re.I)
+TRANSIENT_RE = re.compile(r"(overloaded|API Error: 5\d\d|\b529\b|ECONNRESET|ETIMEDOUT|ENOTFOUND|socket hang up|"
+                          r"fetch failed|network error|Connection error)", re.I)
+SCHEMA_RE = re.compile(r"(fails? (its )?schema|no structured answer|not valid against)", re.I)
+RETRY_WAITS = (60, 300)
+FOREMAN_TIMEOUT_S = 600
+
+
+class Stop(Exception):
+    def __init__(self, kind, why):
+        super().__init__(f"{kind}: {why}")
+        self.kind, self.why = kind, why
+
+
+# ----------------------------------------------------------------------------------------------- the ledger
+class Ledger:
+    """Append-only, hash-chained JSON lines. Only the runner writes it."""
+
+    def __init__(self, path):
+        self.path = Path(path)
+        self.events = []
+        if self.path.exists():
+            for line in self.path.read_text().splitlines():
+                if line.strip():
+                    self.events.append(json.loads(line))
+
+    @staticmethod
+    def digest(event):
+        body = {k: v for k, v in event.items() if k != "hash"}
+        return hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
+
+    def add(self, event_name, **fields):
+        prev = self.events[-1]["hash"] if self.events else "0" * 64
+        e = {"seq": len(self.events) + 1, "time": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "event": event_name,
+             **fields, "prev": prev}
+        e["hash"] = self.digest(e)
+        with self.path.open("a") as f:
+            f.write(json.dumps(e) + "\n")
+        self.events.append(e)
+        return e
+
+    def verify(self):
+        """[] when the chain holds; else where it breaks."""
+        prev, bad = "0" * 64, []
+        for e in self.events:
+            if e.get("prev") != prev or self.digest(e) != e.get("hash"):
+                bad.append(f"event {e.get('seq')}: chain broken")
+            prev = e.get("hash")
+        return bad
+
+    def of(self, kind):
+        return [e for e in self.events if e["event"] == kind]
+
+
+# ------------------------------------------------------------------------------------------------ the state
+def state_of(ledger, goal):
+    """Everything the loop and the foreman need, computed from the ledger alone (so resume needs nothing else)."""
+    ms = goal["milestones"]
+    st = {"milestone": 0, "steps_in_milestone": {m["id"]: 0 for m in ms}, "agent_calls": 0, "steps": [],
+          "attempts": {}, "last_fail": {}, "outputs": {}, "tests": {}, "started": None, "seconds": 0.0}
+    for e in ledger.events:
+        if e["event"] == "run_start":
+            st["started"] = e.get("epoch")
+        elif e["event"] == "advance":
+            st["milestone"] = e["to"]
+        elif e["event"] == "step_end":
+            st["steps"].append(e)
+            st["steps_in_milestone"][e["milestone_id"]] = st["steps_in_milestone"].get(e["milestone_id"], 0) + 1
+            st["agent_calls"] += e.get("agent_calls", 0)
+            obj = e.get("objective_key")
+            if e["verdict"] == "PASS":
+                st["outputs"][e["step_id"]] = e.get("outputs", {})
+                st["attempts"].pop(obj, None)
+                st["last_fail"].pop(obj, None)
+                if e["kind"] == "test":
+                    st["tests"][e["test_id"]] = "PASS"
+            else:
+                st["attempts"][obj] = st["attempts"].get(obj, 0) + 1
+                if e["kind"] == "test":
+                    st["tests"][e["test_id"]] = "FAIL"
+        elif e["event"] == "foreman":
+            st["agent_calls"] += 1
+        elif e["event"] == "tests_reset":
+            st["tests"] = {}
+    if st["started"]:
+        st["seconds"] = time.time() - st["started"]
+    return st
+
+
+def signature(step_end):
+    """What 'the same failure' means: the same grader or test and the same failed check names, numbers ignored."""
+    checks = sorted(c.get("check", "?") for c in step_end.get("checks", []) if not c.get("pass"))
+    return f"{step_end['kind']}:{step_end.get('test_id', '')}:{','.join(checks) or step_end.get('error', '')[:60]}"
+
+
+def summary_for_foreman(state, goal, ledger):
+    """The state the foreman sees: milestone, done conditions, the last five steps with their grader messages,
+    budgets left and the allowed step kinds. Paper text never appears here, only counts and ids."""
+    ms = goal["milestones"][state["milestone"]]
+    last = []
+    for e in state["steps"][-5:]:
+        last.append({"step_id": e["step_id"], "kind": e["kind"], "objective": e.get("objective"),
+                     "verdict": e["verdict"], "message": e.get("message", "")[:600],
+                     "outputs": sorted((e.get("outputs") or {}).keys())})
+    passed = [{"step_id": e["step_id"], "kind": e["kind"], "objective": e.get("objective", "")[:160],
+               "outputs": sorted((e.get("outputs") or {}).keys())} for e in state["steps"] if e["verdict"] == "PASS"]
+    left = {"hours": round(goal["budget"]["hours"] - state["seconds"] / 3600, 2),
+            "agent_calls": goal["budget"]["agent_calls"] - state["agent_calls"],
+            "steps_in_this_milestone": ms["budget"] - state["steps_in_milestone"][ms["id"]]}
+    return {"milestone": {"index": state["milestone"] + 1, "id": ms["id"], "name": ms["name"],
+                          "done_when": ms["done_when"], "allowed_kinds": ms["kinds"],
+                          "done_now": milestone_done(state, goal, state["milestone"])},
+            "milestones": [f"{i + 1}. {m['name']}" for i, m in enumerate(goal["milestones"])],
+            "acceptance_tests": {t: state["tests"].get(t, "not run") for t in goal["tests"]["ids"]},
+            "budget_left": left, "last_steps": last, "passed_steps": passed[-40:],
+            "step_kinds": goal["step_kinds"]}
+
+
+def last_pass_seq(state, kind):
+    seqs = [e["seq"] for e in state["steps"] if e["kind"] == kind and e["verdict"] == "PASS"]
+    return max(seqs) if seqs else 0
+
+
+def code_stale(state):
+    """True when the latest passing model is newer than the latest passing code generation."""
+    return last_pass_seq(state, "model") > last_pass_seq(state, "codegen")
+
+
+def milestone_done(state, goal, idx):
+    """The runner's own test of a milestone's done condition (the foreman's 'advance' is checked against it)."""
+    m = goal["milestones"][idx]
+    rule = m["done_rule"]
+    passed = [e for e in state["steps"] if e["verdict"] == "PASS"]
+    if rule["type"] == "count":
+        n = sum(1 for e in passed if e["kind"] == rule["kind"] and e.get("counts", {}).get(rule.get("field", "ok"), 1)
+                >= rule.get("min_each", 1))
+        return n >= rule["min"]
+    if rule["type"] == "pass_kind":
+        done = any(e["kind"] == rule["kind"] for e in passed)
+        return done and not (rule["kind"] == "codegen" and code_stale(state))
+    if rule["type"] == "tests":
+        return all(state["tests"].get(t) == "PASS" for t in goal["tests"]["ids"])
+    if rule["type"] == "foreman":                       # e.g. derivation: the foreman judges completeness,
+        return any(e["kind"] == rule["kind"] for e in passed)    # given at least one passing step of the kind
+    raise ValueError(f"unknown done rule {rule}")
+
+
+# ------------------------------------------------------------------------------------------------ the foreman
+def foreman_schema(goal):
+    kinds = sorted({k for m in goal["milestones"] for k in m["kinds"]})
+    return {"type": "object", "additionalProperties": False, "required": ["action", "reason"],
+            "properties": {
+                "action": {"enum": ["dispatch", "advance", "stuck"]},
+                "reason": {"type": "string", "maxLength": 900},
+                "question": {"type": "string"},
+                "step": {"type": "object", "additionalProperties": False, "required": ["kind", "objective"],
+                         "properties": {
+                             "kind": {"enum": kinds},
+                             "objective": {"type": "string", "maxLength": 1500},
+                             "inputs": {"type": "array", "items": {"type": "string"}},
+                             "queries": {"type": "array", "items": {"type": "string"}},
+                             "picks": {"type": "array", "items": {"type": "string"}},
+                             "paper_id": {"type": "string"},
+                             "questions": {"type": "array", "items": {"type": "string"}},
+                             "test_id": {"type": "string"}}}}}
+
+
+def call_foreman(rdir, goal, state, ledger, fake=None):
+    """One decision, from a tool-less headless session in an empty folder. Returns (decision, info)."""
+    n = len(ledger.of("foreman")) + 1
+    prompt = ("# The goal brief\n\n" + (ROOT / goal["brief"]).read_text() + "\n\n# The run's state (JSON, written by "
+              "the runner from its ledger)\n\n```json\n" + json.dumps(summary_for_foreman(state, goal, ledger), indent=1)
+              + "\n```\n\nReturn your one decision in the required JSON form.")
+    (rdir / "foreman").mkdir(exist_ok=True)
+    (rdir / "foreman" / f"{n:03d}_prompt.md").write_text(prompt)
+    if fake is not None:
+        d = fake["foreman"][min(n - 1, len(fake["foreman"]) - 1)]
+        return d, {"seconds": 0.0, "fake": True, "models": ["fake"], "usage": {}}
+    agent = agentlib.load_agent(ROOT / goal["foreman"])
+    if agent["tools"]:
+        raise Stop("config", f"the foreman must have no tools, has {agent['tools']}")
+    schema = foreman_schema(goal)
+    cmd = agentlib.command(agent, prompt, schema)
+    cmd[0] = CLAUDE_BIN
+    env = dict(agentlib.worker_env(), DISABLE_AUTOUPDATER="1")
+    for k in [k for k in env if k.startswith("ANTHROPIC_API")]:
+        env.pop(k)
+    with tempfile.TemporaryDirectory(prefix="foreman_") as cwd:
+        t0 = time.time()
+        try:
+            p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=FOREMAN_TIMEOUT_S, env=env,
+                               stdin=subprocess.DEVNULL)
+            out, err = p.stdout, p.stderr
+        except subprocess.TimeoutExpired as e:
+            out, err = (e.stdout.decode() if isinstance(e.stdout, bytes) else e.stdout or ""), "timeout"
+    (rdir / "foreman" / f"{n:03d}_transcript.jsonl").write_text(out)
+    events = [json.loads(s) for s in out.splitlines() if s.strip().startswith("{")]
+    result = next((e for e in reversed(events) if e.get("type") == "result"), {})
+    uses = [c for e in events if e.get("type") == "assistant"
+            for c in ((e.get("message") or {}).get("content") or []) if isinstance(c, dict)
+            and c.get("type") == "tool_use" and c.get("name") != "StructuredOutput"]
+    models = sorted((result.get("modelUsage") or {}).keys())
+    info = {"seconds": round(time.time() - t0, 1), "models": models, "usage": result.get("usage"),
+            "transcript": agentlib.rel(rdir / "foreman" / f"{n:03d}_transcript.jsonl")}
+    text = f"{result.get('result', '')} {err}"
+    if result.get("is_error") or not result:
+        raise_for(text, "foreman call failed")
+    if uses:
+        raise Stop("barrier", f"the foreman used tools it does not have: {[u.get('name') for u in uses]}")
+    if any(m != agent["model"] for m in models):
+        raise Stop("model", f"foreman answered by {models}, pinned {agent['model']}")
+    d = result.get("structured_output")
+    if not isinstance(d, dict):
+        raise Retryable("schema", "the foreman gave no structured decision")
+    return d, info
+
+
+class Retryable(Exception):
+    def __init__(self, kind, why):
+        super().__init__(f"{kind}: {why}")
+        self.kind, self.why = kind, why
+
+
+def raise_for(text, what):
+    """Turn a failed call's text into the right exception: usage limit (stop), transient (retry), else retry once."""
+    if LIMIT_RE.search(text or ""):
+        raise Stop("usage_limit", f"{what}: {text.strip()[:300]}")
+    if TRANSIENT_RE.search(text or ""):
+        raise Retryable("transient", f"{what}: {text.strip()[:300]}")
+    raise Retryable("schema", f"{what}: {text.strip()[:300]}")
+
+
+def with_retries(fn, ledger, label):
+    """Run fn(); transient errors wait 60 s then 300 s; a schema error is retried once; a usage limit stops."""
+    schema_tries, transient = 0, 0
+    while True:
+        try:
+            return fn()
+        except Retryable as e:  # noqa: B904 - the Stop below replaces it on purpose
+            if e.kind == "transient" and transient < len(RETRY_WAITS):
+                ledger.add("retry", what=label, reason=e.why, wait_s=RETRY_WAITS[transient])
+                time.sleep(RETRY_WAITS[transient])
+                transient += 1
+                continue
+            if e.kind == "schema" and schema_tries < 1:
+                ledger.add("retry", what=label, reason=e.why, wait_s=0)
+                schema_tries += 1
+                continue
+            raise Stop("error", f"{label}: {e.why} (retries used)") from None
+
+
+# ------------------------------------------------------------------------------------------------ validation
+def validate_decision(d, goal, state):
+    """[] when the runner accepts the foreman's decision; else the reasons (the foreman sees them next call)."""
+    errs = agentlib.validate(d, foreman_schema(goal))
+    if errs:
+        return errs
+    m = goal["milestones"][state["milestone"]]
+    if d["action"] == "advance":
+        return [] if milestone_done(state, goal, state["milestone"]) else \
+            [f"advance refused: the done condition of milestone {m['id']} is not met ({m['done_when']})"]
+    if d["action"] == "stuck":
+        return [] if d.get("question") else ["stuck needs a question"]
+    s = d.get("step") or {}
+    if s.get("kind") not in m["kinds"]:
+        return [f"kind {s.get('kind')!r} is not allowed in milestone {m['id']} (allowed: {m['kinds']})"]
+    missing = [i for i in s.get("inputs", []) if i not in state["outputs"]]
+    if missing:
+        return [f"inputs {missing} are not passing steps"]
+    spec = goal["step_kinds"][s["kind"]]
+    need = [f for f in spec.get("needs", []) if not s.get(f)]
+    if need:
+        return [f"kind {s['kind']} needs {need}"]
+    if s.get("test_id") and s["test_id"] not in goal["tests"]["ids"] + [goal["tests"].get("demo")]:
+        return [f"test {s['test_id']!r} is not in the locked list"]
+    return []
+
+
+# ------------------------------------------------------------------------------------------------- executors
+def fill_argv(argv, mapping):
+    out = []
+    for a in argv:
+        if a == "{queries}":
+            for q in mapping["queries"]:
+                out += ["--query", q]
+            continue
+        for k, v in mapping.items():
+            if isinstance(v, str):
+                a = a.replace("{" + k + "}", v)
+        out.append(a)
+    return out
+
+
+def run_script(argv, cwd, log, timeout):
+    t0 = time.time()
+    try:
+        p = subprocess.run(argv, cwd=cwd, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
+        code, out, err = p.returncode, p.stdout, p.stderr
+    except subprocess.TimeoutExpired:
+        code, out, err = None, "", f"timeout after {timeout} s"
+    Path(log).write_text(f"$ {' '.join(argv)}\n--- stdout\n{out}\n--- stderr\n{err}\n")
+    return code, out, err, round(time.time() - t0, 1)
+
+
+def execute(step, sid, sdir, goal, state, rdir, fake=None):
+    """Run one step. Returns a dict: verdict, message, outputs {name: path}, checks, counts, agent_calls."""
+    kind = step["kind"]
+    spec = goal["step_kinds"][kind]
+    sdir.mkdir(parents=True, exist_ok=True)
+    if fake is not None:
+        r = dict(fake["steps"].get(sid) or fake["steps"].get(kind) or {"verdict": "PASS"})
+        if r.get("raise") == "usage_limit":
+            raise Stop("usage_limit", "fake usage limit")
+        out = sdir / f"{kind}.json"
+        out.write_text(json.dumps({"fake": True}) + "\n")
+        return {"verdict": r.get("verdict", "PASS"), "message": r.get("message", ""), "checks": r.get("checks", []),
+                "outputs": {spec.get("output", kind): str(out)}, "counts": r.get("counts", {}),
+                "agent_calls": 1 if spec["by"] == "agent" else 0}
+    inputs = {}
+    for i in step.get("inputs", []):
+        for path in state["outputs"][i].values():
+            inputs[f"{i}_{Path(path).name}"] = path
+    if spec["by"] == "script":
+        mapping = {"sdir": str(sdir), "rdir": str(rdir), "root": str(ROOT), "py": str(PY),
+                   "queries": step.get("queries", []), "picks": ",".join(step.get("picks", [])),
+                   "paper_id": step.get("paper_id", ""), "test_id": step.get("test_id", ""),
+                   "inputs": json.dumps(inputs), "objective": step["objective"]}
+        if kind == "read":
+            (sdir / "questions.json").write_text(json.dumps({"questions": step.get("questions", [])}) + "\n")
+        for k, v in list(inputs.items()):
+            if k.endswith(spec.get("input_file", "\0")):
+                mapping["input_file"] = v
+        argv = fill_argv(spec["argv"], mapping)
+        code, out, err, secs = run_script(argv, ROOT, sdir / "script.log", spec.get("timeout_s", 3600))
+        text = f"{out}\n{err}"
+        if code is None:
+            return {"verdict": "FAIL", "message": err, "checks": [{"check": "timeout", "pass": False}],
+                    "outputs": {}, "counts": {}, "agent_calls": 0}
+        outputs = {n: str(sdir / f) for n, f in spec.get("outputs", {}).items() if (sdir / f).exists()}
+        grade = grade_script_step(kind, spec, code, text, outputs, sdir)
+        return {**grade, "outputs": outputs if grade["verdict"] == "PASS" else outputs, "agent_calls":
+                spec.get("agent_calls_per_step", 0), "seconds": secs}
+    # an agent step: the mathematician through the launcher, with a work order filled from the template
+    import launch
+    tpl = json.loads((ROOT / spec["template_task"]).read_text())
+    task = {**tpl, "task_id": f"{rdir.name}_{sid}_{kind}",
+            "statement": tpl["statement"].replace("{objective}", step["objective"])}
+    files = {"goal.md": str(ROOT / goal["brief"])}
+    if goal.get("parameters"):
+        files["parameters.json"] = str(ROOT / goal["parameters"])
+    files.update(inputs)
+    st = {"template": spec["template"], "task": task, "inputs": files, "required": spec.get("required", []),
+          "grader_args": [str(rdir)]}
+
+    def call():
+        verdict, run_dir = launch.run_agent(goal["mathematician"], task["task_id"], runs_root=sdir, step=st,
+                                            dev=goal.get("_dev", False))
+        man = json.loads((run_dir / "manifest.json").read_text())
+        if verdict == "ERROR":
+            raise_for(" ".join(man.get("problems", [])) + " " +
+                      ((run_dir / "stderr.txt").read_text() if (run_dir / "stderr.txt").exists() else ""),
+                      f"mathematician step {sid}")
+        return verdict, run_dir, man
+    try:
+        verdict, run_dir, man = call()
+    except launch.LaunchError as e:
+        raise Stop("config", f"launcher refused step {sid}: {e}") from None
+    grade = json.loads((run_dir / "grade.json").read_text()) if (run_dir / "grade.json").exists() else {}
+    outputs = {}
+    if verdict == "PASS":
+        outputs["answer.json"] = str(run_dir / "answer.json")
+        for f in spec.get("required", []):
+            if (run_dir / "workspace" / f).exists():
+                outputs[Path(f).name] = str(run_dir / "workspace" / f)
+    checks = grade.get("checks") or [{"check": "grade", "pass": bool(grade.get("pass")),
+                                      "details": str(grade.get("details", ""))[:400]}]
+    msg = "; ".join(f"{c.get('check')}: {'pass' if c.get('pass') else 'FAIL'} {str(c.get('details', ''))[:200]}"
+                    for c in checks)
+    return {"verdict": "PASS" if verdict == "PASS" else "FAIL", "message": msg if verdict != "ABSTAIN" else
+            "the mathematician returned blocked: " + "; ".join(json.loads((run_dir / "answer.json").read_text())
+                                                              .get("questions", [])),
+            "checks": checks, "outputs": outputs, "counts": {}, "agent_calls": 1,
+            "run": agentlib.rel(run_dir)}
+
+
+def grade_script_step(kind, spec, code, text, outputs, sdir):
+    """A script step passes when the script exits 0, writes its outputs, and its own JSON summary says so."""
+    checks = [{"check": "exit", "pass": code == 0, "details": f"exit {code}"}]
+    missing = [n for n in spec.get("outputs", {}) if n not in outputs]
+    checks.append({"check": "outputs", "pass": not missing, "details": f"missing {missing}" if missing else "ok"})
+    counts = {}
+    sumf = spec.get("summary")
+    if sumf and (sdir / sumf).exists():
+        try:
+            summ = json.loads((sdir / sumf).read_text())
+            for name, (field, minimum) in spec.get("min_counts", {}).items():
+                v = summ.get(field, 0)
+                counts[name] = v
+                checks.append({"check": name, "pass": v >= minimum, "details": f"{field} = {v}, need >= {minimum}"})
+            if "pass_field" in spec:
+                ok = bool(summ.get(spec["pass_field"]))
+                checks.append({"check": "verdict", "pass": ok, "details": str(summ.get("details", ""))[:400]})
+        except (OSError, ValueError) as e:
+            checks.append({"check": "summary", "pass": False, "details": f"unreadable: {e}"})
+    ok = all(c["pass"] for c in checks)
+    tail = " ".join(text.strip().splitlines()[-3:])[:400]
+    msg = "; ".join(f"{c['check']}: {'pass' if c['pass'] else 'FAIL'} ({c['details']})" for c in checks)
+    return {"verdict": "PASS" if ok else "FAIL", "message": msg + ("" if ok else f"; last output: {tail}"),
+            "checks": checks, "counts": counts}
+
+
+# ---------------------------------------------------------------------------------------------- the loop
+def objective_key(step):
+    return f"{step['kind']}:{step.get('test_id') or step.get('paper_id') or step['objective'][:80]}"
+
+
+def check_stops(state, goal, ledger, version, fake):
+    if state["seconds"] > goal["budget"]["hours"] * 3600:
+        raise Stop("budget", f"wall time {state['seconds'] / 3600:.1f} h of {goal['budget']['hours']} h")
+    if state["agent_calls"] >= goal["budget"]["agent_calls"]:
+        raise Stop("budget", f"{state['agent_calls']} agent calls of {goal['budget']['agent_calls']}")
+    m = goal["milestones"][state["milestone"]]
+    if state["steps_in_milestone"][m["id"]] >= m["budget"]:
+        raise Stop("milestone", f"milestone {m['id']} used its {m['budget']} steps")
+    if not fake:
+        now = claude_version()
+        if now != version:
+            raise Stop("version", f"Claude Code changed from {version} to {now} during the run")
+
+
+def claude_version():
+    return subprocess.run([CLAUDE_BIN, "--version"], capture_output=True, text=True,
+                          stdin=subprocess.DEVNULL).stdout.strip()
+
+
+def after_step(state, goal, end):
+    """Stop rules that look at the step just finished."""
+    if end["verdict"] == "PASS":
+        return
+    key = end["objective_key"]
+    same = [e for e in state["steps"] if e.get("objective_key") == key][-2:]
+    if len(same) == 2 and all(e["verdict"] != "PASS" for e in same) and signature(same[0]) == signature(same[1]):
+        raise Stop("repeat", f"the same check failed twice in a row on {key}: {signature(same[1])}")
+    if state["attempts"].get(key, 0) >= goal["max_attempts"]:
+        raise Stop("attempts", f"{goal['max_attempts']} attempts at {key} failed")
+
+
+def latest_pass(state, kind):
+    ids = [e["step_id"] for e in state["steps"] if e["kind"] == kind and e["verdict"] == "PASS"]
+    return ids[-1] if ids else None
+
+
+def auto_steps(state, goal):
+    """Steps the runner takes without asking: after a passing model, regenerate the code; after passing code,
+    run every locked test not yet passed, then the demonstration."""
+    m = goal["milestones"][state["milestone"]]
+    if m.get("auto") in ("code", "tests", "demo") and code_stale(state):
+        return {"kind": "codegen", "objective": "regenerate and build the code from the latest model",
+                "inputs": [latest_pass(state, "model")]}
+    if m.get("auto") == "tests":
+        for t in goal["tests"]["ids"]:
+            if state["tests"].get(t) is None:
+                return {"kind": "test", "objective": f"run locked acceptance test {t}", "test_id": t, "inputs": []}
+    if m.get("auto") == "demo" and not any(e["kind"] == "demo" and e["verdict"] == "PASS" for e in state["steps"]):
+        return {"kind": "demo", "objective": "run the demonstration case", "test_id": goal["tests"]["demo"],
+                "inputs": []}
+    return None
+
+
+def loop(rdir, goal, ledger, fake=None):
+    version = None if fake else claude_version()
+    if not ledger.of("run_start"):
+        ledger.add("run_start", epoch=time.time(), goal=goal["_goal_file"], goal_sha256=goal["_goal_sha"],
+                   brief_sha256=agentlib.sha256(ROOT / goal["brief"]), git_commit=git_head(),
+                   claude_code=version, fake=bool(fake), dev=goal.get("_dev", False))
+    else:
+        ledger.add("resume", claude_code=version)
+    rejections = 0
+    while True:
+        state = state_of(ledger, goal)
+        if state["milestone"] >= len(goal["milestones"]):
+            raise Stop("success", "every milestone is done")
+        m = goal["milestones"][state["milestone"]]
+        if m.get("auto") and milestone_done(state, goal, state["milestone"]):
+            ledger.add("advance", to=state["milestone"] + 1, by="runner", note=f"{m['id']} done")
+            continue
+        check_stops(state, goal, ledger, version, fake)
+        step = auto_steps(state, goal)
+        if step is None:
+            d, info = with_retries(lambda st=state: call_foreman(rdir, goal, st, ledger, fake), ledger, "foreman")
+            ledger.add("foreman", decision=d, **info)
+            errs = validate_decision(d, goal, state)
+            if errs:
+                rejections += 1
+                ledger.add("rejected", decision=d, reasons=errs)
+                if rejections >= goal.get("max_rejections", 4):
+                    raise Stop("stuck", f"{rejections} foreman decisions in a row were rejected: {errs}")
+                continue
+            rejections = 0
+            if d["action"] == "stuck":
+                raise Stop("stuck", d["question"])
+            if d["action"] == "advance":
+                ledger.add("advance", to=state["milestone"] + 1, by="foreman", reason=d["reason"])
+                continue
+            step = d["step"]
+            step.setdefault("inputs", [])
+        sid = f"S{len(ledger.of('step_end')) + 1:03d}"
+        sdir = rdir / "steps" / f"{sid}_{step['kind']}"
+        ledger.add("step_start", step_id=sid, milestone_id=m["id"], step=step)
+        try:
+            r = execute(step, sid, sdir, goal, state, rdir, fake)
+        except Retryable as e:
+            r = {"verdict": "FAIL", "message": e.why, "checks": [{"check": e.kind, "pass": False}], "outputs": {},
+                 "counts": {}, "agent_calls": 1, "error": e.why}
+        end = ledger.add("step_end", step_id=sid, milestone_id=m["id"], kind=step["kind"],
+                         objective=step["objective"], objective_key=objective_key(step),
+                         test_id=step.get("test_id", ""), **r)
+        state = state_of(ledger, goal)
+        after_step(state, goal, end)
+        if step["kind"] in ("model",) and r["verdict"] == "PASS":
+            # a new model makes every earlier test result stale
+            ledger.add("tests_reset", reason=f"new model from {sid}")
+
+
+def git_head():
+    return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+
+
+# ----------------------------------------------------------------------------------------- report, status
+def report(rdir, goal, ledger, stop=None):
+    st = state_of(ledger, goal)
+    lines = [f"# Run report: {rdir.name}", "",
+             "Generated by `scripts/agentkit/run_line.py` from `ledger.jsonl`; edits here are not records.", ""]
+    stops = ledger.of("stop")
+    s = stop or (stops[-1] if stops else None)
+    if s:
+        lines += [f"**Stopped: {s['kind']}.** {s['why']}", ""]
+    chain = ledger.verify()
+    lines += [f"Ledger: {len(ledger.events)} events; hash chain {'verifies' if not chain else 'BROKEN: ' + str(chain)}",
+              f"Wall time {st['seconds'] / 3600:.2f} h; agent calls {st['agent_calls']}", "",
+              "## Milestones", ""]
+    for i, m in enumerate(goal["milestones"]):
+        mark = "done" if i < st["milestone"] else "current" if i == st["milestone"] else "not reached"
+        lines.append(f"{i + 1}. {m['name']}: {mark}; steps used {st['steps_in_milestone'][m['id']]} of {m['budget']}")
+    lines += ["", "## Acceptance tests", ""]
+    lines += [f"- {t}: {st['tests'].get(t, 'not run')}" for t in goal["tests"]["ids"]]
+    lines += ["", "## Steps", "", "| Step | Kind | Objective | Verdict | Message |", "|---|---|---|---|---|"]
+    for e in st["steps"]:
+        msg = (e.get("message") or "").replace("|", "/").replace("\n", " ")[:220]
+        obj = (e.get("objective") or "").replace("|", "/").replace("\n", " ")[:120]
+        lines.append(f"| {e['step_id']} | {e['kind']} | {obj} | {e['verdict']} | {msg} |")
+    lines += ["", "## Foreman decisions", ""]
+    for e in ledger.of("foreman"):
+        d = e["decision"]
+        lines.append(f"- {d.get('action')} {(d.get('step') or {}).get('kind', '')}: {d.get('reason', '')[:300]}")
+    rej = ledger.of("rejected")
+    if rej:
+        lines += ["", "## Decisions the runner rejected", ""] + [f"- {r['reasons']}" for r in rej]
+    lines += ["", "## Not checked by any script", "",
+              "- Whether the chosen model type is the best one (the scores are the mathematician's judgment).",
+              "- Whether a quoted claim supports the use made of it (the quote is checked, the paraphrase is not).",
+              "- Terms of model.json that no acceptance test is sensitive to: every term is 'consistent, not "
+              "validated' until removing it makes a locked test fail.", ""]
+    (rdir / "REPORT.md").write_text("\n".join(lines) + "\n")
+
+
+def status(rdir, goal, ledger):
+    st = state_of(ledger, goal)
+    m = goal["milestones"][min(st["milestone"], len(goal["milestones"]) - 1)]
+    print(f"run {rdir.name}   {st['seconds'] / 3600:.2f} h of {goal['budget']['hours']} h   "
+          f"agent calls {st['agent_calls']} of {goal['budget']['agent_calls']}")
+    print(f"milestone {st['milestone'] + 1}/{len(goal['milestones'])}: {m['name']}  "
+          f"(steps {st['steps_in_milestone'][m['id']]} of {m['budget']})")
+    starts, ends = ledger.of("step_start"), ledger.of("step_end")
+    if len(starts) > len(ends):
+        s = starts[-1]
+        print(f"now: {s['step_id']} {s['step']['kind']}: {s['step']['objective'][:100]}")
+    print("last steps:")
+    for e in st["steps"][-5:]:
+        print(f"  {e['step_id']} {e['kind']:<8} {e['verdict']:<5} {(e.get('message') or '')[:90]}")
+    print("per milestone (tried / passed / failed):")
+    for mm in goal["milestones"]:
+        es = [e for e in st["steps"] if e["milestone_id"] == mm["id"]]
+        print(f"  {mm['name']:<28} {len(es):>3} / {sum(e['verdict'] == 'PASS' for e in es):>3} / "
+              f"{sum(e['verdict'] != 'PASS' for e in es):>3}")
+    stops = ledger.of("stop")
+    if stops:
+        print(f"STOPPED: {stops[-1]['kind']}: {stops[-1]['why']}")
+    print("tests: " + ", ".join(f"{t} {st['tests'].get(t, '-')}" for t in goal["tests"]["ids"]))
+
+
+def load_goal(path, dev=False):
+    g = json.loads(Path(path).read_text())
+    g["_goal_file"] = agentlib.rel(Path(path).resolve())
+    g["_goal_sha"] = agentlib.sha256(path)
+    g["_dev"] = dev
+    return g
+
+
+def notify(text):
+    try:
+        subprocess.run(["osascript", "-e", f'display notification "{text[:180]}" with title "Model line run"'],
+                       capture_output=True, timeout=10)
+    except Exception:  # noqa: BLE001 - a missing notifier never stops the run
+        pass
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("start")
+    s.add_argument("--goal", required=True)
+    s.add_argument("--runs-root", default=str(ROOT / "runs" / "model-development" / "full-run"))
+    s.add_argument("--dev", action="store_true", help="allow uncommitted files; the run is marked dev")
+    s.add_argument("--fake", help="scenario JSON for tests: scripted foreman decisions and step results")
+    for name in ("resume", "status", "report"):
+        p = sub.add_parser(name)
+        p.add_argument("--run", required=True)
+        if name == "resume":
+            p.add_argument("--fake")
+    a = ap.parse_args(argv)
+    if a.cmd == "start":
+        goal = load_goal(a.goal, a.dev)
+        rdir = Path(a.runs_root) / time.strftime("%Y%m%d-%H%M%S")
+        rdir.mkdir(parents=True)
+        shutil.copyfile(a.goal, rdir / "goal.json")
+        (rdir / "goal_path.txt").write_text(str(Path(a.goal).resolve()) + "\n")
+    else:
+        rdir = Path(a.run).resolve()
+        goal = load_goal((rdir / "goal_path.txt").read_text().strip())
+        if agentlib.sha256(rdir / "goal.json") != goal["_goal_sha"]:
+            sys.exit("the goal file changed since the run started; refusing")
+    ledger = Ledger(rdir / "ledger.jsonl")
+    if a.cmd == "status":
+        status(rdir, goal, ledger)
+        return 0
+    if a.cmd == "report":
+        report(rdir, goal, ledger)
+        print(f"wrote {rdir / 'REPORT.md'}")
+        return 0
+    fake = json.loads(Path(a.fake).read_text()) if getattr(a, "fake", None) else None
+    if fake:
+        global RETRY_WAITS
+        RETRY_WAITS = (0, 0)
+    print(f"run folder: {rdir}")
+    try:
+        loop(rdir, goal, ledger, fake)
+    except Stop as e:
+        ledger.add("stop", kind=e.kind, why=e.why)
+        report(rdir, goal, ledger)
+        msg = ("Scooby-Doo, where are you? " if e.kind in ("stuck", "repeat", "attempts", "milestone") else
+               "Ruh-roh: " if e.kind != "success" else "Scooby-Dooby-Doo! ") + f"{e.kind}: {e.why}"
+        print(msg)
+        if e.kind == "usage_limit":
+            print(f"resume later with: venv_workflows/bin/python scripts/agentkit/run_line.py resume --run {rdir}")
+        if not fake:
+            notify(msg)
+        return 0 if e.kind == "success" else 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
