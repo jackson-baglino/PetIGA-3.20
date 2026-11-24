@@ -41,6 +41,7 @@ def main(argv=None):
     ap.add_argument("--alpha-c", type=float, required=True, help="condensation (attachment) coefficient")
     ap.add_argument("--geometry", required=True, help="geometry .opts file holding -eps")
     ap.add_argument("--grain", help="JSON file with the grain properties the user supplied")
+    ap.add_argument("--contact-angle", type=float, help="ice-grain contact angle in degrees (a user decision)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--allow-missing", action="store_true")
     a = ap.parse_args(argv)
@@ -104,6 +105,9 @@ def main(argv=None):
                                       "s^-1")):
         P[key] = {"symbol": sym, "meaning": meaning, "units": units, "value": pf[key],
                   "source": f"{comp}: derived_pf_params (Moure & Fu SI Eq. 9, with the thin-interface terms)"}
+    P["theta"] = {"symbol": "theta", "meaning": "equilibrium (Young) contact angle of ice on the grain surface, "
+                  "measured through the ice", "units": "degree", "value": a.contact_angle,
+                  "source": "user decision (2026-10-18, confirmed for the full run 2026-11-23)"}
     grain = json.loads(Path(a.grain).read_text()) if a.grain else {}
     for key, sym, meaning, units in (("k_g", "k_g", "thermal conductivity of the grain material", "W m^-1 K^-1"),
                                      ("C_g", "C_g", "volumetric heat capacity of the grain material",

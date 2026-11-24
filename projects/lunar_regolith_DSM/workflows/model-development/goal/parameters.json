@@ -140,6 +140,13 @@
    "value": 781519.1570955851,
    "source": "computed by preprocess/mesh_params/physics.py at the stated temperature: derived_pf_params (Moure & Fu SI Eq. 9, with the thin-interface terms)"
   },
+  "theta": {
+   "symbol": "theta",
+   "meaning": "equilibrium (Young) contact angle of ice on the grain surface, measured through the ice",
+   "units": "degree",
+   "value": 90.0,
+   "source": "user decision (2026-10-18, confirmed for the full run 2026-11-23)"
+  },
   "k_g": {
    "symbol": "k_g",
    "meaning": "thermal conductivity of the grain material",

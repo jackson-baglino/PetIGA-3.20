@@ -113,6 +113,29 @@ class Runner(unittest.TestCase):
         self.assertEqual(rc2, 0)
         self.assertEqual(led2.verify(), [])
 
+    def test_auto_resume_waits_and_is_recorded(self):
+        scen = self.dir / "scenario.json"
+        scen.write_text(json.dumps({"foreman": HAPPY, "steps": {"read": {"counts": {"quote_ok": 3}},
+                                                                "S005": {"raise": "usage_limit"}}}))
+        again = HAPPY[:5] + [HAPPY[4]] + HAPPY[5:]      # the interrupted read is reissued after the wait
+        scen.write_text(json.dumps({"foreman": again, "steps": {"read": {"counts": {"quote_ok": 3}},
+                                                                 "S005": {"raise": "usage_limit"}}}))
+        rc = RL.main(["start", "--goal", str(self.goal_file), "--runs-root", str(self.dir / "runs"), "--fake",
+                      str(scen), "--auto-resume"])
+        rdir = sorted((self.dir / "runs").iterdir())[-1]
+        led = RL.Ledger(rdir / "ledger.jsonl")
+        self.assertEqual(len(led.of("wait")), 1)
+        self.assertEqual(len(led.of("resume")), 1)
+        self.assertEqual(led.of("stop")[-1]["kind"], "success")
+        self.assertEqual(rc, 0)
+        self.assertEqual(led.verify(), [])
+
+    def test_wait_time_from_reset_epoch(self):
+        import time as _t
+        self.assertAlmostEqual(RL.usage_wait_seconds(f"Claude AI usage limit reached|{int(_t.time()) + 3600}"),
+                               3720, delta=5)
+        self.assertEqual(RL.usage_wait_seconds("You've hit your limit"), RL.WAIT_DEFAULT_S)
+
     def test_edited_ledger_breaks_the_chain(self):
         _, rdir, _ = self.run_with([go(SEARCH), {"action": "stuck", "reason": "x", "question": "q"}])
         path = rdir / "ledger.jsonl"

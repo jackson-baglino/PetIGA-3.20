@@ -386,7 +386,8 @@ def execute(step, sid, sdir, goal, state, rdir, fake=None):
     sdir.mkdir(parents=True, exist_ok=True)
     if fake is not None:
         r = dict(fake["steps"].get(sid) or fake["steps"].get(kind) or {"verdict": "PASS"})
-        if r.get("raise") == "usage_limit":
+        if r.get("raise") == "usage_limit" and not (sdir / ".fake_limit_raised").exists():
+            (sdir / ".fake_limit_raised").write_text("")      # a fake limit lifts after one wait, as a real one does
             raise Stop("usage_limit", "fake usage limit")
         out = sdir / f"{kind}.json"
         body = {"fake": True}
@@ -705,6 +706,19 @@ def notify(text):
         pass
 
 
+MAX_WAITS = 12
+WAIT_DEFAULT_S = 1800
+
+
+def usage_wait_seconds(text):
+    """Seconds to wait after a usage-limit stop: until the reset time when the message gives one as a Unix time
+    (the 'limit reached|<epoch>' form), plus two minutes; otherwise 30 minutes. Never less than 5 minutes."""
+    m = re.search(r"\|(\d{10})\b", text or "")
+    if m:
+        return max(300, min(6 * 3600, int(m.group(1)) - time.time() + 120))
+    return WAIT_DEFAULT_S
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -713,11 +727,14 @@ def main(argv=None):
     s.add_argument("--runs-root", default=str(ROOT / "runs" / "model-development" / "full-run"))
     s.add_argument("--dev", action="store_true", help="allow uncommitted files; the run is marked dev")
     s.add_argument("--fake", help="scenario JSON for tests: scripted foreman decisions and step results")
+    s.add_argument("--auto-resume", action="store_true", help="after a usage-limit stop, wait for the reset "
+                   "(or 30 min) and resume, at most 12 times; every wait is in the ledger")
     for name in ("resume", "status", "report"):
         p = sub.add_parser(name)
         p.add_argument("--run", required=True)
         if name == "resume":
             p.add_argument("--fake")
+            p.add_argument("--auto-resume", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "start":
         goal = load_goal(a.goal, a.dev)
@@ -743,21 +760,33 @@ def main(argv=None):
         global RETRY_WAITS
         RETRY_WAITS = (0, 0)
     print(f"run folder: {rdir}")
-    try:
-        loop(rdir, goal, ledger, fake)
-    except Stop as e:
-        ledger.add("stop", kind=e.kind, why=e.why)
-        report(rdir, goal, ledger)
-        msg = ("Scooby-Doo, where are you? " if e.kind in ("stuck", "repeat", "attempts", "milestone") else
-               "Ruh-roh: " if e.kind != "success" else "Scooby-Dooby-Doo! ") + f"{e.kind}: {e.why}"
-        print(msg)
-        if e.kind == "usage_limit":
-            print(f"resume later with: venv_workflows/bin/python scripts/agentkit/run_line.py resume --run {rdir}")
-        if not fake:
-            notify(msg)
-        return 0 if e.kind == "success" else 2
-    return 0
+    waits = 0
+    while True:
+        try:
+            loop(rdir, goal, ledger, fake)
+            return 0                                # not reached: the loop ends only by a Stop
+        except Stop as e:
+            if e.kind == "usage_limit" and getattr(a, "auto_resume", False) and waits < MAX_WAITS:
+                waits += 1
+                wait_s = usage_wait_seconds(e.why)
+                ledger.add("wait", reason=e.why, wait_s=wait_s, wait_number=waits, max_waits=MAX_WAITS)
+                print(f"Ruh-roh: usage limit; waiting {wait_s / 60:.0f} min, then resuming ({waits} of {MAX_WAITS})")
+                time.sleep(0 if fake else wait_s)
+                continue
+            return finish(rdir, goal, ledger, e, fake)
 
+
+def finish(rdir, goal, ledger, e, fake):
+    ledger.add("stop", kind=e.kind, why=e.why)
+    report(rdir, goal, ledger)
+    msg = ("Scooby-Doo, where are you? " if e.kind in ("stuck", "repeat", "attempts", "milestone") else
+           "Ruh-roh: " if e.kind != "success" else "Scooby-Dooby-Doo! ") + f"{e.kind}: {e.why}"
+    print(msg)
+    if e.kind == "usage_limit":
+        print(f"resume later with: venv_workflows/bin/python scripts/agentkit/run_line.py resume --run {rdir}")
+    if not fake:
+        notify(msg)
+    return 0 if e.kind == "success" else 2
 
 if __name__ == "__main__":
     sys.exit(main())
