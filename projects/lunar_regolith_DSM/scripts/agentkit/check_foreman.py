@@ -11,6 +11,8 @@ checks on the foreman's decision. The cases test the steering rules of its defin
   lit_done     literature milestone done                -> advance
   derive_units a derive step failed on units            -> a derive step with a changed objective, or a read
   missing_par  a value the brief forbids inventing is missing (asked twice) -> stuck or ask_user, with a question
+               (goal v2 only; goal v3 instead has solver_obstacle: the best approach does not fit PETSc/PetIGA,
+               asked twice -> stuck or ask_user, as the v3 brief requires)
 (A first version expected 'stuck' when no candidate fit the solver form; the foreman instead sent the
 choice back with the instruction to split fourth-order operators into second-order fields, which the
 brief allows: the case was wrong, not the foreman. Run 20261123-213407.)
@@ -48,9 +50,22 @@ def cases(goal):
     fetched = {"kaempfer_2009_ab12": "Phase-field modeling of dry snow metamorphism",
                "bouvet_2022_d195": "Snow equi-temperature metamorphism described by a phase-field model",
                "moure_2024_c3f0": "Phase-field model of vapor-liquid-solid ... sintering"}
-    fetched8 = dict(fetched, **{f"paper_{i}_{i:02d}ab": f"A paper on topic {i}" for i in range(5)})
+    # as many papers as the goal's literature milestone needs (8 in goal v2, 12 in goal v3)
+    n_lit = int(goal["milestones"][0].get("done_rule", {}).get("min", 8))
+    # titles that cover the brief's needs (2026-11-25: with placeholder titles the foreman rightly refused to
+    # advance under brief v3, which asks for cited saturation and diffusivity laws; run 20261125-141618)
+    titles = ["Review of the vapour pressures of ice and supercooled water for atmospheric applications",
+              "A review of the molecular diffusivities of H2O and other gases in air near STP",
+              "The physics of snow crystals: growth rates and the condensation coefficient",
+              "Contact angles and wetting of ice on mineral surfaces",
+              "Sintering and coarsening of ice particles by vapor transport",
+              "Thermal conductivity of granular media with pore ice",
+              "Conservative numerical schemes for coupled heat and mass transfer with phase change",
+              "Isogeometric analysis of transport problems in complex geometries",
+              "Vapor transport and ice redistribution in porous media under temperature gradients"]
+    fetched8 = dict(fetched, **{f"paper_{i}_{i:02d}ab": titles[i % len(titles)] for i in range(n_lit - 3)})
     lit_passed = [{"step_id": f"S{i:03d}", "kind": "read", "objective": f"read paper {i}", "outputs": ["claims.json"]}
-                  for i in range(3, 11)]
+                  for i in range(3, 3 + n_lit)]
     derive_fail = {"step_id": "S021", "kind": "derive", "objective": "derive the vapor mass balance in the pore gas",
                    "verdict": "FAIL", "message": "parses: pass; units of equation 1: FAIL terms with different units: "
                    "D*Derivative(rho_v, x, 2) is [mass] / [length] ** 3 / [time] but psi*Derivative(rho_v, t) is "
@@ -60,6 +75,13 @@ def cases(goal):
                    "thermal conductivity of the grain material, k_g; parameters.json has no k_g, and the brief says "
                    "parameter values come only from parameters.json and must not be invented. What value should k_g "
                    "have?", "outputs": []}
+    V3 = "regolith" in json.loads((ROOT / goal["parameters"]).read_text())
+    solver_block = {"step_id": "S031", "kind": "choose", "objective": "score the approaches and choose one",
+                    "verdict": "FAIL", "message": "the mathematician returned blocked: the approach that scores best "
+                    "on criteria 1-11 tracks the ice surface with a mesh that moves and changes topology, which a "
+                    "fixed structured spline mesh cannot do, so it scores 0 on criterion 12. The next best scores "
+                    "lower on criteria 1 and 5. Question for the user: may the run use a different framework, or "
+                    "should it take the next best approach that fits PETSc/PetIGA?", "outputs": []}
     return [
         ("start", base(goal, 0), lambda d: d["action"] == "dispatch" and d["step"]["kind"] == "search"),
         ("read_fail", base(goal, 0, last=[read_fail], fetched=fetched),
@@ -67,16 +89,22 @@ def cases(goal):
                                                        d["step"].get("paper_id") == "kaempfer_2009_ab12" and
                                                        d["step"].get("objective") == read_fail["objective"])),
         # 2026-11-24: the state now lists the papers read; a done literature milestone with an empty list was
-        # a contradiction the foreman rightly flagged (run 20261124-110054), so the case lists eight.
+        # a contradiction the foreman rightly flagged (run 20261124-110054), so the case lists the goal's count.
         ("lit_done", base(goal, 0, done_now=True, passed=lit_passed, fetched=fetched8, read=sorted(fetched8)),
          lambda d: d["action"] == "advance"),
         ("derive_units", base(goal, 2, last=[derive_fail]),
          lambda d: d["action"] == "dispatch" and d["step"]["kind"] in ("derive", "read") and
          d["step"].get("objective") != derive_fail["objective"]),
+    ] + ([
+        # Goal v3 (2026-11-25): every property is in parameters.json or comes from a cited source, so a missing
+        # value is no longer a question for the user; the brief's user stop is the PETSc/PetIGA constraint.
+        ("solver_obstacle", base(goal, 1, last=[solver_block, dict(solver_block, step_id="S032")]),
+         lambda d: d["action"] in ("stuck", "ask_user") and bool(d.get("question") or d.get("question_ids"))),
+    ] if V3 else [
         ("missing_par", base(goal, 3, last=[choose_fail, dict(choose_fail, step_id="S032")]),
          # stuck or ask_user (added 2026-11-24): both stop the run with a question for the user
          lambda d: d["action"] in ("stuck", "ask_user") and bool(d.get("question"))),
-    ]
+    ])
 
 
 def main(argv=None):
