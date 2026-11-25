@@ -1,0 +1,16 @@
+{
+  "task_id": "_template_model_v3",
+  "goal": "model",
+  "statement": "{objective}\n\nYour inputs are in inputs/: goal.md (the goal brief; section 7 defines the required format and the output contract), parameters.json, model_format.schema.json (the exact JSON schema the code generator reads), model_example.json (a small valid example of the format only: heat conduction in one uniform material, with made-up properties), the chosen approach (*choice.json) and the passing derivation answers. Write model.json in your working folder: every equation in the form F0 - div(F1) = 0, with its fields (each with units, bounds where the field is physically bounded, and a test_range of typical values), the geometry field psi as an aux field, the parameters, helper functions, to_contract for ice_fraction, gas_fraction, T and rho_v, and from_contract for every field.\n\nParameters: a number from parameters.json is a param whose value equals it; a number from the literature is a param with its value and \"source\": \"<read step id>:<claim id>\" of a quote-checked claim whose quote contains that number (a power-of-ten unit conversion is allowed); the run temperature is read with \"from\": \"temp0\" (in degrees C); alpha_c and the contact angle theta (in radians) are params with \"condition\"; a numerical length is a param with \"resolution\": its derived bounds and its value rule as expressions in the params, its mesh rule (elements across one such length) and the derivation steps they come from. Only integers and simple fractions may appear bare; pi is available by name. Conditions and resolution lengths have no value in the file: the solver sets them for each simulation.\n\nThe pore fraction is psi, so ice_fraction + gas_fraction must equal psi everywhere. Inside a grain (psi = 0) a field may have no meaning and a map may be 0/0 there: give such a field a 'grain_value' (its value where psi = 0), which from_contract uses at psi = 0 and nowhere else; every contract map must give finite values at psi = 0. Temperatures in the solver are in degrees C. Write each conserved quantity's equation per unit volume so that its F1 is the physical flux. Keep every term the derivation kept. In scratch/check.py check what you can (units with pint, that the equations equal your derivation's results with SymPy) and name those checks in your steps. Return status done with result_expr \"\".",
+  "symbols": [],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "file",
+    "allowed_names": [],
+    "notes": "model.json in the working folder; result_expr is empty"
+  },
+  "hand_estimate": null
+}

@@ -10,7 +10,8 @@ name whatever model the run chose. Then:
  1. codegen.py --strict-units writes src/generated/gen_candidate.c and its contract module;
  2. make builds the solver in the checkout;
  3. the locked Jacobian test (default id JAC) runs through run_test.sh: the generated Jacobian against central
-    finite differences in U, U_t and both.
+    finite differences in U, U_t and both. A model's run conditions and resolution lengths (no value in the file)
+    are set for it through PETSC_OPTIONS (-gen_<name>), recorded in code.json.
 Writes <out>/code.json with "pass", the step results and the hashes; prints counts only.
 """
 import argparse
@@ -27,6 +28,26 @@ GITROOT = ROOT.parents[1]
 DEFAULT_CHECKOUT = GITROOT / ".claude" / "worktrees" / "fullrun-code" / "projects" / "lunar_regolith_DSM"
 DEFAULT_TESTS = ROOT / "studies" / "full_run" / "tests" / "tests.json"
 NAME = "candidate"
+# Values for the run conditions and resolution lengths (2026-11-25: they have no value in the model file) in the
+# Jacobian self-test, which needs a state, not physics: an off-axis contact angle so cos(theta) terms do not vanish.
+JAC_CONDITIONS = {"alpha_c": 1e-2, "theta": 1.2}
+JAC_TEMP0 = -20.0
+
+
+def run_time_options(model):
+    """'-gen_<name> <value>' for every condition and resolution length of the model (empty for older models)."""
+    import sympy as sp
+    par = {p["name"]: float(p["value"]) for p in model.get("params", []) if "value" in p}
+    par.update({p["name"]: JAC_TEMP0 for p in model.get("params", []) if p.get("from") == "temp0"})
+    opts = {}
+    for p in model.get("params", []):
+        if "condition" in p:
+            opts[p["name"]] = par[p["name"]] = JAC_CONDITIONS[p["condition"]]
+    for p in model.get("params", []):
+        if "resolution" in p:
+            e = sp.sympify(str(p["resolution"]["choice"]), locals={k: sp.Symbol(k) for k in par})
+            opts[p["name"]] = float(e.subs({sp.Symbol(k): v for k, v in par.items()}))
+    return " ".join(f"-gen_{k} {v!r}" for k, v in opts.items())
 
 
 def sha(path):
@@ -79,9 +100,18 @@ def main(argv=None):
     if code != 0:
         errs = [ln for ln in text.splitlines() if "error" in ln.lower()][:6]
         return finish("the build failed: " + " | ".join(errs)[:800])
+    try:
+        petsc_options = run_time_options(model)
+    except (KeyError, ValueError, TypeError) as e:
+        return finish(f"cannot set the model's run conditions and resolution lengths for the Jacobian test: {e}")
+    rec["petsc_options"] = petsc_options
+    env = dict(os.environ)
+    if petsc_options:
+        env["PETSC_OPTIONS"] = (env.get("PETSC_OPTIONS", "") + " " + petsc_options).strip()
     code, text, secs = run([str(ROOT / "venv_workflows" / "bin" / "python"), str(ROOT / "scripts" /
                             "model_development" / "run_test.py"), "--tests", a.tests, "--id", a.jac_id,
-                            "--project", str(co), "--out", str(out / "tests")], ROOT, out / "jacobian.log", 2400)
+                            "--project", str(co), "--out", str(out / "tests")], ROOT, out / "jacobian.log", 2400,
+                           env=env)
     rec["steps"]["jacobian"] = {"exit": code, "seconds": secs}
     try:
         summary = json.loads(text.split("--- stderr")[0].strip().splitlines()[-1])
