@@ -16,7 +16,9 @@ How a frame is made:
   --n-per-elem points per element, as plot_fields_highres.py does; not the control points.
 - Color: each point is a mix by volume fraction of three materials, so diffuse edges show as the model has them:
   grain (1 - psi) textured with postprocess/textures/lunar_regolith.png (warm gray-tan, lunar-soil tones),
-  ice (ice_fraction) from glacial blue at its surface to frost white inside, pore gas (gas_fraction) dark slate.
+  ice (ice_fraction) from glacial blue at its surface to frost white inside, pore gas (gas_fraction) colored by its supersaturation
+  sigma = (rho_v - rho_vs(T))/rho_vs(T), on a sequential dark-blue-to-amber scale over the movie's range, with a
+  color bar.
 - Light: the surface is lifted slightly by ice and grain fraction and lit, so ice reads as glossy and grains as
   matte relief. Thin outlines mark the ice edge (ice/psi = 0.5) and the grain edge (psi = 0.5).
 - Time: --sub frames are interpolated linearly between consecutive snapshots for smooth motion (display only;
@@ -36,11 +38,20 @@ import tempfile
 import numpy as np
 import pyvista as pv
 from igakit.io import PetIGA
+from matplotlib.colors import LinearSegmentedColormap
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "studies", "full_run", "tests"))
+from common import rho_vs  # noqa: E402  (the solver's saturation law, as the locked tests use it)
 TEXTURE = os.path.join(HERE, "textures", "lunar_regolith.png")
-GAS_RGB = np.array([0.075, 0.098, 0.135])          # dark slate: the pore gas
+GAS_RGB = np.array([0.075, 0.098, 0.135])          # dark slate: saturated pore gas (sigma = 0)
+# Supersaturation of the pore gas on a sequential scale over the movie's own range (0.5-99.5 % quantiles of the gas
+# values): dark slate-blue = lowest, warm amber = highest. In a sealed isothermal box the gas sits above flat-ice
+# saturation everywhere (it equilibrates with curved ice), so the information is in the differences, which drive the
+# vapor from high to low sigma (2026-11-24, after a zero-centred scale turned the whole gas one color).
+SIGMA_CMAP = LinearSegmentedColormap.from_list(
+    "sigma", [(0.0, (0.06, 0.10, 0.19)), (0.45, (0.16, 0.20, 0.30)), (1.0, (0.78, 0.50, 0.22))])
 BG_TOP, BG_BOTTOM = "#0b0f15", "#131a24"
 ICE_DEEP, ICE_LIGHT = np.array([0.55, 0.74, 0.86]), np.array([0.86, 0.94, 0.98])   # glacial blue to frost white
 
@@ -116,6 +127,13 @@ def main(argv=None):
     Lx, Ly = float(X.max()), float(Y.max())
     reg = regolith_rgb(X, Y)
     fields = [F0] + [dense(p)[1] for p in snaps[1:]]
+
+    def sigma_of(Fk):
+        rvs = rho_vs(Fk[..., 2])
+        return (Fk[..., 3] - rvs) / rvs
+    gas_pts = np.concatenate([sigma_of(Fk)[(Fk[..., 1] > 0.5)] for Fk in fields])
+    slo, shi = (float(np.quantile(gas_pts, 0.005)), float(np.quantile(gas_pts, 0.995))) if gas_pts.size else (0.0, 1e-6)
+    shi = shi if shi > slo else slo + 1e-9
     print(f"evaluated {len(snaps)} snapshots on a {X.shape[0]} x {X.shape[1]} dense grid", flush=True)
 
     grid = pv.StructuredGrid(X * 1e6, Y * 1e6, np.zeros_like(X))
@@ -137,7 +155,8 @@ def main(argv=None):
         r = np.clip(rel, 0, 1)[..., None]
         ice_rgb = ICE_DEEP + (ICE_LIGHT - ICE_DEEP) * r ** 3
         tot = np.maximum(ice + gas + grain, 1e-9)
-        rgb = (ice[..., None] * ice_rgb + gas[..., None] * GAS_RGB + grain[..., None] * reg) / tot[..., None]
+        gas_rgb = np.asarray(SIGMA_CMAP(np.clip((sigma_of(Fk) - slo) / (shi - slo), 0, 1)))[..., :3]
+        rgb = (ice[..., None] * ice_rgb + gas[..., None] * gas_rgb + grain[..., None] * reg) / tot[..., None]
         height = 1.6 * ice + 1.6 * grain
         return np.clip(rgb, 0, 1), height, rel, psi
 
@@ -176,9 +195,21 @@ def main(argv=None):
                                       font_size=10, color="#6f7d8b", font="arial")
         if "swatches" not in texts:
             pl.add_legend([["ice", tuple(ICE_LIGHT)], ["regolith (basalt)", tuple(np.clip(reg.reshape(-1, 3).mean(0) * 1.3, 0, 1))],
-                           ["pore gas", tuple(np.clip(GAS_RGB * 3.0, 0, 1))]], bcolor=None, border=False,
+                           ["pore gas", (0.45, 0.42, 0.40)]], bcolor=None, border=False,
                           loc="lower right", size=(0.13, 0.11), face="rectangle")
             texts["swatches"] = None
+            # the supersaturation color bar, through an invisible carrier mesh with the same map and range
+            exp = int(np.floor(np.log10(max(abs(slo), abs(shi)))))
+            pl.add_text(f"vapor supersaturation\n(rho_v - rho_vs) / rho_vs   x 1e{exp}",
+                        position=(int(0.835 * W), int(0.745 * H)), font_size=12, color="#c9d3dc", font="arial")
+            carrier = pv.PolyData(np.array([[0.0, 0.0, -50.0], [1e-3, 0.0, -50.0]]))
+            carrier["sigma"] = np.array([slo, shi]) / 10.0 ** exp
+            pl.add_mesh(carrier, scalars="sigma", cmap=SIGMA_CMAP, clim=[slo / 10.0 ** exp, shi / 10.0 ** exp],
+                        opacity=0.0, show_scalar_bar=True, name="sigma_carrier",
+                        scalar_bar_args={"title": " ", "vertical": True,
+                                         "position_x": 0.86, "position_y": 0.30, "width": 0.035, "height": 0.42,
+                                         "color": "#c9d3dc", "title_font_size": 14, "label_font_size": 13,
+                                         "n_labels": 5, "fmt": "%.1f", "font_family": "arial"})
         pl.camera_position = "xy"
         pl.camera.parallel_projection = True
         pl.camera.focal_point = (Lx * 1e6 / 2, Ly * 1e6 * 0.54, 0)
