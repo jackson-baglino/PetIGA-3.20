@@ -30,8 +30,8 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]                     # projects/lunar_regolith_DSM
-FAMILY_PREFIX = {"claude-fable-": "rick-", "claude-opus-": "beth-", "claude-sonnet-": "morty-",
-                 "claude-haiku-": "jerry-"}                    # CLAUDE.md, "Agent names"
+MODEL_FAMILIES = ("claude-fable-", "claude-opus-", "claude-sonnet-", "claude-haiku-")
+CHARACTERS = ("fred-", "velma-", "shaggy-", "daphne-", "scrappy-")   # CLAUDE.md, "Agent names" (2026-11-25)
 TIMEOUT_S = 1200
 
 
@@ -72,19 +72,19 @@ def _list(value):
 
 
 def load_agent(path, name=None):
-    """The agent defined in `path`. Checks the name against the file name (and `name` if given), that the model is a
-    full pinned ID, and that the name prefix matches the model family."""
+    """The agent defined in `path`. Checks the name against the file name (and `name` if given), that the name starts
+    with one of the gang's characters, and that the model is a full pinned ID."""
     path = Path(path)
     meta, body = _frontmatter(path.read_text(), path)
     aname = meta.get("name")
     if aname != path.stem or (name is not None and aname != name):
         raise AgentError(f"{path}: name {aname!r} does not match the file")
     model = str(meta.get("model") or "")
-    fam = next((k for k in FAMILY_PREFIX if model.startswith(k)), None)
+    fam = next((k for k in MODEL_FAMILIES if model.startswith(k)), None)
     if fam is None or not model[len(fam):].replace("-", "").isdigit():
         raise AgentError(f"{path}: model {model!r} is not a full pinned ID")
-    if not aname.startswith(FAMILY_PREFIX[fam]):
-        raise AgentError(f"{path}: name {aname!r} does not match model family {fam!r}")
+    if not aname.startswith(CHARACTERS):
+        raise AgentError(f"{path}: name {aname!r} does not start with one of the characters {CHARACTERS}")
     if not meta.get("description"):
         raise AgentError(f"{path}: no description")
     max_turns = meta.get("maxTurns")

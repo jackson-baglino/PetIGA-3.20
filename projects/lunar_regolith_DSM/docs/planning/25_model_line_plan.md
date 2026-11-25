@@ -36,7 +36,7 @@ user's dictated notes and not yet checked. Supersedes doc 24.
   - it lost `--agent` in a background job and after `/clear`;
   - it could not wait on a job;
   - it advised an approval that the line refuses.
-- **The new foreman** (`beth-model-foreman`) does one thing. It triages a
+- **The new foreman** (`fred-foreman`) does one thing. It triages a
   failure from its evidence, as one headless call with fresh context.
 
 ### 1.3 Corrections to doc 24

@@ -340,7 +340,7 @@ Agreed: not now. Learn the API and Agent SDK first. If you want LangGraph later,
 
 ### 3.5 Why a script instead of a foreman agent
 
-What the foreman does today (`workflows/literature-review/agents/beth-foreman.md`):
+What the foreman does today (`workflows/literature-review/agents/fred-lit-foreman.md`):
 - it runs `run_b1.py status` and `run_b1.py run`;
 - it reports what happened;
 - it is forbidden to edit, approve, run a station or read paper text.

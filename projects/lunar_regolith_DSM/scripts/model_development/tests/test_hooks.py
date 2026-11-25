@@ -26,7 +26,7 @@ class GuardTest(unittest.TestCase):
         self.read, self.write, self.deny = t / "src", t / "run" / "derivation", t / "docs" / "planning"
         for d in (self.read, self.write, self.deny):
             d.mkdir(parents=True)
-        self.env = {"MD_AGENT": "beth-modeler", "MD_CWD": str(t),
+        self.env = {"MD_AGENT": "velma-modeler", "MD_CWD": str(t),
                     "MD_READ_ROOTS": json.dumps([str(self.read), str(self.write)]),
                     "MD_WRITE_ROOTS": json.dumps([str(self.write)]),
                     "MD_DENY_ROOTS": json.dumps([str(self.deny)]),
@@ -67,7 +67,7 @@ class GuardTest(unittest.TestCase):
 class StopTest(unittest.TestCase):
     def test_blocks_twice_then_allows(self):
         with tempfile.TemporaryDirectory() as state:
-            env = {"MD_AGENT": "beth-modeler", "MD_STOP_CHECK": "echo missing ledger step S7; exit 1",
+            env = {"MD_AGENT": "velma-modeler", "MD_STOP_CHECK": "echo missing ledger step S7; exit 1",
                    "MD_HOOK_STATE": state}
             codes = [run(STOP, {}, env) for _ in range(3)]
             self.assertEqual([c for c, _ in codes], [2, 2, 0])
@@ -75,7 +75,7 @@ class StopTest(unittest.TestCase):
 
     def test_passing_check_allows(self):
         with tempfile.TemporaryDirectory() as state:
-            env = {"MD_AGENT": "beth-modeler", "MD_STOP_CHECK": "exit 0", "MD_HOOK_STATE": state}
+            env = {"MD_AGENT": "velma-modeler", "MD_STOP_CHECK": "exit 0", "MD_HOOK_STATE": state}
             self.assertEqual(run(STOP, {}, env)[0], 0)
 
 

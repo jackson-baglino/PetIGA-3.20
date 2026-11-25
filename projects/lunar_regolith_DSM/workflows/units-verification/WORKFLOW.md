@@ -32,17 +32,17 @@ Flowchart: `flowchart.html` in this folder, rendered from `flowchart.json` by `s
 | S1 | Render pages | `render_pages.py` (`mutool draw -r 200`) | manifest; cited page per row, plus the page before and after | `pages/<source>_p<N>.png`, hashes | file exists, hash recorded | render failure → stop |
 | S1b | Marker reading | `marker_extract.py` (Marker 1.10.2, forced OCR, no LLM) | every page of each source | `marker/<source>_p<N>.md`: page as Markdown with LaTeX math; a symbol → page index | Markdown written for every page | Marker failure on a page → that page has no Marker reading; logged |
 | C0 | Calibrate (once, before S2 on real rows) | S2 → S3 → S4 → S4m on a copy of the table with 10 planted errors and 4 untouched control rows | altered rows | `calibration.json` | S3 flags 8/8 unit and page errors; S4 rejects ≥ 7/8; S4m catches 2/2 meaning errors; false alarms on the controls reported | below threshold → stop, revise prompts |
-| S2 | Blind read | `morty-unit-reader` | one page image + the symbol names expected on it (no units, no values) | `reads/<page>.json` per symbol: printed form, meaning, value as printed, unit as printed, where on the page, or not found | JSON schema; every requested symbol answered | schema failure → re-ask once, then log |
+| S2 | Blind read | `shaggy-unit-reader` | one page image + the symbol names expected on it (no units, no values) | `reads/<page>.json` per symbol: printed form, meaning, value as printed, unit as printed, where on the page, or not found | JSON schema; every requested symbol answered | schema failure → re-ask once, then log |
 | S3 | Compare | `compare_units.py` | table row, blind read, Marker reading | AGREE / DISAGREE / NOT_FOUND per row | units parsed to dimension vector and scale (J m⁻³ K⁻¹ ≡ J/(m³ K); °C difference ≡ K); printed symbols compared after dropping sub/superscript marks (ρi ≡ ρ_i; ρv ≠ ρ_vs); AGREE only if the table, the blind read and Marker all agree; NOT_FOUND reread on the page Marker's index points to | — |
-| S4 | Adjudicate | `beth-unit-checker` | for each DISAGREE/NOT_FOUND row: page image, table row, blind read, Marker reading | verdict: table right / read right / both wrong (with correction) / cannot tell, plus location on the page | verdict schema; a correction must re-pass S3 | "cannot tell" → user |
-| S4m | Meaning review (after S3, on every row, independent of S4) | `beth-unit-checker` | pass 1, per page: the page image and, for every row cited on it, the table's printed symbol and meaning and the blind read's meaning; pass 2, per row that pass 1 could not settle ("cannot tell"): the cited page plus up to 3 pages where Marker finds the symbol, earliest first, including the main paper for SI rows (where the SI's symbols are defined) | per row: meaning matches / table wrong (with the page's wording and the page it is defined on) / cannot tell, plus location | verdict schema | a pass-1 "cannot tell" goes to pass 2 (or straight to U1 if Marker finds the symbol on no other page); anything but "matches" after that → the row is disputed and goes to U1 |
+| S4 | Adjudicate | `velma-unit-checker` | for each DISAGREE/NOT_FOUND row: page image, table row, blind read, Marker reading | verdict: table right / read right / both wrong (with correction) / cannot tell, plus location on the page | verdict schema; a correction must re-pass S3 | "cannot tell" → user |
+| S4m | Meaning review (after S3, on every row, independent of S4) | `velma-unit-checker` | pass 1, per page: the page image and, for every row cited on it, the table's printed symbol and meaning and the blind read's meaning; pass 2, per row that pass 1 could not settle ("cannot tell"): the cited page plus up to 3 pages where Marker finds the symbol, earliest first, including the main paper for SI rows (where the SI's symbols are defined) | per row: meaning matches / table wrong (with the page's wording and the page it is defined on) / cannot tell, plus location | verdict schema | a pass-1 "cannot tell" goes to pass 2 (or straight to U1 if Marker finds the symbol on no other page); anything but "matches" after that → the row is disputed and goes to U1 |
 | U1 | Inspect | user | every row from S4 or S4m + a random 10 % of AGREE rows (rounded up), each with its page crop | approve or correct | — | user decides |
 | S5 | Apply | `apply_verdicts.py` | verdicts, user decisions | updated `units.md`, run manifest | every row has a status; header removed only if none unresolved | — |
 
 ## 3. Agents
 
 ```
-name:         morty-unit-reader
+name:         shaggy-unit-reader
 model:        claude-sonnet-5-5
 tools:        Read (the one page image it is given)
 skills:       none
@@ -55,7 +55,7 @@ context:      fresh per page
 ```
 
 ```
-name:         beth-unit-checker
+name:         velma-unit-checker
 model:        claude-opus-5-5
 tools:        Read (page image)
 skills:       none
@@ -88,8 +88,8 @@ one retry, then the failure is logged.
 | source files | DOI on first page, sha256 | deterministic | one file per source |
 | blind reads | schema; S3 unit comparison | deterministic | parses; dimensions and scale equal |
 | Marker reading | a second, independent instrument (OCR model, not Claude) | deterministic given its pinned version | agrees with the blind read and the table |
-| disputed rows | `beth-unit-checker` | independent agent (different model, sees the image) | verdict with a location |
-| meanings, every row | `beth-unit-checker` (S4m) | independent agent | verdict with a location |
+| disputed rows | `velma-unit-checker` | independent agent (different model, sees the image) | verdict with a location |
+| meanings, every row | `velma-unit-checker` (S4m) | independent agent | verdict with a location |
 | the whole pipeline | planted errors (C0): 8 rows with a flipped exponent sign, a wrong prefix, a swapped unit, a wrong page; 2 rows with a swapped meaning; 4 untouched controls | measured | S3 8/8; S4 ≥ 7/8; S4m 2/2; control false alarms reported |
 | reader stability | read 5 pages twice | measured | report the disagreement count |
 | final table | user inspection of all disputed + 10 % of agreed rows | human | user approves |

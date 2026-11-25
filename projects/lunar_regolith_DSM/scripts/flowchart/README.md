@@ -32,7 +32,7 @@ report). Exit 2: the spec is invalid (errors listed). Requires Graphviz
   "lanes": [{"id": "user", "label": "User"}, {"id": "script", "label": "Scripts"},
             {"id": "agent", "label": "Agents"}, {"id": "record", "label": "Records"}],
   "nodes": [
-    {"id": "S2", "lane": "agent", "row": 3, "kind": "agent", "title": "S2 morty-unit-reader",
+    {"id": "S2", "lane": "agent", "row": 3, "kind": "agent", "title": "S2 shaggy-unit-reader",
      "model": "claude-sonnet-5-5", "tools": ["Read"],
      "job": "One sentence: what this agent does.",
      "details": ["Further points, one short line each"]}

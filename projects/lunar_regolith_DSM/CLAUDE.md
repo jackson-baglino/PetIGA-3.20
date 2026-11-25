@@ -154,11 +154,30 @@ launches many runs. Never run it.
 
 ## Agent names
 
-An agent's name is `<character>-<purpose>`, where the character is set by its
-model family and the purpose is one or two words: Fable → `rick`, Opus →
-`beth`, Sonnet → `morty`, Haiku → `jerry` (for example `morty-reader`,
-`beth-checker`). The prefix must match the `model` field. Changing an
-agent's model means a new name, so old run logs still say which model ran.
+An agent's name is `<character>-<purpose>` (user, 2026-11-25: the Scooby-Doo
+gang, by role; the user is Scooby). The character says what kind of work the
+agent does; the purpose is one or two words:
+- `fred-` leads and plans (foremen);
+- `velma-` derives, solves and checks;
+- `shaggy-` goes in first: reads papers, writes tests;
+- `daphne-` writes and presents (documents, slides, figures);
+- `scrappy-` attacks everything (critics, skeptics, judges).
+
+The model is not in the name. It is pinned with a full ID in the agent's
+frontmatter and recorded in every run's manifest; `agentlib.load_agent` checks
+both the character and the pinned ID.
+
+Former names (run records before 2026-11-25 use them): beth-model-foreman →
+fred-foreman; beth-foreman → fred-lit-foreman; beth-mathematician →
+velma-mathematician; beth-checker → velma-checker; beth-unit-checker →
+velma-unit-checker; beth-verifier → velma-verifier; beth-modeler →
+velma-modeler; beth-tester → shaggy-tester; morty-reader → shaggy-reader;
+morty-blind-reader → shaggy-blind-reader; morty-unit-reader →
+shaggy-unit-reader; beth-writer → daphne-writer; beth-synthesizer →
+daphne-synthesizer; morty-flowchart → daphne-flowchart; beth-critic →
+scrappy-critic; beth-skeptic → scrappy-skeptic; beth-recall-judge →
+scrappy-recall-judge. In those records the old prefix also says the model
+family (beth = Opus, morty = Sonnet).
 
 ## Where agents live (user, 2026-11-17)
 
@@ -171,7 +190,7 @@ agent's model means a new name, so old run logs still say which model ran.
   to it by name; never copy a definition. Launchers find an agent by name
   across `workflows/*/agents/`, and a test fails on a duplicate name.
 - General agents, used by the main session or by more than one workflow
-  (`beth-writer`, `beth-critic`, `morty-flowchart`), live in
+  (`daphne-writer`, `scrappy-critic`, `daphne-flowchart`), live in
   `.claude/agents/<name>.md`, the only place Claude Code loads session
   subagents from. Their other files follow the same folder layout.
 - Building an agent always goes through the `new-agent` skill: it asks, item

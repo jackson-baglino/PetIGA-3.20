@@ -1,4 +1,4 @@
-# Work order: M3:Derivation (beth-modeler)
+# Work order: M3:Derivation (velma-modeler)
 
 Run folder: {run}
 Read `{run}/derivation/spec_problem.md`, `{run}/derivation/selection.md` and `{run}/decisions.json` (the

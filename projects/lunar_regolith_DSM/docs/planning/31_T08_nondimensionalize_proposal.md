@@ -94,7 +94,7 @@ substitutes these definitions back. This needs schema changes, which are decisio
 - `task.schema.json`: a new deliverable kind, `sympy_system`, and an optional `value` field on work-order
   symbols. The reference values then live in one place, the work order, which the grader also reads.
   The symbol registry will need the same field later.
-- One line in the definition, `beth-mathematician.md` (lines 3 and 21): "one SymPy expression, a tuple
+- One line in the definition, `velma-mathematician.md` (lines 3 and 21): "one SymPy expression, a tuple
   when the work order asks for a system".
 
 I chose not to restrict the vapor map to an affine one: the agent may write $\rho_v$ in terms of

@@ -250,7 +250,7 @@ justified on two of the four reasons:
 
 So:
 - **the main session** (this one, CLAUDE.md) is for designing and building;
-- **the foreman session** (`beth-foreman`, which already exists) is for running, with you present;
+- **the foreman session** (`fred-lit-foreman`, which already exists) is for running, with you present;
 - **the stage runner** controls the line.
 
 The foreman's job list gets rewritten for the new design: run, read the pause report, explain it to you, give you
@@ -304,7 +304,7 @@ that rule for now.
    (section 4.3)?
 2. **API key:** ask the course whether a Console key is provided and who pays. Until then the plan uses back end B
    on your login, which already follows your no-extra-billing rule (section 4.1).
-3. **Foreman:** keep `beth-foreman` as the interactive run interface, with control in the runner (section 6)?
+3. **Foreman:** keep `fred-lit-foreman` as the interactive run interface, with control in the runner (section 6)?
 4. **Agent SDK for the scout only,** if your login works with it (section 5)?
 
 Everything else in note 20 is agreed, including the stage codes, the condition rule, the discipline order and

@@ -4,7 +4,7 @@
     blind_read.py --run <run folder> [--question Q1]
 
 For each claim the latest memo cites that has an equation or a parameter (from the library's latest version of
-the claim), morty-blind-reader gets only the claim ID, the equation's printed number or the quantity's name, and
+the claim), shaggy-blind-reader gets only the claim ID, the equation's printed number or the quantity's name, and
 the page; never the claimed LaTeX or value. One fresh call per paper, with that paper's cited pages (P1's images,
 as the reader saw them). Reads go to <run>/untrusted/x1/<paper>.json; compare_reads.py compares them. Calls go to
 the run's ledger (<run>/calls.jsonl); a read already made for the same memo version is reused, and
@@ -63,7 +63,7 @@ def main(argv=None):
         with tempfile.TemporaryDirectory() as tmp:
             files = rc.folder_with(show, tmp)
             res, meta = ac.call(tmp, ac.prompt("blind_reader", files=files, items="\n".join(map(item_line, cs))),
-                                "blind", "morty-blind-reader", ledger=run / "calls.jsonl", step="X1", paper=paper)
+                                "blind", "shaggy-blind-reader", ledger=run / "calls.jsonl", step="X1", paper=paper)
         if res is None:
             raise SystemExit(f"X1 blind read failed for {paper}: {meta.get('error')}")
         f.write_text(json.dumps({"memo_version": version, **res}, indent=1))

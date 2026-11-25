@@ -1,4 +1,4 @@
-# Work order: M1:Scope checks (beth-verifier)
+# Work order: M1:Scope checks (velma-verifier)
 
 Run folder: {run}
 Read `{run}/derivation/spec_problem.md` (the claims to test). Do not read anything under docs/planning.

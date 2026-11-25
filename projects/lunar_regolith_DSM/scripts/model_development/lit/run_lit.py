@@ -7,7 +7,7 @@
 
 The orchestrator of the course's Scenario C (Lecture 10), as a script: the phases are known in advance, so no agent
 plans them (plan of 2026-11-24). Agents only judge papers: the screener (tool-less) fills rows from abstracts, the
-existing morty-reader (through lit_read.py) reads the shortlisted papers. Phases, in order:
+existing shaggy-reader (through lit_read.py) reads the shortlisted papers. Phases, in order:
   screen     batches of up to 20 abstracts; each batch's rows are checked by lit_screen.validate_screen_row; a
              batch with rejected rows gets ONE retry with the checker's reasons; rows still rejected become
              needs-person items (not rows)
@@ -40,7 +40,7 @@ import agentlib  # noqa: E402
 from run_line import Ledger  # noqa: E402
 
 LIT = ROOT / "workflows" / "model-development" / "literature"
-SCREENER = ROOT / "workflows" / "model-development" / "agents" / "morty-screener.md"
+SCREENER = ROOT / "workflows" / "model-development" / "agents" / "shaggy-screener.md"
 PY = ROOT / "venv_workflows" / "bin" / "python"
 CLAUDE_BIN = shutil.which("claude") or "claude"
 BUDGET = {"screener_calls": 20, "reader_calls": 60, "hours": 8.0, "batch": 20, "shortlist": 25, "floor": 3,

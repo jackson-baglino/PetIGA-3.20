@@ -162,7 +162,7 @@ def main(argv=None):
                 files = rc.folder_with(show, tmp)
                 res, meta = ac.call(tmp, ac.prompt("checker_verdicts", files=files,
                                                    checklist=json.dumps(checklist["items"]),
-                                                   claims=json.dumps(shown)), "verdicts", "beth-checker",
+                                                   claims=json.dumps(shown)), "verdicts", "velma-checker",
                                     ledger=ledger, step=f"plants_{a.set}", paper=paper, call=k + 1)
             if res is None:
                 print(f"{paper} call {k + 1}: failed ({meta.get('exit')})", flush=True)

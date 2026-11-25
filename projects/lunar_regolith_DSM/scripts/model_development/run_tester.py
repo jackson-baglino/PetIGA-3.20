@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Start beth-tester on the full run's acceptance-test work order, and install its tests after a PASS.
+"""Start shaggy-tester on the full run's acceptance-test work order, and install its tests after a PASS.
 
     venv_workflows/bin/python scripts/model_development/run_tester.py run [--feedback <file>]
     venv_workflows/bin/python scripts/model_development/run_tester.py install --from <tester run folder>
@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "model_development"))
 import launch  # noqa: E402
 from code_step import DEFAULT_CHECKOUT  # noqa: E402
 
-TPL = ROOT / "workflows" / "model-development" / "agents" / "beth-tester" / "tasks" / "_templates" / "acceptance"
+TPL = ROOT / "workflows" / "model-development" / "agents" / "shaggy-tester" / "tasks" / "_templates" / "acceptance"
 GOAL = ROOT / "workflows" / "model-development" / "goal"
 DEST = ROOT / "studies" / "full_run" / "tests"
 
@@ -39,8 +39,8 @@ def run(feedback=None):
     inputs.update({p.name: p for p in sorted((TPL / "inputs").iterdir()) if p.is_file()})
     step = {"template": "acceptance", "task": task, "inputs": {k: str(v) for k, v in inputs.items()},
             "required": ["tests/tests.json"], "grader_args": []}
-    verdict, run_dir = launch.run_agent("beth-tester", task["task_id"], step=step, timeout=3600)
-    print(f"{verdict}: beth-tester; run folder {run_dir}")
+    verdict, run_dir = launch.run_agent("shaggy-tester", task["task_id"], step=step, timeout=3600)
+    print(f"{verdict}: shaggy-tester; run folder {run_dir}")
     return 0 if verdict == "PASS" else 1
 
 

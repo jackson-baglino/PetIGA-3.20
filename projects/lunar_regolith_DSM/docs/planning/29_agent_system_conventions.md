@@ -121,18 +121,18 @@ Three kinds of test, each with a clear job:
    - the right test must fail on it;
    - a meta-test fails if any rule lacks a test or a planted violation.
 
-   An independent reviewer (beth-critic, in a clean folder) may then flag rules the list misses. It may flag;
+   An independent reviewer (scrappy-critic, in a clean folder) may then flag rules the list misses. It may flag;
    it never passes anything.
 
 ## 6. The existing agents
 
-- **beth-writer:** writes and reviews documents, checking every claim, number and citation against its source.
+- **daphne-writer:** writes and reviews documents, checking every claim, number and citation against its source.
   In review mode it reports findings and never edits. I start it for reports, and the model line's write-up
   stage (M9) uses it. **General: keep it in `.claude/agents/`.**
-- **beth-critic:** reads one workflow design and reports problems with concrete failure scenarios, checking
+- **scrappy-critic:** reads one workflow design and reports problems with concrete failure scenarios, checking
   factual assumptions on the web. `scripts/design_critique/run_critique.py` runs it headless in an empty folder.
   **General: keep it.**
-- **beth-unit-checker and morty-unit-reader** belong to the units-verification workflow of 2026-10-22, which
+- **velma-unit-checker and shaggy-unit-reader** belong to the units-verification workflow of 2026-10-22, which
   checked the 54 rows of `memory/semantic/units.md` against page images (run 20261022-155335).
   - They are in `.claude/agents/` because that workflow came before the `workflows/<name>/agents/` convention
     (`scripts/agentlib.py:5`).
@@ -186,7 +186,7 @@ There are 196 tracked Python files [checked]:
   - the units-verification agents moved and that workflow archived (65353818);
   - Lab Report 3 moved to 2026-11-18 (user).
 - **2026-11-18, first:** Lab Report 3 (late deadline 11:59 PM): a tutorial that shows the system working
-  end to end on beth-mathematician and T01.
+  end to end on velma-mathematician and T01.
 - **2026-11-18** (the user may ask for this to run overnight):
   1. ~~Check that the ask rule prompts.~~ Done 2026-11-17: a fresh headless session could write a control
      file but not a file under `workflows/*/agents/`.

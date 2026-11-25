@@ -9,7 +9,7 @@ Writes runs/design-critique/<run_id>/: manifest.json, critiques/<agent>.json, ru
 Refuses to run while the design, the agents, or this folder have uncommitted changes.
 
     venv_workflows/bin/python scripts/design_critique/run_critique.py \
-        --design workflows/literature-review/WORKFLOW.md --agents beth-critic [--focus <questions.md>]
+        --design workflows/literature-review/WORKFLOW.md --agents scrappy-critic [--focus <questions.md>]
 """
 import argparse
 import json

@@ -1,4 +1,4 @@
-"""Tests of the launcher with the fake `claude` (no model is called), on beth-mathematician and task T01.
+"""Tests of the launcher with the fake `claude` (no model is called), on velma-mathematician and task T01.
 
 Each scenario checks the verdict and the run record: PASS, FAIL, ABSTAIN, ERROR; the hooks really run through
 the composed settings; the audit catches a barrier that failed; PROVENANCE.md verifies against manifest.json;
@@ -19,7 +19,7 @@ import launch  # noqa: E402
 import provenance  # noqa: E402
 
 FAKE = KIT / "tests" / "fake_claude.py"
-AGENT, TASK = "beth-mathematician", "T01_heat_weak_form"
+AGENT, TASK = "velma-mathematician", "T01_heat_weak_form"
 
 
 class Scenarios(unittest.TestCase):

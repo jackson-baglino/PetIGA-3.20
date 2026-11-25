@@ -1,4 +1,4 @@
-# Work order: M6 triage (beth-model-foreman)
+# Work order: M6 triage (fred-foreman)
 
 Run folder: {run}
 Test {test_id} still fails after {rounds} fix rounds. Read: the test entry in `{tests_dir}/tests.json` and

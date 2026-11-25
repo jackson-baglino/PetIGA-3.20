@@ -129,7 +129,7 @@ ends with its test passing and a commit.
       **⟂ depends on T-embed:** you write about 20 query-to-paragraph pairs; the local embedding model with the best
       recall is chosen and pinned.
 - [ ] **3.9 You: approve three new agent definitions**: `beth-searcher` (queries, citations to follow),
-      `morty-screener` (relevance) and `beth-scout` (web scout). **Me: Build 8**, Find: search and citation chaining
+      `shaggy-screener` (relevance) and `beth-scout` (web scout). **Me: Build 8**, Find: search and citation chaining
       (F3), screening (F5), scout (F4, on `agentlib`), the coverage ledger, the shortlist report (F6); T-coverage.
 - [ ] **3.10 Build 9: v2 on the nine pilot papers** (T-pilot), compared with the pilot. **⟂ depends:**
       - v2 matches or beats the pilot (calibration passes, the pilot's published claims covered or each gap

@@ -1,4 +1,4 @@
-# Work order: M9:Write-up (beth-writer)
+# Work order: M9:Write-up (daphne-writer)
 
 Write `{doc}`: a teaching document that explains the model, its derivation and its implementation to the
 user, a PhD student who will build on it. Sources (read them; do not write from memory):

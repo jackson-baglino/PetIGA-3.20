@@ -2,8 +2,8 @@
   "comment": "Machine half of the goal brief, version 2 (2026-11-24; version 1 ran the first full run, 20261123-224245, and is in git history). The text half is goal_v2.md. Read by scripts/agentkit/run_line.py.",
   "brief": "workflows/model-development/goal/goal_v2.md",
   "parameters": "workflows/model-development/goal/parameters.json",
-  "foreman": "workflows/model-development/agents/beth-model-foreman.md",
-  "mathematician": "beth-mathematician",
+  "foreman": "workflows/model-development/agents/fred-foreman.md",
+  "mathematician": "velma-mathematician",
   "budget": {
     "hours": 12,
     "agent_calls": 150
@@ -186,7 +186,7 @@
         "paper_id",
         "questions"
       ],
-      "what": "the existing reader (morty-reader) reads one library paper for 1-6 questions; quotes are checked on their pages by script; the paper's extracted equations are attached",
+      "what": "the existing reader (shaggy-reader) reads one library paper for 1-6 questions; quotes are checked on their pages by script; the paper's extracted equations are attached",
       "argv": [
         "{py}",
         "scripts/model_development/lit/lit_read.py",
@@ -214,7 +214,7 @@
     "choose": {
       "by": "agent",
       "template": "choose",
-      "template_task": "workflows/model-development/agents/beth-mathematician/tasks/_templates/choose/task.json",
+      "template_task": "workflows/model-development/agents/velma-mathematician/tasks/_templates/choose/task.json",
       "what": "the mathematician scores at least 4 model types on the brief's criteria and chooses one; give the read steps whose claims it may cite as inputs",
       "required": [
         "choice.json"
@@ -223,13 +223,13 @@
     "derive": {
       "by": "agent",
       "template": "derive",
-      "template_task": "workflows/model-development/agents/beth-mathematician/tasks/_templates/derive/task.json",
+      "template_task": "workflows/model-development/agents/velma-mathematician/tasks/_templates/derive/task.json",
       "what": "the mathematician derives one equation or one relation in graded steps; give the choose step and any earlier derive or read steps as inputs"
     },
     "model": {
       "by": "agent",
       "template": "model",
-      "template_task": "workflows/model-development/agents/beth-mathematician/tasks/_templates/model/task.json",
+      "template_task": "workflows/model-development/agents/velma-mathematician/tasks/_templates/model/task.json",
       "what": "the mathematician writes model.json in the required format from passing derive steps (give them as inputs)",
       "required": [
         "model.json"

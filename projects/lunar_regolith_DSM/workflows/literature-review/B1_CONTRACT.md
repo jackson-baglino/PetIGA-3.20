@@ -243,11 +243,11 @@ frozen final evaluation comes before the nine papers and the memo.
 | P2 | build_index.py | outside | |
 | RI | index/ | outside | |
 | Z1 | zotero_add.py | outside | |
-| E1 | morty-reader | dev | 9/9 papers, b1-dev2; E2 second read outside |
+| E1 | shaggy-reader | dev | 9/9 papers, b1-dev2; E2 second read outside |
 | RR | reads | dev | b1-dev2/untrusted/<paper>/read.json |
 | E3 | quote check | dev | 9/9, in read_check.py (not a separate check_extraction.py) |
 | E3b | check_units.py | outside | |
-| E4 | beth-checker | dev | 9/9, steps 0-2 (last four 2026-10-30) |
+| E4 | velma-checker | dev | 9/9, steps 0-2 (last four 2026-10-30) |
 | RV | verdicts.json | dev | b1-dev2 |
 | X1 | blind re-read (V1) | dev | dev-20261101-kp: 6/6 agree; U3a requires X1 |
 | E5 | revise failed claims | dev | dev-20261101-kp: one claim disputed (c006), sent to U3 |
@@ -260,7 +260,7 @@ frozen final evaluation comes before the nine papers and the memo.
 | L2 | audit.py | outside | |
 | BK | backup archive | dev | dev-20261101-kp: 491 files, restore test passed |
 | R1 | retag reader | outside | |
-| Y1 | beth-synthesizer | dev | Q1 v1, v2 (revise step); Q2/Q3 sections and leads missing |
+| Y1 | daphne-synthesizer | dev | Q1 v1, v2 (revise step); Q2/Q3 sections and leads missing |
 | Y2 | check_citations.py | dev | v2 passes |
 | Y3 | skeptic | dev | v2: 88 supported, 12 overstated, 1 unsupported; 12 omissions (1 high) |
 | RM | memos | dev | in b1-dev2/untrusted/memos, not `memos/b1/` |

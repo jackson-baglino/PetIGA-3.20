@@ -1,4 +1,4 @@
-# Work order: M4:Discretization checks (beth-verifier)
+# Work order: M4:Discretization checks (velma-verifier)
 
 Run folder: {run}
 Read `{run}/derivation/spec.md`, `code_map.json`, `mms/` and the ledger. Do not read docs/planning.

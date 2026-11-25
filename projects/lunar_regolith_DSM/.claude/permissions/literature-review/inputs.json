@@ -7,19 +7,19 @@
     "jerry-screener": [
       "untrusted"
     ],
-    "morty-reader": [
+    "shaggy-reader": [
       "untrusted"
     ],
-    "beth-checker": [
+    "velma-checker": [
       "untrusted"
     ],
-    "morty-blind-reader": [
+    "shaggy-blind-reader": [
       "untrusted"
     ],
     "beth-planter": [
       "untrusted"
     ],
-    "beth-synthesizer": [
+    "daphne-synthesizer": [
       "untrusted",
       "user_private"
     ],
@@ -27,14 +27,14 @@
       "untrusted",
       "user_private"
     ],
-    "beth-skeptic": [
+    "scrappy-skeptic": [
       "untrusted",
       "user_private"
     ],
     "morty-desk": [
       "untrusted"
     ],
-    "beth-recall-judge": [
+    "scrappy-recall-judge": [
       "untrusted",
       "user_private"
     ]

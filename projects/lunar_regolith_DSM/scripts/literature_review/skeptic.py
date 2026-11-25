@@ -46,14 +46,14 @@ def y3(run, question, version, source="library"):
     with tempfile.TemporaryDirectory() as tmp:
         out["support"], m1 = ac.call(tmp, ac.prompt("skeptic_support", memo=memo,
                                                     claims=json.dumps([c for c in used if c["id"] in cited])),
-                                     "skeptic_support", "beth-skeptic",
+                                     "skeptic_support", "scrappy-skeptic",
                                      ledger=run / "calls.jsonl", step="Y3.support", question=question,
                                      version=version)
     with tempfile.TemporaryDirectory() as tmp:
         out["omissions"], m2 = ac.call(tmp, ac.prompt("skeptic_omissions", question=q, memo=memo,
                                                       n_papers=str(len({c["paper"] for c in allc})),
                                                       claims=json.dumps(allc), checklists=json.dumps(lists)),
-                                       "skeptic_omissions", "beth-skeptic",
+                                       "skeptic_omissions", "scrappy-skeptic",
                                        ledger=run / "calls.jsonl", step="Y3.omissions", question=question,
                                        version=version)
     if out["support"] is None or out["omissions"] is None:

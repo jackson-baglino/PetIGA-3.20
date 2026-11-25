@@ -59,7 +59,7 @@ DEFINITION_GLOBS = ["workflows/model-development/agents/*.md", "workflows/model-
                     "workflows/model-development/schemas/*.json", "workflows/model-development/problems/*.md",
                     "scripts/model_development/*.py", "scripts/model_development/*.sh",
                     ".claude/hooks/md_*.py", ".claude/permissions/model-development/agents/*.json",
-                    ".claude/agents/beth-writer.md"]
+                    ".claude/agents/daphne-writer.md"]
 
 
 # ---------------------------------------------------------------- state ----
@@ -139,7 +139,7 @@ def cmd_init(a):
         index_meta = {k: json.loads(v) for k, v in con.execute("SELECT key, value FROM meta")}
         con.close()
     version = subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip()
-    agents = {n: md_agent.load(n) for n in ("beth-modeler", "beth-verifier", "beth-model-foreman", "beth-writer")}
+    agents = {n: md_agent.load(n) for n in ("velma-modeler", "velma-verifier", "fred-foreman", "daphne-writer")}
     manifest = {"run_id": a.run, "problem": a.problem, "dev": a.dev, "created": now(),
                 "git_commit": git("rev-parse", "HEAD"), "dirty_definitions": bool(dirty),
                 "claude_code_version": version,
@@ -361,7 +361,7 @@ def run_checks(rdir, stage, pattern, args=()):
 def verifier_checks(rdir, st, stage, wo_name, pattern):
     reads, bash = verifier_roots(rdir)
     task = work_order(wo_name, run=rdir)
-    out = agent_step(rdir, st, stage, "beth-verifier", f"{stage}_verifier", task, cwd=rdir, reads=reads,
+    out = agent_step(rdir, st, stage, "velma-verifier", f"{stage}_verifier", task, cwd=rdir, reads=reads,
                      writes=[str(rdir / "checks")], bash=bash)
     if out is None:
         return None
@@ -402,7 +402,7 @@ def gate_summary(rdir, st, stage, outputs):
     gate = GATES[stage]
     task = work_order("gate", run=rdir, gate=gate, stage=stage, outputs=", ".join(outputs))
     reads = [str(rdir), str(WF / "problems")] + ([st["tests_dir"]] if st.get("tests_dir") else [])
-    md_agent.call(rdir, stage, "beth-model-foreman", f"{stage}_gate", task, "gate", cwd=rdir, read_roots=reads,
+    md_agent.call(rdir, stage, "fred-foreman", f"{stage}_gate", task, "gate", cwd=rdir, read_roots=reads,
                   write_roots=[str(rdir / "gates")], deny_roots=deny_common(), timeout=1200)
     st["stages"][stage] = {"status": "gate_waiting", "note": f"read gates/{gate}.md"}
     save_state(rdir, st)
@@ -427,7 +427,7 @@ def st_derivation_stage(rdir, st, stage):
         kw["petsc_dir"] = os.environ.get("PETSC_DIR", "/Users/jacksonbaglino/Petsc-3.20")
         reads = reads + [os.path.join(kw["petsc_dir"], "src", "ts")]
     task = work_order(f"{stage}_modeler", **kw)
-    out = agent_step(rdir, st, stage, "beth-modeler", f"{stage}_modeler", task, cwd=rdir, reads=reads,
+    out = agent_step(rdir, st, stage, "velma-modeler", f"{stage}_modeler", task, cwd=rdir, reads=reads,
                      writes=[str(rdir / "derivation")], bash=bash, stop_check=struct_cmd(stage, rdir, **struct_kw),
                      struct=lambda: run_struct(stage, rdir, **struct_kw))
     if out is None:
@@ -486,7 +486,7 @@ def st_test_lock(rdir, st):
             rf"{re.escape(str(wtp))} --out {re.escape(str(rdir))}/tests --draft",
             rf"{re.escape(str(ROOT / 'venv_lunar' / 'bin' / 'python'))}( -[IuBE])* {re.escape(str(tests_dir))}/[\w./-]+\.py( .*)?"]
     denies = deny_common() + [str(wtp / "src"), str(wtp / "include"), str(wtp / "toy")]
-    out = agent_step(rdir, st, "M5", "beth-verifier", "M5_verifier", task, cwd=wtp, reads=reads, writes=writes,
+    out = agent_step(rdir, st, "M5", "velma-verifier", "M5_verifier", task, cwd=wtp, reads=reads, writes=writes,
                      bash=bash, denies=denies,
                      stop_check=struct_cmd("M5", rdir, tests=tests_dir / "tests.json"),
                      struct=lambda: run_struct("M5", rdir, tests=tests_dir / "tests.json"))
@@ -539,7 +539,7 @@ def st_implementation(rdir, st):
             task = work_order("M6_modeler", run=rdir, worktree=st["worktree"], worktree_project=wtp,
                               tests_dir=st["tests_dir"], layer=layer, layer_tests=", ".join(layer_ids),
                               earlier_tests=", ".join(earlier) or "none", feedback=feedback)
-            out, _ = md_agent.call(rdir, "M6", "beth-modeler", f"M6_{layer}_r{rnd}", task, "result", cwd=wtp,
+            out, _ = md_agent.call(rdir, "M6", "velma-modeler", f"M6_{layer}_r{rnd}", task, "result", cwd=wtp,
                                    read_roots=reads, write_roots=code, deny_roots=denies, bash_allow=bash,
                                    timeout=3600)
             res = run_tests(rdir, st, layer_ids + earlier)
@@ -583,7 +583,7 @@ def triage(rdir, st, test_id, rounds, last):
                if last.get("status") == "dispute" else "")
     task = work_order("M6_triage", run=rdir, test_id=test_id, rounds=rounds, tests_dir=st["tests_dir"], n=n,
                       dispute=dispute)
-    out, _ = md_agent.call(rdir, "M6", "beth-model-foreman", f"M6_triage_{n}", task, "triage", cwd=rdir,
+    out, _ = md_agent.call(rdir, "M6", "fred-foreman", f"M6_triage_{n}", task, "triage", cwd=rdir,
                            read_roots=[str(rdir), st["tests_dir"]], write_roots=[str(rdir / "triage")],
                            deny_roots=deny_common(), timeout=1200)
     (rdir / "triage" / f"{n}.json").write_text(json.dumps(out, indent=1))
@@ -592,7 +592,7 @@ def triage(rdir, st, test_id, rounds, last):
     if route == "test":
         task = work_order("M6_testfix", run=rdir, test_id=test_id, n=n)
         tdir = st["tests_dir"]
-        md_agent.call(rdir, "M6", "beth-verifier", f"M6_testfix_{n}", task, "result", cwd=Path(tdir),
+        md_agent.call(rdir, "M6", "velma-verifier", f"M6_testfix_{n}", task, "result", cwd=Path(tdir),
                       read_roots=[str(rdir / "derivation"), str(rdir / "triage"), str(rdir / "tests"), tdir],
                       write_roots=[tdir], deny_roots=deny_common() + [str(wtp / "src"), str(wtp / "include"),
                                                                       str(wtp / "toy")], timeout=1800)
@@ -634,7 +634,7 @@ def st_performance(rdir, st):
             rf"{re.escape(str(RUN_TEST))} --tests {re.escape(st['tests_dir'])}/tests\.json --id [\w.-]+ --project "
             rf"{re.escape(str(wtp))} --out {re.escape(str(rdir))}/tests"]
     code = [str(wtp / d) for d in PROBLEMS[st["problem"]]["code_dirs"]] + [str(wtp / "inputs")]
-    out = agent_step(rdir, st, "M8", "beth-modeler", "M8_modeler", task, cwd=wtp,
+    out = agent_step(rdir, st, "M8", "velma-modeler", "M8_modeler", task, cwd=wtp,
                      reads=[str(rdir), str(wtp)], writes=code + [str(rdir)], bash=bash,
                      denies=deny_common() + [st["tests_dir"]])
     if out is None:
@@ -653,13 +653,13 @@ def st_writeup(rdir, st):
     fb = feedback_text(st, "M9")
     for attempt in (1, 2):
         task = work_order("M9_writer", run=rdir, doc=doc, feedback=fb)
-        out = agent_step(rdir, st, "M9", "beth-writer", f"M9_writer_{attempt}", task, cwd=rdir, reads=reads,
+        out = agent_step(rdir, st, "M9", "daphne-writer", f"M9_writer_{attempt}", task, cwd=rdir, reads=reads,
                          writes=[str(doc.parent)], bash=[], stop_check=struct_cmd("M9", rdir, doc=doc),
                          struct=lambda: run_struct("M9", rdir, doc=doc))
         if out is None:
             return False
         task = work_order("M9_student", doc=doc, review=review)
-        md_agent.call(rdir, "M9", "beth-writer", f"M9_student_{attempt}", task, "result", cwd=doc.parent,
+        md_agent.call(rdir, "M9", "daphne-writer", f"M9_student_{attempt}", task, "result", cwd=doc.parent,
                       read_roots=[str(doc)], write_roots=[str(review.parent)], deny_roots=deny_common(), timeout=1800)
         if attempt == 1:
             fb = f"\nA fresh student read the document; resolve every item in {review}.\n"

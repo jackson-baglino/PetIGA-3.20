@@ -1,4 +1,4 @@
-# Work order: M4:Discretization (beth-modeler)
+# Work order: M4:Discretization (velma-modeler)
 
 Run folder: {run}
 Read the ledger and `derivation.md` in `{run}/derivation/`, `{run}/decisions.json`, and in {root}:

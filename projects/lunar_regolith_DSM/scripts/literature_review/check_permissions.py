@@ -174,7 +174,7 @@ def review_session_entry(s, classes):
 
 
 def definition_faults(root, adir):
-    """Each agent definition loads (pinned model, name prefix from the model family), has a settings file, and
+    """Each agent definition loads (pinned model, a character name), has a settings file, and
     its tools are exactly the tools that file allows."""
     sys.path.insert(0, os.path.join(root, "scripts"))
     sys.path.insert(0, os.path.join(root, "scripts", "literature_review"))

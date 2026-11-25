@@ -5,13 +5,13 @@
 
 Pages are P1's 300 dpi images (<run>/untrusted/content/<paper>/<copy hash>/images), given to the
 agents scaled to 2,000 px on the long edge (T-res, §9 item 45). Steps, each a fresh headless call:
-  E1   morty-reader: the whole paper and the brief's questions -> claims, symbols
+  E1   shaggy-reader: the whole paper and the brief's questions -> claims, symbols
   E3   script: each quote found on its cited page in the PDF's text layer, unique, >= 8 words
-  E4.0 beth-checker: the whole paper, no claims -> applicability checklist (in parts, as E1,
+  E4.0 velma-checker: the whole paper, no claims -> applicability checklist (in parts, as E1,
        for a paper over MAX_PAGES)
-  E4.1 beth-checker: equation and value claims named only by number or quantity and page
+  E4.1 velma-checker: equation and value claims named only by number or quantity and page
        -> blind transcription, compared with the reader's by script
-  E4.2 beth-checker, per group of up to 4 cited pages: the claims, the checklist, E3 flags
+  E4.2 velma-checker, per group of up to 4 cited pages: the claims, the checklist, E3 flags
        -> verdicts with meaning fields
 Everything is written under <run>/untrusted/<paper_id>/; every agent call, failed ones too, is
 appended to calls.jsonl there. A summary with counts and token usage only goes to
@@ -108,7 +108,7 @@ def applicability(pages, qs, ledger, **tag):
         with tempfile.TemporaryDirectory() as tmp:
             files = folder_with(part, tmp) + what
             r, meta = ac.call(tmp, ac.prompt("checker_applicability", files=files, questions=qs),
-                              "checklist", "beth-checker", ledger=ledger, step="E4.0", part=k, **tag)
+                              "checklist", "velma-checker", ledger=ledger, step="E4.0", part=k, **tag)
         if r is None:
             return None, meta
         res["pages_read"] += r["pages_read"]
@@ -217,7 +217,7 @@ def main(argv=None):
         for k, part, what in parts(pages):
             with tempfile.TemporaryDirectory() as tmp:
                 files = folder_with(part, tmp) + what.replace("another call", "another reader")
-                r, meta = ac.call(tmp, ac.prompt("reader", files=files, questions=qs), "read", "morty-reader",
+                r, meta = ac.call(tmp, ac.prompt("reader", files=files, questions=qs), "read", "shaggy-reader",
                                   ledger=ledger, step="E1", part=k)
             if r is None:
                 fail(f"E1 failed: {meta}")
@@ -257,7 +257,7 @@ def main(argv=None):
                 with tempfile.TemporaryDirectory() as tmp:
                     files = folder_with([by_num[p] for p in sorted(need) if p in by_num][:MAX_IMAGES], tmp)
                     blind, meta = ac.call(tmp, ac.prompt("checker_blind", files=files, items="\n".join(items)),
-                                          "blind", "beth-checker", ledger=ledger, step="E4.1")
+                                          "blind", "velma-checker", ledger=ledger, step="E4.1")
                 if blind is None:
                     fail(f"E4.1 failed: {meta}")
             save("blind", blind)
@@ -278,7 +278,7 @@ def main(argv=None):
                     files = folder_with(show, tmp)
                     res, meta = ac.call(tmp, ac.prompt("checker_verdicts", files=files,
                                                        checklist=json.dumps(checklist["items"]),
-                                                       claims=json.dumps(shown)), "verdicts", "beth-checker",
+                                                       claims=json.dumps(shown)), "verdicts", "velma-checker",
                                          ledger=ledger, step="E4.2", pages=g)
                 if res is None:
                     fail(f"E4.2 failed on pages {g}: {meta}")

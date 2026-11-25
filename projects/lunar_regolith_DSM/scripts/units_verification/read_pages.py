@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""S2 of units-verification: blind reads of each page by morty-unit-reader.
+"""S2 of units-verification: blind reads of each page by shaggy-unit-reader.
 
     python scripts/units_verification/read_pages.py --run-id <id> [--rereads] [--only SOURCE:PAGE ...]
                                                     [--repeat N --out-dir reads_repeat]
@@ -19,7 +19,7 @@ import agents
 import render_pages
 import uvlib
 
-AGENT = "morty-unit-reader"
+AGENT = "shaggy-unit-reader"
 NULLABLE = {"type": ["string", "null"]}
 SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["reads"],

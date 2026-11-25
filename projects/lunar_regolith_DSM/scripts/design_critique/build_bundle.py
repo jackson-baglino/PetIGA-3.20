@@ -1,6 +1,6 @@
 """Bundle several committed files into one design file for a critic that may read only one file.
 
-The critic (beth-critic) reads only WORKFLOW.md in its clean folder. To review a plan that lives in many files,
+The critic (scrappy-critic) reads only WORKFLOW.md in its clean folder. To review a plan that lives in many files,
 this script writes them, in the order of a list file, into one Markdown file: a preamble, then each file under
 a header with its path, the git ref it came from, its line range and its sha256. The bundle is then passed to
 run_critique.py with --design.

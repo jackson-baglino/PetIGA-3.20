@@ -105,7 +105,7 @@ banner at the start of each session.
 
    This also answers the TA's point about a quantitative evaluation better than another
    literature-review pass.
-9. **One fresh-context review at the end.** `beth-writer`, in review mode, reads the finished
+9. **One fresh-context review at the end.** `daphne-writer`, in review mode, reads the finished
    derivation and the papers it cites, but not the agent's notes. It reports problems with concrete
    failure cases.
 10. **Fixed notation.** A notation table the agent must use, and may not add to without saying so:
@@ -194,7 +194,7 @@ Deterministic gates:
 - An allow rule so these agents can read library/papers/*/ (auto mode currently blocks it).
 
 Evaluation, after stage 1: a script compares the deriver's strong form with doc 18 term by term;
-then beth-writer in review mode reads derivation.md and the cited pages (not the ledger notes) and
+then daphne-writer in review mode reads derivation.md and the cited pages (not the ledger notes) and
 reports problems with concrete failure cases.
 
 Process: propose the agent files, hooks, permissions and the folder layout to me first, with

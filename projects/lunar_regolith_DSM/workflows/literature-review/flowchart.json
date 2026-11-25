@@ -319,7 +319,7 @@
    "lane": "agent",
    "row": 8,
    "kind": "agent",
-   "title": "E1 morty-reader (E2: second independent read of core papers)",
+   "title": "E1 shaggy-reader (E2: second independent read of core papers)",
    "model": "claude-sonnet-5-5",
    "tools": [
     "Read"
@@ -421,7 +421,7 @@
    "lane": "agent",
    "row": 10,
    "kind": "agent",
-   "title": "E4 beth-checker (per 3 to 5 pages)",
+   "title": "E4 velma-checker (per 3 to 5 pages)",
    "model": "claude-opus-5-5",
    "tools": [
     "Read"
@@ -478,7 +478,7 @@
    "lane": "agent",
    "row": 11,
    "kind": "agent",
-   "title": "E5 morty-reader (revise, at most 2 rounds)",
+   "title": "E5 shaggy-reader (revise, at most 2 rounds)",
    "model": "claude-sonnet-5-5",
    "tools": [
     "Read"
@@ -646,7 +646,7 @@
    "lane": "agent",
    "row": 15,
    "kind": "agent",
-   "title": "Y1 beth-synthesizer (on request at U4, or at close)",
+   "title": "Y1 daphne-synthesizer (on request at U4, or at close)",
    "model": "claude-opus-5-5",
    "tools": [],
    "job": "Writes one memo per question from every verified claim for it, by fixed query, citing claim versions; splits large sets.",
@@ -688,7 +688,7 @@
    "lane": "agent",
    "row": 15.25,
    "kind": "agent",
-   "title": "Y1b beth-synthesizer: redraft after claim review",
+   "title": "Y1b daphne-synthesizer: redraft after claim review",
    "model": "claude-opus-5-5",
    "tools": [],
    "job": "After L1b: if the user's claim review withdrew a claim the memo cites, or confirmed a disputed one it never had, revises the memo for those only.",
@@ -768,7 +768,7 @@
    "lane": "agent",
    "row": 16,
    "kind": "agent",
-   "title": "Y3 beth-memo-checker (+ beth-skeptic, model-critical)",
+   "title": "Y3 beth-memo-checker (+ scrappy-skeptic, model-critical)",
    "model": "claude-opus-5-5",
    "tools": [],
    "job": "Call 1 judges support on the cited claims only; call 2 lists omitted or contradicting claims and passages.",
@@ -920,12 +920,12 @@
    "lane": "agent",
    "row": 14.6,
    "kind": "agent",
-   "title": "R1 morty-reader (task: retag; when a question is added or changed)",
+   "title": "R1 shaggy-reader (task: retag; when a question is added or changed)",
    "model": "claude-sonnet-5-5",
    "tools": [
     "Read"
    ],
-   "job": "For a new or changed question: a passage search finds pages, the reader proposes questions[] additions, beth-checker confirms.",
+   "job": "For a new or changed question: a passage search finds pages, the reader proposes questions[] additions, velma-checker confirms.",
    "details": [
     "Question IDs are versioned (Q2@v1)",
     "Recorded in the manifest"
@@ -999,7 +999,7 @@
    "lane": "agent",
    "row": 10.5,
    "kind": "agent",
-   "title": "X1 morty-blind-reader + ocr_math.py",
+   "title": "X1 shaggy-blind-reader + ocr_math.py",
    "model": "claude-sonnet-5-5; math OCR model",
    "tools": [
     "Read (tiles only)"

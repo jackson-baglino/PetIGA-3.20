@@ -1,4 +1,4 @@
-# Work order: M6:Implementation, layer "{layer}" (beth-modeler)
+# Work order: M6:Implementation, layer "{layer}" (velma-modeler)
 
 Run folder: {run}
 Feature worktree (your only write area): {worktree}

@@ -1,4 +1,4 @@
-# Work order: M6 test fix (beth-verifier)
+# Work order: M6 test fix (velma-verifier)
 
 Run folder: {run}
 The foreman routed a failure of test {test_id} to you: `{run}/triage/{n}.json`. Read it, the test entry,

@@ -1,4 +1,4 @@
-# Work order: M1:Scope (beth-modeler)
+# Work order: M1:Scope (velma-modeler)
 
 Run folder: {run}
 Problem brief: {problem}

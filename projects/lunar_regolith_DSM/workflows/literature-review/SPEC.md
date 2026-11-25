@@ -79,21 +79,21 @@ Contents:
 |---|---|---|---|---|---|
 | user | human | — | — | — | approves F1, F6, L2, M4, C1, the freeze; settles G2 mismatches |
 | main session | interactive Claude Code | session default | designs and builds | yes | broad; **cannot start a non-dev run** (guard, §9) |
-| `beth-foreman` | interactive Claude Code agent | `claude-opus-5-5` | permissions (no edits in execute); information (clean context) | yes | runs `run_*.py` (init, status, run, verify), `lr_status.py`, `lr_backlog.py`, `git status/log`; no edits, no approvals, no untrusted text |
+| `fred-lit-foreman` | interactive Claude Code agent | `claude-opus-5-5` | permissions (no edits in execute); information (clean context) | yes | runs `run_*.py` (init, status, run, verify), `lr_status.py`, `lr_backlog.py`, `git status/log`; no edits, no approvals, no untrusted text |
 | stage runner | script | — | — | — | starts stations through `wf_launch.py` sandbox profiles |
 | `beth-searcher` | single call | `claude-opus-5-5` | judgment (search strategy) | no | none (no tools) |
-| `morty-screener` | single call | `claude-sonnet-5-5` | judgment (relevance); breadth (per discipline) | no | none |
+| `shaggy-screener` | single call | `claude-sonnet-5-5` | judgment (relevance); breadth (per discipline) | no | none |
 | `beth-scout` | **agent** | `claude-opus-5-5` | permissions (web); breadth | **yes** | WebSearch, WebFetch only; no Read/Write/Bash |
-| `morty-reader` | single call | `claude-sonnet-5-5` | judgment (extraction) | no | none |
-| `beth-checker` | single call | `claude-opus-5-5` | **information** (never sees the reader's reasoning); judgment | no | none |
-| `morty-blind-reader` | single call | `claude-sonnet-5-5` | **information** (never sees the fact) | no | none |
-| `beth-synthesizer` | single call | `claude-opus-5-5` | judgment (writing) | no | none |
-| `beth-skeptic` | single call | `claude-opus-5-5` | information (sees memo and facts, not the drafting); judgment | no | none |
-| `beth-recall-judge` | single call | `claude-opus-5-5` | judgment (does a fact match a gold statement) | no | none |
+| `shaggy-reader` | single call | `claude-sonnet-5-5` | judgment (extraction) | no | none |
+| `velma-checker` | single call | `claude-opus-5-5` | **information** (never sees the reader's reasoning); judgment | no | none |
+| `shaggy-blind-reader` | single call | `claude-sonnet-5-5` | **information** (never sees the fact) | no | none |
+| `daphne-synthesizer` | single call | `claude-opus-5-5` | judgment (writing) | no | none |
+| `scrappy-skeptic` | single call | `claude-opus-5-5` | information (sees memo and facts, not the drafting); judgment | no | none |
+| `scrappy-recall-judge` | single call | `claude-opus-5-5` | judgment (does a fact match a gold statement) | no | none |
 
 Names follow the house rule (`<character>-<purpose>`, prefix set by the model family). New definitions
-(`beth-searcher`, `morty-screener`, `beth-scout`) go on `main` only after the user approves them. Models are pinned
-in the model map (`MODELS`, `agent_call.py`), never as aliases. Revisions (R4) use `morty-reader` with the revise
+(`beth-searcher`, `shaggy-screener`, `beth-scout`) go on `main` only after the user approves them. Models are pinned
+in the model map (`MODELS`, `agent_call.py`), never as aliases. Revisions (R4) use `shaggy-reader` with the revise
 task.
 
 **Single-call mechanism (back end B).** `agentlib.call_agent()` runs `claude -p` with:
@@ -123,30 +123,30 @@ Gate:
 
 | Code: name | D/R | Done by | Per | Input | Output | Checked by | Gate |
 |---|---|---|---|---|---|---|---|
-| **C1: calibrate checker** | D+R | `check_plants.py` + `beth-checker`; scored by `calibrate.py` | once per freeze | held-out plants and controls (§6) | score report | pass rules (§6) | B (user accepts) |
+| **C1: calibrate checker** | D+R | `check_plants.py` + `velma-checker`; scored by `calibrate.py` | once per freeze | held-out plants and controls (§6) | score report | pass rules (§6) | B (user accepts) |
 | **F1: approve discipline brief** | user | user | once | questions, seeds, scope, inclusion rules, recall list (about 20 must-find papers) | `brief.json` v*n* | schema | B |
 | **F2: write queries** | D | `beth-searcher` | once | brief | `queries.json` | schema; queries are logged and shown at F6 | — |
 | **F3: search and chain** | R | `search.py` | once, hop by hop | queries, seeds | `candidates` rows (source, query or hop, IDs) | dedupe by DOI, OpenAlex ID, normalized title; stop rule (§7.3) | — |
 | **F3b: choose citations to follow** | D | `beth-searcher` | paper (per hop) | one included paper's reference list | `follow[]` with reasons | stop rule | — |
 | **F4: scout the web** | D (loop) | `beth-scout` via `agentlib` | once | brief, current candidate list (titles, DOIs) | `proposals[]` (title, DOI or URL, reason) | each proposal goes through F3's dedupe and G2's identity check | — |
-| **F5: screen relevance** | D | `morty-screener` | cand | title, abstract, brief | `{decision: include/exclude/other_discipline, discipline, reason, core_rank}` | coverage ledger: every candidate has exactly one decision | — |
+| **F5: screen relevance** | D | `shaggy-screener` | cand | title, abstract, brief | `{decision: include/exclude/other_discipline, discipline, reason, core_rank}` | coverage ledger: every candidate has exactly one decision | — |
 | **F6: approve shortlist** | user | user | once | shortlist; a random sample of 20 rejects; queries and their hits; recall test result | approved list; the core set (seeds + top-ranked) | recall ≥ the brief's target, or the user accepts | B |
 | **G1: fetch** | R | `fetch.py` | paper | DOI | PDF (+ LaTeX or XML source where open) | order: Zotero (`zotero_pull.py`), Unpaywall/OpenAlex open access, arXiv only if nowhere else; else the user's fetch list | R (list) |
 | **G2: check copy** | R | `check_copy.py` | paper | PDF, DOI | identity record | Crossref title and authors on page 1; retraction status; hash | B on mismatch |
 | **G3: prepare paper** | R | `prepare.py` (MinerU, `venv_docparse`, offline sandbox) | paper | PDF | page images (300 dpi), text, LaTeX equations with printed numbers, `layout.json`, **paragraph IDs** | coverage of ink by layout blocks; equation-number pass | — |
 | **G4: index paragraphs** | R | `index.py` | paper | G3 text with paragraph IDs | layer 1 index (keyword: SQLite FTS5; meaning: local embedding model, chosen by T-embed) | rebuild gives identical hashes | — |
-| **R1: extract facts** | D | `morty-reader` | group (core papers) | page images + numbered paragraphs of the group; brief (for tags only) | `facts[]` (§5) | schema | — |
+| **R1: extract facts** | D | `shaggy-reader` | group (core papers) | page images + numbered paragraphs of the group; brief (for tags only) | `facts[]` (§5) | schema | — |
 | **R2: quote check** | R | `quote_check.py` | paper | facts, G3 text | per-fact pass or fail | quote ≥ 8 words, found **inside its paragraph ID**, unique; the same for each condition's quote | R (failures) |
-| **R3a: assumption list** | D | `beth-checker` | paper | the whole paper (images + paragraphs), no facts | `assumptions[]` with paragraph IDs | quotes checked as in R2 | — |
-| **R3: check facts** | D | `beth-checker` | group | the group's facts (statements, quotes, conditions; no reader reasoning), the group's pages, the assumption list | per fact: verdict; per condition: label (§6.2); missing conditions with quote and paragraph ID | missing-condition quotes checked as in R2 | — |
-| **R4: revise facts** | D | `morty-reader` (revise task) | fact | the failed fact, the checker's report, cited and condition pages | revised fact or withdrawal | back through R2 and R3; at most 2 rounds (§7.2) | R (after 2 rounds) |
-| **R5: blind reread** | D+R | `morty-blind-reader` + `compare_reads.py` | paper | page images + item pointers only ("equation 13, page 4"; "the value of α_c, page 6") | transcriptions | compared by script with the fact (`compare_reads.py`: canonical LaTeX; values normalized) | R (disagreements) |
+| **R3a: assumption list** | D | `velma-checker` | paper | the whole paper (images + paragraphs), no facts | `assumptions[]` with paragraph IDs | quotes checked as in R2 | — |
+| **R3: check facts** | D | `velma-checker` | group | the group's facts (statements, quotes, conditions; no reader reasoning), the group's pages, the assumption list | per fact: verdict; per condition: label (§6.2); missing conditions with quote and paragraph ID | missing-condition quotes checked as in R2 | — |
+| **R4: revise facts** | D | `shaggy-reader` (revise task) | fact | the failed fact, the checker's report, cited and condition pages | revised fact or withdrawal | back through R2 and R3; at most 2 rounds (§7.2) | R (after 2 rounds) |
+| **R5: blind reread** | D+R | `shaggy-blind-reader` + `compare_reads.py` | paper | page images + item pointers only ("equation 13, page 4"; "the value of α_c, page 6") | transcriptions | compared by script with the fact (`compare_reads.py`: canonical LaTeX; values normalized) | R (disagreements) |
 | **L1: publish** | R | `curator.py` | paper | facts passing R2, R3 and R5 | layer 2 records, v1 | schema; one writer | — |
 | **L2: your fact review** | user | `review.py` (renamed `u3_review.py`) in the user's terminal | once | disputed facts, R5 disagreements, R4 failures after 2 rounds; each with paper, page, **paragraph**, quote, conditions, checker report | decisions right/wrong/unsure (with `--redo`) | — | B |
 | **L3: publish your decisions** | R | `curator.py --after-review` | paper | L2 decisions | new versions; rejected facts marked `rejected_by_user`, never deleted | — | — |
-| **M1: draft memo** | D | `beth-synthesizer` | once | layer 2 facts for the brief's questions (JSON) | memo with fact-ID citations | — | — |
+| **M1: draft memo** | D | `daphne-synthesizer` | once | layer 2 facts for the brief's questions (JSON) | memo with fact-ID citations | — | — |
 | **M2: citation check** | R | `check_citations.py` | once | memo, facts | pass or fail per sentence | every sentence cites (except marked options, gaps, *library silent*); numbers and units match the cited fact | — |
-| **M3: skeptic review** | D | `beth-skeptic` | once | memo, cited facts | objections[] | revision then M2 again; leftovers go to the user | R |
+| **M3: skeptic review** | D | `scrappy-skeptic` | once | memo, cited facts | objections[] | revision then M2 again; leftovers go to the user | R |
 | **M4: approve memo** | user | user | once | memo, M2 and M3 reports | approval | — | B |
 | **K1: backup** | R | `backup.py` + `restore_test.py` | once | library, memo | dated archive + hash manifest | restore into an empty folder: 0 mismatches; M2 on the restored memo passes | — |
 
@@ -417,7 +417,7 @@ The v2 build runs alongside model work:
 - **Build 7** Get: `fetch.py` (G1), G2 extended to retraction status; `index.py` with FTS5 + embedding (G4); T-embed.
 - **Build 8** Find:
   - `search.py` (F3, OpenAlex and Semantic Scholar, chaining and stop rule);
-  - `beth-searcher`, `morty-screener`, `beth-scout` definitions (user approves);
+  - `beth-searcher`, `shaggy-screener`, `beth-scout` definitions (user approves);
   - the coverage ledger;
   - the F6 report;
   - T-recall, T-coverage.

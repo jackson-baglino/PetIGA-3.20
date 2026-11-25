@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "shaggy-tester answer",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "tests",
+    "questions"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "done",
+        "blocked"
+      ]
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "checks",
+          "expected",
+          "source",
+          "catches",
+          "tolerance_proposed",
+          "tolerance_why",
+          "files"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "checks": {
+            "type": "string"
+          },
+          "expected": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "catches": {
+            "type": "string"
+          },
+          "tolerance_proposed": {
+            "type": "string"
+          },
+          "tolerance_why": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

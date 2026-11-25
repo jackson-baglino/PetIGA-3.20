@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read one library paper with given questions: morty-reader claims, a quote check, and the MinerU equations.
+"""Read one library paper with given questions: shaggy-reader claims, a quote check, and the MinerU equations.
 
     venv_workflows/bin/python scripts/model_development/lit/lit_read.py \\
         --paper-id ID --questions questions.json --out <dir> [--copy HASHPREFIX]
@@ -7,14 +7,14 @@
 questions.json: a list of strings, or {"questions": [...]}, items either strings or {"id", "text"}.
 
 Reuses the B1 reading station's code (scripts/literature_review/read_check.py, imported, unchanged):
-  E1  morty-reader (claude-sonnet-5-5, headless through agent_call.py, its own permissions and sandbox) reads
+  E1  shaggy-reader (claude-sonnet-5-5, headless through agent_call.py, its own permissions and sandbox) reads
       the paper's 300 dpi page images, taken from the library copy (read_check.render scales them to 2,000 px
       and takes each page's text layer from the PDF with mutool). A paper over 40 pages is read in parts, a
       fresh reader per part, as in B1. The reader's schema labels questions Q1 to Q3, so up to three
       questions go to one reader call; more are read in groups of three, and the labels are mapped back.
   E3  read_check.check_quotes: each quote is found on its cited page of the PDF text layer, on that page
       only, and has >= 8 words.
-Not run: E4 (beth-checker). Claims are checked by a person for now.
+Not run: E4 (velma-checker). Claims are checked by a person for now.
 
 Writes
   <dir>/claims.json       questions, claims (each with "quote_check"), symbols, sections, flags, and the paper's
@@ -139,7 +139,7 @@ def read(pages, qgroup, ledger, paper_id, gi):
     for k, part, what in RC.parts(pages):
         with tempfile.TemporaryDirectory() as tmp:
             files = RC.folder_with(part, tmp) + what.replace("another call", "another reader")
-            r, meta = ac.call(tmp, ac.prompt("reader", files=files, questions=qs), "read", "morty-reader",
+            r, meta = ac.call(tmp, ac.prompt("reader", files=files, questions=qs), "read", "shaggy-reader",
                               ledger=ledger, step="E1", part=k, group=gi, paper=paper_id)
         if r is None:
             raise SystemExit(f"E1 failed (question group {gi}, part {k}): {meta.get('error')}")
@@ -195,7 +195,7 @@ def main(argv=None):
     doc = {"made": datetime.datetime.now().isoformat(timespec="seconds"), "tool": "lit_read.py",
            "paper_id": a.paper_id, "copy": copy, "pdf_sha256": L.sha256(pdf), "pages": len(pages),
            "questions": questions, "questions_sha256": qhash,
-           "reader": {"agent": "morty-reader", "model": ac.MODELS["morty"]},
+           "reader": {"agent": "shaggy-reader", "model": ac.MODELS["shaggy-reader"]},
            "claims": claims, "symbols": res["symbols"], "section_map": res["section_map"],
            "nothing_relevant_pages": sorted(set(res["nothing_relevant_pages"])), "flags": res["flags"],
            "equations": eqs,

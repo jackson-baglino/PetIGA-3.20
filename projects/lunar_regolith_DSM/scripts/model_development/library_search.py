@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Keyword search over the paper library, with verbatim results and quote checks.
 
-The model line's math agent (beth-modeler) uses this to find passages in the
+The model line's math agent (velma-modeler) uses this to find passages in the
 papers; it then opens the page itself before relying on one. Everything here is
 deterministic: SQLite FTS5 (porter + unicode61 tokenizer), no embeddings, no
 model calls. The index is built from the library files and can be rebuilt and

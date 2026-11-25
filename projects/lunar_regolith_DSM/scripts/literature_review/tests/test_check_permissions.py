@@ -44,11 +44,11 @@ class CheckPermissions(unittest.TestCase):
         self.assertEqual(self.faults(), [])
 
     def test_reader_with_web_and_private_inputs_fails(self):
-        self.edit(os.path.join(PERM, "agents", "morty-reader.settings.json"),
+        self.edit(os.path.join(PERM, "agents", "shaggy-reader.settings.json"),
                   lambda d: d["permissions"]["allow"].append("WebSearch"))
         self.edit(os.path.join(PERM, "inputs.json"),
-                  lambda d: d["agents"]["morty-reader"].append("user_private"))
-        self.assertTrue(any("morty-reader: holds all three" in f for f in self.faults()))
+                  lambda d: d["agents"]["shaggy-reader"].append("user_private"))
+        self.assertTrue(any("shaggy-reader: holds all three" in f for f in self.faults()))
 
     def test_scout_given_the_brief_fails(self):
         self.edit(os.path.join(PERM, "inputs.json"),
@@ -56,7 +56,7 @@ class CheckPermissions(unittest.TestCase):
         self.assertTrue(any("morty-scout: holds all three" in f for f in self.faults()))
 
     def test_sandbox_that_fails_open_fails(self):
-        self.edit(os.path.join(PERM, "agents", "beth-checker.settings.json"),
+        self.edit(os.path.join(PERM, "agents", "velma-checker.settings.json"),
                   lambda d: d["sandbox"].pop("failIfUnavailable"))
         self.assertTrue(any("fail open" in f for f in self.faults()))
 
