@@ -30,6 +30,7 @@ from schema_check import validate  # noqa: E402
 HERE = Path(__file__).resolve().parent
 SCHEMA = HERE / "model.schema.json"
 CONTRACT = ("ice_fraction", "gas_fraction", "T", "rho_v")
+GEOMETRY_NAMES = ("pore_mask", "psi")
 XYZ = "xyz"
 
 
@@ -47,8 +48,14 @@ class Model:
         self.aux = [a["name"] for a in data["aux"]]
         self.params = [p["name"] for p in data["params"]]
         nf = len(self.fields)
-        if "psi" not in self.aux:
-            raise Reject("aux must contain psi (grain indicator)")
+        # The gridded grain geometry (1 = pore space, 0 = grain). Its name is 'pore_mask' for the clean-slate run
+        # (2026-11-25: the user asked that the agents never see the name of a diffuse-domain field) and 'psi'
+        # for the models before it; exactly one of the two.
+        geo = [n for n in GEOMETRY_NAMES if n in self.aux]
+        if len(geo) != 1:
+            raise Reject("aux must contain the grain geometry as exactly one of " + " or ".join(GEOMETRY_NAMES) +
+                         " (1 = pore space, 0 = grain)")
+        self.geometry = geo[0]
         declared = self.fields + self.aux + self.params + [f["name"] for f in data.get("functions", [])]
         for n in declared:
             check_name(n)
@@ -143,7 +150,7 @@ class Model:
         for f in data["fields"]:
             if "grain_value" in f:
                 self.grain[f["name"]] = parse(str(f["grain_value"]), fc_scope, f"fields.{f['name']}.grain_value")
-        self.psi_index = self.aux.index("psi")
+        self.psi_index = self.aux.index(self.geometry)
 
         # Bounds and test ranges: expressions in params only.
         pscope = {n: s for n, s in zip(self.params, self.p)}
@@ -456,14 +463,14 @@ def generate_py(M, sha):
         L.append(f"        {q!r}: one + ({pr.doprint(e)}),")
     L += ["    }", "", "",
           "def from_contract(c, aux=None, par=None, x=0.0, y=0.0, z=0.0):",
-          '    """{field name: value} from {contract name: value}. Where psi == 0 (inside the grain), a field with a',
+          '    """{field name: value} from {contract name: value}. Where the grain geometry is 0 (inside the grain), a field with a',
           '    stated grain value takes it; elsewhere, and for fields without one, the pore map (which may be NaN',
           '    in the grain, so that a check sees it)."""',
           "    aux, par = _aux(aux), _par(par)",
           "    c = {k: numpy.asarray(v, dtype=float) for k, v in c.items()}",
           "    aux = {k: numpy.asarray(v, dtype=float) for k, v in aux.items()}",
           "    one = 0.0 * sum(list(c.values()) + list(aux.values()))",
-          "    grain = aux['psi'] == 0.0",
+          f"    grain = aux[{M.geometry!r}] == 0.0",
           "    with numpy.errstate(divide='ignore', invalid='ignore'):",
           "        out = {"]
     for i in range(nf):

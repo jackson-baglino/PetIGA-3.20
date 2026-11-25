@@ -46,7 +46,7 @@ def to_contract(u, aux=None, par=None, x=0.0, y=0.0, z=0.0):
 
 
 def from_contract(c, aux=None, par=None, x=0.0, y=0.0, z=0.0):
-    """{field name: value} from {contract name: value}. Where psi == 0 (inside the grain), a field with a
+    """{field name: value} from {contract name: value}. Where the grain geometry is 0 (inside the grain), a field with a
     stated grain value takes it; elsewhere, and for fields without one, the pore map (which may be NaN
     in the grain, so that a check sees it)."""
     aux, par = _aux(aux), _par(par)

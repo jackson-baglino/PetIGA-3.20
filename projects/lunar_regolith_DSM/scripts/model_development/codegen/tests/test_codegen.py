@@ -3,6 +3,7 @@
     venv_workflows/bin/python -m unittest discover -s scripts/model_development/codegen/tests -p 'test_codegen.py'
 """
 import copy
+import re
 import importlib.util
 import json
 import sys
@@ -232,7 +233,24 @@ class TestContractRoundTrip(unittest.TestCase):
         m = json.loads((MODELS / "examples" / "example_uniform_heat.json").read_text())
         self.assertFalse(validate(m, SCHEMA))
         text = json.dumps(m["equations"]) + json.dumps(m["functions"])
-        self.assertNotIn("psi", text)
+        self.assertNotIn("pore_mask", text)
+        self.assertIsNone(re.search(r"\bpsi\b|\bphi\b|phase", json.dumps(m)))
+
+    def test_agent_schema_is_current_neutral_and_a_restriction(self):
+        """The agents' schema (2026-11-25) is generated from the full one, names nothing of the previous model,
+        and every file valid against it is valid against the full schema (here: the example)."""
+        import agent_schema
+        self.assertEqual(agent_schema.main(["--check"]), 0)
+        text = (CG / "model.schema.agents.json").read_text()
+        for word in (r"\bpsi\b", r"\bphi\b", r"\beps\b", r"phase", r"diffuse", r"\bA1\b", "mob_sub", "Kaempfer"):
+            self.assertIsNone(re.search(word, text, re.I), word)
+        ag = json.loads(text)
+        ex = json.loads((MODELS / "examples" / "example_uniform_heat.json").read_text())
+        self.assertFalse(validate(ex, ag))
+        self.assertFalse(validate(ex, SCHEMA))
+        bad = dict(ex, params=ex["params"] + [{"name": "w", "units": "m", "from": "eps"}])
+        with self.assertRaises(Reject):
+            validate(bad, ag)
 
 
 if __name__ == "__main__":

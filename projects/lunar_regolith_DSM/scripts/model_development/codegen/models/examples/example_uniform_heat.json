@@ -1,22 +1,60 @@
 {
  "name": "example_uniform_heat",
- "description": "Format example for agents (2026-11-25): heat conduction in one uniform material with made-up properties, so that the example shows the format and nothing about how to model grains, ice or vapor. psi is the given geometry field (1 = pore space, 0 = grain); this example does not use it except in the output contract.",
+ "description": "Format example for agents (2026-11-25): heat conduction in one uniform material with made-up properties, so that the example shows the format and nothing about how to model grains, ice or vapor. pore_mask is the given grain geometry (1 = pore space, 0 = grain); this example uses it only in the output contract.",
  "fields": [
-  {"name": "T", "units": "K", "test_range": ["temp0 - 1", "temp0 + 1"], "rate_scale": 0.001,
-   "description": "temperature in degrees C (the solver's convention)"}
+  {
+   "name": "T",
+   "units": "K",
+   "test_range": [
+    "temp0 - 1",
+    "temp0 + 1"
+   ],
+   "rate_scale": 0.001,
+   "description": "temperature in degrees C (the solver's convention)"
+  }
  ],
  "aux": [
-  {"name": "psi", "units": "1", "default": 1, "description": "given geometry field: 1 = pore space, 0 = grain"}
+  {
+   "name": "pore_mask",
+   "units": "1",
+   "default": 1,
+   "description": "grain geometry: 1 = pore space, 0 = grain"
+  }
  ],
  "params": [
-  {"name": "temp0", "units": "K", "from": "temp0", "description": "run temperature (degrees C)"},
-  {"name": "k_m", "units": "W/(m*K)", "value": 2.0, "description": "made-up conductivity"},
-  {"name": "C_m", "units": "J/(m^3*K)", "value": 2000000.0, "description": "made-up heat capacity per volume"}
+  {
+   "name": "temp0",
+   "units": "K",
+   "from": "temp0",
+   "description": "run temperature (degrees C)"
+  },
+  {
+   "name": "k_m",
+   "units": "W/(m*K)",
+   "value": 2.0,
+   "description": "made-up conductivity"
+  },
+  {
+   "name": "C_m",
+   "units": "J/(m^3*K)",
+   "value": 2000000.0,
+   "description": "made-up heat capacity per volume"
+  }
  ],
  "functions": [],
  "equations": {
-  "T": {"F0": "C_m*T_t", "F1": "k_m*grad_T_i"}
+  "T": {
+   "F0": "C_m*T_t",
+   "F1": "k_m*grad_T_i"
+  }
  },
- "to_contract": {"ice_fraction": "0", "gas_fraction": "psi", "T": "T", "rho_v": "0"},
- "from_contract": {"T": "T"}
+ "to_contract": {
+  "ice_fraction": "0",
+  "gas_fraction": "pore_mask",
+  "T": "T",
+  "rho_v": "0"
+ },
+ "from_contract": {
+  "T": "T"
+ }
 }
