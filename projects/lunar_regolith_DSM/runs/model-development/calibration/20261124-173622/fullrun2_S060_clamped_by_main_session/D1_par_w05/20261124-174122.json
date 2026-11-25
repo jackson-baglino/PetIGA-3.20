@@ -1,0 +1,53 @@
+{
+ "id": "D1_par_w05",
+ "claim": "Steady vapor diffusion along pore channels between impermeable grain layers (pore fraction 0.6, edge width 0.5 um): the vapor flux equals 0.6 times the free-gas flux within 0.12.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 15.0,
+  "grid": [
+   4,
+   4000,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 48000,
+  "dofs_per_rank": 48000
+ },
+ "started": "20261124-174122",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261124-173622/fullrun2_S060_clamped_by_main_session/D1_par_w05/20261124-174122_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261124-173622/fullrun2_S060_clamped_by_main_session/D1_par_w05/runs/fr_strip_2D_10x100um_N4x4000/2026-11-24__17.41.22_fr_steady_vapor_1s_md_D1_par_w05",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261124-173622/fullrun2_S060_clamped_by_main_session/D1_par_w05/runs/fr_strip_2D_10x100um_N4x4000/2026-11-24__17.41.22_fr_steady_vapor_1s_md_D1_par_w05",
+  "quantity": "vapor",
+  "flux_col": "int_F1_rho_v_x",
+  "flux": -1.9329190519410053e-13,
+  "measured": 0.6000000020334038,
+  "sharp": 0.6,
+  "err": 3.3890064088382132e-09,
+  "tol": 0.12000000000000001,
+  "steady": true,
+  "width_um": 0.5,
+  "max_dev_from_linear_over_drop": 1.9997463943278144e-09,
+  "pass": true,
+  "exit": 0
+ },
+ "pass": true,
+ "wall_seconds": 38.6
+}
