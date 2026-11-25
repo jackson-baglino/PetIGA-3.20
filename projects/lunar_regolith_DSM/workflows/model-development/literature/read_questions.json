@@ -1,0 +1,21 @@
+{
+  "source": "goal brief version 2, section 5, criteria 1-4 (fixed for every full read; the same questions for every paper)",
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "Interfaces: how does the paper represent a stationary solid (grain, wall, obstacle) and a moving interface, and what happens where the two meet? Does it report any spurious phase, film or layer there?"
+    },
+    {
+      "id": "Q2",
+      "text": "Conservation: which quantities (mass, energy, species) does the method conserve exactly, and how is that shown or tested?"
+    },
+    {
+      "id": "Q3",
+      "text": "Curvature: does the model recover the Gibbs-Thomson condition or surface-tension effects at the moving interface, and how is the interface width related to the physical parameters (asymptotic analysis, thin-interface corrections)?"
+    },
+    {
+      "id": "Q4",
+      "text": "Contact with the solid: how is a contact angle or wetting condition imposed where the moving interface meets the stationary solid, and how is it verified?"
+    }
+  ]
+}

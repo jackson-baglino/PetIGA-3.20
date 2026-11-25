@@ -34,7 +34,7 @@ def read_results(reads_dir):
             doc = json.loads((f.parent / "claims.json").read_text())
         except (OSError, ValueError):
             continue
-        out[summ.get("paper_id") or f.parent.name] = (summ, doc)
+        out[f.parent.name] = (summ, doc)          # keyed by the manifest id (the folder), not the library id
     return out
 
 

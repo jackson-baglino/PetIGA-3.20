@@ -242,6 +242,7 @@ def build(out, seeds_file, briefs_dir, cap, per_seed, per_term, pilot, offline):
     for m in chosen:
         zr = next((zot[k] for k in L.keys(m) if k in zot), None)
         m["in_zotero"] = bool(zr)
+        m["zotero_item_key"] = (zr or {}).get("zotero_item_key") or ""
         m["abstract_source"] = "semantic_scholar" if m["abstract"] else ""
         if not m["abstract"] and zr and zr.get("abstract"):
             m["abstract"], m["abstract_source"] = zr["abstract"], "zotero"
@@ -260,7 +261,7 @@ def build(out, seeds_file, briefs_dir, cap, per_seed, per_term, pilot, offline):
             title_only.append(m["paper_id"])
     out.mkdir(parents=True, exist_ok=True)
     cols = ["paper_id", "title", "authors", "year", "doi", "arxiv_id", "s2_id", "abstract", "abstract_source",
-            "sources", "query_family", "score", "in_zotero", "is_seed"]
+            "sources", "query_family", "score", "in_zotero", "zotero_item_key", "is_seed"]
     with open(out / "manifest.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
