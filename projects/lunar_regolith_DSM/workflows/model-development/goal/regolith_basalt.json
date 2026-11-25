@@ -1,0 +1,6 @@
+{
+  "comment": "Regolith grain material: the user's choice, 2026-11-23 (basalt / regolith simulant). Typical handbook values, NOT verified against a source; replace with measured or cited values when available. Keys use the subscript r (regolith), 2026-11-25.",
+  "k_r": {"value": 1.7, "source": "user choice 2026-11-23: basalt, typical handbook value (unverified)"},
+  "rho_r": {"value": 2900, "source": "user choice 2026-11-23: basalt, typical handbook value (unverified)"},
+  "c_r": {"value": 840, "source": "user choice 2026-11-23: basalt specific heat, typical handbook value (unverified); the earlier file gave rho*c = 2900 * 840"}
+}
