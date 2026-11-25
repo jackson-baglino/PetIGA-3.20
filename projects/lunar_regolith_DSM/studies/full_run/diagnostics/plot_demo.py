@@ -8,6 +8,8 @@ Reads the snapshots with the locked tests' own reader (studies/full_run/tests/co
                       and ice outline (ice fraction / psi = 0.5, cyan)
   demo_change.png     last minus first ice volume fraction, with both outlines of the last snapshot
   demo_movie.gif      every snapshot, same color scale
+  gas_in_ice.png/json gas fraction (relative to pore space) inside the initial ice, away from grains (bubbles) and at
+                      grain edges (films), over time
 Prints the files written and the snapshot times.
 """
 import argparse
@@ -93,7 +95,39 @@ def main(argv=None):
     anim = animation.FuncAnimation(fig, draw, frames=len(snaps))
     anim.save(out / "demo_movie.gif", writer=animation.PillowWriter(fps=6), dpi=110)
     plt.close(fig)
-    print(f"wrote {out}/demo_snapshots.png, demo_change.png, demo_movie.gif ({len(snaps)} frames)")
+    # Gas where there should be none (the three-phase model's failure, diag cdc2dabe): relative to the pore space,
+    # at points that were solid ice at t = 0. 'bubble': away from the grain field (psi > 0.95, ice/psi > 0.98 at
+    # t = 0); 'film': on the grain edge (0.05 < psi < 0.95) where the point was in ice at t = 0 (ice/psi > 0.9).
+    # A bubble or a film would read near 1; a clean contact near 0.
+    with np.errstate(divide="ignore", invalid="ignore"):
+        rel0 = np.where(psi > 1e-6, c0["ice_fraction"] / psi, 0.0)
+    deep = (psi > 0.95) & (rel0 > 0.98)
+    edge = (psi > 0.05) & (psi < 0.95) & (rel0 > 0.9)
+    series = []
+    for i, f in enumerate(snaps):
+        c = C.load_contract(f, mesh)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            g = np.where(psi > 1e-6, c["gas_fraction"] / psi, 0.0)
+        series.append({"t_h": None if times[i] is None else times[i] / 3600,
+                       "bubble_max": float(g[deep].max()) if deep.any() else None,
+                       "film_max": float(g[edge].max()) if edge.any() else None,
+                       "film_mean": float(g[edge].mean()) if edge.any() else None,
+                       "ice_area_um2": mesh.integral(c["ice_fraction"]) * 1e12})
+    (out / "gas_in_ice.json").write_text(__import__("json").dumps(
+        {"deep_ice_nodes": int(deep.sum()), "edge_ice_nodes": int(edge.sum()), "series": series}, indent=1) + "\n")
+    fig, ax = plt.subplots(figsize=(5.2, 3.0), constrained_layout=True)
+    th = [x["t_h"] for x in series]
+    ax.plot(th, [x["bubble_max"] for x in series], label="bubble: max gas/psi in ice away from grains")
+    ax.plot(th, [x["film_max"] for x in series], label="film: max gas/psi at grain edges in ice")
+    ax.plot(th, [x["film_mean"] for x in series], "--", label="film: mean gas/psi at grain edges in ice")
+    ax.set_ylim(0, 1)
+    ax.set_xlabel("t (h)")
+    ax.set_ylabel("gas fraction / psi")
+    ax.legend(fontsize=7, loc="upper right")
+    fig.savefig(out / "gas_in_ice.png", dpi=200)
+    plt.close(fig)
+    print(f"wrote {out}/demo_snapshots.png, demo_change.png, demo_movie.gif ({len(snaps)} frames), gas_in_ice.png/.json")
+    print("gas in ice, last snapshot:", {k: v for k, v in series[-1].items()})
     print("times (h):", [round(x / 3600, 2) if x is not None else None for x in times[:3]], "...",
           [round(x / 3600, 2) if x is not None else None for x in times[-2:]])
     return 0
