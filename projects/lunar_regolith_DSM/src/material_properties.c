@@ -175,6 +175,17 @@ PetscReal Pvs_T = Pvs * (-K0 * pow(temK, -2.0) + K2 +
                   2.0 * K3 * temK + 3.0 * K4 * pow(temK, 2.0) +
                   K5 / temK);
 
+// Ideal-gas vapor density at the same P_vs(T) (-rhovs_ideal_gas, 2026-11-25): rho_vs = m_w P_vs/(k_B T),
+// d rho_vs/dT = (m_w/k_B) (P_vs_T/T - P_vs/T^2).
+if (user->rhovs_ideal_gas) {
+  PetscReal c = M_H2O_KG / K_BOLTZ;
+  if (rho_vs)
+  (*rho_vs) = c * Pvs / temK;
+  if (d_rhovs)
+  (*d_rhovs) = c * (Pvs_T / temK - Pvs / (temK * temK));
+  return;
+}
+
 // Compute saturation vapor density
 if (rho_vs)
 (*rho_vs) = rho_air * bb * Pvs / (Patm - Pvs);

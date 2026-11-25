@@ -137,6 +137,7 @@ int main(int argc, char *argv[]) {
     user.rho_air    = 1.341;    /* Density of air */
 
     user.dif_vap    = 2.178e-5; /* Vapor diffusivity in air */
+    user.rhovs_ideal_gas = PETSC_FALSE; /* rho_vs law: fixed-air-density mixing ratio (KP 2009, MF 2024) */
 
     user.T_melt     = 0.0;      /* Melting temperature of ice */
 
@@ -730,6 +731,12 @@ int main(int argc, char *argv[]) {
      * kinetic derivation (tau_sub via M&F SI Eq. 9) uses this value too,
      * consistently. */
     ierr = PetscOptionsReal("-dif_vap",         "Vapor diffusivity in air [m^2/s]",                 "", user.dif_vap, &user.dif_vap, NULL); CHKERRQ(ierr);
+    /* Saturation vapor density law (2026-11-25, user decision). The default follows Kaempfer & Plapp 2009 (Eq. 3)
+     * and Moure & Fu 2024 (Eq. 7): rho_vs = rho_air*0.62*P_vs/(P_atm - P_vs) with the dry-air density held at
+     * rho_air (1.341 kg/m^3, about -10 C), which biases rho_vs by -27 % at -80 C and +4 % at 0 C against the
+     * ideal-gas vapor density. -rhovs_ideal_gas uses rho_vs = m_w*P_vs(T)/(k_B*T), the same P_vs(T). Off by
+     * default: the published model stays the default. */
+    ierr = PetscOptionsBool("-rhovs_ideal_gas", "rho_vs = m_w P_vs(T)/(k_B T) (ideal gas) instead of the fixed-air-density mixing ratio", "", user.rhovs_ideal_gas, &user.rhovs_ideal_gas, NULL); CHKERRQ(ierr);
     ierr = PetscOptionsReal("-dtCFL_dphimax",   "Max pointwise |dphi| per step for the CFL limiter","", user.cfl_dphimax, &user.cfl_dphimax, NULL); CHKERRQ(ierr);
     ierr = PetscOptionsBool("-decouple_phase_change", "Zero ice_t-driven source terms in R_tem/R_vap too (not just S_sub in R_ice)", "", user.decouple_phase_change, &user.decouple_phase_change, NULL); CHKERRQ(ierr);
     ierr = PetscOptionsInt("-flag_tIC", "1D IC variant (0=centered slab, 2=flat interface)", "", user.flag_tIC, &user.flag_tIC, NULL); CHKERRQ(ierr);

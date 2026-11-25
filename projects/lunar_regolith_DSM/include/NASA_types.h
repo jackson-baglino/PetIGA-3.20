@@ -51,6 +51,7 @@ typedef struct {
   PetscReal cp_ice, cp_air;  // Specific heat capacities of ice and air
   PetscReal rho_ice, rho_air;  // Densities of ice and air
   PetscReal dif_vap;  // Vapor diffusivity in air
+  PetscBool rhovs_ideal_gas; // -rhovs_ideal_gas: rho_vs = m_w P_vs(T)/(k_B T) instead of a fixed-air-density mixing ratio
   PetscReal lat_sub;  // Latent heat of sublimation
   PetscReal diff_sub;  // Diffusivity related to sublimation
 
