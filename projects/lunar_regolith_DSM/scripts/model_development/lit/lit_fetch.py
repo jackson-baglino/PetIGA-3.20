@@ -180,7 +180,7 @@ def ingest_record(paper_id):
     return json.loads(f.read_text()) if f.exists() else {}
 
 
-def fetch(cands, picks, out, library=L.LIBRARY, index=L.INDEX, dry_run=False, z=None, log=print):
+def fetch(cands, picks, out, library=L.LIBRARY, index=L.INDEX, dry_run=False, z=None, log=print, zotero_only=False):
     out = Path(out)
     lib = L.library_index(library)
     results, added = [], 0
@@ -205,18 +205,18 @@ def fetch(cands, picks, out, library=L.LIBRARY, index=L.INDEX, dry_run=False, z=
             path, att = zotero_pdf(c, z)
         source = "zotero" if path else None
         zwhy = None if path else att
-        if not path and c.get("doi") and not dry_run:
+        if not path and c.get("doi") and not dry_run and not zotero_only:
             path, why = publisher_pdf(c, out)
             source = "publisher" if path else None
             att = None
             if not path:
                 zwhy = f"{zwhy}; {why}"
-        if not path and c.get("arxiv_id") and dry_run:
+        if not path and c.get("arxiv_id") and dry_run and not zotero_only:
             r.update(status="would_add", source="arxiv", message=f"{zwhy}; would download arXiv:{c['arxiv_id']}")
             results.append(r)
             log(f"{pick}: would add from arxiv")
             continue
-        if not path and c.get("arxiv_id"):
+        if not path and c.get("arxiv_id") and not zotero_only:
             path, why = arxiv_pdf(c, out)
             source = "arxiv" if path else None
             att = None
@@ -285,18 +285,21 @@ def main(argv=None):
     ap.add_argument("--library", default=str(L.LIBRARY))
     ap.add_argument("--index", default=str(L.INDEX))
     ap.add_argument("--dry-run", action="store_true", help="find and check sources; add nothing")
+    ap.add_argument("--zotero-only", action="store_true",
+                    help="take PDFs only from the user's Zotero, never from a publisher or arXiv (user, 2026-11-25)")
     a = ap.parse_args(argv)
     cf = Path(a.candidates)
     cands = json.loads(cf.read_text())["candidates"]
     picks = [p for p in a.pick.split(",") if p.strip()]
     Path(a.out).mkdir(parents=True, exist_ok=True)
-    results, index_counts = fetch(cands, picks, a.out, Path(a.library), Path(a.index), a.dry_run)
+    results, index_counts = fetch(cands, picks, a.out, Path(a.library), Path(a.index), a.dry_run,
+                                  zotero_only=a.zotero_only)
     statuses = {}
     for r in results:
         statuses[r["status"]] = statuses.get(r["status"], 0) + 1
     rec = {"made": datetime.datetime.now().isoformat(timespec="seconds"), "tool": "lit_fetch.py",
            "candidates": str(cf), "candidates_sha256": L.sha256(cf), "picks": picks, "dry_run": a.dry_run,
-           "statuses": statuses, "papers": results, "index": index_counts}
+           "zotero_only": a.zotero_only, "statuses": statuses, "papers": results, "index": index_counts}
     (Path(a.out) / "fetch.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps({"fetch": str(Path(a.out) / "fetch.json"), "statuses": statuses,
                       "papers": [{k: r.get(k) for k in ("pick", "paper_id", "source", "status", "pages", "equations")}

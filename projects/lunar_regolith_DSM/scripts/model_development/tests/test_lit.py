@@ -180,6 +180,16 @@ class SearchMergeTest(unittest.TestCase):
         self.assertEqual(counts["arxiv_only"], 1)
         self.assertEqual(len({c["id"] for c in cands}), len(cands))
 
+    def test_zotero_only_search_skips_arxiv(self):
+        """--zotero-only (user, 2026-11-25) passes an empty arXiv source: only Zotero records are candidates."""
+        items = [zitem("K1", "Phase-field modeling of dry snow metamorphism", "10.1103/PhysRevE.79.031502",
+                       "sublimation and vapor diffusion in snow")]
+        with tempfile.TemporaryDirectory() as tmp:
+            cands, counts = S.run(["snow metamorphism"], 10, z=FakeZotero(items), arxiv=lambda q, n: [],
+                                  library=Path(tmp) / "nolib", log=lambda *a: None)
+        self.assertTrue(cands and all(c["sources"] == ["zotero"] for c in cands))
+        self.assertEqual(counts["per_query"][0]["arxiv"], 0)
+
 
 class FetchTest(unittest.TestCase):
     def test_resolve_by_id_doi_or_arxiv(self):
@@ -220,6 +230,12 @@ class FetchTest(unittest.TestCase):
         self.assertEqual(next(r for r in res if r["pick"] == "c04")["source"], "arxiv")
         self.assertIn("signature", next(r for r in res if r["pick"] == "c03")["message"])
         self.assertIsNone(idx)                                          # nothing added, no index rebuild
+        # Zotero only (user, 2026-11-25): the arXiv-only candidate is not taken from arXiv
+        with tempfile.TemporaryDirectory() as tmp:
+            res, _ = F.fetch([dict(cands[3])], ["c04"], Path(tmp) / "out", library=Path(tmp) / "lib",
+                             index=Path(tmp) / "i", dry_run=True, z=z, log=lambda *a: None, zotero_only=True)
+        self.assertEqual(res[0]["status"], "no_pdf")
+        self.assertNotEqual(res[0].get("source"), "arxiv")
 
     def test_same_file_already_in_library(self):
         with tempfile.TemporaryDirectory() as tmp:

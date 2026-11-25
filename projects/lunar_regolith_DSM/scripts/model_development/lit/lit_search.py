@@ -175,10 +175,13 @@ def main(argv=None):
     ap.add_argument("--out", required=True, help="candidates.json to write")
     ap.add_argument("--max", type=int, default=25, help="results per query and source, and candidates kept")
     ap.add_argument("--library", default=str(L.LIBRARY))
+    ap.add_argument("--zotero-only", action="store_true",
+                    help="search only the user's Zotero, not arXiv (user, 2026-11-25)")
     a = ap.parse_args(argv)
-    cands, counts = run(a.query, a.max, library=Path(a.library))
+    kw = {"arxiv": (lambda q, n: [])} if a.zotero_only else {}
+    cands, counts = run(a.query, a.max, library=Path(a.library), **kw)
     out = {"made": datetime.datetime.now().isoformat(timespec="seconds"), "tool": "lit_search.py",
-           "queries": a.query, "max": a.max, "ranking": f"reciprocal-rank fusion, k={RRF_K}",
+           "queries": a.query, "max": a.max, "zotero_only": a.zotero_only, "ranking": f"reciprocal-rank fusion, k={RRF_K}",
            "counts": counts, "candidates": cands}
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
