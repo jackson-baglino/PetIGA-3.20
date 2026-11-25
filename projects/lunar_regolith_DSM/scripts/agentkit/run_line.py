@@ -138,7 +138,7 @@ def state_of(ledger, goal):
             st["extra_budget"][e["milestone"]] = st["extra_budget"].get(e["milestone"], 0) + int(e["extra"])
         elif e["event"] == "question_raised":
             st["questions"][e["qid"]] = {"id": e["qid"], "from_step": e.get("by", "foreman"), "to": e.get("to", "user"),
-                                         "text": e["text"], "status": "open"}
+                                         "text": e["text"], "status": "open", "options": e.get("options") or []}
         elif e["event"] == "question_closed":
             q = st["questions"].get(e["qid"])
             if q:
@@ -147,7 +147,7 @@ def state_of(ledger, goal):
             for i, q in enumerate(e.get("questions") or []):
                 qid = f"{e['step_id']}.Q{i + 1}"
                 st["questions"][qid] = {"id": qid, "from_step": e["step_id"], "to": q.get("to", "foreman"),
-                                        "text": q["text"], "status": "open"}
+                                        "text": q["text"], "status": "open", "options": q.get("options") or []}
             if e["verdict"] == "PASS":
                 for qid in e.get("closes") or []:
                     if st["questions"].get(qid, {}).get("status") == "open":
@@ -222,13 +222,26 @@ def normalize_questions(raw):
         if isinstance(q, str):
             q = {"text": q, "to": "foreman"}
         if isinstance(q, dict) and str(q.get("text", "")).strip():
-            out.append({"text": str(q["text"])[:1500], "to": q.get("to") if q.get("to") in ("foreman", "user")
-                        else "foreman"})
+            item = {"text": str(q["text"])[:1500], "to": q.get("to") if q.get("to") in ("foreman", "user")
+                    else "foreman"}
+            opts = [str(o)[:200] for o in (q.get("options") or []) if str(o).strip()][:4]
+            if len(opts) >= 2:          # answer options the user can pick from on a phone (user, 2026-11-25)
+                item["options"] = opts
+            out.append(item)
     if len(out) > MAX_QUESTIONS_PER_STEP:
         cut = len(out) - MAX_QUESTIONS_PER_STEP
         out = out[:MAX_QUESTIONS_PER_STEP]
         out[-1]["text"] += f" [the runner cut {cut} further question(s) from this answer]"
     return out
+
+
+def write_needs_user(rdir, state, ids, reason):
+    """<run>/needs_user.json: the questions that stopped the run, with their answer options, for the session that
+    watches the run to put on the user's phone (user, 2026-11-25). Deleted by resume."""
+    qs = state.get("questions") or {}
+    rows = [{"id": q, "text": (qs.get(q) or {}).get("text", ""), "options": (qs.get(q) or {}).get("options") or [],
+             "from": (qs.get(q) or {}).get("from_step", "")} for q in ids]
+    (Path(rdir) / "needs_user.json").write_text(json.dumps({"reason": reason, "questions": rows}, indent=1) + "\n")
 
 
 def signature(step_end):
@@ -328,6 +341,9 @@ def foreman_schema(goal):
                 "action": {"enum": ["dispatch", "advance", "stuck", "answer", "ask_user"]},
                 "reason": {"type": "string", "maxLength": 900},
                 "question": {"type": "string"},
+                "options": {"type": "array", "items": {"type": "string", "maxLength": 200}, "maxItems": 4,
+                            "description": "for ask_user with your own question: two to four answers the user can "
+                                           "pick from (the user may also write another)"},
                 "question_ids": {"type": "array", "items": {"type": "string"},
                                  "description": "for ask_user: the open question ids the user must answer"},
                 "answers": {"type": "array", "items": {
@@ -823,8 +839,11 @@ def loop(rdir, goal, ledger, fake=None):
                 ids = d.get("question_ids") or []
                 if not ids:                 # the foreman's own question: recorded, so --answer can close it
                     qid = f"F{len(ledger.of('foreman')):03d}.Q1"
-                    ledger.add("question_raised", qid=qid, text=d["question"][:1500], to="user", by="foreman")
+                    opts = [str(o)[:200] for o in (d.get("options") or []) if str(o).strip()][:4]
+                    ledger.add("question_raised", qid=qid, text=d["question"][:1500], to="user", by="foreman",
+                               options=opts if len(opts) >= 2 else [])
                     ids = [qid]
+                write_needs_user(rdir, state_of(ledger, goal), ids, d["reason"])
                 raise Stop("needs_user", f"questions {ids} need the user ({d['reason'][:300]}); answer with: "
                            f"run_line.py resume --run {rdir} " + " ".join(f'--answer "{q}=..."' for q in ids))
             step = d["step"]
@@ -1033,6 +1052,8 @@ def main(argv=None):
             if st["questions"].get(qid.strip(), {}).get("status") != "open" or not text.strip():
                 sys.exit(f"--answer {item!r}: {qid!r} is not an open question, or the answer is empty")
             ledger.add("question_closed", qid=qid.strip(), how="user", by="user", answer=text.strip())
+        if not any(q["status"] == "open" and q["to"] == "user" for q in state_of(ledger, goal)["questions"].values()):
+            (rdir / "needs_user.json").unlink(missing_ok=True)
     if a.cmd == "status":
         status(rdir, goal, ledger)
         return 0

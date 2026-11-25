@@ -209,6 +209,21 @@ class Runner(unittest.TestCase):
         self.assertEqual(led2.of("question_closed")[-1]["qid"], qid)
         self.assertEqual(led2.verify(), [])
 
+    def test_user_question_options_reach_needs_user_file_and_clear_on_answer(self):
+        ask = {"action": "ask_user", "reason": "solver", "question": "Is PetIGA an obstacle?",
+               "options": ["No, proceed", "Yes: explain"]}
+        rc, rdir, led = self.run_with([go(SEARCH), ask, {"action": "stuck", "reason": "x", "question": "q"}])
+        self.assertEqual(led.of("question_raised")[0]["options"], ["No, proceed", "Yes: explain"])
+        nu = json.loads((rdir / "needs_user.json").read_text())
+        self.assertEqual(nu["questions"][0]["options"], ["No, proceed", "Yes: explain"])
+        qid = nu["questions"][0]["id"]
+        RL.main(["resume", "--run", str(rdir), "--fake", str(self.dir / "scenario.json"), "--answer",
+                 f"{qid}=No, proceed"])
+        self.assertFalse((rdir / "needs_user.json").exists())
+        self.assertEqual(RL.normalize_questions([{"text": "q", "to": "user", "options": ["a", "b", "", "c"]}])[0]
+                         ["options"], ["a", "b", "c"])
+        self.assertNotIn("options", RL.normalize_questions([{"text": "q", "to": "user", "options": ["a"]}])[0])
+
     def test_failure_kind_names_a_setup_crash_without_numbers(self):
         sdir = self.dir / "S027_test"
         sdir.mkdir()

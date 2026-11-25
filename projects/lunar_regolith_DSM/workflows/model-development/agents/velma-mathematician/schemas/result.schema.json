@@ -176,6 +176,16 @@
                   "user"
                 ],
                 "description": "foreman: a choice the goal brief covers; user: a choice only the user can make"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "minItems": 2,
+                "maxItems": 4,
+                "description": "for a question to the user: two to four answers the user can pick from on a phone (they may also write another)"
               }
             }
           }
