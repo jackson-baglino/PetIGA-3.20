@@ -32,7 +32,7 @@ TYPES = ROOT / "include" / "NASA_types.h"
 T_RANGE_C = (-80.0, 0.0)            # user, 2026-11-25: simulations span -80 C < T < 0 C
 ALPHA_RANGE = (1e-4, 1.0)           # user, 2026-11-25: the model must work for 1e-4 <= alpha_c <= 1
 ALPHA_EXPECTED = (1e-3, 1.0)        # user, 2026-11-25: the range expected in practice
-THETA_RANGE_DEG = (20.0, 160.0)     # range of interest, to be confirmed by the user (2026-11-25)
+THETA_RANGE_DEG = (20.0, 160.0)     # user, 2026-11-25: confirmed; angles near 90 deg expected
 
 
 def from_source(path, pattern, what):
@@ -101,7 +101,7 @@ def main(argv=None):
                                                    f"work over the whole range"),
             "contact_angle": entry("theta", "equilibrium (Young) contact angle of ice on the regolith grain surface, "
                                    "measured through the ice", "degree", list(THETA_RANGE_DEG),
-                                   "range of interest, to be confirmed by the user (2026-11-25)",
+                                   "user, 2026-11-25 (confirmed; angles near 90 degrees are expected)",
                                    defined_by="Young's law: gamma_rv - gamma_ri = gamma_iv cos(theta), with gamma_rv "
                                               "and gamma_ri the regolith-vapor and regolith-ice surface energies"),
         },

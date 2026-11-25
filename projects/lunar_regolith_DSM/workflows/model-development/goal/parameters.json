@@ -39,7 +39,7 @@
     20.0,
     160.0
    ],
-   "source": "range of interest, to be confirmed by the user (2026-11-25)",
+   "source": "user, 2026-11-25 (confirmed; angles near 90 degrees are expected)",
    "defined_by": "Young's law: gamma_rv - gamma_ri = gamma_iv cos(theta), with gamma_rv and gamma_ri the regolith-vapor and regolith-ice surface energies"
   }
  },
