@@ -1000,6 +1000,8 @@ def main(argv=None):
                            help="the user grants a milestone more steps (after a milestone stop); recorded in the "
                                 "ledger with --reason")
             p.add_argument("--reason", help="why the user granted the extension (required with --extend)")
+            p.add_argument("--decision", help="a user decision to record before resuming (e.g. overriding a "
+                                              "repeat stop); written to the ledger as by the user")
     a = ap.parse_args(argv)
     if a.cmd == "start":
         goal = load_goal(a.goal, a.dev)
@@ -1022,6 +1024,8 @@ def main(argv=None):
             if mid not in ids or not n.isdigit() or not 0 < int(n) <= 20:
                 sys.exit(f"--extend {item!r}: need MILESTONE=STEPS with a milestone id {sorted(ids)} and 1-20 steps")
             ledger.add("budget_extended", milestone=mid, extra=int(n), by="user", reason=a.reason)
+    if getattr(a, "decision", None):
+        ledger.add("user_decision", text=a.decision, by="user")
     if getattr(a, "answer", None):
         st = state_of(ledger, goal)
         for item in a.answer:
