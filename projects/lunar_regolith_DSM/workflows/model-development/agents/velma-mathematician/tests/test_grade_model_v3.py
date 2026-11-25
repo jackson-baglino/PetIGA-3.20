@@ -22,12 +22,12 @@ spec.loader.exec_module(G)
 def base_model():
     return {
         "name": "m", "fields": [{"name": "T", "units": "K", "test_range": ["temp0 - 1", "temp0 + 1"]}],
-        "aux": [{"name": "psi", "units": "1", "default": 1}],
+        "aux": [{"name": "pore_mask", "units": "1", "default": 1}],
         "params": [{"name": "temp0", "units": "K", "from": "temp0"},
                    {"name": "k_i", "units": "W/(m*K)", "value": 2.29},
                    {"name": "alpha_c", "units": "1", "condition": "alpha_c"}],
         "functions": [], "equations": {"T": {"F0": "T_t", "F1": "k_i*grad_T_i"}},
-        "to_contract": {"ice_fraction": "0", "gas_fraction": "psi", "T": "T", "rho_v": "0"},
+        "to_contract": {"ice_fraction": "0", "gas_fraction": "pore_mask", "T": "T", "rho_v": "0"},
         "from_contract": {"T": "T"}}
 
 

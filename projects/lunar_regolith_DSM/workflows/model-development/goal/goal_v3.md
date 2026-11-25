@@ -1,6 +1,6 @@
 # Goal brief, version 3: the evolution of water ice in the pores of a regolith
 
-Status: DRAFT 2, for the user's review, 2026-11-25. Every agent call in the run receives this file. Rules marked
+Status: DRAFT 3, for the user's review, 2026-11-25. Every agent call in the run receives this file. Rules marked
 "(enforced)" are checked by the runner or a grader; the others are instructions.
 
 ## 1. The task
@@ -38,23 +38,27 @@ $d_0$ and $\beta_{sub}$.
    below the saturation vapor density over flat ice, $\rho_{vs}(T)$, and grows when it is above. The rate at which
    molecules attach is limited at the surface, as described by the Hertz–Knudsen law:
    $\rho_i v_n = (\rho_v - \rho_{vs}(T))/\beta_{sub}$, with $\beta_{sub} = \sqrt{2\pi m_w/(k_B T)}/\alpha_c$.
-   Here $v_n$ is the normal velocity of the ice surface (positive for growth), $\rho_v$ the vapor density next to the
-   surface, $T$ the temperature in kelvin, and $\alpha_c$ the condensation coefficient, between $10^{-4}$ and 1
+   Here $v_n$ is the normal velocity of the ice surface (positive for growth), $\rho_v$ the actual vapor density at
+   the surface, $T$ the temperature in kelvin, and $\alpha_c$ the condensation coefficient, between $10^{-4}$ and 1
    (expected $10^{-3}$ to 1).
 2. **The saturation vapor density** $\rho_{vs}(T)$ over flat ice depends strongly on temperature. The law that
    describes it is part of your work: choose it from the literature and cite it.
-3. **Curvature: the Gibbs–Thomson effect.** Over a curved ice surface, the vapor density in equilibrium with the ice
-   is $\rho_{v,eq} = \rho_{vs}(T)\exp(d_0\chi) \approx \rho_{vs}(T)(1 + d_0\chi)$, since $d_0\chi \ll 1$. Here $\chi$
-   is the curvature of the ice surface, positive where the ice is convex: $\chi = 1/R$ with $R$ the local radius of
-   curvature (in three dimensions, the sum $1/R_1 + 1/R_2$ of the two principal curvatures). The capillary length is
-   $d_0 = \gamma_{iv} a^3/(k_B T)$, with $\gamma_{iv}$ the ice–vapor surface energy and $a^3 = m_w/\rho_i$ the volume
-   per molecule in ice; it depends on the local temperature. Over a curved surface, $\rho_{v,eq}$ takes the place of
-   $\rho_{vs}(T)$ in the Hertz–Knudsen law. Small or sharply curved ice therefore sublimates in favor of large or
-   concave ice. This drives the observed **sintering** (necks grow between ice grains that touch) and
+3. **Curvature: the Gibbs–Thomson effect.** At a curved ice surface that moves, the actual vapor density at the
+   surface is
+   $\rho_v = \rho_{vs}(T)(1 + d_0\chi) + \rho_i\beta_{sub}v_n$:
+   the Hertz–Knudsen law with the saturation density adjusted for curvature. The factor $1 + d_0\chi$ is the
+   linearization of the Gibbs–Thomson relation $\exp(d_0\chi)$, since $d_0\chi \ll 1$. Only when the surface is at rest
+   ($v_n = 0$) is $\rho_v$ equal to the curvature-adjusted saturation density $\rho_{vs}(T)(1 + d_0\chi)$; the
+   departure from it drives growth or sublimation. Here $\chi$ is the curvature of the ice surface, positive where the
+   ice is convex: $\chi = 1/R$ with $R$ the local radius of curvature (in three dimensions, the sum $1/R_1 + 1/R_2$ of
+   the two principal curvatures). The capillary length is $d_0 = \gamma_{iv} a^3/(k_B T)$, with $\gamma_{iv}$ the
+   ice–vapor surface energy and $a^3 = m_w/\rho_i$ the volume per molecule in ice; it depends on the local
+   temperature. Small or sharply curved ice therefore sublimates in favor of large or concave ice. This drives the observed **sintering** (necks grow between ice grains that touch) and
    **coarsening** (small ice particles shrink while large ones grow). Capturing it correctly is essential.
 4. **Vapor transport.** Water vapor moves through the pore air by molecular diffusion. Its diffusivity in air
    depends on temperature and pressure; choose the law from the literature and cite it. Vapor does not pass through
-   grains or ice.
+   grains or ice. The density of the pore air also depends on temperature and pressure; `parameters.json` gives the
+   molar mass of dry air.
 5. **Latent heat.** Deposition releases, and sublimation absorbs, the latent heat of sublimation $L_{sub}$ at the ice
    surface. The heat is conducted through ice, air and grains, each with its own conductivity and heat capacity.
 6. **Temperature gradients.** In a temperature gradient, the saturation vapor density differs across a pore, so ice
@@ -82,8 +86,8 @@ the diffusivity law) must come from a cited, quote-checked source (section 6).
    present, and ice does not enter grains.
 6. **Wetting.** A prescribed contact angle is recovered where ice meets a grain (section 3.7).
 7. **Temperature range.** The model holds from −80 °C to 0 °C, with temperature differences up to the order of 1 K.
-8. **Physical states.** Ice and gas volume fractions stay between 0 and 1 and the vapor density stays non-negative in
-   every simulation.
+8. **Physical states.** The amounts of ice and gas are never negative and never exceed the space available, and the
+   vapor density is never negative, in every simulation.
 9. **Resolution lengths.** If your model introduces a numerical length (any length that is not physical), derive
    the bounds on it for which requirements 1 to 6 hold over the ranges of temperature and $\alpha_c$, the rule for
    resolving it with the mesh, and how its value is chosen for a given simulation.
@@ -96,8 +100,11 @@ the diffusivity law) must come from a cited, quote-checked source (section 6).
 
 ## 5. How the model is to be developed
 
-1. **Literature.** Search for and read the literature you need. Every claim from a paper carries a verbatim quote
-   checked by a script (enforced).
+1. **Literature.** Search for and read the literature you need, in the user's Zotero library only (enforced: the
+   search and fetch steps reach nothing else). Every claim from a paper carries a verbatim quote checked by a script
+   (enforced). Look for blind spots: when a topic you need is missing or thin in the library, tell the user what to
+   add (topic, why, and papers or search terms), as a question to the user; it is listed for the user, and it stops
+   the run only when the work cannot go on without it.
 2. **Choice of approach.** Score at least four distinct approaches against requirements 1 to 11 and against the
    computational constraint below (criterion 12, a hard constraint), citing checked claims; choose one and state why
    (enforced).
@@ -131,12 +138,11 @@ The code generator reads a JSON file (its schema is given with the model step) a
 and Jacobian from it.
 
 - **Fields:** any number of unknown fields of your choice.
-- **Geometry input:** the gridded grain geometry of section 2 reaches the model as a known field `psi` (1 in the pore
-  space, 0 in a grain) with its gradient. It is data, not a modeling choice; how the model uses it is yours. If the
-  model needs this field with a smooth transition across the grain surface, declare the width of that transition as
-  a resolution length; otherwise the tests supply the field sampled directly from the gridded geometry.
-- **Equations:** one per unknown field, in the form $F_0(u, \partial_t u, \nabla u, \psi, \nabla\psi) -
-  \nabla\cdot F_1(u, \nabla u, \psi, \nabla\psi) = 0$: first order in time, second order in space. Expressions are
+- **Geometry input:** the gridded grain geometry of section 2 reaches the model as a known field `pore_mask` (1 in the
+  pore space, 0 in a grain), sampled at the mesh nodes, with its gradient. How the model uses it is yours.
+- **Equations:** one per unknown field, in the form $F_0 - \nabla\cdot F_1 = 0$, where $F_0$ may depend on the fields
+  $u$, their time derivatives and gradients, the geometry input and its gradient, and $F_1$ on the same except the
+  time derivatives: first order in time, second order in space. Expressions are
   text using declared names, numbers, `pi`, `+ - * / **`, parentheses and the functions exp, log, sqrt, tanh, sinh,
   cosh, sin, cos, Abs, Max and Min.
 - **Conservation form.** Each conserved quantity's equation is written per unit volume, so that its $F_1$ is the
@@ -145,9 +151,9 @@ and Jacobian from it.
   from; derived quantities written as functions of these; the run conditions (temperature, $\alpha_c$, $\theta$),
   which the solver supplies for each simulation; and resolution lengths, declared with their derived bounds, the
   rule for their value and their mesh rule. One model file serves every condition.
-- **Output contract.** Expressions for the ice volume fraction, the gas volume fraction (their sum is the pore
-  fraction $\psi$), the temperature and the vapor density in terms of your fields, and back. Tests and movies use
-  only these. A field with no meaning inside a grain states its value there.
+- **Output contract.** Expressions for the local volume fractions of ice and of gas (the rest is grain; for a model
+  with sharp interfaces they are 0 or 1), the temperature and the vapor density in terms of your fields, and back.
+  Tests and movies use only these. A field with no meaning inside a grain states its value there.
 
 ## 8. The acceptance tests (locked; the run sees what each checks, never its numbers)
 
@@ -156,7 +162,7 @@ model.
 
 - **Conservation:** water in a closed sample with grains; water when ice sublimates completely into an open boundary;
   energy through phase change, with and without grains.
-- **Curvature:** the equilibrium vapor density around ice disks of several radii, against Gibbs–Thomson, at several
+- **Curvature:** the vapor density that settles around ice disks of several radii (at rest), against Gibbs–Thomson, at several
   temperatures.
 - **Kinetics:** the speed of a flat ice surface growing or sublimating, against Hertz–Knudsen plus diffusion, over
   the ranges of supersaturation, $\alpha_c$ and temperature.
@@ -191,7 +197,7 @@ option or writing a reply; the run resumes with the answer recorded in the ledge
 
 ## 10. Milestones and budgets
 
-See `goal_v3.json`: literature, choice of approach, derivation (including the bounds of requirement 4.9), model
+See `goal_v3.json`: literature (at least 20 papers read), choice of approach, derivation (including the bounds of requirement 4.9), model
 file, code. The acceptance tests and the demonstration follow as a second part, once the tests are built for the
 model's declared resolution lengths.
 

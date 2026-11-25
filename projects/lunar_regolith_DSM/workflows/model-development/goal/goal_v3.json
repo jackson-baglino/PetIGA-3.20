@@ -5,8 +5,8 @@
   "foreman": "workflows/model-development/agents/fred-foreman.md",
   "mathematician": "velma-mathematician",
   "budget": {
-    "hours": 16,
-    "agent_calls": 200
+    "hours": 18,
+    "agent_calls": 230
   },
   "max_attempts": 3,
   "max_rejections": 4,
@@ -19,12 +19,12 @@
         "fetch",
         "read"
       ],
-      "budget": 45,
-      "done_when": "at least 12 papers read, each with at least one claim whose quote a script found on its page",
+      "budget": 60,
+      "done_when": "at least 20 papers read, each with at least one claim whose quote a script found on its page",
       "done_rule": {
         "type": "count",
         "kind": "read",
-        "min": 12,
+        "min": 20,
         "field": "quote_ok",
         "min_each": 1
       }
@@ -100,11 +100,12 @@
       "needs": [
         "queries"
       ],
-      "what": "search arXiv and the user's Zotero library by metadata; give 1-5 queries",
+      "what": "search the user's Zotero library by metadata (Zotero only: user, 2026-11-25); give 1-5 queries",
       "argv": [
         "{py}",
         "scripts/model_development/lit/lit_search.py",
         "{queries}",
+        "--zotero-only",
         "--out",
         "{sdir}/candidates.json",
         "--max",
@@ -121,7 +122,7 @@
         "picks",
         "inputs"
       ],
-      "what": "fetch picked candidates into the library and extract text and equations; picks are candidate ids (e.g. c03) from search_candidates in the state, and inputs is the one search step id they came from (e.g. [\"S001\"]); Zotero first, then arXiv; at most 4 picks per step",
+      "what": "fetch picked candidates into the library from the user's Zotero only and extract text and equations; picks are candidate ids (e.g. c03) from search_candidates in the state, and inputs is the one search step id they came from (e.g. [\"S001\"]); at most 4 picks per step; a candidate with no PDF in Zotero cannot be fetched: list it for the user",
       "input_file": "candidates.json",
       "argv": [
         "{py}",
@@ -130,6 +131,7 @@
         "{input_file}",
         "--pick",
         "{picks}",
+        "--zotero-only",
         "--out",
         "{sdir}"
       ],
@@ -193,7 +195,7 @@
         "model.json"
       ],
       "extra_inputs": {
-        "model_format.schema.json": "../../.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/model.schema.json",
+        "model_format.schema.json": "../../.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/model.schema.agents.json",
         "model_example.json": "../../.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/models/examples/example_uniform_heat.json"
       }
     },

@@ -13,7 +13,8 @@ Checks:
   its mesh rule gives a demonstration-sized domain within the test caps at the expected conditions;
 - every function that depends on a resolution length is named in an input derivation;
 - the generated contract module round-trips (field values -> contract -> field values) at random states, the
-  volume fractions add up (ice + gas = psi, each in [0, 1]), and the maps stay finite inside a grain;
+  volume fractions are physical (each in [0, 1], ice + gas <= 1), and the maps stay finite inside a grain;
+- the grain geometry is the aux field pore_mask (the gridded data), the name the agents' schema gives;
 - the agent's check functions rerun without error (sandboxed, offline).
 Unlike the run-2 grader (../model/grade.py), no field name is required: the agent chooses its own unknowns.
 The generator runs in a macOS sandbox with no network that may write only to a temporary folder, because the
@@ -42,6 +43,7 @@ PROJECT = HERE.parents[6]
 CHECKOUT = PROJECT.parents[1] / ".claude" / "worktrees" / "fullrun-code" / "projects" / "lunar_regolith_DSM"
 
 FROM_ALLOWED = ("temp0",)
+GEOM = "pore_mask"           # the grain geometry's name in the agents' schema (never psi; user, 2026-11-25)
 # The condition grid every resolution length is checked over (parameters.json "conditions"; user, 2026-11-25).
 T_GRID_C = (-80.0, -60.0, -40.0, -20.0, -10.0, 0.0)
 ALPHA_GRID = (1e-4, 1e-3, 1e-2, 1e-1, 1.0)
@@ -71,6 +73,9 @@ def main(argv):
     except (OSError, ValueError) as e:
         return common.emit("model", False, f"model.json unreadable: {e}")
     params_file = ws / "inputs" / "parameters.json"
+    aux = [a.get("name") for a in model.get("aux", [])]
+    checks.append({"check": "the grain geometry is the aux field pore_mask", "pass": GEOM in aux and "psi" not in aux,
+                   "details": aux})
     bad = unsourced_numbers(model, params_file, line_run)
     checks.append({"check": "every number is simple, a value of parameters.json, or a param citing a checked "
                    "literature claim that contains it", "pass": not bad, "details": bad[:12] or "ok"})
@@ -333,38 +338,39 @@ def contract_checks(model, contract_py, tmp):
             for f in model["fields"]:
                 lo, hi = f.get("test_range") or [0.1, 0.9]
                 u[f["name"]] = rng.uniform(eval_num(lo, par), eval_num(hi, par))
-            psi = rng.uniform(0.0, 1.0) if rng.random() < 0.5 else 1.0
-            c = mod.to_contract(u, {"psi": psi}, par)
-            back = mod.from_contract(c, {"psi": psi}, par)
+            # the mask is 0 or 1 at the mesh nodes and in between at quadrature points next to a grain surface
+            g = rng.uniform(0.0, 1.0) if rng.random() < 0.5 else float(rng.integers(0, 2))
+            c = mod.to_contract(u, {GEOM: g}, par)
+            back = mod.from_contract(c, {GEOM: g}, par)
             for k in u:
                 worst_rt = max(worst_rt, abs(float(back[k]) - u[k]) / max(abs(u[k]), 1e-30))
-            worst_vol = max(worst_vol, abs(float(c["ice_fraction"]) + float(c["gas_fraction"]) - psi))
+            worst_vol = max(worst_vol, float(c["ice_fraction"]) + float(c["gas_fraction"]) - 1.0)
             for k in ("ice_fraction", "gas_fraction"):
                 if not -1e-12 <= float(c[k]) <= 1 + 1e-12:
                     bad_range.append(f"{k}={float(c[k]):.3g}")
         checks.append({"check": "contract round trip", "pass": worst_rt < 1e-9,
                        "details": f"worst relative error {worst_rt:.2e} over 20 random states"})
-        checks.append({"check": "ice + gas = psi", "pass": worst_vol < 1e-9,
-                       "details": f"worst |ice + gas - psi| = {worst_vol:.2e}"})
+        checks.append({"check": "ice + gas <= 1", "pass": worst_vol < 1e-9,
+                       "details": f"largest ice + gas - 1 = {worst_vol:.2e}"})
         checks.append({"check": "fractions in [0, 1]; every field has a test_range", "pass": not bad_range,
                        "details": sorted(set(bad_range))[:8] or "ok"})
-        # Inside a grain (psi = 0) and at its edge the maps must stay finite: the tests write initial states there.
+        # Inside a grain (mask = 0) and at its edge the maps must stay finite: the tests write initial states there.
         nonfinite = []
         T0 = next((par[p["name"]] for p in model.get("params", []) if p.get("from") == "temp0"), -20.0)
         with np.errstate(all="ignore"):
-            for psi in (0.0, 1e-12, 1e-6, 1e-3):
+            for g in (0.0, 1e-12, 1e-6, 1e-3):
                 for ice_share in (0.0, 0.5, 1.0):
-                    c = {"ice_fraction": psi * ice_share, "gas_fraction": psi * (1 - ice_share), "T": T0,
+                    c = {"ice_fraction": g * ice_share, "gas_fraction": g * (1 - ice_share), "T": T0,
                          "rho_v": 1e-3}
                     try:
-                        back = mod.from_contract(c, {"psi": psi}, par)
+                        back = mod.from_contract(c, {GEOM: g}, par)
                         ok = all(np.isfinite(float(v)) for v in back.values())
                     except Exception as e:  # noqa: BLE001
                         ok, back = False, {"error": f"{type(e).__name__}: {e}"}
                     if not ok:
-                        nonfinite.append(f"psi={psi:g}, ice share {ice_share:g}: {back}")
-        checks.append({"check": "contract maps finite inside and at the edge of a grain (psi = 0, 1e-12, 1e-6, "
-                       "1e-3)", "pass": not nonfinite,
+                        nonfinite.append(f"pore_mask={g:g}, ice share {ice_share:g}: {back}")
+        checks.append({"check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, "
+                       "1e-6, 1e-3)", "pass": not nonfinite,
                        "details": ("; ".join(nonfinite)[:500] + " -- a field with no meaning inside a grain may "
                                    "state its value there with 'grain_value' (model_format.schema.json)")
                        if nonfinite else "ok"})

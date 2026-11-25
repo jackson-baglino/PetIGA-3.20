@@ -7,7 +7,8 @@ Checks, all needing no answer key:
   of the brief's section 4 and the computational constraint of section 5) with an integer 0-3;
 - the chosen approach is one of them and scores more than 0 on criterion 12 (finite elements with PETSc/PetIGA in
   the form of section 7);
-- the numerical lengths the approach introduces are listed (an empty list if none);
+- the numerical lengths the approach introduces, and the gaps in the user's Zotero library it found, are
+  listed (empty lists if none);
 - every cited claim id exists in the step's input claims files and passed its quote check;
 - the chosen type cites at least one checked claim for each of criteria 1-4;
 - the agent's scratch/check.py functions rerun without error (sandboxed, offline).
@@ -71,6 +72,9 @@ def main(argv):
         checks.append({"check": f"{key} listed", "pass": bool(choice.get(key)), "details": len(choice.get(key) or [])})
     checks.append({"check": "numerical lengths listed (empty if none)", "pass": isinstance(choice.get("lengths"), list),
                    "details": len(choice.get("lengths") or [])})
+    gaps = choice.get("literature_gaps")
+    checks.append({"check": "literature gaps listed (empty if none)", "pass": isinstance(gaps, list) and all(
+        isinstance(x, dict) and x.get("topic") for x in gaps), "details": len(gaps or [])})
     n_ok, n, rows = common.step_checks(answer, ws)
     checks.append({"check": "check functions rerun", "pass": n_ok >= 1 and all(r.get("rerun_ok", True) for r in rows),
                    "details": rows})
