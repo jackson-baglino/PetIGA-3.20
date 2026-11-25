@@ -538,6 +538,10 @@ PetscErrorCode GenRun(AppCtx *user, const GenRunOpts *o)
         char opt[96];
         ierr = PetscSNPrintf(opt, sizeof(opt), "-gen_%s", M->param_names[k]); CHKERRQ(ierr);
         ierr = PetscOptionsGetReal(NULL, NULL, opt, &g.par[k], NULL); CHKERRQ(ierr);
+        /* A run condition or resolution length has no value in the model (2026-11-25): the run must set it. */
+        if (PetscIsNanReal(g.par[k]))
+            SETERRQ(PETSC_COMM_WORLD, PETSC_ERR_USER_INPUT, "model %s: parameter %s has no value; set it with -gen_%s",
+                    M->name, M->param_names[k], M->param_names[k]);
     }
     M->ranges(g.par, g.lo, g.hi, g.tlo, g.thi, g.rate);
 

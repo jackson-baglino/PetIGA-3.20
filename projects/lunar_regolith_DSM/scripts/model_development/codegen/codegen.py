@@ -275,6 +275,8 @@ def generate_c(M, text, sha):
     for k, p in enumerate(M.data["params"]):
         if "from" in p:
             body.append(f"    par[{k}] = user->{p['from']};")
+        elif "condition" in p or "resolution" in p:     # no value: set with -gen_<name> (the driver checks)
+            body.append(f"    par[{k}] = (PetscReal)NAN;")
         else:
             body.append(f"    par[{k}] = {float(p['value'])!r};")
     body.append("}")

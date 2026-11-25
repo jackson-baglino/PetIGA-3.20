@@ -205,5 +205,34 @@ class TestContractRoundTrip(unittest.TestCase):
                 mod.to_contract({"T": -20.0}, {"psi": 1.0}, {})
 
 
+    def test_condition_and_resolution_params_have_no_value(self):
+        """Run conditions and resolution lengths (2026-11-25) compile to NaN, so the driver stops unless the run
+        sets them with -gen_<name>; a param with both a value and a condition is refused by the schema."""
+        m = json.loads((MODELS / "examples" / "example_uniform_heat.json").read_text())
+        m["name"] = "with_conditions"
+        m["params"] += [{"name": "alpha_c", "units": "1", "condition": "alpha_c"},
+                        {"name": "ell", "units": "m", "resolution": {
+                            "bounds": ["1e-9", "1e-5"], "choice": "1e-6", "elements_per_length": 4,
+                            "derived_in": ["S010"]}}]
+        m["equations"]["T"]["F0"] = "C_m*T_t*(1 + 0*alpha_c*ell)"
+        self.assertFalse(validate(m, SCHEMA))
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "m.json").write_text(json.dumps(m))
+            self.assertEqual(codegen.main([str(Path(tmp) / "m.json"), "--out", tmp]), 0)
+            c = (Path(tmp) / "gen_with_conditions.c").read_text()
+            self.assertEqual(c.count("(PetscReal)NAN"), 2)
+        bad = copy.deepcopy(m)
+        bad["params"][-2]["value"] = 0.1
+        with self.assertRaises(Reject):
+            validate(bad, SCHEMA)
+
+    def test_example_for_agents_is_neutral(self):
+        """The format example the agents see uses no grain blend and no ice or vapor physics."""
+        m = json.loads((MODELS / "examples" / "example_uniform_heat.json").read_text())
+        self.assertFalse(validate(m, SCHEMA))
+        text = json.dumps(m["equations"]) + json.dumps(m["functions"])
+        self.assertNotIn("psi", text)
+
+
 if __name__ == "__main__":
     unittest.main()
