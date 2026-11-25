@@ -1,0 +1,7 @@
+[{"label": "fullrun2_S060_clamped_by_main_session", "model": "calibration/fullrun2_S060.json",
+  "edit": [["equations.rho_v.F0", "psi*(1 - phi) + delta_v", "psi*Min(Max(1 - phi, 0), 1) + delta_v"],
+           ["equations.rho_v.F1", "psi*(1 - phi)*D_v", "psi*Min(Max(1 - phi, 0), 1)*D_v"]],
+  "tests": ["JAC", "W1", "E1", "GT1_R5", "GT1_R10", "F1", "F1_half", "K1_series", "K1_par_w05", "K1_par_w025",
+            "D1_series", "D1_par_w05", "D1_par_w025", "DEMO_bridge"],
+  "expect": "pass",
+  "note": "Full run 2's final model (step S060) with one change by the main session at the user's request (2026-11-24): the air fraction (1 - phi) in the vapor storage weight and flux clamped to [0, 1], as in the current model. Not the agents' output."}]
