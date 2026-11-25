@@ -16,6 +16,9 @@ FUNCTIONS = {
     "exp": sp.exp, "log": sp.log, "sqrt": sp.sqrt, "tanh": sp.tanh, "sinh": sp.sinh, "cosh": sp.cosh,
     "sin": sp.sin, "cos": sp.cos, "Abs": sp.Abs, "Max": sp.Max, "Min": sp.Min,
 }
+# Named constants an expression may use (2026-11-25: beta_sub = sqrt(2 pi m_w/(k_B T))/alpha_c needs pi, which a
+# model could otherwise only write as a bare number the number rule refuses).
+CONSTANTS = {"pi": sp.pi}
 # Names no model may declare: sympy and Python names that parse_expr would otherwise resolve, the
 # coordinates and time, and the function names above.
 RESERVED = {"Derivative", "Integral", "Subs", "Function", "Symbol", "Lambda", "lambda", "import", "I", "E",
@@ -56,10 +59,11 @@ def parse(text, symbols, where="expression"):
     under = sorted(n for n in names if n.startswith("_"))
     if under:
         raise Reject(f"{where}: names starting with '_' are not allowed: {under}")
-    unknown = names - set(symbols) - set(FUNCTIONS)
+    unknown = names - set(symbols) - set(FUNCTIONS) - set(CONSTANTS)
     if unknown:
         raise Reject(f"{where}: undeclared names {sorted(unknown)}")
     local = dict(FUNCTIONS)
+    local.update(CONSTANTS)
     local.update(symbols)
     try:
         e = parse_expr(text, local_dict=local, global_dict={"Integer": sp.Integer, "Float": sp.Float,

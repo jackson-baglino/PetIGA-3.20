@@ -214,13 +214,14 @@ class TestContractRoundTrip(unittest.TestCase):
                         {"name": "ell", "units": "m", "resolution": {
                             "bounds": ["1e-9", "1e-5"], "choice": "1e-6", "elements_per_length": 4,
                             "derived_in": ["S010"]}}]
-        m["equations"]["T"]["F0"] = "C_m*T_t*(1 + 0*alpha_c*ell)"
+        m["equations"]["T"]["F0"] = "C_m*T_t*(1 + alpha_c*ell*sqrt(2*pi)/ell)"
         self.assertFalse(validate(m, SCHEMA))
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "m.json").write_text(json.dumps(m))
             self.assertEqual(codegen.main([str(Path(tmp) / "m.json"), "--out", tmp]), 0)
             c = (Path(tmp) / "gen_with_conditions.c").read_text()
             self.assertEqual(c.count("(PetscReal)NAN"), 2)
+            self.assertIn("M_PI", c)                    # pi is a named constant (2026-11-25)
         bad = copy.deepcopy(m)
         bad["params"][-2]["value"] = 0.1
         with self.assertRaises(Reject):
