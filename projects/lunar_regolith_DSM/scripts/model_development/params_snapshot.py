@@ -11,7 +11,8 @@ measure or look up, and leaves every modeling choice to the agents.
 - Given: material properties (density, thermal conductivity, specific heat) of ice, pore air and regolith; the latent
   heat of sublimation, the ice-vapor surface energy, the mass of a water molecule, the Boltzmann constant, the
   melting temperature; the ranges of temperature, condensation coefficient and contact angle; the Hertz-Knudsen
-  coefficient as a relation in alpha_c and T, with its range.
+  coefficient, the capillary length, the curvature, the interface velocity and the Gibbs-Thomson and
+  Hertz-Knudsen relations, as relations only, with no values (user, 2026-11-25).
 - Not given (the agents decide): an interface width or any numerical model parameter; a reference temperature; the
   saturation vapor density and any empirical law for it (the ASHRAE coefficients); the vapor diffusivity and its
   temperature law; thin-interface constants; the cosine of the contact angle.
@@ -20,7 +21,6 @@ with the file and line it came from; none is typed here. Prints the groups and v
 """
 import argparse
 import json
-import math
 import re
 import sys
 from pathlib import Path
@@ -53,6 +53,15 @@ def entry(symbol, meaning, units, value, source, defined_by=None, note=None):
     return e
 
 
+KP2009 = ("Kaempfer & Plapp 2009, Phys. Rev. E 79, 031502, p. 5: Eq. 11 (generalized Gibbs-Thomson condition), "
+          "Eqs. 12-13 (Gibbs-Thomson relation and capillary length), Eq. 15 (Hertz-Knudsen)")
+
+
+def relation(symbol, meaning, units, defined_by, source=KP2009):
+    """A quantity given only by its defining relation, with no value (user, 2026-11-25)."""
+    return {"symbol": symbol, "meaning": meaning, "units": units, "defined_by": defined_by, "source": source}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--regolith", required=True, help="JSON with the regolith (grain) material properties")
@@ -71,12 +80,6 @@ def main(argv=None):
     m_w = from_source(TYPES, rf"#define M_H2O_KG\s+{num}", "M_H2O_KG")
     k_B = from_source(TYPES, rf"#define K_BOLTZ\s+{num}", "K_BOLTZ")
     reg = json.loads(Path(a.regolith).read_text())
-
-    def beta(T_K, alpha):
-        return math.sqrt(2 * math.pi * m_w[0] / (k_B[0] * T_K)) / alpha
-    T_lo, T_hi = T_RANGE_C[0] + 273.15, T_RANGE_C[1] + 273.15
-    beta_range = [beta(T_hi, ALPHA_RANGE[1]), beta(T_lo, ALPHA_RANGE[0])]
-    beta_expected = [beta(T_hi, ALPHA_EXPECTED[1]), beta(T_lo, ALPHA_EXPECTED[0])]
 
     doc = {
         "made_by": "scripts/model_development/params_snapshot.py",
@@ -129,14 +132,31 @@ def main(argv=None):
             "L_sub": entry("L_sub", "latent heat of sublimation of ice", "J kg^-1", L[0], L[1]),
             "gamma_iv": entry("gamma_iv", "surface energy of the ice-vapor interface", "J m^-2", gam[0], gam[1]),
             "m_w": entry("m_w", "mass of one water molecule", "kg", m_w[0], m_w[1]),
-            "beta": entry("beta", "Hertz-Knudsen kinetic coefficient", "s m^-1",
-                          {"range_over_T_and_alpha_c": beta_range, "range_expected": beta_expected},
-                          "computed by this script from the relation below, over the temperature range and the "
-                          "alpha_c ranges",
-                          defined_by=("beta = sqrt(2 pi m_w / (k_B T)) / alpha_c, T in K; in the Hertz-Knudsen "
-                                      "law rho_i v_n = (rho_v - rho_v,eq) / beta, with v_n the normal velocity of the "
-                                      "ice surface (positive for growth) and rho_v,eq the vapor density in equilibrium "
-                                      "with that surface"))},
+        },
+        "interface_relations": {
+            "v_n": relation("v_n", "normal velocity of the ice-vapor interface, positive when the ice grows", "m s^-1",
+                            "the motion of the ice surface", source="definition"),
+            "chi": relation("chi", "curvature of the ice-vapor interface, positive where the ice is convex", "m^-1",
+                            "chi = 1/R with R the local radius of curvature (in three dimensions, the sum "
+                            "1/R_1 + 1/R_2 of the two principal curvatures)", source="definition; user, 2026-11-25 "
+                            "(symbol chi)"),
+            "a": relation("a", "mean intermolecular spacing in ice (a^3 is the volume per molecule)", "m",
+                          "a^3 = m_w / rho_i", source="Kaempfer & Plapp 2009, p. 5, below Eq. 13 (a^3 from the "
+                          "number of molecules per unit volume of ice)"),
+            "d_0": relation("d_0", "capillary length of the ice-vapor interface", "m",
+                            "d_0 = gamma_iv a^3 / (k_B T), T in K, evaluated at the local temperature"),
+            "beta_sub": relation("beta_sub", "kinetic attachment coefficient of the ice surface", "s m^-1",
+                                 "beta_sub = sqrt(2 pi m_w / (k_B T)) / alpha_c, T in K"),
+            "rho_v_eq": relation("rho_v_eq", "vapor density in equilibrium with an ice surface of curvature chi at "
+                                 "temperature T", "kg m^-3",
+                                 "rho_v_eq = rho_vs(T) exp(d_0 chi), approximately rho_vs(T) (1 + d_0 chi) since "
+                                 "d_0 chi << 1; rho_vs(T) is the saturation vapor density over flat ice, whose law the "
+                                 "modeler chooses and cites"),
+            "hertz_knudsen": relation("HK", "Hertz-Knudsen law for the growth or sublimation of a flat ice surface "
+                                      "(chi = 0)", "kg m^-2 s^-1",
+                                      "rho_i v_n = (rho_v - rho_vs(T)) / beta_sub, with rho_v the vapor density next "
+                                      "to the surface; over a curved surface rho_vs(T) is replaced by rho_v_eq"),
+        },
         "constants": {
             "k_B": entry("k_B", "Boltzmann constant", "J K^-1", k_B[0], k_B[1]),
         },
@@ -146,7 +166,7 @@ def main(argv=None):
         if isinstance(items, dict) and group not in ("note",):
             for k, e in items.items():
                 if isinstance(e, dict):
-                    print(f"{group:30s} {k:24s} {e['value']!s:>40} {e['units']}")
+                    print(f"{group:30s} {k:24s} {e.get('value', e.get('defined_by', ''))!s:>40.40} {e['units']}")
     return 0
 
 

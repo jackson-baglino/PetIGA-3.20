@@ -142,23 +142,57 @@
    "units": "kg",
    "value": 2.9915e-26,
    "source": "include/NASA_types.h:13 (#define M_H2O_KG   2.9915e-26   /* mass of one water molecule [kg] = 18.0153/N_A)"
+  }
+ },
+ "interface_relations": {
+  "v_n": {
+   "symbol": "v_n",
+   "meaning": "normal velocity of the ice-vapor interface, positive when the ice grows",
+   "units": "m s^-1",
+   "defined_by": "the motion of the ice surface",
+   "source": "definition"
   },
-  "beta": {
-   "symbol": "beta",
-   "meaning": "Hertz-Knudsen kinetic coefficient",
+  "chi": {
+   "symbol": "chi",
+   "meaning": "curvature of the ice-vapor interface, positive where the ice is convex",
+   "units": "m^-1",
+   "defined_by": "chi = 1/R with R the local radius of curvature (in three dimensions, the sum 1/R_1 + 1/R_2 of the two principal curvatures)",
+   "source": "definition; user, 2026-11-25 (symbol chi)"
+  },
+  "a": {
+   "symbol": "a",
+   "meaning": "mean intermolecular spacing in ice (a^3 is the volume per molecule)",
+   "units": "m",
+   "defined_by": "a^3 = m_w / rho_i",
+   "source": "Kaempfer & Plapp 2009, p. 5, below Eq. 13 (a^3 from the number of molecules per unit volume of ice)"
+  },
+  "d_0": {
+   "symbol": "d_0",
+   "meaning": "capillary length of the ice-vapor interface",
+   "units": "m",
+   "defined_by": "d_0 = gamma_iv a^3 / (k_B T), T in K, evaluated at the local temperature",
+   "source": "Kaempfer & Plapp 2009, Phys. Rev. E 79, 031502, p. 5: Eq. 11 (generalized Gibbs-Thomson condition), Eqs. 12-13 (Gibbs-Thomson relation and capillary length), Eq. 15 (Hertz-Knudsen)"
+  },
+  "beta_sub": {
+   "symbol": "beta_sub",
+   "meaning": "kinetic attachment coefficient of the ice surface",
    "units": "s m^-1",
-   "value": {
-    "range_over_T_and_alpha_c": [
-     0.007059796685216958,
-     83.95478237296209
-    ],
-    "range_expected": [
-     0.007059796685216958,
-     8.395478237296208
-    ]
-   },
-   "source": "computed by this script from the relation below, over the temperature range and the alpha_c ranges",
-   "defined_by": "beta = sqrt(2 pi m_w / (k_B T)) / alpha_c, T in K; in the Hertz-Knudsen law rho_i v_n = (rho_v - rho_v,eq) / beta, with v_n the normal velocity of the ice surface (positive for growth) and rho_v,eq the vapor density in equilibrium with that surface"
+   "defined_by": "beta_sub = sqrt(2 pi m_w / (k_B T)) / alpha_c, T in K",
+   "source": "Kaempfer & Plapp 2009, Phys. Rev. E 79, 031502, p. 5: Eq. 11 (generalized Gibbs-Thomson condition), Eqs. 12-13 (Gibbs-Thomson relation and capillary length), Eq. 15 (Hertz-Knudsen)"
+  },
+  "rho_v_eq": {
+   "symbol": "rho_v_eq",
+   "meaning": "vapor density in equilibrium with an ice surface of curvature chi at temperature T",
+   "units": "kg m^-3",
+   "defined_by": "rho_v_eq = rho_vs(T) exp(d_0 chi), approximately rho_vs(T) (1 + d_0 chi) since d_0 chi << 1; rho_vs(T) is the saturation vapor density over flat ice, whose law the modeler chooses and cites",
+   "source": "Kaempfer & Plapp 2009, Phys. Rev. E 79, 031502, p. 5: Eq. 11 (generalized Gibbs-Thomson condition), Eqs. 12-13 (Gibbs-Thomson relation and capillary length), Eq. 15 (Hertz-Knudsen)"
+  },
+  "hertz_knudsen": {
+   "symbol": "HK",
+   "meaning": "Hertz-Knudsen law for the growth or sublimation of a flat ice surface (chi = 0)",
+   "units": "kg m^-2 s^-1",
+   "defined_by": "rho_i v_n = (rho_v - rho_vs(T)) / beta_sub, with rho_v the vapor density next to the surface; over a curved surface rho_vs(T) is replaced by rho_v_eq",
+   "source": "Kaempfer & Plapp 2009, Phys. Rev. E 79, 031502, p. 5: Eq. 11 (generalized Gibbs-Thomson condition), Eqs. 12-13 (Gibbs-Thomson relation and capillary length), Eq. 15 (Hertz-Knudsen)"
   }
  },
  "constants": {
