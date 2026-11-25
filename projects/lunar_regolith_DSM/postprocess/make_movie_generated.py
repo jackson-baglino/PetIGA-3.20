@@ -200,8 +200,8 @@ def main(argv=None):
             texts["swatches"] = None
             # the supersaturation color bar, through an invisible carrier mesh with the same map and range
             exp = int(np.floor(np.log10(max(abs(slo), abs(shi)))))
-            pl.add_text(f"vapor supersaturation\n(rho_v - rho_vs) / rho_vs   x 1e{exp}",
-                        position=(int(0.835 * W), int(0.745 * H)), font_size=12, color="#c9d3dc", font="arial")
+            pl.add_text(f"vapor supersaturation\n(x 1e{exp})", position=(int(0.83 * W), int(0.75 * H)),
+                        font_size=12, color="#c9d3dc", font="arial")
             carrier = pv.PolyData(np.array([[0.0, 0.0, -50.0], [1e-3, 0.0, -50.0]]))
             carrier["sigma"] = np.array([slo, shi]) / 10.0 ** exp
             pl.add_mesh(carrier, scalars="sigma", cmap=SIGMA_CMAP, clim=[slo / 10.0 ** exp, shi / 10.0 ** exp],
