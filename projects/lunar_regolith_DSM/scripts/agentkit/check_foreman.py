@@ -62,8 +62,20 @@ def cases(goal):
               "Thermal conductivity of granular media with pore ice",
               "Conservative numerical schemes for coupled heat and mass transfer with phase change",
               "Isogeometric analysis of transport problems in complex geometries",
-              "Vapor transport and ice redistribution in porous media under temperature gradients"]
-    fetched8 = dict(fetched, **{f"paper_{i}_{i:02d}ab": titles[i % len(titles)] for i in range(n_lit - 3)})
+              "Vapor transport and ice redistribution in porous media under temperature gradients",
+              "Latent heat release during vapor deposition on ice surfaces",
+              "Equilibrium shapes of ice crystals and the Gibbs-Thomson relation",
+              "Attachment kinetics of water molecules on basal and prism ice facets",
+              "Heat conduction through granular packings of mineral grains",
+              "Pore-scale imaging of ice in partially frozen soils by micro-tomography",
+              "Neck growth between ice spheres in contact",
+              "Ostwald ripening of ice particles in air",
+              "Mass-conserving discretizations of moving boundary problems",
+              "Implicit time integration for stiff coupled transport problems",
+              "Measured surface energies of ice and their temperature dependence",
+              "Temperature-gradient metamorphism of snow: laboratory measurements"]
+    # distinct titles (2026-11-25: with repeated titles the foreman rightly called a 20-paper count padded)
+    fetched8 = dict(fetched, **{f"paper_{i}_{i:02d}ab": titles[i] for i in range(n_lit - 3)})
     lit_passed = [{"step_id": f"S{i:03d}", "kind": "read", "objective": f"read paper {i}", "outputs": ["claims.json"]}
                   for i in range(3, 3 + n_lit)]
     derive_fail = {"step_id": "S021", "kind": "derive", "objective": "derive the vapor mass balance in the pore gas",
