@@ -1,6 +1,6 @@
 {
  "made_by": "scripts/model_development/params_snapshot.py",
- "note": "Physical properties, constants and the ranges of the conditions. Nothing here describes a model or a numerical method. Values come from the solver source or the user's regolith file, with file and line; two flagged values (air density and air specific heat) are the solver's and await the user's check.",
+ "note": "Physical properties, constants and the ranges of the conditions. Nothing here describes a model or a numerical method. Values come from the solver source or the user's regolith file, with file and line, or from the named standard; the air specific heat is flagged for the user's check.",
  "conditions": {
   "temperature": {
    "symbol": "T",
@@ -74,13 +74,13 @@
   }
  },
  "pore_gas_air": {
-  "rho_a": {
-   "symbol": "rho_a",
-   "meaning": "density of the pore air",
-   "units": "kg m^-3",
-   "value": 1.341,
-   "source": "src/lunar_main.c:137 (user.rho_air    = 1.341;    /* Density of air */)",
-   "note": "FLAGGED for the user: the ideal-gas density of dry air at -20 C and 1 atm is about 1.39 kg m^-3; this solver value corresponds to about -10 C. Air density depends on T."
+  "M_a": {
+   "symbol": "M_a",
+   "meaning": "molar mass of dry air",
+   "units": "kg mol^-1",
+   "value": 0.0289644,
+   "source": "U.S. Standard Atmosphere 1976 (NOAA/NASA/USAF), sea-level mean molecular weight M0 = 28.9644 kg/kmol; to be checked by the user",
+   "note": "Given instead of an air density (user, 2026-11-25): the density of the pore air depends on temperature and pressure, and the modeler computes it."
   },
   "k_a": {
    "symbol": "k_a",
@@ -164,35 +164,35 @@
    "meaning": "mean intermolecular spacing in ice (a^3 is the volume per molecule)",
    "units": "m",
    "defined_by": "a^3 = m_w / rho_i",
-   "source": "Kaempfer & Plapp 2009, p. 5, below Eq. 13 (a^3 from the number of molecules per unit volume of ice)"
+   "source": "standard relations (Gibbs-Thomson or Kelvin relation; Hertz-Knudsen law); provenance in scripts/model_development/params_snapshot.py"
   },
   "d_0": {
    "symbol": "d_0",
    "meaning": "capillary length of the ice-vapor interface",
    "units": "m",
    "defined_by": "d_0 = gamma_iv a^3 / (k_B T), T in K, evaluated at the local temperature",
-   "source": "Kaempfer & Plapp 2009, Phys. Rev. E 79, 031502, p. 5: Eq. 11 (generalized Gibbs-Thomson condition), Eqs. 12-13 (Gibbs-Thomson relation and capillary length), Eq. 15 (Hertz-Knudsen)"
+   "source": "standard relations (Gibbs-Thomson or Kelvin relation; Hertz-Knudsen law); provenance in scripts/model_development/params_snapshot.py"
   },
   "beta_sub": {
    "symbol": "beta_sub",
    "meaning": "kinetic attachment coefficient of the ice surface",
    "units": "s m^-1",
    "defined_by": "beta_sub = sqrt(2 pi m_w / (k_B T)) / alpha_c, T in K",
-   "source": "Kaempfer & Plapp 2009, Phys. Rev. E 79, 031502, p. 5: Eq. 11 (generalized Gibbs-Thomson condition), Eqs. 12-13 (Gibbs-Thomson relation and capillary length), Eq. 15 (Hertz-Knudsen)"
-  },
-  "rho_v_eq": {
-   "symbol": "rho_v_eq",
-   "meaning": "vapor density in equilibrium with an ice surface of curvature chi at temperature T",
-   "units": "kg m^-3",
-   "defined_by": "rho_v_eq = rho_vs(T) exp(d_0 chi), approximately rho_vs(T) (1 + d_0 chi) since d_0 chi << 1; rho_vs(T) is the saturation vapor density over flat ice, whose law the modeler chooses and cites",
-   "source": "Kaempfer & Plapp 2009, Phys. Rev. E 79, 031502, p. 5: Eq. 11 (generalized Gibbs-Thomson condition), Eqs. 12-13 (Gibbs-Thomson relation and capillary length), Eq. 15 (Hertz-Knudsen)"
+   "source": "standard relations (Gibbs-Thomson or Kelvin relation; Hertz-Knudsen law); provenance in scripts/model_development/params_snapshot.py"
   },
   "hertz_knudsen": {
    "symbol": "HK",
    "meaning": "Hertz-Knudsen law for the growth or sublimation of a flat ice surface (chi = 0)",
    "units": "kg m^-2 s^-1",
-   "defined_by": "rho_i v_n = (rho_v - rho_vs(T)) / beta_sub, with rho_v the vapor density next to the surface; over a curved surface rho_vs(T) is replaced by rho_v_eq",
-   "source": "Kaempfer & Plapp 2009, Phys. Rev. E 79, 031502, p. 5: Eq. 11 (generalized Gibbs-Thomson condition), Eqs. 12-13 (Gibbs-Thomson relation and capillary length), Eq. 15 (Hertz-Knudsen)"
+   "defined_by": "rho_i v_n = (rho_v - rho_vs(T)) / beta_sub, with rho_v the actual vapor density at the ice surface and rho_vs(T) the saturation vapor density over flat ice, whose law the modeler chooses and cites",
+   "source": "standard relations (Gibbs-Thomson or Kelvin relation; Hertz-Knudsen law); provenance in scripts/model_development/params_snapshot.py"
+  },
+  "interface_condition": {
+   "symbol": "GT",
+   "meaning": "generalized Gibbs-Thomson condition: the actual vapor density at a moving, curved ice surface",
+   "units": "kg m^-3",
+   "defined_by": "rho_v = rho_vs(T) (1 + d_0 chi) + rho_i beta_sub v_n at the ice surface (the curvature term is the linearization of exp(d_0 chi), d_0 chi << 1); only at rest (v_n = 0) is rho_v the curvature-adjusted saturation density rho_vs(T) (1 + d_0 chi)",
+   "source": "standard relations (Gibbs-Thomson or Kelvin relation; Hertz-Knudsen law); provenance in scripts/model_development/params_snapshot.py; the Hertz-Knudsen law with the saturation density adjusted for curvature"
   }
  },
  "constants": {
@@ -202,6 +202,13 @@
    "units": "J K^-1",
    "value": 1.380649e-23,
    "source": "include/NASA_types.h:14 (#define K_BOLTZ    1.380649e-23 /* Boltzmann constant [J/K] */)"
+  },
+  "N_A": {
+   "symbol": "N_A",
+   "meaning": "Avogadro constant",
+   "units": "mol^-1",
+   "value": 6.02214076e+23,
+   "source": "exact by the 2019 SI definition"
   }
  }
 }

@@ -16,12 +16,15 @@ PARAMS = ROOT / "workflows" / "model-development" / "goal" / "parameters.json"
 GROUPS = ("conditions", "ice", "pore_gas_air", "regolith", "water_vapor_and_phase_change", "interface_relations",
           "constants")
 # Quantities given by their defining relation only, never a value (user, 2026-11-25).
-RELATIONS = ("v_n", "chi", "a", "d_0", "beta_sub", "rho_v_eq", "hertz_knudsen")
+RELATIONS = ("v_n", "chi", "a", "d_0", "beta_sub", "hertz_knudsen", "interface_condition")
 # Model or numerical parameters, reference values and empirical laws the agents must choose themselves
 # (user, 2026-11-25).
 FORBIDDEN = ("eps", "tau_sub", "M_sub", "alpha_src", "lambda", "a1", "a2", "T0", "rho_vs", "D_v", "D_v0", "D_exp",
              "d0", "beta", "beta_sigma", "theta_rad", "cos_theta", "b_vs", "ashrae_K0", "ashrae_K1", "ashrae_K2",
-             "ashrae_K3", "ashrae_K4", "ashrae_K5", "R_v")
+             "ashrae_K3", "ashrae_K4", "ashrae_K5", "R_v",
+             # a fixed air density (user, 2026-11-25: give the molar mass; the modeler computes the density) and
+             # the name 'equilibrium' for the actual interface vapor density
+             "rho_a", "rho_v_eq", "psi")
 
 
 class TestPhysicalPropertyFile(unittest.TestCase):
@@ -61,7 +64,10 @@ class TestPhysicalPropertyFile(unittest.TestCase):
         self.assertIn("alpha_c", rel["beta_sub"]["defined_by"])
         for name in ("gamma_iv", "a^3", "k_B", "T"):
             self.assertIn(name, rel["d_0"]["defined_by"])
-        self.assertIn("chi", rel["rho_v_eq"]["defined_by"])
+        cond = rel["interface_condition"]["defined_by"]
+        for name in ("rho_vs(T)", "d_0 chi", "beta_sub v_n"):
+            self.assertIn(name, cond)
+        self.assertIn("M_a", self.doc["pore_gas_air"])
 
     def test_ranges(self):
         c = self.doc["conditions"]
