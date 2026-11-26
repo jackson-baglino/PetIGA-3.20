@@ -42,9 +42,29 @@ STOP = set("a an and are as at be by for from in into is its of on or the to wit
 
 # ---- identifiers ----
 
+WHOLE_DOI = re.compile(r"(?i)^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)?(10\.\d{4,9}/\S+)$")
+
+
 def norm_doi(s):
-    """Lower-case DOI without URL prefix or trailing punctuation, or None (zotero_pull's rule)."""
+    """Lower-case DOI without URL prefix or trailing punctuation, or None. A string that is one DOI is kept whole;
+    zotero_pull's free-text rule, which stops at ')', '<' and '>', is used only to find a DOI inside other text
+    (2026-11-25: it cut 10.1175/1520-0450(1992)031<1507:PFTSVP>2.0.CO;2, an old SICI-style DOI, to
+    10.1175/1520-0450(1992, and the metadata lookup failed with 404 in run 3, steps S018-S019)."""
+    m = WHOLE_DOI.match(str(s or "").strip())
+    if m:
+        return m.group(1).rstrip(".,").lower()
     return zp.norm_doi(s)
+
+
+def item_doi(data):
+    """The DOI of a Zotero item's data: the DOI field, else a 'DOI:' line in Extra (zotero_pull's order)."""
+    d = norm_doi(data.get("DOI", ""))
+    if d:
+        return d
+    for line in (data.get("extra") or "").splitlines():
+        if line.lower().startswith("doi:"):
+            return norm_doi(line)
+    return None
 
 
 def norm_arxiv(s):
@@ -306,7 +326,7 @@ def zotero():
 def zotero_record(item):
     """A candidate record from a Zotero item (metadata only)."""
     d = item["data"]
-    doi = zp.item_doi(d)
+    doi = item_doi(d)
     aid = None
     for s in (d.get("archiveID"), d.get("url"), doi if doi and doi.startswith("10.48550/") else None):
         aid = aid or norm_arxiv(s)

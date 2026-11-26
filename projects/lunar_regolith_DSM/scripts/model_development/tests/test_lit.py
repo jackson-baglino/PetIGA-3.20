@@ -191,6 +191,17 @@ class SearchMergeTest(unittest.TestCase):
         self.assertEqual(counts["per_query"][0]["arxiv"], 0)
 
 
+class DoiTest(unittest.TestCase):
+    def test_whole_doi_kept_with_parentheses_and_angle_brackets(self):
+        sici = "10.1175/1520-0450(1992)031<1507:PFTSVP>2.0.CO;2"
+        self.assertEqual(L.norm_doi(sici), sici.lower())
+        self.assertEqual(L.norm_doi("https://doi.org/" + sici), sici.lower())
+        self.assertEqual(L.item_doi({"DOI": sici}), sici.lower())
+        self.assertEqual(L.norm_doi("10.1103/PhysRevE.79.031502."), "10.1103/physreve.79.031502")
+        # inside other text the free-text rule still finds the DOI
+        self.assertEqual(L.norm_doi("see doi 10.1000/abc) for details"), "10.1000/abc")
+
+
 class FetchTest(unittest.TestCase):
     def test_resolve_by_id_doi_or_arxiv(self):
         cands = [{"id": "c01", "doi": "10.1000/X", "arxiv_id": "1107.5341"}]
