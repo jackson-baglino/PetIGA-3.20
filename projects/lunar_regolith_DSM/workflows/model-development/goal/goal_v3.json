@@ -1,5 +1,5 @@
 {
-  "comment": "Machine half of the goal brief, version 3 (2026-11-25): the clean-slate run. The text half is goal_v3.md. Part A: literature to code; the acceptance tests and the demonstration follow as part B once the tests are rebuilt for the model's declared resolution lengths. Read by scripts/agentkit/run_line.py.",
+  "comment": "Machine half of the goal brief, version 3 (2026-11-25): the clean-slate run. The text half is goal_v3.md. Part A: literature to code; the acceptance tests and the demonstration follow as part B once the tests are rebuilt for the model's declared resolution lengths. Read by scripts/agentkit/run_line.py. Revised 2026-11-25 after run 20261125-145343 stopped at the choice with gaps in the user's Zotero: search, fetch and read are allowed after the literature milestone too, so that papers the user adds on the agents' request can be fetched and read.",
   "brief": "workflows/model-development/goal/goal_v3.md",
   "parameters": "workflows/model-development/goal/parameters.json",
   "foreman": "workflows/model-development/agents/fred-foreman.md",
@@ -34,7 +34,9 @@
       "name": "Model choice",
       "kinds": [
         "choose",
-        "read"
+        "read",
+        "search",
+        "fetch"
       ],
       "budget": 8,
       "done_when": "a choose step passed: at least 4 modeling approaches scored on all twelve criteria, the choice citing checked claims; no question open",
@@ -48,7 +50,9 @@
       "name": "Derivation",
       "kinds": [
         "derive",
-        "read"
+        "read",
+        "search",
+        "fetch"
       ],
       "budget": 35,
       "done_when": "every equation of the chosen approach, every model parameter that is not a physical property, and the bounds, value rule and mesh rule of every numerical length the approach introduces, derived in graded steps; for each requirement of the brief's section 4, how the model meets it (the foreman judges completeness; at least one passing derive step); no question open",
@@ -62,7 +66,10 @@
       "name": "Model file",
       "kinds": [
         "model",
-        "derive"
+        "derive",
+        "read",
+        "search",
+        "fetch"
       ],
       "budget": 8,
       "done_when": "model.json passes every script check; no question open",
