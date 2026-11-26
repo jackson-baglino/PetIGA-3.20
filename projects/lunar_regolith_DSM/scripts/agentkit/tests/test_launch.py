@@ -363,5 +363,21 @@ class Settings(unittest.TestCase):
         self.assertIn("WebFetch", s["permissions"]["deny"])
 
 
+
+
+class GraderTimeoutTest(unittest.TestCase):
+    def test_a_grader_timeout_is_a_failed_check_not_a_crash(self):
+        """2026-11-26: a model grader that ran past the limit crashed the line runner with a traceback."""
+        with tempfile.TemporaryDirectory() as tmp:
+            grader = Path(tmp) / "grade.py"
+            grader.write_text("import time\ntime.sleep(5)\n")
+            answer = Path(tmp) / "answer.json"
+            answer.write_text("{}")
+            with mock.patch.object(launch, "GRADER_TIMEOUT_S", 1):
+                g = launch.run_grader(grader, answer)
+        self.assertFalse(g["pass"])
+        self.assertEqual(g["checks"][0]["check"], "grader finished in time")
+
+
 if __name__ == "__main__":
     unittest.main()

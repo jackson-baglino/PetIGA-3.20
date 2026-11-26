@@ -314,8 +314,16 @@ def tool_versions():
 
 
 def run_grader(grader, answer_path, extra_args=()):
-    p = subprocess.run([str(PY), str(grader), str(answer_path), *extra_args], capture_output=True, text=True,
-                       timeout=GRADER_TIMEOUT_S, cwd=answer_path.parent)
+    try:
+        p = subprocess.run([str(PY), str(grader), str(answer_path), *extra_args], capture_output=True, text=True,
+                           timeout=GRADER_TIMEOUT_S, cwd=answer_path.parent)
+    except subprocess.TimeoutExpired:
+        # a failed check, not a crash of the line (2026-11-26: run 20261125-201254 stopped with a traceback when
+        # the model grader's code generation ran past the limit on a 5-field, 48-function model)
+        return {"pass": False, "exit": None, "checks": [{"check": "grader finished in time", "pass": False,
+                "details": f"the grader ran longer than {GRADER_TIMEOUT_S} s (for a model file: the code generator "
+                           "did not finish; a smaller or simpler model, or fewer nested functions, generates "
+                           "faster)"}], "details": "grader timeout"}
     try:
         g = json.loads(p.stdout.strip().splitlines()[-1])
     except (IndexError, json.JSONDecodeError):

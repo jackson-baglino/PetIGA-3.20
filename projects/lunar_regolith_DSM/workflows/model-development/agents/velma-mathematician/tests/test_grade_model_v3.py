@@ -97,6 +97,13 @@ class TestResolution(unittest.TestCase):
         bad, _ = G.resolution_problems(self.model(bounds=("1e-8", "1e-4*alpha_c"), choice="2e-8"), {"ell"})
         self.assertIn("empty range", " ".join(bad))
 
+    def test_bounds_may_use_min_and_max(self):
+        """2026-11-26: run 3's bounds were Min(...) of several limits; the evaluator refused the comma."""
+        bad, _ = G.resolution_problems(self.model(bounds=("Max(1e-9, 1e-10)", "Min(1e-5, 2e-5)")), {"ell"})
+        self.assertEqual(bad, [])
+        bad, _ = G.resolution_problems(self.model(bounds=("0", "1e-5")), {"ell"})    # no lower limit
+        self.assertEqual(bad, [])
+
     def test_unaffordable_mesh_fails(self):
         bad, _ = G.resolution_problems(self.model(bounds=("1e-12", "1e-5"), choice="1e-9"), {"ell"})
         self.assertIn("above the test cap", " ".join(bad))

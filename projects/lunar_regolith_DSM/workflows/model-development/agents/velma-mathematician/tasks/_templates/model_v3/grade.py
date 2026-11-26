@@ -173,8 +173,10 @@ def resolution_problems(model, derived):
                 bad.append(f"{name}: cannot evaluate at T={where[0]} C, alpha_c={where[1]:g}: {e}")
                 break
             msg = None
-            if not all(math.isfinite(v) and v > 0 for v in (lo, hi, ch)):
-                msg = f"non-finite or non-positive bounds or choice ({lo:.3g}, {hi:.3g}, {ch:.3g})"
+            # a lower bound of 0 means no lower limit (2026-11-26, run 3's W); the upper bound and the choice
+            # must be positive
+            if not (all(math.isfinite(v) for v in (lo, hi, ch)) and lo >= 0 and hi > 0 and ch > 0):
+                msg = f"non-finite or negative bounds, or non-positive choice ({lo:.3g}, {hi:.3g}, {ch:.3g})"
             elif not lo < hi:
                 msg = f"empty range: lower bound {lo:.3g} m >= upper bound {hi:.3g} m"
             elif not lo <= ch <= hi:
@@ -388,7 +390,7 @@ def eval_num(v, par):
     funcs = {"sqrt": sp.sqrt, "exp": sp.exp, "log": sp.log, "Min": sp.Min, "Max": sp.Max, "cos": sp.cos,
              "sin": sp.sin, "Abs": sp.Abs, "pi": sp.pi}
     names = set(re.findall(r"[A-Za-z_][A-Za-z_0-9]*", text)) - {"e"} - set(funcs)
-    if not re.fullmatch(r"[A-Za-z0-9_ +\-*/.()]*", text) or "__" in text or names - set(par):
+    if not re.fullmatch(r"[A-Za-z0-9_ +\-*/.(),]*", text) or "__" in text or names - set(par):
         raise ValueError(f"{v!r} is not a number or an expression in the params")
     e = sp.sympify(text, locals={**{k: sp.Symbol(k) for k in par}, **funcs})
     return float(e.subs({sp.Symbol(k): val for k, val in par.items()}))
