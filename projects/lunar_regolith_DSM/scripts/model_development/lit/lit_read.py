@@ -58,7 +58,8 @@ def load_questions(path):
 
 
 def library_copy(library, paper_id, prefix=None):
-    """(content folder, PDF) of a library paper's copy: the given hash prefix, else the most recent extraction."""
+    """(content folder, PDF) of a library paper's copy: the given hash prefix, else the copy whose PDF has the
+    fullest text layer (the quote check searches it; 2026-11-25), the most recent extraction among equals."""
     pdir = Path(library) / "papers" / paper_id
     if not pdir.is_dir():
         raise SystemExit(f"{paper_id} is not in the library")
@@ -69,12 +70,12 @@ def library_copy(library, paper_id, prefix=None):
             made = json.loads(m.read_text()).get("made", "")
             pdfs = sorted((pdir / "source" / c.name).glob("*.pdf"))
             if pdfs and (c / "images").is_dir():
-                copies.append((made, c, pdfs[0]))
+                copies.append((L.text_layer_letters(pdfs[0]) // 1000, made, c, pdfs[0]))
     if not copies:
         raise SystemExit(f"{paper_id}: no copy with content, page images and source PDF"
                          + (f" for prefix {prefix}" if prefix else ""))
-    copies.sort()
-    return copies[-1][1], copies[-1][2]
+    copies.sort(key=lambda t: (t[0], t[1]))
+    return copies[-1][2], copies[-1][3]
 
 
 def mineru_equations(content):

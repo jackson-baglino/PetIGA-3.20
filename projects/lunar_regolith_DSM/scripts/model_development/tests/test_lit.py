@@ -266,6 +266,46 @@ class FetchTest(unittest.TestCase):
         self.assertEqual((res[0]["status"], res[0]["paper_id"]), ("already_in_library", "doe_2009_ab12"))
 
 
+class TextLayerChoiceTest(unittest.TestCase):
+    """2026-11-25: a scanned copy without a text layer can never pass the quote check, so the fetch takes the
+    Zotero PDF with the fullest text layer and the reader the library copy with the fullest one."""
+
+    def test_fetch_prefers_the_copy_with_text(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            scan, text = Path(tmp) / "scan.pdf", Path(tmp) / "text.pdf"
+            scan.write_bytes(GOOD_PDF)
+            text.write_bytes(GOOD_PDF + b" ")
+            att = lambda k: {"key": k, "data": {"itemType": "attachment", "contentType": "application/pdf",  # noqa: E731
+                                                "linkMode": "imported_file"}}
+            z = FakeZotero([], children={"I1": [att("A1"), att("A2")]}, files={"A1": str(scan), "A2": str(text)})
+            letters = {str(scan): 400, str(text): 15000}
+            orig = L.text_layer_letters
+            L.text_layer_letters = lambda pth: letters[str(pth)]
+            try:
+                path, key = F.zotero_pdf({"zotero": {"item_keys": ["I1"]}}, z)
+            finally:
+                L.text_layer_letters = orig
+        self.assertEqual(key, "A2")
+
+    def test_reader_prefers_the_library_copy_with_text(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lib = Path(tmp)
+            pdir = lib / "papers" / "p_1992_ab12"
+            for h, made in (("aaaa", "2026-11-25T21:00"), ("bbbb", "2026-11-25T20:00")):
+                (pdir / "content" / h / "images").mkdir(parents=True)
+                (pdir / "content" / h / "manifest.json").write_text(json.dumps({"made": made}))
+                (pdir / "source" / h).mkdir(parents=True)
+                (pdir / "source" / h / f"{h}.pdf").write_bytes(GOOD_PDF)
+            letters = {"aaaa.pdf": 400, "bbbb.pdf": 15000}
+            orig = L.text_layer_letters
+            L.text_layer_letters = lambda pth: letters[Path(pth).name]
+            try:
+                content, pdf = R.library_copy(lib, "p_1992_ab12")
+            finally:
+                L.text_layer_letters = orig
+        self.assertEqual(content.name, "bbbb")       # older, but the only one the quote check can search
+
+
 class ReadAdapterTest(unittest.TestCase):
     def test_questions_forms(self):
         with tempfile.TemporaryDirectory() as tmp:

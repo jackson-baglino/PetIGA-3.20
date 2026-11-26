@@ -78,14 +78,20 @@ def zotero_pdf(c, z):
     if not keys:
         return None, "not in Zotero"
     why = "no stored PDF in Zotero"
+    good = []
     for item in keys:
         for att, path in L.zotero_pdf_attachments(z, item):
             if not path:
                 continue
             ok, reason = L.check_pdf(path)
             if ok:
-                return path, att
-            why = f"Zotero attachment {att}: {reason}"
+                good.append((L.text_layer_letters(path), att, path))
+            else:
+                why = f"Zotero attachment {att}: {reason}"
+    if good:
+        # the copy with the fullest text layer: the quote check searches it (2026-11-25, a scan without one)
+        good.sort(key=lambda g: -g[0])
+        return good[0][2], good[0][1]
     return None, why
 
 

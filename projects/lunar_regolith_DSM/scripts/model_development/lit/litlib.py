@@ -181,6 +181,20 @@ def check_pdf(path):
     return True, "ok"
 
 
+def text_layer_letters(path):
+    """Letters (A-Z, a-z) in the PDF's text layer, from mutool; 0 when it has none or mutool fails. The quote check
+    searches this layer, so a scanned copy with no text layer can never pass it (2026-11-25: run 20261125-201254
+    read a Flatau et al. 1992 scan with 58 letters per page, a download stamp, and stopped on two failed reads).
+    Counts only; the text is not kept."""
+    import subprocess
+    try:
+        p = subprocess.run(["mutool", "draw", "-F", "txt", "-o", "-", str(path)], capture_output=True, text=True,
+                           timeout=120)
+    except (OSError, subprocess.TimeoutExpired):
+        return 0
+    return sum(ch.isascii() and ch.isalpha() for ch in p.stdout)
+
+
 def sha256(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:
