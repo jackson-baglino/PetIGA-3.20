@@ -224,6 +224,19 @@ class Runner(unittest.TestCase):
                          ["options"], ["a", "b", "c"])
         self.assertNotIn("options", RL.normalize_questions([{"text": "q", "to": "user", "options": ["a"]}])[0])
 
+    def test_idle_time_between_stop_and_resume_and_usage_waits_is_not_counted(self):
+        ev = [{"event": "run_start", "time": "2026-11-26T08:00:00-0800"},
+              {"event": "step_end", "time": "2026-11-26T09:00:00-0800"},
+              {"event": "stop", "time": "2026-11-26T09:00:01-0800"},
+              {"event": "resume", "time": "2026-11-26T11:00:01-0800"},       # 2 h stopped for the user
+              {"event": "wait", "time": "2026-11-26T11:30:00-0800", "wait_s": 1800.0},
+              {"event": "resume", "time": "2026-11-26T12:00:00-0800"},       # auto-resume after the wait
+              {"event": "step_end", "time": "2026-11-26T12:30:00-0800"},
+              {"event": "stop", "time": "2026-11-26T12:30:01-0800"},
+              {"event": "user_decision", "time": "2026-11-26T13:30:01-0800", "by": "user"},
+              {"event": "resume", "time": "2026-11-26T13:30:01-0800"}]      # 1 h stopped
+        self.assertAlmostEqual(RL.idle_seconds(ev), 2 * 3600 + 1800 + 3600, delta=1)
+
     def test_failure_kind_names_a_setup_crash_without_numbers(self):
         sdir = self.dir / "S027_test"
         sdir.mkdir()

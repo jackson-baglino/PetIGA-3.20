@@ -23,7 +23,7 @@ Stops (each writes REPORT.md and exits; nothing waits for a person mid-run):
   repeat       the same check failed twice in a row on the same objective;
   attempts     three attempts at one objective failed;
   milestone    a milestone used up its step budget;
-  budget       the total wall time or agent-call budget is spent;
+  budget       the total working time (wall time minus stops and usage waits) or agent-call budget is spent;
   stuck        the foreman said it is stuck;
   usage_limit  the account's usage limit was reached (resume later: `run_line.py resume --run <folder>`);
   version      the Claude Code version changed during the run.
@@ -31,6 +31,7 @@ Retries: an overloaded API or a network error is retried after 60 s and again af
 valid against its schema is retried once; nothing that a grader or test failed is ever resent unchanged.
 """
 import argparse
+import datetime
 import hashlib
 import json
 import re
@@ -153,8 +154,36 @@ def state_of(ledger, goal):
                     if st["questions"].get(qid, {}).get("status") == "open":
                         st["questions"][qid].update(status="step", closed_by=e["step_id"])
     if st["started"]:
-        st["seconds"] = time.time() - st["started"]
+        st["idle_seconds"] = idle_seconds(ledger.events)
+        st["seconds"] = time.time() - st["started"] - st["idle_seconds"]
     return st
+
+
+def event_epoch(e):
+    return datetime.datetime.strptime(e["time"], "%Y-%m-%dT%H:%M:%S%z").timestamp()
+
+
+def idle_seconds(events):
+    """Time the run was not working (2026-11-26): from the last event before each resume to that resume (the run
+    was stopped for the user, or had crashed), and the waits for a usage-limit reset. The time budget counts the
+    rest. (Run 20261125-201254 stopped on 'wall time 19.1 h of 18 h', of which several hours were stops waiting
+    for the user's answers and a crash.)"""
+    user_written = ("user_decision", "budget_extended", "question_closed")    # written at resume time
+    idle, last_work = 0.0, None
+    for e in events:
+        if e["event"] == "wait":
+            idle += float(e.get("wait_s") or 0.0)
+            last_work = None                    # the auto-resume after a wait is not counted a second time
+        elif e["event"] == "resume":
+            if last_work is not None:
+                try:
+                    idle += max(0.0, event_epoch(e) - event_epoch(last_work))
+                except (KeyError, ValueError):
+                    pass
+            last_work = None
+        elif not (e["event"] in user_written and e.get("by") == "user") and e["event"] not in user_written[:2]:
+            last_work = e
+    return idle
 
 
 FETCHED_OK = ("added", "already_in_library")
@@ -741,7 +770,8 @@ def milestone_budget(state, m):
 
 def check_stops(state, goal, ledger, version, fake):
     if state["seconds"] > goal["budget"]["hours"] * 3600:
-        raise Stop("budget", f"wall time {state['seconds'] / 3600:.1f} h of {goal['budget']['hours']} h")
+        raise Stop("budget", f"working time {state['seconds'] / 3600:.1f} h of {goal['budget']['hours']} h "
+                             f"(stopped and waiting time not counted: {state.get('idle_seconds', 0) / 3600:.1f} h)")
     if state["agent_calls"] >= goal["budget"]["agent_calls"]:
         raise Stop("budget", f"{state['agent_calls']} agent calls of {goal['budget']['agent_calls']}")
     m = goal["milestones"][state["milestone"]]
