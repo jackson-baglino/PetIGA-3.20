@@ -90,6 +90,11 @@ def declared(symbols, fixed):
     return out
 
 
+# Max, Min and Abs, which the model format allows (brief section 7), may appear in a derivation too (2026-11-26:
+# run 3b's S063 was refused for using them, and S064, after declaring them, had Max(0, rho_v) read as unitless).
+KINKS = {"Max": sp.Max, "Min": sp.Min, "Abs": sp.Abs}
+
+
 def parse(text, decl, fixed):
     if not isinstance(text, str) or not text.strip():
         raise Reject("empty result_expr")
@@ -100,10 +105,10 @@ def parse(text, decl, fixed):
     if re.search(r"(?<![0-9])\.|\.(?![0-9])", text):
         raise Reject("'.' is allowed only inside a decimal number")
     names = set(re.findall(r"[A-Za-z_][A-Za-z_0-9]*", text))
-    unknown = names - set(fixed) - set(decl) - {"Derivative"}
+    unknown = names - set(fixed) - set(decl) - {"Derivative"} - set(KINKS)
     if unknown:
         raise Reject(f"names neither in the work order nor declared in symbols: {sorted(unknown)}")
-    local = dict(fixed, Derivative=sp.Derivative, **{n: d[0] for n, d in decl.items()})
+    local = dict(fixed, Derivative=sp.Derivative, **KINKS, **{n: d[0] for n, d in decl.items()})
     try:
         return parse_expr(text, local_dict=local, evaluate=True)
     except Exception as e:      # a parse error is the agent's fault, not the grader's
@@ -144,6 +149,18 @@ def dims(e, units):
         if not qb.dimensionless or not qe.dimensionless:
             raise Reject(f"a power with a symbolic exponent needs a dimensionless base and exponent: {str(e)[:80]}")
         return UREG.Quantity(1, "dimensionless")
+    if isinstance(e, (sp.Max, sp.Min)):
+        # every argument has the same units, except 0, which has every unit: Max(0, rho_v) has rho_v's
+        args = [a for a in e.args if not (a.is_Number and a == 0)] or list(e.args)
+        qs = [(a, dims(a, units)) for a in args]
+        first = qs[0][1].dimensionality
+        bad = [(str(a), str(q.dimensionality)) for a, q in qs if q.dimensionality != first]
+        if bad:
+            raise Reject(f"arguments of {type(e).__name__} with different units: {str(qs[0][0])[:80]} is {first}; "
+                         f"{bad[:3]}")
+        return qs[0][1]
+    if isinstance(e, sp.Abs):
+        return dims(e.args[0], units)
     if isinstance(e, sp.Function) and not isinstance(e, AppliedUndef):
         # exp, log, tanh, ...: every argument must be dimensionless, and so is the value
         for a in e.args:

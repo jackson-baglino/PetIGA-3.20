@@ -7,6 +7,7 @@ Run: venv_workflows/bin/python -m unittest discover -s workflows/model-developme
 """
 import importlib.util
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -119,3 +120,22 @@ class TestResolution(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestDerivationKinks(unittest.TestCase):
+    """Max, Min and Abs in a derivation (2026-11-26, run 3b's S063-S064): parsed, and Max(0, rho_v) has rho_v's
+    units; Max of two different units is refused."""
+
+    def test_max_with_zero_keeps_units(self):
+        import sympy as sp
+        sys.path.insert(0, str(HERE.parent / "tasks" / "_shared"))
+        import blind as B
+        decl = {n: (sp.Function(n), B.quantity("kg/m^3"), 1e-3) for n in ("rho_v", "rho_out")}
+        decl["T"] = (sp.Function("T"), B.quantity("K"), 253.0)
+        fixed = {c: sp.Symbol(c) for c in "xyzt"}
+        units = {n: d[1] for n, d in decl.items()}
+        e = B.parse("rho_out(x, y, z, t) - Max(0, rho_v(x, y, z, t))", decl, fixed)
+        self.assertEqual(str(B.dims(e, units).dimensionality), "[mass] / [length] ** 3")
+        bad = B.parse("Max(T(x, y, z, t), rho_v(x, y, z, t))", decl, fixed)
+        with self.assertRaises(B.Reject):
+            B.dims(bad, units)
