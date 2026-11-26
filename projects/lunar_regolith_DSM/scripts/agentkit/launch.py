@@ -45,7 +45,7 @@ import stop_check  # noqa: E402
 from provenance import Provenance  # noqa: E402
 
 PY = ROOT / "venv_workflows" / "bin" / "python"
-TIMEOUT_S = 1800
+TIMEOUT_S = 3600   # per agent call; 1800 until 2026-11-26 (run 3b: a 48-function model file needed longer; user approved)
 GRADER_TIMEOUT_S = 300
 OWN_KEYS = {"permissions"}                    # the sandbox and hooks come only from the base and the launcher
 SET_BY_LAUNCHER = {"PATH", "TMPDIR", "CLAUDE_CODE_DISABLE_AUTO_MEMORY", "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB",
