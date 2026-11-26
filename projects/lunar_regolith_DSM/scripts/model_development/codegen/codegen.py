@@ -108,31 +108,41 @@ class Model:
         for i, n in enumerate(self.fields):
             full.update({f"grad_{n}_{c}": self.g[i][m] for m, c in enumerate(XYZ)})
 
-        # Functions, substituted in order.
-        self.functions = {}
-        for f in data.get("functions", []):
-            e = parse(f["expr"], {**full, **self.functions}, f"function {f['name']}")
-            self.functions[f["name"]] = e
-        full_f = {**full, **self.functions}
+        # Functions, each kept as one named intermediate (2026-11-26): the generated C computes each function once
+        # and differentiates by the chain rule, so code size and generation time grow with the number of
+        # functions, not with their inlined size (run 3's 5-field, 48-function model did not finish generating in
+        # 10 minutes when every function was substituted into the equations). The inlined forms (functions,
+        # F0, F1) are built only on request.
+        self.fsym = []
+        symscope = dict(full)
+        for k, f in enumerate(data.get("functions", [])):
+            e = parse(f["expr"], symscope, f"function {f['name']}")
+            sym = sp.Symbol(f"__f{k}", **R)
+            self.fsym.append((sym, e))
+            symscope[f["name"]] = sym
+            self.cmap[sym] = f"f{k}"
 
         # Equations.
         eqs = data["equations"]
         if set(eqs) != set(self.fields):
             raise Reject(f"equations must have exactly one entry per field: missing {sorted(set(self.fields) - set(eqs))}"
                          f", extra {sorted(set(eqs) - set(self.fields))}")
-        self.F0, self.F1 = [], []
+        self.F0s, self.F1s = [], []
         for n in self.fields:
             eq = eqs[n]
-            self.F0.append(parse(eq["F0"], full_f, f"{n}.F0"))
-            self.F1.append([parse(s, full_f, f"{n}.F1{c}") for s, c in zip(self._f1_strings(n, eq), XYZ)])
+            self.F0s.append(parse(eq["F0"], symscope, f"{n}.F0"))
+            self.F1s.append([parse(s, symscope, f"{n}.F1{c}") for s, c in zip(self._f1_strings(n, eq), XYZ)])
 
         # Contract maps (no derivatives allowed).
         nograd = {**base, **{n: s for n, s in zip(self.fields, self.u)}}
         nograd = {k: v for k, v in nograd.items() if not k.startswith("grad_")}
-        fun_nograd = {}
-        for k, e in self.functions.items():
-            if e.free_symbols <= set(nograd.values()):
-                fun_nograd[k] = e
+        # functions that use no gradient (directly or through other functions), inlined for the contract maps
+        allowed, fsyms_ok, fun_nograd, inl = set(nograd.values()), set(), {}, {}
+        for (sym, e), fd in zip(self.fsym, data.get("functions", [])):
+            if e.free_symbols <= allowed | fsyms_ok:
+                fsyms_ok.add(sym)
+                inl[sym] = e.xreplace(inl)
+                fun_nograd[fd["name"]] = inl[sym]
         self.to_c = [parse(data["to_contract"][q], {**nograd, **fun_nograd}, f"to_contract.{q}") for q in CONTRACT]
         fc_scope = {k: v for k, v in base.items() if not k.startswith("grad_")}
         for q, s in zip(CONTRACT, self.c):
@@ -166,6 +176,30 @@ class Model:
             self.hi.append(self._num(b[1], pscope, f"{f['name']}.bounds") if b else sp.oo)
         if data.get("compare_with") == "A1" and self.fields != ["phi", "T", "rho_v"]:
             raise Reject("compare_with A1 needs the fields phi, T, rho_v in that order")
+
+    def _inline_map(self):
+        if not hasattr(self, "_inl"):
+            inl = {}
+            for sym, e in self.fsym:
+                inl[sym] = e.xreplace(inl)
+            self._inl = inl
+        return self._inl
+
+    @property
+    def functions(self):
+        """{name: inlined expression}, built on request (tests and checks; the generator does not need it)."""
+        inl = self._inline_map()
+        return {fd["name"]: inl[sym] for (sym, _), fd in zip(self.fsym, self.data.get("functions", []))}
+
+    @property
+    def F0(self):
+        inl = self._inline_map()
+        return [e.xreplace(inl) for e in self.F0s]
+
+    @property
+    def F1(self):
+        inl = self._inline_map()
+        return [[e.xreplace(inl) for e in row] for row in self.F1s]
 
     def _f1_strings(self, n, eq):
         has_vec = "F1" in eq
@@ -238,9 +272,14 @@ def c_block(exprs, outs, cmap, indent="    "):
 
 
 def jacobian_terms(M):
-    """[(output name, expression)] for every nonzero derivative, in a fixed order."""
+    """[(output name, expression)] for every nonzero derivative of the inlined equations, in a fixed order. The
+    reference the generated chain-rule Jacobian (jacobian_chain_terms) is tested against; not used to generate."""
     nf = len(M.fields)
     out = []
+
+    class _M:
+        F0, F1, u, ut, g = M.F0, M.F1, M.u, M.ut, M.g
+    M = _M
     for i in range(nf):
         for j in range(nf):
             out.append((f"J0u[{i * nf + j}]", sp.diff(M.F0[i], M.u[j])))
@@ -256,6 +295,89 @@ def jacobian_terms(M):
                 for m in range(3):
                     out.append((f"J1g[{k * 3 + m}]", sp.diff(M.F1[i][l], M.g[j][m])))
     return [(o, e) for o, e in out if e != 0]
+
+
+def jac_vars(M):
+    """[(variable symbol, label)] the Jacobian differentiates by: u_j, ut_j, (grad u_j)_m."""
+    out = []
+    for j in range(len(M.fields)):
+        out += [(M.u[j], f"u{j}"), (M.ut[j], f"ut{j}")] + [(M.g[j][m], f"g{j}_{m}") for m in range(3)]
+    return out
+
+
+def chain(M):
+    """The chain-rule form of the Jacobian (2026-11-26).
+    Returns (fdefs, ddefs, deriv): fdefs [(f_k, expr)] in order; ddefs [(d f_k/d v symbol, expr)] in order; and
+    deriv(F, v), the total derivative of an expression F (in base symbols and the f_k) with respect to the variable
+    v, written in base symbols, f_k and the d symbols (0 when F does not depend on v)."""
+    vars_ = jac_vars(M)
+    fset = {f for f, _ in M.fsym}
+    deps, dsym, ddefs = {}, {}, []
+    for k, (f, e) in enumerate(M.fsym):
+        direct = {v for v, _ in vars_ if v in e.free_symbols}
+        via = set()
+        for g in e.free_symbols & fset:
+            via |= deps[g]
+        deps[f] = direct | via
+        for v, lab in vars_:
+            if v not in deps[f]:
+                continue
+            d = sp.diff(e, v) if v in direct else sp.Integer(0)
+            for g in sorted(e.free_symbols & fset, key=lambda x: x.name):
+                if v in deps[g]:
+                    d += sp.diff(e, g) * dsym[(g, v)]
+            ds = sp.Symbol(f"__d{k}_{lab}", real=True)
+            M.cmap[ds] = f"d{k}_{lab}"
+            dsym[(f, v)] = ds
+            ddefs.append((ds, d))
+
+    def deriv(F, v):
+        d = sp.diff(F, v) if v in F.free_symbols else sp.Integer(0)
+        for g in sorted(F.free_symbols & fset, key=lambda x: x.name):
+            if v in deps[g]:
+                d += sp.diff(F, g) * dsym[(g, v)]
+        return d
+    return list(M.fsym), ddefs, deriv
+
+
+def jacobian_chain_terms(M):
+    """(fdefs, ddefs, [(output name, expression)]): every Jacobian entry that is not identically zero, in the
+    order of jacobian_terms, by the chain rule, with the function and derivative definitions it may use."""
+    fdefs, ddefs, deriv = chain(M)
+    nf = len(M.fields)
+    out = []
+    for i in range(nf):
+        for j in range(nf):
+            out.append((f"J0u[{i * nf + j}]", deriv(M.F0s[i], M.u[j])))
+            out.append((f"J0ut[{i * nf + j}]", deriv(M.F0s[i], M.ut[j])))
+            for m in range(3):
+                out.append((f"J0g[{(i * nf + j) * 3 + m}]", deriv(M.F0s[i], M.g[j][m])))
+    for i in range(nf):
+        for l in range(3):
+            for j in range(nf):
+                k = (i * 3 + l) * nf + j
+                out.append((f"J1u[{k}]", deriv(M.F1s[i][l], M.u[j])))
+                out.append((f"J1ut[{k}]", deriv(M.F1s[i][l], M.ut[j])))
+                for m in range(3):
+                    out.append((f"J1g[{k * 3 + m}]", deriv(M.F1s[i][l], M.g[j][m])))
+    return fdefs, ddefs, [(o, e) for o, e in out if e != 0]
+
+
+def needed(defs, exprs):
+    """The definitions (in order) that the expressions use, directly or through other definitions."""
+    want = set().union(*(e.free_symbols for e in exprs)) if exprs else set()
+    keep = []
+    for sym, e in reversed(defs):
+        if sym in want:
+            keep.append((sym, e))
+            want |= e.free_symbols
+    return list(reversed(keep))
+
+
+def def_lines(defs, cmap, indent="    "):
+    """One C statement per definition, in order (each is small: functions are not inlined)."""
+    pr = CPrinter(cmap)
+    return [f"{indent}const PetscReal {cmap[sym]} = {pr.doprint(e)};" for sym, e in defs]
 
 
 def generate_c(M, text, sha):
@@ -300,16 +422,17 @@ def generate_c(M, text, sha):
     outs, exprs = [], []
     for i in range(nf):
         outs.append(f"F0[{i}]")
-        exprs.append(M.F0[i])
+        exprs.append(M.F0s[i])
         for l in range(3):
             outs.append(f"F1[{3 * i + l}]")
-            exprs.append(M.F1[i][l])
+            exprs.append(M.F1s[i][l])
+    body += def_lines(needed(M.fsym, exprs), M.cmap)
     body += c_block(exprs, outs, M.cmap)
     body.append("}")
     body.append("")
 
     # Jacobian integrands.
-    terms = jacobian_terms(M)
+    fdefs, ddefs, terms = jacobian_chain_terms(M)
     body.append(f"static void PointJac({sig_in},")
     body.append("                     PetscReal *J0u, PetscReal *J0ut, PetscReal *J0g,")
     body.append("                     PetscReal *J1u, PetscReal *J1ut, PetscReal *J1g)")
@@ -319,7 +442,9 @@ def generate_c(M, text, sha):
     body.append(f"    for (PetscInt k = 0; k < {nf * nf * 3}; k++) {{ J0g[k] = 0.0; J1u[k] = 0.0; J1ut[k] = 0.0; }}")
     body.append(f"    for (PetscInt k = 0; k < {nf * nf * 9}; k++) J1g[k] = 0.0;")
     if terms:
-        body += c_block([e for _, e in terms], [o for o, _ in terms], M.cmap)
+        exprs = [e for _, e in terms]
+        body += def_lines(needed(fdefs + ddefs, exprs), M.cmap)
+        body += c_block(exprs, [o for o, _ in terms], M.cmap)
     body.append("}")
     body.append("")
 
@@ -553,13 +678,17 @@ def units_report(M):
     warn = []
 
     def dims(e, where):
+        if e.is_Number or e.is_NumberSymbol:        # pi (allowed by name since 2026-11-25) is a number
+            return ureg.Quantity(1, "dimensionless")
         if e.is_Number:
             return ureg.Quantity(1, "dimensionless")
         if isinstance(e, sp.Symbol):
             return units[e]
         if isinstance(e, (sp.Add, sp.Max, sp.Min)):
-            qs = [dims(a, where) for a in e.args]
-            nonnum = [x for a, x in zip(e.args, qs) if not a.is_Number] or qs
+            # zero has every unit: Max(0, rate) is consistent (2026-11-26, run 3's model)
+            args = [a for a in e.args if not (a.is_Number and a == 0)] or list(e.args)
+            qs = [dims(a, where) for a in args]
+            nonnum = [x for a, x in zip(args, qs) if not a.is_Number] or qs
             if any(x.dimensionality != nonnum[0].dimensionality for x in qs):
                 warn.append(f"{where}: terms with different units in {str(e)[:100]}: "
                             f"{sorted({str(x.dimensionality) for x in qs})}")
@@ -586,13 +715,17 @@ def units_report(M):
         warn.append(f"{where}: cannot take units of {type(e).__name__}")
         return ureg.Quantity(1, "dimensionless")
 
+    # Each function's units once, in order, from its own expression (2026-11-26: walking the inlined equations
+    # visited shared functions again at every use, which does not finish for a 48-function model).
+    for (f, e), fd in zip(M.fsym, M.data.get("functions", [])):
+        units[f] = dims(e, f"function {fd['name']}")
     for i, n in enumerate(M.fields):
-        u0 = dims(M.F0[i], f"{n}.F0")
+        u0 = dims(M.F0s[i], f"{n}.F0")
         for l in range(3):
-            if M.F1[i][l] == 0:
+            if M.F1s[i][l] == 0:
                 continue
-            u1 = dims(M.F1[i][l], f"{n}.F1{XYZ[l]}")
-            if (u1 / ureg.meter).dimensionality != u0.dimensionality and M.F0[i] != 0:
+            u1 = dims(M.F1s[i][l], f"{n}.F1{XYZ[l]}")
+            if (u1 / ureg.meter).dimensionality != u0.dimensionality and M.F0s[i] != 0:
                 warn.append(f"{n}: F1{XYZ[l]} has units {u1.units}, expected F0 units times m ({u0.units} m)")
     return warn
 

@@ -53,12 +53,12 @@ static void FillParams(const AppCtx *user, PetscReal *par)
 static void Point(const PetscReal *par, const PetscReal *X, PetscReal t, const PetscReal *u, const PetscReal *ut, const PetscReal *gu, const PetscReal *aux, const PetscReal *gaux, PetscReal *F0, PetscReal *F1)
 {
     (void)par; (void)X; (void)t; (void)u; (void)ut; (void)gu; (void)aux; (void)gaux;
-    const PetscReal s0 = aux[0] - 1;
-    const PetscReal s1 = aux[0]*par[1] - par[2]*s0;
-    F0[0] = ut[0]*(aux[0]*par[3] - par[4]*s0);
-    F1[0] = gu[0]*s1;
-    F1[1] = gu[1]*s1;
-    F1[2] = gu[2]*s1;
+    const PetscReal f0 = aux[0]*par[1] + par[2]*(1 - aux[0]);
+    const PetscReal f1 = aux[0]*par[3] + par[4]*(1 - aux[0]);
+    F0[0] = f1*ut[0];
+    F1[0] = f0*gu[0];
+    F1[1] = f0*gu[1];
+    F1[2] = f0*gu[2];
 }
 
 static void PointJac(const PetscReal *par, const PetscReal *X, PetscReal t, const PetscReal *u, const PetscReal *ut, const PetscReal *gu, const PetscReal *aux, const PetscReal *gaux,
@@ -69,12 +69,12 @@ static void PointJac(const PetscReal *par, const PetscReal *X, PetscReal t, cons
     for (PetscInt k = 0; k < 1; k++) { J0u[k] = 0.0; J0ut[k] = 0.0; }
     for (PetscInt k = 0; k < 3; k++) { J0g[k] = 0.0; J1u[k] = 0.0; J1ut[k] = 0.0; }
     for (PetscInt k = 0; k < 9; k++) J1g[k] = 0.0;
-    const PetscReal s0 = aux[0] - 1;
-    const PetscReal s1 = aux[0]*par[1] - par[2]*s0;
-    J0ut[0] = aux[0]*par[3] - par[4]*s0;
-    J1g[0] = s1;
-    J1g[4] = s1;
-    J1g[8] = s1;
+    const PetscReal f0 = aux[0]*par[1] + par[2]*(1 - aux[0]);
+    const PetscReal f1 = aux[0]*par[3] + par[4]*(1 - aux[0]);
+    J0ut[0] = f1;
+    J1g[0] = f0;
+    J1g[4] = f0;
+    J1g[8] = f0;
 }
 
 static void ToContract(const PetscReal *par, const PetscReal *X, const PetscReal *u, const PetscReal *aux, PetscReal *c)

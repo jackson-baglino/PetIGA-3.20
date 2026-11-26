@@ -131,6 +131,56 @@ class TestGeneration(unittest.TestCase):
         k = (1 * 3 + 0) * 3 + 1
         self.assertEqual(sp.simplify(terms[f"J1g[{k * 3 + 0}]"] - sp.diff(M.F1[1][0], M.g[1][0])), 0)
 
+    def test_chain_rule_jacobian_equals_the_inlined_derivative(self):
+        """The generated Jacobian (chain rule over named functions, 2026-11-26) equals the derivative of the
+        inlined equations, numerically at random points inside each field's test range, for every committed
+        model and run 2's final model; and no entry the inlined form has is missing."""
+        import random
+        paths = [MODELS / f"{n}.json" for n in ("A1", "heat_psi", "check_two_field")] + \
+            [MODELS / "calibration" / "fullrun2_S060_clamped.json"]
+        for path in paths:
+            with self.subTest(model=path.name):
+                M = codegen.Model(json.loads(path.read_text()))
+                inline = dict(codegen.jacobian_terms(M))
+                fdefs, ddefs, terms = codegen.jacobian_chain_terms(M)
+                rnd = random.Random(1)
+                for _ in range(2):
+                    base = {s: sp.Float(rnd.uniform(0.2, 0.8)) for s in
+                            M.u + M.ut + sum(M.g, []) + M.a + sum(M.ga, []) + M.X + [M.t]}
+                    for k, p in enumerate(M.data["params"]):
+                        base[M.p[k]] = sp.Float(float(p["value"]) if "value" in p else
+                                                (-20.0 if p.get("from") == "temp0" else rnd.uniform(0.2, 0.8)))
+                    for i in range(len(M.fields)):
+                        lo, hi = float(M.test_lo[i].xreplace(base)), float(M.test_hi[i].xreplace(base))
+                        base[M.u[i]] = sp.Float(rnd.uniform(lo, hi))
+                    vals = dict(base)
+                    for sym, e in fdefs + ddefs:
+                        vals[sym] = sp.Float(float(sp.sympify(e).xreplace(vals).evalf()))
+                    got = {o: float(sp.sympify(e).xreplace(vals).evalf()) for o, e in terms}
+                    for o, e in inline.items():
+                        want = float(e.xreplace(base).evalf())
+                        self.assertAlmostEqual(got.get(o, 0.0), want, delta=1e-12 * max(1.0, abs(want)), msg=o)
+
+    def test_large_model_generates_quickly(self):
+        """A chain of 40 nested functions in 5 fields generates in seconds (the inlined form did not finish in
+        10 minutes on run 3's 48-function model)."""
+        import time
+        m = json.loads((MODELS / "examples" / "example_uniform_heat.json").read_text())
+        m["name"] = "nested"
+        m["fields"] = [dict(m["fields"][0], name=n) for n in ("T", "a", "b", "c", "d")]
+        fns = [{"name": "f0", "expr": "T*a + b"}]
+        for k in range(1, 40):
+            fns.append({"name": f"f{k}", "expr": f"f{k - 1}*(1 + c*d) + tanh(f{k - 1})*grad_T_x"})
+        m["functions"] = fns
+        m["equations"] = {n: {"F0": f"C_m*{n}_t + 0*f39", "F1": f"k_m*grad_{n}_i"} for n in ("T", "a", "b", "c", "d")}
+        m["equations"]["T"]["F0"] = "C_m*T_t + f39*1e-30"
+        m["from_contract"] = {n: ("T" if n == "T" else "0") for n in ("T", "a", "b", "c", "d")}
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "m.json").write_text(json.dumps(m))
+            t0 = time.time()
+            self.assertEqual(codegen.main([str(Path(tmp) / "m.json"), "--out", tmp]), 0)
+            self.assertLess(time.time() - t0, 60)
+
     def test_new_model_type(self):
         """A two-field model unlike either committed one: psi gradient, coordinates, Min/Abs, list F1."""
         m = {

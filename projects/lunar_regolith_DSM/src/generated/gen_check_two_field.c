@@ -47,16 +47,16 @@ static void FillParams(const AppCtx *user, PetscReal *par)
 static void Point(const PetscReal *par, const PetscReal *X, PetscReal t, const PetscReal *u, const PetscReal *ut, const PetscReal *gu, const PetscReal *aux, const PetscReal *gaux, PetscReal *F0, PetscReal *F1)
 {
     (void)par; (void)X; (void)t; (void)u; (void)ut; (void)gu; (void)aux; (void)gaux;
+    const PetscReal f0 = par[0]*(aux[0] + 1)*fmin(1, fabs(u[0]));
     const PetscReal s0 = par[4]*u[0];
-    const PetscReal s1 = par[0]*(aux[0] + 1)*fmin(1, fabs(u[0]));
-    const PetscReal s2 = par[1]*((par[2])*(par[2]));
+    const PetscReal s1 = par[1]*((par[2])*(par[2]));
     F0[0] = -X[0]*par[3]*u[0]*(u[0] - 1) + aux[0]*ut[0];
-    F1[0] = gu[3]*s1 + gaux[0]*s0;
-    F1[1] = gu[4]*s1 + gaux[1]*s0;
+    F1[0] = f0*gu[3] + gaux[0]*s0;
+    F1[1] = f0*gu[4] + gaux[1]*s0;
     F1[2] = 0;
     F0[1] = -par[1]*u[0]*(((u[0])*(u[0])) - 1) + u[1];
-    F1[3] = -gu[0]*s2;
-    F1[4] = -gu[1]*s2;
+    F1[3] = -gu[0]*s1;
+    F1[4] = -gu[1]*s1;
     F1[5] = 0;
 }
 
@@ -68,21 +68,19 @@ static void PointJac(const PetscReal *par, const PetscReal *X, PetscReal t, cons
     for (PetscInt k = 0; k < 4; k++) { J0u[k] = 0.0; J0ut[k] = 0.0; }
     for (PetscInt k = 0; k < 12; k++) { J0g[k] = 0.0; J1u[k] = 0.0; J1ut[k] = 0.0; }
     for (PetscInt k = 0; k < 36; k++) J1g[k] = 0.0;
-    const PetscReal s0 = fabs(u[0]);
-    const PetscReal s1 = par[0]*(aux[0] + 1);
-    const PetscReal s2 = s1*((1 - s0) > 0.0 ? 1.0 : 0.0)*(((u[0]) > 0) - ((u[0]) < 0));
-    const PetscReal s3 = s1*fmin(1, s0);
-    const PetscReal s4 = -par[1]*((par[2])*(par[2]));
+    const PetscReal f0 = par[0]*(aux[0] + 1)*fmin(1, fabs(u[0]));
+    const PetscReal d0_u0 = par[0]*(aux[0] + 1)*((1 - fabs(u[0])) > 0.0 ? 1.0 : 0.0)*(((u[0]) > 0) - ((u[0]) < 0));
+    const PetscReal s0 = -par[1]*((par[2])*(par[2]));
     J0u[0] = -X[0]*par[3]*(2*u[0] - 1);
     J0ut[0] = aux[0];
     J0u[2] = -par[1]*(3*((u[0])*(u[0])) - 1);
     J0u[3] = 1;
-    J1u[0] = gu[3]*s2 + gaux[0]*par[4];
-    J1g[3] = s3;
-    J1u[2] = gu[4]*s2 + gaux[1]*par[4];
-    J1g[10] = s3;
-    J1g[18] = s4;
-    J1g[25] = s4;
+    J1u[0] = d0_u0*gu[3] + gaux[0]*par[4];
+    J1g[3] = f0;
+    J1u[2] = d0_u0*gu[4] + gaux[1]*par[4];
+    J1g[10] = f0;
+    J1g[18] = s0;
+    J1g[25] = s0;
 }
 
 static void ToContract(const PetscReal *par, const PetscReal *X, const PetscReal *u, const PetscReal *aux, PetscReal *c)
