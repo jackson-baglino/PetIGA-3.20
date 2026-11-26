@@ -68,6 +68,11 @@ class TestNumbers(unittest.TestCase):
             with self.subTest(why=why):
                 self.assertIn(why, " ".join(self.bad(m)))
 
+    def test_ends_of_a_condition_range_pass(self):
+        m = base_model()
+        m["params"].append({"name": "T_lo", "units": "K", "value": -80.0})
+        self.assertEqual(self.bad(m), [])
+
     def test_bare_number_in_an_equation_fails(self):
         m = base_model()
         m["equations"]["T"]["F1"] = "2.178e-5*grad_T_i"

@@ -231,7 +231,7 @@ def simple(v):
 
 
 def parameter_values(params_file):
-    """Every scalar value of parameters.json (the grouped layout of 2026-11-25)."""
+    """Every scalar value of parameters.json (the grouped layout of 2026-11-25), and the ends of its ranges."""
     try:
         doc = json.loads(Path(params_file).read_text())
     except (OSError, ValueError):
@@ -242,6 +242,10 @@ def parameter_values(params_file):
             for e in group.values():
                 if isinstance(e, dict) and isinstance(e.get("value"), (int, float)):
                     out.append(float(e["value"]))
+                elif isinstance(e, dict) and isinstance(e.get("value"), list):
+                    # the ends of a condition range (2026-11-26: run 3b's model named T_lo = -80, the lower end
+                    # of the temperature range in parameters.json, and the grader refused it)
+                    out += [float(v) for v in e["value"] if isinstance(v, (int, float))]
     return out
 
 
