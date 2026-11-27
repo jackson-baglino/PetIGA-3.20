@@ -295,7 +295,9 @@ def unsourced_numbers(model, params_file, line_run):
     """Numbers in equations, functions and params that are neither simple, nor a value of parameters.json, nor a
     param whose 'source' names a quote-checked literature claim containing the number. Numbers from the
     literature must therefore be named params, so that each one traces to a page."""
-    known = parameter_values(params_file)
+    # 273.15, the offset of the Celsius scale, is a definition, not a measured value (2026-11-26: run 3b's S073
+    # named T_K0 = 273.15 to convert the solver's degrees C, and the grader refused it)
+    known = parameter_values(params_file) + [273.15]
 
     def ok(v):
         return simple(v) or any(abs(v - k) <= 1e-6 * max(abs(k), 1e-300) for k in known)
