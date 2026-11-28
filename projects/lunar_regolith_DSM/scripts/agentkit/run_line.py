@@ -324,6 +324,10 @@ def summary_for_foreman(state, goal, ledger):
             # Answers reach the foreman (run 2: the user's answer to S026.Q1 was in the ledger but never shown, and
             # the foreman asked the same question again). The user's answers always; the last 8 others.
             "answered_questions": answered_questions(state),
+            # the user's decisions and budget grants recorded at a resume (2026-11-27: the foreman never saw them,
+            # and twice repeated a route the user had just ruled out)
+            "user_decisions": [{"time": e["time"], "decision": str(e.get("text") or e.get("reason") or "")[:1500]}
+                               for e in ledger.events if e.get("event") in ("user_decision", "budget_extended")][-5:],
             "how_to_close_questions": (
                 "Every open question must be closed before a model step or advancing past the choice, derivation "
                 "or model milestone. Close questions with action 'answer' (each answer cites the brief section it "

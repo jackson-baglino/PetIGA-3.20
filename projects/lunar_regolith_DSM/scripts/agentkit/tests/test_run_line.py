@@ -237,6 +237,15 @@ class Runner(unittest.TestCase):
               {"event": "resume", "time": "2026-11-26T13:30:01-0800"}]      # 1 h stopped
         self.assertAlmostEqual(RL.idle_seconds(ev), 2 * 3600 + 1800 + 3600, delta=1)
 
+    def test_user_decisions_reach_the_foreman(self):
+        rc, rdir, led = self.run_with([go(SEARCH), {"action": "stuck", "reason": "x", "question": "q"}])
+        RL.main(["resume", "--run", str(rdir), "--fake", str(self.dir / "scenario.json"),
+                 "--decision", "use the laws in parameters.json"])
+        led2 = RL.Ledger(rdir / "ledger.jsonl")
+        goal = RL.load_goal((rdir / "goal_path.txt").read_text().strip())
+        summ = RL.summary_for_foreman(RL.state_of(led2, goal), goal, led2)
+        self.assertIn("use the laws in parameters.json", json.dumps(summ["user_decisions"]))
+
     def test_failure_kind_names_a_setup_crash_without_numbers(self):
         sdir = self.dir / "S027_test"
         sdir.mkdir()
