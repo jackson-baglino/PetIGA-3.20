@@ -383,7 +383,7 @@ static PetscErrorCode RandomFields(Vec v, PetscRandom rnd, PetscInt nf, const Pe
 /* -test_generated: on a random state (each field uniform in its test_range, away from kinks) with a random
  * U_t of size rate_scale,
  *   1. if the model says compare_with A1: per field ||F_gen - F_A1|| / ||F_A1||;
- *   2. per field, worst over 3 random directions v of ||J v - FD|| / ||J v||, central differences with h = 1e-7
+ *   2. per field, worst over 3 random directions v of ||J v - FD|| / ||J v||, central differences with h = 1e-6
  *      (h_t = 1 for U_t alone: exact for F up to quadratic in U_t; v of size test_range width):
  *        "U"     J(shift 0) v                      vs [F(U + h v, V) - F(U - h v, V)] / 2h
  *        "U_t"   [J(shift s) - J(shift 0)] v / s   vs [F(U, V + h_t v) - F(U, V - h_t v)] / 2h_t, s = 1e4
@@ -395,7 +395,13 @@ static PetscErrorCode SelfTest(GenCtx *g)
 {
     const GenModel *M = g->model;
     const PetscInt nf = M->nf;
-    const PetscReal h = 1.0e-7, h_t = 1.0, s_t = 1.0e4, a_shift = 10.0, t = 0.0;
+    /* Finite-difference step for U and "both": 1e-6 since 2026-11-28 (1e-7 before). On run 3b's model (T in kelvin)
+     * the 1e-7 check missed 1e-6 by round-off alone: the error scaled as 1/h, 1.48e-5, 1.48e-6, 1.48e-7 at
+     * h = 1e-8, 1e-7, 1e-6, with no truncation floor. 1e-6 is near the optimal central step (3 eps)^(1/3) ~ 7e-6
+     * for v of the size of the test range; the user approved it. -test_generated_h overrides it. */
+    PetscReal h = 1.0e-6;
+    const PetscReal h_t = 1.0, s_t = 1.0e4, a_shift = 10.0, t = 0.0;
+    PetscErrorCode ierr0 = PetscOptionsGetReal(NULL, NULL, "-test_generated_h", &h, NULL); CHKERRQ(ierr0);
     PetscReal nlo[GEN_MAX_FIELDS] = {0.0}, nhi[GEN_MAX_FIELDS] = {0.0}, vlo[GEN_MAX_FIELDS] = {0.0}, vhi[GEN_MAX_FIELDS] = {0.0};
     Vec U, V, F, Fa, Fp, Fm, Up, Vp, v, Jv, Jv1;
     Mat J0, J1, Ja;
