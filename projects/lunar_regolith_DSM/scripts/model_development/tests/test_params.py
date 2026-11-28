@@ -14,9 +14,10 @@ import pint
 ROOT = Path(__file__).resolve().parents[3]
 PARAMS = ROOT / "workflows" / "model-development" / "goal" / "parameters.json"
 GROUPS = ("conditions", "ice", "pore_gas_air", "regolith", "water_vapor_and_phase_change", "interface_relations",
-          "constants")
+          "user_selected_laws", "constants")
 # Quantities given by their defining relation only, never a value (user, 2026-11-25).
-RELATIONS = ("v_n", "chi", "a", "d_0", "beta_sub", "hertz_knudsen", "interface_condition")
+RELATIONS = ("v_n", "chi", "a", "d_0", "beta_sub", "hertz_knudsen", "interface_condition", "vapor_pressure_ice",
+             "vapor_diffusivity")
 # Model or numerical parameters, reference values and empirical laws the agents must choose themselves
 # (user, 2026-11-25).
 FORBIDDEN = ("eps", "tau_sub", "M_sub", "alpha_src", "lambda", "a1", "a2", "T0", "rho_vs", "D_v", "D_v0", "D_exp",
@@ -56,11 +57,11 @@ class TestPhysicalPropertyFile(unittest.TestCase):
 
     def test_interface_quantities_are_relations_without_values(self):
         rel = self.doc["interface_relations"]
-        self.assertEqual(set(rel), set(RELATIONS))
+        self.assertEqual(set(rel) | {"vapor_pressure_ice", "vapor_diffusivity"}, set(RELATIONS))
         for key in RELATIONS:
             with self.subTest(key=key):
-                self.assertNotIn("value", rel[key])
-                self.assertTrue(rel[key]["defined_by"])
+                self.assertNotIn("value", self.entries[key])
+                self.assertTrue(self.entries[key]["defined_by"])
         self.assertIn("alpha_c", rel["beta_sub"]["defined_by"])
         for name in ("gamma_iv", "a^3", "k_B", "T"):
             self.assertIn(name, rel["d_0"]["defined_by"])
@@ -68,6 +69,17 @@ class TestPhysicalPropertyFile(unittest.TestCase):
         for name in ("rho_vs(T)", "d_0 chi", "beta_sub v_n"):
             self.assertIn(name, cond)
         self.assertIn("M_a", self.doc["pore_gas_air"])
+
+    def test_user_selected_laws_match_the_solver_fit(self):
+        """The vapor-pressure coefficients equal the solver's (src/material_properties.c), which are Moure & Fu
+        2024's Table S2; the user chose them on 2026-11-27."""
+        import re as _re
+        src = (ROOT / "src" / "material_properties.c").read_text()
+        vals = dict(_re.findall(r"(K[0-5]) = ([-0-9.e+]+)", src))
+        g = self.doc["user_selected_laws"]
+        for i in range(6):
+            self.assertEqual(g[f"k_p{i}"]["value"], float(vals[f"K{i}"]))
+        self.assertEqual((g["D_wa0"]["value"], g["n_wa"]["value"], g["T_wa0"]["value"]), (2.178e-5, 1.81, 273.15))
 
     def test_ranges(self):
         c = self.doc["conditions"]

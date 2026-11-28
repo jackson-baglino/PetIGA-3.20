@@ -195,6 +195,85 @@
    "source": "standard relations (Gibbs-Thomson or Kelvin relation; Hertz-Knudsen law); provenance in scripts/model_development/params_snapshot.py; the Hertz-Knudsen law with the saturation density adjusted for curvature"
   }
  },
+ "user_selected_laws": {
+  "vapor_pressure_ice": {
+   "symbol": "P_vs",
+   "meaning": "saturation vapor pressure over flat ice",
+   "units": "Pa",
+   "defined_by": "P_vs(T) = exp(k_p0/T + k_p1 + k_p2 T + k_p3 T^2 + k_p4 T^3 + k_p5 ln T), T in K",
+   "source": "selected and checked by the user, 2026-11-27 (provenance in scripts/model_development/params_snapshot.py)"
+  },
+  "k_p0": {
+   "symbol": "k_p0",
+   "meaning": "coefficient of the vapor-pressure fit",
+   "units": "K",
+   "value": -5865.0,
+   "source": "selected and checked by the user, 2026-11-27 (provenance in scripts/model_development/params_snapshot.py)"
+  },
+  "k_p1": {
+   "symbol": "k_p1",
+   "meaning": "coefficient of the vapor-pressure fit",
+   "units": "1",
+   "value": 22.24,
+   "source": "selected and checked by the user, 2026-11-27 (provenance in scripts/model_development/params_snapshot.py)"
+  },
+  "k_p2": {
+   "symbol": "k_p2",
+   "meaning": "coefficient of the vapor-pressure fit",
+   "units": "K^-1",
+   "value": 0.01375,
+   "source": "selected and checked by the user, 2026-11-27 (provenance in scripts/model_development/params_snapshot.py)"
+  },
+  "k_p3": {
+   "symbol": "k_p3",
+   "meaning": "coefficient of the vapor-pressure fit",
+   "units": "K^-2",
+   "value": -3.403e-05,
+   "source": "selected and checked by the user, 2026-11-27 (provenance in scripts/model_development/params_snapshot.py)"
+  },
+  "k_p4": {
+   "symbol": "k_p4",
+   "meaning": "coefficient of the vapor-pressure fit",
+   "units": "K^-3",
+   "value": 2.697e-08,
+   "source": "selected and checked by the user, 2026-11-27 (provenance in scripts/model_development/params_snapshot.py)"
+  },
+  "k_p5": {
+   "symbol": "k_p5",
+   "meaning": "coefficient of the vapor-pressure fit (of ln T)",
+   "units": "1",
+   "value": 0.6918,
+   "source": "selected and checked by the user, 2026-11-27 (provenance in scripts/model_development/params_snapshot.py)"
+  },
+  "vapor_diffusivity": {
+   "symbol": "D_wa",
+   "meaning": "diffusivity of water vapor in air at 1 atm",
+   "units": "m^2 s^-1",
+   "defined_by": "D_wa(T) = D_wa0 (T / T_wa0)^n_wa, T in K",
+   "source": "selected and checked by the user, 2026-11-27 (provenance in scripts/model_development/params_snapshot.py)"
+  },
+  "D_wa0": {
+   "symbol": "D_wa0",
+   "meaning": "diffusivity of water vapor in air at T_wa0 and 1 atm",
+   "units": "m^2 s^-1",
+   "value": 2.178e-05,
+   "source": "selected and checked by the user, 2026-11-27 (provenance in scripts/model_development/params_snapshot.py)"
+  },
+  "T_wa0": {
+   "symbol": "T_wa0",
+   "meaning": "reference temperature of the diffusivity law",
+   "units": "K",
+   "value": 273.15,
+   "source": "selected and checked by the user, 2026-11-27 (provenance in scripts/model_development/params_snapshot.py)"
+  },
+  "n_wa": {
+   "symbol": "n_wa",
+   "meaning": "temperature exponent of the diffusivity law",
+   "units": "1",
+   "value": 1.81,
+   "source": "selected and checked by the user, 2026-11-27 (provenance in scripts/model_development/params_snapshot.py)"
+  }
+ },
  "constants": {
   "k_B": {
    "symbol": "k_B",

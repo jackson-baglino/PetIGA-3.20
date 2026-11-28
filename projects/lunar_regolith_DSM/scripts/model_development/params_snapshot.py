@@ -63,6 +63,9 @@ KP2009 = ("standard relations (Gibbs-Thomson or Kelvin relation; Hertz-Knudsen l
           "scripts/model_development/params_snapshot.py")
 
 
+USER_LAWS = "selected and checked by the user, 2026-11-27 (provenance in scripts/model_development/params_snapshot.py)"
+
+
 def relation(symbol, meaning, units, defined_by, source=KP2009):
     """A quantity given only by its defining relation, with no value (user, 2026-11-25)."""
     return {"symbol": symbol, "meaning": meaning, "units": units, "defined_by": defined_by, "source": source}
@@ -165,6 +168,30 @@ def main(argv=None):
                                             "saturation density rho_vs(T) (1 + d_0 chi)",
                                             source=KP2009 + "; the Hertz-Knudsen law with the saturation density "
                                             "adjusted for curvature"),
+        },
+        # Two laws the agents chose in run 20261125-201254 (Murphy & Koop 2005 and Massman 1998) could not pass the
+        # quote check (an equation line and an OCR text layer). The user chose (2026-11-27) to take them from Moure &
+        # Fu 2024, Cryst. Growth Des. 24, 7808: Eq. 8 (p. 7810) with SI Table S2 (SI p. 9) for the vapor pressure
+        # over ice, the same fit as the solver (src/material_properties.c:165-170) and within 0.09 % of Murphy &
+        # Koop's Eq. 7 from -80 C to 0 C; Eq. 15 (p. 7811) with D_v0 from SI Table S1 (SI p. 9), after Massman
+        # 1998, for the vapor diffusivity. Checked by the main session against the PDF and the SI. The agents' file
+        # names no paper, so that it points to no modeling approach.
+        "user_selected_laws": {
+            "vapor_pressure_ice": relation("P_vs", "saturation vapor pressure over flat ice", "Pa",
+                                           "P_vs(T) = exp(k_p0/T + k_p1 + k_p2 T + k_p3 T^2 + k_p4 T^3 + k_p5 ln T), "
+                                           "T in K", source=USER_LAWS),
+            "k_p0": entry("k_p0", "coefficient of the vapor-pressure fit", "K", -0.5865e4, USER_LAWS),
+            "k_p1": entry("k_p1", "coefficient of the vapor-pressure fit", "1", 0.2224e2, USER_LAWS),
+            "k_p2": entry("k_p2", "coefficient of the vapor-pressure fit", "K^-1", 0.1375e-1, USER_LAWS),
+            "k_p3": entry("k_p3", "coefficient of the vapor-pressure fit", "K^-2", -0.3403e-4, USER_LAWS),
+            "k_p4": entry("k_p4", "coefficient of the vapor-pressure fit", "K^-3", 0.2697e-7, USER_LAWS),
+            "k_p5": entry("k_p5", "coefficient of the vapor-pressure fit (of ln T)", "1", 0.6918, USER_LAWS),
+            "vapor_diffusivity": relation("D_wa", "diffusivity of water vapor in air at 1 atm", "m^2 s^-1",
+                                          "D_wa(T) = D_wa0 (T / T_wa0)^n_wa, T in K", source=USER_LAWS),
+            "D_wa0": entry("D_wa0", "diffusivity of water vapor in air at T_wa0 and 1 atm", "m^2 s^-1", 2.178e-5,
+                           USER_LAWS),
+            "T_wa0": entry("T_wa0", "reference temperature of the diffusivity law", "K", 273.15, USER_LAWS),
+            "n_wa": entry("n_wa", "temperature exponent of the diffusivity law", "1", 1.81, USER_LAWS),
         },
         "constants": {
             "k_B": entry("k_B", "Boltzmann constant", "J K^-1", k_B[0], k_B[1]),
