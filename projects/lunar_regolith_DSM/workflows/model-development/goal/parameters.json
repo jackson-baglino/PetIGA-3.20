@@ -200,7 +200,7 @@
    "symbol": "P_vs",
    "meaning": "saturation vapor pressure over flat ice",
    "units": "Pa",
-   "defined_by": "P_vs(T) = exp(k_p0/T + k_p1 + k_p2 T + k_p3 T^2 + k_p4 T^3 + k_p5 ln T), T in K",
+   "defined_by": "P_vs(T) = (1 Pa) exp(k_p0/T + k_p1 + k_p2 T + k_p3 T^2 + k_p4 T^3 + k_p5 ln(T / (1 K))): an empirical fit, so the result is in Pa and T is taken in K inside the logarithm",
    "source": "selected and checked by the user, 2026-11-27 (provenance in scripts/model_development/params_snapshot.py)"
   },
   "k_p0": {

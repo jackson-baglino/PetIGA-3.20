@@ -178,8 +178,9 @@ def main(argv=None):
         # names no paper, so that it points to no modeling approach.
         "user_selected_laws": {
             "vapor_pressure_ice": relation("P_vs", "saturation vapor pressure over flat ice", "Pa",
-                                           "P_vs(T) = exp(k_p0/T + k_p1 + k_p2 T + k_p3 T^2 + k_p4 T^3 + k_p5 ln T), "
-                                           "T in K", source=USER_LAWS),
+                                           "P_vs(T) = (1 Pa) exp(k_p0/T + k_p1 + k_p2 T + k_p3 T^2 + k_p4 T^3 + "
+                                           "k_p5 ln(T / (1 K))): an empirical fit, so the result is in Pa and T is "
+                                           "taken in K inside the logarithm", source=USER_LAWS),
             "k_p0": entry("k_p0", "coefficient of the vapor-pressure fit", "K", -0.5865e4, USER_LAWS),
             "k_p1": entry("k_p1", "coefficient of the vapor-pressure fit", "1", 0.2224e2, USER_LAWS),
             "k_p2": entry("k_p2", "coefficient of the vapor-pressure fit", "K^-1", 0.1375e-1, USER_LAWS),
