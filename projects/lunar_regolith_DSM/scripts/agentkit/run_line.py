@@ -110,7 +110,7 @@ def state_of(ledger, goal):
     ms = goal["milestones"]
     st = {"milestone": 0, "steps_in_milestone": {m["id"]: 0 for m in ms}, "agent_calls": 0, "steps": [],
           "attempts": {}, "last_fail": {}, "outputs": {}, "tests": {}, "started": None, "seconds": 0.0,
-          "questions": {}, "extra_budget": {}}
+          "questions": {}, "extra_budget": {}, "extra_calls": 0}
     for e in ledger.events:
         if e["event"] == "run_start":
             st["started"] = e.get("epoch")
@@ -135,8 +135,10 @@ def state_of(ledger, goal):
             st["agent_calls"] += 1
         elif e["event"] == "tests_reset":
             st["tests"] = {}
-        elif e["event"] == "budget_extended":
+        elif e["event"] == "budget_extended" and e.get("milestone"):
             st["extra_budget"][e["milestone"]] = st["extra_budget"].get(e["milestone"], 0) + int(e["extra"])
+        elif e["event"] == "calls_extended":
+            st["extra_calls"] += int(e["extra"])
         elif e["event"] == "question_raised":
             st["questions"][e["qid"]] = {"id": e["qid"], "from_step": e.get("by", "foreman"), "to": e.get("to", "user"),
                                          "text": e["text"], "status": "open", "options": e.get("options") or []}
@@ -168,7 +170,7 @@ def idle_seconds(events):
     was stopped for the user, or had crashed), and the waits for a usage-limit reset. The time budget counts the
     rest. (Run 20261125-201254 stopped on 'wall time 19.1 h of 18 h', of which several hours were stops waiting
     for the user's answers and a crash.)"""
-    user_written = ("user_decision", "budget_extended", "question_closed")    # written at resume time
+    user_written = ("user_decision", "budget_extended", "calls_extended", "question_closed")    # at resume time
     idle, last_work = 0.0, None
     for e in events:
         if e["event"] == "wait":
@@ -181,7 +183,7 @@ def idle_seconds(events):
                 except (KeyError, ValueError):
                     pass
             last_work = None
-        elif not (e["event"] in user_written and e.get("by") == "user") and e["event"] not in user_written[:2]:
+        elif not (e["event"] in user_written and e.get("by") == "user") and e["event"] not in user_written[:3]:
             last_work = e
     return idle
 
@@ -306,7 +308,7 @@ def summary_for_foreman(state, goal, ledger):
     passed = [{"step_id": e["step_id"], "kind": e["kind"], "objective": e.get("objective", "")[:160],
                "outputs": sorted((e.get("outputs") or {}).keys())} for e in state["steps"] if e["verdict"] == "PASS"]
     left = {"hours": round(goal["budget"]["hours"] - state["seconds"] / 3600, 2),
-            "agent_calls": goal["budget"]["agent_calls"] - state["agent_calls"],
+            "agent_calls": goal["budget"]["agent_calls"] + state.get("extra_calls", 0) - state["agent_calls"],
             "steps_in_this_milestone": milestone_budget(state, ms) - state["steps_in_milestone"][ms["id"]]}
     return {"milestone": {"index": state["milestone"] + 1, "id": ms["id"], "name": ms["name"],
                           "done_when": ms["done_when"], "allowed_kinds": ms["kinds"],
@@ -327,7 +329,8 @@ def summary_for_foreman(state, goal, ledger):
             # the user's decisions and budget grants recorded at a resume (2026-11-27: the foreman never saw them,
             # and twice repeated a route the user had just ruled out)
             "user_decisions": [{"time": e["time"], "decision": str(e.get("text") or e.get("reason") or "")[:1500]}
-                               for e in ledger.events if e.get("event") in ("user_decision", "budget_extended")][-5:],
+                               for e in ledger.events if e.get("event") in ("user_decision", "budget_extended",
+                                                                             "calls_extended")][-5:],
             "how_to_close_questions": (
                 "Every open question must be closed before a model step or advancing past the choice, derivation "
                 "or model milestone. Close questions with action 'answer' (each answer cites the brief section it "
@@ -776,7 +779,7 @@ def check_stops(state, goal, ledger, version, fake):
     if state["seconds"] > goal["budget"]["hours"] * 3600:
         raise Stop("budget", f"working time {state['seconds'] / 3600:.1f} h of {goal['budget']['hours']} h "
                              f"(stopped and waiting time not counted: {state.get('idle_seconds', 0) / 3600:.1f} h)")
-    if state["agent_calls"] >= goal["budget"]["agent_calls"]:
+    if state["agent_calls"] >= goal["budget"]["agent_calls"] + state.get("extra_calls", 0):
         raise Stop("budget", f"{state['agent_calls']} agent calls of {goal['budget']['agent_calls']}")
     m = goal["milestones"][state["milestone"]]
     # A milestone whose done condition is met is never stopped for its budget: the foreman still has to advance
@@ -1052,6 +1055,9 @@ def main(argv=None):
             p.add_argument("--extend", action="append", default=[], metavar="MILESTONE=STEPS",
                            help="the user grants a milestone more steps (after a milestone stop); recorded in the "
                                 "ledger with --reason")
+            p.add_argument("--extend-calls", type=int, metavar="N",
+                           help="the user grants N more agent calls for the whole run (after a budget stop; "
+                                "2026-11-27); recorded in the ledger with --reason")
             p.add_argument("--reason", help="why the user granted the extension (required with --extend)")
             p.add_argument("--decision", help="a user decision to record before resuming (e.g. overriding a "
                                               "repeat stop); written to the ledger as by the user")
@@ -1077,6 +1083,12 @@ def main(argv=None):
             if mid not in ids or not n.isdigit() or not 0 < int(n) <= 20:
                 sys.exit(f"--extend {item!r}: need MILESTONE=STEPS with a milestone id {sorted(ids)} and 1-20 steps")
             ledger.add("budget_extended", milestone=mid, extra=int(n), by="user", reason=a.reason)
+    if getattr(a, "extend_calls", None):
+        if not a.reason:
+            sys.exit("--extend-calls needs --reason (it is recorded in the ledger as the user's decision)")
+        if not 0 < a.extend_calls <= 200:
+            sys.exit("--extend-calls: 1-200 agent calls")
+        ledger.add("calls_extended", extra=int(a.extend_calls), by="user", reason=a.reason)
     if getattr(a, "decision", None):
         ledger.add("user_decision", text=a.decision, by="user")
     if getattr(a, "answer", None):

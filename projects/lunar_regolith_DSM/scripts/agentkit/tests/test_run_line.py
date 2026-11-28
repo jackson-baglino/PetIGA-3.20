@@ -246,6 +246,17 @@ class Runner(unittest.TestCase):
         summ = RL.summary_for_foreman(RL.state_of(led2, goal), goal, led2)
         self.assertIn("use the laws in parameters.json", json.dumps(summ["user_decisions"]))
 
+    def test_extend_calls_raises_the_call_budget_and_needs_a_reason(self):
+        rc, rdir, led = self.run_with([go(SEARCH), {"action": "stuck", "reason": "x", "question": "q"}])
+        scen = str(self.dir / "scenario.json")
+        with self.assertRaises(SystemExit):
+            RL.main(["resume", "--run", str(rdir), "--fake", scen, "--extend-calls", "40"])
+        RL.main(["resume", "--run", str(rdir), "--fake", scen, "--extend-calls", "40", "--reason", "user said so"])
+        led2 = RL.Ledger(rdir / "ledger.jsonl")
+        goal = RL.load_goal((rdir / "goal_path.txt").read_text().strip())
+        self.assertEqual(RL.state_of(led2, goal)["extra_calls"], 40)
+        self.assertEqual(led2.verify(), [])
+
     def test_failure_kind_names_a_setup_crash_without_numbers(self):
         sdir = self.dir / "S027_test"
         sdir.mkdir()
