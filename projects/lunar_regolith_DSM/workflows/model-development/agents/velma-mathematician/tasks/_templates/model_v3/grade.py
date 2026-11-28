@@ -356,6 +356,30 @@ def unsourced_numbers(model, params_file, line_run, inputs_dir=None):
 
 
 # -------------------------------------------------------------------------------------------------- contract
+def evolving_fields(model):
+    """Fields whose own equation holds their time derivative, directly or through functions. Only these carry
+    state from step to step, so only their values must survive the output contract round trip (2026-11-28: run
+    3b's psi_s, a smoothed geometry solved from pore_mask at every step with no time derivative, cannot be
+    recovered pointwise from the outputs, and S099-S106 failed the round trip on it)."""
+    funcs = {f.get("name"): set(NAME.findall(str(f.get("expr", "")))) for f in model.get("functions", [])}
+
+    def expand(names, seen=None):
+        seen = set() if seen is None else seen
+        for n in names:
+            if n in seen:
+                continue
+            seen.add(n)
+            if n in funcs:
+                expand(funcs[n], seen)
+        return seen
+    eqs = model.get("equations") or {}
+    # a field evolves when its own equation holds its own time derivative (directly or through functions); a field
+    # whose equation has none (an elliptic or algebraic constraint, such as a smoothed geometry) is fixed by the
+    # other fields and the geometry at every step, whatever value it starts from
+    return [f["name"] for f in model.get("fields", [])
+            if f"{f['name']}_t" in expand(set(NAME.findall(json.dumps(eqs.get(f["name"], {})))))]
+
+
 def contract_checks(model, contract_py, tmp):
     checks = []
     shutil.copyfile(contract_py, tmp / "contract_mod.py")
@@ -366,6 +390,7 @@ def contract_checks(model, contract_py, tmp):
         rng = np.random.default_rng(7)
         par = placeholder_params(model)
         worst_rt, worst_vol, bad_range = 0.0, 0.0, []
+        evolving = set(evolving_fields(model))
         for f in model["fields"]:
             if not f.get("test_range"):
                 bad_range.append(f["name"])
@@ -374,18 +399,23 @@ def contract_checks(model, contract_py, tmp):
             for f in model["fields"]:
                 lo, hi = f.get("test_range") or [0.1, 0.9]
                 u[f["name"]] = rng.uniform(eval_num(lo, par), eval_num(hi, par))
-            # the mask is 0 or 1 at the mesh nodes and in between at quadrature points next to a grain surface
-            g = rng.uniform(0.0, 1.0) if rng.random() < 0.5 else float(rng.integers(0, 2))
+            # pore points: the mask in (0, 1) at quadrature points next to a grain surface, or 1. Never exactly 0,
+            # where from_contract gives each field its stated grain value by design (as in run 2's grader); the
+            # grain itself is checked below for finite maps (2026-11-28: sampling 0 failed run 3b's S106 for that)
+            g = rng.uniform(0.0, 1.0) if rng.random() < 0.5 else 1.0
             c = mod.to_contract(u, {GEOM: g}, par)
             back = mod.from_contract(c, {GEOM: g}, par)
             for k in u:
-                worst_rt = max(worst_rt, abs(float(back[k]) - u[k]) / max(abs(u[k]), 1e-30))
+                if k in evolving:
+                    worst_rt = max(worst_rt, abs(float(back[k]) - u[k]) / max(abs(u[k]), 1e-30))
             worst_vol = max(worst_vol, float(c["ice_fraction"]) + float(c["gas_fraction"]) - 1.0)
             for k in ("ice_fraction", "gas_fraction"):
                 if not -1e-12 <= float(c[k]) <= 1 + 1e-12:
                     bad_range.append(f"{k}={float(c[k]):.3g}")
-        checks.append({"check": "contract round trip", "pass": worst_rt < 1e-9,
-                       "details": f"worst relative error {worst_rt:.2e} over 20 random states"})
+        checks.append({"check": "contract round trip of the fields with a time derivative", "pass": worst_rt < 1e-9,
+                       "details": f"worst relative error {worst_rt:.2e} over 20 random states, fields "
+                                  f"{sorted(evolving)} (fields without a time derivative are solved each step and "
+                                  "need only a finite starting value)"})
         checks.append({"check": "ice + gas <= 1", "pass": worst_vol < 1e-9,
                        "details": f"largest ice + gas - 1 = {worst_vol:.2e}"})
         checks.append({"check": "fractions in [0, 1]; every field has a test_range", "pass": not bad_range,

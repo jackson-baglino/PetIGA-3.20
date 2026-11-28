@@ -97,6 +97,17 @@ class TestNumbers(unittest.TestCase):
         self.assertTrue(self.bad(m))
 
 
+class TestEvolvingFields(unittest.TestCase):
+    def test_time_derivative_through_functions_counts(self):
+        m = base_model()
+        m["fields"] += [{"name": "rho_v", "units": "kg/m^3", "test_range": [0, 1]},
+                        {"name": "s", "units": "1", "test_range": [0, 1]}]
+        m["functions"] = [{"name": "store", "expr": "rho_v_t + s_t*rho_v"}]     # s_t appears, but not in s's own equation
+        m["equations"]["rho_v"] = {"F0": "store", "F1": "0"}
+        m["equations"]["s"] = {"F0": "s - pore_mask", "F1": "0"}
+        self.assertEqual(G.evolving_fields(m), ["T", "rho_v"])
+
+
 class TestResolution(unittest.TestCase):
     def model(self, bounds=("1e-9", "1e-5"), choice="1e-6", n=4):
         m = base_model()
