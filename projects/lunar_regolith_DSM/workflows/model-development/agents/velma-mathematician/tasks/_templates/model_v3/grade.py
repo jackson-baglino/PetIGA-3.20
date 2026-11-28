@@ -76,7 +76,7 @@ def main(argv):
     aux = [a.get("name") for a in model.get("aux", [])]
     checks.append({"check": "the grain geometry is the aux field pore_mask", "pass": GEOM in aux and "psi" not in aux,
                    "details": aux})
-    bad = unsourced_numbers(model, params_file, line_run)
+    bad = unsourced_numbers(model, params_file, line_run, ws / "inputs")
     checks.append({"check": "every number is simple, a value of parameters.json, or a param citing a checked "
                    "literature claim that contains it", "pass": not bad, "details": bad[:12] or "ok"})
     derived = derived_names(ws / "inputs")
@@ -291,7 +291,28 @@ def matches_quote(v, claim):
     return False
 
 
-def unsourced_numbers(model, params_file, line_run):
+DERIVED_NUM = re.compile(r"[-+]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?")
+
+
+def derived_number(inputs_dir, step_id, v):
+    """'' when the derivation step step_id was given as input and its answer contains the number v (to 1e-6,
+    relative); else the reason. The brief allows numbers that come from a derivation step (section 6.1); added
+    2026-11-27, when run 3b's model file could not use the constants its own graded derivations had fixed."""
+    f = Path(inputs_dir) / f"{step_id}_answer.json"
+    if not f.is_file():
+        return f"source {step_id!r} is not a derivation step given as input to this model step"
+    text = f.read_text()
+    for tok in DERIVED_NUM.findall(text):
+        try:
+            x = float(tok)
+        except ValueError:
+            continue
+        if x == v or abs(x - v) <= 1e-6 * max(abs(v), 1e-300):
+            return ""
+    return f"{v:g} does not appear in derivation {step_id}'s answer"
+
+
+def unsourced_numbers(model, params_file, line_run, inputs_dir=None):
     """Numbers in equations, functions and params that are neither simple, nor a value of parameters.json, nor a
     param whose 'source' names a quote-checked literature claim containing the number. Numbers from the
     literature must therefore be named params, so that each one traces to a page."""
@@ -309,13 +330,20 @@ def unsourced_numbers(model, params_file, line_run):
     for where, text in texts:
         for tok in NUM.findall(str(text)):
             if not ok(float(tok)):
-                bad.append(f"{where}: {tok} (give it a named param with its source)")
+                bad.append(f"{where}: {tok} (give it a named param whose 'source' is the derivation step that "
+                           f"fixes it, e.g. \"S087\", or a checked claim)")
     for p in model.get("params", []):
         if not isinstance(p.get("value"), (int, float)) or ok(float(p["value"])):
             continue
         v = float(p["value"])
         if "source" not in p:
-            bad.append(f"params.{p.get('name')}: {v:g} is not in parameters.json and cites no source")
+            bad.append(f"params.{p.get('name')}: {v:g} is not in parameters.json and cites no source (give "
+                       "'source': the id of the derivation step that fixes it, e.g. \"S087\", or '<read step>:<claim>')")
+            continue
+        if re.fullmatch(r"S\d{3}", str(p["source"])):
+            why = derived_number(inputs_dir, p["source"], v)
+            if why:
+                bad.append(f"params.{p.get('name')}: {why}")
             continue
         claim = literature_claim(line_run, p["source"])
         if claim is None:

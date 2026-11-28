@@ -92,7 +92,10 @@ def declared(symbols, fixed):
 
 # Max, Min and Abs, which the model format allows (brief section 7), may appear in a derivation too (2026-11-26:
 # run 3b's S063 was refused for using them, and S064, after declaring them, had Max(0, rho_v) read as unitless).
-KINKS = {"Max": sp.Max, "Min": sp.Min, "Abs": sp.Abs}
+KINKS = {"Max": sp.Max, "Min": sp.Min, "Abs": sp.Abs,
+         # and the other functions and the constant pi the model format allows (2026-11-27, run 3b's S090)
+         "exp": sp.exp, "log": sp.log, "sqrt": sp.sqrt, "tanh": sp.tanh, "sinh": sp.sinh, "cosh": sp.cosh,
+         "sin": sp.sin, "cos": sp.cos, "pi": sp.pi}
 
 
 def parse(text, decl, fixed):
@@ -117,7 +120,7 @@ def parse(text, decl, fixed):
 
 def dims(e, units):
     """The units of e as a pint quantity; raises Reject when a sum mixes units."""
-    if e.is_Number:
+    if e.is_Number or e.is_NumberSymbol:
         return UREG.Quantity(1, "dimensionless")
     if isinstance(e, sp.Symbol):
         return units[e.name]

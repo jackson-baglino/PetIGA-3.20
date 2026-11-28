@@ -79,9 +79,21 @@ class TestNumbers(unittest.TestCase):
         m["params"].append({"name": "T_K0", "units": "K", "value": 273.15})
         self.assertEqual(self.bad(m), [])
 
+    def test_a_number_fixed_by_an_input_derivation_passes(self):
+        inputs = self.line / "inputs"
+        inputs.mkdir()
+        (inputs / "S087_answer.json").write_text(json.dumps({"result_expr": "a_k - 0.5539003", "steps": []}))
+        m = base_model()
+        m["params"].append({"name": "a_k", "units": "1", "value": 0.5539003, "source": "S087"})
+        self.assertEqual(G.unsourced_numbers(m, self.params, self.line, inputs), [])
+        m["params"][-1].update(value=0.6, source="S087")
+        self.assertIn("does not appear", " ".join(G.unsourced_numbers(m, self.params, self.line, inputs)))
+        m["params"][-1].update(source="S099")
+        self.assertIn("not a derivation step", " ".join(G.unsourced_numbers(m, self.params, self.line, inputs)))
+
     def test_bare_number_in_an_equation_fails(self):
         m = base_model()
-        m["equations"]["T"]["F1"] = "2.178e-5*grad_T_i"
+        m["equations"]["T"]["F1"] = "3.7e-5*grad_T_i"
         self.assertTrue(self.bad(m))
 
 
@@ -141,6 +153,8 @@ class TestDerivationKinks(unittest.TestCase):
         units = {n: d[1] for n, d in decl.items()}
         e = B.parse("rho_out(x, y, z, t) - Max(0, rho_v(x, y, z, t))", decl, fixed)
         self.assertEqual(str(B.dims(e, units).dimensionality), "[mass] / [length] ** 3")
+        e2 = B.parse("rho_out(x, y, z, t)*exp(-pi*0) - rho_v(x, y, z, t)*log(2)/log(2)", decl, fixed)
+        self.assertEqual(str(B.dims(e2, units).dimensionality), "[mass] / [length] ** 3")
         bad = B.parse("Max(T(x, y, z, t), rho_v(x, y, z, t))", decl, fixed)
         with self.assertRaises(B.Reject):
             B.dims(bad, units)
