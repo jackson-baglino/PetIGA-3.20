@@ -180,7 +180,7 @@
             }
           },
           "source": {
-            "description": "for a value taken from the literature: '<read step id>:<claim id>' of a claim whose quote a script found on its page and which contains the number",
+            "description": "where the value comes from: the id of the derivation step that fixes it (e.g. 'S087'; the step must be given as input and contain the number), or '<read step id>:<claim id>' of a literature claim whose quote a script found on its page and which contains the number",
             "type": "string"
           }
         },
