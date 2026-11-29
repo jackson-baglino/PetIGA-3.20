@@ -71,6 +71,40 @@ def interface_profile(s, s0, W):
     return 0.5 * (1.0 - np.tanh((np.asarray(s) - s0) / (math.sqrt(2.0) * W)))
 
 
+def bspline_mass_stiffness(L, N, p=2, Cont=1):
+    """Exact 1D Galerkin mass and stiffness matrices of the solver's B-spline basis (open uniform knots, degree p,
+    continuity Cont), by Gauss quadrature with p + 1 points per element (exact for these products)."""
+    from scipy.interpolate import BSpline
+    import scipy.sparse as sps
+    U = C.knots(L, N, p, Cont)
+    n = len(U) - p - 1
+    xg, wg = np.polynomial.legendre.leggauss(p + 1)
+    edges = np.linspace(0.0, L, N + 1)
+    xs = np.concatenate([0.5 * (b - a) * xg + 0.5 * (a + b) for a, b in zip(edges[:-1], edges[1:])])
+    ws = np.concatenate([0.5 * (b - a) * wg for a, b in zip(edges[:-1], edges[1:])])
+    xs = np.clip(xs, 0.0, L * (1 - 1e-15))
+    B = BSpline.design_matrix(xs, U, p).tocsr()
+    dB = sps.csr_matrix(np.column_stack([BSpline(U, np.eye(n)[k], p).derivative()(xs) for k in range(n)]))
+    Wd = sps.diags(ws)
+    return (B.T @ Wd @ B).tocsr(), (dB.T @ Wd @ dB).tocsr()
+
+
+def consistent_psi_s(mask, Lx, Nx, Ly, Ny, ell):
+    """The smoothed geometry run 3's model computes at every step, psi_s - div(ell^2 grad psi_s) = pore_mask with no
+    flux at the walls, solved in the solver's own discretization (quadratic B-splines, Galerkin), so an initial
+    state starts with psi_s already at its solution (2026-11-29: starting from the sharp mask made psi_s jump at the
+    first step, its time derivative fed the water and energy storage terms, and Newton failed at every dt)."""
+    import scipy.sparse as sps
+    import scipy.sparse.linalg as spla
+    Mx, Kx = bspline_mass_stiffness(Lx, Nx)
+    My, Ky = bspline_mass_stiffness(Ly, Ny)
+    M = sps.kron(Mx, My).tocsc()
+    A = (M + ell ** 2 * (sps.kron(Kx, My) + sps.kron(Mx, Ky))).tocsc()
+    m = np.asarray(mask, dtype=float).reshape(Mx.shape[0], My.shape[0])
+    psi = spla.spsolve(A, M @ m.ravel())
+    return psi.reshape(m.shape)
+
+
 class Setup3(C.Setup):
     """Run 2's Setup with the geometry written as pore_mask."""
 

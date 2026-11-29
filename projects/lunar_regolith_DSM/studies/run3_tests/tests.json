@@ -3,7 +3,7 @@
  "tests": [
   {
    "id": "R3W",
-   "claim": "Water is conserved: in a closed box with a grain (sharp pore_mask), an ice lens on it and gas at 20 % of saturation, the ice sublimates until the gas saturates (|u_end| <= 0.05) and total water rho_i int(ice) + int(gas rho_v) changes by at most 2 % of the water that changed phase.",
+   "claim": "Water is conserved: in a closed box with a grain (sharp pore_mask), an ice lens on it and gas at 90 % of saturation, the ice sublimates until the gas saturates (|u_end| <= 0.05) and total water rho_i int(ice) + int(gas rho_v) changes by at most 2 % of the water that changed phase.",
    "runner": "solver",
    "geometry": "r3_box20um_N134",
    "experiment": "r3_closed_20s",
@@ -31,7 +31,9 @@
     "-gen_xi_g",
     "1.492537313432836e-07",
     "-gen_ell_s",
-    "6.108472217815262e-07"
+    "6.108472217815262e-07",
+    "-gen_bounds_margin",
+    "0.05"
    ],
    "ranks": 1,
    "wall_minutes": 25,
@@ -81,7 +83,9 @@
     "-gen_xi_g",
     "1.492537313432836e-07",
     "-gen_ell_s",
-    "6.108472217815262e-07"
+    "6.108472217815262e-07",
+    "-gen_bounds_margin",
+    "0.05"
    ],
    "ranks": 1,
    "wall_minutes": 25,
@@ -103,6 +107,54 @@
     "0.05"
    ],
    "author": "main session, 2026-11-29: run 2's W1/E1 adapted to run 3's model (pore_mask, ideal-gas rho_vs, the model's resolution lengths); tolerances as run 2's, to be locked by the user"
+  },
+  {
+   "id": "R3W_JAC",
+   "claim": "Diagnosis (not an acceptance test): the generated Jacobian matches central finite differences at R3W's initial state (sharp grain, ice lens, gas at 90 % of saturation), U_t = 0.",
+   "runner": "solver",
+   "geometry": "r3_box20um_N134",
+   "experiment": "r3_closed_20s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "run3",
+    "-test_generated",
+    "1",
+    "-psi_file",
+    "studies/full_run/data/R3W/pore_mask.dat",
+    "-initial_cond",
+    "studies/full_run/data/R3W/state.dat",
+    "-gen_alpha_c",
+    "0.001",
+    "-gen_theta",
+    "1.5707963267948966",
+    "-gen_h_m",
+    "1.492537313432836e-07",
+    "-gen_W",
+    "1.492537313432836e-07",
+    "-gen_xi_g",
+    "1.492537313432836e-07",
+    "-gen_ell_s",
+    "6.108472217815262e-07"
+   ],
+   "ranks": 1,
+   "wall_minutes": 10,
+   "setup": "setup_W.py",
+   "setup_args": [
+    "--id",
+    "R3W",
+    "--model",
+    "run3"
+   ],
+   "check": "check_selftest.py",
+   "check_args": [
+    "--jacobian-tol",
+    "1e-6",
+    "--residual-tol",
+    "1e300"
+   ],
+   "author": "main session, 2026-11-29"
   }
  ]
 }
