@@ -1,0 +1,195 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 17
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['rho_v', 'T_g', 'T_i', 'T_r', 'v_n', 'chi', 'n_x', 'n_y', 'n_z', 'm_x', 'm_y', 'm_z', 'D_v', 'rho_vs']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "17 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": "kg / m ** 3 / s"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": "W / m ** 3"
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": "W / m ** 3"
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": "W / m ** 3"
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": "J / m ** 2 / s"
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 8",
+      "pass": true,
+      "details": "K"
+    },
+    {
+      "check": "equation 8 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 9",
+      "pass": true,
+      "details": "1 / m"
+    },
+    {
+      "check": "equation 9 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 10",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 10 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 11",
+      "pass": true,
+      "details": "K"
+    },
+    {
+      "check": "equation 11 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 12",
+      "pass": true,
+      "details": "W / m ** 2"
+    },
+    {
+      "check": "equation 12 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 13",
+      "pass": true,
+      "details": "K"
+    },
+    {
+      "check": "equation 13 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 14",
+      "pass": true,
+      "details": "W / m ** 2"
+    },
+    {
+      "check": "equation 14 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 15",
+      "pass": true,
+      "details": "J / m ** 2"
+    },
+    {
+      "check": "equation 15 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 16",
+      "pass": true,
+      "details": "m ** 2 / s"
+    },
+    {
+      "check": "equation 16 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 17",
+      "pass": true,
+      "details": "J / K / m ** 3"
+    },
+    {
+      "check": "equation 17 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "15 of 15 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: full mole-fraction flux = -(D/T) grad(rho_v T) = -D grad rho_v - D rho_v grad T/T: OK; x_v units dimensionless ; j units kilogram / meter ** 2 / second\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: ratio (thermal term)/(Fick term) = T*k_B/(L_sub*m_w - T*k_B)\\n   T=193.15: Clausius-Clapeyron ratio 0.0325; Murphy-Koop ratio 0.0325\\n   T=273.15: Clausius-Clapeyron ratio 0.0466; Murphy-Koop ratio 0.0465\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: R1 = Derivative(-D_v(T_g(x, y, z, t))*Derivative(T_g(x, y, z, t)*rho_v(x, y, z, t), x)/T_g(x, y, z, t), x) + Derivative(-D_v(T_g(x, y, z, t))*Derivative(T_g(x, y, z, t)*rho_v(x, y, z, t), y)/T_g(x, y, z, t), y) + Derivative(-D_v(T_g(x, y, z, t))*Derivative(T_g(x, y, z, t)*rho_v(x, y, z, t), z)/T_g(x, y, z, t), z) + Derivative(rho_v(x, y, z, t), t)\\n   terms in kilogram / meter ** 3 / second\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: R2 - L*R1 = C_g T_t - div(k_a grad T): reduction OK; all terms in watt / meter ** 3\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: d_0 = 1.3305218119741195e-09 meter ; beta_sub(alpha=1) = 0.008395478237296207 second / meter ; all GT/HK terms in kg/m^3\\n', 'rerun_error': None}, {'"
+    }
+  ],
+  "exit": 0
+}

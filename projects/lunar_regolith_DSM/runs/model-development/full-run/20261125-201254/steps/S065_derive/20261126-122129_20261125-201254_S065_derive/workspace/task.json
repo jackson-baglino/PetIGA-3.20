@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S065_derive",
+  "goal": "derive",
+  "statement": "Retry of S064, same scope (A) and (B), with these changes. (1) Units: equation 9 failed because the checker reads Max(0, rho_v) as dimensionless while rho_vout has units of mass per volume. Suspects: the bare zero carries no units, or rho_v is declared without units. Make every argument of Max, Min and Abs carry the same units as the quantity it bounds, and recheck the units of every equation. (2) Affordability (req. 4.10): the S062 grader found that the mesh rule needs 3.06e6 DOFs for a 2D 90 um x 48 um domain at alpha_c >= 1e-3. The cap is 800,000 (8 ranks x 100k), counted over all fields. Re-derive the bounds and mesh rules of W, xi_g, ell_s and the psi width so that this domain fits under the cap at the expected conditions. Name the length that sets the cost. If a requirement holds only approximately at the affordable values, state its error bound. If the domain cannot fit, say so and give the smallest DOF count. (3) Name and define, in this derivation, every function that depends on a resolution length: A_psi, C_vol, Q_s, dpsi, dw, eps_phi and any others. Follow the answers to S064.Q2 (assume chain-rule time discretization) and S064.Q3 (the required R_phi tolerance must stay well above round-off: raise delta_a within its bounds or relax eps_rho at bulk-ice nodes; state the cost and the tolerance). Cite only passing claims (S060, S061). Keep the checks self-contained and fast, and use no reserved SymPy names.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

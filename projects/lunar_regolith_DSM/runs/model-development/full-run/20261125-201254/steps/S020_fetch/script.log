@@ -1,0 +1,54 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_fetch.py --candidates /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S019_search/candidates.json --pick c14,c16,c23,c21 --zotero-only --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S020_fetch
+--- stdout
+c14: adding from zotero (MinerU extraction; this takes minutes)
+c14: added murphy_2005_322a pages=27 equations=36
+c16: adding from zotero (MinerU extraction; this takes minutes)
+c16: added wexler_1977_da69 pages=16 equations=65
+c23: adding from zotero (MinerU extraction; this takes minutes)
+c23: added siegler_2012_b98c pages=24 equations=37
+c21: already in library as gundlach_2018_c403
+{
+ "fetch": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S020_fetch/fetch.json",
+ "statuses": {
+  "added": 3,
+  "already_in_library": 1
+ },
+ "papers": [
+  {
+   "pick": "c14",
+   "paper_id": "murphy_2005_322a",
+   "source": "zotero",
+   "status": "added",
+   "pages": 27,
+   "equations": 36
+  },
+  {
+   "pick": "c16",
+   "paper_id": "wexler_1977_da69",
+   "source": "zotero",
+   "status": "added",
+   "pages": 16,
+   "equations": 65
+  },
+  {
+   "pick": "c23",
+   "paper_id": "siegler_2012_b98c",
+   "source": "zotero",
+   "status": "added",
+   "pages": 24,
+   "equations": 37
+  },
+  {
+   "pick": "c21",
+   "paper_id": "gundlach_2018_c403",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  }
+ ],
+ "index_papers": 38
+}
+
+--- stderr
+

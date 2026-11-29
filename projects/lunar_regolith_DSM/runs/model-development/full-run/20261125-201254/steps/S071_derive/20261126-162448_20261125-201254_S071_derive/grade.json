@@ -1,0 +1,265 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 24
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'phi_t', 'rho_v', 'T', 'psi_s', 'S_sh', 'a_g', 'sigma_v', 'D_v', 'rho_vs', 'err_rho', 'f_i', 'f_g', 'f_r', 'f_ice0', 'phi_0']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "24 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": "kg / m ** 3 / s"
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": "W / m ** 3"
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 8",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 8 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 9",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 9 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 10",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 10 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 11",
+      "pass": true,
+      "details": "s"
+    },
+    {
+      "check": "equation 11 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 12",
+      "pass": true,
+      "details": "s"
+    },
+    {
+      "check": "equation 12 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 13",
+      "pass": true,
+      "details": "s"
+    },
+    {
+      "check": "equation 13 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 14",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 14 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 15",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 15 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 16",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 16 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 17",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 17 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 18",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 18 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 19",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 19 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 20",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 20 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 21",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 21 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 22",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 22 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 23",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 23 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 24",
+      "pass": true,
+      "details": "m ** 3"
+    },
+    {
+      "check": "equation 24 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "17 of 17 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: a_g range on phi in [-0.3,1.3]: min 1e-05 max 1.0 ; a_g(0)= 1.0 a_g(1)= 1e-05 ; a_g - (1-phi) - delta_a*phi on [0,1] max: 6.588942241749114e-17\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: R_m(a_g -> 1-phi, delta_a=0) - S050 R_m = 0\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: (R_e - L_sub R_m) - [-d_t(C(T-T_0)) + L_sub rho_i d_t(w phi) + div(k grad T)] = 0\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: periodic sample: int d_x(psi J) dx = 0.00e+00 (scale 2.5e-07) ; int d_x F_E dx = 0.00e+00 (scale 1.2e+06)\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: dS/drho_v = a_g(x, t)*w(x) ; min w a_g = 1.0000000000000001e-11 ; -d_x(psi J_d) at rho_v=0, d_x rho_v=0: D_v*r2*a_g(x, t)*psi(x)\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'S6: G_ice/G_gas = delta_a*(2*ell_k + ell_p)/ell_p ; minus delta_a(1+2 ell_k/ell_p): 0\\n    numeric resistance of the slab * delta_a / ell_p = 0.731061 ; (ell_p - sqrt2 W ln(1/delta_a))/ell_p = 0.731058\\n    ell_p=3e-06: numeric R delta_a = 3.4438e-07 m ; ell_p - sqrt2 W ln(1/delta_a) = 3.1058e-07 m\\n    ell_p=5e-06: numeric R delta_a = 2.3106e-06 m ; ell_p - sqrt2 W ln(1/delt"
+    }
+  ],
+  "exit": 0
+}

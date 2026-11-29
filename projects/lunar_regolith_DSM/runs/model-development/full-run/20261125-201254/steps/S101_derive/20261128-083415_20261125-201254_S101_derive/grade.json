@@ -1,0 +1,25 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 0
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['f_i', 'f_g', 'T_c', 'rho_c']"
+    },
+    {
+      "check": "parses",
+      "pass": false,
+      "details": "names neither in the work order nor declared in symbols: ['T', 'phi', 'psi_s', 'rho_v']"
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "7 of 7 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: S(Sinv(p))-p lo/hi: 0 0 ; Sinv(S(p))-p lo/hi: 0 0 ; product form minus branch at p=0.1,0.3,0.6,0.9: [0.0, 0.0, 0.0, 0.0] ; S(1/2) both branches: 1/2 1/2\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: f_i+f_g-w = 0 ; p_w - S = 0 ; f_i/(f_i+f_g) - phi = 0\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': \"S4: field->contract->field worst rel err: {'psi_s': '4.43e-14', 'phi': '1.60e-16', 'T': '0.00e+00', 'rho_v': '0.00e+00'}\\nS4: contract->field->contract worst rel err: {'f_i': '3.02e-15', 'f_g': '2.80e-15', 'T_c': '7.10e-16', 'rho_c': '0.00e+00'}\\nS4: all < 1e-10: True ; guards active in range: none ; T0 = 253.14999999999998 rho_vs(T0) = 8.8436e-04 ; m_sh = 4.08248\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: back(forward(T)) - T = 0 ; T_c at T = temp0 + T_off (temp0=-20): -20.0\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_units', 'rerun_ok': True, 'rerun_printed': 'UNITS: f_i dimensionless ; T_c [temperature] ; T back [temperature] ; rho_c [mass] / [length] ** 3 ; psi back exponent 1/m_sh dimensionless\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': \"S4: field->contract->field worst rel err: {'psi_s': '4.43e-14', 'phi': '1.60e-16', 'T': '0.00e+00', 'rho_"
+    }
+  ],
+  "exit": 1
+}

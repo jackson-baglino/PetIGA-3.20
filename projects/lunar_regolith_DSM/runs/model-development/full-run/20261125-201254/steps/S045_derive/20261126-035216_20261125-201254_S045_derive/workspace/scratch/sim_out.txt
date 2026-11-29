@@ -1,0 +1,4 @@
+T= 1500  20: theta_fit=20.786 dcos_fit/2=-2.39e-03 dcos_id/2=-2.16e-03 K/Kfit=0.9927 ident=-8.62e-03 ytop=10.16 N=15407 nst=46874 t=9s
+T= 4500  20: theta_fit=20.524 dcos_fit/2=-1.58e-03 dcos_id/2=-1.85e-03 K/Kfit=1.0084 ident=-7.99e-03 ytop=10.10 N=15407 nst=140624 t=36s
+T= 1500  45: theta_fit=45.043 dcos_fit/2=-2.66e-04 dcos_id/2=-1.08e-03 K/Kfit=1.0057 ident=-7.97e-03 ytop=9.98 N=6868 nst=46874 t=41s
+T= 4500  45: theta_fit=45.043 dcos_fit/2=-2.66e-04 dcos_id/2=-1.08e-03 K/Kfit=1.0057 ident=-7.97e-03 ytop=9.98 N=6868 nst=140624 t=55s

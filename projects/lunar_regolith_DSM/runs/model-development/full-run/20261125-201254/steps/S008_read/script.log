@@ -1,0 +1,39 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_read.py --paper-id echebarria_2004_5e35 --questions runs/model-development/full-run/20261125-201254/steps/S008_read/questions.json --out runs/model-development/full-run/20261125-201254/steps/S008_read/untrusted
+--- stdout
+{
+ "paper_id": "echebarria_2004_5e35",
+ "copy": "abfe7441f55876a0",
+ "pages": 51,
+ "questions": 5,
+ "claims": 176,
+ "claims_by_question": {
+  "Q1": 75,
+  "Q2": 31,
+  "Q3": 47,
+  "Q4": 47,
+  "Q5": 24
+ },
+ "quote_ok": 159,
+ "quote_on_cited_page": 166,
+ "symbols": 84,
+ "flags": 19,
+ "equations_mineru": 147,
+ "equations_mineru_numbered": 139,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {
+  "0": 165
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 4,
+ "usage_total": {
+  "input_tokens": 32,
+  "cache_creation_input_tokens": 427243,
+  "cache_read_input_tokens": 455528,
+  "output_tokens": 94861,
+  "calls": 4,
+  "calls_without_usage": 0
+ }
+}
+
+--- stderr
+

@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S048_derive",
+  "goal": "derive",
+  "statement": "Eighth derivation step (req. 4.9): bounds, value rule and mesh rule for W, xi_g and any other numerical length or coefficient (e.g. tau_phi, lam_c). Combine all recorded conditions: thin-interface errors (S041, S042); S043 heat-flux and thin-grain leak limits; S045.Q2 (i)-(iii) as quoted in S046.Q1; S046.Q2 (bound not relying on W<<xi_g, or require W/xi_g small); S046.Q3 (hold angle error under both trends; say what would confirm which); S047.Q2 K1, K3, K4, and K2 (short closing time over the expected range, or show an unclosed gap at rest does not violate 4.5). For each length give the admissible interval with the binding condition named across T, alpha_c, theta; its value rule; its mesh rule. Check 4.10: a 2D 90 um x 48 um sample at alpha_c >= 1e-3 on at most 8 processes, 100,000 unknowns each, 30 min; report any conflict and its size. State the remaining error for 4.1, 4.2, 4.5, 4.6. Cite only passing claims and say which parts are your own. Checks must be self-contained and fast (sample points T=193,233,273 K; alpha_c=1e-3,1; theta=20,90,160 deg), no open-ended simplify/solve/integrate/series, each step naming its own check function. Fit the derive_v3 schema. No reserved SymPy names as bare symbols (Lambda, lambda, beta, gamma, zeta, pi, E, I, N, S, O, Q).\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

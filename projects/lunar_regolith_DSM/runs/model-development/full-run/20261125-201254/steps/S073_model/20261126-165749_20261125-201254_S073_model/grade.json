@@ -1,0 +1,88 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "psi_s",
+      "phidot",
+      "phi",
+      "rho_v",
+      "T"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": false,
+      "details": [
+        "params.T_K0: 273.15 is not in parameters.json and cites no source",
+        "params.b_0: 9.55043 does not appear in the quote of claim S061:murphy_2005_322a-c001",
+        "params.b_1: -5723.27 does not appear in the quote of claim S061:murphy_2005_322a-c001",
+        "params.b_2: 3.53068 does not appear in the quote of claim S061:murphy_2005_322a-c001",
+        "params.b_3: -0.00728332 does not appear in the quote of claim S061:murphy_2005_322a-c001",
+        "params.D_M: 2.178e-05 does not appear in the quote of claim S060:massman_1998_f7c2-c007",
+        "params.T_M: 273.15 does not appear in the quote of claim S060:massman_1998_f7c2-c001",
+        "params.I_W: 0.235702 is not in parameters.json and cites no source",
+        "params.a_at: 0.707107 is not in parameters.json and cites no source",
+        "params.a_k: 0.5539 is not in parameters.json and cites no source",
+        "params.g_c: 30 is not in parameters.json and cites no source",
+        "params.q_2: 1.9582 is not in parameters.json and cites no source"
+      ]
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": true,
+      "details": [
+        "largest demonstration mesh at the expected conditions: 7.87e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip",
+      "pass": false,
+      "details": "worst relative error 1.00e+00 over 20 random states"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "13 of 13 steps; [{'step': 'S1', 'function': 'check_s12', 'rerun_ok': True, 'rerun_printed': \"S12: schema jsonschema not installed; manual: ok ; undeclared names [] ; non-integer or large bare numbers [] ; integers used bare ['0', '1', '2', '3', '4', '6', '8', '9', '10', '64'] ; reserved names declared [] ; functions not named in an input derivation [] ; grain_value fields []\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': \"', 'S061:murphy_2005_322a-c001', True, True), ('b_1', 'S061:murphy_2005_322a-c001', True, True), ('b_2', 'S061:murphy_2005_322a-c001', True, True), ('b_3', 'S061:murphy_2005_322a-c001', True, True), ('D_M', 'S060:massman_1998_f7c2-c007', True, True), ('T_M', 'S060:massman_1998_f7c2-c001', True, True), ('n_D', 'S060:massman_1998_f7c2-c005', True, True)]\\n    value params without a stated source: []\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: T=193.15: rho_vs=6.14828e-07 (S050 6.1483e-07), D_v=1.16316e-05 (S050 1.1632e-05) ; T=273.15: rho_vs=4.84791e-03 (S050 4.8479e-03), D_v=2.17800e-05 (S050 2.1780e-05) ; p_ice(210 K) = 0.70202 Pa (Table C1 0.70202) ; "
+    }
+  ],
+  "exit": 1
+}

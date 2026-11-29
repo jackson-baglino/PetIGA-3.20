@@ -1,0 +1,83 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "psi_s",
+      "phi",
+      "rho_v",
+      "T"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": false,
+      "details": [
+        "params.u_len: 1e-06 is not in parameters.json and cites no source (give 'source': the id of the derivation step that fixes it, e.g. \"S087\", or '<read step>:<claim>')"
+      ]
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": false,
+      "details": [
+        "W: cannot evaluate at T=-80.0 C, alpha_c=0.0001: 'h_m' is not a number or an expression in the params",
+        "xi_g: cannot evaluate at T=-80.0 C, alpha_c=0.0001: 'h_m' is not a number or an expression in the params",
+        "ell_s: cannot evaluate at T=-80.0 C, alpha_c=0.0001: 'Max(h_m, xi_g, c_AA*h_m)' is not a number or an expression in the params",
+        "largest demonstration mesh at the expected conditions: 0 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": false,
+      "details": [
+        "functions.qm_x: depends on a resolution length but is not named in any input derivation",
+        "functions.qm_y: depends on a resolution length but is not named in any input derivation",
+        "functions.qm_z: depends on a resolution length but is not named in any input derivation"
+      ]
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip",
+      "pass": false,
+      "details": "worst relative error 1.00e+00 over 20 random states"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "8 of 8 steps; [{'step': 'S1', 'function': 'check_names', 'rerun_ok': True, 'rerun_printed': 'NAMES: jsonschema not installed; manual structural check errors: [] ; expressions 96 ; undeclared [] ; function order violations [] ; non-integer bare numbers [] ; reserved [] ; duplicates [] ; bare e []\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_values', 'rerun_ok': True, 'rerun_printed': '-09 beta_sub(a=1e-3)=7.641 lam_c=32.08 tau_S041=1.201e+03 ; max |lam_c U| in test ranges = 0.195 (< s_cap 0.5) ; limiter arg at test lo = -0.999 (< 0: inactive)\\nVALUES T0=0 C: P_vs=6.1140e+02 Pa rho_vs=4.8498e-03 D_v=2.1780e-05 d_0=9.4084e-10 beta_sub(a=1e-3)=7.060 lam_c=37.58 tau_S041=3.201e+01 ; max |lam_c U| in test ranges = 0.218 (< s_cap 0.5) ; limiter arg at test lo = -0.999 (< 0: inactive)\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_equations', 'rerun_ok': True, 'rerun_printed': \"EQUATIONS: (F0 - d_x F1) - S078 residual, 1D: {'psi_s': 0, 'phi': 0, 'rho_v': 0, 'T': 0}\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_storage', 'rerun_ok': True, 'rerun_printed': 'STORAGE psi<1/2: dm_dt - d_t m_t = 0 ; dC_dt - d_t C_t = 0 ; de_dt - d_t e_t = 0 ; (de - L dm)"
+    }
+  ],
+  "exit": 1
+}

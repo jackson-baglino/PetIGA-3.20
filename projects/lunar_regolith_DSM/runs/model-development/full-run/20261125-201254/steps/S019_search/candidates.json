@@ -1,0 +1,1261 @@
+{
+ "made": "2026-11-25T21:41:53",
+ "tool": "lit_search.py",
+ "queries": [
+  "vapor pressure of ice and supercooled water",
+  "diffusivity of water vapor in air temperature pressure",
+  "condensation coefficient deposition coefficient ice",
+  "thermal conductivity heat capacity basalt regolith",
+  "Gibbs-Thomson curvature sublimation ice coarsening"
+ ],
+ "max": 25,
+ "zotero_only": true,
+ "ranking": "reciprocal-rank fusion, k=60",
+ "counts": {
+  "queries": 5,
+  "per_query": [
+   {
+    "query": "vapor pressure of ice and supercooled water",
+    "arxiv": 0,
+    "zotero": 25
+   },
+   {
+    "query": "diffusivity of water vapor in air temperature pressure",
+    "arxiv": 0,
+    "zotero": 25
+   },
+   {
+    "query": "condensation coefficient deposition coefficient ice",
+    "arxiv": 0,
+    "zotero": 25
+   },
+   {
+    "query": "thermal conductivity heat capacity basalt regolith",
+    "arxiv": 0,
+    "zotero": 25
+   },
+   {
+    "query": "Gibbs-Thomson curvature sublimation ice coarsening",
+    "arxiv": 0,
+    "zotero": 25
+   }
+  ],
+  "records": 201,
+  "unique": 75,
+  "kept": 25,
+  "in_zotero": 25,
+  "arxiv_only": 0,
+  "zotero_only": 25,
+  "both": 0,
+  "has_pdf": 22,
+  "in_library": 10
+ },
+ "candidates": [
+  {
+   "id": "c01",
+   "title": "Ceres' Salty Ices: Sublimation-Driven Evolution From Water Ice Exposures to Na-Carbonate Deposits",
+   "authors": [
+    "Kachmar, V. V.",
+    "Ehlmann, B. L."
+   ],
+   "year": 2026,
+   "doi": "10.1029/2025je009421",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Geophysical Research: Planets",
+   "abstract": "The dwarf planet Ceres hosts nine geologically recent water ice exposures revealed by NASA's Dawn mission. We investigated the 0.04–11 km2 sites using visible imagery and infrared (1.0–4.3 μm) reflectance spectroscopy. Ice occurrence was mapped, and its abundance, grain size, and mixing mode with local regolith were constrained with Hapke-based spectral modeling and diagnostic metrics (1.35–1.84 μm slope, 2-μm band depth and area). At spatially resolved deposits (Oxo, Juling, and Kahukura craters), ice properties show illumination/surface temperature dependence. Shadowed surfaces have more ice that is typically coarser-grained compared to sunlit surfaces. Modeled ice contents at the optical surface are commonly within 10–50 vol% for assumed regolith grain sizes of 10–100 μm. We observe changes in ice prevalence at multiple sites over the months to years timescales of Dawn imagery. Ice-salt spatial distribution supports differential sublimation of initially salty ice as the source of Ceres' bright deposits: in the same craters, pole-facing crater walls are steeper and ice-bearing, while warmer, equator-facing walls are shallow and only Na-carbonate is detected. Salt may remain spectrally undetected in ice of various grain sizes even at high salt fractions (≳30–50 vol%). We propose an evolutionary model where surface ice is replenished by mass wasting until depleted or insulated by lag, leaving ice-free bright walls with Na-carbonate salt.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "SGXIJWAI"
+    ],
+    "pdf_attachment_keys": [
+     "Z44TAR5I"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.058077,
+   "hits": [
+    {
+     "query": "Gibbs-Thomson curvature sublimation ice coarsening",
+     "source": "zotero",
+     "rank": 2
+    },
+    {
+     "query": "condensation coefficient deposition coefficient ice",
+     "source": "zotero",
+     "rank": 11
+    },
+    {
+     "query": "diffusivity of water vapor in air temperature pressure",
+     "source": "zotero",
+     "rank": 16
+    },
+    {
+     "query": "vapor pressure of ice and supercooled water",
+     "source": "zotero",
+     "rank": 8
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "title": "Polynomial Fits to Saturation Vapor Pressure",
+   "authors": [
+    "Flatau, Piotr J.",
+    "Walko, Robert L.",
+    "Cotton, William R."
+   ],
+   "year": 1992,
+   "doi": "10.1175/1520-0450(1992)031<1507:pftsvp>2.0.co;2",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Applied Meteorology (1988-2005)",
+   "abstract": "The authors describe eighth- and sixth-order polynomial fits to Wexler's Hyland–Wexler's and saturationvapor-pressure expressions. Fits are provided in both least-squares and relative-error norms. Error analysis is presented. The authors show that their method is faster in comparison with the reference expressions when implemented on a CRAY-YMP.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "JGWUG4BS",
+     "UIHXM9WZ"
+    ],
+    "pdf_attachment_keys": [
+     "J9SQMUZF",
+     "58FG9M4E"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "flatau_1992_de47",
+   "score": 0.057219,
+   "hits": [
+    {
+     "query": "diffusivity of water vapor in air temperature pressure",
+     "source": "zotero",
+     "rank": 7
+    },
+    {
+     "query": "diffusivity of water vapor in air temperature pressure",
+     "source": "zotero",
+     "rank": 8
+    },
+    {
+     "query": "vapor pressure of ice and supercooled water",
+     "source": "zotero",
+     "rank": 12
+    },
+    {
+     "query": "vapor pressure of ice and supercooled water",
+     "source": "zotero",
+     "rank": 13
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "title": "Effective Density Derived from Laboratory Measurements of the Vapor Growth Rates of Small Ice Crystals at −65° to −40°C",
+   "authors": [
+    "Pokrifka, Gwenore F.",
+    "Moyle, Alfred M.",
+    "Harrington, Jerry Y."
+   ],
+   "year": 2023,
+   "doi": "10.1175/jas-d-22-0077.1",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of the Atmospheric Sciences",
+   "abstract": "Abstract\n            \n              An electrodynamic levitation thermal-gradient diffusion chamber was used to grow 268 individual, small ice particles (initial radii of 8–26\n              μ\n              m) from the vapor, at temperatures ranging from −65° to −40°C, and supersaturations up to liquid saturation. Growth limited by attachment kinetics was frequently measured at low supersaturation, as shown in prior work. At high supersaturation, enhanced growth was measured, likely due to the development of branches and hollowed facets. The effects of branching and hollowing on particle growth are often treated with an effective density\n              ρ\n              eff\n              . We fit the measured time series with two different models to estimate size-dependent\n              ρ\n              eff\n              values: the first model decreases\n              ρ\n              eff\n              to an asymptotic deposition density\n              ρ\n              dep\n              , and the second models\n              ρ\n              eff\n              by a power law with exponent\n              P\n              . Both methods produce similar results, though the fits with\n              ρ\n              dep\n              typically have lower relative errors. The fit results do not correspond well with models of isometric or planar single-crystalline growth. While single-crystalline columnar crystals correspond to some of the highest growth rates, a newly constructed geometric model of budding rosette crystals produces the best match with the growth data. The relative frequency of occurrence of\n              ρ\n              dep\n              and\n              P\n              values show a clear dependence on ice supersaturation normalized to liquid saturation. We use these relative frequencies of\n              ρ\n              dep\n              and\n              P\n              to derive two supersaturation-dependent mass–size relationships suitable for cloud modeling applications.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "KSBJMMFA"
+    ],
+    "pdf_attachment_keys": []
+   },
+   "has_pdf": false,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.055949,
+   "hits": [
+    {
+     "query": "Gibbs-Thomson curvature sublimation ice coarsening",
+     "source": "zotero",
+     "rank": 15
+    },
+    {
+     "query": "condensation coefficient deposition coefficient ice",
+     "source": "zotero",
+     "rank": 3
+    },
+    {
+     "query": "diffusivity of water vapor in air temperature pressure",
+     "source": "zotero",
+     "rank": 19
+    },
+    {
+     "query": "vapor pressure of ice and supercooled water",
+     "source": "zotero",
+     "rank": 11
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "title": "Ice? Salt? Pressure? Sediment deformation structures as evidence of late-stage shallow groundwater in Gale crater, Mars",
+   "authors": [
+    "Banham, Steven G.",
+    "Roberts, Amelie L.",
+    "Gupta, Sanjeev",
+    "Davis, Joel M.",
+    "Thompson, Lucy M.",
+    "Rubin, David M.",
+    "Paar, Gerhard",
+    "Siebach, Kirsten L.",
+    "Dietrich, William E.",
+    "Fraeman, Abigail A.",
+    "Vasavada, Ashwin R."
+   ],
+   "year": 2024,
+   "doi": "10.1130/g51849.1",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Geology",
+   "abstract": "Abstract\n            Persistence of near-surface water during the late evolution of Gale crater, Mars, would have been fundamental for maintaining a habitable environment. Sedimentation in aqueous conditions is evident during the early stages of crater infilling, where accumulation of lower Mount Sharp group strata is characterized by fluviolacustrine sedimentary rocks. The basal unit of the Siccar Point group—the Stimson formation—which unconformably overlies the Mount Sharp group and represents conditions postdating the exhumation of Aeolis Mons, is characterized by accumulation of aeolian strata under arid conditions. Water was largely absent near the surface during its deposition. At the Feòrachas outcrop, discovery of soft sediment deformation structures in aeolian Stimson strata challenges the notion that Gale crater was devoid of water during its later depositional phase. We identified deformed wind-rippled and vertically laminated sandstones, hosted within erosion-resistant ridges forming boxwork patterns. Broadly, these structures are diagnostic of water (as liquid or as ice) in the shallow subsurface. Comparison with Earth analogues suggests formation by subsurface fluid escape, freeze-thaw processes, or evaporite deformation. Regardless of the mechanism, these structures signify the presence of water at or near the surface much later than previously documented and may extend the habitability window in Gale crater.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "FVIGDGXD"
+    ],
+    "pdf_attachment_keys": [
+     "KHL6HPXI"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.054963,
+   "hits": [
+    {
+     "query": "Gibbs-Thomson curvature sublimation ice coarsening",
+     "source": "zotero",
+     "rank": 24
+    },
+    {
+     "query": "condensation coefficient deposition coefficient ice",
+     "source": "zotero",
+     "rank": 4
+    },
+    {
+     "query": "diffusivity of water vapor in air temperature pressure",
+     "source": "zotero",
+     "rank": 23
+    },
+    {
+     "query": "vapor pressure of ice and supercooled water",
+     "source": "zotero",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "title": "Effect of Water Ice Content on Excavatability of Lunar Regolith",
+   "authors": [
+    "Gertsch, Leslie"
+   ],
+   "year": 2006,
+   "doi": "10.1063/1.2169290",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": null,
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "4XZGRYU7"
+    ],
+    "pdf_attachment_keys": [
+     "R2B5QFEJ"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.052525,
+   "hits": [
+    {
+     "query": "Gibbs-Thomson curvature sublimation ice coarsening",
+     "source": "zotero",
+     "rank": 14
+    },
+    {
+     "query": "condensation coefficient deposition coefficient ice",
+     "source": "zotero",
+     "rank": 18
+    },
+    {
+     "query": "thermal conductivity heat capacity basalt regolith",
+     "source": "zotero",
+     "rank": 24
+    },
+    {
+     "query": "vapor pressure of ice and supercooled water",
+     "source": "zotero",
+     "rank": 10
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "title": "Impact of water vapor diffusion and latent heat on the effective thermal conductivity of snow",
+   "authors": [
+    "Fourteau, Kévin",
+    "Domine, Florent",
+    "Hagenmuller, Pascal"
+   ],
+   "year": 2021,
+   "doi": "10.5194/tc-15-2739-2021",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "The Cryosphere",
+   "abstract": "Heat transport in snowpacks is understood to occur through the two processes of heat conduction and latent heat transport carried by water vapor, which are generally treated as decoupled from one another. This paper investigates the coupling between both these processes in snow, with an emphasis on the impacts of the kinetics of the sublimation and deposition of water vapor onto ice. In the case when kinetics is fast, latent heat exchanges at ice surfaces modify their temperature and therefore the thermal gradient within ice crystals and the heat conduction through the entire microstructure. Furthermore, in this case, the effective thermal conductivity of snow can be expressed by a purely conductive term complemented by a term directly proportional to the effective diffusion coefficient of water vapor in snow, which illustrates the inextricable coupling between heat conduction and water vapor transport. Numerical simulations on measured three-dimensional snow microstructures reveal that the effective thermal conductivity of snow can be significantly larger, by up to about 50 % for low-density snow, than if water vapor transport is neglected. A comparison of our numerical simulations with literature data suggests that the fast kinetics hypothesis could be a reasonable assumption for modeling heat and mass transport in snow. Lastly, we demonstrate that under the fast kinetics hypothesis the effective diffusion coefficient of water vapor is related to the effective thermal conductivity by a simple linear relationship. Under such a condition, the effective diffusion coefficient of water vapor is expected to lie in the narrow 100 % to about 80 % range of the value of the diffusion coefficient of water vapor in air for most seasonal snows. This may greatly facilitate the parameterization of water vapor diffusion of snow in models.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "JEBPDHND"
+    ],
+    "pdf_attachment_keys": [
+     "87YGTAYT"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "fourteau_2021_fe26",
+   "score": 0.047674,
+   "hits": [
+    {
+     "query": "diffusivity of water vapor in air temperature pressure",
+     "source": "zotero",
+     "rank": 2
+    },
+    {
+     "query": "thermal conductivity heat capacity basalt regolith",
+     "source": "zotero",
+     "rank": 1
+    },
+    {
+     "query": "vapor pressure of ice and supercooled water",
+     "source": "zotero",
+     "rank": 6
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "title": "The Impact of Diffusive Water Vapor Transport on Snow Profiles in Deep and Shallow Snow Covers and on Sea Ice",
+   "authors": [
+    "Jafari, Mahdi",
+    "Gouttevin, Isabelle",
+    "Couttet, Margaux",
+    "Wever, Nander",
+    "Michel, Adrien",
+    "Sharma, Varun",
+    "Rossmann, Leonard",
+    "Maass, Nina",
+    "Nicolaus, Marcel",
+    "Lehning, Michael"
+   ],
+   "year": 2020,
+   "doi": "10.3389/feart.2020.00249",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Frontiers in Earth Science",
+   "abstract": "Water vapor transport has been highlighted as a critical process in Arctic snowpacks, shaping the snow cover structure in terms of density, thermal conductivity, and temperature profile among others. Here, we present an attempt to describe the thermally-induced vertical diffusion of water vapor in the snow cover and its effects of the snowpack structure using the SNOWPACK model. Convection, that may also constitute a significant part of vapor transport, is not addressed. Assuming saturated conditions at the upper boundary of the snowpack and as initial condition, the vapor flux between snow layers is expressed by a 1-dimensional transient diffusion equation, which is solved with a finite difference routine. The implications on the snowpack of this vertical diffusive flux, are analyzed using metrics such as the cumulative density change due to diffusive vapor transport, the degree of over- or undersaturation, the instantaneous snow density change rate, and the percentage of snow density change. We present results for four different regions sampling the space of natural snow cover variability: Alpine, Subarctic, Arctic, and Antarctic sea ice. The largest impact of diffusive water vapor transport is observed in snow on sea ice in Weddell Sea and the shallow Arctic snowpack. The simulations show significant density reductions upon inclusion of diffusive water vapor transport: cumulative density changes from diffusive vapor transport can reach -62 and -66 kg m$^{-3}$ for the bottom layer in the shallow Arctic snowpack and snow on sea ice respectively. For comparison, in deeper snow covers, they rarely exceed -40 kg m$^{-3}$. This leads to changes in density for shallow snowpacks at the soil-snow interface in the range of -5\\% to -21\\%. Mirroring the density decease at depth is a thicker deposition layer above it with increase in density around 7.5\\%. Similarly, for the sea ice, the density decreased at the sea ice-snow interface by -20\\%. We acknowledge that vapor transport by diffusion may in some snow covers - such as in thin tundra snow - be small compared to convective transport, which will have to be addressed in future work.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "RVMXPJAG"
+    ],
+    "pdf_attachment_keys": [
+     "FUG7IPBI"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "jafari_2020_51fe",
+   "score": 0.04646,
+   "hits": [
+    {
+     "query": "condensation coefficient deposition coefficient ice",
+     "source": "zotero",
+     "rank": 8
+    },
+    {
+     "query": "diffusivity of water vapor in air temperature pressure",
+     "source": "zotero",
+     "rank": 4
+    },
+    {
+     "query": "vapor pressure of ice and supercooled water",
+     "source": "zotero",
+     "rank": 2
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "title": "Ceres' Salty Ices: Sublimation‐Driven Evolution From Water Ice Exposures to Na‐Carbonate Deposits - Kachmar - 2026 - Journal of Geophysical Research: Planets - Wiley Online Library",
+   "authors": [],
+   "year": null,
+   "doi": null,
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": null,
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "NYVFKD5D"
+    ],
+    "pdf_attachment_keys": []
+   },
+   "has_pdf": false,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.044255,
+   "hits": [
+    {
+     "query": "Gibbs-Thomson curvature sublimation ice coarsening",
+     "source": "zotero",
+     "rank": 3
+    },
+    {
+     "query": "condensation coefficient deposition coefficient ice",
+     "source": "zotero",
+     "rank": 12
+    },
+    {
+     "query": "vapor pressure of ice and supercooled water",
+     "source": "zotero",
+     "rank": 9
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "title": "Crushing strength of porous ice-mineral bodies-relevance for comets",
+   "authors": [
+    "Thomas, H.",
+    "Ratke, L.",
+    "Kochan, H."
+   ],
+   "year": 1994,
+   "doi": "10.1016/0273-1177(94)90271-2",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Advances in Space Research",
+   "abstract": "In laboratory investigations with fluffy, highly porous ice and ice-dust bodies a new mechanism could be identified which strengthens the porous bodies. The process takes place under isothermal conditions and leads to the formation of ice bridges between the ice (dust) particles. It is driven solely by the dependence of the partial pressure of water vapour on the curvature of the particles. This mechanism is generally called “sintering”. A theory for the crushing strength of a porous ice and ice-dust agglomerate is developed which describes the experimental results on isothermal changes is strength due to sintering quantitatively well. The relevance for the evolution of comets is discussed.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "CJDBUS5E"
+    ],
+    "pdf_attachment_keys": [
+     "XSA2C58T"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.040741,
+   "hits": [
+    {
+     "query": "Gibbs-Thomson curvature sublimation ice coarsening",
+     "source": "zotero",
+     "rank": 7
+    },
+    {
+     "query": "condensation coefficient deposition coefficient ice",
+     "source": "zotero",
+     "rank": 16
+    },
+    {
+     "query": "vapor pressure of ice and supercooled water",
+     "source": "zotero",
+     "rank": 19
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "title": "Enceladus: An Active Ice World in the Saturn System",
+   "authors": [
+    "Spencer, John R.",
+    "Nimmo, Francis"
+   ],
+   "year": 2013,
+   "doi": "10.1146/annurev-earth-050212-124025",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Annual Review of Earth and Planetary Sciences",
+   "abstract": "Enceladus, one of the mid-sized icy moons of Saturn, has an importance to planetary science far greater than its modest 504-km diameter would suggest. Intensive exploration of Enceladus by the Cassini Saturn orbiter has revealed that it is the only known icy world in the solar system with ongoing deep-seated geological activity. Active tectonic fractures at Enceladus's south pole, dubbed “tiger stripes,” warmed by internal tidally generated heat, spew supersonic jets of water vapor, other gases, and ice particles into circum-Saturnian space. A subsurface saltwater sea probably exists under the south pole, between the ice shell and the silicate core. Because of evidence that liquid water is probably present at the jet sources, Enceladus is also of great astrobiological interest as a potential habitat for life.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "CCVKJJJY"
+    ],
+    "pdf_attachment_keys": [
+     "6KVWR922"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.038316,
+   "hits": [
+    {
+     "query": "Gibbs-Thomson curvature sublimation ice coarsening",
+     "source": "zotero",
+     "rank": 16
+    },
+    {
+     "query": "condensation coefficient deposition coefficient ice",
+     "source": "zotero",
+     "rank": 19
+    },
+    {
+     "query": "vapor pressure of ice and supercooled water",
+     "source": "zotero",
+     "rank": 20
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "title": "Ground ice at the Phoenix Landing Site: Stability state and origin",
+   "authors": [
+    "Mellon, Michael T.",
+    "Arvidson, Raymond E.",
+    "Sizemore, Hanna G.",
+    "Searls, Mindi L.",
+    "Blaney, Diana L.",
+    "Cull, Selby",
+    "Hecht, Michael H.",
+    "Heet, Tabatha L.",
+    "Keller, H. Uwe",
+    "Lemmon, Mark T.",
+    "Markiewicz, Wojciech J.",
+    "Ming, Douglas W.",
+    "Morris, Richard V.",
+    "Pike, W. Thomas",
+    "Zent, Aaron P."
+   ],
+   "year": 2009,
+   "doi": "10.1029/2009je003417",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Geophysical Research: Planets",
+   "abstract": "A primary objective of the Phoenix mission was to examine the characteristics of high latitude ground ice on Mars. We report observations of ground ice, its depth distribution and stability characteristics, and examine its origins and history. High latitude ground ice was explored through a dozen trench complexes and landing thruster pits, over a range of polygon morphological provinces. Shallow ground ice was found to be abundant under a layer of relatively loose ice-free soil with a mean depth of 4.6 cm, which varied by more than 10x from trench to trench. These variations can be attributed mainly to slope effects and thermal inertia variations in the overburden soil affecting ground temperatures. The presence of ice at this depth is consistent with vapor-diffusive equilibrium with respect to a mean atmospheric water content of 3.4 × 1019 m−3, consistent with the present-day climate. Significant ice heterogeneity was observed, with two major forms: ice-cemented soil and relatively pure light toned ice. Ice-cemented soils, which comprised about 90% of the icy material exposed by trenching, are best explained as vapor deposited pore ice in a matrix supported porous soil. Light toned ice deposits represent a minority of the subsurface and are thought to consist of relatively thin near surface deposits. The origin of these relatively pure ice deposits appears most consistent with the formation of excess ice by soil ice segregation, such as would occur by thin film migration and the formation of ice lenses, needle ice, or similar ice structures.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "EDLJW8QP"
+    ],
+    "pdf_attachment_keys": [
+     "JHZ8MKGJ"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.037041,
+   "hits": [
+    {
+     "query": "Gibbs-Thomson curvature sublimation ice coarsening",
+     "source": "zotero",
+     "rank": 20
+    },
+    {
+     "query": "condensation coefficient deposition coefficient ice",
+     "source": "zotero",
+     "rank": 22
+    },
+    {
+     "query": "vapor pressure of ice and supercooled water",
+     "source": "zotero",
+     "rank": 21
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "title": "Ice Sintering by Sublimation and Condensation",
+   "authors": [
+    "Demmenie, Menno",
+    "Woutersen, Sander",
+    "Bonn, Daniel"
+   ],
+   "year": 2025,
+   "doi": "10.1021/acs.jpclett.5c00050",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "The Journal of Physical Chemistry Letters",
+   "abstract": "The sintering behavior of ice has been the subject of controversy for more than 160 years. Various factors have led to confusion about the mechanisms behind mass transport during sintering; erroneously derived growth rate exponents, experimental challenges in achieving equilibrium conditions, and incorrect comparisons between ice sintering and snow densification have all played a role. Here we demonstrate that sintering of ice under equilibrium conditions proceeds primarily through sublimation and condensation. Mass transfer occurs through the vapor phase, driven by increased volatility at the formed neck due to its high curvature. Our findings on the sintering of ice spheres are consistent with the healing of micrometer-sized scratches in ice under similar conditions.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "92HHU2AV"
+    ],
+    "pdf_attachment_keys": [
+     "DLAMPE2J"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "demmenie_2025_ea90",
+   "score": 0.032522,
+   "hits": [
+    {
+     "query": "Gibbs-Thomson curvature sublimation ice coarsening",
+     "source": "zotero",
+     "rank": 1
+    },
+    {
+     "query": "condensation coefficient deposition coefficient ice",
+     "source": "zotero",
+     "rank": 2
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "title": "Toward a Comprehensive Model of Snow Crystal Growth: 3. The Correspondence Between Ice Growth from Water Vapor and Ice Growth from Liquid Water",
+   "authors": [
+    "Libbrecht, Kenneth G."
+   ],
+   "year": 2014,
+   "doi": "10.48550/arxiv.1407.0740",
+   "arxiv_id": "1407.0740",
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": null,
+   "abstract": "We examine ice crystal growth from water vapor at temperatures near the melting point, when surface premelting creates a quasiliquid layer at the solid/vapor interface. Recent ice growth measurements as a function of vapor supersaturation have demonstrated a substantial nucleation barrier on the basal surface at these temperatures, from which a molecular step energy can be extracted using classical nucleation theory. Additional ice growth measurements from liquid water as a function of supercooling exhibit a similar nucleation barrier on the basal surface, yielding about the same molecular step energy. These data suggest that ice growth from water vapor and from liquid water are both well described by essentially the same underlying nucleation phenomenon over a substantial temperature range. A physical picture is emerging in which molecular step energies at the solid/liquid, solid/quasiliquid, and solid/vapor interfaces create nucleation barriers that dominate the growth behavior of ice over a broad range of conditions. Since the step energy is an equilibrium quantity, just as surface melting is an equilibrium phenomenon, there exists a considerable opportunity to use many-body simulations of the ice surface structure and energetics at equilibrium to better understand many dynamical aspects of ice crystal growth.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "IY3GVFU2"
+    ],
+    "pdf_attachment_keys": [
+     "YXYX67I7"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": true,
+   "in_library": "libbrecht_2014_e4b4",
+   "score": 0.031258,
+   "hits": [
+    {
+     "query": "diffusivity of water vapor in air temperature pressure",
+     "source": "zotero",
+     "rank": 5
+    },
+    {
+     "query": "vapor pressure of ice and supercooled water",
+     "source": "zotero",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "title": "Review of the vapour pressures of ice and supercooled water for atmospheric applications",
+   "authors": [
+    "Murphy, D. M.",
+    "Koop, T."
+   ],
+   "year": 2005,
+   "doi": "10.1256/qj.04.94",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Quarterly Journal of the Royal Meteorological Society",
+   "abstract": "The vapour pressures of ice and supercooled water are reviewed with an emphasis on atmospheric applications. Parametrizations are given for the vapour pressure, molar heat capacity, and latent heat of vaporization of both ice and liquid water. For ice, the experimental vapour pressure data are in agreement with a derivation from the Clapeyron equation. Below 200 K cubic ice may affect the vapour pressure of ice both in the atmosphere and in the laboratory. All of the commonly used parametrizations for the vapour pressure of supercooled water are extrapolations that were not originally intended for use below the freezing point. In addition, the World Meteorological Organization definition of the vapour pressure of supercooled water contains an easily overlooked typographical error. Recent data on the molar heat capacity of supercooled water are used to derive its vapour pressure. Nevertheless, the uncertainty is such that measurements of the deliquescence and freezing behaviour of aerosol particles are beginning to be limited by uncertainties in the thermodynamics of supercooled water. Copyright © 2005 Royal Meteorological Society",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "LGU22URZ"
+    ],
+    "pdf_attachment_keys": [
+     "6F9GKFNN"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.030886,
+   "hits": [
+    {
+     "query": "diffusivity of water vapor in air temperature pressure",
+     "source": "zotero",
+     "rank": 9
+    },
+    {
+     "query": "vapor pressure of ice and supercooled water",
+     "source": "zotero",
+     "rank": 1
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "title": "Macroscopic water vapor diffusion is not enhanced in snow",
+   "authors": [
+    "Fourteau, Kévin",
+    "Domine, Florent",
+    "Hagenmuller, Pascal"
+   ],
+   "year": 2021,
+   "doi": "10.5194/tc-15-389-2021",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "The Cryosphere",
+   "abstract": "Water vapor transport in dry snowpacks plays a significant role for snow metamorphism and the mass and energy balance of snowpacks. The molecular diffusion of water vapor in the interstitial pores is usually considered to be the main or only transport mechanism, and current detailed snow physics models therefore rely on the knowledge of the effective diffusion coefficient of water vapor in snow. Numerous previous studies have concluded that water vapor diffusion in snow is enhanced relative to that in air. Various field observations also indicate that for vapor transport in snow to be explained by diffusion alone, the effective diffusion coefficient should be larger than that in air. Here we show using theory and numerical simulations of idealized and measured snow microstructures that, although sublimation and deposition of water vapor onto snow crystal surfaces do enhance microscopic diffusion in the pore space, this effect is more than countered by the restriction of diffusion space due to ice. The interaction of water vapor with the ice results in water vapor diffusing more than inert molecules in snow but still less than in free air, regardless of the value of the sticking coefficient of water molecules on ice. Our results imply that processes other than diffusion play a predominant role in water vapor transport in dry snowpacks.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "ZAG28AA6"
+    ],
+    "pdf_attachment_keys": [
+     "M8QJKW8P"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "fourteau_2021_70f7",
+   "score": 0.030798,
+   "hits": [
+    {
+     "query": "diffusivity of water vapor in air temperature pressure",
+     "source": "zotero",
+     "rank": 3
+    },
+    {
+     "query": "vapor pressure of ice and supercooled water",
+     "source": "zotero",
+     "rank": 7
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "title": "Vapor pressure formulation for ice",
+   "authors": [
+    "Wexler, Arnold"
+   ],
+   "year": 1977,
+   "doi": "10.6028/jres.081a.003",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Research of the National Bureau of Standards Section A: Physics and Chemistry",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "GC3H3AFB"
+    ],
+    "pdf_attachment_keys": [
+     "7TC674W9"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.029911,
+   "hits": [
+    {
+     "query": "diffusivity of water vapor in air temperature pressure",
+     "source": "zotero",
+     "rank": 10
+    },
+    {
+     "query": "vapor pressure of ice and supercooled water",
+     "source": "zotero",
+     "rank": 4
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "title": "Structural evolution during ice‐sphere sintering",
+   "authors": [
+    "Chen, Si",
+    "Baker, Ian"
+   ],
+   "year": 2010,
+   "doi": "10.1002/hyp.7787",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Hydrological Processes",
+   "abstract": "Abstract\n            Two‐dimensional ice‐sphere arrays were produced in a cold room and studied as a geometrically simplified model of dry snow aggregates. The structural evolution of the ice‐sphere arrays under either a quasi‐isothermal condition or a temperature gradient was examined temporally. Two observational techniques were combined for the structural characterization. Optical microscopy was used to perform periodic observations, whereas scanning electron microscopy was used to both acquire high‐resolution images and confirm the hexagonal crystal structure. Different thermal conditions led to the development of different morphologies of necks between two ice spheres by affecting the water vapour transfer in the pore spaces and the sublimation–condensation of water molecules. The microstructure of necks could also play a significant role in the structure development at later times by inducing or enhancing the local temperature gradient. This feature was discussed on the basis of steady‐state heat transfer modelling of a two‐sphere structure. Copyright © 2010 John Wiley & Sons, Ltd.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "IEYU6Y7B"
+    ],
+    "pdf_attachment_keys": [
+     "HB495CXI"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "chen_2010_1e03",
+   "score": 0.029631,
+   "hits": [
+    {
+     "query": "Gibbs-Thomson curvature sublimation ice coarsening",
+     "source": "zotero",
+     "rank": 8
+    },
+    {
+     "query": "condensation coefficient deposition coefficient ice",
+     "source": "zotero",
+     "rank": 7
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "title": "A cold laboratory hyperspectral imaging system to map grain size and ice layer distributions in firn cores",
+   "authors": [
+    "McDowell, Ian E.",
+    "Keegan, Kaitlin M.",
+    "Skiles, S. McKenzie",
+    "Donahue, Christopher P.",
+    "Osterberg, Erich C.",
+    "Hawley, Robert L.",
+    "Marshall, Hans-Peter"
+   ],
+   "year": 2024,
+   "doi": "10.5194/tc-18-1925-2024",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "The Cryosphere",
+   "abstract": "Abstract. The Greenland and Antarctic ice sheets are covered in a layer of porous firn. Knowledge of firn structure improves our understanding of ice sheet mass balance, supra- and englacial hydrology, and ice core paleoclimate records. While macroscale firn properties, such as firn density, are relatively easy to measure in the field or lab, more intensive measurements of microstructural properties are necessary to reduce uncertainty in remote sensing observations of mass balance, model meltwater infiltration, and constrain ice age – gas age differences in ice cores. Additionally, as the duration and extent of surface melting increases, refreezing meltwater will greatly alter firn structure. Field observations of firn grain size and ice layer stratigraphy are required to test and validate physical models that simulate the ice-sheet-wide evolution of the firn layer. However, visually measuring grain size and ice layer distributions is tedious, is time-consuming, and can be subjective depending on the method. Here we demonstrate a method to systematically map firn core grain size and ice layer stratigraphy using a near-infrared hyperspectral imager (NIR-HSI; 900–1700 nm). We scanned 14 firn cores spanning ∼ 1000 km across western Greenland’s percolation zone with the NIR-HSI mounted on a linear translation stage in a cold laboratory. We leverage the relationship between effective grain size, a measure of NIR light absorption by firn grains, and NIR reflectance to produce high-resolution (0.4 mm) maps of effective grain size and ice layer stratigraphy. We show the NIR-HSI reproduces visually identified ice layer stratigraphy and infiltration ice content across all cores. Effective grain sizes change synchronously with traditionally measured grain radii with depth, although effective grains in each core are 1.5× larger on average, which is largely related to the differences in measurement techniques. To demonstrate the utility of the firn stratigraphic maps produced by the NIR-HSI, we track the 2012 melt event across the transect and assess its impact on deep firn structure by quantifying changes to infiltration ice content and grain size. These results indicate that NIR-HSI firn core analysis is a robust technique that can document deep and long-lasting changes to the firn column from meltwater percolation while quickly and accurately providing detailed firn stratigraphy datasets necessary for firn research applications.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "9PSHA8SG"
+    ],
+    "pdf_attachment_keys": []
+   },
+   "has_pdf": false,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.028778,
+   "hits": [
+    {
+     "query": "Gibbs-Thomson curvature sublimation ice coarsening",
+     "source": "zotero",
+     "rank": 9
+    },
+    {
+     "query": "condensation coefficient deposition coefficient ice",
+     "source": "zotero",
+     "rank": 10
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "title": "Development and Evolution of Icy Layer Outcrops on Mars' North Polar Ice Cap: A Sublimation‐Based Framework",
+   "authors": [
+    "Bramson, Ali M.",
+    "Pascuzzo, Alyssa C.",
+    "Becerra, Patricio",
+    "Mustard, Jack F."
+   ],
+   "year": 2025,
+   "doi": "10.1029/2024je008360",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Geophysical Research: Planets",
+   "abstract": "Abstract\n            \n              Troughs carved into Mars' polar ice cap expose layers of different brightness and topography. These layers can be divided into two strata types: darker, higher dust content marker beds and brighter, lower dust content interbeds. In a companion paper (Pascuzzo et al., 2025,\n              https://doi.org/10.1029/2024JE008377\n              ), we measure the topographic protrusion of the marker beds and interbeds. Here, we investigate processes and factors that contribute to the evolution of these layers to gain insight into the sublimation rates and timescales for active trough wall retreat, specifically the development of observed layer topography. We perform thermal modeling and ice sublimation calculations to explain the topography and its lateral variations. We use our results to develop a novel sublimation‐based framework for the development of marker bed protrusion. Our results suggest that marker beds can develop the observed meter‐scale protrusions in thousands of years via cyclical bursts of differential sublimation modulated by lag production and removal. We find that marker bed topography can easily be formed within a single period of high insolation driven by Mars' axial precession. If the present‐day topographic signatures of exposed trough strata are driven strictly by the differential sublimation and lag processes proposed here, our results suggest that ice retreat may have occurred ∼60–125 kya, with the topographic relief forming in 1–20 kyr. These results also lead us to suggest that thick insulative allochthonous dust veneers (such as that observed in Pascuzzo et al. (2025,\n              https://doi.org/10.1029/2024JE008377\n              )) may play an important role in forcing hiatuses in trough wall retreat during high insolation periods.\n            \n          , \n            Plain Language Summary\n            Mars' north pole contains a large, kilometers‐thick ice cap. Troughs carved into this ice expose layers of different brightness, which have been termed marker beds (the darker, dustier ice layers) and interbeds (the brighter, dust‐poor ice layers). Additionally, the layers are found to stick out of the walls or be recessed into the walls of the troughs compared to their adjacent layers. Specifically, the darker marker beds protrude out of the wall by a few meters compared to the interbeds. In a companion paper, we measure the variations in this protrusion along a trough wall. In this paper, we model the ice loss experienced by the wall due to sunlight that warms the slope. Our findings emphasize the importance of dust coverings for preventing ice loss from the trough walls. We propose a new framework for generating the protrusion of layers based purely on sunlight and wind‐induced ice loss, which is affected by the presence of the dust covering and the rate of removal of the dust. We find that the observed meters‐scale protrusion can be generated in thousands of years during periods of increased sunlight at the poles in the last tens‐to‐hundreds of thousands of years ago.\n          , \n            Key Points\n            \n              \n                \n                  We model ice sublimation from strata exposed in troughs within Mars' north polar ice cap\n                \n                \n                  We present a new sublimation‐based framework for the development of marker bed protrusion modulated by lag production and removal\n                \n                \n                  The observed marker bed topography can be generated on thousand‐year timescales within one obliquity cycle on Mars",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "XZXPZAWT"
+    ],
+    "pdf_attachment_keys": [
+     "WBUGRRNB"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.028612,
+   "hits": [
+    {
+     "query": "Gibbs-Thomson curvature sublimation ice coarsening",
+     "source": "zotero",
+     "rank": 4
+    },
+    {
+     "query": "condensation coefficient deposition coefficient ice",
+     "source": "zotero",
+     "rank": 17
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "title": "Snow Equi‐Temperature Metamorphism Described by a Phase‐Field Model Applicable on Micro‐Tomographic Images: Prediction of Microstructural and Transport Properties",
+   "authors": [
+    "Bouvet, L.",
+    "Calonne, N.",
+    "Flin, F.",
+    "Geindreau, C."
+   ],
+   "year": 2022,
+   "doi": "10.1029/2022ms002998",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Advances in Modeling Earth Systems",
+   "abstract": "Abstract\n            \n              Representing snow equi‐temperature metamorphism (ETM) is key to model the evolution and properties of the snow cover. Recently, a phase‐field model describing mean curvature flow evolution on 3D microstructures was proposed (Bretin et al., 2019,\n              https://doi.org/10.1051/m2an/2018075\n              ). In the present work, this model is used to simulate snow ETM at the pore scale, considering the only process of moving interfaces by sublimation‐deposition driven by curvatures. We take 3D micro‐tomographic images of snow as input in the model and obtain a time series of simulated microstructures as output. Relating the numerical time, as defined in the model, to the real physical time involves the condensation coefficient\n              α\n              , a poorly constrained parameter in literature. A calibration was performed by fitting simulations to experimental data through the evolution of specific surface area (SSA) of snow under ETM at −2°C. A value of the condensation coefficient was obtained: (9.8 ± 0.7) × 10\n              −4\n              and was used in all the following simulations. We then show that the calibrated model enables to well reproduce an independent time series of ETM at −2°C in terms of SSA, covariance length, and mean curvature distribution. Finally, the calibrated model was used to investigate the effect of ETM on microstructure and effective transport properties (thermal conductivity, vapor diffusion, and permeability) for four different samples. As an interesting preliminary result, simulations show an enhancement of the structural anisotropy of snow in the case of initially anisotropic microstructures, such as depth hoar. Results highlight the potential of such microscale models for the development of snow property predictions for large‐scale snowpack models.\n            \n          , \n            Plain Language Summary\n            \n              Snow on the ground is a skeleton of ice in air evolving continuously under different environmental constraints. When the temperature gradient within the snowpack is weak, the snow grains tend to gradually become smoother and rounder. This so‐called equi‐temperature metamorphism (ETM) is one of the main mechanisms of snow evolution and its correct representation is crucial for snow modeling. Here, we use a mean curvature flow model, describing the smoothing of 3D microstructures, to simulate snow ETM. 3D micro‐tomographic images of snow samples are used as input; the output is a time series of 3D images showing ETM evolution. Describing ETM classically relies on the condensation coefficient\n              α\n              , a poorly constrained parameter, which drives the intensity of the evolution. We estimate this parameter for ETM at −2°C by fitting simulations to experimental data. Based on comparisons with an independent data set, we show that the model enables to well reproduce ETM at −2°C when no significant densification occurs. Finally, we use the model to investigate the effect of ETM on microstructure and effective transport properties of snow for four different samples. Overall, this work presents promising tools for snow metamorphism study and the development of predictive means for large‐scale snow models.\n            \n          , \n            Key Points\n            \n              \n                \n                  A phase‐field model of mean curvature flow is applied on the process of sublimation‐deposition, describing equi‐temperature metamorphism\n                \n                \n                  The model is calibrated through the condensation coefficient parameter by fitting experimental and simulated data at −2°C\n                \n                \n                  Equi‐temperature metamorphism is predicted on different snow microstructures; morphological and transport property changes are analyzed",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "G9TUP8Z8"
+    ],
+    "pdf_attachment_keys": [
+     "MD76TP8K"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "bouvet_2022_d195",
+   "score": 0.028485,
+   "hits": [
+    {
+     "query": "condensation coefficient deposition coefficient ice",
+     "source": "zotero",
+     "rank": 6
+    },
+    {
+     "query": "diffusivity of water vapor in air temperature pressure",
+     "source": "zotero",
+     "rank": 15
+    }
+   ]
+  },
+  {
+   "id": "c21",
+   "title": "Sintering and sublimation of micrometre-sized water-ice particles: the formation of surface crusts on icy Solar System bodies",
+   "authors": [
+    "Gundlach, B",
+    "Ratte, J",
+    "Blum, J",
+    "Oesert, J",
+    "Gorb, S N"
+   ],
+   "year": 2018,
+   "doi": "10.1093/mnras/sty1839",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Monthly Notices of the Royal Astronomical Society",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "QH3KJUIS"
+    ],
+    "pdf_attachment_keys": [
+     "GJZAYPDG"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "gundlach_2018_c403",
+   "score": 0.028309,
+   "hits": [
+    {
+     "query": "Gibbs-Thomson curvature sublimation ice coarsening",
+     "source": "zotero",
+     "rank": 6
+    },
+    {
+     "query": "vapor pressure of ice and supercooled water",
+     "source": "zotero",
+     "rank": 16
+    }
+   ]
+  },
+  {
+   "id": "c22",
+   "title": "Multiscale modeling of heat and mass transfer in dry snow: influence of the condensation coefficient and comparison with experiments",
+   "authors": [
+    "Bouvet, Lisa",
+    "Calonne, Neige",
+    "Flin, Frédéric",
+    "Geindreau, Christian"
+   ],
+   "year": 2024,
+   "doi": "10.5194/tc-18-4285-2024",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "The Cryosphere",
+   "abstract": "Temperature gradient metamorphism in dry snow is driven by heat and water vapor transfer through snow, which includes conduction/diffusion processes in both air and ice phases, as well as sublimation and deposition at the ice–air interface. The latter processes are driven by the condensation coefficient α, a poorly constrained parameter in the literature. In the present paper, we use an upscaling method to derive heat and mass transfer models at the snow layer scale for values of α in the range 10−10 to 1. A transition α value arises, of the order of 10−4, for typical snow microstructures (characteristic length ∼ 0.5 mm), such that the vapor transport is limited by sublimation–deposition below that value and by diffusion above it. Accordingly, different macroscopic models with specific domains of validity with respect to α values are derived. A comprehensive evaluation of the models is presented by comparison with three experimental datasets, as well as with pore-scale simulations using a simplified microstructure. The models reproduce the two main features of the experiments: the non-linear temperature profiles, with enhanced values in the center of the snow layer, and the mass transfer, with an abrupt basal mass loss. However, both features are underestimated overall by the models when compared to the experimental data. We investigate possible causes of these discrepancies and suggest potential improvements for the modeling of heat and mass transport in dry snow.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "ZFNVIU9W"
+    ],
+    "pdf_attachment_keys": [
+     "XA8XCCI6"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "bouvet_2024_3aa7",
+   "score": 0.028158,
+   "hits": [
+    {
+     "query": "condensation coefficient deposition coefficient ice",
+     "source": "zotero",
+     "rank": 1
+    },
+    {
+     "query": "diffusivity of water vapor in air temperature pressure",
+     "source": "zotero",
+     "rank": 25
+    }
+   ]
+  },
+  {
+   "id": "c23",
+   "title": "Measurements of thermal properties of icy Mars regolith analogs",
+   "authors": [
+    "Siegler, Matthew",
+    "Aharonson, Oded",
+    "Carey, Elizabeth",
+    "Choukroun, Mathieu",
+    "Hudson, Troy",
+    "Schorghofer, Norbert",
+    "Xu, Steven"
+   ],
+   "year": 2012,
+   "doi": "10.1029/2011je003938",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Geophysical Research: Planets",
+   "abstract": "In a series of laboratory experiments, we measure thermal diffusivity, thermal conductivity, and heat capacity of icy regolith created by vapor deposition of water below its triple point and in a low pressure atmosphere. We find that an ice‐regolith mixture prepared in this manner, which may be common on Mars, and potentially also present on the Moon, Mercury, comets and other bodies, has a thermal conductivity that increases approximately linearly with ice content. This trend differs substantially from thermal property models based of preferential formation of ice at grain contacts previously applied to both terrestrial and non‐terrestrial subsurface ice. We describe the observed microphysical structure of ice responsible for these thermal properties, which displaces interstitial gases, traps bubbles, exhibits anisotropic growth, and bridges non‐neighboring grains. We also consider the applicability of these measurements to subsurface ice on Mars and other solar system bodies.\n          , \n            Key Points\n            \n              \n                \n                  First measured thermal properties of icy regolith as a function of ice content\n                \n                \n                  Thermal conductivity of vapor deposited ice varies linearly with ice content\n                \n                \n                  These measurements differ from currently used models of icy planetary regolith",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "VGHP8265"
+    ],
+    "pdf_attachment_keys": [
+     "ZU6FS6EZ"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.028034,
+   "hits": [
+    {
+     "query": "diffusivity of water vapor in air temperature pressure",
+     "source": "zotero",
+     "rank": 24
+    },
+    {
+     "query": "thermal conductivity heat capacity basalt regolith",
+     "source": "zotero",
+     "rank": 2
+    }
+   ]
+  },
+  {
+   "id": "c24",
+   "title": "Circum-Arctic map of permafrost and ground-ice conditions",
+   "authors": [
+    "Brown, J.",
+    "Ferrians Jr., O. J.",
+    "Heginbottom, J. A.",
+    "Melnikov, E. S."
+   ],
+   "year": 1997,
+   "doi": "10.3133/cp45",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": null,
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "9LVML298"
+    ],
+    "pdf_attachment_keys": [
+     "NJRN84EF"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.027783,
+   "hits": [
+    {
+     "query": "Gibbs-Thomson curvature sublimation ice coarsening",
+     "source": "zotero",
+     "rank": 11
+    },
+    {
+     "query": "condensation coefficient deposition coefficient ice",
+     "source": "zotero",
+     "rank": 13
+    }
+   ]
+  },
+  {
+   "id": "c25",
+   "title": "Cohesive properties of ice powders analogous to fresh plume deposits on Enceladus and Europa",
+   "authors": [
+    "Jabaud, Benoît",
+    "Artoni, Riccardo",
+    "Tobie, Gabriel",
+    "Le Menn, Erwan",
+    "Richard, Patrick"
+   ],
+   "year": 2024,
+   "doi": "10.1016/j.icarus.2023.115859",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Icarus",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "GR7E4GZ5"
+    ],
+    "pdf_attachment_keys": [
+     "2IR78HML",
+     "7I8KQ3AA"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.027402,
+   "hits": [
+    {
+     "query": "Gibbs-Thomson curvature sublimation ice coarsening",
+     "source": "zotero",
+     "rank": 12
+    },
+    {
+     "query": "condensation coefficient deposition coefficient ice",
+     "source": "zotero",
+     "rank": 14
+    }
+   ]
+  }
+ ]
+}

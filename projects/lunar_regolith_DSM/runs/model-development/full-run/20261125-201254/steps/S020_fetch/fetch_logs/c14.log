@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "murphy_2005_322a",
+  "doi": "10.1256/qj.04.94",
+  "title": "Review of the vapour pressures of ice and supercooled water for atmospheric applications",
+  "year": 2005,
+  "copy_sha256": "1e2bcfd2afbbc75cc2387834a1a3e1085182afe9b10764899f4a6d179db38b76",
+  "content": "library/papers/murphy_2005_322a/content/1e2bcfd2afbbc75c",
+  "exists": false
+ }
+}
+{
+ "paper_id": "murphy_2005_322a",
+ "doi": "10.1256/qj.04.94",
+ "copy_sha256": "1e2bcfd2afbbc75cc2387834a1a3e1085182afe9b10764899f4a6d179db38b76",
+ "pages": 27,
+ "equations": 36,
+ "numbered_equations": 12,
+ "headings": 23,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 1538,
+ "seconds": 304.1,
+ "event": {
+  "time": "2026-11-25T21:47:08",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "murphy_2005_322a",
+  "doi": "10.1256/qj.04.94",
+  "copy_sha256": "1e2bcfd2afbbc75cc2387834a1a3e1085182afe9b10764899f4a6d179db38b76",
+  "card_sha256": "2dfa80a26459373e3a45e06667701b4fdda74bd8feb8addac50bf4437e2feec4",
+  "manifest_sha256": "75dab46aeb432ce24642cffcbd6a9db87f80c3f21e97b99d8798dbea935ec026",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

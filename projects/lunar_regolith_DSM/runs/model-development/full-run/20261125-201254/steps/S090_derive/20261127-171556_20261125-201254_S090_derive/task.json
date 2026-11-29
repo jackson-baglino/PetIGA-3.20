@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S090_derive",
+  "goal": "derive",
+  "statement": "Retry of S089 with one change. S089 failed only on the units of equation 47: a dimensionless number (-400000) was combined with kappa_gmax (1/length). Write kappa_gmax with its units. Derive it from the smallest grain radius in metres (S049, 2.5 um), or give the number with matching units; never use a bare number in a term with units. Keep everything else from S089: (A) the exact time derivatives dm_dt, dC_dt, de_dt and w_dt from S087's m_t, C_v_t, e_t and w. State where the clamps are inactive, and confirm that water mass and thermal energy, latent heat included, are conserved exactly (req. 4.3). (B) For every derived number (n_rho, R_ref, c_g, a_k, delta_w, delta_a, eps_v=0.02, q_2..q_8, x_leak, J_k, G_g, m_ra, c_ang, ell_thin, ell_leak), give its value, meaning, range and source step. Write each as a closed form in parameters.json values and run conditions where one exists. Closes S089.Q1: define c_ang (S048 S7), ell_thin (S049 S8) and ell_leak (S048 S5/S049 S9) in this step from their source derivations. Closes S089.Q2: S042 and S043 are now inputs; restate the defining quadratures of G_g and m_ra and give their error bounds. If a quadrature cannot be reproduced, say so and do not guess. Closes S089.Q3: C_g is a derived quantity of the run temperature, using the pressure and the molar mass of air from parameters.json; it is not a fixed number. Do not change any bound, mesh rule or law. Use no reserved names and no bare 'e'. Keep result_expr under 6000 characters.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

@@ -1,0 +1,214 @@
+{
+ "made_by": "scripts/model_development/params_snapshot.py",
+ "note": "Physical properties, constants and the ranges of the conditions. Nothing here describes a model or a numerical method. Values come from the solver source or the user's regolith file, with file and line, or from the named standard; the air specific heat is flagged for the user's check.",
+ "conditions": {
+  "temperature": {
+   "symbol": "T",
+   "meaning": "temperature range the model must cover",
+   "units": "degC",
+   "value": [
+    -80.0,
+    0.0
+   ],
+   "source": "user, 2026-11-25",
+   "note": "Within one simulation, temperature differences are below 1 K (user, 2026-11-25). Ice does not melt in this range: T_m is its upper bound."
+  },
+  "pressure": {
+   "symbol": "p",
+   "meaning": "gas pressure in the pores: air at 1 atm (Earth laboratory)",
+   "units": "Pa",
+   "value": 101325.0,
+   "source": "standard atmosphere; Earth-laboratory scope of the goal brief"
+  },
+  "condensation_coefficient": {
+   "symbol": "alpha_c",
+   "meaning": "condensation (attachment) coefficient: the fraction of vapor molecules striking the ice surface that attach",
+   "units": "1",
+   "value": [
+    0.0001,
+    1.0
+   ],
+   "source": "user, 2026-11-25",
+   "note": "expected in practice: [0.001, 1.0]; the model must work over the whole range"
+  },
+  "contact_angle": {
+   "symbol": "theta",
+   "meaning": "equilibrium (Young) contact angle of ice on the regolith grain surface, measured through the ice",
+   "units": "degree",
+   "value": [
+    20.0,
+    160.0
+   ],
+   "source": "user, 2026-11-25 (confirmed; angles near 90 degrees are expected)",
+   "defined_by": "Young's law: gamma_rv - gamma_ri = gamma_iv cos(theta), with gamma_rv and gamma_ri the regolith-vapor and regolith-ice surface energies"
+  }
+ },
+ "ice": {
+  "rho_i": {
+   "symbol": "rho_i",
+   "meaning": "density of ice",
+   "units": "kg m^-3",
+   "value": 919.0,
+   "source": "src/lunar_main.c:136 (user.rho_ice    = 919.0;    /* Density of ice */)"
+  },
+  "k_i": {
+   "symbol": "k_i",
+   "meaning": "thermal conductivity of ice",
+   "units": "W m^-1 K^-1",
+   "value": 2.29,
+   "source": "src/lunar_main.c:130 (user.thcond_ice = 2.29;     /* Thermal conductivity of ice */)"
+  },
+  "c_i": {
+   "symbol": "c_i",
+   "meaning": "specific heat capacity of ice",
+   "units": "J kg^-1 K^-1",
+   "value": 1960.0,
+   "source": "src/lunar_main.c:133 (user.cp_ice     = 1.96e3;   /* Specific heat capacity of ice */)"
+  },
+  "T_m": {
+   "symbol": "T_m",
+   "meaning": "melting temperature of ice",
+   "units": "degC",
+   "value": 0.0,
+   "source": "src/lunar_main.c:141 (user.T_melt     = 0.0;      /* Melting temperature of ice */)"
+  }
+ },
+ "pore_gas_air": {
+  "M_a": {
+   "symbol": "M_a",
+   "meaning": "molar mass of dry air",
+   "units": "kg mol^-1",
+   "value": 0.0289644,
+   "source": "U.S. Standard Atmosphere 1976 (NOAA/NASA/USAF), sea-level mean molecular weight M0 = 28.9644 kg/kmol; to be checked by the user",
+   "note": "Given instead of an air density (user, 2026-11-25): the density of the pore air depends on temperature and pressure, and the modeler computes it."
+  },
+  "k_a": {
+   "symbol": "k_a",
+   "meaning": "thermal conductivity of the pore air",
+   "units": "W m^-1 K^-1",
+   "value": 0.02,
+   "source": "src/lunar_main.c:131 (user.thcond_air = 0.02;     /* Thermal conductivity of air */)"
+  },
+  "c_a": {
+   "symbol": "c_a",
+   "meaning": "specific heat capacity of the pore air at constant pressure",
+   "units": "J kg^-1 K^-1",
+   "value": 1044.0,
+   "source": "src/lunar_main.c:134 (user.cp_air     = 1.044e3;  /* Specific heat capacity of air */)",
+   "note": "FLAGGED for the user: dry air is about 1004-1005 J kg^-1 K^-1, and the solver's Python mirror uses 1004; the solver uses this value."
+  }
+ },
+ "regolith": {
+  "rho_r": {
+   "symbol": "rho_r",
+   "meaning": "density of the regolith grains (basalt)",
+   "units": "kg m^-3",
+   "value": 2900,
+   "source": "user choice 2026-11-23: basalt, typical handbook value (unverified)"
+  },
+  "k_r": {
+   "symbol": "k_r",
+   "meaning": "thermal conductivity of the regolith grains (basalt)",
+   "units": "W m^-1 K^-1",
+   "value": 1.7,
+   "source": "user choice 2026-11-23: basalt, typical handbook value (unverified)"
+  },
+  "c_r": {
+   "symbol": "c_r",
+   "meaning": "specific heat capacity of the regolith grains (basalt)",
+   "units": "J kg^-1 K^-1",
+   "value": 840,
+   "source": "user choice 2026-11-23: basalt specific heat, typical handbook value (unverified); the earlier file gave rho*c = 2900 * 840"
+  }
+ },
+ "water_vapor_and_phase_change": {
+  "L_sub": {
+   "symbol": "L_sub",
+   "meaning": "latent heat of sublimation of ice",
+   "units": "J kg^-1",
+   "value": 2830000.0,
+   "source": "src/lunar_main.c:128 (user.lat_sub    = 2.83e6;   /* Latent heat of sublimation */)"
+  },
+  "gamma_iv": {
+   "symbol": "gamma_iv",
+   "meaning": "surface energy of the ice-vapor interface",
+   "units": "J m^-2",
+   "value": 0.109,
+   "source": "src/lunar_main.c:184 (PetscReal gamma_ia_bulk = 0.109; /* ice-air interface energy [J/m²] */)"
+  },
+  "m_w": {
+   "symbol": "m_w",
+   "meaning": "mass of one water molecule",
+   "units": "kg",
+   "value": 2.9915e-26,
+   "source": "include/NASA_types.h:13 (#define M_H2O_KG   2.9915e-26   /* mass of one water molecule [kg] = 18.0153/N_A)"
+  }
+ },
+ "interface_relations": {
+  "v_n": {
+   "symbol": "v_n",
+   "meaning": "normal velocity of the ice-vapor interface, positive when the ice grows",
+   "units": "m s^-1",
+   "defined_by": "the motion of the ice surface",
+   "source": "definition"
+  },
+  "chi": {
+   "symbol": "chi",
+   "meaning": "curvature of the ice-vapor interface, positive where the ice is convex",
+   "units": "m^-1",
+   "defined_by": "chi = 1/R with R the local radius of curvature (in three dimensions, the sum 1/R_1 + 1/R_2 of the two principal curvatures)",
+   "source": "definition; user, 2026-11-25 (symbol chi)"
+  },
+  "a": {
+   "symbol": "a",
+   "meaning": "mean intermolecular spacing in ice (a^3 is the volume per molecule)",
+   "units": "m",
+   "defined_by": "a^3 = m_w / rho_i",
+   "source": "standard relations (Gibbs-Thomson or Kelvin relation; Hertz-Knudsen law); provenance in scripts/model_development/params_snapshot.py"
+  },
+  "d_0": {
+   "symbol": "d_0",
+   "meaning": "capillary length of the ice-vapor interface",
+   "units": "m",
+   "defined_by": "d_0 = gamma_iv a^3 / (k_B T), T in K, evaluated at the local temperature",
+   "source": "standard relations (Gibbs-Thomson or Kelvin relation; Hertz-Knudsen law); provenance in scripts/model_development/params_snapshot.py"
+  },
+  "beta_sub": {
+   "symbol": "beta_sub",
+   "meaning": "kinetic attachment coefficient of the ice surface",
+   "units": "s m^-1",
+   "defined_by": "beta_sub = sqrt(2 pi m_w / (k_B T)) / alpha_c, T in K",
+   "source": "standard relations (Gibbs-Thomson or Kelvin relation; Hertz-Knudsen law); provenance in scripts/model_development/params_snapshot.py"
+  },
+  "hertz_knudsen": {
+   "symbol": "HK",
+   "meaning": "Hertz-Knudsen law for the growth or sublimation of a flat ice surface (chi = 0)",
+   "units": "kg m^-2 s^-1",
+   "defined_by": "rho_i v_n = (rho_v - rho_vs(T)) / beta_sub, with rho_v the actual vapor density at the ice surface and rho_vs(T) the saturation vapor density over flat ice, whose law the modeler chooses and cites",
+   "source": "standard relations (Gibbs-Thomson or Kelvin relation; Hertz-Knudsen law); provenance in scripts/model_development/params_snapshot.py"
+  },
+  "interface_condition": {
+   "symbol": "GT",
+   "meaning": "generalized Gibbs-Thomson condition: the actual vapor density at a moving, curved ice surface",
+   "units": "kg m^-3",
+   "defined_by": "rho_v = rho_vs(T) (1 + d_0 chi) + rho_i beta_sub v_n at the ice surface (the curvature term is the linearization of exp(d_0 chi), d_0 chi << 1); only at rest (v_n = 0) is rho_v the curvature-adjusted saturation density rho_vs(T) (1 + d_0 chi)",
+   "source": "standard relations (Gibbs-Thomson or Kelvin relation; Hertz-Knudsen law); provenance in scripts/model_development/params_snapshot.py; the Hertz-Knudsen law with the saturation density adjusted for curvature"
+  }
+ },
+ "constants": {
+  "k_B": {
+   "symbol": "k_B",
+   "meaning": "Boltzmann constant",
+   "units": "J K^-1",
+   "value": 1.380649e-23,
+   "source": "include/NASA_types.h:14 (#define K_BOLTZ    1.380649e-23 /* Boltzmann constant [J/K] */)"
+  },
+  "N_A": {
+   "symbol": "N_A",
+   "meaning": "Avogadro constant",
+   "units": "mol^-1",
+   "value": 6.02214076e+23,
+   "source": "exact by the 2019 SI definition"
+  }
+ }
+}

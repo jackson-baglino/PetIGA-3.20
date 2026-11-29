@@ -1,0 +1,58 @@
+### zhang_2016_4685
+Q Q1: How is a prescribed contact angle (Young's law) imposed where the diffuse interfaces meet the solid wall?
+Q Q2: How is the solid wall or solid region represented in the model (boundary condition or embedded field)?
+Q Q3: How does the model prevent spurious third phases or layers from forming at the wall or at triple junctions?
+Q Q4: How accurately is the equilibrium contact angle recovered, and how does the error depend on interface width and mesh resolution?
+Q Q5: What range of contact angles was tested and validated?
+FLAG: Page 8 prints the interfacial angles as 'phi1 = 135, phi1 = 135 and phi1 = 90' (apparent typo for phi1, phi2, phi3); not corrected.
+FLAG: Convergence order is stated as 1.5 on page 8 (Sec. 4.2) but as 2 in the Conclusion on page 13; both reported.
+FLAG: Eq. (16)-(17) discussion on page 5 says theta_1=theta_12 and theta_1=theta_21 as printed (the second presumably theta_2); reported as printed.
+FLAG: The paper gives no wall free-energy term or explicit boundary condition on the chemical potential at the wall; only the geometric condition on C_i via ghost cells. It also gives no explicit mechanism against spurious third phases beyond weighted angles and the C1+C2=1 compatibility argument.
+FLAG: The solid cylinder in Sec. 4.3.3 is given only a wettability (theta values); how the curved or moving solid is represented is not described on these pages (ref. [28] immersed-boundary is cited for discretization details).
+FLAG: The paper treats ternary fluid flows (liquid compound droplets on a solid, Navier–Stokes plus Cahn–Hilliard). It has no sublimation, sintering or porous media.
+FLAG: Contact-angle accuracy is never measured directly. Only wetted lengths L1 and L2 are compared with analytical solutions. The 2D validation (Table 1) has one resolution, so it gives no dependence on interface width or mesh.
+FLAG: In the convergence study Cn = h. Interface width and mesh size are refined together, and their effects are not separated.
+FLAG: Sec. 4.2 says the convergence order is about 1.5, but the Conclusion says 2. Fig. 10 error values were read from log axes and are approximate.
+FLAG: The Sec. 4.2 text prints the interfacial angles as phi1 = 135, phi1 = 135 and phi1 = 90 degrees (a typo). The Fig. 9 caption gives phi1 = phi2 = 135 and phi3 = 90 degrees.
+FLAG: The Appendix text refers to Fig. 5 for the 2D area relations (Eqs. A.12-A.13), though the sketch is Fig. A.19. This does not affect any claim extracted.
+FLAG: Tested contact angles are only the sets 90/120/60, 120/135/60 and 120/90/120 degrees. No sweep over angle is reported.
+c001 p2 | and the mathematically sharp interfaces between the three fluids are modeled by diffuse interfaces
+c002 p4 | At the places where the fluid 3 is absent, we naturally have
+c003 p3 | the diffuse interface model approaches the sharp interface limit with the vanishing of
+c004 p4 | of which the value is determined by Young's equation in terms of surface tensions at the three material boundaries separating the phases
+c005 p4 | based on the horizontal force balance and applying the Eqs.
+c006 p4 | the wetting conditions serve as boundary conditions for the volume fractions at the solid substrate.
+c007 p4 | This constraint should be automatically satisfied at the contact line among the fluids 1, 2 and the substrate
+c008 p5 | we propose here to use weighted contact angles in the implementation of wetting conditions
+c009 p5 | We can see that the transition of the contact angles takes place locally and smoothly in the contact-point region
+c010 p5 | i.e. the compatibility between wetting conditions for ternary fluids is ensured.
+c011 p5 | This wetting condition can make sure that the interface intersects the substrate at an angle
+c012 p5 | The wetting conditions at the solid substrate are enforced by using a layer of ghost cells beneath the solid substrate
+c013 p6 | this cell is assumed to be located in the contact-line region of the fluid 1
+c014 p6 | We use a central finite difference scheme to discretize the derivatives on both sides of Eq.
+c015 p6 | similar to the two-dimensional cases, and it yields
+c016 p7 | We see that the relative errors are less than 1%, suggesting a good agreement has been achieved.
+c017 p7 | We do not attempt here to verify the contact line dynamics, because of the strong coupling of contact line motion and lack of theoretical analysis.
+c018 p8 | It appears that the numerical results roughly approach the analytical solutions at a convergence order of 1.5.
+c019 p7 | wetting condition and no-slip boundary condition are applied at the solid wall
+c020 p13 | the contact point among the three-component fluids and the substrate is represented by a local contact region of finite size
+c021 p3 | the Cahn number Cn = ϵ/L represents the ratio of the scale of the thickness of diffuse interface to the macroscopic length scale
+c023 p4 | the contact angle θij, by which the interface between the fluids i and j intersects the substrate, yields
+c024 p4 | Therefore, in the computation we need to prescribe the three surface tension coefficients
+c025 p5 | we propose here to use weighted contact angles in the implementation of wetting conditions, and use the volume fractions
+c026 p5 | We note that the contact-point region has a radius similar to the thickness of the diffuse interface.
+c027 p5 | This wetting condition can make sure that the interface intersects the substrate at an angle θ equal to the
+c028 p6 | is within the range of (0.001, 0.999), this cell is assumed
+c029 p5 | The Adams–Bashforth scheme and Crank–Nicolson scheme are employed for the discretization of convection and diffusion terms
+c030 p7 | The computation was preformed in a domain of 4 × 2 on a uniform mesh of 800 × 400, i.e. with a mesh size
+c031 p7 | We see that the relative errors are less than 1%, suggesting a good agreement has been achieved.
+c032 p7 | We do not attempt here to verify the contact line dynamics, because of the strong coupling of contact line motion
+c033 p8 | The droplet shape at equilibrium for this case can be obtained analytically based on the force balance and geometrical considerations
+c034 p8 | Fig. 10 shows the quantitative comparison on a variety of h and
+c035 p8 | shows the comparison of the analytical solution and the numerical result with
+c036 p8 | It appears that the numerical results roughly approach the analytical solutions at a convergence order of 1.5.
+c037 p13 | a convergence rate of 2 has been achieved in terms of the wetted area as a function of the mesh size
+c038 p13 | Contact line dynamics has not been validated using the present model, primarily
+c039 p6 | The wettability of the substrate is prescribed in terms of contact angles
+c040 p14 | These equations can be solved numerically using Newton iteration methods.
+c041 p15 | it is easy to obtain LAC = 1.6438 and

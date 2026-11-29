@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "echebarria_2004_5e35",
+  "doi": "10.1103/physreve.70.061604",
+  "title": "Quantitative phase-field model of alloy solidification",
+  "year": 2004,
+  "copy_sha256": "abfe7441f55876a0c2223810c2086f561b2dfb746fac6ecfd64edf044ad9c84d",
+  "content": "library/papers/echebarria_2004_5e35/content/abfe7441f55876a0",
+  "exists": false
+ }
+}
+{
+ "paper_id": "echebarria_2004_5e35",
+ "doi": "10.1103/physreve.70.061604",
+ "copy_sha256": "abfe7441f55876a0c2223810c2086f561b2dfb746fac6ecfd64edf044ad9c84d",
+ "pages": 51,
+ "equations": 147,
+ "numbered_equations": 139,
+ "headings": 28,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 0,
+ "seconds": 585.1,
+ "event": {
+  "time": "2026-11-25T20:43:15",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "echebarria_2004_5e35",
+  "doi": "10.1103/physreve.70.061604",
+  "copy_sha256": "abfe7441f55876a0c2223810c2086f561b2dfb746fac6ecfd64edf044ad9c84d",
+  "card_sha256": "b4a5cd73a23411d75c6f42ea256b9c63eddc4c47c981931c0e7d15c9eda1ccb0",
+  "manifest_sha256": "e35139eb18684b81f90163e8c1083dcd86a06d9093a56cef39c51c34aa0026ac",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

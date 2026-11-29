@@ -1,0 +1,1 @@
+(lam_c(T(x, y, z, t)) - 2**(1/2)*W*rho_i*k_B*T(x, y, z, t)/(6*gamma_iv*m_w), tau_phi(T(x, y, z, t)) - W**2*rho_i*k_B*T(x, y, z, t)/(rho_vs(T(x, y, z, t))*gamma_iv*m_w)*(rho_i*(6.283185307179586*m_w/(k_B*T(x, y, z, t)))**(1/2)/alpha_c + a_k*(rho_i - rho_vs(T(x, y, z, t)))*W/D_v(T(x, y, z, t))), a_at - 2**(-1/2), a_k - 0.5539003)

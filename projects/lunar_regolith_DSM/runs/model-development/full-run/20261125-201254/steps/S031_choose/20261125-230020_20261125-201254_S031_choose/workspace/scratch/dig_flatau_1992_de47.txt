@@ -1,0 +1,33 @@
+### flatau_1992_de47
+Q Q1: What functional form is used for the saturation vapor pressure over ice as a function of temperature, and what reference formulation or data is it fitted to?
+Q Q2: Over what temperature range is the ice fit valid, and does it cover -80 C to 0 C?
+Q Q3: What is the stated accuracy, relative error or maximum error of the ice fit over that range?
+Q Q4: Does the paper give fits for the temperature derivative of the saturation vapor pressure over ice, and with what accuracy?
+FLAG: No numerical accuracy (relative or maximum error) is stated for the ice fits anywhere; error figures cover water only.
+FLAG: Units of T in Eq. 3.1 are not specified beyond T0 conversion (Celsius-based argument, e_sat units not stated for the fits).
+FLAG: The Wexler ice validity range is not stated in the paper; only the Hyland-Wexler range (173.16-273.16 K) is given.
+FLAG: Eq. 2.3 transcribed as printed; the layout of the numerator is unusual and should be checked against the page.
+FLAG: Ice coefficient values in Tables 3-5 were not transcribed.
+FLAG: Quote in the p.5 water-range claim contains degree symbols and may fail the E3 script.
+FLAG: Eq. (2.3) gives ice SVP in Pa but the derivative Eq. (2.4) is labelled mb K^-1 as printed; the paper does not reconcile the units.
+FLAG: No error plot or numerical error value for the ice-derivative fits appears in the pages: Figs. 1-3 cover water only (Fig. 1 is Goff-Gratch water).
+FLAG: Table 4 ice absolute-norm a9 digit is smudged in the image (0.252751365E-14 read with some uncertainty); coefficient values should be re-read before use.
+FLAG: Table units for fit coefficients are not stated; the units of the derivative fit (Pa K^-1 vs mb K^-1) are therefore unclear.
+FLAG: Figure 3 caption gives -85 to 70 C (water); ice ranges are given only in table captions and text (-90 to 0 C, -75 to 0 C, -50 to 0 C).
+c001 p2 | The following formulas by Wexler form the basis of our polynomial fits.
+c002 p2 | The following formulas by Wexler form the basis of our polynomial fits.
+c004 p3 | These expressions are valid in a more limited range of temperatures than the Wexler expressions.
+c005 p3 | is a conversion between degrees Celsius and kelvins.
+c006 p3 | The fits are done with the weighted least-squares method
+c007 p3 | The minmax fit finds the approximation that minimizes the maximum absolute error.
+c008 p5 | Table 4 gives the eighth-order Wexler fit in the temperature range
+c010 p5 | The range -85°-70°C was chosen for application in
+c011 p2 | We provide eighth-order fits that are an order of magnitude more accurate in comparison to sixth-order polynomial fits.
+c012 p5 | Plots of absolute and relative errors for SVP and the derivative of SVP over water are given in Figs. 2 and 3.
+c013 p2 | The following formulas by Wexler form the basis of our polynomial fits.
+c014 p3 | Expressions for derivatives are not provided in the Wexler papers.
+c015 p3 | This provides confidence in the numerical behavior of
+c016 p3 | The fits are done with the weighted least-squares method
+c017 p3 | Constant weights provide a fit that minimizes absolute deviation with respect to the reference values
+c020 p3 | These expressions are valid in a more limited range of temperatures than the Wexler expressions.
+c022 p2 | We provide eighth-order fits that are an order of magnitude more accurate in comparison to sixth-order polynomial fits.

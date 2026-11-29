@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "massman_1998_f7c2",
+  "doi": "10.1016/s1352-2310(97)00391-9",
+  "title": "A review of the molecular diffusivities of H2O, CO2, CH4, CO, O3, SO2, NH3, N2O, NO, and NO2 in air, O2 and N2 near STP",
+  "year": 1998,
+  "copy_sha256": "06fe40fee02bd0145ec2bd291aaba399da02c850f233dd171b92dd9bf4af836d",
+  "content": "library/papers/massman_1998_f7c2/content/06fe40fee02bd014",
+  "exists": false
+ }
+}
+{
+ "paper_id": "massman_1998_f7c2",
+ "doi": "10.1016/s1352-2310(97)00391-9",
+ "copy_sha256": "06fe40fee02bd0145ec2bd291aaba399da02c850f233dd171b92dd9bf4af836d",
+ "pages": 17,
+ "equations": 6,
+ "numbered_equations": 5,
+ "headings": 23,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 1110,
+ "seconds": 268.6,
+ "event": {
+  "time": "2026-11-25T23:11:27",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "massman_1998_f7c2",
+  "doi": "10.1016/s1352-2310(97)00391-9",
+  "copy_sha256": "06fe40fee02bd0145ec2bd291aaba399da02c850f233dd171b92dd9bf4af836d",
+  "card_sha256": "e6c1d6e978dc394d1565a14d714b6e30138f8f85792ccd8d2098b9dc55050bbd",
+  "manifest_sha256": "8233f532c30c33c28e794f6cc72e4e301ca330c05a463696c1b7eff68b8ce299",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S050_derive",
+  "goal": "derive",
+  "statement": "Tenth derivation step: consolidation after S049. Start from S043 with the S046 wetting term, S041/S042 coefficients, and the S049.Q1 changes (U-dependent tau_phi; psi_s field, psi = S_m(psi_s)). (a) Final equation set, one per field, in conservation form per unit volume with the physical flux as F1, including psi_s and its boundary condition. (b) With light checks, recheck with the S049 changes: 4.3 conservation; 4.8 bounds, including psi_s and psi in [0,1]; 4.5 (S047); 4.6 (S046). List any new bound conditions. (c) 4.7: every relation holds from 193 to 273 K with differences of about 1 K; name the binding temperature. (d) 4.11: express each boundary type and the initial state with these fields. (e) Output contract: fractions, temperature and vapor density from the fields and back, and the value inside grains of fields with no meaning there. (f) A table for 4.1-4.11: how each is met, its remaining error and scaling, or the step that shows it. Cite only passing claims; say which parts are your own. Checks must be fast: sample points only (T=193,233,273 K; alpha_c=1e-3,1; theta=20,90,160 deg), no open-ended simplify/solve/integrate/series. Each step names its own check function. Fit derive_v3. No reserved SymPy names as bare symbols (Lambda, lambda, beta, gamma, zeta, pi, E, I, N, S, O, Q).\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

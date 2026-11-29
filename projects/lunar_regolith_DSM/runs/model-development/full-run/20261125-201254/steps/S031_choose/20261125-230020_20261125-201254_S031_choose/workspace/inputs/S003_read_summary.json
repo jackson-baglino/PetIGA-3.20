@@ -1,0 +1,35 @@
+{
+ "paper_id": "kaempfer_plapp_2009",
+ "copy": "2141892c2e9cbf86",
+ "pages": 17,
+ "questions": 6,
+ "claims": 109,
+ "claims_by_question": {
+  "Q1": 36,
+  "Q2": 20,
+  "Q3": 34,
+  "Q4": 27,
+  "Q5": 10,
+  "Q6": 26
+ },
+ "quote_ok": 98,
+ "quote_on_cited_page": 98,
+ "symbols": 57,
+ "flags": 12,
+ "equations_mineru": 58,
+ "equations_mineru_numbered": 58,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {
+  "0": 98
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 142611,
+  "cache_read_input_tokens": 55918,
+  "output_tokens": 68030,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}

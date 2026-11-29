@@ -1,0 +1,35 @@
+{
+ "paper_id": "murphy_2005_322a",
+ "copy": "1e2bcfd2afbbc75c",
+ "pages": 27,
+ "questions": 6,
+ "claims": 8,
+ "claims_by_question": {
+  "Q1": 1,
+  "Q2": 1,
+  "Q3": 1,
+  "Q4": 1,
+  "Q5": 4,
+  "Q6": 3
+ },
+ "quote_ok": 7,
+ "quote_on_cited_page": 7,
+ "symbols": 6,
+ "flags": 6,
+ "equations_mineru": 36,
+ "equations_mineru_numbered": 12,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {
+  "0": 7
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 98119,
+  "cache_read_input_tokens": 72233,
+  "output_tokens": 7777,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}

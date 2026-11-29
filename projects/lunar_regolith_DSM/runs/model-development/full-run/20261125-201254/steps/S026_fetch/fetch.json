@@ -1,0 +1,56 @@
+{
+ "made": "2026-11-25T22:17:56",
+ "tool": "lit_fetch.py",
+ "candidates": "runs/model-development/full-run/20261125-201254/steps/S012_search/candidates.json",
+ "candidates_sha256": "22daee99fcefd2f33a4ac8af5cf6bcbff3784a79e90ebb7073b521b606e3b22c",
+ "picks": [
+  "c06",
+  "c16",
+  "c18",
+  "c04"
+ ],
+ "dry_run": false,
+ "zotero_only": true,
+ "statuses": {
+  "already_in_library": 4
+ },
+ "papers": [
+  {
+   "pick": "c06",
+   "status": "already_in_library",
+   "id": "c06",
+   "title": "Phase-field method for computationally efficient modeling of solidification with arbitrary interface kinetics",
+   "doi": "10.1103/physreve.53.r3017",
+   "arxiv_id": null,
+   "paper_id": "karma_1996_a842"
+  },
+  {
+   "pick": "c16",
+   "status": "already_in_library",
+   "id": "c16",
+   "title": "Impact of water vapor diffusion and latent heat on the effective thermal conductivity of snow",
+   "doi": "10.5194/tc-15-2739-2021",
+   "arxiv_id": null,
+   "paper_id": "fourteau_2021_fe26"
+  },
+  {
+   "pick": "c18",
+   "status": "already_in_library",
+   "id": "c18",
+   "title": "Macroscopic water vapor diffusion is not enhanced in snow",
+   "doi": "10.5194/tc-15-389-2021",
+   "arxiv_id": null,
+   "paper_id": "fourteau_2021_70f7"
+  },
+  {
+   "pick": "c04",
+   "status": "already_in_library",
+   "id": "c04",
+   "title": "Modified multi-phase diffuse-interface model for compound droplets in contact with solid",
+   "doi": "10.1016/j.jcp.2023.112345",
+   "arxiv_id": null,
+   "paper_id": "yang_2023_b568"
+  }
+ ],
+ "index": null
+}

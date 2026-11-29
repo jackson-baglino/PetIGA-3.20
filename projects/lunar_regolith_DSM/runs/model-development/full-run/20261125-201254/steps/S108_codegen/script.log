@@ -1,0 +1,6 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/code_step.py --model /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S107_model/20261128-093453_20261125-201254_S107_model/workspace/model.json --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S108_codegen
+--- stdout
+{"pass": false, "details": "Jacobian test FAILED; worst U/phi = 1.484614e-06"}
+
+--- stderr
+

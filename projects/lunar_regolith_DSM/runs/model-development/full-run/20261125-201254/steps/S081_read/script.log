@@ -1,0 +1,35 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_read.py --paper-id massman_1998_f7c2 --questions /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S081_read/questions.json --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S081_read/untrusted
+--- stdout
+{
+ "paper_id": "massman_1998_f7c2",
+ "copy": "06fe40fee02bd014",
+ "pages": 17,
+ "questions": 3,
+ "claims": 4,
+ "claims_by_question": {
+  "Q1": 2,
+  "Q2": 1,
+  "Q3": 1
+ },
+ "quote_ok": 0,
+ "quote_on_cited_page": 0,
+ "symbols": 5,
+ "flags": 3,
+ "equations_mineru": 6,
+ "equations_mineru_numbered": 5,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {},
+ "uniform_offset_applied": 0,
+ "reader_calls": 1,
+ "usage_total": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 58208,
+  "cache_read_input_tokens": 9458,
+  "output_tokens": 4585,
+  "calls": 1,
+  "calls_without_usage": 0
+ }
+}
+
+--- stderr
+

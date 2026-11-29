@@ -1,0 +1,25 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 0
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'rho_v', 'T', 'psi_s', 'S_sh', 'dS_sh', 'w_wt', 'a_g', 'C_v', 'm_t', 'C_v_t', 'e_t', 'w_dt', 'da_g', 'H_g', 'dm_dt', 'dC_dt', 'de_dt', 'k_v', 'J_x', 'J_y', 'J_z', 'D_v', 'd_0', 'rho_vs']"
+    },
+    {
+      "check": "parses",
+      "pass": false,
+      "details": "names neither in the work order nor declared in symbols: ['exp', 'log', 'pi']"
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "24 of 25 steps; [{'step': 'S1', 'function': None, 'rerun': 'no check named'}, {'step': 'S2', 'function': 'check_wdt', 'rerun_ok': True, 'rerun_printed': \"WDT: d_t w - (1-delta_w) S'(psi_s) d_t psi_s = 0 ; d_t R_psi = -ell_s**2*Derivative(psi_s(x, t), t, (x, 2)) + Derivative(psi_s(x, t), t) (linear in d_t psi_s, no source) ; max|FD - dS_sh| = 2.8e-09 at m = 4.0825 ; dS_sh(-0.1), dS_sh(1.1) = 0.0, 0.0\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_dag', 'rerun_ok': True, 'rerun_printed': 'DAG: max |FD d_t a_g - (-(1-delta_a) H_g d_t phi)| = 2.8e-09 over 2000 times, 1001 with an active clamp\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_dm', 'rerun_ok': True, 'rerun_printed': 'DM: d_t m_t - dm_dt formula = 0 ; d_t a_g + (1-delta_a) d_t phi (0<phi<1) = 0\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_dC', 'rerun_ok': True, 'rerun_printed': 'DC: d_t C_t - dC_dt formula = 0\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_de', 'rerun_ok': True, 'rerun_printed': 'DE: d_t e_t - de_dt formula = 0\\n', 'rerun_error': None}, {'step': 'S7', 'function': 'check_dm', 'rerun_ok': True, 'rerun_printed': 'DM: d_t m_t - dm_dt formula = 0 ; d_t a_g + (1-delta_a) d_t phi (0<phi<1) = 0\\n', 'rerun_error': None}, {'step': 'S8', 'function': 'check_cons', 'rerun_ok': True, 'rerun_printed': 'CONS: (de - L dm) - (dC - L rho_i d_t(w phi)) = 0 ; closed 1D int d_x F = 0 ; t in [0, pi/2], phi up to 1.2: a_g(end)-a_g(0) = -0.499995, int exact rate = -0.499996"
+    }
+  ],
+  "exit": 1
+}

@@ -1,0 +1,604 @@
+{
+  "status": "done",
+  "result_expr": "(rho_i*L_sub*v_n(x, y, z, t) - k_i*dTn_i(x, y, z, t) + k_a*dTn_g(x, y, z, t) - (rho_i*c_i - C_g)*(T_I(x, y, z, t) - T_0)*v_n(x, y, z, t), dT_jump(x, y, z, t) - W*J_k*(dTn_i(x, y, z, t) - dTn_g(x, y, z, t)), J_k - 3.352092604, dq_rel - J_k*W*(1/k_a - 1/k_i)/(ell_i/k_i + ell_T/k_a), dT_GT(x, y, z, t) - W*(G_g*dTn_g(x, y, z, t) + G_i*dTn_i(x, y, z, t)), G_g - 3.361208, G_i + 3.361208)",
+  "result_latex": "R_1=\\rho_iL_{sub}v_n-k_i\\partial_nT_i+k_a\\partial_nT_g-(\\rho_ic_i-C_g)(T_I-T_0)v_n=0,\\ R_2=\\Delta T_W-WJ_k(\\partial_nT_i-\\partial_nT_g)=0,\\ R_3=J_k-\\tfrac{1}{\\sqrt2}\\ln\\tfrac{k_i}{k_a}=J_k-3.352092604=0,\\ R_4=\\delta_q-J_kW\\frac{1/k_a-1/k_i}{\\ell_i/k_i+\\ell_T/k_a}=0,\\ R_5=\\delta T_{GT}-W(G_g\\partial_nT_g+G_i\\partial_nT_i)=0,\\ R_6=G_g-3.361208=0,\\ R_7=G_i+3.361208=0",
+  "symbols": [
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "ice phase field of S039 (1 ice, 0 gas), field phi(x,y,z,t)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "T",
+      "latex": "T",
+      "meaning": "temperature field of S039, one field through ice and gas, T(x,y,z,t)",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "water vapor density field of S039, rho_v(x,y,z,t)",
+      "units": "kg m^-3",
+      "typical": 6e-07
+    },
+    {
+      "name": "J",
+      "latex": "\\mathbf{J}",
+      "meaning": "total water mass flux of S039 (diffusive plus anti-trapping)",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-07
+    },
+    {
+      "name": "F_E",
+      "latex": "\\mathbf{F}_E",
+      "meaning": "energy flux of S039, -k(phi) grad T + L_sub J",
+      "units": "W m^-2",
+      "typical": 1
+    },
+    {
+      "name": "e_en",
+      "latex": "e",
+      "meaning": "energy per unit volume of S039, C(phi)(T-T_0) + L_sub (1-phi) rho_v",
+      "units": "J m^-3",
+      "typical": 1000
+    },
+    {
+      "name": "C_phi",
+      "latex": "C(\\phi)",
+      "meaning": "interpolated volumetric heat capacity phi rho_i c_i + (1-phi) C_g (S039)",
+      "units": "J m^-3 K^-1",
+      "typical": 900000
+    },
+    {
+      "name": "k_phi",
+      "latex": "k(\\phi)",
+      "meaning": "linear conductivity interpolation phi k_i + (1-phi) k_a (S039, kept)",
+      "units": "W m^-1 K^-1",
+      "typical": 1.2
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "ice density (parameters.json)",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "L_sub",
+      "latex": "L_{sub}",
+      "meaning": "latent heat of sublimation (parameters.json)",
+      "units": "J kg^-1",
+      "typical": 2830000
+    },
+    {
+      "name": "c_i",
+      "latex": "c_i",
+      "meaning": "specific heat of ice (parameters.json)",
+      "units": "J kg^-1 K^-1",
+      "typical": 1960
+    },
+    {
+      "name": "C_g",
+      "latex": "C_g",
+      "meaning": "volumetric heat capacity of the pore air at T_0 (S038, S039)",
+      "units": "J m^-3 K^-1",
+      "typical": 1840
+    },
+    {
+      "name": "k_i",
+      "latex": "k_i",
+      "meaning": "thermal conductivity of ice (parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 2.29
+    },
+    {
+      "name": "k_a",
+      "latex": "k_a",
+      "meaning": "thermal conductivity of pore air (parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 0.02
+    },
+    {
+      "name": "T_0",
+      "latex": "T_0",
+      "meaning": "energy reference temperature (ice at T_0 has zero energy), equal to T_ref of S038",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "W",
+      "latex": "W",
+      "meaning": "diffuse-interface width (numerical length, S031/S039)",
+      "units": "m",
+      "typical": 7e-07
+    },
+    {
+      "name": "v_n",
+      "latex": "v_n",
+      "meaning": "normal velocity of the ice surface, positive for growth, field on the interface v_n(x,y,z,t)",
+      "units": "m s^-1",
+      "typical": 1e-09
+    },
+    {
+      "name": "T_I",
+      "latex": "T_I",
+      "meaning": "local interface temperature: leading-order inner temperature T_* at the ice surface, T_I(x,y,z,t)",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "dTn_i",
+      "latex": "\\partial_nT_i",
+      "meaning": "normal derivative n.grad T of the outer ice-side temperature extrapolated to the interface (n from ice into gas), dTn_i(x,y,z,t)",
+      "units": "K m^-1",
+      "typical": 100
+    },
+    {
+      "name": "dTn_g",
+      "latex": "\\partial_nT_g",
+      "meaning": "normal derivative n.grad T of the outer gas-side temperature extrapolated to the interface, dTn_g(x,y,z,t)",
+      "units": "K m^-1",
+      "typical": 10000
+    },
+    {
+      "name": "dT_jump",
+      "latex": "\\Delta T_W",
+      "meaning": "temperature jump T_g(0) - T_i(0) between the gas-side and ice-side outer temperatures extrapolated to the interface, dT_jump(x,y,z,t); a numerical error of the diffuse interface",
+      "units": "K",
+      "typical": 0.02
+    },
+    {
+      "name": "J_k",
+      "latex": "J_k",
+      "meaning": "jump coefficient of the linear conductivity interpolation, ln(k_i/k_a)/sqrt2, derived here (S9)",
+      "units": "1",
+      "typical": 3.352
+    },
+    {
+      "name": "dq_rel",
+      "latex": "\\delta_q",
+      "meaning": "relative error of the steady heat flux through an ice layer and a gas layer in series caused by the diffuse-interface resistance (positive: diffuse model conducts more)",
+      "units": "1",
+      "typical": 0.02
+    },
+    {
+      "name": "ell_T",
+      "latex": "\\ell_T",
+      "meaning": "thermal length: thickness of the gas region over which the outer gas temperature varies",
+      "units": "m",
+      "typical": 0.0001
+    },
+    {
+      "name": "ell_i",
+      "latex": "\\ell_i",
+      "meaning": "thickness of the ice layer in the series-conduction example",
+      "units": "m",
+      "typical": 1e-05
+    },
+    {
+      "name": "dT_GT",
+      "latex": "\\delta T_{GT}",
+      "meaning": "Gibbs-Thomson temperature offset T_GT - T_g(0): solvability-weighted inner temperature at which the phase field evaluates rho_vs, minus the gas-side outer temperature at the interface, dT_GT(x,y,z,t)",
+      "units": "K",
+      "typical": 0.02
+    },
+    {
+      "name": "G_g",
+      "latex": "G_g",
+      "meaning": "gas-gradient coefficient of the Gibbs-Thomson temperature offset for k_i/k_a = 114.5, derived here (S11)",
+      "units": "1",
+      "typical": 3.361
+    },
+    {
+      "name": "G_i",
+      "latex": "G_i",
+      "meaning": "ice-gradient coefficient of the Gibbs-Thomson temperature offset for k_i/k_a = 114.5, derived here (S11)",
+      "units": "1",
+      "typical": -3.361
+    },
+    {
+      "name": "r",
+      "latex": "r",
+      "meaning": "signed distance to the interface (phi = 1/2) along n, positive into the gas",
+      "units": "m",
+      "typical": 1e-07
+    },
+    {
+      "name": "eta",
+      "latex": "\\eta",
+      "meaning": "inner coordinate r/W",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "phi0",
+      "latex": "\\phi_0(\\eta)",
+      "meaning": "leading-order inner profile (1 - tanh(eta/sqrt2))/2 (S041 S3)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "T_s",
+      "latex": "T_*",
+      "meaning": "leading-order inner temperature, constant across the interface; equals T_I",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "Phi_h",
+      "latex": "\\Phi(\\eta)",
+      "meaning": "inner conductive flux variable k(phi0) dT/dr",
+      "units": "W m^-2",
+      "typical": 100
+    },
+    {
+      "name": "q_i",
+      "latex": "q_i",
+      "meaning": "k_i dTn_i, outer ice-side value of Phi",
+      "units": "W m^-2",
+      "typical": 200
+    },
+    {
+      "name": "q_g",
+      "latex": "q_g",
+      "meaning": "k_a dTn_g, outer gas-side value of Phi",
+      "units": "W m^-2",
+      "typical": 200
+    },
+    {
+      "name": "L_eff",
+      "latex": "L_{eff}",
+      "meaning": "effective latent heat per unit ice volume, rho_i L_sub - (rho_i c_i - C_g)(T_* - T_0)",
+      "units": "J m^-3",
+      "typical": 2600000000
+    },
+    {
+      "name": "s_k",
+      "latex": "s",
+      "meaning": "conductivity ratio k_i/k_a",
+      "units": "1",
+      "typical": 114.5
+    },
+    {
+      "name": "kappa",
+      "latex": "\\kappa(p)",
+      "meaning": "normalized conductivity k(p)/k_a = 1 + (s-1)p",
+      "units": "1",
+      "typical": 57
+    },
+    {
+      "name": "p",
+      "latex": "p",
+      "meaning": "integration variable equal to phi0",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "chi",
+      "latex": "\\chi",
+      "meaning": "interface curvature, positive where the ice is convex",
+      "units": "m^-1",
+      "typical": 200000
+    },
+    {
+      "name": "Theta",
+      "latex": "\\Theta(\\eta)",
+      "meaning": "Heaviside step, 1 for eta > 0 (gas side)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "tau_g",
+      "latex": "\\tau_g(p)",
+      "meaning": "inner temperature shape driven by the gas gradient, part of (T(eta)-T_*)/(W dTn_g)",
+      "units": "1",
+      "typical": 0.1
+    },
+    {
+      "name": "tau_i",
+      "latex": "\\tau_i(p)",
+      "meaning": "inner temperature shape driven by the ice gradient, part of (T(eta)-T_*)/(W dTn_i)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "R_W",
+      "latex": "R_W",
+      "meaning": "interface thermal resistance per unit area of the diffuse interface at rest",
+      "units": "m^2 K W^-1",
+      "typical": -0.0001
+    },
+    {
+      "name": "q_s",
+      "latex": "q",
+      "meaning": "uniform steady heat flux in the series example",
+      "units": "W m^-2",
+      "typical": 100
+    },
+    {
+      "name": "DT_0",
+      "latex": "\\Delta T_0",
+      "meaning": "imposed temperature difference across the series example",
+      "units": "K",
+      "typical": 0.1
+    },
+    {
+      "name": "M_g",
+      "latex": "M_g",
+      "meaning": "gas-gradient jump coefficient int[(1-phi0)/k - Theta/k_a] d eta for a general interpolation",
+      "units": "m K W^-1",
+      "typical": -170
+    },
+    {
+      "name": "M_i",
+      "latex": "M_i",
+      "meaning": "ice-gradient jump coefficient int[phi0/k - Theta(-eta)/k_i] d eta for a general interpolation",
+      "units": "m K W^-1",
+      "typical": 1.5
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Reduced energy equation",
+      "why": "Subtracting $L_{sub}$ times the water balance $R_3$ of S039 from the energy balance $R_4$ removes the vapor terms and the whole water flux $\\mathbf{J}$, including anti-trapping and limiter. What remains is conduction with the latent-heat source $L_{sub}\\rho_i\\partial_t\\phi$, which is what the inner analysis needs.",
+      "from": [
+        "given",
+        "A2"
+      ],
+      "operation": "$R_4-L_{sub}R_3$ of S039",
+      "latex": "\\partial_t\\big[C(\\phi)(T-T_0)\\big]-L_{sub}\\rho_i\\,\\partial_t\\phi=\\nabla\\cdot\\big(k(\\phi)\\nabla T\\big)",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1: R4 - L_sub*R3 - reduced = 0"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Bulk limits equal the S038 heat equations",
+      "why": "In bulk ice ($\\phi=1$) and bulk gas ($\\phi=0$), $\\partial_t\\phi=0$, and S1 becomes the S038 ice equation and the S038 gas equation (gas energy minus $L_{sub}$ times its vapor equation). The outer problem is therefore the S038 problem.",
+      "from": [
+        "S1",
+        "A5"
+      ],
+      "operation": "substitute $\\phi=1$ and $\\phi=0$",
+      "latex": "\\phi=1:\\ \\rho_ic_i\\partial_tT=\\nabla\\cdot(k_i\\nabla T),\\qquad\\phi=0:\\ C_g\\partial_tT=\\nabla\\cdot(k_a\\nabla T)",
+      "check": {
+        "function": "check_s2",
+        "printed": "S2: ice bulk minus S038 ice eq: 0 ; gas bulk minus S038 reduced gas eq: 0"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Inner equation in the moving frame",
+      "why": "Near the interface, $\\partial_t\\to-v_n\\partial_r$ and $\\nabla\\cdot(k\\nabla T)\\to\\partial_r(k\\partial_rT)+\\chi k\\partial_rT$ (S041 S4). At order $W^{-2}$, $\\partial_\\eta(k\\partial_\\eta T)=0$ with bounded matching forces $T=T_*\\equiv T_I$, constant across the interface. At the next order, with $\\Phi=k(\\phi_0)\\partial_rT$, the equation below holds; the $\\chi\\Phi$ term is $O(W\\chi)$ and is treated in S6.",
+      "from": [
+        "S1",
+        "A3",
+        "A4"
+      ],
+      "operation": "change to the inner normal coordinate of a moving interface and expand in $W$",
+      "latex": "\\partial_r\\Phi=-v_n\\,\\partial_r\\big[C(\\phi_0)(T_*-T_0)\\big]+L_{sub}\\rho_iv_n\\,\\partial_r\\phi_0,\\qquad\\Phi=k(\\phi_0)\\,\\partial_rT",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: d_t F(r - v t) + v d_r F = 0 ; gas-side growth of T0 with flux c: Y*c/k_a -> bounded as Y->oo only if c = 0"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Inner flux profile",
+      "why": "Integrating S3 from the ice side, where $\\Phi\\to q_i=k_i\\partial_nT_i$, gives $\\Phi$ inside the interface. Because $C$ is linear in $\\phi$, $\\Phi$ is the $\\phi_0$-weighted mean of the two outer fluxes, and its gas-side limit is $q_g=q_i-v_nL_{eff}$.",
+      "from": [
+        "S3"
+      ],
+      "operation": "integrate S3 over $(-\\infty,r)$",
+      "latex": "\\Phi(\\eta)=\\phi_0q_i+(1-\\phi_0)q_g,\\qquad q_i-q_g=v_nL_{eff},\\quad L_{eff}=\\rho_iL_{sub}-(\\rho_ic_i-C_g)(T_*-T_0)",
+      "check": {
+        "function": "check_s4",
+        "printed": "S4: Phi - [p q_i + (1-p) q_g] = 0 ; Phi(p=0) - q_g = 0"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Latent-heat balance recovered at the local temperature",
+      "why": "Inserting $q_i=k_i\\partial_nT_i$ and $q_g=k_a\\partial_nT_g$ into S4 gives exactly the S038 interface heat balance. The latent heat $\\rho_iL_{sub}v_n$ and the sensible-heat term are both evaluated at the local interface temperature $T_I=T_*$. This is $R_1$.",
+      "from": [
+        "S4",
+        "A5"
+      ],
+      "operation": "substitute the outer fluxes into $q_i-q_g=v_nL_{eff}$",
+      "latex": "\\rho_iL_{sub}v_n=k_i\\partial_nT_i-k_a\\partial_nT_g+(\\rho_ic_i-C_g)(T_I-T_0)v_n",
+      "check": {
+        "function": "check_s5",
+        "printed": "S5: L_eff v_n - (q_i - q_g) minus S038 R7 = 0"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "No O(W) correction to the heat balance",
+      "why": "At first order, the heat balance carries a stretching term ($\\chi v_nW$ times the excess of $C(\\phi_0)(T_*-T_0)-L_{sub}\\rho_i\\phi_0$) and a surface-conduction term ($\\chi W$ times the excess of $\\Phi$). Both excesses are multiples of $\\int(\\phi_0-\\Theta(-\\eta))d\\eta$, which vanishes by the symmetry of $\\phi_0$ (as in S041 S14). So S5 holds without $O(W)$ corrections.",
+      "from": [
+        "S3",
+        "S4",
+        "A4"
+      ],
+      "operation": "evaluate the excess integrals",
+      "latex": "\\int_{-\\infty}^{\\infty}\\big(\\phi_0-\\Theta(-\\eta)\\big)d\\eta=0,\\qquad\\int_{-\\infty}^{\\infty}\\big(\\Phi-q_g\\Theta(\\eta)-q_i\\Theta(-\\eta)\\big)d\\eta=0",
+      "check": {
+        "function": "check_s6",
+        "printed": "S6: int (phi0 - Theta(-eta)) d eta = 0.0 ; flux excess / (q_i - q_g) = int_0^inf phi0 - int_-inf^0 (1-phi0) = 0.0"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Total energy still conserved exactly",
+      "why": "$R_4$ of S039 is unchanged because the linear interpolation is kept, so it remains a pure divergence law. Its integral over a closed or periodic domain is zero (requirement 4.3). The bounds of S039 S8 and S9 do not involve $k$ or $C$ and are unchanged (requirement 4.8).",
+      "from": [
+        "given",
+        "S1"
+      ],
+      "operation": "integrate $R_4$ over $\\Omega$ and apply the divergence theorem",
+      "latex": "\\frac{d\\mathcal{E}}{dt}=\\frac{d}{dt}\\int_\\Omega e\\,dV=-\\oint_{\\partial\\Omega}\\mathbf{F}_E\\cdot\\boldsymbol{\\nu}\\,dA=0",
+      "check": {
+        "function": "check_s7",
+        "printed": "S7: F_E(ell) - F_E(0) = 0 ; numeric int_0^1 d_x F_E dx = -6.78e-21"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Temperature jump from matching",
+      "why": "The first-order inner temperature is $T=T_*+W\\int_0^\\eta\\Phi/k\\,d\\eta'$. Matching it to the outer fields, extrapolated linearly to $r=0$ on each side, gives a jump equal to the excess of $\\Phi/k$ over the sharp profile. This is Almgren's temperature jump (claim karma_2001_01ba-c003), here for linear $k$.",
+      "from": [
+        "S4",
+        "A3"
+      ],
+      "operation": "asymptotic matching of the inner $T$ to the outer extrapolations on both sides",
+      "latex": "\\Delta T_W=T_g(0)-T_i(0)=W\\big(q_gM_g+q_iM_i\\big),\\ M_g=\\int\\Big[\\frac{1-\\phi_0}{k(\\phi_0)}-\\frac{\\Theta(\\eta)}{k_a}\\Big]d\\eta,\\ M_i=\\int\\Big[\\frac{\\phi_0}{k(\\phi_0)}-\\frac{\\Theta(-\\eta)}{k_i}\\Big]d\\eta",
+      "check": {
+        "function": "check_s8",
+        "printed": "S8: (T_g(0)-T_i(0))/W direct = -3.016883344 ; J_g g_g + J_i g_i = -3.016883344"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Closed form of the jump for linear conductivity",
+      "why": "With $p=\\phi_0$, $d\\eta=-dp/(\\sqrt2p(1-p))$ and $k=k_a\\kappa(p)$, the integrals of S8 are elementary: $k_aM_g=-\\ln s/\\sqrt2$ and $k_iM_i=+\\ln s/\\sqrt2$. The jump is therefore $J_kW(\\partial_nT_i-\\partial_nT_g)$, which vanishes only for $k_i=k_a$. This is $R_2$ and $R_3$.",
+      "from": [
+        "S8",
+        "A6"
+      ],
+      "operation": "substitute $p=\\phi_0$ and integrate by partial fractions",
+      "latex": "\\Delta T_W=WJ_k\\big(\\partial_nT_i-\\partial_nT_g\\big),\\qquad J_k=\\frac{1}{\\sqrt2}\\ln\\frac{k_i}{k_a}=3.352092604",
+      "check": {
+        "function": "check_s9",
+        "printed": "S9: s=2.00 J_g=-0.4901290717 (-ln s/sqrt2=-0.4901290717) J_i=0.4901290717 ; s=10.00 J_g=-1.628173534 ; s=114.50 J_g=-3.352092604 (-ln s/sqrt2=-3.352092604) J_i=3.352092604 ; J_k = 3.352092604"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "O(W/ell_T) error of the gas-side heat flux",
+      "why": "At rest, $q$ is uniform, so S9 acts as an interface resistance $R_W=WJ_k(1/k_i-1/k_a)<0$: the diffuse interface conducts better than the sharp one. Adding it to an ice layer $\\ell_i$ and a gas layer $\\ell_T$ in series gives the relative flux error $R_4$. When the gas dominates, it is $J_k(1-k_a/k_i)W/\\ell_T\\approx3.32W/\\ell_T$: 23% at $W=0.7\\,\\mu$m and $\\ell_T=10\\,\\mu$m, and 2.3% at $\\ell_T=100\\,\\mu$m.",
+      "from": [
+        "S9"
+      ],
+      "operation": "solve series conduction $\\Delta T_0=q(\\ell_i/k_i+\\ell_T/k_a+R_W)$ and expand to first order in $W$",
+      "latex": "\\delta_q=\\frac{q-q_{sharp}}{q_{sharp}}=J_kW\\frac{1/k_a-1/k_i}{\\ell_i/k_i+\\ell_T/k_a}+O\\big((W/\\ell_T)^2\\big)\\approx3.32\\frac{W}{\\ell_T}",
+      "check": {
+        "function": "check_s10",
+        "printed": "S10: first-order rel. flux error - target = 0 ; W=7.0e-07 ell_T=1e-05: dq/q = 0.2326 ; W=7.0e-07 ell_T=1e-04: dq/q = 0.0233 ; W=2.0e-07 ell_T=1e-05: dq/q = 0.0665"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "Gibbs-Thomson temperature offset",
+      "why": "The phase field evaluates $\\rho_{vs}(T)$ at the weighted inner temperature $T_{GT}=T_*+W\\int_0^130p^2(1-p)^2\\tau(p)dp$, with the even weight $g'(\\phi_0)\\phi_0'$ of S041 S15. The inner $T$ has a kink (flat in ice, steep in gas), so the offset from $T_g(0)$ is $O(W)$, not the $O(W^2)$ of S041 S15. The coefficients give $G_g=-G_i=3.3612$, so $T_{GT}\\approx T_i(0)$. For $\\partial_nT_g=10^4$ K/m at rest and $W=0.7\\,\\mu$m, the offset is 0.023 K, a relative $\\rho_{vs}$ error of $3.8\\times10^{-3}$; it vanishes without a gradient.",
+      "from": [
+        "S4",
+        "S9",
+        "A4"
+      ],
+      "operation": "integrate the inner $T$ against the solvability weight and subtract the gas-side extrapolation",
+      "latex": "\\delta T_{GT}=W\\big(G_g\\partial_nT_g+G_i\\partial_nT_i\\big),\\ \\tau_g=-\\tfrac{1}{\\sqrt2}\\ln\\frac{(s+1)p}{\\kappa(p)},\\ \\tau_i=-\\tfrac{1}{\\sqrt2}\\ln\\frac{\\kappa(p)}{(1-p)(s+1)},\\ G_g=3.361208,\\ G_i=-3.361208",
+      "check": {
+        "function": "check_s11",
+        "printed": "S11: tau_g(0.2) closed 0.01813193657 quad 0.01813193657 ; tau_i closed 0.9621262069 quad 0.9621262069 ; (T_g(0)-T_*)/W: g_g coeff -3.3582414 (-ln(s+1)/sqrt2 = -3.3582414) g_i coeff 3.3582414 ; G_g = 3.361208 ; G_i = -3.361208 ; rest example dT_GT = 2.332e-02 K ; relative rho_vs offset = 3.833e-03 ; d0 chi at R=5um = 2.661e-04"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "No jump-free interpolation is adopted",
+      "why": "No checked claim in the inputs gives a jump-free conductivity interpolation or a heat anti-trapping current. Claims echebarria_2004_5e35-c079 and -c145 say that, without anti-trapping, all conditions can be met only for weak contrast, while here $k_i/k_a=114.5$. My test of the harmonic interpolation removes the jump at rest but leaves $M_g=-M_i\\ne0$ for $v_n\\ne0$. So the linear $k(\\phi)$ is kept, and $\\Delta T_W$, $\\delta_q$ and $\\delta T_{GT}$ are carried as named errors for the bounds step.",
+      "from": [
+        "S8",
+        "S9"
+      ],
+      "operation": "evaluate $M_g$ and $M_i$ of S8 for the harmonic interpolation; review of the claims",
+      "latex": "\\frac1k=\\frac{\\phi}{k_i}+\\frac{1-\\phi}{k_a}:\\ \\int\\Big(\\frac1k-\\frac{\\Theta(\\eta)}{k_a}-\\frac{\\Theta(-\\eta)}{k_i}\\Big)d\\eta=0,\\ \\ M_g=-M_i=\\Big(\\frac1{k_i}-\\frac1{k_a}\\Big)\\int\\phi_0(1-\\phi_0)d\\eta\\ne0",
+      "check": {
+        "function": "check_s12",
+        "printed": "S12: harmonic k: rest-state excess int(1/k - step) = -4.2661e-14 ; M_g = -35.046559 ; M_i = 35.046559 ; int phi0(1-phi0)(1/k_i-1/k_a) = -35.046559"
+      }
+    },
+    {
+      "id": "S13",
+      "title": "Units",
+      "why": "Every term of $R_1$ is a heat flux, the terms of $R_2$ and $R_5$ are temperatures, $\\delta_q$ is dimensionless, and both parts of $L_{eff}$ are in J/m$^3$.",
+      "from": [
+        "S5",
+        "S9",
+        "S10",
+        "S11"
+      ],
+      "operation": "pint unit evaluation of every term",
+      "latex": "[\\rho_iL_{sub}v_n]=[k_i\\partial_nT_i]=[(\\rho_ic_i-C_g)(T_I-T_0)v_n]=\\mathrm{W\\,m^{-2}},\\ [W\\partial_nT]=\\mathrm K,\\ [\\delta_q]=1",
+      "check": {
+        "function": "check_s13",
+        "printed": "S13: R1 terms: 4 x kilogram / second ** 3 ; R2/R5 terms: kelvin kelvin ; R4 term: dimensionless ; L_eff: kilogram / meter / second ** 2 (both)"
+      }
+    },
+    {
+      "id": "S14",
+      "title": "Collected result",
+      "why": "This collects S5, S9, S10 and S11 as residuals $R_1$ to $R_7$. I parsed the result string and compared it with a symbolic build. The only difference is $6\\times10^{-11}$ in $R_3$, from rounding $J_k$ to ten digits.",
+      "from": [
+        "S5",
+        "S9",
+        "S10",
+        "S11"
+      ],
+      "operation": "collect the equations",
+      "latex": "(R_1,\\dots,R_7)=0",
+      "check": {
+        "function": "check_result",
+        "printed": "RESULT: len 7 ; diffs: [0, 0, 6.14824e-11, 0, 0, 0, 0]"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; $T$ from $-80$ to $0\\,^\\circ$C with differences of order 1 K (task.json).",
+    "A2: The S039 equations are taken as given; the reduced energy equation S1 holds for any water flux $\\mathbf{J}$, so the positivity limiter and the anti-trapping flux do not enter the heat analysis.",
+    "A3: Thin-interface hypotheses as in S041: $W\\ll\\ell_T$ and $W\\ll1/|\\chi|$, quasi-static inner region, expansion to first order in $W/\\ell_T$ and $W\\chi$.",
+    "A4: Inner profile $\\phi_0=\\tfrac12(1-\\tanh(\\eta/\\sqrt2))$ with the sharp interface at $\\phi=1/2$ (S041 S3); the Gibbs-Thomson solvability weight is $g'(\\phi_0)\\phi_0'$ (S041 S8, S15).",
+    "A5: The S038 sharp-interface heat problem (bulk conduction, $T_i=T_g$, the latent-heat balance) is the target, with $T_0=T_{ref}$.",
+    "A6: Constant conductivities $k_i=2.29$ and $k_a=0.02$ W m$^{-1}$K$^{-1}$ (parameters.json), so $s=k_i/k_a=114.5$; the linear $k(\\phi)$ of S039 is kept."
+  ],
+  "neglected": [
+    {
+      "effect": "Second-order thin-interface terms, $O((W/\\ell_T)^2)$ and $O((W\\chi)^2)$, in the heat problem",
+      "why": "S10 is exact to first order. The next term is about $(3.3W/\\ell_T)^2$: 5% at $W/\\ell_T=0.07$ and $5\\times10^{-5}$ at $W/\\ell_T=0.002$. It scales as $W^2$ and belongs to the bounds step."
+    },
+    {
+      "effect": "Temperature variation across the interface inside the sensible-heat term $C(\\phi)(T-T_0)$",
+      "why": "It adds a stretching excess of order $\\chi v_nW\\rho_ic_i\\Delta T_W$. Relative to $\\rho_iL_{sub}v_n$ this is $(c_i\\Delta T_W/L_{sub})W\\chi\\approx10^{-6}$."
+    },
+    {
+      "effect": "Inner time derivatives (non-quasi-static inner region)",
+      "why": "Relative size $W^2/(\\kappa_{th}t)$, with $\\kappa_{th}\\ge1.3\\times10^{-6}$ m$^2$/s and $t\\ge1$ s, which is below $10^{-6}$."
+    },
+    {
+      "effect": "Temperature dependence of $k_i$, $k_a$ and $L_{sub}$",
+      "why": "parameters.json gives constants; across 1 K the change is below 1% and does not enter the jump at first order."
+    },
+    {
+      "effect": "Stefan flow, vapor heat capacity, surface energy in the energy balance",
+      "why": "Carried over from S038 and S039 (relative sizes $\\le0.6\\%$, $\\le0.4\\%$ of $C_g$, and about $8\\times10^{-4}$)."
+    },
+    {
+      "effect": "Kept on purpose, not dropped: temperature jump $\\Delta T_W$, flux error $\\delta_q$ and Gibbs-Thomson offset $\\delta T_{GT}$",
+      "why": "They are in the result as named errors. $\\delta_q\\approx3.3W/\\ell_T$, which is 2 to 23% at $W=0.7\\,\\mu$m for $\\ell_T$ from 100 down to 10 $\\mu$m. $\\delta T_{GT}\\approx3.36W(\\partial_nT_g-\\partial_nT_i)$, a relative $\\rho_{vs}$ error of about $4\\times10^{-3}$ at 1 K per 100 $\\mu$m. Both must enter the bounds on $W$."
+    }
+  ],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "S041 S15 states that the Gibbs-Thomson temperature error is O(W^2), but that assumed a linear temperature profile across the interface. With k_i/k_a = 114.5 the inner temperature has a kink (flat in ice, steep in gas). The offset is then O(W): dT_GT = 3.36 W (dTn_g - dTn_i), so the phase field effectively evaluates rho_vs at the ice-side temperature. At 1 K per 100 um and W = 0.7 um this is a relative rho_vs error of about 4e-3, larger than d0*chi for R = 5 um. It vanishes without a gradient, so the curvature test at uniform T is unaffected, but the temperature-gradient test is not. Should the bounds step treat this as a W/ell_T error, together with the flux error delta_q = 3.3 W/ell_T?"
+    },
+    {
+      "to": "foreman",
+      "text": "No checked claim supports a jump-free heat interpolation or a heat anti-trapping current, so linear k(phi) is kept, as instructed. A harmonic interpolation (1/k linear in phi) removes the jump only at rest. If the bounds on W from delta_q = 3.3 W/ell_T turn out too strict for requirement 4.10, should a reader step look for the thermal analog? Search terms: 'phase-field unequal thermal conductivity thin-interface', 'Almgren 1999 second-order phase field asymptotics', 'Ohno Matsumoto quantitative phase-field unequal diffusivities'."
+    }
+  ]
+}

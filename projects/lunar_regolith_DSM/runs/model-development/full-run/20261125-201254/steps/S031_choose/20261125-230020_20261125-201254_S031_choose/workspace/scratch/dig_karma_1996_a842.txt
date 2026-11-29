@@ -1,0 +1,27 @@
+### karma_1996_a842
+Q Q1: How does the thin-interface asymptotic analysis allow an interface width much larger than the capillary length, and what correction terms does it introduce?
+Q Q2: How is an arbitrary (including vanishing) interface kinetic coefficient recovered, and what relation links the phase-field relaxation time, interface width and coupling constant to the physical kinetic coefficient and capillary length?
+Q Q3: What conditions on the interface width relative to the diffusion length or the pattern scale are stated for the results to be accurate?
+Q Q4: What mesh resolution of the interface is stated as needed, and what computational savings are reported?
+FLAG: Eq. (11)/(13) bracket signs and fractions read from a scanned page; appear clear. Printed units for W, tau, D, beta, d0 are not given (nondimensional model).
+FLAG: Detailed derivation deferred to unpublished Ref. [16].
+FLAG: The paper does not state a required number of grid points across the interface. It gives only W=1 and h=0.4 chosen by convergence testing, so any grid-points-per-interface figure would be an inference. I did not make one.
+FLAG: The savings figures are for 2D dendritic solidification of a pure melt with zero kinetic coefficient. The 3D factor of about 100 is an unsupported estimate in the text, not a reported run.
+c003 p2 | Gibbs-Thomson condition with an arbitrarily small or zero
+c004 p2 | we look for traveling solutions of Eqs. (5) and (6) in a frame moving with the interface
+c008 p3 | It is the main result of this paper which makes it possible to extend the phase-field approach.
+c009 p3 | In contrast, the validity of Eq. (13) is not subject to this constraint on
+c010 p3 | We note that there are still four constraints
+c011 p3 | it can be made to vanish by choosing
+c012 p4 | quantitative agreement is remarkably good over the whole
+c014 p1 | These results make it possible to resolve a smaller capillary length to interface thickness ratio
+c015 p2 | this constraint requires phase-field simulations on large lattices
+c016 p2 | Furthermore, even in this range, two-dimensional lattices on the order of
+c017 p3 | represents the correction to the interface kinetic coefficient arising from the variation
+c018 p3 | it can be made to vanish by choosing
+c019 p3 | did not change in value by more than one or two percent
+c020 p3 | which was discretized using a nine-point formula with nearest and next nearest neighbors
+c021 p3 | denotes the CPU time in hours for simulations on a DEC Alpha 3000-700 workstation
+c022 p4 | Table I shows that accurate simulations are still possible at a very small
+c023 p4 | This gain can be estimated by noting that the CPU time
+c024 p4 | Quantitative three-dimensional simulations of dendritic growth which take full advantage of the cubic anisotropy to reduce computations require about

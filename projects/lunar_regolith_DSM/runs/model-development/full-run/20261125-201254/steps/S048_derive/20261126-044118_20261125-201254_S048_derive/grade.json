@@ -1,0 +1,160 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 14
+  },
+  "checks": [
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "14 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 8",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 8 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 9",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 9 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 10",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 10 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 11",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 11 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 12",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 12 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 13",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 13 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 14",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 14 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "16 of 16 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'rho_vs=6.1480e-07 kg/m3, D_v=1.1633e-05 m2/s; re-predicted tau(alpha=1e-4)=4.6236e+07 s (S041 printed 4.6230e+07)\\nS1: T=273.15: rho_vs=4.8476e-03 kg/m3, D_v=2.1777e-05 m2/s; re-predicted tau(alpha=1e-4)=6.9722e+03 s (S041 printed 6.9720e+03)\\nS1: log-linear B = -5917.4 K, D exponent n = 1.8092; at 233.15 K: rho_vs=1.1787e-04, D_v=1.6352e-05\\nS1: gamma_T = dln(rho_vs)/dT = 0.1586, 0.1089, 0.0793 1/K\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': \": phi width (0.015-0.985) = 5.9179 W ; psi width = 7.0131 xi_g\\nS2: c_W = 5.92/5.9179*... W >= 1.0004 h for 5.92 spacings ; c_xi = 5/7.0131 = 0.7129\\nS2: quote_check ok: {'yu_chen_thornton_2012-c063': True, 'yu_chen_thornton_2012-c139': True, 'yu_chen_thornton_2012-c119': True, 'yu_chen_thornton_2012-c120': True, 'yu_chen_thornton_2012-c121': True, 'yang_2023_b568-c046': True, 'li_2009-c048': True}\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': '7e-05 m ; dbeta/beta(|U_i|=1) = 6.27e-13\\nS3: T=193.15 a=1.0: ell_k=9.767e-08 m ; dbeta/beta(|U_i|=1) = 6.27e-10\\nS3: T=233.15 a=0.001: ell_k=1.250e-04 m ; dbeta/beta(|U_i|=1) = 9.39e-11\\nS3: T=233.15 a=1.0: ell_k=1.250e-07 m ; dbeta/beta(|U_i|=1) = 9.39e-08\\nS3: T=273.15 a=0.001: ell_k=1.537e-04 m ; dbeta/beta(|U_i|=1) = 3.14e-09\\nS3: T=273.15 a=1.0: ell_k=1.537e-07 m ; dbeta/beta(|U_i|=1) = 3.14e"
+    }
+  ],
+  "exit": 0
+}

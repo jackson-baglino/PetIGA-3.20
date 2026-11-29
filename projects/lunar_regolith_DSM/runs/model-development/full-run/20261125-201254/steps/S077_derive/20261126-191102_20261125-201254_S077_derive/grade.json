@@ -1,0 +1,25 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 0
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'rho_v', 'T', 'psi_s', 'pore_mask', 'S_sh', 'S_inv', 'a_g', 'D_v', 'rho_vs', 'tau_phi', 'G_lim', 'lam_c', 'f_i', 'f_g', 'f_r']"
+    },
+    {
+      "check": "parses",
+      "pass": false,
+      "details": "result_expr longer than 6000 characters"
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "18 of 18 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: d_t phi from R_phi = (-G*tau*w + 30*U*lam*psi*(phi(x, t) - 1)**2*phi(x, t)**2 + W**2*psi*Derivative(phi(x, t), (x, 2)) - 4*psi*phi(x, t)**3 + 6*psi*phi(x, t)**2 - 2*psi*phi(x, t))/(tau*w) ; contains d_xx phi: True\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: -d_t S - d_r J = 0 ; J - target = 0\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: J_at = p*v*(p - 1)*(rho_i - rho_v) ; J_d(delta_a=0) = -v*(p - 1)**2*(rho_i - rho_v) ; d_r rho_v - v(rho_i-rho_v)(1-phi0)/D = 0\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: eigenvalues [a, (a*epsilon_n**2 + g_x**2 + g_y**2)/(epsilon_n**2 + g_x**2 + g_y**2)] ; M t - a t = [0, 0] ; normal eigenvalue (a*epsilon_n**2 + g_x**2 + g_y**2)/(epsilon_n**2 + g_x**2 + g_y**2) ; M(a_g=1) - I = [0, 0, 0, 0]\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: d_r rho_v = -v*(p - 1)*(rho_i + rho_v*(delta_a - 1))/(D*M_n) ; (M_n=1, delta_a=0) minus S3 target = 0 ; relative change from delta_a with M_n=1 = delta_a*rho_v/(rho_i - rho_v)\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'Fp-F=-7.854e-06 (-pi c/4=-7.854e-06) Fm-F=2.4819e-03 (pi c/(4 sqrt da)=2.4836e-03) IG-IG0=4.9e-16 a_k-0.55"
+    }
+  ],
+  "exit": 1
+}

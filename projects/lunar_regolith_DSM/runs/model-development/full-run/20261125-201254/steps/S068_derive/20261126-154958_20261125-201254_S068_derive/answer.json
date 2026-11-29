@@ -1,0 +1,25 @@
+{
+  "status": "blocked",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [],
+  "steps": [],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief (task.json)."
+  ],
+  "neglected": [],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "The work order says 'Everything else is as in S067', but neither the S067 work order nor any S067 or S066 output is in my inputs. My inputs are goal.md, parameters.json, S031_choice/answer, S038-S050 answers, and S055/S060/S061 claims and read summaries. I searched every input file: the names $\\delta_a$ (delta_a), $\\epsilon_\\rho$ (eps_rho), $f_{th}$ (f_th) and $\\delta_{a,min}$ (delta_a_min) appear nowhere, and neither do the 'route items 1-6'. So I cannot tell what each item asks for, how $\\delta_a$ and $\\epsilon_\\rho$ are defined (which term each regularizes, and where they enter $R_\\phi$, $R_m$ or $R_e$), or what 'leak' and 'round-off' bound $\\delta_a$ against. Please pass me the full S067 statement, or restate route items 1-6 and the definitions of $\\delta_a$, $\\epsilon_\\rho$ and $f_{th}$, in the next work order."
+    },
+    {
+      "to": "foreman",
+      "text": "Q1 of this order confirms 'your readings A4, A5 and A6' as derived choices. Those readings are from S067's work order or answer, and I do not have them. The A4-A6 in S050 are different items: $P_m\\in[0,1]$ as spline coefficients, the S048/S049 value rule, and classical solutions. Please quote the confirmed A4-A6 text so that I use the right ones."
+    },
+    {
+      "to": "foreman",
+      "text": "What I can do once the S067 text arrives, so that the retry is not blocked again: (B) the output contract and its inverse can be built on S050 S12 ($f_i=w\\phi$, $f_g=w(1-\\phi)$, $f_r=1-w$, $w=\\delta_w+(1-\\delta_w)S_m(\\psi_s)$, with the per-total-volume initial map $\\phi_0=\\min(1,f_{ice,0}/w)$ from Q4, and the initial-ice loss bounded by the ice lying where $w<f_{ice,0}$). (C) Units will be checked with pint, using declared scales. In result_expr I will use Max, Min and Abs without declaring them, as Q0 asks. I will cite only murphy_2005_322a (S061) and massman_1998_f7c2-c001 and -c007. Please confirm that c007 is the Massman claim to cite for $D_v(T)$. S050 cited -c003, -c004, -c006 and -c020, and the S060 claims list is not restated in the order."
+    }
+  ]
+}

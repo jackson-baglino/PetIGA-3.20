@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S037_derive",
+  "goal": "derive",
+  "statement": "First derivation step: state the sharp-interface free-boundary problem the chosen model must reproduce in the pore space, from brief sections 3.1 to 3.8 and parameters.json. Cover vapor diffusion in the pore air, heat conduction in ice, air and grains, the conditions at the ice-vapor surface (Hertz-Knudsen with Gibbs-Thomson, the mass balance including the density jump, and the latent-heat balance), no-flux of vapor at grain surfaces, and Young's contact-angle condition where ice meets a grain. Choose and cite the law for saturation vapor density over flat ice (from the checked claims of S021, S022 or S025) and the law for vapor diffusivity versus temperature and pressure (from S034). For each, state the range of validity against -80 to 0 C. Then write the problem in nondimensional form. Evaluate the capillary length, the kinetic length (the diffusivity times beta_sub) and the diffusion and thermal time scales at -80 C and at 0 C, at both ends of alpha_c (1e-4 and 1). These are the reference scales for the thin-interface analysis and for the bounds of requirement 4.9 in later steps. Do not yet introduce the phase field.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

@@ -1,0 +1,14 @@
+theta= 90.0 xi=0.50 R=15.0 h=0.250 -> theta_app=  89.964 dtheta=-0.036 dcos=+0.00063 rho=12.338 phi_wall_center=1.0000 gas_under=3.78e-07 fit_rms=1.60e-03 n=74
+theta= 90.0 xi=1.00 R=15.0 h=0.250 -> theta_app=  89.923 dtheta=-0.077 dcos=+0.00135 rho=12.345 phi_wall_center=1.0000 gas_under=1.01e-06 fit_rms=1.05e-03 n=62
+theta= 90.0 xi=2.00 R=15.0 h=0.250 -> theta_app=  89.297 dtheta=-0.703 dcos=+0.01227 rho=12.399 phi_wall_center=1.0000 gas_under=1.25e-05 fit_rms=1.99e-04 n=27
+theta=135.0 xi=0.50 R=15.0 h=0.250 -> theta_app= 134.456 dtheta=-0.544 dcos=+0.00675 rho=14.145 phi_wall_center=0.9999 gas_under=3.14e-05 fit_rms=2.38e-03 n=137
+theta=135.0 xi=1.00 R=15.0 h=0.250 -> theta_app= 134.899 dtheta=-0.101 dcos=+0.00125 rho=14.123 phi_wall_center=1.0000 gas_under=1.94e-05 fit_rms=2.45e-03 n=125
+theta=135.0 xi=2.00 R=15.0 h=0.250 -> theta_app= 135.087 dtheta=+0.087 dcos=-0.00107 rho=14.085 phi_wall_center=1.0000 gas_under=3.73e-05 fit_rms=2.17e-03 n=108
+theta=160.0 xi=0.50 R=15.0 h=0.250 -> theta_app= 159.280 dtheta=-0.720 dcos=+0.00437 rho=14.744 phi_wall_center=0.8970 gas_under=4.63e-02 fit_rms=2.55e-03 n=165
+theta=160.0 xi=1.00 R=15.0 h=0.250 -> theta_app= 163.971 dtheta=+3.971 dcos=-0.02143 rho=14.700 phi_wall_center=0.8236 gas_under=8.00e-02 fit_rms=2.56e-03 n=154
+theta=160.0 xi=2.00 R=15.0 h=0.250 -> theta_app= 180.000 dtheta=+20.000 dcos=-0.08451 rho=14.605 phi_wall_center=0.5403 gas_under=2.31e-01 fit_rms=4.01e-03 n=134
+theta=160.0 xi=1.00 R=10.0 h=0.250 -> theta_app= 180.000 dtheta=+20.000 dcos=-0.06271 rho=9.766 phi_wall_center=0.5743 gas_under=1.93e-01 fit_rms=2.30e-03 n=91
+theta=160.0 xi=1.00 R=20.0 h=0.250 -> theta_app= 161.384 dtheta=+1.384 dcos=-0.00798 rho=19.625 phi_wall_center=0.9294 gas_under=3.77e-02 fit_rms=3.43e-03 n=218
+theta=160.0 xi=1.00 R=30.0 h=0.250 -> theta_app= 160.055 dtheta=+0.055 dcos=-0.00033 rho=29.457 phi_wall_center=0.9882 gas_under=9.00e-03 fit_rms=5.25e-03 n=353
+theta=160.0 xi=2.00 R=30.0 h=0.250 -> theta_app= 163.133 dtheta=+3.133 dcos=-0.01729 rho=29.398 phi_wall_center=0.9736 gas_under=6.75e-02 fit_rms=5.19e-03 n=326
+theta=135.0 xi=1.00 R=15.0 h=0.125 -> theta_app= 134.959 dtheta=-0.041 dcos=+0.00050 rho=14.121 phi_wall_center=1.0000 gas_under=1.97e-05 fit_rms=6.10e-04 n=253

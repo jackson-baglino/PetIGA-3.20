@@ -1,0 +1,215 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 19
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['psi_s', 'phi', 'rho_v', 'T', 'S_sh', 'phi_c', 'f_ice', 'f_gas', 'temp_C', 'rho_vc', 'p_c', 'psi_b', 'phi_b', 'T_b', 'rho_vb', 'w_wt', 'a_g', 'm_t', 'dm_c']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "19 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": "K"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": "K"
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 8",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 8 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 9",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 9 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 10",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 10 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 11",
+      "pass": true,
+      "details": "K"
+    },
+    {
+      "check": "equation 11 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 12",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 12 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 13",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 13 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 14",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 14 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 15",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 15 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 16",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 16 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 17",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 17 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 18",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 18 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 19",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 19 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "15 of 15 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: T_off - T_hi = 0.0 ; T_hi (S087) = 273.15 K = T_m(0 degC) + 273.15 K\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: S_m branch values at 1/2: 1/2 1/2 ; dS/ds lo = m*(2*s)**m/(2*s) ; hi = m*(2 - 2*s)**(m - 1) (both > 0 on (0,1/2),(1/2,1))\\n    parsed S_sh at s=0.3 minus lo: 0 ; at s=0.8 minus hi: 0\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: f_ice + f_gas = S ; f_ice/(f_ice+f_gas) = phi\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s14', 'rerun_ok': True, 'rerun_printed': \"_hi -> {'kelvin'} OK\\nS14: temp_C - (T - T_off) -> {'kelvin'} OK\\nS14: T_b - (temp_C + T_off) -> {'kelvin'} OK\\nS14: rho_vb - rho_vc -> {'kilogram / meter ** 3'} OK\\nS14: f_ice - S phi_c -> {'dimensionless'} OK\\nS14: dm_c - (m_t - (rho_i f_ice + rho_vc f_gas)) -> {'kilogram / meter ** 3'} OK\\nS14: dm_c - (delta_w rho_i + delta_a rho_v) -> {'kilogram / meter ** 3'} OK\\nS14: guard T range -> {'kelvin'} OK\\n\", 'rerun_error': None}, {'step': 'S5', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: f_ice + f_gas = S ; f_ice/(f_ice+f_gas) = phi\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'S6: S_m(inv(p)) - p: 0 0 ; inv(S_m(s)) - s: 0 0 ; parsed psi_b minus branch: 0 0\\n', 'rerun_error': None}, {'step': 'S7', 'function': '"
+    }
+  ],
+  "exit": 0
+}

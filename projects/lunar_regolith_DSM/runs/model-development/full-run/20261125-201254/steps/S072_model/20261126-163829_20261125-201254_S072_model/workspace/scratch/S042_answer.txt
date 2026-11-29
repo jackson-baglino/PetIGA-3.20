@@ -1,0 +1,62 @@
+===== inputs/S042_answer.json done
+RESULT_EXPR: (rho_i*L_sub*v_n(x, y, z, t) - k_i*dTn_i(x, y, z, t) + k_a*dTn_g(x, y, z, t) - (rho_i*c_i - C_g)*(T_I(x, y, z, t) - T_0)*v_n(x, y, z, t), dT_jump(x, y, z, t) - W*J_k*(dTn_i(x, y, z, t) - dTn_g(x, y, z, t)), J_k - 3.352092604, dq_rel - J_k*W*(1/k_a - 1/k_i)/(ell_i/k_i + ell_T/k_a), dT_GT(x, y, z, t) - W*(G_g*dTn_g(x, y, z, t) + G_i*dTn_i(x, y, z, t)), G_g - 3.361208, G_i + 3.361208)
+RESULT_LATEX: R_1=\rho_iL_{sub}v_n-k_i\partial_nT_i+k_a\partial_nT_g-(\rho_ic_i-C_g)(T_I-T_0)v_n=0,\ R_2=\Delta T_W-WJ_k(\partial_nT_i-\partial_nT_g)=0,\ R_3=J_k-\tfrac{1}{\sqrt2}\ln\tfrac{k_i}{k_a}=J_k-3.352092604=0,\ R_4=\delta_q-J_kW\frac{1/k_a-1/k_i}{\ell_i/k_i+\ell_T/k_a}=0,\ R_5=\delta T_{GT}-W(G_g\partial_nT_g+G_i\partial_nT_i)=0,\ R_6=G_g-3.361208=0,\ R_7=G_i+3.361208=0
+-- S1 Reduced energy equation
+   why: Subtracting $L_{sub}$ times the water balance $R_3$ of S039 from the energy balance $R_4$ removes the vapor terms and the whole water flux $\mathbf{J}$, including anti-trapping and limiter. What remains is conduction with the latent-heat source $L_{sub}\rho_i\partial_t\phi$, which is what the inner analysis needs.
+   latex: \partial_t\big[C(\phi)(T-T_0)\big]-L_{sub}\rho_i\,\partial_t\phi=\nabla\cdot\big(k(\phi)\nabla T\big)
+   check: S1: R4 - L_sub*R3 - reduced = 0
+-- S2 Bulk limits equal the S038 heat equations
+   why: In bulk ice ($\phi=1$) and bulk gas ($\phi=0$), $\partial_t\phi=0$, and S1 becomes the S038 ice equation and the S038 gas equation (gas energy minus $L_{sub}$ times its vapor equation). The outer problem is therefore the S038 problem.
+   latex: \phi=1:\ \rho_ic_i\partial_tT=\nabla\cdot(k_i\nabla T),\qquad\phi=0:\ C_g\partial_tT=\nabla\cdot(k_a\nabla T)
+   check: S2: ice bulk minus S038 ice eq: 0 ; gas bulk minus S038 reduced gas eq: 0
+-- S3 Inner equation in the moving frame
+   why: Near the interface, $\partial_t\to-v_n\partial_r$ and $\nabla\cdot(k\nabla T)\to\partial_r(k\partial_rT)+\chi k\partial_rT$ (S041 S4). At order $W^{-2}$, $\partial_\eta(k\partial_\eta T)=0$ with bounded matching forces $T=T_*\equiv T_I$, constant across the interface. At the next order, with $\Phi=k(\phi_0)\partial_rT$, the equation below holds; the $\chi\Phi$ term is $O(W\chi)$ and is treated in S6.
+   latex: \partial_r\Phi=-v_n\,\partial_r\big[C(\phi_0)(T_*-T_0)\big]+L_{sub}\rho_iv_n\,\partial_r\phi_0,\qquad\Phi=k(\phi_0)\,\partial_rT
+   check: S3: d_t F(r - v t) + v d_r F = 0 ; gas-side growth of T0 with flux c: Y*c/k_a -> bounded as Y->oo only if c = 0
+-- S4 Inner flux profile
+   why: Integrating S3 from the ice side, where $\Phi\to q_i=k_i\partial_nT_i$, gives $\Phi$ inside the interface. Because $C$ is linear in $\phi$, $\Phi$ is the $\phi_0$-weighted mean of the two outer fluxes, and its gas-side limit is $q_g=q_i-v_nL_{eff}$.
+   latex: \Phi(\eta)=\phi_0q_i+(1-\phi_0)q_g,\qquad q_i-q_g=v_nL_{eff},\quad L_{eff}=\rho_iL_{sub}-(\rho_ic_i-C_g)(T_*-T_0)
+   check: S4: Phi - [p q_i + (1-p) q_g] = 0 ; Phi(p=0) - q_g = 0
+-- S5 Latent-heat balance recovered at the local temperature
+   why: Inserting $q_i=k_i\partial_nT_i$ and $q_g=k_a\partial_nT_g$ into S4 gives exactly the S038 interface heat balance. The latent heat $\rho_iL_{sub}v_n$ and the sensible-heat term are both evaluated at the local interface temperature $T_I=T_*$. This is $R_1$.
+   latex: \rho_iL_{sub}v_n=k_i\partial_nT_i-k_a\partial_nT_g+(\rho_ic_i-C_g)(T_I-T_0)v_n
+   check: S5: L_eff v_n - (q_i - q_g) minus S038 R7 = 0
+-- S6 No O(W) correction to the heat balance
+   why: At first order, the heat balance carries a stretching term ($\chi v_nW$ times the excess of $C(\phi_0)(T_*-T_0)-L_{sub}\rho_i\phi_0$) and a surface-conduction term ($\chi W$ times the excess of $\Phi$). Both excesses are multiples of $\int(\phi_0-\Theta(-\eta))d\eta$, which vanishes by the symmetry of $\phi_0$ (as in S041 S14). So S5 holds without $O(W)$ corrections.
+   latex: \int_{-\infty}^{\infty}\big(\phi_0-\Theta(-\eta)\big)d\eta=0,\qquad\int_{-\infty}^{\infty}\big(\Phi-q_g\Theta(\eta)-q_i\Theta(-\eta)\big)d\eta=0
+   check: S6: int (phi0 - Theta(-eta)) d eta = 0.0 ; flux excess / (q_i - q_g) = int_0^inf phi0 - int_-inf^0 (1-phi0) = 0.0
+-- S7 Total energy still conserved exactly
+   why: $R_4$ of S039 is unchanged because the linear interpolation is kept, so it remains a pure divergence law. Its integral over a closed or periodic domain is zero (requirement 4.3). The bounds of S039 S8 and S9 do not involve $k$ or $C$ and are unchanged (requirement 4.8).
+   latex: \frac{d\mathcal{E}}{dt}=\frac{d}{dt}\int_\Omega e\,dV=-\oint_{\partial\Omega}\mathbf{F}_E\cdot\boldsymbol{\nu}\,dA=0
+   check: S7: F_E(ell) - F_E(0) = 0 ; numeric int_0^1 d_x F_E dx = -6.78e-21
+-- S8 Temperature jump from matching
+   why: The first-order inner temperature is $T=T_*+W\int_0^\eta\Phi/k\,d\eta'$. Matching it to the outer fields, extrapolated linearly to $r=0$ on each side, gives a jump equal to the excess of $\Phi/k$ over the sharp profile. This is Almgren's temperature jump (claim karma_2001_01ba-c003), here for linear $k$.
+   latex: \Delta T_W=T_g(0)-T_i(0)=W\big(q_gM_g+q_iM_i\big),\ M_g=\int\Big[\frac{1-\phi_0}{k(\phi_0)}-\frac{\Theta(\eta)}{k_a}\Big]d\eta,\ M_i=\int\Big[\frac{\phi_0}{k(\phi_0)}-\frac{\Theta(-\eta)}{k_i}\Big]d\eta
+   check: S8: (T_g(0)-T_i(0))/W direct = -3.016883344 ; J_g g_g + J_i g_i = -3.016883344
+-- S9 Closed form of the jump for linear conductivity
+   why: With $p=\phi_0$, $d\eta=-dp/(\sqrt2p(1-p))$ and $k=k_a\kappa(p)$, the integrals of S8 are elementary: $k_aM_g=-\ln s/\sqrt2$ and $k_iM_i=+\ln s/\sqrt2$. The jump is therefore $J_kW(\partial_nT_i-\partial_nT_g)$, which vanishes only for $k_i=k_a$. This is $R_2$ and $R_3$.
+   latex: \Delta T_W=WJ_k\big(\partial_nT_i-\partial_nT_g\big),\qquad J_k=\frac{1}{\sqrt2}\ln\frac{k_i}{k_a}=3.352092604
+   check: S9: s=2.00 J_g=-0.4901290717 (-ln s/sqrt2=-0.4901290717) J_i=0.4901290717 ; s=10.00 J_g=-1.628173534 ; s=114.50 J_g=-3.352092604 (-ln s/sqrt2=-3.352092604) J_i=3.352092604 ; J_k = 3.352092604
+-- S10 O(W/ell_T) error of the gas-side heat flux
+   why: At rest, $q$ is uniform, so S9 acts as an interface resistance $R_W=WJ_k(1/k_i-1/k_a)<0$: the diffuse interface conducts better than the sharp one. Adding it to an ice layer $\ell_i$ and a gas layer $\ell_T$ in series gives the relative flux error $R_4$. When the gas dominates, it is $J_k(1-k_a/k_i)W/\ell_T\approx3.32W/\ell_T$: 23% at $W=0.7\,\mu$m and $\ell_T=10\,\mu$m, and 2.3% at $\ell_T=100\,\mu$m.
+   latex: \delta_q=\frac{q-q_{sharp}}{q_{sharp}}=J_kW\frac{1/k_a-1/k_i}{\ell_i/k_i+\ell_T/k_a}+O\big((W/\ell_T)^2\big)\approx3.32\frac{W}{\ell_T}
+   check: S10: first-order rel. flux error - target = 0 ; W=7.0e-07 ell_T=1e-05: dq/q = 0.2326 ; W=7.0e-07 ell_T=1e-04: dq/q = 0.0233 ; W=2.0e-07 ell_T=1e-05: dq/q = 0.0665
+-- S11 Gibbs-Thomson temperature offset
+   why: The phase field evaluates $\rho_{vs}(T)$ at the weighted inner temperature $T_{GT}=T_*+W\int_0^130p^2(1-p)^2\tau(p)dp$, with the even weight $g'(\phi_0)\phi_0'$ of S041 S15. The inner $T$ has a kink (flat in ice, steep in gas), so the offset from $T_g(0)$ is $O(W)$, not the $O(W^2)$ of S041 S15. The coefficients give $G_g=-G_i=3.3612$, so $T_{GT}\approx T_i(0)$. For $\partial_nT_g=10^4$ K/m at rest and $W=0.7\,\mu$m, the offset is 0.023 K, a relative $\rho_{vs}$ error of $3.8\times10^{-3}$; it vanishes without a gradient.
+   latex: \delta T_{GT}=W\big(G_g\partial_nT_g+G_i\partial_nT_i\big),\ \tau_g=-\tfrac{1}{\sqrt2}\ln\frac{(s+1)p}{\kappa(p)},\ \tau_i=-\tfrac{1}{\sqrt2}\ln\frac{\kappa(p)}{(1-p)(s+1)},\ G_g=3.361208,\ G_i=-3.361208
+   check: S11: tau_g(0.2) closed 0.01813193657 quad 0.01813193657 ; tau_i closed 0.9621262069 quad 0.9621262069 ; (T_g(0)-T_*)/W: g_g coeff -3.3582414 (-ln(s+1)/sqrt2 = -3.3582414) g_i coeff 3.3582414 ; G_g = 3.361208 ; G_i = -3.361208 ; rest example dT_GT = 2.332e-02 K ; relative rho_vs offset = 3.833e-03 ; d0 chi at R=5um = 2.661e-04
+-- S12 No jump-free interpolation is adopted
+   why: No checked claim in the inputs gives a jump-free conductivity interpolation or a heat anti-trapping current. Claims echebarria_2004_5e35-c079 and -c145 say that, without anti-trapping, all conditions can be met only for weak contrast, while here $k_i/k_a=114.5$. My test of the harmonic interpolation removes the jump at rest but leaves $M_g=-M_i\ne0$ for $v_n\ne0$. So the linear $k(\phi)$ is kept, and $\Delta T_W$, $\delta_q$ and $\delta T_{GT}$ are carried as named errors for the bounds step.
+   latex: \frac1k=\frac{\phi}{k_i}+\frac{1-\phi}{k_a}:\ \int\Big(\frac1k-\frac{\Theta(\eta)}{k_a}-\frac{\Theta(-\eta)}{k_i}\Big)d\eta=0,\ \ M_g=-M_i=\Big(\frac1{k_i}-\frac1{k_a}\Big)\int\phi_0(1-\phi_0)d\eta\ne0
+   check: S12: harmonic k: rest-state excess int(1/k - step) = -4.2661e-14 ; M_g = -35.046559 ; M_i = 35.046559 ; int phi0(1-phi0)(1/k_i-1/k_a) = -35.046559
+-- S13 Units
+   why: Every term of $R_1$ is a heat flux, the terms of $R_2$ and $R_5$ are temperatures, $\delta_q$ is dimensionless, and both parts of $L_{eff}$ are in J/m$^3$.
+   latex: [\rho_iL_{sub}v_n]=[k_i\partial_nT_i]=[(\rho_ic_i-C_g)(T_I-T_0)v_n]=\mathrm{W\,m^{-2}},\ [W\partial_nT]=\mathrm K,\ [\delta_q]=1
+   check: S13: R1 terms: 4 x kilogram / second ** 3 ; R2/R5 terms: kelvin kelvin ; R4 term: dimensionless ; L_eff: kilogram / meter / second ** 2 (both)
+-- S14 Collected result
+   why: This collects S5, S9, S10 and S11 as residuals $R_1$ to $R_7$. I parsed the result string and compared it with a symbolic build. The only difference is $6\times10^{-11}$ in $R_3$, from rounding $J_k$ to ten digits.
+   latex: (R_1,\dots,R_7)=0
+   check: RESULT: len 7 ; diffs: [0, 0, 6.14824e-11, 0, 0, 0, 0]
+ASSUMPTIONS: ["A1: Earth-laboratory conditions: air at 1 atm; $T$ from $-80$ to $0\\,^\\circ$C with differences of order 1 K (task.json).", "A2: The S039 equations are taken as given; the reduced energy equation S1 holds for any water flux $\\mathbf{J}$, so the positivity limiter and the anti-trapping flux do not enter the heat analysis.", "A3: Thin-interface hypotheses as in S041: $W\\ll\\ell_T$ and $W\\ll1/|\\chi|$, quasi-static inner region, expansion to first order in $W/\\ell_T$ and $W\\chi$.", "A4: Inner profile $\\phi_0=\\tfrac12(1-\\tanh(\\eta/\\sqrt2))$ with the sharp interface at $\\phi=1/2$ (S041 S3); the Gibbs-Thomson solvability weight is $g'(\\phi_0)\\phi_0'$ (S041 S8, S15).", "A5: The S038 sharp-interface heat problem (bulk conduction, $T_i=T_g$, the latent-heat balance) is the target, with $T_0=T_{ref}$.", "A6: Constant conductivities $k_i=2.29$ and $k_a=0.02$ W m$^{-1}$K$^{-1}$ (parameters.json), so $s=k_i/k_a=114.5$; the linear $k(\\phi)$ of S039 is kept."]
+Q: S041 S15 states that the Gibbs-Thomson temperature error is O(W^2), but that assumed a linear temperature profile across the interface. With k_i/k_a = 114.5 the inner temperature has a kink (flat in ice, steep in gas). The offset is then O(W): dT_GT = 3.36 W (dTn_g - dTn_i), so the phase field effectively evaluates rho_vs at the ice-side temperature. At 1 K per 100 um and W = 0.7 um this is a relative rho_vs error of about 4e-3, larger than d0*chi for R = 5 um. It vanishes without a gradient, so the curvature test at uniform T is unaffected, but the temperature-gradient test is not. Should the bounds step treat this as a W/ell_T error, together with the flux error delta_q = 3.3 W/ell_T?
+Q: No checked claim supports a jump-free heat interpolation or a heat anti-trapping current, so linear k(phi) is kept, as instructed. A harmonic interpolation (1/k linear in phi) removes the jump only at rest. If the bounds on W from delta_q = 3.3 W/ell_T turn out too strict for requirement 4.10, should a reader step look for the thermal analog? Search terms: 'phase-field unequal thermal conductivity thin-interface', 'Almgren 1999 second-order phase field asymptotics', 'Ohno Matsumoto quantitative phase-field unequal diffusivities'.

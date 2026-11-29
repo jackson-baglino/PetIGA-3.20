@@ -1,0 +1,65 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 4
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['T', 'lam_c', 'tau_phi', 'rho_vs', 'D_v']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "4 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": "s"
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "18 of 18 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: R3 - (-Drho)*[u-form] = 0 ; rho_i - rho_v == Drho(1+u): True\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': \"S2: lam_c g' U == -Lam g' u: True ; Karma lambda_E = 15*lambda_c*(rho_i - rho_vs)/(4*rho_vs) (= 15/4 Lam) True\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': \"S3: phi0'' - f'(phi0) = 0 ; phi0' + sqrt2 phi0(1-phi0) = 0 ; limits 1 0\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': \"S4: d_t F = -v F': True ; lap F = F'' + chi F' (chi = 1/radius, disk): True\\n\", 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: bracket - (1+u0) v (phi0-1) = 0 ; bracket at ice side (eta->-inf) = 0\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'S6: a(phi) = [sqrt(2)/2] ; equals 2*(1/(2 sqrt2)) (Karma/Echebarria a in phi_E): True ; numeric 0.7071067811865476\\n', 'rerun_error': None}, {'step': 'S7', 'function': 'check_s7', 'rerun_ok': True, 'rerun_printed': 'S7: F+ = sqrt(2)*log(2)/2 = 0.4901290717342736 ; F- = 0.4901290717342736 ; (sqrt2/2) ln2 = 0.4901290717342736 ; F+ - F- = 0.0\\n', 'rerun_error': None}, {'step': 'S8', 'function': 'check_s8', 'rerun_ok': True, 'rerun_printed': \"S8: G(3.7) closed -3.21363660501 quad -3.21363660501 ; I_W = 0"
+    }
+  ],
+  "exit": 0
+}

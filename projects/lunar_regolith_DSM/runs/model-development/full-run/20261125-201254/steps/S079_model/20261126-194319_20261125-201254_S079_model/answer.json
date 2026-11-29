@@ -1,0 +1,86 @@
+{
+  "status": "blocked",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [
+    {
+      "name": "b_0",
+      "latex": "b_0",
+      "meaning": "constant term of Murphy and Koop Eq. (7), $\\ln p_{ice}=b_0+b_1/T+b_2\\ln T+b_3T$",
+      "units": "1",
+      "typical": 9.550426
+    },
+    {
+      "name": "b_1",
+      "latex": "b_1",
+      "meaning": "coefficient of $1/T$ in Murphy and Koop Eq. (7)",
+      "units": "K",
+      "typical": -5723.265
+    },
+    {
+      "name": "b_2",
+      "latex": "b_2",
+      "meaning": "coefficient of $\\ln T$ in Murphy and Koop Eq. (7)",
+      "units": "1",
+      "typical": 3.53068
+    },
+    {
+      "name": "b_3",
+      "latex": "b_3",
+      "meaning": "coefficient of $T$ in Murphy and Koop Eq. (7)",
+      "units": "K^-1",
+      "typical": -0.00728332
+    },
+    {
+      "name": "D_01",
+      "latex": "D(0,1)",
+      "meaning": "diffusivity of water vapor in air at 0 degC and 1 atm (Massman 1998)",
+      "units": "m^2 s^-1",
+      "typical": 2.178e-05
+    },
+    {
+      "name": "T_0K",
+      "latex": "T_0",
+      "meaning": "reference temperature of the diffusivity law, also the Celsius-to-kelvin offset",
+      "units": "K",
+      "typical": 273.15
+    },
+    {
+      "name": "alpha_D",
+      "latex": "\\alpha_D",
+      "meaning": "temperature exponent of the diffusivity law",
+      "units": "1",
+      "typical": 1.81
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Quote check of every cited literature number",
+      "why": "The work order says to confirm that every cited number appears in a passing quote and to return blocked if any number has none. I searched every claim in the S060, S075 and S076 claim files for each number the model needs: $b_0$ to $b_3$, $D(0,1)$, $T_0$ and $\\alpha_D$.",
+      "from": [
+        "given"
+      ],
+      "operation": "string search of each number in the quote of every claim, filtered by quote_check.ok",
+      "latex": "\\{b_0,b_1,b_2,b_3,D(0,1),T_0\\}\\ \\text{have no passing quote};\\quad \\alpha_D=1.81\\ \\text{passes (S060:massman\\_1998\\_f7c2-c005)}",
+      "check": {
+        "function": "check_quotes",
+        "printed": "b0 = 9.550426: quotes containing it: []; b1 = 5723.265: []; b2 = 3.53068: []; b3 = 0.00728332: []; D01 = 0.2178: []; T0 = 273.15: [('S075','murphy_2005_322a-c010',False), ('S076','massman_1998_f7c2-c004',False)], passing anywhere: 0; alpha_D = 1.81: [('S060','massman_1998_f7c2-c005',True), ('S076','massman_1998_f7c2-c007',False), ('S076','massman_1998_f7c2-c010',False)], passing in S060: 1"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief (task.json)."
+  ],
+  "neglected": [],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "BLOCKED: six literature numbers have no passing quote that contains them, so I wrote no model.json. (1) Murphy and Koop Eq. (7) coefficients $b_0=9.550426$, $b_1=-5723.265$, $b_2=3.53068$, $b_3=-0.00728332$. The only S075 claim that carries them, murphy_2005_322a-c001, passes the quote check, but its quote ('was then fitted to the numerical results with a constraint at the triple point') contains none of the four numbers. They appear only in the claim's equation and parameter fields, which the script does not check. (2) $D(0,1)=0.2178$ cm$^2$ s$^{-1}$: S076 claims c001 and c002, and S060 c009, all fail the quote check, and none of their quotes contains 0.2178. (3) $T_0=273.15$ K: it appears in the quotes of S076 massman_1998_f7c2-c004 and S075 murphy_2005_322a-c010, but both fail the check (found_on empty). Only the exponent 1.81 passes (S060:massman_1998_f7c2-c005). Suggested reread: ask the reader for quotes that contain the numbers in plain text. For $D(0,1)$, the reader flagged the p.13 text 'are the same ( = 0.2178 cm2 s\u22121) primarily because'. For $T_0$, try the p.2 text around 'T0 = 273.15 K', allowing for the page offset (S076 reports offset 3). For $b_0$ to $b_3$, try a text-layer string from the Eq. (7) line on p.4 of the PDF, or the Table C1 check values. Another option is a script-level rule that a quote-checked claim's equation field may carry the number."
+    },
+    {
+      "to": "foreman",
+      "text": "The work order asks me to record the ledger answers S077.Q2-Q5 and S078.Q1-Q4 in the model file. My inputs hold S078's questions but neither the ledger answers nor S077's answer. The S073/S074 model files whose passing parts I am to keep (resolution lengths, $h_b$, mesh rules, labeled derived choices) are also missing. Please pass the ledger entries and the S073/S074 model.json (or their grader reports) on the retry, so I do not have to reconstruct them."
+    }
+  ]
+}

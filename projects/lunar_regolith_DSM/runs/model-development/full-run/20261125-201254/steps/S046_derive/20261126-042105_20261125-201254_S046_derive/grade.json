@@ -1,0 +1,45 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 2
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'phi_t', 'psi', 'rho_v', 'T', 'rho_vs', 'tau_phi', 'lam_c', 'G_lim']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "2 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "14 of 14 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: int sqrt(2f) dphi = sqrt(2)/6 ; H = gamma_iv/(sigma W) = 6.6064e+05 ; 3 sqrt2 gamma_iv/W = 6.6064e+05\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': \"S2: f_w'(phi) = sqrt(2)*W*c*p*(p - 1) ; f_w(1)-f_w(0) = -sqrt(2)*W*c/6 ; H*(f_w(1)-f_w(0)) / gamma_iv = -c ; f_w' + W c sqrt(2f) = 0\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': \"S3: functional derivative FD = -0.2314031147, |grad psi| f_w' = -0.2314031146\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: units of R_2 terms: {\\'w tau (phi_t+G)\\': \\'dimensionless\\', \\'div(psi W^2 grad phi)\\': \\'dimensionless\\', \"psi f\\'\": \\'dimensionless\\', \"psi lam g\\' U\": \\'dimensionless\\', \\'wetting sqrt2 W cos phi(1-phi)|grad psi|\\': \\'dimensionless\\'}\\nS4: grain-free limit |grad psi| = 0 removes the wetting term: sqrt2*W*cos*phi(1-phi)*0 = 0.0\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': \"S5: max |R_2| of tilted profile at theta = 20, 90, 160 deg (pore, grain, arbitrary psi; then theta+10deg): ['4.0e-16', '2.8e-17', '2.5e-16', ('wrong angle', 0.0119), '4.4e-16', '5.6e-17', '1.7e-16', ('wrong angle', 0.0288), '3.9e-16', '6.9e-18', '2.8e-17', ('wrong angle', 0.0072)]\\n\", 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rer"
+    }
+  ],
+  "exit": 0
+}

@@ -1,0 +1,25 @@
+===== inputs/S031_answer.json done
+RESULT_EXPR: 
+RESULT_LATEX: 
+-- S1 Five candidate approaches
+   why: I read every claims file and grouped the methods in the papers into five distinct approaches. These are: the Kaempfer–Plapp phase field with grains as a smoothed domain (PF-KP-SB); the same model with a thin-interface analysis and an anti-trapping current (PF-TI-AT-SB); a multi-phase diffuse-interface model with the grain as a fixed phase (MP-DI); a sharp-interface or level-set model (SI-LS); and the kinetics-limited phase field of Bouvet 2022 (PF-KL).
+   latex: j \in \{\text{PF-KP-SB},\ \text{PF-TI-AT-SB},\ \text{MP-DI},\ \text{SI-LS},\ \text{PF-KL}\}
+   check: This is a reading step: grouping papers into approaches is a judgment, and no tool can check it.
+-- S2 Scales that set the kinetics and cost scores
+   why: Before scoring kinetics and cost, I computed $d_0(T)$, $\beta_{sub}$ over the range of $\alpha_c$, the kinetic length $\ell_k=\beta_{sub}D_v$, and the mesh spacing allowed for the 90 x 48 micrometre sample with 5 fields. At $\alpha_c=1$, $\ell_k$ is about 0.15 micrometre, below the affordable $W$ of about 0.7 micrometre. So a model without a thin-interface kinetic correction cannot reach $\alpha_c=1$.
+   latex: \ell_k=\beta_{sub}D_v\approx1.4\text{--}1.7\times10^{-7}\,\mathrm{m}\ (\alpha_c=1),\quad h\ge\sqrt{\frac{90\times48\,\mu\mathrm{m}^2}{8\times10^5/N_f}}=0.164\,\mu\mathrm{m},\quad W\approx4\text{--}5\,h
+   check: d0 = 1.331e-9 m at 193.15 K, 9.408e-10 m at 273.15 K; beta_sub = 8.4e-3 to 84 s/m (193 K), 7.06e-3 to 70.6 s/m (273 K); beta*D = 1.4e-7 to 1.7e-3 m; 5 fields: nodes <= 160000, h >= 0.164 um, W = 0.66-0.82 um
+-- S3 Scores on all twelve criteria
+   why: I scored each candidate from 0 to 3 on requirements 4.1 to 4.11 and on criterion 12, citing only claims whose quote check passed. The build script copies each quote verbatim into the reason. Totals: PF-TI-AT-SB 31, PF-KP-SB 26, SI-LS 24 (but 0 on criterion 12), MP-DI 19, PF-KL 14.
+   latex: S_j=\sum_{c=1}^{12}s_{j,c},\quad S=(26,\,31,\,19,\,24,\,14),\quad s_{\text{SI-LS},12}=0
+   check: candidates 5 all 12 criteria scored; totals {'PF-KP-SB': 26, 'PF-TI-AT-SB': 31, 'MP-DI': 19, 'SI-LS': 24, 'PF-KL': 14} ; cited claims 107 all quote_check.ok and verbatim; chosen PF-TI-AT-SB
+-- S4 Choice: thin-interface phase field with smoothed grains
+   why: PF-TI-AT-SB has the highest total, no criterion below 2, and passes the hard constraint. The sharp-interface model SI-LS cannot be written as $F_0-\nabla\cdot F_1=0$ on a fixed spline mesh, so it is excluded, but it was not the best overall. The chosen model has five fields $\psi,\phi,\rho_v,T,\phi_t$ and two numerical lengths, $W$ and $\xi$. The auxiliary field $\phi_t$ keeps the time derivative out of the anti-trapping flux in $F_1$.
+   latex: j^*=\arg\max_{j:\,s_{j,12}>0}S_j=\text{PF-TI-AT-SB},\quad u=(\psi,\phi,\rho_v,T,\phi_t)
+   check: asserts the chosen candidate has the maximum total and a nonzero score on criterion 12: passed
+ASSUMPTIONS: ["A1: Earth-laboratory conditions: air at 1 atm; the temperature range $-80$ to $0\\,^{\\circ}\\mathrm{C}$ and the conditions of the brief.", "A2: For the cost estimate only, the vapor diffusivity is taken as $D_v\\approx2\\times10^{-5}\\,\\mathrm{m^2\\,s^{-1}}$, the constant used by Fourteau 2021 and Bouvet 2024. It is not a model value."]
+Q: No paper read so far gives a law for the diffusivity of water vapor in air as a function of temperature and pressure; the brief requires one, cited, over -80 to 0 C at 1 atm. Bouvet et al. 2024 cite Massman (1998) for their constants. May the run fetch it, or will you add a source to Zotero?
+Q: The derivation needs a thin-interface analysis for growth from vapor. Vapor diffuses only in the gas, the density jump is large, ice and air conduct heat very differently, and d_0 and beta_sub depend on temperature. No paper read covers this; Kaempfer and Plapp call it beyond their scope. Should these be added: Karma and Rappel (1998), Almgren (1999) on unequal conductivities, Ohno and Matsuura (2009), Plapp (2011)?
+Q: No paper read so far shows a contact-angle condition for a growing (non-conserved) phase field at a smoothed wall over 20 to 160 degrees with no gas layer. Should the Warren et al. paper that Yu, Chen and Thornton cite for this condition, and Ding and Spelt (2007), be added?
+Q: The anti-trapping flux contains the time derivative of phi, which the model format forbids in F_1. I plan to add an auxiliary unknown phi_t with the equation phi_t - d(phi)/dt = 0, so the model has 5 fields (h about 0.16 micrometre, W about 0.7 micrometre). Please confirm this is acceptable.
+Q: pore_mask arrives as a 0/1 field at the nodes, but the smoothed-boundary method needs a smooth profile of width xi. I plan to build psi inside the model with a time-independent smoothing equation driven by pore_mask. The alternative is to supply a pre-smoothed pore_mask (tanh of the signed distance, as in Yu, Chen and Thornton). Which should the derivation assume?

@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S087_derive",
+  "goal": "derive",
+  "statement": "Consolidation step for the model file. S086 failed the grader on three groups.\n(A) Unsourced numbers: eps_rho (100), the 30 in phi's F0, delta_w (1e-6), delta_a (1e-5), a_k (0.5539), eps_v (1e-3), R_ref (2.4e-5 m), q_2 (1.9582). For each one, derive it or name the passing step that derives it, with its exact value and meaning. If it is a numerical choice, give its admissible range and error bound.\n(B) Functions of resolution lengths that no derivation names: C_v_t, Q_s, dS_sh, e_t, gpsi_n, m_t, every other S078 function that depends on W, xi_g, ell_s, delta_a or delta_w, and the floor delta_a/W on |grad psi_s| (S086.Q3a). Define each one in this result, with its error bound.\n(C) The grader needs at least one element per resolution length. At h = 0.15 um, xi_g is 0.71 elements. Re-derive xi_g's value and mesh rule so it spans at least one element. Recheck the bounds that depend on xi_g (m_sh, the wall error, the leak figures). If a bound fails, report it and do not adjust it. Give the ell_s bounds from requirements 1 to 6 for a resolved mask. The range must be non-empty for -80 to 0 C, alpha_c from 1e-4 to 1 and theta from 20 to 160 deg. The 0/1 staircase tilt is a known limit, not a bound.\nUse no reserved names and no bare 'e'. Keep result_expr under 6000 characters.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

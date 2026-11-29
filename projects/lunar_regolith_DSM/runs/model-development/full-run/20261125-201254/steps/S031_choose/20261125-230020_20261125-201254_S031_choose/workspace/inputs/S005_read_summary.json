@@ -1,0 +1,35 @@
+{
+ "paper_id": "demmenie_2025_ea90",
+ "copy": "972387f9e920a507",
+ "pages": 6,
+ "questions": 6,
+ "claims": 22,
+ "claims_by_question": {
+  "Q1": 9,
+  "Q2": 8,
+  "Q3": 5,
+  "Q4": 2,
+  "Q5": 1,
+  "Q6": 6
+ },
+ "quote_ok": 17,
+ "quote_on_cited_page": 17,
+ "symbols": 17,
+ "flags": 6,
+ "equations_mineru": 3,
+ "equations_mineru_numbered": 3,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {
+  "0": 17
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 50429,
+  "cache_read_input_tokens": 18757,
+  "output_tokens": 8063,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}

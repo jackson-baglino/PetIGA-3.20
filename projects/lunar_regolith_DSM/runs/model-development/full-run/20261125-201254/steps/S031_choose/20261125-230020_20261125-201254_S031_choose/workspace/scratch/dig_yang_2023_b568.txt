@@ -1,0 +1,65 @@
+### yang_2023_b568
+Q Q1: How is a fixed solid of arbitrary shape represented in the diffuse-interface model (sharp boundary, diffuse solid indicator, or extra phase)?
+Q Q2: How is a prescribed contact angle imposed at the solid surface, and how accurately is it recovered in the tests reported?
+Q Q3: How does the model prevent spurious phases, such as an artificial gas layer, from forming at the solid surface where another phase touches it?
+Q Q4: What conditions on interface width and mesh resolution are stated for accurate contact angles?
+Q Q5: Is the formulation conservative, and how is mass conservation ensured near the solid?
+FLAG: The paper treats compound liquid droplets (three liquids plus a fixed solid) and has no gas/vapour phase, sublimation or sintering; Q3 (artificial gas layer at the solid) is not addressed explicitly. Only the spurious-phase remark, the (1 - phi_0) weighting and the modified Lagrange multiplier bear on it.
+FLAG: Whether phi_0 is a sharp 0/1 field or is smoothed on the grid is not stated; Eq. (3) gives a binary definition, but grad phi_0 is computed by central differences, so a smoothed solid indicator is implied in practice.
+FLAG: Fig. 7(b) contact-angle labels (89.4, 59.3, 114.5 degrees) are read from the figure; the text does not say which prescribed angle each corresponds to.
+FLAG: Eq. (15) as printed uses the plain Lagrange multiplier symbol with a tilde; Eq. (13) uses a hat on the multiplier. The multiplier equation after Eq. (15) has no equation number.
+FLAG: Fig. 12 caption mentions blue arrows, but the page images are greyscale.
+FLAG: Paper is on compound liquid droplets on a solid, not ice sublimation; units for epsilon and h are not given (non-dimensional setup).
+FLAG: No explicit discrete mass-conservation proof or statement of conservation of each phase near the solid was found; conservation is via divergence-form flux with (1-phi0) mobility and Lagrange multiplier, and sum-of-phases drifts up to ~0.02 (Fig. 10).
+FLAG: Model explicitly not derived from an energy functional (Remark 2.1).
+FLAG: Claim quotes with line breaks (Remark 2.1, Sec. 4.2 and Appendix B) may differ in whitespace from page text; two quotes drop inline symbols where the page has a symbol mid-sentence (e.g. epsilon), so they may fail a strict check.
+c001 p2 | One component is initially fixed as a solid phase, and we solve the remaining three components
+c002 p2 | Let the solid be represented by a fixed component
+c003 p2 | Furthermore, the proposed model is not limited to the geometrical shape of a solid.
+c004 p2 | It is worth noting that these methods require artificial treatment on ghost grids near the boundary.
+c005 p2 | the relationship between the contact and surface tension coefficients is expressed by
+c006 p3 | denotes the unit normal vector to the solid
+c007 p2 | a correction term (penalty term) is added to the original equations to reflect the contact angle condition
+c008 p3 | Because the weighted contact angles are determined by local phase-field functions
+c009 p3 | Each component is calculated in the full domain without explicit treatment of the boundary condition.
+c010 p3 | the modified diffuse-interface model can be expressed as
+c011 p3 | the modified version of the Lagrange multiplier is
+c012 p14 | is used to suppress the evolutions of fluids in solid
+c013 p14 | we neglect the effect of the last term on the fluid-solid interface
+c014 p4 | Based on the geometrical relation and equilibrium assumption of the interface
+c015 p4 | The equations are discretized in space using the finite difference method
+c016 p5 | The computational results shown in Table 1 indicate that the second-order accuracy in time is achieved.
+c017 p6 | Table 3 lists the exact and numerical values of the contact angles
+c018 p6 | It can be seen that the computational and analytical results are quantitatively similar.
+c019 p7 | In practice, the number of grid points across the interfacial transition layer should be larger than 4
+c020 p8 | We observe that the computed contact angle between droplet 2 and solid slightly deviates from its desired value.
+c021 p8 | The present study only aims to develop a phase-field approach for modeling the wetting problem on an ideal surface with flatness
+c022 p9 | We can observe that the computational results are in good agreement with each other.
+c023 p9 | To demonstrate the capability of our proposed mathematical model on a curved surface
+c024 p9 | it is well known that the order parameter cannot be precisely bounded by 0 and 1.
+c025 p9 | reported that the spurious phases may appear for most Lagrange multipliers
+c026 p2 | does not penetrate the bulk phases of the other components
+c027 p11 | We can observe that the entire system can be directly solved on Eulerian grids.
+c028 p12 | is more accurate for problems in a non-equilibrium state
+c029 p1 | in which the solid is represented by an initially fixed phase
+c030 p3 | Each component is calculated in the full domain without explicit treatment of the boundary condition.
+c031 p2 | It is worth noting that these methods require artificial treatment on ghost grids near the boundary.
+c032 p2 | By utilizing Young's equality and equilibrium profiles of the phase-field functions, a correction term (penalty term) is added to the original equations
+c033 p3 | Because the weighted contact angles are determined by local phase-field functions, an accurate contact angle at each spatial point can be easily achieved.
+c034 p3 | The wetting phenomenon is achieved implicitly by updating the governing equations.
+c036 p3 | the modified version of the Lagrange multiplier is
+c037 p14 | used to suppress the evolutions of fluids in solid
+c038 p14 | On the fluid-solid interface, the last term of the above equation approximates to zero
+c039 p4 | Therefore, we conclude that the proposed model does not correspond to an energy law.
+c040 p4 | The equations are discretized in space using the finite difference method
+c041 p5 | From the numerical results plotted in Table 2, we observe that the algorithm has a second-order accuracy in terms of space.
+c042 p6 | lists the exact and numerical values of the contact angles
+c043 p6 | It can be seen that the computational and analytical results are quantitatively similar.
+c044 p7 | The diffuse-interface method analytically approximates the sharp interface model as a decrease in
+c045 p7 | will lead to the pinning phenomenon of interfacial dynamics
+c046 p7 | In practice, the number of grid points across the interfacial transition layer should be larger than 4 to ensure that the Laplacian operator can be accurately calculated using a finite difference stencil.
+c048 p8 | We observe that the computed contact angle between droplet 2 and solid slightly deviates from its desired value.
+c049 p12 | In a future study, we will extend the present model to better fit the dynamic process
+c050 p9 | it is well known that the order parameter cannot be precisely bounded by 0 and 1.
+c051 p9 | It can be observed that the local relative errors are close to zero.
+c052 p11 | We can observe that the entire system can be directly solved on Eulerian grids.

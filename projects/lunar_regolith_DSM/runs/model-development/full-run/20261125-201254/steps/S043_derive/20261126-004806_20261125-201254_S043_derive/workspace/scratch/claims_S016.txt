@@ -1,0 +1,183 @@
+[li_2009-c001] ok=True | The diffuse domain method represents the complex geometry by a phase-field function that approximates the domain's characteristic function: about one inside, about zero outside, with a rapid transition across a narrow diffuse layer.
+    Q: the phase-field function is approximately equal to one in the domain interior and to zero in the exterior of the domain, with a rapid transition between the two.
+[li_2009-c002] ok=True | The phase-field function can be built from a signed-distance function to the domain boundary, or by solving an auxiliary equation.
+    Q: The phase-field function may be constructed from a signed-distance function that describes the distance of a spatial point to the domain boundary
+[li_2009-c003] ok=True | The PDE is reformulated on a larger regular domain with extra source terms that approximate the boundary conditions, and this needs no change to standard finite element or finite difference software.
+    Q: The PDE is then reformulated on a larger, regular domain with additional source terms that approximate the boundary conditions.
+[li_2009-c004] ok=True | The paper says the diffuse domain approach needs no modification of standard finite element or finite difference software.
+    Q: This diffuse domain approach does not require any modification of standard finite element or finite difference software.
+[li_2009-c005] ok=True | The paper reports that the diffuse domain method was introduced in earlier work for diffusion inside a cell with zero Neumann (no-flux) conditions at the cell boundary.
+    Q: The diffuse domain method was introduced in [23] to study diffusion inside a cell with zero Neumann boundary conditions (no-flux) at the cell-boundary.
+[li_2009-c006] ok=True | The paper reports an earlier extension that couples bulk diffusion to surface kinetics through a Robin-type flux condition, with the diffuse domain approach.
+    Q: In [25], this approach was extended to couple bulk diffusion with an ordinary-differential equation description of reaction-kinetics
+[li_2009-c007] ok=True | Penalty and Lagrange-multiplier ways of imposing boundary conditions are described as typically restricted to Dirichlet or Neumann conditions, which is the paper's motivation for a more general method.
+    Q: are typically restricted to Dirichlet or Neumann boundary conditions
+[li_2009-c008] ok=True | The domain Omega_1(t) inside a larger domain Omega is described implicitly by a phase field built from the signed distance r by a tanh profile, so the sharp boundary becomes a diffuse layer of actual width 2 epsilon around the level set 1/2.
+    Q: is a small parameter that sets the width of the diffuse interface layer that bounds the diffuse domain
+    EQ: {'latex': '\\phi(\\mathbf{x},t):=\\frac{1}{2}\\left(1-\\tanh\\left(\\frac{3r(\\mathbf{x},t)}{\\epsilon}\\right)\\right),\\quad \\mathbf{x}\\in\\Omega', 'number': '2.1'}
+[li_2009-c009] ok=True | The original PDE is reformulated and extended to a larger regular domain by letting the phase field be a smeared-out characteristic function of the complex domain.
+    Q: Letting the phase field function be a smeared-out version of the characteristic function of the complex domain, the original PDE is reformulated and extended to a larger, regular domain.
+[li_2009-c010] ok=True | The model problem is the Poisson equation in Omega_1 with Dirichlet, Neumann or Robin conditions on the boundary; the Robin condition is stated for k < 0.
+    Q: Although the approach we take is general, we begin by describing the method for the Poisson equation on a fixed domain.
+    EQ: {'latex': '\\nabla u\\cdot\\mathbf{n}=k(u-g)\\quad\\text{on }\\partial\\Omega_1', 'number': '2.5'}
+[li_2009-c011] ok=True | For Neumann and Robin conditions the problem can be written on Omega with the characteristic function and the surface delta function: the flux term becomes delta times g (Neumann) or delta times k(u-g) (Robin).
+    Q: A derivation of these forms of the equations may be found in the appendix.
+    EQ: {'latex': '\\nabla\\cdot(\\chi_{\\Omega_1}\\nabla u)+\\delta_{\\partial\\Omega_1}k(u-g)=\\chi_{\\Omega_1}f\\quad\\text{in }\\Omega', 'number': '2.7'}
+[li_2009-c012] ok=True | For Dirichlet conditions the equation can be written with a term (u-g) times the Laplacian of chi; a direct diffuse domain approximation of this form was found less robust than the other approximations.
+    Q: A direct diffuse domain approximation of this equation was found to be less robust than the other approximations described below.
+    EQ: {'latex': '\\nabla\\cdot(\\chi_{\\Omega_1}\\nabla u)+(u-g)\\nabla\\cdot\\nabla\\chi_{\\Omega}=\\chi_{\\Omega_1}f\\quad\\text{in }\\Omega', 'number': '2.8'}
+[li_2009-c013] ok=True | The diffuse domain approximations are justified by matched asymptotic expansions in powers of epsilon, in an outer region far from the boundary and an inner region near it, matched in an overlap region.
+    Q: In each region, the variables are expanded in powers of the diffuse interface thickness
+[li_2009-c014] ok=True | Four diffuse domain approximations are given for the Dirichlet problem (Eqs. 2.21-2.24); Approximation 1 uses a penalty-like term with (1-phi) and epsilon^-3.
+    Q: Below, we present four diffuse domain approximations for the Dirichlet problem
+    EQ: {'latex': '\\nabla\\cdot(\\phi\\nabla u)-\\epsilon^{-3}(1-\\phi)(u-g)=\\phi f\\quad\\text{in }\\Omega', 'number': '2.21'}
+[li_2009-c015] ok=True | Dirichlet Approximation 2 replaces the diffusion term by the plain Laplacian and uses the weight B(phi) in the penalty term, with B proportional to phi^2(1-phi)^2.
+    Q: this list is by no means exhaustive; there are many other possible diffuse domain approximations
+    EQ: {'latex': '\\Delta u-\\epsilon^{-3}B(\\phi)(u-g)=\\phi f\\quad\\text{in }\\Omega', 'number': '2.22'}
+[li_2009-c016] ok=True | Dirichlet Approximation 3 puts a boundary-localized enhancement of the diffusion coefficient, with factor B(phi)/epsilon, plus an epsilon^-2 penalty term; it appeared the most accurate of the three in the test.
+    Q: Observe that Approximation 3 appears to provide more accurate results than the others.
+    EQ: {'latex': '\\nabla\\cdot\\left\\{(1+\\epsilon^{-1}B(\\phi))\\nabla u)\\right\\}-\\epsilon^{-2}B(\\phi)(u-g)=\\phi f\\quad\\text{in }\\Omega', 'number': '2.23'}
+[li_2009-c017] ok=True | Dirichlet Approximation 4 is the direct diffuse domain form of Eq. (2.8) and was found less robust than Approximations 1-3.
+    Q: Numerical experimentation has shown that Approximation 4 is not as robust as Approximations 1–3.
+    EQ: {'latex': '\\nabla\\cdot(\\phi\\nabla u)+(u-g)\\Delta\\phi=\\phi f\\quad\\text{in }\\Omega', 'number': '2.24'}
+[li_2009-c018] ok=True | For Dirichlet Approximations 1-3 the inner expansion gives U0 = G0, so the Dirichlet condition is recovered at leading order as epsilon goes to 0. This is shown for Approximation 1 and Approximation 2 at order epsilon^-3, and for Approximation 3 with a further integral condition.
+    Q: Thus we also recover the boundary condition in equation (2.3) at leading order.
+[li_2009-c019] ok=True | For Dirichlet Approximation 4 the leading-order Dirichlet condition U0 = G0 follows from an integral argument, assuming sufficient smoothness of the solution.
+    Q: Thus, assuming sufficient smoothness of the solution, we conclude that
+[li_2009-c020] ok=True | Four diffuse domain approximations are given for the Neumann problem (Eqs. 2.27-2.30). In each, chi is approximated by phi and the surface delta by |grad phi|, epsilon |grad phi|^2 or epsilon^-1 B(phi). Approximation 1 uses the normal direction grad phi/|grad phi|.
+    Q: We next present four diffuse domain approximations for the Neumann problem
+    EQ: {'latex': '\\nabla\\cdot(\\phi\\nabla u)+\\nabla(\\phi g)\\cdot\\frac{\\nabla\\phi}{|\\nabla\\phi|}=\\phi f\\quad\\text{in }\\Omega', 'number': '2.27'}
+[li_2009-c021] ok=True | Neumann Approximation 2 (g|grad phi|), Approximation 3 (epsilon g |grad phi|^2) and Approximation 4 (epsilon^-1 g B(phi)) are the other forms of the boundary flux term.
+    Q: Observe that in all these approximations, the characteristic function of
+    EQ: {'latex': '\\nabla\\cdot(\\phi\\nabla u)+g|\\nabla(\\phi)|=\\phi f\\quad\\text{in }\\Omega', 'number': '2.28'}
+[li_2009-c022] ok=True | A lower-order term involving the tangential variation of g is noted as present in Neumann Approximation 2.
+    Q: Note that in equation (2.28) a lower order term
+[li_2009-c023] ok=True | The no-flux case is mentioned as the setting of earlier diffuse domain work; the paper does not write a separate g = 0 equation. In the 3D example, k near 0 in the lateral directions is said to approximate no-flux conditions.
+    Q: which approximates no flux boundary conditions. Again, the computational domain is
+[li_2009-c024] ok=False | For Neumann Approximations 1-3 the inner expansion gives dU0/dz = 0 and an O(epsilon^-1) balance that, after integrating across the layer, gives grad u0 . n = g0. Approximation 3 uses the integral of (dPhi0/dz)^2 over z, which equals 1.
+    Q: we recover the boundary condition in equation (2.4) at leading order.
+[li_2009-c025] ok=False | For Neumann Approximation 4 the Neumann condition is recovered at leading order using that the integral of B(Phi0) over z is 1.
+    Q: we recover the boundary condition in equation (2.4) at
+[li_2009-c026] ok=True | Two diffuse domain approximations are given for the Robin problem: Approximation 1 with epsilon k (u-g) |grad phi|^2, and Approximation 2 with epsilon^-1 B(phi) k (u-g). Any of the four Neumann approximations could also be used.
+    Q: Actually, all four diffuse interface approximations of the Neumann problem described earlier could be used here.
+    EQ: {'latex': '\\nabla\\cdot(\\phi\\nabla u)+\\epsilon k(u-g)|\\nabla\\phi|^2=\\phi f\\quad\\text{in }\\Omega', 'number': '2.31'}
+[li_2009-c027] ok=True | For Robin Approximation 1 the inner expansion gives dU0/dz = 0 and, at order epsilon^-1, limit dU1/dz = k limit (U0 - G0), so the Robin condition is recovered at leading order.
+    Q: Thus we also recover the boundary condition in equation (2.5) at leading order.
+[li_2009-c028] ok=False | For Robin Approximation 2 the Robin condition is recovered at leading order from the order epsilon^-1 balance with the B(Phi0) k (U0 - G0) term.
+    Q: and using the matching conditions, we recover the boundary condition in equation
+[li_2009-c029] ok=True | To approximate a PDE in a complex geometry by a PDE on a larger regular domain, the operators are restricted with phi and a lower-order term for the boundary conditions is added.
+    Q: all that is needed to approximate a PDE in a complex geometry by a PDE on a larger regular domain is a restriction of the partial differential operators using the phase field variable
+[li_2009-c030] ok=True | The general second-order PDE in an evolving domain, with A positive definite, is given with b and c coefficients.
+    Q: adding an additional lower order term to take care of the boundary conditions.
+    EQ: {'latex': '\\partial_t u-\\nabla\\cdot(\\mathbf{A}\\nabla u)+\\mathbf{b}\\cdot\\nabla u+cu=f\\quad\\text{in }\\Omega_1(t)', 'number': '2.33'}
+[li_2009-c031] ok=True | For moving domains the Neumann and Robin conditions include the boundary normal velocity V: A grad u . n + u V = g (Neumann) or = k(u-g) (Robin).
+    Q: Thus, the natural boundary condition is to specify
+    EQ: {'latex': '\\mathbf{A}\\nabla u\\cdot\\mathbf{n}+uV=g\\quad\\text{on }\\partial\\Omega_1(t)', 'number': '2.35'}
+[li_2009-c032] ok=True | The diffuse domain form of the general PDE is obtained by multiplying the time derivative, diffusion, drift and reaction terms by phi and adding the B.C. term chosen from the earlier subsections.
+    Q: The notation B.C. refers to the appropriate diffuse domain forms for the boundary conditions discussed in the previous subsections.
+    EQ: {'latex': '\\partial_t(\\phi u)-\\nabla\\cdot(\\phi\\mathbf{A}\\nabla u)+\\phi\\mathbf{b}\\cdot\\nabla u+\\phi cu+\\mathrm{B.C.}=\\phi f\\quad\\text{in }\\Omega', 'number': '2.37'}
+[li_2009-c033] ok=True | Matched asymptotics on the moving-domain Robin case (Approximation 1) recover the moving-domain Robin condition (2.36) at leading order.
+    Q: A justification of this diffuse domain formulation can be done by performing matched asymptotic expansions along the same lines as above
+[li_2009-c034] ok=True | For the conservative form of the PDE, alternative Neumann and Robin conditions use u(V - b.n) in place of uV; they reduce to the stationary conditions when b.n = V.
+    Q: For this equation, we may consider alternative forms of the Neumann and Robin boundary conditions considered above
+    EQ: {'latex': '\\mathbf{A}\\nabla u\\cdot\\mathbf{n}+u(V-\\mathbf{b}\\cdot\\mathbf{n})=k(u-g)\\quad\\text{on }\\partial\\Omega_1(t)', 'number': '2.43'}
+[li_2009-c035] ok=True | The diffuse domain form for the conservative equation uses divergence of (phi u b) with the B.C. term, and its justification is by matched asymptotics.
+    Q: As before, equation (2.44) can be justified using the method of matched asymptotic expansions.
+    EQ: {'latex': '\\partial_t(\\phi u)-\\nabla\\cdot(\\phi\\mathbf{A}\\nabla u)+\\nabla\\cdot(\\phi u\\mathbf{b})+\\phi cu+\\mathrm{B.C.}=\\phi f\\quad\\text{in }\\Omega', 'number': '2.44'}
+[li_2009-c036] ok=True | Phi is replaced by phi plus a small delta so the reformulated equations are well posed outside Omega_1; delta equal to epsilon suffices for the analysis but delta = 10^-6 is used in the simulations.
+    Q: However, to obtain satisfactory numerical results a much smaller value of
+[li_2009-c037] ok=True | Given a signed-distance description of the geometry, phi comes either from the tanh formula or from an auxiliary phase-field equation; if phi differs from Eq. (2.1), some Neumann and Robin approximations must be rescaled.
+    Q: field function can be constructed either using equation (2.1) or by solving an auxilliary phase field equation
+[li_2009-c038] ok=True | Because the larger domain is simple, a coarse grid is easy to construct and finer meshes follow by adaptive or global refinement.
+    Q: a coarse grid representation is easy to construct. Starting from this coarse grid a hierarchy of finer meshes can be created using adaptive or global refinements.
+[li_2009-c039] ok=True | Benchmarks use the unit circle in (-2,2)^2 with periodic outer boundary, the exact solution u = r^2/4, and piecewise-linear finite elements in AMDiS with local mesh refinement near the boundary.
+    Q: we use a finite element discretization (FEM) implemented with the adaptive FEM toolbox AMDiS
+[li_2009-c040] ok=True | The Dirichlet tests with Approximations 1-3 reproduce the convergence predicted by the asymptotic analysis, and Approximation 3 appears the most accurate.
+    Q: The results reproduce the convergence result from the asymptotic analysis in section 2.3.
+[li_2009-c041] ok=True | The Neumann tests with Approximations 1-3 reproduce the convergence predicted by the asymptotic analysis, and Approximation 1 appears the most accurate of the three.
+    Q: In this case, Approximation 1 appears to be the most accurate of the three.
+[li_2009-c042] ok=True | The Robin test with Approximation 1 and k = -1 reproduces the convergence predicted by the asymptotic analysis.
+    Q: and again reproduce the convergence result in the asymptotic analysis in section 2.5.
+[li_2009-c043] ok=True | For a growing domain with Neumann condition, Neumann Approximation 2 is used with the advection term in the reformulated equation (4.6).
+    Q: To approximate equation (4.1), we solve the diffuse domain model using
+    EQ: {'latex': '\\partial_t(\\phi u)+\\nabla\\cdot(\\phi u\\mathbf{v})-\\nabla\\cdot(\\phi\\nabla u)-g|\\nabla\\phi|+\\phi u=\\phi f\\quad\\text{in }\\Omega', 'number': '4.6'}
+[li_2009-c044] ok=True | For moving domains phi can be rebuilt from an exactly constructed signed distance, from a Hamilton-Jacobi equation for the distance function, or from an advective Cahn-Hilliard equation.
+    Q: More generally, one could solve a Hamilton-Jacobi equation for the signed distance function
+[li_2009-c045] ok=False | The moving-domain solver is an adaptive finite-difference multigrid method with Crank-Nicolson time stepping, second order in space and time, using six mesh levels and refinement in the diffuse layer.
+    Q: Centered finite difference approximations are used for the space discretization and the time stepping is performed by the Crank-Nicolson method.
+[li_2009-c046] ok=True | In the growing-domain test the error against the exact solution on the y = 0 slice is on the order of 10^-3, largest near the rightmost finger.
+    Q: with the largest error occurring near the rightmost finger
+[li_2009-c047] ok=True | A 3D Robin problem on a cuboid-pillar structure uses Approximation 1 with phi from a level-set description via Eq. (2.1), solved with periodic boundaries, AMDiS finite elements and BiCGStab.
+    Q: with periodic boundary conditions using the AMDiS adaptive finite element framework described earlier.
+[li_2009-c048] ok=True | The 3D Robin example used about 5 grid points across the diffuse layer (949,704 DOFs) and about 10 points (6,346,674 DOFs) in the refined run.
+    Q: the solution is shown with approximately 5 grid points across the diffuse interface layer
+[li_2009-c049] ok=True | A second 3D Robin example uses a spatially varying g and a k that depends on grad phi and a smoothed height function h(z), so the Robin coefficient is large near the bottom and nearly zero on the lateral walls.
+    Q: denotes the center of the bottom cuboid and
+    EQ: {'latex': 'k=k(\\mathbf{x},\\nabla\\phi):=-h(x_3)\\frac{\\nabla\\phi}{|\\nabla\\phi|}\\cdot\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}=-h(x_3)\\frac{\\partial_{x_3}\\phi}{|\\nabla\\phi|}', 'number': '4.11'}
+[li_2009-c050] ok=True | Phi need not be given analytically; it can be the solution of another problem that determines the geometry, as in a heteroepitaxial thin-film Cahn-Hilliard system coupled with a diffuse domain equation using Neumann Approximation 2.
+    Q: we have used Approximation 2 for the Neumann boundary condition from equation (2.28) in the last equation.
+[li_2009-c051] ok=True | For bulk-surface coupling with a Robin-type flux j = -r_d v + r_a u on a stationary membrane, the bulk equation uses Neumann Approximation 2 with j as the flux.
+    Q: using Approximation 2 for the Neumann boundary condition from equation (2.28) in the volume concentration equation.
+[li_2009-c052] ok=True | The paper concludes that PDEs with Dirichlet, Neumann and Robin conditions can be reformulated on a larger regular domain with lower-order terms approximating the boundary conditions, with convergence shown by matched asymptotics and confirmed numerically.
+    Q: Matched asymptotic analyses were performed to demonstrate convergence to the original problem as the diffuse interface
+[li_2009-c053] ok=True | Equations (2.6) and (2.7) are the distribution forms of the Poisson equation with Neumann and Robin conditions, derived from the weak form by swapping to Omega with chi and delta.
+    Q: equations (2.6) and (2.7) are actually the distribution forms of equation (2.2) with Neumann and Robin boundary conditions.
+[li_2009-c054] ok=True | For Robin Approximation 1 in the general moving-domain form, the B.C. term equals minus epsilon k (u-g) |grad phi|^2.
+    Q: B.C. stands for the approximation of the boundary conditions.
+[li_2009-c055] ok=False | The paper states that matched asymptotic expansions show that solutions of the reformulated (diffuse-domain) equations converge to those of the original sharp-boundary equations.
+    Q: We use the method of matched asymptotic expansions to show that solutions of the reformulated equations converge to those of the original equations.
+[li_2009-c056] ok=True | The phase field is a smeared characteristic function built from the signed distance r with a tanh profile. The parameter epsilon sets the interface width, and the actual width is 2 epsilon.
+    Q: is a small parameter that sets the width of the diffuse interface layer that bounds the
+    EQ: {'latex': '\\phi(\\mathbf{x},t):=\\frac{1}{2}\\left(1-\\tanh\\left(\\frac{3r(\\mathbf{x},t)}{\\epsilon}\\right)\\right),\\quad \\mathbf{x}\\in\\Omega', 'number': '2.1'}
+[li_2009-c057] ok=True | The paper gives the actual width of the diffuse interface layer as 2 epsilon.
+    Q: of the diffuse interface layer that bounds the diffuse domain (the actual width is
+[li_2009-c058] ok=True | The asymptotic analysis is explicitly a formal justification. The domain is split into an outer region and an inner region near the boundary, and the variables are expanded in powers of epsilon and matched in an overlap region.
+    Q: is used here to provide a formal justification of the diffuse domain approximations presented below.
+[li_2009-c059] ok=True | Four diffuse-domain approximations are proposed for the Dirichlet problem, with penalty-type lower-order terms scaling as epsilon^-3 or epsilon^-2. B(phi) = 36 phi^2 (1-phi)^2 is used for the tanh phi. Approximation 4 was found less robust numerically.
+    Q: Below, we present four diffuse domain approximations for the Dirichlet problem:
+    EQ: {'latex': '\\nabla\\cdot(\\phi\\nabla u)-\\epsilon^{-3}(1-\\phi)(u-g)=\\phi f \\ \\text{in } \\Omega \\ (2.21);\\ \\Delta u-\\epsilon^{-3}B(\\phi)(u-g)=\\phi f \\ (2.22);\\ \\nabla\\cdot\\left\\{\\left(1+\\epsilon^{-1}B(\\phi)\\right)\\nabla u)\\right\\}-\\epsilon^{-2}B(\\phi)(u-g)=\\phi f \\ (2.23)
+[li_2009-c060] ok=True | For the Dirichlet problem the outer expansion at O(eps^0) recovers the Poisson equation. The inner expansion at O(eps^-3) gives U0 = G0 for Approximation 1, so the Dirichlet condition is recovered at leading order only.
+    Q: Taking limits and using the matching conditions, we obtain
+[li_2009-c061] ok=True | For Dirichlet Approximations 2 and 3, the inner expansion at O(eps^-3) (and O(eps^-2) for Approximation 3, integrated across the layer using the integral of B(Phi0) dz, which is nonzero) recovers the Dirichlet condition at leading order.
+    Q: Arguing as above, we recover the boundary condition in equation
+[li_2009-c062] ok=True | For Dirichlet Approximation 4 the O(eps^-2) inner equation gives W0 = U0 - G0 = 0 only after an argument that assumes sufficient smoothness of the solution. The Dirichlet condition is again recovered at leading order.
+    Q: Thus, assuming sufficient smoothness of the solution, we conclude that
+[li_2009-c063] ok=True | Four diffuse-domain approximations are given for the Neumann problem. The characteristic function is replaced by phi and the surface delta function by |grad phi|, eps|grad phi|^2 or eps^-1 B(phi) with B = 36 phi^2 (1-phi)^2.
+    Q: Observe that in all these approximations, the characteristic function of
+    EQ: {'latex': '\\nabla\\cdot(\\phi\\nabla u)+\\nabla(\\phi g)\\cdot\\frac{\\nabla\\phi}{|\\nabla\\phi|}=\\phi f\\ (2.27);\\ \\nabla\\cdot(\\phi\\nabla u)+g|\\nabla(\\phi)|=\\phi f\\ (2.28);\\ \\nabla\\cdot(\\phi\\nabla u)+\\epsilon g|\\nabla\\phi|^2=\\phi f\\ (2.29);\\ \\nabla\\cdot(\\phi\\nabla u)+\\ep
+[li_2009-c064] ok=True | For Neumann Approximation 1, the inner expansion at O(eps^-2) gives dz U0 = 0. At O(eps^-1), integrating across the layer and matching recovers the Neumann condition at leading order.
+    Q: and by matching the inner and outer expansions it follows that
+[li_2009-c065] ok=False | Neumann Approximations 2, 3 and 4 each recover the Neumann condition at leading order. Approximations 3 and 4 use the integrals of (dz Phi0)^2 and of B(Phi0) over z, which equal 1.
+    Q: and using the matching conditions, we recover the boundary condition in equation
+[li_2009-c066] ok=True | Two diffuse-domain approximations are given for the Robin problem (k < 0). Each recovers the Robin condition at leading order (inner expansion at O(eps^-2) and O(eps^-1) with matching).
+    Q: We next present two diffuse domain approximations for
+    EQ: {'latex': '\\nabla\\cdot(\\phi\\nabla u)+\\epsilon k(u-g)|\\nabla\\phi|^2=\\phi f\\ (2.31);\\ \\nabla\\cdot(\\phi\\nabla u)+\\epsilon^{-1}B(\\phi)k(u-g)=\\phi f\\ (2.32)', 'number': '2.31-2.32'}
+[li_2009-c067] ok=True | Robin Approximation 1 matched inner and outer expansions recover the Robin condition at leading order.
+    Q: By matching the inner and outer expansions we obtain
+[li_2009-c068] ok=True | For a general PDE in a moving domain, the diffuse form multiplies the operators by phi and adds boundary-condition terms. The paper says it can be justified by matched expansions using the inner relation dt = -(V/eps) dz + O(eps^0), and it performs the check for Robin Approximation 1.
+    Q: performing matched asymptotic expansions along the same lines as above using that
+    EQ: {'latex': '\\partial_t(\\phi u)-\\nabla\\cdot(\\phi\\mathbf{A}\\nabla u)+\\phi\\mathbf{b}\\cdot\\nabla u+\\phi c u+\\mathrm{B.C.}=\\phi f\\quad \\text{in }\\Omega', 'number': '2.37'}
+[li_2009-c069] ok=True | The conservative form (2.44) and the Neumann/Robin alternatives (2.42)-(2.43) reduce to the stationary conditions when b.n = V. The diffuse form (2.44) is likewise justified by matched expansions.
+    Q: where as before, the B.C. refers to the appropriate diffuse domain forms for the
+[li_2009-c070] ok=True | Because phi = 0 outside Omega_1, the reformulated equations are made well posed by replacing phi by phi + delta. For the asymptotic analysis delta = epsilon suffices, but satisfactory numerics need a much smaller delta, and the simulations use 1e-6.
+    Q: However, to obtain satisfactory numerical results a much smaller value of
+[li_2009-c071] ok=True | The reformulation relies on replacing phi by phi + delta where phi vanishes to keep the equations well posed in Omega.
+    Q: we ensure that the reformulated equations are well posed in
+[li_2009-c072] ok=True | In the 2D FEM tests the mesh is locally adapted by bisection and refined near the domain boundary with a coarse mesh elsewhere. The paper gives no explicit relation between mesh size and epsilon for these tests.
+    Q: such that the mesh is refined near the domain
+[li_2009-c073] ok=True | The numerical tests reproduce the convergence predicted by the asymptotic analysis. Extrapolation could in principle give a more accurate solution, essentially second order in epsilon, but this is not shown because adaptive meshes differ across epsilon.
+    Q: extrapolation could be used in principle to obtain a more accurate solution (essentially second-order in
+[li_2009-c074] ok=True | In the Dirichlet tests Approximation 3 appears more accurate than the others. In the Neumann tests Approximation 1 appears most accurate. Approximation 4 for Dirichlet is not shown.
+    Q: Observe that Approximation 3 appears to provide more accurate results than the others.
+[li_2009-c075] ok=True | In the 2D moving-domain test (finite difference, six refinement levels) the mesh ranges from h_coarse = 0.25 to h_fine = 4/1024 (about 0.0039), with epsilon = 0.025 and about 10 grid points across the diffuse layer.
+    Q: 10 grid points across the diffuse interface layer. The boxes correspond to the
+[li_2009-c076] ok=True | The mesh is refined in the diffuse interface region around the boundary where phi has a sharp transition.
+    Q: The mesh is refined in the diffuse interface region around
+[li_2009-c077] ok=True | In the 2D moving-domain test the error against the exact solution is on the order of 1e-3 along the y = 0 slice, with the largest error near the rightmost finger. The paper concludes the diffuse-domain solution is a good approximation.
+    Q: Clearly the solution of the diffuse domain model provides a good approximation of the true solution.
+[li_2009-c078] ok=True | In the 3D Robin cuboid-pillar tests (epsilon = 0.05, FEM), results are shown with about 5 grid points across the diffuse layer (949,704 DOFs) and with about 10 grid points (6,346,674 DOFs). The paper gives no quantitative error comparison between the two.
+    Q: the mesh is refined so that there are approximately 10 grid points across the layer
+[li_2009-c079] ok=True | The conclusions state that matched asymptotic analyses demonstrate convergence to the original problem as the diffuse interface width tends to zero, and that simulations confirm it.
+    Q: Matched asymptotic analyses were performed to demonstrate convergence to the original problem as the diffuse interface
+[li_2009-c080] ok=True | Where phi is not the tanh profile of (2.1), the lower-order terms of Neumann Approximations 3 and 4 must be rescaled, and B may need redefining.
+    Q: then the lower order terms in Approximations 3 and 4 need to be rescaled

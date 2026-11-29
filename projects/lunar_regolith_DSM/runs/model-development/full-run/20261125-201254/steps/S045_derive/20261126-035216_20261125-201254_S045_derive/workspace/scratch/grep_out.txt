@@ -1,0 +1,322 @@
+===== S017 yu_chen_thornton_2012
+-- yu_chen_thornton_2012-c021 ok= True p 10 equation
+   T: A contact-angle condition on the diffuse boundary is formed from grad psi and grad phi with a cosine factor, similar to a sharp-interface condition with a Dirac delta in place of |grad psi|.
+   Q: This contact-angle boundary condition is similar to that suggested by Warren
+-- yu_chen_thornton_2012-c022 ok= True p 10 equation
+   T: The Allen-Cahn equation with the contact-angle boundary condition imposed through the SBM-modified chemical potential.
+   Q: the order parameter evolves according to the local chemical potential variation
+-- yu_chen_thornton_2012-c023 ok= False p 10 equation
+   T: The Cahn-Hilliard equation in SBM form with a contact-angle condition and a normal flux term J_n, which is zero for a closed system.
+   Q: For a closed system, J_n is zero. Note that a small nonzero value should
+-- yu_chen_thornton_2012-c039 ok= False p 21 result
+   T: With the SBM contact-angle equation for a nonconserved order parameter (Allen-Cahn) the imposed 60 degree contact angle is obtained at the three-phase boundary against a flat diffuse substrate.
+   Q: The result clearly shows a 60° contact angle at the three-phase boundary, as specified
+-- yu_chen_thornton_2012-c046 ok= True p 24 result
+   T: The SBM can impose Dirichlet boundary conditions on irregular surfaces; a fixed concentration was imposed at the electrolyte–cathode contacting surface using domain parameters smoothed from voxel data.
+   Q: The SBM can also be used to impose Dirichlet boundary conditions on irregular surfaces.
+-- yu_chen_thornton_2012-c048 ok= True p 26 method
+   T: Weights W_N and W_D restrict the Neumann condition to the cathode–pore interface and the Dirichlet condition (prescribed concentration) to the electrolyte–cathode interface; exponent beta = 0.8 sets the transition at three-phase boundaries.
+   Q: determines the transition profiles from the Neumann to the Dirichlet boundary conditions in the regions of three-phase boundaries
+-- yu_chen_thornton_2012-c049 ok= True p 26 result
+   T: In the Dirichlet SOFC test, a fixed value C = 1 was imposed at the cathode–electrolyte interfaces and the concentration dropped rapidly near the contact areas, shortening and making uneven the utilization length.
+   Q: As a result, the concentration drops rapidly within a short distance
+-- yu_chen_thornton_2012-c055 ok= True p 30 method
+   T: An evaporating droplet on a rough substrate was simulated with the SBM Allen–Cahn equation using a domain parameter with a tanh-like profile across the substrate surface, a contact angle of 135 degrees, and zero-gradient at box boundaries.
+   Q: having a hyperbolic-tangent-like profile continuously transitioning through the substrate surface
+-- yu_chen_thornton_2012-c056 ok= True p 31 result
+   T: The contact angle at the three-phase boundary on the irregular surface is maintained as the droplet evolves (figure 12).
+   Q: A magnified view of the three-phase boundary, showing that the contact angle is accurately set.
+-- yu_chen_thornton_2012-c070 ok= True p 23 result
+   T: Contact-angle and no-flux (conserved order parameter) conditions imposed at the domain interface were accurate: cos(theta) error is about 1% (about 2 degrees) at R1 = 4.17 and order-parameter conservation was well below 1% error in most cases.
+   Q: The conservation of the order parameter was met within a numerical error
+-- yu_chen_thornton_2012-c071 ok= True p 22 result
+   T: In the contact-angle validation, the error in cos(theta) increases as the domain-interface thickness increases for a given phase-interface thickness, and is relatively insensitive to phase-interface thickness once resolved.
+   Q: These results again clearly show that the error
+-- yu_chen_thornton_2012-c083 ok= True p 10 equation
+   T: Allen-Cahn form of the SBM with a contact-angle boundary condition for a nonconserved order parameter.
+   Q: For a nonconserved order parameter in the phase-field models, the evolution is governed by
+-- yu_chen_thornton_2012-c084 ok= True p 10 equation
+   T: Cahn-Hilliard form of the SBM with contact-angle boundary condition and normal flux J_n, which is zero for a closed system.
+   Q: where the rate of the order parameter change is equal to the divergence of its flux
+-- yu_chen_thornton_2012-c115 ok= True p 20 method
+   T: For the contact-angle test, R1 = 70/xi0 and a second ratio R3 = 70/xi_phi are defined, and both are said to affect accuracy of imposing contact-angle conditions.
+   Q: Both ratios can affect the accuracy when imposing contact-angle boundary conditions.
+-- yu_chen_thornton_2012-c116 ok= True p 21 result
+   T: In the contact-angle tests the prescribed angle is maintained during the whole evolution except in the very early transient; no convergence numbers versus interface width appear on this page.
+   Q: angle is maintained during the entire evolution, except for the very early transient period
+-- yu_chen_thornton_2012-c118 ok= True p 22 result
+   T: In the contact-angle validation (Table 3), the error in the cosine of the contact angle increases as the domain-interface thickness increases, for a given phase-interface thickness, consistent with the 1D results.
+   Q: These results again clearly show that the error (for a given phase-interface thickness) increases as the domain-interface thickness increases
+-- yu_chen_thornton_2012-c119 ok= True p 22 result
+   T: The error in the contact angle is relatively insensitive to the phase-interface thickness once the phase interface is properly resolved (stated for the cases with δφ ≥ 1.4142 in Table 3).
+   Q: the error is relatively insensitive to the phase-interface thickness once the phase interfaces are properly resolved
+-- yu_chen_thornton_2012-c120 ok= True p 22 limitation
+   T: When the phase interface is very thin (δφ = 1.0607, 4.44 grid spacings between order-parameter values 0.015 and 0.985) the contact-angle error tends to increase because of insufficient resolution of the phase interface.
+   Q: when the phase interface is very thin, the error tends to increase because of the insufficient resolution of the phase interface
+-- yu_chen_thornton_2012-c122 ok= True p 22 definition
+   T: Error measure used in Table 3: the estimated cos θ minus the benchmark cos θB, divided by two because of the total variation of the cosine function.
+   Q: where the factor of two in the denominator stems from the total variation of the magnitude of the cosine function.
+-- yu_chen_thornton_2012-c123 ok= True p 22 parameter
+   T: Table 3, Allen–Cahn: at ζ = 0.75 (ξ0 = 3.14, R1 = 22.22) and δφ = 1.4142 (w = 1.00, ξφ = 5.92) the cosine-of-contact-angle error is 2.40E−3.
+   Q: These results again clearly show that the error (for a given phase-interface thickness) increases as the domain-interface thickness increases
+-- yu_chen_thornton_2012-c124 ok= True p 22 parameter
+   T: Table 3, Allen–Cahn: at ζ = 4.00 (ξ0 = 16.7, R1 = 4.17) and δφ = 1.4142 the cosine-of-contact-angle error is 1.09E−2.
+   Q: These results again clearly show that the error (for a given phase-interface thickness) increases as the domain-interface thickness increases
+-- yu_chen_thornton_2012-c126 ok= True p 23 result
+   T: The contact-angle boundary condition is judged well imposed by the SBM; even with a domain-interface thickness of ξ0 = 16.74 (R1 = 4.17) the error in cos θ is about 1% (about 2° in contact angle) provided the phase interface is properly resolved.
+   Q: in the contact angle) as long as the phase interface is properly resolved.
+-- yu_chen_thornton_2012-c132 ok= True p 30 method
+   T: For the evaporating-droplet case the SBM Allen–Cahn equation is solved with standard central differences in space and explicit Euler in time on a 2D domain with Δx = 1, M = 1, ε = 1 and a 135° contact angle.
+   Q: using the standard central difference scheme in space and an Euler explicit scheme in time.
+-- yu_chen_thornton_2012-c133 ok= True p 31 result
+   T: In the evaporating-droplet simulation the magnified three-phase boundary shows the contact angle is accurately set to 135° (qualitative; no error figure is given).
+   Q: A magnified view of the three-phase boundary, showing that the contact angle is accurately set.
+===== S018 zhang_2016_4685
+-- zhang_2016_4685-c003 ok= True p 3 parameter
+   T: The diffuse-interface model approaches the sharp-interface limit as Cn vanishes for Pe~Cn^-1 in the absence of moving contact lines (cited from Magaletti et al.); the present study chooses Pe=1/Cn.
+   Q: the diffuse interface model approaches the sharp interface limit with the vanishing of
+-- zhang_2016_4685-c004 ok= True p 4 equation
+   T: On a smooth, chemically homogeneous substrate the static contact angle theta_ij of the i–j interface is set by Young's equation in terms of the three surface tensions.
+   Q: of which the value is determined by Young's equation in terms of surface tensions at the three material boundaries separating the phases
+-- zhang_2016_4685-c005 ok= True p 4 equation
+   T: The three contact angles are not independent of the interfacial angles; a horizontal force balance combining Eqs. (7) and (14) gives a relation among them, so three surface tensions and any two contact angles must be prescribed to close the system.
+   Q: based on the horizontal force balance and applying the Eqs.
+-- zhang_2016_4685-c006 ok= True p 4 method
+   T: The wetting conditions act as boundary conditions for the volume fractions at the solid substrate (solid is a boundary, not an embedded field, in this formulation).
+   Q: the wetting conditions serve as boundary conditions for the volume fractions at the solid substrate.
+-- zhang_2016_4685-c007 ok= True p 4 method
+   T: Because C1 and C2 are evolved separately, C1+C2=1 where fluid 3 is absent must be automatically satisfied at the contact line after the wetting conditions are applied; otherwise the wetting conditions are considered incompatible.
+   Q: This constraint should be automatically satisfied at the contact line among the fluids 1, 2 and the substrate
+-- zhang_2016_4685-c008 ok= True p 5 equation
+   T: Weighted contact angles theta_1 and theta_2, with weights from the volume fractions, replace the jump in contact angle at the contact point by a smooth transition and are used in the wetting conditions for C1 and C2 respectively.
+   Q: we propose here to use weighted contact angles in the implementation of wetting conditions
+-- zhang_2016_4685-c009 ok= True p 5 result
+   T: The transition of the weighted contact angles occurs locally and smoothly in the contact-point region where three contact lines meet.
+   Q: We can see that the transition of the contact angles takes place locally and smoothly in the contact-point region
+-- zhang_2016_4685-c010 ok= True p 5 result
+   T: At the contact line with fluid 3 absent, the weighted angles reduce to theta_1=theta_12 and theta_1=theta_21 (as printed); since theta_12=pi-theta_21 and C1+C2=1, the geometric wetting condition guarantees C1+C2=1 at the ghost grids, ensuring compatibility.
+   Q: i.e. the compatibility between wetting conditions for ternary fluids is ensured.
+-- zhang_2016_4685-c011 ok= True p 5 equation
+   T: A geometric wetting condition is imposed on each volume fraction C_i (i=1,2) so the interface meets the substrate at the prescribed contact angle; it relates the wall-normal gradient to the tangential gradient magnitude via tan(pi/2 - theta_i).
+   Q: This wetting condition can make sure that the interface intersects the substrate at an angle
+-- zhang_2016_4685-c012 ok= True p 5 method
+   T: The solid wall is represented as a boundary: a layer of ghost cells beneath the substrate holds volume-fraction values set so the contact angle is enforced; enforcement reduces to determining C at ghost-cell centers.
+   Q: The wetting conditions at the solid substrate are enforced by using a layer of ghost cells beneath the solid substrate
+-- zhang_2016_4685-c013 ok= True p 6 parameter
+   T: The wetting condition is applied only at near-wall cells where C1 lies in (0.001, 0.999), i.e. in the contact-line region; then the ghost-cell value of C1 is updated, and C2 follows the same procedure.
+   Q: this cell is assumed to be located in the contact-line region of the fluid 1
+-- zhang_2016_4685-c016 ok= True p 7 result
+   T: The wetting condition for ternary fluids is validated for a 2D compound drop on a flat wall against an analytical equilibrium shape; wetted lengths L1 and L2 have relative errors 0.37% and 0.18%.
+   Q: We see that the relative errors are less than 1%, suggesting a good agreement has been achieved.
+-- zhang_2016_4685-c017 ok= True p 7 limitation
+   T: Contact-line dynamics of the ternary model is not verified; the authors rely on the model being a direct extension of the validated two-phase geometric wetting condition.
+   Q: We do not attempt here to verify the contact line dynamics, because of the strong coupling of contact line motion and lack of theoretical analysis.
+-- zhang_2016_4685-c019 ok= True p 7 method
+   T: The wall in all tests is a flat or planar solid boundary, with wetting condition for volume fractions and no-slip for velocity applied at the wall; walls are not embedded fields in the described cases.
+   Q: wetting condition and no-slip boundary condition are applied at the solid wall
+-- zhang_2016_4685-c020 ok= True p 13 result
+   T: Conclusion: the contact point among the three fluids and the substrate is represented by a local contact region of finite size consistent with the diffuse interface concept.
+   Q: the contact point among the three-component fluids and the substrate is represented by a local contact region of finite size
+-- zhang_2016_4685-c023 ok= True p 4 equation
+   T: Static contact angle between fluids i and j and the substrate is given by Young's equation in terms of surface tensions.
+   Q: the contact angle θij, by which the interface between the fluids i and j intersects the substrate, yields
+-- zhang_2016_4685-c024 ok= True p 4 equation
+   T: The three contact angles are linked to the interfacial angles by a horizontal force balance, so three surface tensions plus any two contact angles must be prescribed.
+   Q: Therefore, in the computation we need to prescribe the three surface tension coefficients
+-- zhang_2016_4685-c025 ok= True p 5 method
+   T: A weighted contact angle model uses the volume fractions as weights, so the jump in contact angle at the contact point becomes a smooth transition across a finite 'diffuse contact-point' region.
+   Q: we propose here to use weighted contact angles in the implementation of wetting conditions, and use the volume fractions
+-- zhang_2016_4685-c026 ok= True p 5 result
+   T: The contact-point region has a radius similar to the diffuse-interface thickness, and the contact angle transition occurs locally within it (shown for 135/120/60 degrees in a 3D simulation).
+   Q: We note that the contact-point region has a radius similar to the thickness of the diffuse interface.
+-- zhang_2016_4685-c027 ok= True p 5 equation
+   T: The geometric wetting condition sets the volume fraction in ghost cells below the substrate so the interface intersects the substrate at the prescribed contact angle; it guarantees C1 + C2 = 1 at the ghost cells where fluid 3 is absent.
+   Q: This wetting condition can make sure that the interface intersects the substrate at an angle θ equal to the
+-- zhang_2016_4685-c028 ok= True p 6 method
+   T: The wetting condition is applied only in cells next to the substrate whose volume fraction C1 lies in (0.001, 0.999), and the ghost-cell value is found from a central-difference discretization of Eq. (18).
+   Q: is within the range of (0.001, 0.999), this cell is assumed
+-- zhang_2016_4685-c030 ok= True p 7 parameter
+   T: Validation setup: 2D compound drop (semicircle of fluids 1 and 2 in fluid 3) with theta13 = 90, theta12 = 120, theta23 = 60 degrees, equal interfacial angles of 120 degrees, Oh = 0.1 (Re = 10, We = 1), 800 x 400 mesh with h = 0.005 and Cn = 0.005.
+   Q: The computation was preformed in a domain of 4 × 2 on a uniform mesh of 800 × 400, i.e. with a mesh size
+-- zhang_2016_4685-c032 ok= True p 7 limitation
+   T: The paper states it does not verify contact-line dynamics and rests that on prior validation of the two-phase geometric wetting condition.
+   Q: We do not attempt here to verify the contact line dynamics, because of the strong coupling of contact line motion
+-- zhang_2016_4685-c038 ok= True p 13 limitation
+   T: The Conclusion says the 2D validation showed good agreement with theoretical drop shape at equilibrium and that contact line dynamics have not been validated for lack of theory, experiments or benchmarks.
+   Q: Contact line dynamics has not been validated using the present model, primarily
+-- zhang_2016_4685-c039 ok= True p 6 result
+   T: Contact-angle sets used in the validation tests: 2D drop (90/120/60 degrees) and tube convergence (120/135/60 degrees); applications also use 120/135/60 (3D shear) and 120/90/120 degrees (cylinder impact), the latter not compared with theory.
+   Q: The wettability of the substrate is prescribed in terms of contact angles
+-- zhang_2016_4685-c041 ok= True p 15 result
+   T: Analytical axisymmetric tube solution gives liquid column lengths L_AC = 1.6438 and L_CE = 2.3561 for contact angles 120/135/60 degrees.
+   Q: it is easy to obtain LAC = 1.6438 and
+===== S030 yang_2023_b568
+-- yang_2023_b568-c003 ok= True p 2 result
+   T: The model is claimed not to be limited to the geometrical shape of the solid, and it is computed on Eulerian grids over the full domain with no explicit treatment of the liquid–solid boundary or of a contact-angle condition on the domain boundary.
+   Q: Furthermore, the proposed model is not limited to the geometrical shape of a solid.
+-- yang_2023_b568-c004 ok= True p 2 attribution
+   T: The authors state that earlier contact-angle methods for ternary fluids (refs 24–26) require artificial treatment on ghost grids near the boundary, which the present method avoids.
+   Q: It is worth noting that these methods require artificial treatment on ghost grids near the boundary.
+-- yang_2023_b568-c005 ok= True p 2 equation
+   T: Young's equality relates the contact angle theta_pq to the liquid–liquid and solid–liquid surface tensions.
+   Q: the relationship between the contact and surface tension coefficients is expressed by
+-- yang_2023_b568-c006 ok= True p 3 equation
+   T: Assuming the equilibrium diffuse profile, a contact-angle relation for the normal gradient of phi_l at the solid is obtained and recast as a condition involving grad phi_0.
+   Q: denotes the unit normal vector to the solid
+-- yang_2023_b568-c007 ok= True p 2 method
+   T: A correction (penalty) term, built from Young's equality and the equilibrium profile, is added to the original equations to impose the contact-angle condition, so the prescribed angle enters through a source term in the chemical potential rather than a boundary condition.
+   Q: a correction term (penalty term) is added to the original equations to reflect the contact angle condition
+-- yang_2023_b568-c008 ok= True p 3 equation
+   T: Because each liquid can meet the solid at more than one angle, the contact angle for droplet 1, droplet 2 and the ambient liquid is a local weighted average of the pairwise angles, using the local phase-field values as weights.
+   Q: Because the weighted contact angles are determined by local phase-field functions
+-- yang_2023_b568-c009 ok= True p 3 equation
+   T: Final governing equations: the Cahn–Hilliard-type mobility is degenerate with the factor (1 - phi_0), the double-well term is multiplied by (1 - phi_0), and the contact-angle term eps phi_l (phi_l - 1)|grad phi_0| cos theta_l / sqrt2 acts only where grad phi_0 is nonzero, i.e. near the solid surface.
+   Q: Each component is calculated in the full domain without explicit treatment of the boundary condition.
+-- yang_2023_b568-c011 ok= True p 3 equation
+   T: The modified Lagrange multiplier (the conservative constraint sum of phi_l = 1 over l = 0..3) is built from the (1 - phi_0)-weighted double-well derivative and the contact-angle term.
+   Q: the modified version of the Lagrange multiplier is
+-- yang_2023_b568-c013 ok= True p 14 limitation
+   T: The wetting term is dropped from the solid-adjacent region only through neglecting one extra term (eps^2 phi_0 Delta phi_l) of the chain-rule form; the authors justify this because it vanishes as phi_0 tends to 0 and does not contain theta.
+   Q: we neglect the effect of the last term on the fluid-solid interface
+-- yang_2023_b568-c017 ok= True p 6 result
+   T: Flat-substrate test of compound droplets (solid occupies y < 0.15): numerical contact angles recover the prescribed 90, 60, 120 and 60 degrees to within 0.6 degrees (numerical 90.6, 60.4, 120.3, 59.7 degrees).
+   Q: Table 3 lists the exact and numerical values of the contact angles
+-- yang_2023_b568-c020 ok= True p 8 limitation
+   T: On a rough (periodic wave) substrate, the computed contact angle between droplet 2 and solid deviates slightly from the prescribed value (figure labels 89.4, 59.3 and 114.5 degrees); the angle is still measured on a local macroscopic flat surface, and the paper says Young's equality does not hold on rough surfaces.
+   Q: We observe that the computed contact angle between droplet 2 and solid slightly deviates from its desired value.
+-- yang_2023_b568-c021 ok= True p 8 limitation
+   T: The authors note a modified Young's equality with a line-tension term for microscopic angles on real rough surfaces, but state that this is not part of the present model and is future work.
+   Q: The present study only aims to develop a phase-field approach for modeling the wetting problem on an ideal surface with flatness
+-- yang_2023_b568-c023 ok= True p 9 result
+   T: A circular solid in 2D (radii 0.6 and 0.8) and a spherical solid in 3D (radius 0.8) are represented by phi_0 on the Cartesian grid; results are described as qualitatively similar to Huang [25], with no quantitative angle error given.
+   Q: To demonstrate the capability of our proposed mathematical model on a curved surface
+-- yang_2023_b568-c028 ok= True p 12 limitation
+   T: The authors state the model describes equilibrium-based contact angle dynamics and that moving contact line models are more accurate away from equilibrium; a droplet-spreading comparison (angle 150 deg) with a moving-contact-line result shows qualitative agreement with a small difference near the fluid-solid interface.
+   Q: is more accurate for problems in a non-equilibrium state
+-- yang_2023_b568-c030 ok= True p 3 method
+   T: Wetting is handled implicitly: each component is solved in the full domain without explicit boundary-condition treatment at the solid, and ghost-grid treatment required by earlier methods is avoided.
+   Q: Each component is calculated in the full domain without explicit treatment of the boundary condition.
+-- yang_2023_b568-c031 ok= True p 2 attribution
+   T: The paper states that earlier contact-angle methods require artificial treatment on ghost grids near the boundary, which the present method avoids.
+   Q: It is worth noting that these methods require artificial treatment on ghost grids near the boundary.
+-- yang_2023_b568-c032 ok= True p 2 equation
+   T: Contact-angle correction (Young's equality with the equilibrium-profile relation) gives Eq. (8), which is added to the chemical potential as a penalty term.
+   Q: By utilizing Young's equality and equilibrium profiles of the phase-field functions, a correction term (penalty term) is added to the original equations
+-- yang_2023_b568-c033 ok= True p 3 method
+   T: Weighted local contact angles theta_l are built from local phase-field values so the contact angle at each spatial point is accurate; theta_3 is defined by Eq. (11).
+   Q: Because the weighted contact angles are determined by local phase-field functions, an accurate contact angle at each spatial point can be easily achieved.
+-- yang_2023_b568-c034 ok= True p 3 equation
+   T: Governing equations: conservative-form Cahn–Hilliard evolution with mobility degenerate in the solid, factor (1-phi0).
+   Q: The wetting phenomenon is achieved implicitly by updating the governing equations.
+-- yang_2023_b568-c035 ok= False p 3 equation
+   T: Chemical potential with F' multiplied by (1-phi0), contact-angle term and modified Lagrange multiplier.
+   Q: Inspired by the diffuse-domain (DD) method, we multiply and rewrite Eqs. to be
+-- yang_2023_b568-c038 ok= True p 14 limitation
+   T: The derivation of the chemical potential drops the term epsilon^2 phi0 Laplacian phi_l at the fluid–solid interface, justified as approaching zero and not containing the contact angle.
+   Q: On the fluid-solid interface, the last term of the above equation approximates to zero
+-- yang_2023_b568-c042 ok= True p 6 result
+   T: On a flat substrate with imposed contact angles 90, 60, 120 deg, the numerical contact angles were within about 0.6 deg of exact (90.6, 60.4, 120.3, 59.7 deg).
+   Q: lists the exact and numerical values of the contact angles
+-- yang_2023_b568-c048 ok= True p 8 limitation
+   T: Contact angle on rough periodic-wave substrate deviates slightly from the desired value (89.4, 59.3, 114.5 deg shown), measured on local macroscopic flat surface; microscopic angle not modeled.
+   Q: We observe that the computed contact angle between droplet 2 and solid slightly deviates from its desired value.
+-- yang_2023_b568-c049 ok= True p 12 limitation
+   T: Near-equilibrium limitation: the model is based on equilibrium Young's equality and is not accurate for non-equilibrium moving contact lines.
+   Q: In a future study, we will extend the present model to better fit the dynamic process
+===== S036 junseokkim_2012_2527
+-- junseokkim_2012_2527-c001 ok= True p 9 equation
+   T: The paper obtains Young's equation from the equilibrium force balance on the three-phase line; when phase gamma is a solid (dihedral angle pi) the balance reduces to sigma_ab cos(theta_b) = sigma_ga - sigma_bg, and theta_b is then denoted theta.
+   Q: At equilibrium, the net force on any element of the three phase lines vanishes.
+-- junseokkim_2012_2527-c003 ok= True p 10 equation
+   T: The specific wall free energy is f_w(phi) = epsilon (phi^3 - 3 phi)/(3 sqrt 2) cos theta, depending only on the concentration at the solid surface and the contact angle theta.
+   Q: is the specific wall free energy, which depends only on the concentration at the solid surface and the contact angle
+-- junseokkim_2012_2527-c005 ok= True p 10 equation
+   T: Ding and Spelt's geometric formulation gives the contact angle from the interface normal n_s = grad phi/|grad phi|: tan(pi/2 - theta) = n.grad phi / |grad phi - (n.grad phi) n|, with n the wall normal.
+   Q: is referred to as a geometric formulation for the computation of the contact
+-- junseokkim_2012_2527-c006 ok= True p 10 equation
+   T: To impose the geometric condition numerically, a ghost value just outside the wall is extrapolated from interior values: phi_{i,0} = phi_{i,2} - tan(pi/2 - theta) |phi_{i+1,1} - phi_{i-1,1}|.
+   Q: Then, the contact angle can be computed geometrically in terms of
+-- junseokkim_2012_2527-c007 ok= True p 10 method
+   T: For a contact angle boundary condition, the paper states grad phi . m = 0 with m = (cos theta, sin theta) the unit tangent to the interface at the contact point and theta the prescribed contact angle; the consistent profile is phi = tanh((sin(theta)x - cos(theta)y)/(sqrt2 epsilon)), with contact angle theta at the origin.
+   Q: For a contact angle boundary condition, we have
+-- junseokkim_2012_2527-c008 ok= True p 11 method
+   T: For particular prescribed angles the ghost value is set by a characteristic (stencil) interpolation: theta = 90 deg gives phi_{i,0} = phi_{i,1}; theta = 45 deg and theta = arctan(0.5) in degrees use points one and two cells to the side, selected by comparing phi_{i-1,1} with phi_{i+1,1}.
+   Q: These interpolations are shown in Fig. 6(a). If the prescribed contact angle is not
+-- junseokkim_2012_2527-c009 ok= True p 11 method
+   T: For other prescribed angles the ghost value is obtained by interpolating between the two closest special-angle stencils, e.g. for 60 deg between 45 and 90 deg with weights 1/sqrt3 and 1 - 1/sqrt3.
+   Q: then we use an interpolation between the two closest points
+-- junseokkim_2012_2527-c011 ok= True p 11 attribution
+   T: The review points the reader to another reference for more detailed discussion of contact angle boundary conditions.
+   Q: For more detailed discussions about contact angle boundary conditions, interested readers are referred to
+-- junseokkim_2012_2527-c012 ok= True p 11 attribution
+   T: The paper cites a finite-element treatment of the Navier-Stokes/Cahn-Hilliard contact-line problem that combines operator splitting with a finite element approximation and a least-squares solver for the Cahn-Hilliard part.
+   Q: authors combined an operator-splitting scheme for the time-discretization with a finite element space approximation for the system coupling the
+-- junseokkim_2012_2527-c013 ok= True p 12 method
+   T: The characteristic interpolation stencils for contact angles are drawn at a domain boundary of a Cartesian grid, with the ghost value in a layer below the first interior cell layer; the wall is the domain boundary, not an interior solid region.
+   Q: Illustration of the characteristic interpolation stencil for particular contact angles
+-- junseokkim_2012_2527-c015 ok= True p 24 method
+   T: In the finite-difference Cahn-Hilliard solver the zero Neumann condition is implemented by mirroring boundary ghost cells (phi_{0j}=phi_{1j} etc.), the same relation the paper gives for a 90 deg contact angle.
+   Q: We first implement the zero Neumann boundary condition
+-- junseokkim_2012_2527-c016 ok= True p 40 method
+   T: The only wall-wetting test in these pages applies the paper's contact angle boundary condition (Eqs. 2.15a-2.15b, stated on pages outside this section) to the binary Cahn-Hilliard equations without advection, to confirm the contact angle formula; the condition's form and its derivation from surface or wall energies are not given on these pages.
+   Q: The purpose of this section is to confirm contact angle boundary condition formula.
+-- junseokkim_2012_2527-c017 ok= False p 40 parameter
+   T: The contact angle test uses a 2D rectangular domain with a 256x128 mesh and an initial rectangular phase-field patch; it is run for one prescribed angle, theta = 135 degrees, and evolves to a steady shape.
+   Q: We take the simulation parameters, h=1/128, epsilon=0.13 sqrt(h), and mesh size of 256x128
+-- junseokkim_2012_2527-c018 ok= True p 40 limitation
+   T: For Q2, only the single angle 135 degrees is shown in the wetting test; the paper reports no angular range of validity and no quantitative contact angle error for the wall condition, and defers details to reference [67].
+   Q: Please refer to [67] for more details about the contact angle problem and numerical solutions.
+-- junseokkim_2012_2527-c019 ok= False p 41 result
+   T: Figure 24 shows interface evolution towards a steady shape for the prescribed contact angle of 135 degrees; the figure gives no numerical error against the target angle.
+   Q: The arrow shows the direction of the evolution and the thicker line corresponds to a steady shape.
+-- junseokkim_2012_2527-c020 ok= True p 31 attribution
+   T: A reviewed droplet-impact study treats a smooth, flat, chemically homogeneous solid surface with a Cahn-Hilliard diffuse-interface model extended to non-90-degree contact angles.
+   Q: The impact of micron-size drops on a smooth, flat, chemically homogeneous solid surface
+-- junseokkim_2012_2527-c021 ok= True p 31 result
+   T: In the cited droplet-impact study at Re=130 and We=1.5, the wettability (contact angle theta) changes the outcome: theta below 60 oscillates to equilibrium, theta of 60 or more gives partial rebound, and total rebound occurs near theta of about 120 degrees.
+   Q: The wettability significantly affects the impact behavior and this is particularly demonstrated with an impact
+-- junseokkim_2012_2527-c022 ok= True p 42 equation
+   T: The ternary-fluid lens test checks equilibrium triple-junction angles between three fluids using the Young's-law relation of lens length d to area A; this is a fluid-fluid-fluid junction, not a solid wall.
+   Q: The relationship between the lens area A, its length d (the distance between two triple
+-- junseokkim_2012_2527-c024 ok= True p 9 definition
+   T: The review defines the contact angle as the dihedral angle at the junction of three fluid phases, or of two fluids and a solid surface, and gives the three-phase force balance (2.14a-c) and Young's equation for the solid case.
+   Q: The contact angle is the dihedral angle formed at the interface among three fluid phases
+-- junseokkim_2012_2527-c025 ok= True p 9 equation
+   T: For a binary fluid in contact with a solid wall, the wall condition is a boundary condition on the phase field of the form dphi/dn = -f_w'(phi)/eps^2, together with a zero normal derivative of the chemical potential.
+   Q: In the phase-field model, on the domain boundary
+-- junseokkim_2012_2527-c026 ok= True p 10 equation
+   T: The wall free energy f_w depends only on the phase-field value at the solid surface and on the contact angle theta, and it adds a surface integral to the Ginzburg-Landau free energy.
+   Q: is the specific wall free energy, which depends only on the concentration at the solid surface and the contact angle
+-- junseokkim_2012_2527-c027 ok= True p 10 method
+   T: As an alternative to the wall free energy, Ding and Spelt's geometric formulation sets the contact angle by relating the interface normal to the wall normal, Eq. (2.16), and prescribes the phase field in boundary ghost cells by extrapolation.
+   Q: is referred to as a geometric formulation for the computation of the contact angle
+-- junseokkim_2012_2527-c028 ok= True p 11 method
+   T: For prescribed contact angles other than 90 deg, 45 deg and arctan(0.5), the ghost-cell phase-field value is obtained by interpolation between the two closest stencil points (characteristic interpolation).
+   Q: then we use an interpolation between the two closest points
+-- junseokkim_2012_2527-c029 ok= True p 12 attribution
+   T: The review reports that a finite-element operator-splitting scheme was developed for coupled Navier-Stokes and Cahn-Hilliard equations for a contact line between two immiscible fluids at a solid wall, with a least-squares treatment of the nonlinearity and the boundary conditions.
+   Q: the combination that they considered allowed large time discretization steps
+-- junseokkim_2012_2527-c030 ok= True p 13 equation
+   T: For three immiscible fluids, the review models the bulk free energy as a sum over pairs of the squared concentrations, with minima at the three vertices of the Gibbs triangle and a maximum at the centre.
+   Q: For three immiscible fluids, the free energy can be modeled by
+-- junseokkim_2012_2527-c033 ok= True p 15 method
+   T: For the ternary system, density and viscosity interpolations are chosen so that the pure-phase values are preserved even when c_i is not exactly 1 because of numerical error.
+   Q: Contrary to the arithmetic or harmonic averages used in the literature
+-- junseokkim_2012_2527-c038 ok= True p 7 attribution
+   T: The review mentions a volume-preserving Allen-Cahn type phase equation with a Lagrange multiplier, used in place of Cahn-Hilliard because its numerical treatment is simpler (no fourth-order operators); no wall or wetting condition is given for it.
+   Q: One of the reasons for choosing Allen-Cahn rather than Cahn-Hilliard is its numerical
+-- junseokkim_2012_2527-c039 ok= True p 31 attribution
+   T: The review reports (citing Khatavkhar et al.) a Cahn-Hilliard-based diffuse-interface study of drop impact on a smooth, flat, chemically homogeneous solid surface, extended to non-90 degree contact angles; the wall treatment is a contact angle for a two-fluid (binary) system.
+   Q: The impact of micron-size drops on a smooth, flat, chemically homogeneous solid surface was studied using a diffuse-interface model.
+-- junseokkim_2012_2527-c040 ok= True p 31 result
+   T: In the cited droplet-impact study, wettability strongly affects impact behavior at Re=130 and We=1.5: for contact angle below 60 the drop oscillates before equilibrium, and for 60 or above partial rebound occurs, with transition to total rebound near 120 degrees.
+   Q: The wettability significantly affects the impact behavior and this is particularly demonstrated with an impact at
+-- junseokkim_2012_2527-c041 ok= True p 40 result
+   T: The paper tests its contact angle boundary condition (Eqs. 2.15a-2.15b, defined on pages not in this section) on a binary Cahn-Hilliard system by relaxing a rectangular drop to a steady shape at a prescribed contact angle of 135 degrees against a wall.
+   Q: The purpose of this section is to confirm contact angle boundary condition formula.
+-- junseokkim_2012_2527-c042 ok= True p 40 limitation
+   T: The ternary-fluid test (spreading liquid lens) is set at an interface between two other immiscible fluids, with no solid wall, so it checks the triple-junction (Young) balance but not a three-phase solid-wall condition.
+   Q: we next investigated the spreading of a circular liquid lens
+-- junseokkim_2012_2527-c043 ok= True p 42 result
+   T: For the steady lens, the paper checks the three-phase contact angle against surface tensions and finds the simulated lens length d=0.4539 against the theoretical d=0.4596.
+   Q: Theoretically, the shape of the steady-state drop is controlled by the three surface tension coefficients.

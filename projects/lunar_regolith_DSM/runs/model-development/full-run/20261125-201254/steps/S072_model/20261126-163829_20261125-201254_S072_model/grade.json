@@ -1,0 +1,98 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "psi_s",
+      "dphi",
+      "phi",
+      "rho_v",
+      "T"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": false,
+      "details": [
+        "functions.eta_a: 100 (give it a named param with its source)",
+        "functions.gp: 30 (give it a named param with its source)",
+        "functions.g_n: 1000 (give it a named param with its source)",
+        "functions.g_s: 1000 (give it a named param with its source)",
+        "functions.eps_mach: 52 (give it a named param with its source)",
+        "functions.eps_rho: 100 (give it a named param with its source)",
+        "functions.f_th: 15 (give it a named param with its source)",
+        "functions.eta_ceil: 51 (give it a named param with its source)",
+        "functions.eta_ceil: 50 (give it a named param with its source)",
+        "params.b0: 9.55043 does not appear in the quote of claim S061:murphy_2005_322a-c001",
+        "params.b1: -5723.27 does not appear in the quote of claim S061:murphy_2005_322a-c001",
+        "params.b2: 3.53068 does not appear in the quote of claim S061:murphy_2005_322a-c001"
+      ]
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": false,
+      "details": [
+        "xi_g: elements_per_length must be at least 1",
+        "largest demonstration mesh at the expected conditions: 7.87e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": false,
+      "details": [
+        "functions.C_vol: depends on a resolution length but is not named in any input derivation",
+        "functions.Q_fit: depends on a resolution length but is not named in any input derivation",
+        "functions.delta_a_hi: depends on a resolution length but is not named in any input derivation",
+        "functions.dpsi: depends on a resolution length but is not named in any input derivation",
+        "functions.g_n: depends on a resolution length but is not named in any input derivation",
+        "functions.g_s: depends on a resolution length but is not named in any input derivation",
+        "functions.k_th: depends on a resolution length but is not named in any input derivation",
+        "functions.loss_area: depends on a resolution length but is not named in any input derivation"
+      ]
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip",
+      "pass": false,
+      "details": "worst relative error 1.00e+00 over 20 random states"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "12 of 12 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: T=193.15 K: rho_vs=6.1483e-07 (S050 6.1483e-07) D_v=1.1632e-05 (S050 1.1632e-05) C_g=1907.9 (S050 1907.9) d_0=1.3305e-09 lam_c=29.34 tau_S041(a=1e-3)=2.590e+05 s ; T=273.15 K: rho_vs=4.8479e-03 (S050 4.8479e-03) D_v=2.1780e-05 (S050 2.1780e-05) C_g=1349.1 (S050 1349.1) d_0=9.4084e-10 lam_c=41.49 tau_S041(a=1e-3)=3.904e+01 s\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: m_sh = 5.4495 ; max|product - S050 sum form| = 1.1e-16 ; max|dpsi - finite difference| = 2.8e-10 ; psi_s round trip on 0.1..0.9: 1.2e-14\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: eta_a = 1.0e-07 ; max|a_g - S071 a_g| = 5.00e-08 (eta_a/2 = 5.0e-08, relative to delta_a 0.005) ; on [eta_a, 1-eta_a]: 1.1e-16 ; a_g(0) = 0.9999999500, a_g(1) = 1.0050e-05 ; max|da_g - FD| = 1.1e-06\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: anti-trapping flux error from the |grad phi| floor (planar wave) = 1.42e-03 ; wetting: int|grad psi| exact 1.000000, with floor"
+    }
+  ],
+  "exit": 1
+}

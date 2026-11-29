@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "junseokkim_2012_2527",
+  "doi": "10.4208/cicp.301110.040811a",
+  "title": "Phase-Field Models for Multi-Component Fluid Flows",
+  "year": 2012,
+  "copy_sha256": "78b0db484a77d48038c3332d2e243c8e10f8fc61c78d07aacd460303d47352fe",
+  "content": "library/papers/junseokkim_2012_2527/content/78b0db484a77d480",
+  "exists": false
+ }
+}
+{
+ "paper_id": "junseokkim_2012_2527",
+ "doi": "10.4208/cicp.301110.040811a",
+ "copy_sha256": "78b0db484a77d48038c3332d2e243c8e10f8fc61c78d07aacd460303d47352fe",
+ "pages": 49,
+ "equations": 168,
+ "numbered_equations": 87,
+ "headings": 46,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 612,
+ "seconds": 519.8,
+ "event": {
+  "time": "2026-11-25T23:20:08",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "junseokkim_2012_2527",
+  "doi": "10.4208/cicp.301110.040811a",
+  "copy_sha256": "78b0db484a77d48038c3332d2e243c8e10f8fc61c78d07aacd460303d47352fe",
+  "card_sha256": "30f068cc774222cee2fe7f896c198fec23bb5ff648ceb119f0ad1d60d35b7d39",
+  "manifest_sha256": "733e5f0399f670b334f9261842012841ca89c7549dcf48862b308aa3773412dc",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

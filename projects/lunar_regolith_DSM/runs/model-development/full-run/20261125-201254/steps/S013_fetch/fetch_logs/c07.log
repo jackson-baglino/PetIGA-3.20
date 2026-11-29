@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "flatau_1992_de47",
+  "doi": "10.1175/1520-0450(1992)031<1507:pftsvp>2.0.co;2",
+  "title": "Polynomial Fits to Saturation Vapor Pressure",
+  "year": 1992,
+  "copy_sha256": "06aa3bae77b129cedae053f6a19ddd47b59e659aad3312107e0179add620186c",
+  "content": "library/papers/flatau_1992_de47/content/06aa3bae77b129ce",
+  "exists": false
+ }
+}
+{
+ "paper_id": "flatau_1992_de47",
+ "doi": "10.1175/1520-0450(1992)031<1507:pftsvp>2.0.co;2",
+ "copy_sha256": "06aa3bae77b129cedae053f6a19ddd47b59e659aad3312107e0179add620186c",
+ "pages": 7,
+ "equations": 12,
+ "numbered_equations": 8,
+ "headings": 12,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": null,
+ "seconds": 110.2,
+ "event": {
+  "time": "2026-11-25T21:15:14",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "flatau_1992_de47",
+  "doi": "10.1175/1520-0450(1992)031<1507:pftsvp>2.0.co;2",
+  "copy_sha256": "06aa3bae77b129cedae053f6a19ddd47b59e659aad3312107e0179add620186c",
+  "card_sha256": "360aa7612aec5341f0adb7b1a504ce92a09b66067e18f9bc738af5962498a2c3",
+  "manifest_sha256": "4c68f6df51298c85b90a85d39292f30856db931ab48321d324bb1cb920255118",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

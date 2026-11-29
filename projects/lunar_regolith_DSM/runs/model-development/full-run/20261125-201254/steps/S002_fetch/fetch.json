@@ -1,0 +1,56 @@
+{
+ "made": "2026-11-25T20:13:06",
+ "tool": "lit_fetch.py",
+ "candidates": "runs/model-development/full-run/20261125-201254/steps/S001_search/candidates.json",
+ "candidates_sha256": "f3d5f358e49d5431a523094e99defa764e1df9f5a2de6bdd616f791d6839dea4",
+ "picks": [
+  "c02",
+  "c04",
+  "c12",
+  "c21"
+ ],
+ "dry_run": false,
+ "zotero_only": true,
+ "statuses": {
+  "already_in_library": 4
+ },
+ "papers": [
+  {
+   "pick": "c02",
+   "status": "already_in_library",
+   "id": "c02",
+   "title": "Snow Equi‐Temperature Metamorphism Described by a Phase‐Field Model Applicable on Micro‐Tomographic Images: Prediction of Microstructural and Transport Properties",
+   "doi": "10.1029/2022ms002998",
+   "arxiv_id": null,
+   "paper_id": "bouvet_2022_d195"
+  },
+  {
+   "pick": "c04",
+   "status": "already_in_library",
+   "id": "c04",
+   "title": "Phase-field modeling of dry snow metamorphism",
+   "doi": "10.1103/physreve.79.031502",
+   "arxiv_id": null,
+   "paper_id": "kaempfer_plapp_2009"
+  },
+  {
+   "pick": "c12",
+   "status": "already_in_library",
+   "id": "c12",
+   "title": "Ice Sintering by Sublimation and Condensation",
+   "doi": "10.1021/acs.jpclett.5c00050",
+   "arxiv_id": null,
+   "paper_id": "demmenie_2025_ea90"
+  },
+  {
+   "pick": "c21",
+   "status": "already_in_library",
+   "id": "c21",
+   "title": "Multiscale modeling of heat and mass transfer in dry snow: influence of the condensation coefficient and comparison with experiments",
+   "doi": "10.5194/tc-18-4285-2024",
+   "arxiv_id": null,
+   "paper_id": "bouvet_2024_3aa7"
+  }
+ ],
+ "index": null
+}

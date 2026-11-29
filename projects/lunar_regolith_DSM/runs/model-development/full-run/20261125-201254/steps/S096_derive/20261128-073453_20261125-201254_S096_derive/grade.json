@@ -1,0 +1,275 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 25
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['psi_s', 'phi', 'rho_v', 'T', 'f_i', 'f_g', 'f_r', 'T_out', 'rho_out']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "25 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": "K"
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 8",
+      "pass": true,
+      "details": "K"
+    },
+    {
+      "check": "equation 8 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 9",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 9 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 10",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 10 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 11",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 11 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 12",
+      "pass": false,
+      "details": "terms with different units: -400000 is dimensionless; [('kappa_gmax', '1 / [length]')]"
+    },
+    {
+      "check": "equation 12 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 13",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 13 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 14",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 14 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 15",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 15 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 16",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 16 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 17",
+      "pass": false,
+      "details": "terms with different units: -1.59784000000000e-6 is dimensionless; [('ell_st', '[length]')]"
+    },
+    {
+      "check": "equation 17 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 18",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 18 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 19",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 19 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 20",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 20 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 21",
+      "pass": false,
+      "details": "terms with different units: -2.50819000000000e-6 is dimensionless; [('ell_sl', '[length]')]"
+    },
+    {
+      "check": "equation 21 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 22",
+      "pass": false,
+      "details": "terms with different units: -1/200000 is dimensionless; [('b_min', '[length]')]"
+    },
+    {
+      "check": "equation 22 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 23",
+      "pass": false,
+      "details": "terms with different units: -3/40000000 is dimensionless; [('delta_g', '[length]')]"
+    },
+    {
+      "check": "equation 23 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 24",
+      "pass": false,
+      "details": "terms with different units: -3/20000000 is dimensionless; [('xi_g', '[length]')]"
+    },
+    {
+      "check": "equation 24 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 25",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 25 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "13 of 13 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: f_i+f_g+f_r-1 = 0 ; f_i+f_g-w = 0 ; S_lo(1/2) = 1/2 ; S_hi(1/2) = 1/2\\nS1: max |product form - branch| on [0,1] = 0.0 ; m = 4.0824829\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: S(S^-1(q)) - q: lower 0 , upper 0 ; dS lower = m*(2*p)**m/(2*p) ; dS upper = m*(2 - 2*p)**(m - 1)\\nS2: strictly increasing in exact arithmetic (dS > 0 on (0,1)); float grid step 1e-5: non-increasing steps 7 all at psi_s >= 0.9999300000000001\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: lower: p_w - S = 0 ; psi back - psi = 0\\nS3: upper: p_w - S = 0 ; psi back - psi = 0\\nS3: phi back - phi = 0\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: lower: p_w - S = 0 ; psi back - psi = 0\\nS3: upper: p_w - S = 0 ; psi back - psi = 0\\nS3: phi back - phi = 0\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_roundtrip', 'rerun_ok': True, 'rerun_printed': \"ROUNDTRIP: worst rel error per field (60 states, 20 per temp0): {'psi_s': '5.21e-15', 'phi': '2.10e-16', 'T': '0.00e+00', 'rho_v': '0.00e+00'} ; all < 1e-10: True\\nROUNDTRIP: m = 1.5: worst psi_s rel error 1.70e-16\\nROUNDTRIP: m = 4.0824829: worst psi_s rel error 4.04e-16\\nROUNDTRIP: m = 8.0: worst psi_s rel error 9.37e-13\\nROUNDTRIP: m = 16.72: worst psi_s rel error 1.13e-08\\n\", 'rer"
+    }
+  ],
+  "exit": 1
+}

@@ -1,0 +1,50 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_fetch.py --candidates runs/model-development/full-run/20261125-201254/steps/S001_search/candidates.json --pick c02,c04,c12,c21 --zotero-only --out runs/model-development/full-run/20261125-201254/steps/S002_fetch
+--- stdout
+c02: already in library as bouvet_2022_d195
+c04: already in library as kaempfer_plapp_2009
+c12: already in library as demmenie_2025_ea90
+c21: already in library as bouvet_2024_3aa7
+{
+ "fetch": "runs/model-development/full-run/20261125-201254/steps/S002_fetch/fetch.json",
+ "statuses": {
+  "already_in_library": 4
+ },
+ "papers": [
+  {
+   "pick": "c02",
+   "paper_id": "bouvet_2022_d195",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c04",
+   "paper_id": "kaempfer_plapp_2009",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c12",
+   "paper_id": "demmenie_2025_ea90",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c21",
+   "paper_id": "bouvet_2024_3aa7",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  }
+ ],
+ "index_papers": null
+}
+
+--- stderr
+

@@ -1,0 +1,645 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 62
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['p_ice', 'rho_vs', 'D_v', 'd_0', 'beta_sub', 'lam_c', 'tau_S041', 'Q_tw', 'S_sh', 'D_sl', 'G_lk', 'psi_s', 'phi', 'phi_t', 'rho_v', 'T', 'pore_mask', 'f_ice0', 'phi_0', 'psi_w', 'w_wt', 'U_v', 's_bar', 'tau_phi', 'r_phi', 'G_lim', 'sigma_v', 'q_phi', 'g_psi', 'A_psi', 'J_at', 'D_g', 'J_x', 'J_y', 'J_z', 'k_v', 'C_v', 'F_wet', 'F_tilt', 'Max', 'Min', 'Abs', 'exp', 'log', 'sqrt']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "62 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": "Pa"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": "kg * Pa / J"
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": "m ** 2 / s"
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": false,
+      "details": "terms with different units: -2.506628274631*sqrt(m_w)/(alpha_c*sqrt(T_K)*sqrt(k_B)) is dimensionless; [('beta_sub(T_K)', '[time] / [length]')]"
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": "s"
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 8",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 8 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 9",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 9 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 10",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 10 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 11",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 11 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 12",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 12 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 13",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 13 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 14",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 14 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 15",
+      "pass": true,
+      "details": "J / K / m ** 3"
+    },
+    {
+      "check": "equation 15 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 16",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 16 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 17",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 17 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 18",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 18 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 19",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 19 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 20",
+      "pass": true,
+      "details": "s"
+    },
+    {
+      "check": "equation 20 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 21",
+      "pass": false,
+      "details": "terms with different units: -Max(0, phi_t(x, y, z, t)) is dimensionless; [('r_phi(x, y, z, t)', '1 / [time]')]"
+    },
+    {
+      "check": "equation 21 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 22",
+      "pass": true,
+      "details": "1 / s"
+    },
+    {
+      "check": "equation 22 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 23",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 23 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 24",
+      "pass": false,
+      "details": "terms with different units: -1/sqrt(eps_grad**2 + Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z is dimensionless; [('q_phi(x, y, z, t)', '[length]')]"
+    },
+    {
+      "check": "equation 24 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 25",
+      "pass": true,
+      "details": "1 / m ** 2"
+    },
+    {
+      "check": "equation 25 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 26",
+      "pass": false,
+      "details": "terms with different units: -g_psi(x, y, z, t)/sqrt(eps_grad**2 + g_psi(x, y, z, t)) is 1 / [length] ** 2; [('A_psi(x, y, z, t)', '1 / [length]')]"
+    },
+    {
+      "check": "equation 26 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 27",
+      "pass": true,
+      "details": "kg / m / s"
+    },
+    {
+      "check": "equation 27 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 28",
+      "pass": true,
+      "details": "m ** 2 / K / s"
+    },
+    {
+      "check": "equation 28 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 29",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 29 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 30",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 30 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 31",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 31 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 32",
+      "pass": true,
+      "details": "W / K / m"
+    },
+    {
+      "check": "equation 32 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 33",
+      "pass": true,
+      "details": "J / K / m ** 3"
+    },
+    {
+      "check": "equation 33 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 34",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 34 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 35",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 35 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 36",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 36 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 37",
+      "pass": true,
+      "details": "1 / s"
+    },
+    {
+      "check": "equation 37 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 38",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 38 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 39",
+      "pass": true,
+      "details": "kg / m ** 3 / s"
+    },
+    {
+      "check": "equation 39 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 40",
+      "pass": true,
+      "details": "W / m ** 3"
+    },
+    {
+      "check": "equation 40 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 41",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 41 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 42",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 42 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 43",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 43 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 44",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 44 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 45",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 45 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 46",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 46 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 47",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 47 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 48",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 48 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 49",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 49 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 50",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 50 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 51",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 51 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 52",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 52 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 53",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 53 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 54",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 54 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 55",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 55 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 56",
+      "pass": false,
+      "details": "terms with different units: ell_s is [length]; [('-sqrt(2)*sqrt(delta_g)/sqrt(kappa_gmax)', 'dimensionless')]"
+    },
+    {
+      "check": "equation 56 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 57",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 57 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 58",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 58 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 59",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 59 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 60",
+      "pass": true,
+      "details": "1 / m"
+    },
+    {
+      "check": "equation 60 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 61",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 61 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 62",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 62 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "16 of 16 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: LSQ fit of ln p = b0 + b1/T + b2 ln T + b3 T to Table C1 (5 rows): b0=9.5836747 b1=-5723.8997 b2=3.524435 b3=-0.007268286 ; rel. residuals at 150,180,210,240,273.16 K = -2.0e-07, +1.0e-06, -1.9e-06, +1.5e-06, -4.1e-07 ; rho_vs(193.15, 233.15, 273.15 K) = 6.1483e-07, 1.1936e-04, 4.8479e-03 kg/m3 ; diagnostic max |fit/Eq7 - 1| on [193.15, 273.15] K = 1.2e-05\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: D_v(193.15, 233.15, 258, 273.15 K) = 1.1843e-05, 1.6650e-05, 2.0000e-05, 2.2176e-05 m2/s ; D_v(T_F) = D_F exactly: True ; Massman-form diagnostic: D_F / Massman(258 K) - 1 = +0.0182 (same at every T: +0.0182, +0.0182)\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: T_lo = T_K0 - 80 = 193.15 K ; T_hi = T_K0 = 273.15 K ; T_hi - T_m(parameters, 0 C) = 0.00 K\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'lam=35.32 tau41=1.456e+04s | T=233.15,a=0.001: d0=1.1023e-09 beta=7.641e+00 lam=35.32 tau41=1.457e+03s | T=233.15,a=1: d0=1.1023e-09 beta=7.641e-03 lam=35.32 tau41=2.504e+00s | T=273.15,a=0.0001: d0=9.4084e-10 beta=7.060e+01 lam=41.38 tau41=3.881e+02s | T=273.15,a=0.001: d0=9.4084e-10 beta=7.060e+00 lam=41.38 tau41=3.884e+01s | T=273.15,a=1: d0=9.4084e-10 beta=7.060e-03 lam=41.38 tau41=6.149e-02s\\n', 'rerun_error': None}"
+    }
+  ],
+  "exit": 1
+}

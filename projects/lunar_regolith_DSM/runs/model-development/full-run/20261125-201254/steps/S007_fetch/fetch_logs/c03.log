@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "gomez_2008_70b8",
+  "doi": "10.1016/j.cma.2008.05.003",
+  "title": "Isogeometric analysis of the Cahn–Hilliard phase-field model",
+  "year": 2008,
+  "copy_sha256": "2972b73b533484ff5cff91b1c987ee35cb4d7ff23b80f6e8a99b6e5d5b4baa94",
+  "content": "library/papers/gomez_2008_70b8/content/2972b73b533484ff",
+  "exists": false
+ }
+}
+{
+ "paper_id": "gomez_2008_70b8",
+ "doi": "10.1016/j.cma.2008.05.003",
+ "copy_sha256": "2972b73b533484ff5cff91b1c987ee35cb4d7ff23b80f6e8a99b6e5d5b4baa94",
+ "pages": 20,
+ "equations": 43,
+ "numbered_equations": 43,
+ "headings": 32,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 4332,
+ "seconds": 253.8,
+ "event": {
+  "time": "2026-11-25T20:48:44",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "gomez_2008_70b8",
+  "doi": "10.1016/j.cma.2008.05.003",
+  "copy_sha256": "2972b73b533484ff5cff91b1c987ee35cb4d7ff23b80f6e8a99b6e5d5b4baa94",
+  "card_sha256": "05c28c7ed8d42dd0e9fb45dcd0dda879aba6a50f52076674fa0ffca7b3e0f4d9",
+  "manifest_sha256": "00529c01bbbec86e5a8db733af72564c09f59fb0007d53ab8be02d64f39f83d6",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

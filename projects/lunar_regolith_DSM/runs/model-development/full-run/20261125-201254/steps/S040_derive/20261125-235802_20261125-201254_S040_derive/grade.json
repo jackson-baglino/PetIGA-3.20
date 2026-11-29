@@ -1,0 +1,105 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 8
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['lam_c', 'tau_phi', 'd_0', 'beta_sub', 'rho_vs', 'D_v', 's_T', 'T']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "8 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": "s"
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": "kg ** 0.5 / J ** 0.5"
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": "1 / K"
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 8",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 8 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": false,
+      "details": "14 of 16 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': \"S1: profile residual 0 ; phi0-(1+phiE0)/2 = 0 ; f - (f_E/4+1/16) = 0 ; g' - (15/8) g_E' = 0\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: 2*(ours) - (Echebarria Eq.68 form, lambda_E=(15/4) lam_c Drho/rho_s) = 0\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: R3/Drho + E69(k=0, a=a_at/2) = 0\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s7', 'rerun_ok': True, 'rerun_printed': 'S7: u_Gamma - [-(rho_s/Drho) d0 chi - (rho_i/Drho) beta v_n] = 0 ; rho_i - rho_v - Drho(1+u) = 0\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: a(phi) from Eq.117 = sqrt(2)/4 => a_at = 2a = sqrt(2)/2 ; p(phi_E) = s - 1 ; dphi0/deta + (1-phi0^2)/sqrt2 = 0\\n    F+ = 0.9802581435 F- = 0.9802581435 ; sqrt2 ln2 = 0.9802581435\\n    H+ = 0.9802581435 H- = 0.9802581435 ; Q+ = -0.4901290717 Q- = -0.4901290717\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: I = 0.94280904 (2sqrt2/3 = 0.94280904 ) J = 1.0666667 (16/15) K(Eq.99) = 0.136045 F = 0.98025814\\n    a1 = I/J = 0.88388348 (5sqrt2/8 = 0.88388348 ) ; a2 = (K+JF)/(2I) = 0.626667 ; a1*a2 = 0.5539 ; (opposite sign of K would give 0.482369 )\\n', 'rerun_error': None}, {'step': 'S7', 'function': 'check_s9_sim', 'rerun_ok': False, 'rer"
+    }
+  ],
+  "exit": 1
+}

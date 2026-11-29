@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S054_derive",
+  "goal": "derive",
+  "statement": "Eleventh derivation step: close the gaps from the S051 grader. Build on S041-S050. Take numbers from the S052 and S053 claims. (1) Derive eps_grad (floor on |grad phi| and |grad psi_s|) and the floor on rho_v in G_lim (eps_fl, eps_v): the error each adds, its bound, and its value rule. Derive ell_s >= 2 xi_g as a Jacobian and mesh condition. (2) Name every function that depends on W, xi_g or ell_s (C_vol, J_at_c, dpsi_w, gphi_mag, gpsi_mag, gpsis_mag and the rest), and the step that defines each one. (3) Give the mesh rule (elements_per_length >= 1) and the value rule for W, xi_g and ell_s. (4) Write their bounds using only declared parameters. Declare each feature size or limit (R_min, U_imax, ell_T, J_k, G_g, s_cap, eps_chi, eps_q, ...) as a named parameter with its source. Evaluate at T = 193.15, 233.15 and 273.15 K, alpha_c = 1e-4, 1e-3 and 1, and theta = 20, 90 and 160 deg; show that every value is finite and positive. (5) Make the wall-tilt constant (30 in gp_tilt) a named parameter with its derivation. (6) Give the DOF counts of the 90 x 48 um sample and of the largest demonstration at alpha_c >= 1e-3, against the 8 x 100,000 limit; name the rule that binds. (7) Restate the initial-ice mapping and its mass error. Cite only passing claims and state your own parts. Checks must be fast, self-contained and use sample points only; each step names its own check function. Fit derive_v3. No reserved SymPy names.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

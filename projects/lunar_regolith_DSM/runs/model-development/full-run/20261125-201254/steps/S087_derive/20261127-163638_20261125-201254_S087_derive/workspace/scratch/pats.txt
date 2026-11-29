@@ -1,0 +1,4 @@
+delta_max
+\delta_{max}
+F_hat
+0.4901291

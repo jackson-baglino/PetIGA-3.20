@@ -1,0 +1,1059 @@
+{
+  "status": "done",
+  "result_expr": "(-Derivative((delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*(rho_i*phi(x, y, z, t) + g_a(phi(x, y, z, t))*rho_v(x, y, z, t)), t) - Derivative((W*a_at*(rho_i - rho_v(x, y, z, t))*phi_t(x, y, z, t)*sigma_v(rho_v(x, y, z, t), T(x, y, z, t))*Derivative(phi(x, y, z, t), x)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2)**(1/2) - D_v(T(x, y, z, t))*g_a(phi(x, y, z, t))*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), x)/T(x, y, z, t))*S_sh(psi_s(x, y, z, t)), x) - Derivative((W*a_at*(rho_i - rho_v(x, y, z, t))*phi_t(x, y, z, t)*sigma_v(rho_v(x, y, z, t), T(x, y, z, t))*Derivative(phi(x, y, z, t), y)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2)**(1/2) - D_v(T(x, y, z, t))*g_a(phi(x, y, z, t))*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), y)/T(x, y, z, t))*S_sh(psi_s(x, y, z, t)), y) - Derivative((W*a_at*(rho_i - rho_v(x, y, z, t))*phi_t(x, y, z, t)*sigma_v(rho_v(x, y, z, t), T(x, y, z, t))*Derivative(phi(x, y, z, t), z)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2)**(1/2) - D_v(T(x, y, z, t))*g_a(phi(x, y, z, t))*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), z)/T(x, y, z, t))*S_sh(psi_s(x, y, z, t)), z), -Derivative(L_sub*(W*a_at*(rho_i - rho_v(x, y, z, t))*phi_t(x, y, z, t)*sigma_v(rho_v(x, y, z, t), T(x, y, z, t))*Derivative(phi(x, y, z, t), x)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2)**(1/2) - D_v(T(x, y, z, t))*g_a(phi(x, y, z, t))*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), x)/T(x, y, z, t))*S_sh(psi_s(x, y, z, t)) - (k_a*(1 - phi(x, y, z, t))*(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t))) + k_i*(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*phi(x, y, z, t) + k_r*(-delta_w - (1 - delta_w)*S_sh(psi_s(x, y, z, t)) + 1))*Derivative(T(x, y, z, t), x), x) - Derivative(L_sub*(W*a_at*(rho_i - rho_v(x, y, z, t))*phi_t(x, y, z, t)*sigma_v(rho_v(x, y, z, t), T(x, y, z, t))*Derivative(phi(x, y, z, t), y)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2)**(1/2) - D_v(T(x, y, z, t))*g_a(phi(x, y, z, t))*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), y)/T(x, y, z, t))*S_sh(psi_s(x, y, z, t)) - (k_a*(1 - phi(x, y, z, t))*(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t))) + k_i*(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*phi(x, y, z, t) + k_r*(-delta_w - (1 - delta_w)*S_sh(psi_s(x, y, z, t)) + 1))*Derivative(T(x, y, z, t), y), y) - Derivative(L_sub*(W*a_at*(rho_i - rho_v(x, y, z, t))*phi_t(x, y, z, t)*sigma_v(rho_v(x, y, z, t), T(x, y, z, t))*Derivative(phi(x, y, z, t), z)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2)**(1/2) - D_v(T(x, y, z, t))*g_a(phi(x, y, z, t))*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), z)/T(x, y, z, t))*S_sh(psi_s(x, y, z, t)) - (k_a*(1 - phi(x, y, z, t))*(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t))) + k_i*(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*phi(x, y, z, t) + k_r*(-delta_w - (1 - delta_w)*S_sh(psi_s(x, y, z, t)) + 1))*Derivative(T(x, y, z, t), z), z) - Derivative(L_sub*(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*g_a(phi(x, y, z, t))*rho_v(x, y, z, t) + (-T_0 + T(x, y, z, t))*(C_g*(1 - phi(x, y, z, t))*(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t))) + c_i*rho_i*(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*phi(x, y, z, t) + c_r*rho_r*(-delta_w - (1 - delta_w)*S_sh(psi_s(x, y, z, t)) + 1)), t), g_a(phi(x, y, z, t)) - Min(1, Max(delta_a, 1 - phi(x, y, z, t))), delta_a - 1.0e-5, delta_a - ell_p*eps_leak/(2*ell_kmax + ell_p), ell_kmax - 2.506628274631*(m_w/(T_hi*k_B))**(1/2)*D_v(T_hi)/alpha_min, -delta_a + eps_mach*rho_i/rho_vs(T_lo), eps_rho(T(x, y, z, t)) - 0.01*d_0(T(x, y, z, t))/R_gt, -eps_chi/15 + f_th**3, tau_m - Max(eps_rho(T_rmin)*rho_vs(T_rmin)*Min(f_s, f_th)/Delta_t, eps_mach*D_v(T_rmax)*rho_vs(T_rmax)/h_m**2), D_M + Delta_t*Sigma_R + P_def, -(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*Min(1, Max(0, phi(x, y, z, t))) + f_ice(x, y, z, t), -(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*Min(1, Max(0, 1 - phi(x, y, z, t))) + f_gas(x, y, z, t), delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)) + f_grain(x, y, z, t) - 1, phi_0(x, y, z) - Min(1, f_ice0(x, y, z)/(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, 0)))), -A_wet*xi_g*(1 - delta_w)/2 + V_loss, -(2*Min(1/2, Max(0, psi_s(x, y, z, t))))**m_sh*(1 - (2 - 2*Max(1/2, Min(1, psi_s(x, y, z, t))))**m_sh/2) + S_sh(psi_s(x, y, z, t)), -(2*Min(1/2, (-delta_w + f_gas(x, y, z, t) + f_ice(x, y, z, t))/(1 - delta_w)))**(1/m_sh)*(1 - (2 - 2*Max(1/2, (-delta_w + f_gas(x, y, z, t) + f_ice(x, y, z, t))/(1 - delta_w)))**(1/m_sh)/2) + psi_s(x, y, z, t), phi(x, y, z, t) - f_ice(x, y, z, t)/(f_gas(x, y, z, t) + f_ice(x, y, z, t)))",
+  "result_latex": "\\begin{aligned}&R_m=-\\partial_t\\big[w(\\rho_i\\phi+g_a\\rho_v)\\big]-\\nabla\\cdot(\\psi\\mathbf J)=0,\\quad \\mathbf J=-\\tfrac{D_v(T)g_a}{T}\\nabla(\\rho_vT)+\\sigma_va_{at}W(\\rho_i-\\rho_v)\\phi_t\\tfrac{\\nabla\\phi}{|\\nabla\\phi|},\\\\&R_e=-\\partial_t\\big[C(T-T_0)+L_{sub}wg_a\\rho_v\\big]-\\nabla\\cdot(-k\\nabla T+L_{sub}\\psi\\mathbf J)=0,\\quad g_a=\\min(\\max(1-\\phi,\\delta_a),1),\\\\&\\delta_a=10^{-5},\\ \\delta_a\\le\\epsilon_{leak}\\tfrac{\\ell_p}{\\ell_p+2\\ell_{k,max}},\\ \\ell_{k,max}=\\tfrac{\\sqrt{2\\pi m_w/(k_BT_{hi})}D_v(T_{hi})}{\\alpha_{min}},\\ \\delta_a\\ge\\tfrac{\\epsilon_{mach}\\rho_i}{\\rho_{vs}(T_{lo})},\\\\&\\epsilon_\\rho=0.01\\tfrac{d_0}{R_{gt}},\\ f_{th}^3=\\tfrac{\\epsilon_\\chi}{15},\\ \\tau_m=\\max\\Big(\\tfrac{\\epsilon_\\rho\\rho_{vs}(T_{rmin})\\min(f_{th},f_s)}{\\Delta t},\\tfrac{\\epsilon_{mach}D_v\\rho_{vs}(T_{rmax})}{h^2}\\Big),\\ D_M=-\\Delta t\\Sigma_R-P_{def},\\\\&f_i=w\\min(\\max(\\phi,0),1),\\ f_g=w\\min(\\max(1-\\phi,0),1),\\ f_r=1-w,\\ \\phi_0=\\min(1,f_{ice,0}/w),\\ V_{loss}\\le(1-\\delta_w)\\tfrac{\\xi_g}{2}A_{wet},\\\\&S_m=(2\\min(\\max(\\psi_s,0),\\tfrac12))^m\\big(1-\\tfrac12(2-2\\max(\\min(\\psi_s,1),\\tfrac12))^m\\big),\\ \\psi_s=S_m^{-1}\\Big(\\tfrac{f_i+f_g-\\delta_w}{1-\\delta_w}\\Big),\\ \\phi=\\tfrac{f_i}{f_i+f_g}\\end{aligned}",
+  "symbols": [
+    {
+      "name": "psi_s",
+      "latex": "\\psi_s",
+      "meaning": "field psi_s(x,y,z,t): smoothed pore indicator of S050 S1 (time independent); physical everywhere",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "field phi(x,y,z,t): ice phase field (S050); 0 inside grains",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "phi_t",
+      "latex": "\\phi_t",
+      "meaning": "field phi_t(x,y,z,t): auxiliary field equal to d(phi)/dt (S050); 0 inside grains",
+      "units": "s^-1",
+      "typical": 1e-05
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "field rho_v(x,y,z,t): vapor density per unit gas volume; frozen at rho_v0 inside grains (no meaning there); accuracy eps_rho only where w g_a >= f_th",
+      "units": "kg m^-3",
+      "typical": 6e-07
+    },
+    {
+      "name": "T",
+      "latex": "T",
+      "meaning": "field T(x,y,z,t): temperature, physical everywhere",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "f_ice",
+      "latex": "f_i",
+      "meaning": "output ice volume fraction per total volume, f_ice(x,y,z,t)",
+      "units": "1",
+      "typical": 0.4
+    },
+    {
+      "name": "f_gas",
+      "latex": "f_g",
+      "meaning": "output gas volume fraction per total volume (clamped gas factor), f_gas(x,y,z,t)",
+      "units": "1",
+      "typical": 0.3
+    },
+    {
+      "name": "f_grain",
+      "latex": "f_r",
+      "meaning": "output grain volume fraction 1 - w, f_grain(x,y,z,t)",
+      "units": "1",
+      "typical": 0.3
+    },
+    {
+      "name": "phi_0",
+      "latex": "\\phi_0",
+      "meaning": "initial phase field phi_0(x,y,z)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "f_ice0",
+      "latex": "f_{ice,0}",
+      "meaning": "gridded initial ice volume fraction per total volume, f_ice0(x,y,z) (input)",
+      "units": "1",
+      "typical": 0.4
+    },
+    {
+      "name": "S_sh",
+      "latex": "S_m(\\psi_s)",
+      "meaning": "clamped sharpening psi = S_m(psi_s), written in product form (S050 S1 equivalent)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "psi",
+      "latex": "\\psi",
+      "meaning": "wall indicator S_m(psi_s)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "w_wt",
+      "latex": "w",
+      "meaning": "pore fraction delta_w + (1 - delta_w) psi (S050)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "g_a",
+      "latex": "g_a(\\phi)",
+      "meaning": "floored clamped gas factor Min(Max(1 - phi, delta_a), 1), used in vapor storage, vapor flux and latent storage",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "g_c",
+      "latex": "g_c",
+      "meaning": "clamped gas factor Min(Max(1 - phi, 0), 1)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}(T)",
+      "meaning": "saturation vapor density over flat ice m_w p_ice(T)/(k_B T), p_ice = exp(9.550426 - 5723.265/T + 3.53068 ln T - 0.00728332 T) Pa, claim murphy_2005_322a-c001",
+      "units": "kg m^-3",
+      "typical": 6.1e-07
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v(T)",
+      "meaning": "vapor diffusivity in air 2.178e-5 m^2/s (p_0/p)(T/273.15 K)^1.81 at p = p_0 = 1 atm; law form claim massman_1998_f7c2-c001, coefficient 0.2178 cm^2/s and exponent 1.81 claim massman_1998_f7c2-c007",
+      "units": "m^2 s^-1",
+      "typical": 1.16e-05
+    },
+    {
+      "name": "d_0",
+      "latex": "d_0(T)",
+      "meaning": "capillary length gamma_iv m_w/(rho_i k_B T)",
+      "units": "m",
+      "typical": 1.33e-09
+    },
+    {
+      "name": "sigma_v",
+      "latex": "\\sigma_v(\\rho_v,T)",
+      "meaning": "vapor-availability factor of S039/S050",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "eps_rho",
+      "latex": "\\epsilon_\\rho(T)",
+      "meaning": "allowed relative vapor-density error 0.01 d_0(T)/R_gt (1% of the Gibbs-Thomson signal at R_gt)",
+      "units": "1",
+      "typical": 5.5e-07
+    },
+    {
+      "name": "W",
+      "latex": "W",
+      "meaning": "interface width (S050, value h)",
+      "units": "m",
+      "typical": 1.652e-07
+    },
+    {
+      "name": "a_at",
+      "latex": "a_{at}",
+      "meaning": "anti-trapping coefficient 1/sqrt2 (S050)",
+      "units": "1",
+      "typical": 0.7071
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "ice density (parameters.json)",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "delta_w",
+      "latex": "\\delta_w",
+      "meaning": "storage-weight regularization of S050 (1e-6)",
+      "units": "1",
+      "typical": 1e-06
+    },
+    {
+      "name": "L_sub",
+      "latex": "L_{sub}",
+      "meaning": "latent heat of sublimation (parameters.json)",
+      "units": "J kg^-1",
+      "typical": 2830000
+    },
+    {
+      "name": "T_0",
+      "latex": "T_0",
+      "meaning": "energy reference temperature, the run temperature (S050)",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "C_g",
+      "latex": "C_g",
+      "meaning": "volumetric heat capacity of pore air (S050)",
+      "units": "J m^-3 K^-1",
+      "typical": 1908
+    },
+    {
+      "name": "c_i",
+      "latex": "c_i",
+      "meaning": "ice specific heat (parameters.json)",
+      "units": "J kg^-1 K^-1",
+      "typical": 1960
+    },
+    {
+      "name": "rho_r",
+      "latex": "\\rho_r",
+      "meaning": "grain density (parameters.json)",
+      "units": "kg m^-3",
+      "typical": 2900
+    },
+    {
+      "name": "c_r",
+      "latex": "c_r",
+      "meaning": "grain specific heat (parameters.json)",
+      "units": "J kg^-1 K^-1",
+      "typical": 840
+    },
+    {
+      "name": "k_i",
+      "latex": "k_i",
+      "meaning": "ice conductivity (parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 2.29
+    },
+    {
+      "name": "k_a",
+      "latex": "k_a",
+      "meaning": "air conductivity (parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 0.02
+    },
+    {
+      "name": "k_r",
+      "latex": "k_r",
+      "meaning": "grain conductivity (parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 1.7
+    },
+    {
+      "name": "C_v",
+      "latex": "C",
+      "meaning": "volumetric heat capacity w phi rho_i c_i + w(1-phi) C_g + (1-w) rho_r c_r (S050)",
+      "units": "J m^-3 K^-1",
+      "typical": 1000000
+    },
+    {
+      "name": "k_v",
+      "latex": "k",
+      "meaning": "conductivity w phi k_i + w(1-phi) k_a + (1-w) k_r (S050)",
+      "units": "W m^-1 K^-1",
+      "typical": 1.2
+    },
+    {
+      "name": "J",
+      "latex": "\\mathbf J",
+      "meaning": "water flux per unit gas-weighted area (diffusion with g_a plus anti-trapping); the physical flux is psi J",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-07
+    },
+    {
+      "name": "R_m",
+      "latex": "R_m",
+      "meaning": "water-balance residual",
+      "units": "kg m^-3 s^-1",
+      "typical": 1e-14
+    },
+    {
+      "name": "R_e",
+      "latex": "R_e",
+      "meaning": "energy-balance residual",
+      "units": "W m^-3",
+      "typical": 1e-08
+    },
+    {
+      "name": "delta_a",
+      "latex": "\\delta_a",
+      "meaning": "floor on the clamped gas factor, 1e-5 for every alpha_c and T (derived choice)",
+      "units": "1",
+      "typical": 1e-05
+    },
+    {
+      "name": "eps_leak",
+      "latex": "\\epsilon_{leak}",
+      "meaning": "allowed leak flux through ice relative to the physical pore flux, 0.01 (S048 choice)",
+      "units": "1",
+      "typical": 0.01
+    },
+    {
+      "name": "ell_p",
+      "latex": "\\ell_p",
+      "meaning": "pore-scale diffusion distance between ice surfaces and smallest ice thickness considered, 10 um (S048 A5)",
+      "units": "m",
+      "typical": 1e-05
+    },
+    {
+      "name": "ell_k",
+      "latex": "\\ell_k",
+      "meaning": "kinetic length beta_sub D_v",
+      "units": "m",
+      "typical": 9.8e-05
+    },
+    {
+      "name": "ell_kmax",
+      "latex": "\\ell_{k,max}",
+      "meaning": "largest kinetic length over the ranges, at T_hi and alpha_min",
+      "units": "m",
+      "typical": 0.001538
+    },
+    {
+      "name": "beta_sub",
+      "latex": "\\beta_{sub}",
+      "meaning": "Hertz-Knudsen coefficient sqrt(2 pi m_w/(k_B T))/alpha_c",
+      "units": "s m^-1",
+      "typical": 8.4
+    },
+    {
+      "name": "j_g",
+      "latex": "j_g",
+      "meaning": "physical vapor flux across a gas pore between two kinetic ice surfaces",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-07
+    },
+    {
+      "name": "j_l",
+      "latex": "j_l",
+      "meaning": "spurious leak flux through ice carried by the floor",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-10
+    },
+    {
+      "name": "ell_ice",
+      "latex": "\\ell_{ice}",
+      "meaning": "thickness of an ice body crossed by the leak",
+      "units": "m",
+      "typical": 1e-05
+    },
+    {
+      "name": "Delta_rho",
+      "latex": "\\Delta\\rho",
+      "meaning": "vapor-density difference driving both paths",
+      "units": "kg m^-3",
+      "typical": 1e-08
+    },
+    {
+      "name": "m_w",
+      "latex": "m_w",
+      "meaning": "mass of a water molecule (parameters.json)",
+      "units": "kg",
+      "typical": 2.9915e-26
+    },
+    {
+      "name": "k_B",
+      "latex": "k_B",
+      "meaning": "Boltzmann constant (parameters.json)",
+      "units": "J K^-1",
+      "typical": 1.380649e-23
+    },
+    {
+      "name": "T_hi",
+      "latex": "T_{hi}",
+      "meaning": "upper end of the temperature range, 273.15 K",
+      "units": "K",
+      "typical": 273.15
+    },
+    {
+      "name": "T_lo",
+      "latex": "T_{lo}",
+      "meaning": "lower end of the temperature range, 193.15 K",
+      "units": "K",
+      "typical": 193.15
+    },
+    {
+      "name": "alpha_min",
+      "latex": "\\alpha_{min}",
+      "meaning": "smallest condensation coefficient of the range, 1e-4",
+      "units": "1",
+      "typical": 0.0001
+    },
+    {
+      "name": "alpha_c",
+      "latex": "\\alpha_c",
+      "meaning": "condensation coefficient (run condition)",
+      "units": "1",
+      "typical": 0.001
+    },
+    {
+      "name": "eps_mach",
+      "latex": "\\epsilon_{mach}",
+      "meaning": "IEEE double machine epsilon 2^-52",
+      "units": "1",
+      "typical": 2.22e-16
+    },
+    {
+      "name": "R_gt",
+      "latex": "R_{gt}",
+      "meaning": "largest ice-disk radius read in the curvature test, 24 um (work order)",
+      "units": "m",
+      "typical": 2.4e-05
+    },
+    {
+      "name": "f_th",
+      "latex": "f_{th}",
+      "meaning": "vapor-storage factor below which the rho_v accuracy is relaxed, (eps_chi/15)^(1/3) = 0.1387 (derived choice)",
+      "units": "1",
+      "typical": 0.1387
+    },
+    {
+      "name": "eps_chi",
+      "latex": "\\epsilon_\\chi",
+      "meaning": "0.04 (S048 choice); here also the allowed share of eps_rho taken by the relaxed band",
+      "units": "1",
+      "typical": 0.04
+    },
+    {
+      "name": "tau_m",
+      "latex": "\\tau_m",
+      "meaning": "absolute tolerance on the pointwise water residual: stop when |R_A| <= tau_m int N_A dV for every basis function A (derived parameter)",
+      "units": "kg m^-3 s^-1",
+      "typical": 6.9e-14
+    },
+    {
+      "name": "tau_acc",
+      "latex": "\\tau_{acc}",
+      "meaning": "accuracy part of tau_m",
+      "units": "kg m^-3 s^-1",
+      "typical": 4.7e-14
+    },
+    {
+      "name": "tau_ro",
+      "latex": "\\tau_{ro}",
+      "meaning": "round-off floor of the evaluated water residual",
+      "units": "kg m^-3 s^-1",
+      "typical": 6.9e-14
+    },
+    {
+      "name": "Delta_t_ro",
+      "latex": "\\Delta t_{ro}",
+      "meaning": "time step above which tau_ro exceeds tau_acc",
+      "units": "s",
+      "typical": 0.69
+    },
+    {
+      "name": "f_s",
+      "latex": "f_s",
+      "meaning": "vapor-storage volume fraction of the domain V_s/|Omega| (evaluated from the initial state)",
+      "units": "1",
+      "typical": 0.3
+    },
+    {
+      "name": "V_s",
+      "latex": "V_s",
+      "meaning": "vapor-storage volume, integral of w g_a over Omega",
+      "units": "m^3",
+      "typical": 3e-14
+    },
+    {
+      "name": "Omega_vol",
+      "latex": "|\\Omega|",
+      "meaning": "volume of the computational domain",
+      "units": "m^3",
+      "typical": 1e-13
+    },
+    {
+      "name": "E_rho",
+      "latex": "E",
+      "meaning": "relative vapor-density error |delta rho_v|/rho_vs",
+      "units": "1",
+      "typical": 5e-07
+    },
+    {
+      "name": "delta_rho",
+      "latex": "\\delta\\rho_v",
+      "meaning": "vapor-density error caused by the unconverged residual",
+      "units": "kg m^-3",
+      "typical": 3e-13
+    },
+    {
+      "name": "u_g",
+      "latex": "u",
+      "meaning": "integration variable: gas factor 1 - phi across the interface",
+      "units": "1",
+      "typical": 0.1
+    },
+    {
+      "name": "dUbar",
+      "latex": "\\delta\\bar U",
+      "meaning": "error of the solvability-weighted interface supersaturation",
+      "units": "1",
+      "typical": 5e-07
+    },
+    {
+      "name": "Delta_t",
+      "latex": "\\Delta t",
+      "meaning": "time step",
+      "units": "s",
+      "typical": 1
+    },
+    {
+      "name": "T_rmin",
+      "latex": "T_{rmin}",
+      "meaning": "lowest temperature in the simulated sample",
+      "units": "K",
+      "typical": 193.15
+    },
+    {
+      "name": "T_rmax",
+      "latex": "T_{rmax}",
+      "meaning": "highest temperature in the simulated sample",
+      "units": "K",
+      "typical": 194.15
+    },
+    {
+      "name": "h_m",
+      "latex": "h",
+      "meaning": "mesh spacing (0.16518 um, S050)",
+      "units": "m",
+      "typical": 1.652e-07
+    },
+    {
+      "name": "D_M",
+      "latex": "D_M",
+      "meaning": "water-mass change over one step in a closed or periodic domain (the mass defect)",
+      "units": "kg",
+      "typical": 1e-25
+    },
+    {
+      "name": "Sigma_R",
+      "latex": "\\Sigma_R",
+      "meaning": "sum over basis functions of the water residual R_A at the new time",
+      "units": "kg s^-1",
+      "typical": 1e-27
+    },
+    {
+      "name": "R_A",
+      "latex": "R_A",
+      "meaning": "water residual tested with basis function N_A",
+      "units": "kg s^-1",
+      "typical": 1e-33
+    },
+    {
+      "name": "N_A",
+      "latex": "N_A",
+      "meaning": "spline basis function (partition of unity)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "P_def",
+      "latex": "P_{def}",
+      "meaning": "product-rule defect of the chain-rule storage, integral of w[Dg_a Drho_v + rho_v^{n+1}(g_a'(phi^{n+1}) Dphi - Dg_a)]",
+      "units": "kg",
+      "typical": 1e-22
+    },
+    {
+      "name": "K_kink",
+      "latex": "K",
+      "meaning": "1 where phi crosses a kink of g_a (0 or 1 - delta_a) in the step, else 0",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "M_tot",
+      "latex": "\\mathcal M",
+      "meaning": "total water mass, integral of w(rho_i phi + g_a rho_v)",
+      "units": "kg",
+      "typical": 1e-10
+    },
+    {
+      "name": "V_loss",
+      "latex": "V_{loss}",
+      "meaning": "initial ice volume lost by phi_0 = Min(1, f_ice0/w)",
+      "units": "m^3",
+      "typical": 1e-17
+    },
+    {
+      "name": "xi_g",
+      "latex": "\\xi_g",
+      "meaning": "width of the wall indicator (S050, 0.7129 h)",
+      "units": "m",
+      "typical": 1.178e-07
+    },
+    {
+      "name": "A_wet",
+      "latex": "A_{wet}",
+      "meaning": "grain-wall area touched by initial ice",
+      "units": "m^2",
+      "typical": 1e-09
+    },
+    {
+      "name": "m_sh",
+      "latex": "m",
+      "meaning": "sharpening exponent ell_s/xi_g (5.457, S050)",
+      "units": "1",
+      "typical": 5.457
+    },
+    {
+      "name": "rho_v0",
+      "latex": "\\rho_{v,0}",
+      "meaning": "initial vapor-density field (input)",
+      "units": "kg m^-3",
+      "typical": 6e-07
+    },
+    {
+      "name": "nu",
+      "latex": "\\boldsymbol\\nu",
+      "meaning": "outward unit normal of the domain boundary",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "U_ss",
+      "latex": "U",
+      "meaning": "supersaturation rho_v/rho_vs - 1",
+      "units": "1",
+      "typical": 0.005
+    },
+    {
+      "name": "F_E",
+      "latex": "\\mathbf F_E",
+      "meaning": "physical energy flux -k grad T + L_sub psi J",
+      "units": "W m^-2",
+      "typical": 1
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Clamped gas factor with a floor",
+      "why": "In S050 the vapor storage, the vapor flux and the latent storage all carry the factor $1-\\phi$. This factor vanishes in ice, so the vapor equation degenerates there (S050 question 3), and it turns negative if $\\phi$ overshoots 1. I clamp it to $[0,1]$ and then floor it at $\\delta_a$. Since $\\delta_a>0$, the two operations combine into one expression that equals $1-\\phi$ exactly on $[0,1-\\delta_a]$. The floor holds at all times.",
+      "from": [
+        "given",
+        "A2"
+      ],
+      "operation": "define $g_c$ and $g_a=\\max(g_c,\\delta_a)$; simplify the nested max/min",
+      "latex": "g_c=\\min(\\max(1-\\phi,0),1),\\qquad g_a=\\max(g_c,\\delta_a)=\\min(\\max(1-\\phi,\\delta_a),1)\\in[\\delta_a,1]",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1: max|Max(g_c,delta_a) - Min(Max(1-phi,delta_a),1)| = 0.0 ; range g_a = [1.0e-05, 1.000] ; max|g_a-(1-phi)| on [0,1-delta_a] = 0.0"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Water balance with the floored gas factor",
+      "why": "I put $g_a$ in place of $1-\\phi$ in the vapor storage and in the diffusive flux of the S050 water balance. Everything else stays as in S050, including the anti-trapping flux. The equation is still $-\\partial_t(\\text{storage})-\\nabla\\cdot(\\text{physical flux})$, so $F_1=\\psi\\mathbf J$. Where $g_a=1-\\phi$, it is identical to S050.",
+      "from": [
+        "S1",
+        "given",
+        "A2"
+      ],
+      "operation": "substitute $g_a$ for $1-\\phi$ in S050 $R_m$ (storage and diffusive flux)",
+      "latex": "R_m=-\\partial_t\\big[w(\\rho_i\\phi+g_a\\rho_v)\\big]-\\nabla\\cdot(\\psi\\mathbf J)=0,\\quad\\mathbf J=-\\frac{D_v(T)\\,g_a}{T}\\nabla(\\rho_vT)+\\sigma_va_{at}W(\\rho_i-\\rho_v)\\phi_t\\frac{\\nabla\\phi}{|\\nabla\\phi|}",
+      "check": {
+        "function": "check_s2",
+        "printed": "S2: R_m(g_a -> 1-phi) - S050 R_m = 0 ; R_m = -d_t(storage) - d_x(flux): divergence form by construction"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Energy balance with the same gas factor",
+      "why": "The latent storage uses the same $g_a$ as the vapor storage, and the energy flux carries $L_{sub}\\psi\\mathbf J$ with the new $\\mathbf J$. Then $R_e-L_{sub}R_m$ is still conduction plus the ice latent source, for any function $g_a(\\phi)$. So the vapor floor stores no spurious heat beyond its own vapor.",
+      "from": [
+        "S2",
+        "given",
+        "A2"
+      ],
+      "operation": "substitute $g_a$ in the S050 latent storage and flux; subtract $L_{sub}\\times$S2",
+      "latex": "R_e=-\\partial_t\\big[C(T-T_0)+L_{sub}wg_a\\rho_v\\big]-\\nabla\\cdot\\big(-k\\nabla T+L_{sub}\\psi\\mathbf J\\big)=0,\\quad R_e-L_{sub}R_m=-\\partial_t[C(T-T_0)]+L_{sub}\\rho_i\\partial_t(w\\phi)+\\nabla\\cdot(k\\nabla T)",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: (R_e - L_sub R_m) - [-d_t(C(T-T_0)) + L_sub rho_i d_t(w phi) + d_x(k d_x T)] = 0 (g_a an arbitrary function of phi)"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Conservation and a storage that never vanishes",
+      "why": "Both balances are pure divergence laws, so integrating over $\\Omega$ leaves only boundary fluxes (requirement 4.3), as in S050 S6. The vapor storage coefficient is now bounded below by $\\delta_w\\delta_a$. The first-touch argument of S050 S7(iii) for $\\rho_v\\ge0$ still holds: at $\\rho_v=0$ the term $w\\rho_v\\partial_tg_a$ vanishes, and the vapor row no longer degenerates where $\\phi=1$.",
+      "from": [
+        "S2",
+        "S3"
+      ],
+      "operation": "integrate over $\\Omega$ and apply the divergence theorem; bound $wg_a$ below",
+      "latex": "\\frac{d}{dt}\\int_\\Omega w(\\rho_i\\phi+g_a\\rho_v)\\,dV=-\\oint_{\\partial\\Omega}\\psi\\mathbf J\\cdot\\boldsymbol\\nu\\,dA,\\qquad wg_a\\ge\\delta_w\\delta_a>0",
+      "check": {
+        "function": "check_s4",
+        "printed": "S4: periodic sample: sum d_x(psi J) dx = 4.1e-26 (scale 3.9e-10); sum d_x F_E dx = 3.5e-16 (scale 2.2e+00); min storage w g_a = 1.60e-02 >= delta_w delta_a = 1e-11"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Leak through ice relative to the physical pore flux",
+      "why": "Inside ice the floor leaves a vapor diffusivity $\\delta_aD_v$, so vapor leaks through ice, which does not happen physically. Across a gas pore the physical flux passes two Hertz-Knudsen resistances $\\beta_{sub}$ in series with diffusion over $\\ell_p$. The leak has no kinetic resistance. With the same driving difference on both paths, the ratio follows.",
+      "from": [
+        "S2",
+        "A4"
+      ],
+      "operation": "series resistances $2\\beta_{sub}+\\ell_p/D_v$ for the pore; $\\ell_{ice}/(\\delta_aD_v)$ for the leak; divide",
+      "latex": "j_g=\\frac{D_v\\Delta\\rho}{\\ell_p+2\\ell_k},\\quad j_l=\\frac{\\delta_aD_v\\Delta\\rho}{\\ell_{ice}},\\quad\\frac{j_l}{j_g}=\\delta_a\\frac{\\ell_p+2\\ell_k}{\\ell_{ice}},\\quad\\ell_k=\\beta_{sub}D_v",
+      "check": {
+        "function": "check_s5",
+        "printed": "S5: j_gas = D*Delta_rho/(2*ell_k + ell_p) ; j_leak/j_gas - delta_a(ell_p+2 ell_k)/ell_ice = 0"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Upper bound on the floor and its scaling with the pore length",
+      "why": "I require $j_l/j_g\\le\\epsilon_{leak}$ for ice at least $\\ell_p$ thick. $\\ell_k\\propto T^{1.31}/\\alpha_c$ grows with $T$, so the worst case is $T_{hi}$ with $\\alpha_{min}$. For $\\ell_p\\ll\\ell_k$ the bound is $\\epsilon_{leak}\\ell_p/(2\\ell_{k,max})$, linear in $\\ell_p$. Remark only: for $\\alpha_c\\ge10^{-3}$ the bound is larger, $3.15\\times10^{-4}$.",
+      "from": [
+        "S5",
+        "A3",
+        "A4"
+      ],
+      "operation": "set $\\ell_{ice}=\\ell_p$, require ratio $\\le\\epsilon_{leak}$, maximize $\\ell_k$ over $T$ and $\\alpha_c$",
+      "latex": "\\delta_a\\le\\epsilon_{leak}\\frac{\\ell_p}{\\ell_p+2\\ell_{k,max}},\\quad\\ell_{k,max}=\\frac{\\sqrt{2\\pi m_w/(k_BT_{hi})}\\,D_v(T_{hi})}{\\alpha_{min}}=1.538\\,\\mathrm{mm}\\ \\Rightarrow\\ \\delta_a\\le3.24\\times10^{-5}\\approx\\frac{\\epsilon_{leak}\\ell_p}{2\\ell_{k,max}}",
+      "check": {
+        "function": "check_s6",
+        "printed": "S6: ell_k increasing in T: True ; ell_k,max(273.15 K, 1e-4) = 1.5376e-03 m ; delta_a upper bound = 3.241e-05 ; at alpha_c>=1e-3: 3.149e-04 ; bound/ell_p for ell_p=1,10,100 um: ['3.251e+00', '3.241e+00', '3.149e+00'] ; leak ratio at delta_a=1e-5: 3.09e-03"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Lower bound from round-off; the value 1e-5",
+      "why": "In ice, where $\\phi$ moves, its dof changes in ulp steps of at most $\\epsilon_{mach}$. Mass conservation puts that ice mass $\\rho_i\\epsilon_{mach}$ into the floor vapor, so $\\rho_v$ jumps by $\\rho_i\\epsilon_{mach}/\\delta_a$. Keeping that jump below $\\rho_{vs}$ at the coldest temperature gives the lower bound. One value, $\\delta_a=10^{-5}$, lies between both bounds for every $\\alpha_c$ and $T$. The jump is then 3.3% of $\\rho_{vs}$ at 193 K, inside ice only.",
+      "from": [
+        "S6",
+        "A7",
+        "A3"
+      ],
+      "operation": "require $\\rho_i\\epsilon_{mach}/\\delta_a\\le\\rho_{vs}(T_{lo})$; intersect with S6",
+      "latex": "\\delta_a\\ge\\frac{\\epsilon_{mach}\\rho_i}{\\rho_{vs}(T_{lo})}=3.32\\times10^{-7};\\qquad\\delta_a=10^{-5}\\in[3.32\\times10^{-7},\\,3.24\\times10^{-5}]",
+      "check": {
+        "function": "check_s7",
+        "printed": "S7: eps rho_i/rho_vs at 193.15, 233.15, 273.15 K = ['3.319e-07', '1.710e-09', '4.209e-11'] ; ulp below 1 = 1.11e-16 <= eps = 2.22e-16 ; window [3.32e-07, 3.24e-05] contains 1e-5: True ; one-ulp vapor jump in ice at delta_a=1e-5: 3.319e-02 (193 K), 4.21e-06 (273 K) of rho_vs"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Target accuracy of the vapor density",
+      "why": "The curvature test reads $\\rho_v/\\rho_{vs}-1=d_0/R$. Its smallest signal is at the largest disk, $R_{gt}=24\\,\\mu$m. I allow 1% of that signal as the relative error of $\\rho_v$.",
+      "from": [
+        "A9",
+        "A3"
+      ],
+      "operation": "definition; evaluate at the ends of the range",
+      "latex": "\\epsilon_\\rho(T)=0.01\\,\\frac{d_0(T)}{R_{gt}}:\\quad5.54\\times10^{-7}\\ (193.15\\,\\mathrm K),\\quad3.92\\times10^{-7}\\ (273.15\\,\\mathrm K)",
+      "check": {
+        "function": "check_s8",
+        "printed": "S8: d_0 = 1.3305e-09, 9.4084e-10 m ; eps_rho = 0.01 d_0/R = 5.5438e-07 (193.15 K), 3.9202e-07 (273.15 K)"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "How a residual becomes a vapor-density error",
+      "why": "Linearized at fixed $\\phi$, the vapor row is storage $wg_a/\\Delta t$ plus diffusion. A residual of size $\\le\\tau_m$ is absorbed either by local storage (short steps) or as a uniform mass mode over the storage volume $V_s$ (long steps; summing the rows cancels the diffusion). I take the larger of the two responses as the estimate. A 1D test with interface profiles and adversarial residuals stays within a factor 2.01 of it, and within 1.004 in the long-step limit that applies here ($D_v\\Delta t/h^2\\sim4\\times10^8$ per second).",
+      "from": [
+        "S2",
+        "A5",
+        "A6"
+      ],
+      "operation": "local storage balance and the summed (mass-mode) rows; envelope tested numerically",
+      "latex": "E(\\mathbf x)\\equiv\\frac{|\\delta\\rho_v|}{\\rho_{vs}}\\le\\frac{\\tau_m\\Delta t}{\\rho_{vs}}\\max\\Big(\\frac{1}{wg_a},\\frac{|\\Omega|}{V_s}\\Big),\\qquad V_s=\\int_\\Omega wg_a\\,dV",
+      "check": {
+        "function": "check_s9",
+        "printed": "S9: max |delta rho| / [tau dt max(1/(w g_a), |Omega|/V_s)] over residuals |r|<=tau: ice 0.3 dt 1e-03: 1.000, ice 0.3 dt 1e+00: 1.122, ice 0.3 dt 1e+02: 2.013, ice 0.3 dt 1e+06: 1.004, ice 0.7 dt 1e-03: 1.000, ice 0.7 dt 1e+00: 1.081, ice 0.7 dt 1e+02: 1.138, ice 0.7 dt 1e+06: 0.994"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Accuracy tolerance and the relaxed region",
+      "why": "I choose $\\tau_{acc}$ so that both branches of S9 give $E\\le\\epsilon_\\rho$ wherever $wg_a\\ge f_{th}$. Here $f_s=V_s/|\\Omega|$. Below $f_{th}$ (the ice side of the interface, and the wall layer) the error grows like $1/(wg_a)$. Its largest value, deep in ice, is $0.77\\%$ of $\\rho_{vs}$ at 193 K and $0.54\\%$ at 273 K.",
+      "from": [
+        "S9",
+        "S8"
+      ],
+      "operation": "substitute $\\tau_m=\\tau_{acc}$ into S9",
+      "latex": "\\tau_{acc}=\\frac{\\epsilon_\\rho\\rho_{vs}\\min(f_{th},f_s)}{\\Delta t}\\ \\Rightarrow\\ E\\le\\epsilon_\\rho\\ (wg_a\\ge f_{th}),\\quad E\\le\\frac{\\epsilon_\\rho f_{th}}{wg_a}\\le\\frac{\\epsilon_\\rho f_{th}}{\\delta_a}=7.7\\times10^{-3}\\ (\\text{ice},\\,193\\,\\mathrm K)",
+      "check": {
+        "function": "check_s10",
+        "printed": "S10: T=193.15: tau_acc*dt = eps_rho f_th rho_vs = 4.727e-14 kg m^-3 (f_s>=f_th) ; E(g_a>=f_th) <= 5.54e-07 ; E(ice, g_a=delta_a) <= 7.688e-03 / T=273.15: 2.635e-10 kg m^-3 ; E <= 3.92e-07 ; E(ice) <= 5.436e-03"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "Weight of the relaxed band at the interface",
+      "why": "$\\rho_v$ acts on the interface only through the tilt $\\lambda_cg'(\\phi)U$. Its Gibbs-Thomson solvability weight is $g'(\\phi)\\,d\\phi=30\\phi^2(1-\\phi)^2d\\phi$, which integrates to 1. With $u=1-\\phi$ and the band error $E\\le\\epsilon_\\rho f/u$ from S10, the band adds at most $15f^3\\epsilon_\\rho$ to the interface supersaturation.",
+      "from": [
+        "S10",
+        "A9"
+      ],
+      "operation": "integrate the band error against the solvability weight over $u\\in(0,f)$; bound $(1-u)^2\\le1$",
+      "latex": "|\\delta\\bar U_{band}|\\le\\int_0^{f}30u^2(1-u)^2\\,\\frac{\\epsilon_\\rho f}{u}\\,du=\\tfrac52\\epsilon_\\rho f^3(6-8f+3f^2)\\le15f^3\\epsilon_\\rho",
+      "check": {
+        "function": "check_s11",
+        "printed": "S11: int_0^f 30u^2(1-u)^2 (eps f/u) du = 5*epsilon*f**3*(3*f**2 - 8*f + 6)/2 ; 15 f^3 eps - integral = -5*epsilon*f**4*(3*f - 8)/2 >= 0 on (0,1]: True"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "The threshold f_th",
+      "why": "I let the band take at most the share $\\epsilon_\\chi$ of the accuracy budget. Setting $15f_{th}^3=\\epsilon_\\chi$ gives the threshold. The interface then sees at most $(1+\\epsilon_\\chi)\\epsilon_\\rho$: $\\epsilon_\\rho$ from the region outside the band, where $E\\le\\epsilon_\\rho$, and $\\epsilon_\\chi\\epsilon_\\rho$ from the band.",
+      "from": [
+        "S11",
+        "A9"
+      ],
+      "operation": "set $15f^3=\\epsilon_\\chi$ and solve",
+      "latex": "15f_{th}^3=\\epsilon_\\chi\\ \\Rightarrow\\ f_{th}=\\Big(\\frac{\\epsilon_\\chi}{15}\\Big)^{1/3}=0.1387,\\qquad|\\delta\\bar U|\\le(1+\\epsilon_\\chi)\\,\\epsilon_\\rho",
+      "check": {
+        "function": "check_s12",
+        "printed": "S12: f_th = (0.04/15)^(1/3) = 0.13867 ; 15 f_th^3 = 0.0400 = eps_chi ; exact band weight 1-g(1-f_th) = 0.0214"
+      }
+    },
+    {
+      "id": "S13",
+      "title": "No output read in the relaxed region is affected",
+      "why": "The fractions $f_i,f_g,f_r$ depend only on $\\phi$ and $\\psi_s$. $T$ sees the band error only through the latent storage $L_{sub}wg_a\\delta\\rho_v\\le L_{sub}\\epsilon_\\rho f_{th}\\rho_{vs}$, a temperature change below $4.1\\times10^{-10}$ K. The interface sees at most $\\epsilon_\\chi\\epsilon_\\rho$ (S12), so interface speed and the vapor at rest in the gas are unaffected beyond that. The contract reads $\\rho_v$ only where $wg_c\\ge f_{th}$, where $E\\le\\epsilon_\\rho$. There is no vapor in ice physically.",
+      "from": [
+        "S10",
+        "S12",
+        "S3"
+      ],
+      "operation": "bound each output's dependence on $\\delta\\rho_v$ in the band",
+      "latex": "\\frac{L_{sub}\\,wg_a|\\delta\\rho_v|}{\\rho_ic_i}\\le\\frac{L_{sub}\\epsilon_\\rho f_{th}\\rho_{vs}}{\\rho_ic_i}\\le4.1\\times10^{-10}\\,\\mathrm K;\\qquad\\frac{\\partial(f_i,f_g,f_r)}{\\partial\\rho_v}=0",
+      "check": {
+        "function": "check_s13",
+        "printed": "S13: T=193.15: latent-storage error 1.34e-07 J m^-3 -> dT 7.4e-14 K ; T=273.15: latent-storage error 7.46e-04 J m^-3 -> dT 4.1e-10 K ; f_i, f_g depend on (phi, psi_s) only: True"
+      }
+    },
+    {
+      "id": "S14",
+      "title": "Round-off floor and the tolerance tau_m",
+      "why": "The evaluated residual cannot fall below the cancellation error of $\\nabla\\rho_v$ from spline dofs. That error is about $\\epsilon_{mach}\\rho_v/h$ (measured at 0.73 of this), which gives a residual floor $\\epsilon_{mach}D_v\\rho_{vs}/h^2$. The tolerance is the larger of the accuracy value and this floor, with $T_{rmin}$ for the accuracy part (the product $d_0\\rho_{vs}$ rises with $T$) and $T_{rmax}$ for the floor. The floor binds for $\\Delta t>\\Delta t_{ro}$, which is 0.69 s at 193 K and 0.31 s at 273 K. Above that, S10 guarantees only $E\\le\\epsilon_\\rho\\Delta t/\\Delta t_{ro}$ (open question).",
+      "from": [
+        "S10",
+        "A7"
+      ],
+      "operation": "floating-point estimate of the residual; take the max with $\\tau_{acc}$",
+      "latex": "\\tau_{ro}=\\frac{\\epsilon_{mach}D_v(T_{rmax})\\rho_{vs}(T_{rmax})}{h^2},\\quad\\tau_m=\\max(\\tau_{acc},\\tau_{ro}),\\quad\\Delta t_{ro}=\\frac{\\epsilon_\\rho f_{th}h^2}{\\epsilon_{mach}D_v}=0.69\\,\\mathrm s\\ (193\\,\\mathrm K),\\ 0.31\\,\\mathrm s\\ (273\\,\\mathrm K)",
+      "check": {
+        "function": "check_s14",
+        "printed": "S14: gradient round-off / (eps rho/h) max = 0.73 ; tau_ro = 6.88e-14 kg m^-3 s^-1 ; tau_acc = 4.73e-14/dt ; dt_ro = 0.69 s (193 K) ; dt_ro(273 K) = 0.31 s"
+      }
+    },
+    {
+      "id": "S15",
+      "title": "Mass defect per step, backward Euler with new-time coefficients",
+      "why": "I assume backward Euler, with the storage differentiated by the chain rule and every coefficient of $\\dot\\phi$ and $\\dot\\rho_v$ evaluated at $t^{n+1}$. Summing the tested residuals uses the partition of unity, so the flux terms cancel on closed or periodic boundaries. The bilinear term $g_a\\rho_v$ leaves a product defect, and a kink term appears where $\\phi$ crosses a kink of $g_a$. The $\\rho_i\\phi$ term is linear and leaves none. With the storage written as a difference quotient, $P_{def}=0$.",
+      "from": [
+        "S2",
+        "S1",
+        "A5"
+      ],
+      "operation": "sum $R_A$ over $A$; compare $\\Delta t\\,F_0$ with $\\Delta\\mathcal M$ (identity $g_1\\Delta\\rho+\\rho_1g'\\Delta\\phi=\\Delta(g\\rho)+\\Delta g\\Delta\\rho+\\rho_1(g'\\Delta\\phi-\\Delta g)$)",
+      "latex": "D_M\\equiv\\mathcal M^{n+1}-\\mathcal M^n=-\\Delta t\\,\\Sigma_R-P_{def},\\quad P_{def}=\\int_\\Omega w\\big[\\Delta g_a\\Delta\\rho_v+\\rho_v^{n+1}\\big(g_a'(\\phi^{n+1})\\Delta\\phi-\\Delta g_a\\big)\\big]dV",
+      "check": {
+        "function": "check_s15",
+        "printed": "S15: symbolic identity residual = 0 ; pointwise dS + dt F0 + P_def, max rel = 2.7e-16"
+      }
+    },
+    {
+      "id": "S16",
+      "title": "Bound on the per-step mass defect",
+      "why": "The stopping rule $|R_A|\\le\\tau_m\\int N_A\\,dV$ gives $|\\Sigma_R|\\le\\tau_m|\\Omega|$. $g_a$ is 1-Lipschitz with slope 0 or $-1$, so each part of $P_{def}$ is at most $|\\Delta\\phi|$ times $|\\Delta\\rho_v|$, or times $\\rho_v^{n+1}$ at kink crossings. Relative to the ice mass moved, $\\rho_i|\\Delta\\phi|$, this is at most $1.1\\times10^{-5}$ at 273 K. I derive no tolerance on $R_e$ or on the $\\phi$ row: no output bound here needs one.",
+      "from": [
+        "S15",
+        "A5"
+      ],
+      "operation": "triangle inequality with $|\\Delta g_a|\\le|\\Delta\\phi|$ and $|g_a'\\Delta\\phi-\\Delta g_a|\\le|\\Delta\\phi|K$",
+      "latex": "|D_M|\\le\\Delta t\\,\\tau_m|\\Omega|+\\int_\\Omega w|\\Delta\\phi|\\big(|\\Delta\\rho_v|+\\rho_v^{n+1}K\\big)\\,dV",
+      "check": {
+        "function": "check_s16",
+        "printed": "S16: |P| <= |dphi|(|drho| + rho K) on 20000 random steps: True ; max |P|/bound = 1.000 ; |P|/(rho_i|dphi|) <= 1.1e-05 at 273 K"
+      }
+    },
+    {
+      "id": "S17",
+      "title": "Output fractions with the clamped gas factor",
+      "why": "Building on S050 S12, I clamp $\\phi$ for output only, so the fractions stay in $[0,1]$ and sum to 1 even if $\\phi$ overshoots numerically. The output gas factor is the clamped $g_c$, not the floored $g_a$, so ice reports no gas.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "evaluate the S050 S12 fractions with $g_c$",
+      "latex": "f_i=w\\min(\\max(\\phi,0),1),\\quad f_g=w\\min(\\max(1-\\phi,0),1),\\quad f_r=1-w,\\quad f_i+f_g+f_r=1",
+      "check": {
+        "function": "check_s17",
+        "printed": "S17: max|f_i+f_g+f_r-1| = 1.1e-16 ; all fractions in [0,1]: True"
+      }
+    },
+    {
+      "id": "S18",
+      "title": "Product form of S_m",
+      "why": "The S050 sum form $\\tfrac12A-\\tfrac12B+\\tfrac12$ loses all relative accuracy for small $\\psi$ through cancellation. The product form is equal on every branch: for $\\psi_s\\le\\tfrac12$ the second factor is $\\tfrac12$, and for $\\psi_s\\ge\\tfrac12$ the first factor is 1. It gives $\\psi$ to full relative precision in the wall layer, where $\\psi$ weights the fluxes, and $S_m(0)=0$ exactly.",
+      "from": [
+        "given",
+        "A2"
+      ],
+      "operation": "factor the two branches of S050 $S_m$ into one product",
+      "latex": "S_m(\\psi_s)=\\big(2\\min(\\max(\\psi_s,0),\\tfrac12)\\big)^m\\Big(1-\\tfrac12\\big(2-2\\max(\\min(\\psi_s,1),\\tfrac12)\\big)^m\\Big)",
+      "check": {
+        "function": "check_s18",
+        "printed": "S18: max|sum form - product form| = 1.1e-16 ; rel. error at psi_s=0.2,0.05,0.01: sum ['3.3e-15', '6.4e-12', '1.6e-08'], product ['0.0e+00', '0.0e+00', '0.0e+00'] ; S(0)=0, S(1)=1"
+      }
+    },
+    {
+      "id": "S19",
+      "title": "Exact inverse and its round-off",
+      "why": "The map back is exact for $\\phi,\\psi_s\\in[0,1]$, and $S_m^{-1}$ has the same product form with exponent $1/m$. In floating point, $\\phi$ and $\\psi$ come back within $4\\epsilon_{mach}$. $\\psi_s$ comes back within $4\\epsilon_{mach}/(m\\min(\\psi,1-\\psi))$ inside the profile. At the flat ends of $S_m$ (deep pore, deep grain) the error is limited only by the H\u00f6lder bound $\\tfrac12(8\\epsilon_{mach})^{1/m}=9.9\\times10^{-4}$. There $\\psi$, the fractions and $w$ are still exact to $4\\epsilon_{mach}$.",
+      "from": [
+        "S17",
+        "S18"
+      ],
+      "operation": "invert $w$, the ice share and $S_m$; propagate an absolute error $\\le4\\epsilon_{mach}$ through $\\tfrac12(2u)^{1/m}$",
+      "latex": "w=f_i+f_g,\\ \\phi=\\frac{f_i}{w},\\ \\psi=\\frac{w-\\delta_w}{1-\\delta_w},\\ \\psi_s=(2\\min(\\psi,\\tfrac12))^{1/m}\\big(1-\\tfrac12(2-2\\max(\\psi,\\tfrac12))^{1/m}\\big);\\ |\\delta\\phi|,|\\delta\\psi|\\le4\\epsilon_{mach},\\ |\\delta\\psi_s|\\le\\tfrac12(8\\epsilon_{mach})^{1/m}",
+      "check": {
+        "function": "check_s19",
+        "printed": "S19: max|dpsi|/(4 eps) = 0.125 ; max|dpsi_s| / [0.5 (8 eps)^(1/m) = 9.90e-04] = 0.602 ; on 1e-3<psi<1-1e-3: max|dpsi_s| / [4 eps/(m min(psi,1-psi))] = 0.262 ; max|dphi|/(4 eps) = 0.125 ; samples 30000"
+      }
+    },
+    {
+      "id": "S20",
+      "title": "Initial ice per total volume and its known loss",
+      "why": "With $f_{ice,0}$ per total volume, $\\phi_0=\\min(1,f_{ice,0}/w)$ places $w\u03c6_0=\\min(w,f_{ice,0})$ of ice. Where $w<f_{ice,0}$ (pore side of a wall), ice is lost. On the flat-wall profile of S050 S1, $1-w=\\tfrac12(1-\\delta_w)e^{-d/\\xi_g}$ in the pore, so the loss per wetted wall area is at most $(1-\\delta_w)\\xi_g/2$. The bound is reached when ice fills the pore at the wall. It is linear in $\\xi_g$ and vanishes as $\\xi_g\\to0$.",
+      "from": [
+        "S17",
+        "S18",
+        "A8"
+      ],
+      "operation": "integrate $\\max(0,f_{ice,0}-w)\\le H(1-w)$ across a flat wall",
+      "latex": "\\phi_0=\\min\\Big(1,\\frac{f_{ice,0}}{w}\\Big),\\qquad V_{loss}=\\int_\\Omega\\max(0,f_{ice,0}-w)\\,dV\\le(1-\\delta_w)\\frac{\\xi_g}{2}A_{wet}",
+      "check": {
+        "function": "check_s20",
+        "printed": "S20: initial-ice loss per wall area / ((1-delta_w) xi_g/2) for xi_g = 0.5, 1, 2 x value rule: ['1.000', '1.000', '1.000'] ; phi_0 = Min(1, f/w) <= 1 and in [0,1] for f in [0,1]: True"
+      }
+    },
+    {
+      "id": "S21",
+      "title": "Value of each field in grains",
+      "why": "Deep in a grain, $\\psi\\to0$ and $w\\to\\delta_w$. $\\psi_s$ (filtered mask) and $T$ (conduction through $k_r$) are physical. $\\phi=0$ (because $f_{ice,0}=0$ there), $\\phi_t=0$ and $\\rho_v=\\rho_{v,0}$ are frozen by the rate factor $\\psi/w$, which falls to $\\tfrac12$ at $13.1\\,\\xi_g$ and $10^{-3}$ at $20\\,\\xi_g$. They have no meaning there. $g_a=1$ because $\\phi=0$. Outputs: $f_i=0$, $f_g=w\\approx\\delta_w$, $f_r=1-w$.",
+      "from": [
+        "S1",
+        "S17",
+        "S18",
+        "given"
+      ],
+      "operation": "evaluate the profile and the fields at depths $1$ to $20\\,\\xi_g$ inside a grain",
+      "latex": "\\text{grain: }\\psi\\to0,\\ w\\to\\delta_w,\\ \\phi=\\phi_t=0,\\ \\rho_v=\\rho_{v,0},\\ g_a=1,\\ f_i=0,\\ f_g=w,\\ f_r=1-w;\\ T,\\psi_s\\ \\text{physical}",
+      "check": {
+        "function": "check_s21",
+        "printed": "S21: d=-1xi: psi=1.84e-01 w=1.84e-01 psi/w=1.00e+00 | d=-5xi: psi=3.37e-03 psi/w=1.00e+00 | d=-13.1xi: psi=1.02e-06 w=2.02e-06 psi/w=5.06e-01 f_g=2.02e-06 | d=-20xi: psi=1.03e-09 w=1.00e-06 psi/w=1.03e-03 f_g=1.00e-06 f_r=0.999999 g_a(phi=0)=1"
+      }
+    },
+    {
+      "id": "S22",
+      "title": "Units of every entry",
+      "why": "Every term in each entry has the same units. $R_m$ is in kg m$^{-3}$ s$^{-1}$ and $R_e$ in W m$^{-3}$. $\\tau_m$ is in kg m$^{-3}$ s$^{-1}$, $\\ell_{k,max}$ in m, the defect relation in kg and $V_{loss}$ in m$^3$. The $\\delta_a$ bounds, $\\epsilon_\\rho$, $f_{th}$, $g_a$ and the output relations are dimensionless. Max, Min and Abs compare quantities of equal units only.",
+      "from": [
+        "S2",
+        "S3",
+        "S6",
+        "S7",
+        "S14",
+        "S15",
+        "S20"
+      ],
+      "operation": "pint evaluation of each term",
+      "latex": "[R_m]=\\mathrm{kg\\,m^{-3}s^{-1}},\\ [R_e]=\\mathrm{W\\,m^{-3}},\\ [\\tau_m]=\\mathrm{kg\\,m^{-3}s^{-1}},\\ [D_M]=\\mathrm{kg},\\ [V_{loss}]=\\mathrm m^3,\\ [\\delta_a]=[\\epsilon_\\rho]=[f_{th}]=1",
+      "check": {
+        "function": "check_s22",
+        "printed": "S22: R_m: ok kilogram / meter ** 3 / second ; R_e: ok kilogram / meter / second ** 3 ; tau_m: ok kilogram / meter ** 3 / second ; ell_kmax: ok meter ; defect: ok kilogram ; V_loss: ok meter ** 3 ; delta_a bounds, eps_rho: ok dimensionless"
+      }
+    },
+    {
+      "id": "S23",
+      "title": "Collected result",
+      "why": "I collect the changed balances (S2, S3) and the relations S1, S6, S7, S8, S12, S14, S15 and S17-S20 into one tuple. The other S050 equations ($R_{\\psi_s}$, $R_{\\phi_t}$, $R_\\phi$ and the coefficient relations) are unchanged. The check builds the tuple, prints it without sqrt or pi, parses it back and finds every difference zero, with no undeclared names.",
+      "from": [
+        "S1",
+        "S2",
+        "S3",
+        "S6",
+        "S7",
+        "S8",
+        "S12",
+        "S14",
+        "S15",
+        "S17",
+        "S18",
+        "S19",
+        "S20"
+      ],
+      "operation": "collect",
+      "latex": "(R_m,R_e,R_{g_a},R_{\\delta_a},B_{\\delta_a}^{up},R_{\\ell_k},B_{\\delta_a}^{lo},R_{\\epsilon_\\rho},R_{f_{th}},R_{\\tau_m},R_{D_M},R_{f_i},R_{f_g},R_{f_r},R_{\\phi_0},B_{loss},R_{S_m},R_{\\psi_s}^{-1},R_\\phi^{-1})=0\\ \\text{(bounds}\\le0)",
+      "check": {
+        "function": "check_result",
+        "printed": "RESULT: len 19 ; parsed minus built: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] ; undeclared: [] ; sqrt/pi in text: False ; chars 4859"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; $T$ from $-80$ to $0\\,^\\circ$C with differences of order 1 K; $\\alpha_c\\in[10^{-4},1]$ (task.json, parameters.json).",
+    "A2: The S050 equation set and value rule are the base and are unchanged except where stated: $W=h=0.16518\\,\\mu$m, $\\xi_g=0.7129h$, $\\ell_s=3.89h$, $m=5.457$, $\\delta_w=10^{-6}$.",
+    "A3: $\\rho_{vs}=m_wp_{ice}(T)/(k_BT)$ with $p_{ice}$ from Murphy-Koop Eq. (7) (murphy_2005_322a-c001). $D_v=2.178\\times10^{-5}\\,\\mathrm{m^2s^{-1}}\\,(p_0/p)(T/273.15)^{1.81}$, with the law form from massman_1998_f7c2-c001 and the coefficient and exponent from -c007, at $p=p_0=1$ atm.",
+    "A4: Leak comparison: the leak through ice and the physical flux across a pore have the same driving density difference; ice bodies are at least $\\ell_p=10\\,\\mu$m thick; the flux is isothermal to $O(\\Delta T/T)$.",
+    "A5: Backward Euler with new-time coefficients: $F_0=-\\sum_k\\partial S/\\partial u_k(u^{n+1})(u_k^{n+1}-u_k^n)/\\Delta t$. Stopping rule $|R_A|\\le\\tau_m\\int N_A\\,dV$ for every basis function. The spline basis is a partition of unity. Closed or periodic boundaries for the defect identity.",
+    "A6: The vapor-density response to a residual is bounded by the larger of the local-storage and mass-mode responses (S9). Verified in 1D within a factor 2.01, and within 1.004 in the long-step regime $D_v\\Delta t/h^2\\gg1$ of this model.",
+    "A7: IEEE double precision, $\\epsilon_{mach}=2^{-52}$. The $\\phi$ dofs change in ulp steps. Residual round-off is dominated by the cancellation in $\\nabla\\rho_v$, of order $\\epsilon_{mach}\\rho_v/h$.",
+    "A8: $f_{ice,0}$ is per total volume, lies in $[0,1]$, and is 0 where the true pore indicator is 0. The flat-wall profile of S050 S1 is used, with wall curvature neglected.",
+    "A9: The Gibbs-Thomson solvability weight is $g'(\\phi)\\,d\\phi$ (S041, S042 A4), with $\\psi\\approx1$ at the interface. $R_{gt}=24\\,\\mu$m is the largest disk radius read. $\\epsilon_\\chi=0.04$ and $\\epsilon_{leak}=0.01$ (S048 choices)."
+  ],
+  "neglected": [
+    {
+      "effect": "Vapor mass stored inside ice by the floor (kept in the model)",
+      "why": "$\\delta_a\\rho_{vs}/\\rho_i\\le10^{-5}\\cdot4.85\\times10^{-3}/919=5.3\\times10^{-11}$ of the ice mass at 273 K. It is part of the conserved $\\mathcal M$, so conservation stays exact."
+    },
+    {
+      "effect": "Leak flux through ice (kept)",
+      "why": "At $\\delta_a=10^{-5}$ it is $3.1\\times10^{-3}$ of the pore flux for 10 $\\mu$m ice at $\\alpha_c=10^{-4}$, 273 K (S6). It scales as $1/\\ell_{ice}$ and reaches 1% for ice 3.1 $\\mu$m thick. For $\\alpha_c\\ge10^{-3}$ it is ten times smaller."
+    },
+    {
+      "effect": "Temperature dependence of the flux in the leak estimate",
+      "why": "The isothermal estimate in S5 drops $\\nabla T/T$ terms of relative size $\\Delta T/T\\le1/193=5\\times10^{-3}$."
+    },
+    {
+      "effect": "Latent-heat error of the relaxed vapor band",
+      "why": "Below $4.1\\times10^{-10}$ K (S13)."
+    },
+    {
+      "effect": "Wall curvature in the initial-ice loss",
+      "why": "Relative correction $O(\\xi_g\\kappa_g)\\approx0.05$ at $\\kappa_g=1/(2.5\\,\\mu$m$)$. The bound remains linear in $\\xi_g$."
+    },
+    {
+      "effect": "Envelope factor in S9",
+      "why": "Up to 2.01 at intermediate $D_v\\Delta t/h^2\\sim10^2$, and 1.004 for the physical $D_v\\Delta t/h^2\\ge10^8$. At worst it doubles $E$ where $\\Delta t$ is far below $10^{-6}$ s, which does not occur."
+    },
+    {
+      "effect": "Product-rule mass defect $P_{def}$ (kept as a formula)",
+      "why": "At most $1.1\\times10^{-5}$ of the ice mass moved per step at 273 K (S16). It vanishes if the storage is evaluated as a difference quotient."
+    },
+    {
+      "effect": "Ulp transfer of ice mass into vapor at moving interfaces",
+      "why": "$\\rho_i\\epsilon_{mach}/(wg_a\\rho_{vs})$: at most $2.4\\times10^{-6}$ for $wg_a\\ge f_{th}$ at 193 K. This is compared with $U\\sim10^{-3}$ there, since the curvature test is at rest, where the $\\phi$ dofs stop changing."
+    }
+  ],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "Round-off floor of tau_m (S14): the absolute water-residual tolerance that gives eps_rho accuracy, tau_acc = eps_rho rho_vs min(f_th, f_s)/dt, is below the round-off floor eps_mach D_v rho_vs/h^2 once dt > dt_ro, which is 0.69 s at 193 K and 0.31 s at 273 K at h = 0.165 um. I declared tau_m = Max(tau_acc, tau_ro). Where the floor binds, S10 guarantees only E <= eps_rho dt/dt_ro. Options: (a) end every curvature-test run with steps dt <= dt_ro; (b) accept the looser accuracy for long steps; (c) ask for a statistical bound, since floor noise is uncorrelated between nodes and its mass-mode part shrinks like 1/sqrt(N). Which should the model and tests use?"
+    },
+    {
+      "to": "foreman",
+      "text": "tau_m contains f_s = V_s/|Omega|, the vapor-storage fraction of the domain, which the work order did not name. Without it, a residual absorbed as a uniform mass mode can exceed eps_rho in the gas by |Omega|/V_s (S9, 1D test). f_s is computed from the initial state. Please confirm this addition."
+    },
+    {
+      "to": "foreman",
+      "text": "Mass defect (S15): with new-time coefficients and chain-rule storage, the per-step defect is -dt Sigma_R - P_def. P_def vanishes if the code generator evaluates the storage as (S(u^{n+1}) - S(u^n))/dt. Which form does the generator use? It decides whether P_def enters the conservation-test tolerance."
+    },
+    {
+      "to": "foreman",
+      "text": "Choices to confirm: eps_chi = 0.04 is reused as the share of eps_rho allowed to the relaxed band (S12), which gives f_th = (eps_chi/15)^(1/3); R_gt = 24 um is taken as the largest disk radius read in the curvature test. The S069 answer is not in my inputs, so this retry was rebuilt from the work-order statement and S050; I cannot compare it with S069 step by step."
+    }
+  ]
+}

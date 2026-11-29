@@ -1,0 +1,54 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "psi_s",
+      "phi",
+      "rho_v",
+      "T"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": true,
+      "details": [
+        "largest demonstration mesh at the expected conditions: 7.68e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": false,
+      "details": "n T0K: terms with different units in __p0 + 273.15: ['[temperature]', 'dimensionless']\nunits warning: function P_vs: log of a dimensional argument __f0\nunits warning: function U_s: terms with different units in -1 + __u2/__f5: ['[mass] / [length] / [time] ** 2', 'dimensionless']\nunits warning: function G_lim: terms with different units in Max(__f31, __u2): ['[mass] / [length] ** 3', '[time] ** 2 / [length] ** 2']\nunits warning: function s_bar: terms with different units in Max(-__p38, __f29*__f33): ['[mass] / [length] / [time] ** 2', 'dimensionless']\nunits warning: function tau_S041: terms with different units in -__f5 + __p3: ['[mass] / [length] ** 3', '[time] ** 2 / [length] ** 2']\nunits warning: phi.F0: terms with different units in -__f11*__f29*__f33*__p29*__u1**2*(1 - __u1)**2 + 2*__f11*__u1*(1 - 2*__u1)*(1 - __u1) + __f13*__f38*: ['[mass] / [length] / [time] ** 2', 'dimensionless']"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "8 of 8 steps; [{'step': 'S1', 'function': 'check_schema', 'rerun_ok': True, 'rerun_printed': 'SCHEMA: jsonschema not installed ; undeclared [] ; reserved [] ; duplicates [] ; non-simple bare numbers []\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_sources', 'rerun_ok': True, 'rerun_printed': '.02:ok ; q_2=1.9582:ok ; q_4=-7.5986:ok ; q_6=24.7965:ok ; q_8=-34.8477:ok ; s_cap=0.5:ok ; h_m=1.5e-07:ok ; x_leak=15.614:ok ; b_min=5e-06:ok ; J_k=3.352:ok ; eps_q=0.05:ok ; ell_T=2.5e-05:ok ; eps_chi=0.04:ok ; R_min=2.5e-06:ok ; U_imax=0.008:ok ; chi_c=200000.0:ok ; R_gmin=2.5e-06:ok ; ell_thin=1.598e-06:ok ; ell_leak=2.508e-06:ok ; valued params without source and not from parameters.json: []\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_resolution', 'rerun_ok': True, 'rerun_printed': 'RESOLUTION: all choices inside bounds over T, theta, alpha_c: True ; W: [2.4e-08, 1.859e-07] choice 1.5e-07 h=1.5e-07 ; xi_g: [7.439e-08, 1.665e-07] choice 1.5e-07 h=1.5e-07 ; ell_s: [1.5e-07, 6.124e-07] choice 6.124e-07 h=6.124e-07 ; G_g=3.36120802 m_ra=3.75318304 c_ang=0.2235171 kappa_gmax=400000.0 m=4.0825\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_storage', 'r"
+    }
+  ],
+  "exit": 1
+}

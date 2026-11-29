@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S091_derive",
+  "goal": "derive",
+  "statement": "Retry of S090 with one change: you may use the functions exp, log, sqrt, tanh, sin, cos, Max, Min, Abs and the constant pi (named here in the work order). Declare every other name you use. Do not use a bare 'e' or any reserved name.\n(A) From S087's m_t, C_v_t, e_t and weight w, derive the exact time derivatives dm_dt, dC_dt, de_dt and w_dt. Write them in terms of the fields and their time derivatives. Use the chain-rule form and keep H_g (closes S090.Q1). State where the a_g clamp is inactive (phi in [0,1], rho_v >= 0). Confirm that water mass and thermal energy, latent heat included, are conserved exactly (req. 4.3). kappa_gmax carries units of 1/length, taken from the 2.5 um grain radius (S049).\n(B) Closes S089.Q1: confirm or correct c_ang, ell_thin and ell_leak against S048 and S049, with values. Closes S089.Q2: restate the defining quadratures of G_g (S042) and m_ra (S043) and their error bounds. If one cannot be reproduced, say so and do not guess. Closes S089.Q3: write C_g as a derived quantity of the run temperature, using the pressure and the molar mass of air from parameters.json. Closes S090.Q2: keep the closed forms with exp, log and pi.\nDo not change any bound, mesh rule or law. Keep result_expr under 6000 characters.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

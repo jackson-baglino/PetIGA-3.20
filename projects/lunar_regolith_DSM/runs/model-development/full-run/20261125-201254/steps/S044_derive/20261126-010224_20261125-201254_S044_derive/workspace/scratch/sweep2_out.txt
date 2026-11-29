@@ -1,0 +1,2 @@
+theta= 45.0 xi=0.50 R=30.0 h=0.250 -> theta_app=  45.477 dtheta=+0.477 dcos=-0.00591 rho=43.366 phi_wall_center=1.0000 gas_under=4.46e-08 fit_rms=1.28e-03 n=146
+theta= 45.0 xi=1.00 R=30.0 h=0.250 -> theta_app=  44.987 dtheta=-0.013 dcos=+0.00016 rho=43.973 phi_wall_center=1.0000 gas_under=2.01e-07 fit_rms=6.91e-04 n=131

@@ -1,0 +1,53 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_fetch.py --candidates /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S032_search/candidates.json --pick c21,c15,c03,c07 --zotero-only --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S033_fetch
+--- stdout
+c21: adding from zotero (MinerU extraction; this takes minutes)
+c21: added massman_1998_f7c2 pages=17 equations=6
+c15: already in library as plapp_2011
+c03: already in library as folch_plapp_2005
+c07: adding from zotero (MinerU extraction; this takes minutes)
+c07: added junseokkim_2012_2527 pages=49 equations=168
+{
+ "fetch": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S033_fetch/fetch.json",
+ "statuses": {
+  "added": 2,
+  "already_in_library": 2
+ },
+ "papers": [
+  {
+   "pick": "c21",
+   "paper_id": "massman_1998_f7c2",
+   "source": "zotero",
+   "status": "added",
+   "pages": 17,
+   "equations": 6
+  },
+  {
+   "pick": "c15",
+   "paper_id": "plapp_2011",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c03",
+   "paper_id": "folch_plapp_2005",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c07",
+   "paper_id": "junseokkim_2012_2527",
+   "source": "zotero",
+   "status": "added",
+   "pages": 49,
+   "equations": 168
+  }
+ ],
+ "index_papers": 40
+}
+
+--- stderr
+

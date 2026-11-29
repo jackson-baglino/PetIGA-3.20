@@ -1,0 +1,95 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 7
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['v_n', 'T_I', 'dTn_i', 'dTn_g', 'dT_jump', 'dT_GT']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "7 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": "W / m ** 2"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": "K"
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": "K"
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "14 of 14 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: R4 - L_sub*R3 - reduced = 0\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: ice bulk minus S038 ice eq: 0 ; gas bulk minus S038 reduced gas eq: 0\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: d_t F(r - v t) + v d_r F = 0\\nS3: gas-side growth of T0 with flux c: Y*c/k_a -> bounded as Y->oo only if c = 0\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: Phi - [p q_i + (1-p) q_g] = 0 ; Phi(p=0) - q_g = 0\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: L_eff v_n - (q_i - q_g) minus S038 R7 = 0\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'S6: int (phi0 - Theta(-eta)) d eta = 0.0 ; flux excess / (q_i - q_g) = int_0^inf phi0 - int_-inf^0 (1-phi0) = 0.0\\n', 'rerun_error': None}, {'step': 'S7', 'function': 'check_s7', 'rerun_ok': True, 'rerun_printed': 'S7: F_E(ell) - F_E(0) = 0 ; numeric int_0^1 d_x F_E dx = -6.78e-21\\n', 'rerun_error': None}, {'step': 'S8', 'function': 'check_s8', 'rerun_ok': True, 'rerun_printed': 'S8: (T_g(0)-T_i(0))/W direct = -3.016883344 ; J_g g_g + J_i g_i = -3.016883344\\n', 'rerun_error': None}, {'step': 'S9', 'function': 'check_s9', 'rerun_ok': True, 'rerun_printed': 'S9: s=2.00 J_g=-0."
+    }
+  ],
+  "exit": 0
+}

@@ -1,0 +1,116 @@
+[yang_2023_b568-c001] ok=True | The solid is represented as one fixed component (a fourth Cahn–Hilliard-type order parameter, phi_0) of a four-component system, while the remaining three components (two droplets and the ambient liquid) are solved; the solid is not a sharp boundary and not a separate set of boundary conditions.
+    Q: One component is initially fixed as a solid phase, and we solve the remaining three components
+[yang_2023_b568-c002] ok=True | The solid indicator phi_0 is defined as 1 in the solid and 0 elsewhere, so 0 <= 1 - phi_0 <= 1 on the whole domain.
+    Q: Let the solid be represented by a fixed component
+    EQ: {'latex': '\\phi_0=\\begin{cases}1, & \\text{in Solid},\\\\ 0, & \\text{otherwise.}\\end{cases}', 'number': '3'}
+[yang_2023_b568-c003] ok=True | The model is claimed not to be limited to the geometrical shape of the solid, and it is computed on Eulerian grids over the full domain with no explicit treatment of the liquid–solid boundary or of a contact-angle condition on the domain boundary.
+    Q: Furthermore, the proposed model is not limited to the geometrical shape of a solid.
+[yang_2023_b568-c004] ok=True | The authors state that earlier contact-angle methods for ternary fluids (refs 24–26) require artificial treatment on ghost grids near the boundary, which the present method avoids.
+    Q: It is worth noting that these methods require artificial treatment on ghost grids near the boundary.
+[yang_2023_b568-c005] ok=True | Young's equality relates the contact angle theta_pq to the liquid–liquid and solid–liquid surface tensions.
+    Q: the relationship between the contact and surface tension coefficients is expressed by
+    EQ: {'latex': '\\sigma_{pq}\\cos\\theta_{pq}=\\sigma_{0q}-\\sigma_{0p}.', 'number': '5'}
+[yang_2023_b568-c006] ok=True | Assuming the equilibrium diffuse profile, a contact-angle relation for the normal gradient of phi_l at the solid is obtained and recast as a condition involving grad phi_0.
+    Q: denotes the unit normal vector to the solid
+    EQ: {'latex': '\\epsilon^2\\nabla\\phi_0\\cdot\\nabla\\phi_l+\\epsilon\\phi_l(\\phi_l-1)|\\nabla\\phi_0|\\cos\\tilde\\theta/\\sqrt{2}=0.', 'number': '8'}
+[yang_2023_b568-c007] ok=True | A correction (penalty) term, built from Young's equality and the equilibrium profile, is added to the original equations to impose the contact-angle condition, so the prescribed angle enters through a source term in the chemical potential rather than a boundary condition.
+    Q: a correction term (penalty term) is added to the original equations to reflect the contact angle condition
+[yang_2023_b568-c008] ok=True | Because each liquid can meet the solid at more than one angle, the contact angle for droplet 1, droplet 2 and the ambient liquid is a local weighted average of the pairwise angles, using the local phase-field values as weights.
+    Q: Because the weighted contact angles are determined by local phase-field functions
+    EQ: {'latex': '\\theta_3=180^\\circ-\\left(\\frac{\\phi_1}{\\phi_1+\\phi_2}\\theta_1+\\frac{\\phi_2}{\\phi_1+\\phi_2}\\theta_2\\right).', 'number': '11'}
+[yang_2023_b568-c009] ok=True | Final governing equations: the Cahn–Hilliard-type mobility is degenerate with the factor (1 - phi_0), the double-well term is multiplied by (1 - phi_0), and the contact-angle term eps phi_l (phi_l - 1)|grad phi_0| cos theta_l / sqrt2 acts only where grad phi_0 is nonzero, i.e. near the solid surface.
+    Q: Each component is calculated in the full domain without explicit treatment of the boundary condition.
+    EQ: {'latex': "\\mu_l=(1-\\phi_0)F'(\\phi_l)+\\tilde\\beta(\\boldsymbol\\phi)+\\epsilon\\phi_l(\\phi_l-1)|\\nabla\\phi_0|\\cos\\theta_l/\\sqrt{2}-\\epsilon^2\\nabla\\cdot((1-\\phi_0)\\nabla\\phi_l),\\ l=1,2,3.", 'number': '15'}
+[yang_2023_b568-c010] ok=True | The mass equation for each liquid component uses a (1 - phi_0)-weighted flux, so the flux vanishes inside the solid.
+    Q: the modified diffuse-interface model can be expressed as
+    EQ: {'latex': '\\frac{\\partial\\phi_l}{\\partial t}=M\\nabla\\cdot((1-\\phi_0)\\nabla\\mu_l),', 'number': '14'}
+[yang_2023_b568-c011] ok=True | The modified Lagrange multiplier (the conservative constraint sum of phi_l = 1 over l = 0..3) is built from the (1 - phi_0)-weighted double-well derivative and the contact-angle term.
+    Q: the modified version of the Lagrange multiplier is
+    EQ: {'latex': "\\tilde\\beta(\\boldsymbol\\phi)=-\\frac{1}{3}\\left[\\sum_{l=1}^{3}\\left((1-\\phi_0)F'(\\phi_l)+\\epsilon\\phi_l(\\phi_l-1)|\\nabla\\phi_0|\\cos\\theta_l/\\sqrt{2}\\right)\\right].", 'number': 'unnumbered (after Eq. 15)'}
+[yang_2023_b568-c012] ok=True | The factor (1 - phi_0) in the mass equation is used to suppress the evolution of fluids inside the solid.
+    Q: is used to suppress the evolutions of fluids in solid
+[yang_2023_b568-c013] ok=True | The wetting term is dropped from the solid-adjacent region only through neglecting one extra term (eps^2 phi_0 Delta phi_l) of the chain-rule form; the authors justify this because it vanishes as phi_0 tends to 0 and does not contain theta.
+    Q: we neglect the effect of the last term on the fluid-solid interface
+[yang_2023_b568-c014] ok=True | Remark 2.1: the model is derived from geometry and an equilibrium assumption on a locally flat surface, not from a free-energy functional, and does not correspond to an energy law.
+    Q: Based on the geometrical relation and equilibrium assumption of the interface
+[yang_2023_b568-c015] ok=True | Discretization: finite differences on a uniform cell-centred grid, BDF2 in time with extrapolated nonlinear terms and a stabilization term S(phi^{n+1}-phi*), degenerate mobility 1 - phi_0 averaged to cell faces, grad phi_0 by central differences, and a linear multigrid solver; 3D follows similarly.
+    Q: The equations are discretized in space using the finite difference method
+[yang_2023_b568-c016] ok=True | Time and space convergence tests give approximately second-order rates (rates about 1.8–2.1 in time and about 2.0–2.3 in space).
+    Q: The computational results shown in Table 1 indicate that the second-order accuracy in time is achieved.
+[yang_2023_b568-c017] ok=True | Flat-substrate test of compound droplets (solid occupies y < 0.15): numerical contact angles recover the prescribed 90, 60, 120 and 60 degrees to within 0.6 degrees (numerical 90.6, 60.4, 120.3, 59.7 degrees).
+    Q: Table 3 lists the exact and numerical values of the contact angles
+[yang_2023_b568-c018] ok=True | On the flat substrate, numerical spreading lengths agree with analytical values from Zhang et al. [24] to relative errors of 0.72% (L1) and 0.83% (L2), described as below 1%.
+    Q: It can be seen that the computational and analytical results are quantitatively similar.
+[yang_2023_b568-c019] ok=True | Reducing eps brings the interface profile toward the analytical spreading state, but too small an eps at a fixed mesh (eps = 3.8e-3 at the stated mesh) causes pinning and delayed evolution; eps = 6.6e-3 was judged appropriate for this benchmark, and more than 4 grid points across the transition layer are recommended.
+    Q: In practice, the number of grid points across the interfacial transition layer should be larger than 4
+[yang_2023_b568-c020] ok=True | On a rough (periodic wave) substrate, the computed contact angle between droplet 2 and solid deviates slightly from the prescribed value (figure labels 89.4, 59.3 and 114.5 degrees); the angle is still measured on a local macroscopic flat surface, and the paper says Young's equality does not hold on rough surfaces.
+    Q: We observe that the computed contact angle between droplet 2 and solid slightly deviates from its desired value.
+[yang_2023_b568-c021] ok=True | The authors note a modified Young's equality with a line-tension term for microscopic angles on real rough surfaces, but state that this is not part of the present model and is future work.
+    Q: The present study only aims to develop a phase-field approach for modeling the wetting problem on an ideal surface with flatness
+    EQ: {'latex': '\\sigma_{pq}\\cos\\theta_{pq}+\\frac{\\tau}{r_B}=\\sigma_{0q}-\\sigma_{0p},', 'number': '25'}
+[yang_2023_b568-c022] ok=True | A tilted solid (region under a tilted line through (2, 0.15)) is handled on the same Cartesian grid via phi_0 and agrees with a reference method (Zhang et al. [24], rotated results) in Fig. 8, described only qualitatively as good agreement.
+    Q: We can observe that the computational results are in good agreement with each other.
+[yang_2023_b568-c023] ok=True | A circular solid in 2D (radii 0.6 and 0.8) and a spherical solid in 3D (radius 0.8) are represented by phi_0 on the Cartesian grid; results are described as qualitatively similar to Huang [25], with no quantitative angle error given.
+    Q: To demonstrate the capability of our proposed mathematical model on a curved surface
+[yang_2023_b568-c024] ok=True | For the circular-solid tests the local error of the sum of all four phase-field variables minus 1 is stated to be close to zero at t = 500 (colour bars in Fig. 10 reach about 0.015 and 0.02); the authors attribute non-zero values to the order parameter not being precisely bounded and to spurious phases that may appear for most Lagrange multipliers.
+    Q: it is well known that the order parameter cannot be precisely bounded by 0 and 1.
+[yang_2023_b568-c025] ok=True | Authors cite Lee and Kim [20] for the finding that spurious phases may appear for most Lagrange multipliers in CH-type multiphase models.
+    Q: reported that the spurious phases may appear for most Lagrange multipliers
+[yang_2023_b568-c026] ok=True | The introduction cites a property of the N-component CH system that one component does not penetrate the bulk phases of the others, and says some researchers used a modified ternary CH model for irregular domains.
+    Q: does not penetrate the bulk phases of the other components
+[yang_2023_b568-c027] ok=True | The model can be coupled to Navier–Stokes with the solid entering through a phi_0/kappa Brinkman-type penalization term and the (1 - phi_0)-weighted phase-field equations; fluid-flow tests (falling droplets on a fibre, shear flow) are shown qualitatively.
+    Q: We can observe that the entire system can be directly solved on Eulerian grids.
+[yang_2023_b568-c028] ok=True | The authors state the model describes equilibrium-based contact angle dynamics and that moving contact line models are more accurate away from equilibrium; a droplet-spreading comparison (angle 150 deg) with a moving-contact-line result shows qualitative agreement with a small difference near the fluid-solid interface.
+    Q: is more accurate for problems in a non-equilibrium state
+[yang_2023_b568-c029] ok=True | The solid is represented as an initially fixed phase (a fixed component of a four-component Cahn–Hilliard-type system) on a fixed Eulerian grid, with no explicit treatment of the liquid–solid boundary.
+    Q: in which the solid is represented by an initially fixed phase
+[yang_2023_b568-c030] ok=True | Wetting is handled implicitly: each component is solved in the full domain without explicit boundary-condition treatment at the solid, and ghost-grid treatment required by earlier methods is avoided.
+    Q: Each component is calculated in the full domain without explicit treatment of the boundary condition.
+[yang_2023_b568-c031] ok=True | The paper states that earlier contact-angle methods require artificial treatment on ghost grids near the boundary, which the present method avoids.
+    Q: It is worth noting that these methods require artificial treatment on ghost grids near the boundary.
+[yang_2023_b568-c032] ok=True | Contact-angle correction (Young's equality with the equilibrium-profile relation) gives Eq. (8), which is added to the chemical potential as a penalty term.
+    Q: By utilizing Young's equality and equilibrium profiles of the phase-field functions, a correction term (penalty term) is added to the original equations
+    EQ: {'latex': '\\epsilon^{2}\\nabla\\phi_{0}\\cdot\\nabla\\phi_{l}+\\epsilon\\phi_{l}(\\phi_{l}-1)|\\nabla\\phi_{0}|\\cos\\tilde{\\theta}/\\sqrt{2}=0', 'number': '8'}
+[yang_2023_b568-c033] ok=True | Weighted local contact angles theta_l are built from local phase-field values so the contact angle at each spatial point is accurate; theta_3 is defined by Eq. (11).
+    Q: Because the weighted contact angles are determined by local phase-field functions, an accurate contact angle at each spatial point can be easily achieved.
+[yang_2023_b568-c034] ok=True | Governing equations: conservative-form Cahn–Hilliard evolution with mobility degenerate in the solid, factor (1-phi0).
+    Q: The wetting phenomenon is achieved implicitly by updating the governing equations.
+    EQ: {'latex': '\\frac{\\partial\\phi_{l}}{\\partial t}=M\\nabla\\cdot((1-\\phi_{0})\\nabla\\mu_{l})', 'number': '14'}
+[yang_2023_b568-c035] ok=False | Chemical potential with F' multiplied by (1-phi0), contact-angle term and modified Lagrange multiplier.
+    Q: Inspired by the diffuse-domain (DD) method, we multiply and rewrite Eqs. to be
+    EQ: {'latex': "\\mu_{l}=(1-\\phi_{0})F'(\\phi_{l})+\\tilde{\\beta}(\\boldsymbol{\\phi})+\\epsilon\\phi_{l}(\\phi_{l}-1)|\\nabla\\phi_{0}|\\cos\\theta_{l}/\\sqrt{2}-\\epsilon^{2}\\nabla\\cdot((1-\\phi_{0})\\nabla\\phi_{l}),\\ l=1,2,3", 'number': '15'}
+[yang_2023_b568-c036] ok=True | A modified Lagrange multiplier is used to satisfy the sum-to-one constraint over the four components.
+    Q: the modified version of the Lagrange multiplier is
+    EQ: {'latex': "\\tilde{\\beta}(\\boldsymbol{\\phi})=-\\frac{1}{3}\\left[\\sum_{l=1}^{3}\\left((1-\\phi_{0})F'(\\phi_{l})+\\epsilon\\phi_{l}(\\phi_{l}-1)|\\nabla\\phi_{0}|\\cos\\theta_{l}/\\sqrt{2}\\right)\\right]", 'number': ''}
+[yang_2023_b568-c037] ok=True | Mass-conservation device near the solid: the factor (1-phi0) in the flux suppresses evolution of fluids inside the solid, and setting the sum of chemical potentials to zero suppresses evolution of the sum of the fluid fields.
+    Q: used to suppress the evolutions of fluids in solid
+[yang_2023_b568-c038] ok=True | The derivation of the chemical potential drops the term epsilon^2 phi0 Laplacian phi_l at the fluid–solid interface, justified as approaching zero and not containing the contact angle.
+    Q: On the fluid-solid interface, the last term of the above equation approximates to zero
+[yang_2023_b568-c039] ok=True | The model is not derived from a free-energy functional and the authors conclude it does not correspond to an energy law.
+    Q: Therefore, we conclude that the proposed model does not correspond to an energy law.
+[yang_2023_b568-c040] ok=True | Spatial discretization is cell-centered finite difference with face-averaged (arithmetic mean) degenerate mobility in the discrete divergence; the paper does not state a discrete mass-conservation proof.
+    Q: The equations are discretized in space using the finite difference method
+[yang_2023_b568-c041] ok=True | Spatial second-order accuracy was observed for phi1 and phi2 with mesh sizes 1/32 to 1/128 (reference h=1/256) with epsilon=0.06.
+    Q: From the numerical results plotted in Table 2, we observe that the algorithm has a second-order accuracy in terms of space.
+[yang_2023_b568-c042] ok=True | On a flat substrate with imposed contact angles 90, 60, 120 deg, the numerical contact angles were within about 0.6 deg of exact (90.6, 60.4, 120.3, 59.7 deg).
+    Q: lists the exact and numerical values of the contact angles
+[yang_2023_b568-c043] ok=True | Spreading lengths agree with analytical values to less than 1% relative error (0.72% and 0.83%).
+    Q: It can be seen that the computational and analytical results are quantitatively similar.
+[yang_2023_b568-c044] ok=True | Interface profile converges as epsilon is refined (6.6e-3, 1.32e-2, 2.64e-2) at the same mesh h=4/512.
+    Q: The diffuse-interface method analytically approximates the sharp interface model as a decrease in
+[yang_2023_b568-c045] ok=True | Too small an epsilon at the given mesh leads to pinning and delayed droplet evolution; epsilon=3.8e-3 was not adoptable at the present mesh while epsilon=6.6e-3 was appropriate.
+    Q: will lead to the pinning phenomenon of interfacial dynamics
+[yang_2023_b568-c046] ok=True | Remark 4.1 gives the mesh-resolution condition: the number of grid points across the interfacial transition layer should be larger than 4 so the Laplacian is accurately computed by a finite-difference stencil.
+    Q: In practice, the number of grid points across the interfacial transition layer should be larger than 4 to ensure that the Laplacian operator can be accurately calculated using a finite difference stencil.
+[yang_2023_b568-c047] ok=False | Remark 4.1: convergence as epsilon is refined requires a sufficiently small mesh; too small epsilon requires fine enough grid to resolve the transition layer, and adaptive mesh refinement is suggested.
+    Q: However, too small value of requires fine enough spatial grid size to numerically resolve the interfacial transition layer.
+[yang_2023_b568-c048] ok=True | Contact angle on rough periodic-wave substrate deviates slightly from the desired value (89.4, 59.3, 114.5 deg shown), measured on local macroscopic flat surface; microscopic angle not modeled.
+    Q: We observe that the computed contact angle between droplet 2 and solid slightly deviates from its desired value.
+[yang_2023_b568-c049] ok=True | Near-equilibrium limitation: the model is based on equilibrium Young's equality and is not accurate for non-equilibrium moving contact lines.
+    Q: In a future study, we will extend the present model to better fit the dynamic process
+[yang_2023_b568-c050] ok=True | Sum of phases deviates from 1 on curved solids (colorbars up to about 0.015 and 0.02); the authors say it is not strictly zero because the order parameter cannot be bounded precisely and spurious phases may appear.
+    Q: it is well known that the order parameter cannot be precisely bounded by 0 and 1.
+[yang_2023_b568-c051] ok=True | Paper reports local sum-of-phases errors close to zero and plans a component-dependent Lagrange multiplier in future work.
+    Q: It can be observed that the local relative errors are close to zero.
+[yang_2023_b568-c052] ok=True | In the flow-coupled extension, phase-field transport is written in conservative advective form with the degenerate-mobility diffusion term, and the system is solved directly on Eulerian grids.
+    Q: We can observe that the entire system can be directly solved on Eulerian grids.

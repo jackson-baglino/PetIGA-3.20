@@ -1,0 +1,78 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "psi_s",
+      "dphi",
+      "phi",
+      "rho_v",
+      "T"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": false,
+      "details": [
+        "functions.gp_tilt: 30 (give it a named param with its source)",
+        "params.T_C0: 273.15 does not appear in the quote of claim S034:massman_1998_f7c2-c003",
+        "params.mk_b0: 9.55043 does not appear in the quote of claim S021:murphy_2005_322a-c001",
+        "params.mk_b1: -5723.27 does not appear in the quote of claim S021:murphy_2005_322a-c001",
+        "params.mk_b2: 3.53068 does not appear in the quote of claim S021:murphy_2005_322a-c001",
+        "params.mk_b3: -0.00728332 does not appear in the quote of claim S021:murphy_2005_322a-c001",
+        "params.D_M: 2.178e-05 does not appear in the quote of claim S034:massman_1998_f7c2-c001",
+        "params.T_M: 273.15 does not appear in the quote of claim S034:massman_1998_f7c2-c003",
+        "params.delta_max: 1e-05 does not appear in the quote of claim S017:yu_chen_thornton_2012-c140",
+        "params.a_k: 0.5539 is not in parameters.json and cites no source",
+        "params.q_2: 1.9582 is not in parameters.json and cites no source",
+        "params.q_4: -7.5986 is not in parameters.json and cites no source"
+      ]
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": false,
+      "details": [
+        "W: cannot evaluate at T=-80.0 C, alpha_c=0.0001: 'Min(Min(sqrt(eps_chi)*R_min, 6*s_cap*gamma_iv*m_w/(sqrt(2)*rho_i*k_B*(T_C0 + T_m)*U_imax)), Min(eps_q*ell_T/(2*J_k*(1 - k_a/k_i)), eps_q*ell_T/(2*G_g)))' is not a number or an expression in the params",
+        "xi_g: elements_per_length must be at least 1",
+        "largest demonstration mesh at the expected conditions: 7.92e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": false,
+      "details": [
+        "functions.C_vol: depends on a resolution length but is not named in any input derivation",
+        "functions.J_at_c: depends on a resolution length but is not named in any input derivation",
+        "functions.dpsi_w: depends on a resolution length but is not named in any input derivation",
+        "functions.gphi_mag: depends on a resolution length but is not named in any input derivation",
+        "functions.gpsi_mag: depends on a resolution length but is not named in any input derivation",
+        "functions.gpsis_mag: depends on a resolution length but is not named in any input derivation",
+        "functions.k_th: depends on a resolution length but is not named in any input derivation"
+      ]
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": false,
+      "details": "units warning: phi.F0: terms with different units in Max(0, __u1): ['1 / [time]', 'dimensionless']\nunits warning: phi.F0: cannot take units of Pi"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "11 of 11 steps; [{'step': 'S1', 'function': 'check_names', 'rerun_ok': True, 'rerun_printed': 'NAMES: undeclared [] ; reserved [] ; field_t clashes [] ; bare non-integer numbers in expressions []\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_units', 'rerun_ok': True, 'rerun_printed': 'UNITS: functions with wrong units [] ; unparsable param units [] ; psi_s: F0 ok, div F1 ok [dimensionless] ; dphi: F0 ok, div F1 ok [1/s] ; phi: F0 ok, div F1 ok [dimensionless] ; rho_v: F0 ok, div F1 ok [kg/m^3/s] ; T: F0 ok, div F1 ok [W/m^3] ; F0 terms with wrong units []\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s050', 'rerun_ok': True, 'rerun_printed': 'OMPARISON (relative difference of residuals at 2 points): normal, eps off: psi_s 0.0e+00, dphi 0.0e+00, phi 3.7e-13, rho_v 9.3e-17, T 3.1e-20 ; normal, eps on: psi_s 0.0e+00, dphi 0.0e+00, phi 1.2e-12, rho_v 1.2e-12, T 5.2e-16 ; limiter, eps off: psi_s 0.0e+00, dphi 0.0e+00, phi 6.1e-17, rho_v 5.9e-17, T 2.3e-22 ; limiter, eps on: psi_s 0.0e+00, dphi 0.0e+00, phi 4.7e-16, rho_v 5.2e-13, T 6.7e-17\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s050', 'rerun_ok': True, 'rerun_printed': 'OMPARISON (relativ"
+    }
+  ],
+  "exit": 1
+}

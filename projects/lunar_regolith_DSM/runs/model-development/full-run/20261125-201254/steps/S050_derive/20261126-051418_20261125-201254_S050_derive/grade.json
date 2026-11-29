@@ -1,0 +1,135 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 11
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['psi_s', 'phi', 'phi_t', 'rho_v', 'T', 'pore_mask', 'S_sh', 'tau_phi', 'tau_S041', 'lam_c', 's_bar', 'rho_vs', 'D_v', 'G_lim', 'sigma_v']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "11 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": "1 / s"
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": "kg / m ** 3 / s"
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": "W / m ** 3"
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": "s"
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 8",
+      "pass": true,
+      "details": "s"
+    },
+    {
+      "check": "equation 8 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 9",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 9 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 10",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 10 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 11",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 11 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "14 of 15 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: flat-wall S_m(psi_s) - xi_g profile max = 4.4e-16 ; Helmholtz residual grain 0.0e+00, pore 0.0e+00 ; R_psis(psi_s=1, P_m=1) = 0 ; m = ell_s/xi_g = 5.4566\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 's ; T=193.15,a=1: tau41=4.984e+02s tau(U=0)/tau41=1.000000 tau(U=-1)=3.937e+02s ; T=233.15,a=0.001: tau41=1.457e+03s tau(U=0)/tau41=1.000000 tau(U=-1)=1.151e+03s ; T=233.15,a=1: tau41=2.523e+00s tau(U=0)/tau41=1.000000 tau(U=-1)=1.993e+00s ; T=273.15,a=0.001: tau41=3.883e+01s tau(U=0)/tau41=1.000000 tau(U=-1)=3.068e+01s ; T=273.15,a=1: tau41=6.190e-02s tau(U=0)/tau41=1.000000 tau(U=-1)=4.890e-02s\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: R_phi(psi=1) - S039 R2 = 0 ; cos_theta left after removing the wetting term: False\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: d_t[w m] - [w(1-phi) d_t rho_v + w(rho_i - rho_v) d_t phi] = 0 ; tau_phi in R_m: False ; cos_theta in R_m: False\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: (R_e - L_sub R_m) - [-d_t(C(T-T_0)) + L_sub rho_i d_t(w phi) + div(k grad T)] = 0 ; tau_phi in R_e: False\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'S6: periodic sample: int d_x(ps"
+    }
+  ],
+  "exit": 0
+}

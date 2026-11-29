@@ -1,0 +1,8 @@
+{
+ "result_expr": "(2*(1 - 2*phi(x, y, z, t))*(1 - phi(x, y, z, t))*phi(x, y, z, t)*psi(x, y, z, t) - 30*(1 - phi(x, y, z, t))**2*(rho_v(x, y, z, t)/rho_vs(T(x, y, z, t)) - 1)*lam_c(T(x, y, z, t))*phi(x, y, z, t)**2*psi(x, y, z, t) + (delta_w + (1 - delta_w)*psi(x, y, z, t))*(G_lim(phi_t(x, y, z, t), rho_v(x, y, z, t), T(x, y, z, t)) + phi_t(x, y, z, t))*tau_phi(T(x, y, z, t)) - Derivative(W**2*psi(x, y, z, t)*Derivative(phi(x, y, z, t), x), x) - Derivative(W**2*psi(x, y, z, t)*Derivative(phi(x, y, z, t), y), y) - Derivative(W**2*psi(x, y, z, t)*Derivative(phi(x, y, z, t), z), z) - 2**(1/2)*W*cos_theta*phi(x, y, z, t)*(1 - phi(x, y, z, t))*(Derivative(psi(x, y, z, t), x)**2 + Derivative(psi(x, y, z, t), y)**2 + Derivative(psi(x, y, z, t), z)**2)**(1/2), cos_theta_rec - cos_theta + 0.2235172*cos_theta**2*W**2*chi_c/xi_g + xi_g**2*dchim_dy - K_pin)",
+ "symbols": [
+  {"name": "phi"}, {"name": "phi_t"}, {"name": "psi"}, {"name": "rho_v"}, {"name": "T"}, {"name": "rho_vs"},
+  {"name": "tau_phi"}, {"name": "lam_c"}, {"name": "G_lim"}, {"name": "W"}, {"name": "xi_g"}, {"name": "delta_w"},
+  {"name": "cos_theta"}, {"name": "cos_theta_rec"}, {"name": "chi_c"}, {"name": "dchim_dy"}, {"name": "K_pin"}
+ ]
+}

@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S089_derive",
+  "goal": "derive",
+  "statement": "Consolidation for the model file. S088's model failed the grader on two groups only; everything else passed.\n(A) Time derivatives of the storage terms. The functions dm_dt, dC_dt, de_dt and w_dt depend on resolution lengths, but no input derivation names them. Derive each one from S087's definitions of m_t, C_v_t, e_t and of the weight w. Give each as the exact time derivative in terms of the fields and their time derivatives, using these names. State where any clamp (for example in a_g) is inactive, so that the derivative is exact inside the field bounds phi in [0,1] and rho_v >= 0. Confirm that the storage terms written this way keep water mass and thermal energy, latent heat included, exactly conserved (requirement 4.3).\n(B) Provenance of derived numbers. List every non-simple number the model uses that is not in parameters.json: n_rho, R_ref, c_g, a_k, delta_w, delta_a, eps_v (0.02, per S087.Q2), q_2 to q_8, x_leak, J_k, G_g, m_ra, c_ang, ell_thin, ell_leak and any other. For each, restate in this step its exact value, meaning and admissible range (or error bound), and the step it comes from. Where the number is a closed-form result, give it as an expression in parameters.json values and run conditions, so that the model can write it as a derived quantity. Where it is a numerical choice, give its range and the reason for the value chosen.\nDo not change any bound, mesh rule or law. Use no reserved names and no bare 'e'. Keep result_expr under 6000 characters.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

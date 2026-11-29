@@ -1,0 +1,92 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "psi_s",
+      "phi",
+      "rho_v",
+      "T"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": false,
+      "details": [
+        "params.n_rho: 100 is not in parameters.json and cites no source",
+        "params.R_ref: 2.4e-05 is not in parameters.json and cites no source",
+        "params.c_g: 30 is not in parameters.json and cites no source",
+        "params.a_k: 0.5539 is not in parameters.json and cites no source",
+        "params.delta_w: 1e-06 is not in parameters.json and cites no source",
+        "params.delta_a: 1e-05 is not in parameters.json and cites no source",
+        "params.q_2: 1.9582 is not in parameters.json and cites no source",
+        "params.q_4: -7.5986 is not in parameters.json and cites no source",
+        "params.q_6: 24.7965 is not in parameters.json and cites no source",
+        "params.q_8: -34.8477 is not in parameters.json and cites no source",
+        "params.L_x: 9e-05 is not in parameters.json and cites no source",
+        "params.kappa_gmax: 400000 is not in parameters.json and cites no source"
+      ]
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": true,
+      "details": [
+        "largest demonstration mesh at the expected conditions: 7.68e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": false,
+      "details": [
+        "functions.dC_dt: depends on a resolution length but is not named in any input derivation",
+        "functions.de_dt: depends on a resolution length but is not named in any input derivation",
+        "functions.dm_dt: depends on a resolution length but is not named in any input derivation",
+        "functions.w_dt: depends on a resolution length but is not named in any input derivation"
+      ]
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip",
+      "pass": true,
+      "details": "worst relative error 1.88e-14 over 20 random states"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "13 of 13 steps; [{'step': 'S1', 'function': 'check_equations', 'rerun_ok': True, 'rerun_printed': 'EQS: model F0 - div F1 vs S078/S087 residual: psi_s/hi rel diff 0.0e+00 ; phi/hi rel diff 3.2e-16 ; rho_v/hi rel diff 0.0e+00 ; T/hi rel diff 4.4e-16 ; psi_s/lo rel diff 0.0e+00 ; phi/lo rel diff 1.6e-16 ; rho_v/lo rel diff 0.0e+00 ; T/lo rel diff 1.6e-16\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_values', 'rerun_ok': True, 'rerun_printed': 'VALUES: params matched to parameters.json 26 ; mismatches [] ; eps_v = 0.02 ; T=-80 C: rho_vs 6.153e-07, D_v 1.163e-05, d_0 1.331e-09, lam_c 26.57, C_g 1907.9, eps_rho 5.544e-07 ; T=-73.15 C: rho_vs 1.764e-06, D_v 1.239e-05, d_0 1.285e-09, lam_c 27.51, C_g 1842.5, eps_rho 5.354e-07 ; T=0 C: rho_vs 0.00485, D_v 2.178e-05, d_0 9.408e-10, lam_c 37.58, C_g 1349.1, eps_rho 3.92e-07\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_names', 'rerun_ok': True, 'rerun_printed': 'NAMES: expressions 95 ; undeclared/illegal [] ; reserved [] ; duplicates []\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_equations', 'rerun_ok': True, 'rerun_printed': 'EQS: model F0 - div F1 vs S078/S087 residual: psi_s/hi rel diff 0.0e+00 "
+    }
+  ],
+  "exit": 1
+}

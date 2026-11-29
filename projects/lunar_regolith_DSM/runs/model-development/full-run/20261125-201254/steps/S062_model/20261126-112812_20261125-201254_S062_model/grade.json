@@ -1,0 +1,98 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "psi_s",
+      "phidot",
+      "phi",
+      "rho_v",
+      "T"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": false,
+      "details": [
+        "functions.gp: 30 (give it a named param with its source)",
+        "params.T_lo: -80 is not in parameters.json and cites no source",
+        "params.dT_test: 0.01 is not in parameters.json and cites no source",
+        "params.T_zeroC: 273.15 does not appear in the quote of claim S053:massman_1998_f7c2-c011",
+        "params.b0: 9.55043 does not appear in the quote of claim S061:murphy_2005_322a-c001",
+        "params.b1: -5723.27 does not appear in the quote of claim S061:murphy_2005_322a-c001",
+        "params.b2: 3.53068 does not appear in the quote of claim S061:murphy_2005_322a-c001",
+        "params.b3: -0.00728332 does not appear in the quote of claim S061:murphy_2005_322a-c001",
+        "params.D_F: 2e-05 does not appear in the quote of claim S055:fourteau_2021_70f7-c002",
+        "params.T_F: 258 does not appear in the quote of claim S055:fourteau_2021_70f7-c003",
+        "params.a_k: 0.5539 is not in parameters.json and cites no source",
+        "params.q2: 1.9582 is not in parameters.json and cites no source"
+      ]
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": false,
+      "details": [
+        "mesh rule: a 90 um x 48 um 2D domain needs 3.06e+06 DOFs at the expected conditions (alpha_c >= 1e-3), above the test cap of 800000 (8 ranks x 100k)",
+        "largest demonstration mesh at the expected conditions: 3.06e+06 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": false,
+      "details": [
+        "functions.A_psi: depends on a resolution length but is not named in any input derivation",
+        "functions.C_vol: depends on a resolution length but is not named in any input derivation",
+        "functions.Q_s: depends on a resolution length but is not named in any input derivation",
+        "functions.dpsi: depends on a resolution length but is not named in any input derivation",
+        "functions.dw: depends on a resolution length but is not named in any input derivation",
+        "functions.eps_phi: depends on a resolution length but is not named in any input derivation",
+        "functions.eps_psi: depends on a resolution length but is not named in any input derivation",
+        "functions.gpsi2: depends on a resolution length but is not named in any input derivation"
+      ]
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip",
+      "pass": false,
+      "details": "worst relative error 1.00e+00 over 20 random states"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "16 of 16 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: p_ice(210.0)=0.702023 Pa (Murphy Table C1 0.70202) ; p_ice(240.0)=27.2724 Pa (Murphy Table C1 27.272) ; p_ice(273.15)=611.154 Pa (Murphy Table C1 611.154) ; D_v(273.15)=2.21761e-05 vs Massman 2.178e-5: +0.0182 ; D_v(193.15)=1.18432e-05; rho_vs(193.15)=6.1483e-07\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: T bounds (deg C) = [-81.0, 1.0] ; TK range = [192.15, 274.15] K ; rho_vs at bounds = 5.239e-07, 5.243e-03 kg/m3 (finite, Murphy valid T>110 K)\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: max|S_m(psi_s) - xi_g profile| = 1.2e-15 ; max|dpsi - FD| = 3.1e-09 ; clamps psi(-0.2),psi(1.3),dpsi = [0.0, 0.9999999999999989, 0.0, -1.865174681370263e-14] ; monotone True ; fractions sum 1 and in [0,1]: True\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: r_phi == phidot where rho_v >= eps_v rho_vs or phidot <= 0: True ; r_phi/phidot at rho_v = 0.1 eps_v rho_vs = 10 (1/sigma_v = 10) ; at rho_v = 0: 1e+06 (= 1/eps_fl) ; F0 - "
+    }
+  ],
+  "exit": 1
+}

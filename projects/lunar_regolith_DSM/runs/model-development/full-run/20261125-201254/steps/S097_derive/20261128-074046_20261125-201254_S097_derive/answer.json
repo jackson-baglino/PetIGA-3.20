@@ -1,0 +1,73 @@
+{
+  "status": "blocked",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [
+    {
+      "name": "u_len",
+      "latex": "u_\\ell",
+      "meaning": "unit-length parameter, value 1 m, used to give a bare number the units of length",
+      "units": "m",
+      "typical": 1
+    },
+    {
+      "name": "T_off",
+      "latex": "T_{off}",
+      "meaning": "Celsius-to-kelvin offset, 273.15 K (S096.Q2)",
+      "units": "K",
+      "typical": 273.15
+    },
+    {
+      "name": "temp0",
+      "latex": "\\vartheta_0",
+      "meaning": "run temperature in degrees Celsius, as a temperature difference from 0 degC",
+      "units": "K",
+      "typical": -73.15
+    },
+    {
+      "name": "R_gmin",
+      "latex": "R_{g,min}",
+      "meaning": "smallest grain radius, 2.5 um (S049 A5, S091)",
+      "units": "m",
+      "typical": 2.5e-06
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Unit-correct forms of the six failed entries",
+      "why": "This step only shows the fix pattern; it is not the full result, because S096's tuple is not in my inputs. Each bare number assigned to a length becomes a multiple of $u_\\ell=1$ m, or a derived expression such as $1/R_{g,min}$ or $\\xi_g/2$. The values do not change, and $T_0$ is formed from the Celsius reading plus $T_{off}$.",
+      "from": [
+        "given"
+      ],
+      "operation": "multiply each bare number by $u_\\ell$, or substitute the defining expression",
+      "latex": "\\kappa_{g,max}-\\frac{1}{R_{g,min}}=0,\\ \\ell_{st}-1.59784\\times10^{-6}u_\\ell=0,\\ \\ell_{sl}-2.50819\\times10^{-6}u_\\ell=0,\\ b_{min}-\\frac{u_\\ell}{200000}=0,\\ \\delta_g-\\frac{\\xi_g}{2}=0,\\ \\xi_g-\\frac{3u_\\ell}{20000000}=0,\\ T_0-(\\vartheta_0+T_{off})=0",
+      "check": {
+        "function": "check_fixes",
+        "printed": "eq12 kappa_gmax - 1/R_gmin | units 1 / meter | value 5.8e-11 ; eq12 alt 400000/u_len | 1/meter | 0.0 ; eq17 | meter | 0.0 ; eq21 | meter | 0.0 ; eq22 | meter | 0.0 ; eq23 delta_g - xi_g/2 | meter | 0.0 ; eq24 | meter | 0.0 ; T_0 - (temp0 + T_off) | kelvin | T_0 = 200.0"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief (task.json)."
+  ],
+  "neglected": [],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "My glasses! I can't see without my glasses! The work order says to keep S096 exactly as it was and fix only the units. But S096's answer is not in inputs/: I have only goal.md, parameters.json, and the S078, S085, S087 and S091 answers, and no *choice.json. Without S096 I cannot reproduce its tuple or its equation numbering (eq 12, 17, 21-24), its per-field output and back maps, its test ranges, grain values or round-trip checks, or its names (g_tl, temp0, the contract temperature). None of these names appears in the inputs I have. Rebuilding them from S078/S087 would be a guess, not the S096 content. Please pass S096_answer.json (and the choice.json) and rerun this step.",
+      "options": [
+        "Pass S096_answer.json and the choice.json, then rerun S097",
+        "Rebuild the contract from S078/S087/S091 as a new step (not identical to S096)"
+      ]
+    },
+    {
+      "to": "foreman",
+      "text": "Once S096 is available, I plan these unit fixes, with every value unchanged (checked with pint in check_fixes): declare u_len = 1 m and T_off = 273.15 K. Eq 12 becomes kappa_gmax - 1/R_gmin, with R_gmin - 5*u_len/2000000, or kappa_gmax - 400000/u_len. Eq 17 becomes ell_st - 1.59784e-6*u_len. Eq 21 becomes ell_sl - 2.50819e-6*u_len. Eq 22 becomes b_min - u_len/200000. Eq 23 becomes delta_g - xi_g/2. Eq 24 becomes xi_g - 3*u_len/20000000. T_0 becomes T_0 - (temp0 + T_off), with temp0 in degC treated as a temperature difference (K). Do you agree with using derived expressions (1/R_gmin, xi_g/2) where a definition exists, and u_len otherwise?",
+      "options": [
+        "Yes: derived expressions where they exist, u_len otherwise",
+        "Use u_len everywhere, keeping the numbers literally"
+      ]
+    }
+  ]
+}

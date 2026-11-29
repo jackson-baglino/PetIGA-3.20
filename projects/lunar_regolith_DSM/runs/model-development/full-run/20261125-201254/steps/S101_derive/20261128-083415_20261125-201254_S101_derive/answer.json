@@ -1,0 +1,243 @@
+{
+  "status": "done",
+  "result_expr": "(f_i(x, y, z, t) - (delta_w + (1 - delta_w)*(2*Min(Max(psi_s(x, y, z, t), 0), 1/2))**m_sh*(1 - (2 - 2*Max(Min(psi_s(x, y, z, t), 1), 1/2))**m_sh/2))*phi(x, y, z, t), f_g(x, y, z, t) - (delta_w + (1 - delta_w)*(2*Min(Max(psi_s(x, y, z, t), 0), 1/2))**m_sh*(1 - (2 - 2*Max(Min(psi_s(x, y, z, t), 1), 1/2))**m_sh/2))*(1 - phi(x, y, z, t)), T_c(x, y, z, t) - (T(x, y, z, t) - T_off), rho_c(x, y, z, t) - rho_v(x, y, z, t), psi_s(x, y, z, t) - ((2*Min(Max((f_i(x, y, z, t) + f_g(x, y, z, t) - delta_w)/(1 - delta_w), 0), 1/2))**(1/m_sh)/2 + 1/2 - (2 - 2*Max(Min((f_i(x, y, z, t) + f_g(x, y, z, t) - delta_w)/(1 - delta_w), 1), 1/2))**(1/m_sh)/2), phi(x, y, z, t) - f_i(x, y, z, t)/Max(f_i(x, y, z, t) + f_g(x, y, z, t), delta_w), T(x, y, z, t) - (T_c(x, y, z, t) + T_off), rho_v(x, y, z, t) - rho_c(x, y, z, t), psi_sg, phi_g)",
+  "result_latex": "\\begin{aligned}&f_i=\\big[\\delta_w+(1-\\delta_w)S_m(\\psi_s)\\big]\\phi,\\quad f_g=\\big[\\delta_w+(1-\\delta_w)S_m(\\psi_s)\\big](1-\\phi),\\quad T_c=T-T_{off},\\quad \\rho_c=\\rho_v,\\\\&S_m(\\psi_s)=\\big(2\\min(\\max(\\psi_s,0),\\tfrac12)\\big)^{m}\\Big(1-\\tfrac12\\big(2-2\\max(\\min(\\psi_s,1),\\tfrac12)\\big)^{m}\\Big),\\\\&\\psi_s=\\tfrac12\\big(2\\min(\\max(p_w,0),\\tfrac12)\\big)^{1/m}+\\tfrac12-\\tfrac12\\big(2-2\\max(\\min(p_w,1),\\tfrac12)\\big)^{1/m},\\ p_w=\\frac{f_i+f_g-\\delta_w}{1-\\delta_w},\\\\&\\phi=\\frac{f_i}{\\max(f_i+f_g,\\delta_w)},\\quad T=T_c+T_{off},\\quad \\rho_v=\\rho_c,\\quad \\psi_{s,g}=0,\\ \\phi_g=0\\end{aligned}",
+  "symbols": [
+    {
+      "name": "f_i",
+      "latex": "f_i",
+      "meaning": "function f_i(x,y,z,t): contract ice volume fraction",
+      "units": "1",
+      "typical": 0.4
+    },
+    {
+      "name": "f_g",
+      "latex": "f_g",
+      "meaning": "function f_g(x,y,z,t): contract gas volume fraction (grain fraction is 1 - f_i - f_g)",
+      "units": "1",
+      "typical": 0.4
+    },
+    {
+      "name": "T_c",
+      "latex": "T_c",
+      "meaning": "function T_c(x,y,z,t): contract temperature in degrees Celsius (a temperature difference from T_off, so its dimension is that of K)",
+      "units": "K",
+      "typical": -20
+    },
+    {
+      "name": "rho_c",
+      "latex": "\\rho_c",
+      "meaning": "function rho_c(x,y,z,t): contract vapor density per unit gas volume",
+      "units": "kg m^-3",
+      "typical": 0.00088
+    },
+    {
+      "name": "T_off",
+      "latex": "T_{off}",
+      "meaning": "Celsius-to-Kelvin offset, 273.15 K (S087: T_hi = 273.15 K, the 0 degC upper bound of the brief)",
+      "units": "K",
+      "typical": 273.15
+    },
+    {
+      "name": "delta_w",
+      "latex": "\\delta_w",
+      "meaning": "storage-weight floor, 1e-6 (S087)",
+      "units": "1",
+      "typical": 1e-06
+    },
+    {
+      "name": "m_sh",
+      "latex": "m",
+      "meaning": "sharpening exponent ell_s/xi_g = 4.0825 (S087)",
+      "units": "1",
+      "typical": 4.0825
+    },
+    {
+      "name": "psi_sg",
+      "latex": "\\psi_{s,g}",
+      "meaning": "grain_value of psi_s: 0 inside a grain (value returned by the back map at zero pore fraction)",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "phi_g",
+      "latex": "\\phi_g",
+      "meaning": "grain_value of phi: 0 inside a grain (S078 S13; value returned by the back map at zero pore fraction)",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "S_m",
+      "latex": "S_m(\\psi_s)",
+      "meaning": "sharpened wall indicator of S087 (product form), written out inline in the result",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "p_w",
+      "latex": "p_w",
+      "meaning": "recovered sharpened indicator (f_i+f_g-delta_w)/(1-delta_w), written out inline in the result",
+      "units": "1",
+      "typical": 0.9
+    },
+    {
+      "name": "w",
+      "latex": "w",
+      "meaning": "pore weight delta_w + (1-delta_w) S_m(psi_s) (S087), written out inline",
+      "units": "1",
+      "typical": 0.9
+    },
+    {
+      "name": "temp0",
+      "latex": "\\mathrm{temp0}",
+      "meaning": "run temperature in deg C passed by the harness (-20.0); used only for the check ranges",
+      "units": "K",
+      "typical": -20
+    },
+    {
+      "name": "dT_s",
+      "latex": "\\Delta T_s",
+      "meaning": "temperature-difference scale of the guard-range test; taken as 1 K (order 1 K of the brief) in the checks",
+      "units": "K",
+      "typical": 1
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}(T)",
+      "meaning": "saturation vapor density m_w P_vs(T)/(k_B T), parameters.json law; used only for the check range of rho_v",
+      "units": "kg m^-3",
+      "typical": 0.00088
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Sharpened indicator and its inverse",
+      "why": "The fractions depend on $\\psi_s$ only through the S087 indicator $S_m$. On $[0,\\tfrac12]$ it is $(2\\psi_s)^m/2$, and on $[\\tfrac12,1]$ it is $1-(2-2\\psi_s)^m/2$. Each branch is strictly increasing and both meet at $\\tfrac12$, so $S_m$ can be inverted branch by branch. The inner $\\min/\\max$ with $\\tfrac12$ select the branch; they are part of the law, not guards.",
+      "from": [
+        "given"
+      ],
+      "operation": "split the product form into branches and invert each",
+      "latex": "S_m^{-1}(p)=\\tfrac12\\big(2\\min(p,\\tfrac12)\\big)^{1/m}+\\tfrac12-\\tfrac12\\big(2-2\\max(p,\\tfrac12)\\big)^{1/m},\\quad p\\in[0,1]",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1: S(Sinv(p))-p lo/hi: 0 0 ; Sinv(S(p))-p lo/hi: 0 0 ; product form minus branch at p=0.1,0.3,0.6,0.9: [0.0, 0.0, 0.0, 0.0] ; S(1/2) both branches: 1/2 1/2"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Forward fractions use psi_s, not pore_mask",
+      "why": "I write the ice and gas fractions from the fields alone, with $w=\\delta_w+(1-\\delta_w)S_m(\\psi_s)$. If $w$ were built from the fixed pore_mask, $\\psi_s$ would not appear, and the back map would return a constant. That is one of the S099/S100 suspects. Here the sum $f_i+f_g=w$ carries $\\psi_s$, and the ratio $f_i/(f_i+f_g)$ carries $\\phi$.",
+      "from": [
+        "S1"
+      ],
+      "operation": "evaluate the S087 fractions with $w$ written out",
+      "latex": "f_i=w\\phi,\\ f_g=w(1-\\phi),\\ f_i+f_g=w,\\ p_w=\\frac{f_i+f_g-\\delta_w}{1-\\delta_w}=S_m(\\psi_s),\\ \\frac{f_i}{f_i+f_g}=\\phi",
+      "check": {
+        "function": "check_s2",
+        "printed": "S2: f_i+f_g-w = 0 ; p_w - S = 0 ; f_i/(f_i+f_g) - phi = 0"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Back maps for psi_s and phi with guards",
+      "why": "Substituting $p_w$ into S1 gives $\\psi_s$. There are two guards, $\\max(p_w,0)$ and $\\min(p_w,1)$. They keep the fractional powers real when the pore fraction drops below $\\delta_w$ (for example 0). For $\\phi$, the denominator gets the floor $\\max(f_i+f_g,\\delta_w)$. That floor never acts on a forward image, because $w\\ge\\delta_w$, but it keeps $0/0$ out at a zero pore fraction.",
+      "from": [
+        "S1",
+        "S2"
+      ],
+      "operation": "substitute $p_w$ of S2 into S1; add range guards",
+      "latex": "\\psi_s=\\tfrac12\\big(2\\min(\\max(p_w,0),\\tfrac12)\\big)^{1/m}+\\tfrac12-\\tfrac12\\big(2-2\\max(\\min(p_w,1),\\tfrac12)\\big)^{1/m},\\quad \\phi=\\frac{f_i}{\\max(f_i+f_g,\\delta_w)}",
+      "check": {
+        "function": "check_s4",
+        "printed": "S4: guards active in range: none (psi_s in [3/5,9/10], phi in [1/5,4/5])"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Temperature offset and vapor density",
+      "why": "The field $T$ is in K and the contract temperature is in deg C, so $T_c=T-T_{off}$ and $T=T_c+T_{off}$, with $T_{off}=273.15$ K. The run's center is $T=\\mathrm{temp0}+T_{off}$, which gives $T_c=-20$ for $\\mathrm{temp0}=-20$. The vapor density is per unit gas volume both in the field and in the contract, so its map is the identity.",
+      "from": [
+        "given"
+      ],
+      "operation": "shift by the declared offset; identity",
+      "latex": "T_c=T-T_{off},\\quad T=T_c+T_{off},\\quad \\rho_c=\\rho_v,\\quad \\rho_v=\\rho_c",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: back(forward(T)) - T = 0 ; T_c at T = temp0 + T_off (temp0=-20): -20.0"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Units of each map",
+      "why": "Every term of each entry must carry the same units. The fractions and $p_w$ are dimensionless, so the exponent $1/m$ is too. $T_c$, $T$ and $T_{off}$ are temperatures, and $\\rho_c$ and $\\rho_v$ are mass densities.",
+      "from": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "operation": "dimensional check with pint",
+      "latex": "[f_i]=[f_g]=[p_w]=1,\\quad [T_c]=[T]=[T_{off}]=\\mathrm{K},\\quad [\\rho_c]=[\\rho_v]=\\mathrm{kg\\,m^{-3}}",
+      "check": {
+        "function": "check_units",
+        "printed": "UNITS: f_i dimensionless ; T_c [temperature] ; T back [temperature] ; rho_c [mass] / [length] ** 3 ; psi back exponent 1/m_sh dimensionless"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Round trip on 20 random states each way",
+      "why": "I evaluate the maps as parsed from the result. The states are drawn from $\\psi_s\\in[\\tfrac35,\\tfrac9{10}]$, $\\phi\\in[\\tfrac15,\\tfrac45]$, $T=\\mathrm{temp0}+T_{off}\\pm\\Delta T_s/20$ and $\\rho_v=\\rho_{vs}(1\\pm10^{-3})$, and from the matching contract states. The worst relative error is $4.4\\times10^{-14}$, for $\\psi_s$ near $9/10$, where $1-S_m\\approx3.5\\times10^{-4}$ costs a few digits. That is far below $10^{-10}$.",
+      "from": [
+        "S3",
+        "S4"
+      ],
+      "operation": "numerical composition back(forward(.)) and forward(back(.))",
+      "latex": "\\max_k\\frac{|u_k^{back(fwd)}-u_k|}{|u_k|}\\le4.4\\times10^{-14},\\quad \\max_k\\frac{|c_k^{fwd(back)}-c_k|}{|c_k|}\\le3.0\\times10^{-15}",
+      "check": {
+        "function": "check_s4",
+        "printed": "S4: field->contract->field worst rel err: psi_s 4.43e-14, phi 1.60e-16, T 0, rho_v 0 ; contract->field->contract: f_i 3.02e-15, f_g 2.80e-15, T_c 7.10e-16, rho_c 0 ; all < 1e-10: True ; guards active in range: none ; T0 = 253.15 rho_vs(T0) = 8.8436e-04 ; m_sh = 4.08248"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Grain values and finiteness at the grain edge",
+      "why": "I set the pore fraction $f_i+f_g$ to $0$, $10^{-12}$, $10^{-6}$ and $10^{-3}$ with ice shares $0$, $0.5$ and $1$. Both maps stay finite in every case. At a zero pore fraction, the back map returns $\\psi_s=0$ and $\\phi=0$, which are the declared grain values $\\psi_{s,g}$ and $\\phi_g$.",
+      "from": [
+        "S3"
+      ],
+      "operation": "evaluate the maps at the edge values",
+      "latex": "\\psi_s\\big|_{f_i+f_g=0}=0=\\psi_{s,g},\\quad \\phi\\big|_{f_i+f_g=0}=0=\\phi_g",
+      "check": {
+        "function": "check_s5",
+        "printed": "S5: all finite: True ; back map at zero pore fraction gives psi_s, phi = 0.0 0.0 (grain values 0, 0)"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief (task.json).",
+    "A2: The S087 definitions are unchanged: $w=\\delta_w+(1-\\delta_w)S_m(\\psi_s)$ with the product-form $S_m$, $\\delta_w=10^{-6}$, $m=\\ell_s/\\xi_g$; $f_i=w\\phi$, $f_g=w(1-\\phi)$.",
+    "A3: The contract temperature is in deg C ($T_c=T-T_{off}$, $T_{off}=273.15$ K, S098.Q2); the field $T$ is in K.",
+    "A4: The 'pore_mask' values of the grain-edge test are read as the pore fraction $f_i+f_g$ given to the back map; the forward map was also tested with $\\psi_s$ equal to these values.",
+    "A5: $\\Delta T_s=1$ K in the round-trip check (the brief's temperature differences are of order 1 K)."
+  ],
+  "neglected": [
+    {
+      "effect": "Round-off in recovering $\\psi_s$ near $\\psi_s=9/10$ through $1-S_m$",
+      "why": "The measured relative error is $4.4\\times10^{-14}$, below the $10^{-10}$ target. The term is kept, since the maps are exact."
+    },
+    {
+      "effect": "Floor $\\max(f_i+f_g,\\delta_w)$ in the $\\phi$ back map",
+      "why": "It never acts on a forward image, because $w\\ge\\delta_w$. It acts only on out-of-image inputs with pore fraction below $10^{-6}$. Relative change in range: 0."
+    }
+  ],
+  "questions": [
+    {
+      "text": "I read the grain-edge test's 'pore_mask' values (0, 1e-12, 1e-6, 1e-3) as the pore fraction $f_i+f_g$ given to the back map, because the maps here do not use pore_mask at all. If the harness feeds pore_mask into the maps in some other way, please say how.",
+      "to": "foreman"
+    },
+    {
+      "text": "The value of $\\Delta T_s$ was not given; the round-trip check uses 1 K. The maps do not depend on it.",
+      "to": "foreman"
+    }
+  ]
+}

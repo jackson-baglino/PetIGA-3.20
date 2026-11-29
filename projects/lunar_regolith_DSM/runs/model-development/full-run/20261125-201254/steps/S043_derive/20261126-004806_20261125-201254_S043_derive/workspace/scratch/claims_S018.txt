@@ -1,0 +1,96 @@
+[zhang_2016_4685-c001] ok=True | The model is a ternary diffuse-interface (Cahn–Hilliard) model in which sharp interfaces between three fluids are diffuse interfaces of thickness scale epsilon, with volume fractions C=(C1,C2) advected by the flow and C3=1-C1-C2.
+    Q: and the mathematically sharp interfaces between the three fluids are modeled by diffuse interfaces
+    EQ: {'latex': '\\frac{\\partial \\mathbf{C}}{\\partial t}+\\nabla\\cdot(\\mathbf{u}\\mathbf{C})=\\frac{1}{Pe}\\nabla^{2}\\Psi', 'number': '1'}
+[zhang_2016_4685-c002] ok=True | The chemical potential components psi_i use a free-energy form with a -C1C2C3 coupling term and a Cn^2 gradient term; the third fluid fraction follows from C3=1-C1-C2.
+    Q: At the places where the fluid 3 is absent, we naturally have
+    EQ: {'latex': '\\psi_i = C_i^{3} - 1.5C_i^{2} + 0.5C_i - C_1C_2C_3 - Cn^{2}\\nabla^{2}C_i', 'number': '2'}
+[zhang_2016_4685-c003] ok=True | The diffuse-interface model approaches the sharp-interface limit as Cn vanishes for Pe~Cn^-1 in the absence of moving contact lines (cited from Magaletti et al.); the present study chooses Pe=1/Cn.
+    Q: the diffuse interface model approaches the sharp interface limit with the vanishing of
+[zhang_2016_4685-c004] ok=True | On a smooth, chemically homogeneous substrate the static contact angle theta_ij of the i–j interface is set by Young's equation in terms of the three surface tensions.
+    Q: of which the value is determined by Young's equation in terms of surface tensions at the three material boundaries separating the phases
+    EQ: {'latex': '\\cos\\theta_{ij}=(\\sigma_{js}-\\sigma_{is})/\\sigma_{ij}', 'number': '14'}
+[zhang_2016_4685-c005] ok=True | The three contact angles are not independent of the interfacial angles; a horizontal force balance combining Eqs. (7) and (14) gives a relation among them, so three surface tensions and any two contact angles must be prescribed to close the system.
+    Q: based on the horizontal force balance and applying the Eqs.
+    EQ: {'latex': '\\sin\\varphi_2\\cos\\theta_{13}-\\sin\\varphi_3\\cos\\theta_{12}-\\sin\\varphi_1\\cos\\theta_{23}=0', 'number': '15'}
+[zhang_2016_4685-c006] ok=True | The wetting conditions act as boundary conditions for the volume fractions at the solid substrate (solid is a boundary, not an embedded field, in this formulation).
+    Q: the wetting conditions serve as boundary conditions for the volume fractions at the solid substrate.
+[zhang_2016_4685-c007] ok=True | Because C1 and C2 are evolved separately, C1+C2=1 where fluid 3 is absent must be automatically satisfied at the contact line after the wetting conditions are applied; otherwise the wetting conditions are considered incompatible.
+    Q: This constraint should be automatically satisfied at the contact line among the fluids 1, 2 and the substrate
+[zhang_2016_4685-c008] ok=True | Weighted contact angles theta_1 and theta_2, with weights from the volume fractions, replace the jump in contact angle at the contact point by a smooth transition and are used in the wetting conditions for C1 and C2 respectively.
+    Q: we propose here to use weighted contact angles in the implementation of wetting conditions
+    EQ: {'latex': '\\theta_1=\\frac{C_3}{C_3+C_2}\\theta_{13}+\\frac{C_2}{C_3+C_2}\\theta_{12},\\qquad \\theta_2=\\frac{C_3}{C_3+C_1}\\theta_{23}+\\frac{C_1}{C_3+C_1}\\theta_{21}', 'number': '16, 17'}
+[zhang_2016_4685-c009] ok=True | The transition of the weighted contact angles occurs locally and smoothly in the contact-point region where three contact lines meet.
+    Q: We can see that the transition of the contact angles takes place locally and smoothly in the contact-point region
+[zhang_2016_4685-c010] ok=True | At the contact line with fluid 3 absent, the weighted angles reduce to theta_1=theta_12 and theta_1=theta_21 (as printed); since theta_12=pi-theta_21 and C1+C2=1, the geometric wetting condition guarantees C1+C2=1 at the ghost grids, ensuring compatibility.
+    Q: i.e. the compatibility between wetting conditions for ternary fluids is ensured.
+[zhang_2016_4685-c011] ok=True | A geometric wetting condition is imposed on each volume fraction C_i (i=1,2) so the interface meets the substrate at the prescribed contact angle; it relates the wall-normal gradient to the tangential gradient magnitude via tan(pi/2 - theta_i).
+    Q: This wetting condition can make sure that the interface intersects the substrate at an angle
+    EQ: {'latex': '\\mathbf{n}\\cdot\\nabla C_i=\\tan\\left(\\frac{\\pi}{2}-\\theta_i\\right)\\left|\\nabla C_i-(\\mathbf{n}\\cdot\\nabla C_i)\\mathbf{n}\\right|', 'number': '18'}
+[zhang_2016_4685-c012] ok=True | The solid wall is represented as a boundary: a layer of ghost cells beneath the substrate holds volume-fraction values set so the contact angle is enforced; enforcement reduces to determining C at ghost-cell centers.
+    Q: The wetting conditions at the solid substrate are enforced by using a layer of ghost cells beneath the solid substrate
+[zhang_2016_4685-c013] ok=True | The wetting condition is applied only at near-wall cells where C1 lies in (0.001, 0.999), i.e. in the contact-line region; then the ghost-cell value of C1 is updated, and C2 follows the same procedure.
+    Q: this cell is assumed to be located in the contact-line region of the fluid 1
+[zhang_2016_4685-c014] ok=True | Discretizing Eq. (18) with central differences gives the ghost-cell value of C_i in 2D from the cell two above and the tangential neighbours of the first cell; the 3D version uses the magnitude of the tangential gradient.
+    Q: We use a central finite difference scheme to discretize the derivatives on both sides of Eq.
+    EQ: {'latex': '(C_i)_{j,0}=(C_i)_{j,2}+\\tan\\left(\\frac{\\pi}{2}-\\theta_i\\right)\\left|(C_i)_{j+1,1}-(C_i)_{j-1,1}\\right|', 'number': '19'}
+[zhang_2016_4685-c015] ok=True | In 3D the ghost-cell update is the analogous formula using the square root of summed squared tangential differences.
+    Q: similar to the two-dimensional cases, and it yields
+    EQ: {'latex': '(C_i)_{j,k,0}=(C_i)_{j,k,2}+\\tan\\left(\\frac{\\pi}{2}-\\theta_i\\right)\\sqrt{\\left((C_i)_{j+1,k,1}-(C_i)_{j-1,k,1}\\right)^{2}+\\left((C_i)_{j,k+1,1}-(C_i)_{j,k-1,1}\\right)^{2}}', 'number': '20'}
+[zhang_2016_4685-c016] ok=True | The wetting condition for ternary fluids is validated for a 2D compound drop on a flat wall against an analytical equilibrium shape; wetted lengths L1 and L2 have relative errors 0.37% and 0.18%.
+    Q: We see that the relative errors are less than 1%, suggesting a good agreement has been achieved.
+[zhang_2016_4685-c017] ok=True | Contact-line dynamics of the ternary model is not verified; the authors rely on the model being a direct extension of the validated two-phase geometric wetting condition.
+    Q: We do not attempt here to verify the contact line dynamics, because of the strong coupling of contact line motion and lack of theoretical analysis.
+[zhang_2016_4685-c018] ok=True | In an axisymmetric capillary-tube convergence test, equilibrium wetted-length error decreases roughly at order 1.5 with h (with Cn=h) in the text, while the Conclusion states order 2.
+    Q: It appears that the numerical results roughly approach the analytical solutions at a convergence order of 1.5.
+[zhang_2016_4685-c019] ok=True | The wall in all tests is a flat or planar solid boundary, with wetting condition for volume fractions and no-slip for velocity applied at the wall; walls are not embedded fields in the described cases.
+    Q: wetting condition and no-slip boundary condition are applied at the solid wall
+[zhang_2016_4685-c020] ok=True | Conclusion: the contact point among the three fluids and the substrate is represented by a local contact region of finite size consistent with the diffuse interface concept.
+    Q: the contact point among the three-component fluids and the substrate is represented by a local contact region of finite size
+[zhang_2016_4685-c021] ok=True | The diffuse-interface model uses Cahn–Hilliard evolution of the volume fractions with a finite interface thickness epsilon, and the Cahn number Cn = epsilon/L is the ratio of interface thickness to the macroscopic length scale; the paper sets Pe = 1/Cn.
+    Q: the Cahn number Cn = ϵ/L represents the ratio of the scale of the thickness of diffuse interface to the macroscopic length scale
+[zhang_2016_4685-c022] ok=False | Chemical potential of the ternary Cahn–Hilliard model.
+    Q: The components of dimensionless chemical potential Ψ = (ψ1, ψ2) are defined as follows
+    EQ: {'latex': '\\psi_i = C_i^3 - 1.5 C_i^2 + 0.5 C_i - C_1 C_2 C_3 - Cn^2 \\nabla^2 C_i', 'number': '2'}
+[zhang_2016_4685-c023] ok=True | Static contact angle between fluids i and j and the substrate is given by Young's equation in terms of surface tensions.
+    Q: the contact angle θij, by which the interface between the fluids i and j intersects the substrate, yields
+    EQ: {'latex': '\\cos\\theta_{ij} = (\\sigma_{js} - \\sigma_{is})/\\sigma_{ij}', 'number': '14'}
+[zhang_2016_4685-c024] ok=True | The three contact angles are linked to the interfacial angles by a horizontal force balance, so three surface tensions plus any two contact angles must be prescribed.
+    Q: Therefore, in the computation we need to prescribe the three surface tension coefficients
+    EQ: {'latex': '\\sin\\varphi_2 \\cos\\theta_{13} - \\sin\\varphi_3 \\cos\\theta_{12} - \\sin\\varphi_1 \\cos\\theta_{23} = 0', 'number': '15'}
+[zhang_2016_4685-c025] ok=True | A weighted contact angle model uses the volume fractions as weights, so the jump in contact angle at the contact point becomes a smooth transition across a finite 'diffuse contact-point' region.
+    Q: we propose here to use weighted contact angles in the implementation of wetting conditions, and use the volume fractions
+    EQ: {'latex': '\\theta_1 = \\frac{C_3}{C_3+C_2}\\theta_{13} + \\frac{C_2}{C_3+C_2}\\theta_{12}; \\quad \\theta_2 = \\frac{C_3}{C_3+C_1}\\theta_{23} + \\frac{C_1}{C_3+C_1}\\theta_{21}', 'number': '16, 17'}
+[zhang_2016_4685-c026] ok=True | The contact-point region has a radius similar to the diffuse-interface thickness, and the contact angle transition occurs locally within it (shown for 135/120/60 degrees in a 3D simulation).
+    Q: We note that the contact-point region has a radius similar to the thickness of the diffuse interface.
+[zhang_2016_4685-c027] ok=True | The geometric wetting condition sets the volume fraction in ghost cells below the substrate so the interface intersects the substrate at the prescribed contact angle; it guarantees C1 + C2 = 1 at the ghost cells where fluid 3 is absent.
+    Q: This wetting condition can make sure that the interface intersects the substrate at an angle θ equal to the
+    EQ: {'latex': '\\mathbf{n}\\cdot\\nabla C_i = \\tan\\left(\\frac{\\pi}{2} - \\theta_i\\right)\\left|\\nabla C_i - (\\mathbf{n}\\cdot\\nabla C_i)\\mathbf{n}\\right|', 'number': '18'}
+[zhang_2016_4685-c028] ok=True | The wetting condition is applied only in cells next to the substrate whose volume fraction C1 lies in (0.001, 0.999), and the ghost-cell value is found from a central-difference discretization of Eq. (18).
+    Q: is within the range of (0.001, 0.999), this cell is assumed
+    EQ: {'latex': '(C_i)_{j,0} = (C_i)_{j,2} + \\tan\\left(\\frac{\\pi}{2} - \\theta_i\\right)\\left|(C_i)_{j+1,1} - (C_i)_{j-1,1}\\right|', 'number': '19'}
+[zhang_2016_4685-c029] ok=True | Discretization: Adams–Bashforth for convection and Crank–Nicolson for diffusion, fifth-order WENO for C at cell faces, central differences elsewhere, on a staggered grid with uniform mesh h.
+    Q: The Adams–Bashforth scheme and Crank–Nicolson scheme are employed for the discretization of convection and diffusion terms
+[zhang_2016_4685-c030] ok=True | Validation setup: 2D compound drop (semicircle of fluids 1 and 2 in fluid 3) with theta13 = 90, theta12 = 120, theta23 = 60 degrees, equal interfacial angles of 120 degrees, Oh = 0.1 (Re = 10, We = 1), 800 x 400 mesh with h = 0.005 and Cn = 0.005.
+    Q: The computation was preformed in a domain of 4 × 2 on a uniform mesh of 800 × 400, i.e. with a mesh size
+[zhang_2016_4685-c031] ok=True | In the 2D validation, equilibrium wetted lengths agree with the analytical solution with relative errors of 0.37% (L1) and 0.18% (L2), i.e. below 1%.
+    Q: We see that the relative errors are less than 1%, suggesting a good agreement has been achieved.
+[zhang_2016_4685-c032] ok=True | The paper states it does not verify contact-line dynamics and rests that on prior validation of the two-phase geometric wetting condition.
+    Q: We do not attempt here to verify the contact line dynamics, because of the strong coupling of contact line motion
+[zhang_2016_4685-c033] ok=True | Convergence test: axisymmetric compound droplet in a capillary tube with theta13 = 120, theta12 = 135 and theta23 = 60 degrees, We = 1, Re = 10 (Oh = 0.1), compared with an analytical equilibrium shape.
+    Q: The droplet shape at equilibrium for this case can be obtained analytically based on the force balance and geometrical considerations
+[zhang_2016_4685-c034] ok=True | In the convergence study Cn is set equal to h, so interface width and mesh size are refined together and their separate effects are not isolated; the relative errors in L1 and L2 are plotted against h.
+    Q: Fig. 10 shows the quantitative comparison on a variety of h and
+[zhang_2016_4685-c035] ok=True | At h = 0.01 the numerical and analytical equilibrium shapes are scarcely distinguishable.
+    Q: shows the comparison of the analytical solution and the numerical result with
+[zhang_2016_4685-c036] ok=True | The relative errors in wetted length fall as h (and Cn = h) decreases, with a roughly 1.5-order convergence rate stated in Sec. 4.2; Fig. 10 plots errors of order 1e-3 to 1e-2 for h between about 0.005 and 0.04 (read from the figure axes).
+    Q: It appears that the numerical results roughly approach the analytical solutions at a convergence order of 1.5.
+[zhang_2016_4685-c037] ok=True | The Conclusion states a convergence rate of 2 for the wetted area versus mesh size, which differs from the order of about 1.5 stated in Sec. 4.2.
+    Q: a convergence rate of 2 has been achieved in terms of the wetted area as a function of the mesh size
+[zhang_2016_4685-c038] ok=True | The Conclusion says the 2D validation showed good agreement with theoretical drop shape at equilibrium and that contact line dynamics have not been validated for lack of theory, experiments or benchmarks.
+    Q: Contact line dynamics has not been validated using the present model, primarily
+[zhang_2016_4685-c039] ok=True | Contact-angle sets used in the validation tests: 2D drop (90/120/60 degrees) and tube convergence (120/135/60 degrees); applications also use 120/135/60 (3D shear) and 120/90/120 degrees (cylinder impact), the latter not compared with theory.
+    Q: The wettability of the substrate is prescribed in terms of contact angles
+[zhang_2016_4685-c040] ok=True | Analytical equilibrium shapes (2D circular-arc solution) are obtained by solving Eqs. (A.2)-(A.13) numerically with Newton iteration; the 2D case gives h = 0.5731.
+    Q: These equations can be solved numerically using Newton iteration methods.
+[zhang_2016_4685-c041] ok=True | Analytical axisymmetric tube solution gives liquid column lengths L_AC = 1.6438 and L_CE = 2.3561 for contact angles 120/135/60 degrees.
+    Q: it is easy to obtain LAC = 1.6438 and

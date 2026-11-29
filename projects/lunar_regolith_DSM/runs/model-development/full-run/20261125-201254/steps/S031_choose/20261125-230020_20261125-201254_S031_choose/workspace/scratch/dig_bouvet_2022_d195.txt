@@ -1,0 +1,64 @@
+### bouvet_2022_d195
+Q Q1: How does the model recover the Gibbs-Thomson condition and the surface attachment (Hertz-Knudsen) kinetics at the ice-vapor interface, and over what range of condensation coefficient?
+Q Q2: What interface thickness is used, what conditions or bounds on it are stated, and how is it resolved by the mesh?
+Q Q3: How is the initial phase field built from micro-tomographic images, and how is the geometry input handled?
+Q Q4: How are water mass and heat conserved, and is latent heat included?
+Q Q5: Which saturation vapor density law and which vapor diffusivity values are used, and from which sources?
+Q Q6: What numerical method, time stepping and computational cost are reported?
+FLAG: Pages 18 and 19 were not opened; assumed to be references only, so their content is unchecked.
+FLAG: The paper does not explicitly say how the initial phase field is built from the binary image (no smoothing or distance-function details), and states no bounds on epsilon beyond the value 3 voxels.
+FLAG: The ε claim quote on p.6 is from the model-settings sentence; the value 3 voxels itself is printed in Table 1 on p.4 and in the calibration step list on p.7.
+FLAG: Table 1 units for v_kin, rho_vs and t_step are not printed; the symbol units are marked not printed.
+FLAG: The paper has no energy or heat equation and never mentions latent heat. The Q1 answer (no latent heat) is an absence in the paper, not a stated exclusion.
+FLAG: No explicit formula or numerical value is given for the Goff-Gratch saturation vapor density; the paper points to Murphy and Koop (2005) for the expression.
+FLAG: No physical vapor diffusivity is used. Only an artificial D of 1 m2/s in free air for homogenization, reported as normalized D/D_air.
+FLAG: No computational cost (CPU time, hardware, solver, discretization scheme) is reported. The time step appears only as a model parameter, and the paper does not describe the spatial discretization beyond voxel images.
+FLAG: Calibration uses t_step = 16 (p7), but Table 1 (p5) lists t_step as 0.5 to 8. The paper does not explain the difference.
+FLAG: Units for v_kin, v_n and the saturation densities are not printed in the paper; Table 1 gives no units for n or t_step.
+FLAG: Page 1 is a HAL cover sheet; the paper's printed page number is the PDF page minus 1.
+c001 p4 | Such a model implies that we assume kinetic-limited metamorphism: vapor transport in the pore space is not described.
+c002 p4 | Equation 1 is the Hertz-Knudsen equation that describes the normal growth velocity
+c003 p5 | correspond to the Gibbs-Thomson (Kelvin) relationship and describe the dependency of
+c005 p5 | the interface growth velocity, thus the ETM rate, depends linearly on the condensation coefficient
+c006 p5 | When adapted and applied to ETM with two phases, air and ice, the classical phase-field equation
+c007 p5 | In the sharp interface limit, it can be shown that Equation 3 can be matched to
+c008 p6 | has been added to ensure a volume conservation with an error of
+c009 p6 | with dx (m) the input image resolution. In Equation 5
+c011 p16 | This step can induce an error in the definition of the ice-air
+c012 p6 | takes as input a 3D binary image of snow microstructure, such as obtained from tomography
+c013 p6 | To prevent this nonphysical phenomenon, we restrict input images to
+c014 p9 | artificially convert voxels of dust particles to voxels of air in the images so that we can use them as model inputs
+c017 p3 | Numerous values can be found in the literature, usually ranging from
+c018 p16 | Such simulations are only valid at that temperature and adequate condensation coefficient values should be
+c019 p4 | which is equivalent to mass conservation of the ice phase
+c020 p4 | for which, by definition, the temperature is isotropic and constant
+c021 p4 | Such a model implies that we assume kinetic-limited metamorphism: vapor transport in the pore space is not described.
+c022 p4 | Finally, the model does not include any mechanics and the settling of the ice grains is thus not represented here.
+c023 p4 | Equation 1 is the Hertz-Knudsen equation that describes the normal growth velocity
+c024 p4 | Under those conditions, ETM is classically described by the set of equations that follows
+c025 p5 | describe the dependency of saturation vapor density with curvature at a given temperature using the capillary length
+c026 p5 | Here, we use the formulation of Goff and Gratch (1946), which is appropriate for our range of temperatures.
+c027 p5 | Its expression can be found in Murphy and Koop
+c028 p5 | and when considering curvatures close to C amb, the relation can be written as
+c029 p5 | the classical phase-field equation can be expressed as
+c030 p5 | it can be shown that Equation 3 can be matched to the sharp interface conditions
+c031 p5 | the canonical dimensionless form of Equation 3, based on the well-known
+c032 p6 | has been added to ensure a volume conservation with an error of
+c033 p6 | it can be shown that the Lagrange multiplier is written as
+c035 p6 | which, respectively, control the time resolution, the total time span, and the spatial resolution of the simulation.
+c036 p6 | Values taken for those parameters are given in Table 1.
+c037 p7 | We run the model with the same parameters
+c038 p6 | curvature estimates at the image boundaries can be erroneous due to the periodic boundary conditions applied on the images.
+c039 p6 | To prevent this nonphysical phenomenon, we restrict input images to adequate snow microstructures
+c040 p7 | we scale the simulation time to the experimental time such that simulated
+c041 p7 | the calibrated model can only be used to simulate ETM at this temperature.
+c042 p8 | a specific boundary value problem, arising from a homogenization technique
+c043 p9 | In this study, we thus present the normalized values of the effective diffusion
+c044 p8 | were computed on a set of simulated 3D images.
+c045 p10 | The model performs well for the SSA with an RMSE
+c046 p15 | the model is based on ice mass conservation and does not simulate settling
+c047 p16 | the higher the resolution, the thinner the layer of voxel of the ice surface
+c048 p3 | a very efficient phase-field multiphase growth model for curvature-driven interface evolution
+c049 p3 | This enables running simulations with large 3D images as input
+c050 p11 | For each image, we obtained a simulated series of 4–11 images
+c051 p17 | Future studies will focus on implementing the settling process and water vapor transport in pores as well as

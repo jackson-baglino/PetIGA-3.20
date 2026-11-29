@@ -1,0 +1,77 @@
+### gomez_2008_70b8
+Q Q1: How does isogeometric analysis with smooth (C1 or higher) splines discretize the phase-field equations, and what continuity does it require?
+Q Q2: What implicit time-integration scheme and time-step adaptivity are used, and what stability properties are claimed?
+Q Q3: How many elements or mesh points per interface thickness are needed to resolve the interface accurately?
+Q Q4: Is total mass (the conserved order parameter) conserved by the discretization, and how is this shown?
+Q Q5: What problem sizes, number of unknowns, or computational costs are reported for 2D and 3D simulations?
+FLAG: Eq. (18) is printed as u^h = sum u_A N_A (letter u, not c) though the text calls the solution c^h; reproduced as printed by omission, not corrected.
+FLAG: The paper gives no explicit number of elements per interface thickness except the observed 4 elements (C1 quadratic, Fig. 8), 4-5 (quartic C3, Fig. 9) and 4-5 with lambda = tau h^2 (p. 17); these were measured in 2D examples, not derived.
+FLAG: Stability properties (unconditional stability, second-order accuracy) are cited from Jansen, Whiting and Hulbert for a linear model problem; the paper gives no stability proof for the nonlinear Cahn–Hilliard equation.
+FLAG: Some quotes could not avoid line-break hyphenation, so I chose passages away from hyphenated line ends; the page numbers given are PDF pages (printed page minus 4332).
+FLAG: Q1: I found no explicit statement, derivation or numerical check that the discrete total mass (the integral of c) is conserved. The weak form with periodic boundary conditions and a Galerkin method is given, but the test function w = 1 is never invoked and the mass is never plotted. The only mention is 'Conservation of the formulation' in the conclusions (page 18).
+FLAG: Q2: no number of unknowns or degrees of freedom, wall-clock times, hardware or core counts are given for 2D or 3D runs. Only mesh sizes, iteration counts and speedup factors are reported.
+FLAG: Several quotes were chosen to avoid superscripts and symbols (for example 128^3, 64^2), so the mesh sizes appear in the claim text or location rather than inside the quoted passage. They come from the text and figure captions on pages 6, 7, 15, 16 and 17.
+FLAG: Page 7 (Fig. 5 and 6 text) and pages 12 to 16 captions were read for mesh sizes but no extra quote is used from them beyond the cited ones.
+c001 p2 | fourth-order operators necessitate basis functions that are piecewise smooth and globally
+c002 p2 | In addition, higher-order continuity is achieved without introducing extra degrees of freedom.
+c003 p2 | All of these methods lead to the introduction of extra degrees of freedom in addition to primal
+c004 p4 | mandates our discrete space to be at least
+c005 p4 | three-dimensional NURBS reduce to simple B-splines in the usual tensor-product format
+c006 p4 | Note that the functions are non-interpolatory at knots.
+c007 p4 | is a Sobolev space of square integrable functions with square integrable first and second derivatives.
+c008 p4 | by the following variational problem over the finite dimensional spaces
+c009 p4 | denote the vector of degrees of freedom of concentration and concentration time derivative, respectively
+c010 p5 | The spatial discretization is comprised of quadratic spline functions that are
+c011 p3 | is commonly referred to as degenerate mobility, as pure phases have no mobility
+c013 p3 | constitutes a Lyapunov functional since some simple manipulations lead to the
+c014 p3 | is a dimensionless number related to the inverse of the thickness of the interfaces
+c015 p2 | As a consequence, we will use a fully implicit time integration scheme which requires the use of a nonlinear solver.
+c016 p4 | we propose a time-step size predictor algorithm that allows us to compute three-dimensional stationary solutions
+c017 p5 | the first order backward Euler method is obtained.
+c018 p5 | problem, second-order accuracy in time is achieved if
+c019 p5 | a family of second-order accurate and unconditionally stable time integration schemes is defined in terms
+c020 p5 | the spectral radius of the amplification matrix as
+c021 p5 | We adopted this value for all the computations presented in this paper.
+c022 p5 | Solve this linear system using a preconditioned GMRES
+c023 p5 | Two to four nonlinear iterations are typically required to reduce the nonlinear residual to
+c024 p5 | The adaptive time step strategy is presented in Algorithm 1.
+c025 p5 | and the tolerance tol are those suggested in
+c026 p5 | The adaptive time stepping technique allows us to reduce the compute time by factors of hundreds compared to the compute
+c027 p5 | the computed solution will be rejected and recomputed if the accuracy criterion is not fulfilled
+c028 p9 | We found no discernible differences in the computed statistics, while the
+c029 p9 | which suggests that our adaptive time-stepping technique gives us very accurate solutions at a small fraction of the cost
+c030 p11 | In our experience, this is a very weak condition and the numerical solution can be completely wrong even
+c031 p12 | We ran some of the test cases using three and four integration points per element in each direction.
+c032 p6 | the solution spaces are nested when the refinement is performed by knot insertion
+c033 p9 | Only at the steady state do the solutions have significant differences.
+c034 p8 | This is due to the fact the mesh was not fine enough for this problem and the numerical
+c035 p8 | In this example a thin internal layer has been captured in an accurate and stable way using
+c036 p8 | solutions are monotone and the sharp layers are captured within 4 elements.
+c037 p8 | solutions are monotone and the sharp layers are captured within
+c038 p15 | if the computational mesh is not fine enough to
+c039 p16 | To desensitize this mesh dependence, we propose to relate the characteristic length scale of the continuous phase-field model to
+c040 p16 | has been determined by means of numerical examples.
+c041 p17 | In this case, the topology of the numerical solution is independent of the mesh size and the interface is captured on all meshes within
+c042 p17 | The topology of the numerical solution is again
+c044 p18 | Non-physical solutions are obtained at the steady state when the spatial mesh is not fine enough
+c045 p4 | One of the most promising ongoing extensions of the isogeometric concept is based on the use of T-Splines instead of NURBS.
+c046 p2 | The evolution of the mixture is assumed governed by the Cahn–Hilliard equation.
+c047 p4 | At this point we consider periodic boundary conditions in all directions.
+c048 p4 | For the space discretization of (13) we make use of the Galerkin method.
+c050 p2 | we will use a fully implicit time integration scheme which requires the use of a nonlinear solver.
+c051 p3 | The energy functional given by (4) constitutes a Lyapunov functional since some simple manipulations lead to the inequality.
+c052 p6 | The statistics we consider in this work are the statistical moments up to order 10.
+c053 p5 | Two to four nonlinear iterations are typically required to reduce the nonlinear residual to
+c054 p5 | requires normally 30–40 GMRES iterations using a diagonal preconditioner.
+c055 p5 | The adaptive time stepping technique allows us to reduce the compute time by factors of hundreds compared to the compute
+c056 p6 | the time integration of the Cahn–Hilliard equation is very time consuming and an efficient algorithm is necessary
+c057 p6 | The finer meshes are obtained from the coarser meshes by knot insertion
+c058 p9 | Only at the steady state do the solutions have significant differences.
+c059 p8 | Additionally, in [77] the Cahn–Hilliard equation is reformulated as a five-equation system
+c060 p9 | gives us very accurate solutions at a small fraction of the cost of the constant time-step strategy.
+c061 p10 | energy and the statistical moments only up to much earlier times in order to make the presentation clearer.
+c062 p11 | The time-step size predicted by our method is fairly independent of the spatial mesh.
+c063 p17 | We plot the evolution of the statistical moments of order 2, 4 (Fig. 28) and 3 (Fig. 29).
+c064 p17 | the topology of the numerical solution is independent of the mesh size and the interface is captured on all meshes within 4–5 elements.
+c065 p18 | Non-physical solutions are obtained at the steady state when the spatial mesh is not fine enough
+c066 p15 | If the Cahn–Hilliard phase-field model is to be used for the approximation of solutions of the isoperimetric problem, the authors recommend the use of constant mobility and quartic chemical potential

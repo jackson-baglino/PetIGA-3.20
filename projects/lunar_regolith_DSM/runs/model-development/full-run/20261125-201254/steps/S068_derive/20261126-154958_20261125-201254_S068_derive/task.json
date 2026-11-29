@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S068_derive",
+  "goal": "derive",
+  "statement": "Retry of S067 with one change. S067 failed only in the units check (TypeError: dict() got multiple values for keyword argument 'Max'). The grader now supplies Max, Min and Abs itself. Use these three functions as allowed names of section 7, but do NOT declare them in your symbols. Everything else is as in S067: route items 1-6, (A) delta_a with its leak and round-off bounds, eps_rho relaxed only where the gas fraction is below a declared threshold; (B) the psi-based contract and its inverse, with each field's value inside grains; (C) units, using declared scales. Answers to S067's questions. Q1: S066 failed and left no output. Your readings A4, A5 and A6 are confirmed as derived choices with their bases. Q2: write the model-file text with the grouping that keeps the small branch. Prefer a form whose accuracy does not depend on the order of terms, and check it after SymPy has printed it. Q3: do not rely on a solver tolerance that changes with the run condition. Declare the required tolerance as a derived quantity and give the f_th and delta_a_min results under both an absolute and a relative residual test. Pick the route that is safe under both. Q4: f_ice0 is per total volume (section 2: an ice volume fraction; section 7: the rest is grain). The initial-ice loss stays a known limit (option c); give its bound. Cite only S061 Murphy and massman_1998_f7c2-c001 and -c007. Check units.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

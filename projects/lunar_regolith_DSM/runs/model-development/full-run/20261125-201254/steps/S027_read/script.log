@@ -1,0 +1,41 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_read.py --paper-id fourteau_2021_70f7 --questions /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S027_read/questions.json --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S027_read/untrusted
+--- stdout
+{
+ "paper_id": "fourteau_2021_70f7",
+ "copy": "bf63d9b62585cdc4",
+ "pages": 18,
+ "questions": 5,
+ "claims": 46,
+ "claims_by_question": {
+  "Q1": 2,
+  "Q2": 14,
+  "Q3": 17,
+  "Q4": 14,
+  "Q5": 8
+ },
+ "quote_ok": 42,
+ "quote_on_cited_page": 43,
+ "symbols": 33,
+ "flags": 10,
+ "equations_mineru": 32,
+ "equations_mineru_numbered": 32,
+ "quote_found_on_one_other_page": 1,
+ "page_offsets": {
+  "0": 43,
+  "1": 1
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 148114,
+  "cache_read_input_tokens": 102701,
+  "output_tokens": 30650,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}
+
+--- stderr
+warning: invalid marked content and clip nesting
+
