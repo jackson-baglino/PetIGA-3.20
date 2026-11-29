@@ -15,6 +15,9 @@ import common3  # noqa: E402
 import check_GT1  # noqa: E402
 
 check_GT1.rho_vs = common3.rho_vs
+# the reported u(t) from gen_evo.dat divides by PAR["rho_vs"], run 2's constant (the old law at -20 C, 4 % low
+# against run 3's); give it run 3's value so the report matches the gated measurement
+check_GT1.PAR = dict(check_GT1.PAR, rho_vs=float(common3.rho_vs(-20.0)))
 
 if __name__ == "__main__":
     sys.exit(check_GT1.run_check(check_GT1.main))
