@@ -80,7 +80,13 @@ PetscErrorCode Residual_G(IGAPoint pnt, PetscReal shift, const PetscScalar *V, P
     PetscErrorCode ierr;
     ierr = FormFields(pnt, nf, U, V, u, ut, gu); CHKERRQ(ierr);
     for (PetscInt i = 0; i < nf; i++) {
-        if (u[i] < g->lo[i] || u[i] > g->hi[i]) {   /* out-of-bounds trial state: the line search backs off */
+        /* Out-of-bounds trial state: the line search backs off. A round-off margin of 1e-12 of the bound's size
+         * (2026-11-29): B-spline bases sum to 1 only to round-off, so a field held exactly at a bound (run 3's
+         * psi_s = 1 in the pore) reads 1 + 2e-16 at quadrature points, and run 3's first test failed every
+         * step with DIVERGED_FUNCTION_DOMAIN at Newton iteration 0. */
+        const PetscReal tol_lo = 1e-12 * PetscMax(1.0, PetscAbsReal(g->lo[i]));
+        const PetscReal tol_hi = 1e-12 * PetscMax(1.0, PetscAbsReal(g->hi[i]));
+        if (u[i] < g->lo[i] - tol_lo || u[i] > g->hi[i] + tol_hi) {
             if (g->snes) SNESSetFunctionDomainError(g->snes);
             return 0;
         }
