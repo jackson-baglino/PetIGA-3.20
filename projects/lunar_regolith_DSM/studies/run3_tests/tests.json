@@ -493,7 +493,8 @@
     "1e-30",
     "-snes_stol",
     "1e-14",
-    "-snes_converged_reason"
+    "-snes_converged_reason",
+    "-snes_monitor"
    ],
    "ranks": 1,
    "wall_minutes": 25,
