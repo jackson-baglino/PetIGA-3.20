@@ -1,0 +1,49 @@
+{
+ "comment": "Run-3 closed-box water test R3W (xi_g = h) and R3W_xi2h (xi_g = 2h), 20 s, -20 C. Numbers recomputed 2026-11-29 by studies/run3_tests/exact_integrals.py (model's own m_t, e_t by the solver's quadrature) and from the raw sol_*.dat (phi range); per-run outputs exact_integrals.json and phi_range.json are in each run folder. exchange = change of int(gas_fraction * rho_v) [kg/m]; latent = L_sub * exchange [J/m].",
+ "runs": {
+  "R3W": {
+   "run_folder": "/Users/jacksonbaglino/SimulationResults/review_scratch/2026-11-29_run3_R3W_xi2h/R3W/runs/r3_box20um_N134/2026-11-29__12.39.05_r3_closed_20s_md_R3W",
+   "t_end_s": 20.246760411956092,
+   "exchange_kg_per_m": 2.7511814325783994e-14,
+   "model_water_change_kg_per_m": 3.08802454164643e-17,
+   "model_water_change_over_exchange": 0.001122435803425855,
+   "model_energy_change_J_per_m": 2.731377859298187e-09,
+   "model_energy_change_over_latent": 0.03508133544382874,
+   "contract_water_change_quadrature_kg_per_m": -5.885267830722462e-13,
+   "contract_water_change_over_exchange_quadrature": -21.39178376617207,
+   "check_W_nodal_dW_over_dV": -337.6919929420416,
+   "check_W_pass": false,
+   "phi_range_all_nodes_end": [
+    -0.04023685606865863,
+    1.0116191967837251
+   ],
+   "phi_range_pore_nodes_end": [
+    -1.2364339449985497e-08,
+    1.0116191967837251
+   ],
+   "quadrature_matches_solver_evo": true
+  },
+  "R3W_xi2h": {
+   "run_folder": "/Users/jacksonbaglino/SimulationResults/review_scratch/2026-11-29_run3_R3W_xi2h/R3W_xi2h/runs/r3_box20um_N134/2026-11-29__12.41.03_r3_closed_20s_md_R3W_xi2h",
+   "t_end_s": 20.246760411956092,
+   "exchange_kg_per_m": 2.7568889745733685e-14,
+   "model_water_change_kg_per_m": 3.1039404892486853e-17,
+   "model_water_change_over_exchange": 0.0011258851980896413,
+   "model_energy_change_J_per_m": 1.69955220599808e-09,
+   "model_energy_change_over_latent": 0.02178355705375366,
+   "contract_water_change_quadrature_kg_per_m": -3.1315111530422757e-13,
+   "contract_water_change_over_exchange_quadrature": -11.358858415859421,
+   "check_W_nodal_dW_over_dV": -120.75775327229178,
+   "check_W_pass": false,
+   "phi_range_all_nodes_end": [
+    -0.02770046830665107,
+    1.0117479424539746
+   ],
+   "phi_range_pore_nodes_end": [
+    -1.0111484674162657e-08,
+    1.0117479424539746
+   ],
+   "quadrature_matches_solver_evo": true
+  }
+ }
+}
