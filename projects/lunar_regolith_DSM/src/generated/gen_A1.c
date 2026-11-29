@@ -184,7 +184,7 @@ static void PointJac(const PetscReal *par, const PetscReal *X, PetscReal t, cons
     const PetscReal d2_u1 = 1;
     const PetscReal d3_u0 = d0_u0*(par[7] - par[8]);
     const PetscReal d4_u0 = d0_u0*((par[3] - par[4])*(f0*par[5] + par[6]*(1 - f0)) + (par[5] - par[6])*(f0*par[3] + par[4]*(1 - f0)));
-    const PetscReal d5_u1 = d2_u1*par[10]*par[21]*pow(f2/par[18], par[21])/f2;
+    const PetscReal d5_u1 = d2_u1*par[10]*par[21]*pow(f2/par[18], par[21] - 1)/par[18];
     const PetscReal d6_u1 = d2_u1*par[20]*(3*((f2)*(f2))*par[28] + 2*f2*par[27] + par[26] + par[29]/f2 - par[24]/((f2)*(f2)))*exp(((f2)*(f2)*(f2))*par[28] + ((f2)*(f2))*par[27] + f2*par[26] + par[25] + par[29]*log(f2/par[19]) + par[24]/f2);
     const PetscReal d7_u1 = d6_u1*(f6*par[23]*par[4]/((-f6 + par[22])*(-f6 + par[22])) + par[23]*par[4]/(-f6 + par[22]));
     const PetscReal d8_u0 = d0_u0*(-f0*(1 - 2*f0) - 2*f0*(1 - f0) + (1 - 2*f0)*(1 - f0));

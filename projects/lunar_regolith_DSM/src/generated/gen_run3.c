@@ -1014,11 +1014,11 @@ static void PointJac(const PetscReal *par, const PetscReal *X, PetscReal t, cons
     const PetscReal f37 = par[34]*((u[1])*(u[1]))*((1 - u[1])*(1 - u[1]));
     const PetscReal d2_u3 = par[18]*(-par[20]/((u[3])*(u[3])) + par[22] + 2*par[23]*u[3] + 3*par[24]*((u[3])*(u[3])) + par[25]/u[3])*exp(par[20]/u[3] + par[21] + par[22]*u[3] + par[23]*((u[3])*(u[3])) + par[24]*((u[3])*(u[3])*(u[3])) + par[25]*log(u[3]/par[19]));
     const PetscReal d3_u3 = d2_u3*par[15]/(par[16]*u[3]) - f2*par[15]/(par[16]*((u[3])*(u[3])));
-    const PetscReal d4_u3 = par[26]*par[28]*pow(u[3]/par[27], par[28])/u[3];
+    const PetscReal d4_u3 = par[26]*par[28]*pow(u[3]/par[27], par[28] - 1)/par[27];
     const PetscReal d5_u3 = -1.0/2.0*M_SQRT2*sqrt(M_PI)*sqrt(par[15]/(par[16]*u[3]))/(par[1]*u[3]);
     const PetscReal d6_u3 = -par[14]*par[15]/(par[16]*par[3]*((u[3])*(u[3])));
-    const PetscReal d11_u0 = f1*pow(2*fmin(1.0/2.0, fmax(0, u[0])), f1)*(1 - 1.0/2.0*pow(2 - 2*fmax(1.0/2.0, fmin(1, u[0])), f1))*((u[0]) > 0.0 ? 1.0 : 0.0)*((1.0/2.0 - fmax(0, u[0])) > 0.0 ? 1.0 : 0.0)/fmin(1.0/2.0, fmax(0, u[0])) + f1*pow(2*fmin(1.0/2.0, fmax(0, u[0])), f1)*pow(2 - 2*fmax(1.0/2.0, fmin(1, u[0])), f1)*((1 - u[0]) > 0.0 ? 1.0 : 0.0)*((fmin(1, u[0]) - 1.0/2.0) > 0.0 ? 1.0 : 0.0)/(2 - 2*fmax(1.0/2.0, fmin(1, u[0])));
-    const PetscReal d12_u0 = f1*(pow(2*fmin(1.0/2.0, fmax(0, u[0])), f1 - 1)*(f1 - 1)*((u[0]) > 0.0 ? 1.0 : 0.0)*((1.0/2.0 - fmax(0, u[0])) > 0.0 ? 1.0 : 0.0)/fmin(1.0/2.0, fmax(0, u[0])) - 2*pow(2 - 2*fmax(1.0/2.0, fmin(1, u[0])), f1 - 1)*(f1 - 1)*((1 - u[0]) > 0.0 ? 1.0 : 0.0)*((fmin(1, u[0]) - 1.0/2.0) > 0.0 ? 1.0 : 0.0)/(2 - 2*fmax(1.0/2.0, fmin(1, u[0]))));
+    const PetscReal d11_u0 = f1*pow(2*fmin(1.0/2.0, fmax(0, u[0])), f1)*pow(2 - 2*fmax(1.0/2.0, fmin(1, u[0])), f1 - 1)*((1 - u[0]) > 0.0 ? 1.0 : 0.0)*((fmin(1, u[0]) - 1.0/2.0) > 0.0 ? 1.0 : 0.0) + 2*f1*pow(2*fmin(1.0/2.0, fmax(0, u[0])), f1 - 1)*(1 - 1.0/2.0*pow(2 - 2*fmax(1.0/2.0, fmin(1, u[0])), f1))*((u[0]) > 0.0 ? 1.0 : 0.0)*((1.0/2.0 - fmax(0, u[0])) > 0.0 ? 1.0 : 0.0);
+    const PetscReal d12_u0 = f1*(2*pow(2*fmin(1.0/2.0, fmax(0, u[0])), f1 - 2)*(f1 - 1)*((u[0]) > 0.0 ? 1.0 : 0.0)*((1.0/2.0 - fmax(0, u[0])) > 0.0 ? 1.0 : 0.0) - 2*pow(2 - 2*fmax(1.0/2.0, fmin(1, u[0])), f1 - 2)*(f1 - 1)*((1 - u[0]) > 0.0 ? 1.0 : 0.0)*((fmin(1, u[0]) - 1.0/2.0) > 0.0 ? 1.0 : 0.0));
     const PetscReal d13_u0 = d11_u0*(1 - par[30]);
     const PetscReal d14_u0 = d12_u0*ut[0]*(1 - par[30]);
     const PetscReal d14_ut0 = f12*(1 - par[30]);

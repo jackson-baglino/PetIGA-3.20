@@ -305,6 +305,28 @@ def jac_vars(M):
     return out
 
 
+class _ConstPow(sp.Function):
+    """base**exp with an exponent that holds no unknown, differentiated as exp*base**(exp - 1)*d(base) (2026-11-29).
+    SymPy differentiates a power with a symbolic exponent as base**exp*exp*d(base)/base, which is 0/0 where the
+    base is 0 although the derivative is finite there: run 3's grain sharpening (2 Min(Max(psi_s, 0), 1/2))**m,
+    m = ell_s/xi_g, gave NaN in the Jacobian inside every grain (and its mirror at psi_s = 1 in the pore)."""
+
+    def fdiff(self, argindex=1):
+        b, e = self.args
+        if argindex == 1:
+            return e * _ConstPow(b, e - 1)
+        return _ConstPow(b, e) * sp.log(b)
+
+
+def safe_diff(expr, v, unknowns):
+    """d expr / d v, with each power whose exponent holds none of `unknowns` differentiated as e*b**(e - 1)*b'."""
+    def mark(x):
+        return x.replace(lambda y: y.is_Pow and not y.exp.is_Number and not (y.exp.free_symbols & unknowns),
+                         lambda y: _ConstPow(y.base, y.exp))
+    d = sp.diff(mark(expr), v)
+    return d.replace(lambda y: isinstance(y, _ConstPow), lambda y: sp.Pow(y.args[0], y.args[1]))
+
+
 def chain(M):
     """The chain-rule form of the Jacobian (2026-11-26).
     Returns (fdefs, ddefs, deriv): fdefs [(f_k, expr)] in order; ddefs [(d f_k/d v symbol, expr)] in order; and
@@ -312,6 +334,11 @@ def chain(M):
     v, written in base symbols, f_k and the d symbols (0 when F does not depend on v)."""
     vars_ = jac_vars(M)
     fset = {f for f, _ in M.fsym}
+
+    def unknowns():
+        # the variables, and the functions that depend on one (a function of parameters only, such as
+        # m = ell_s/xi_g, is a constant here)
+        return {v for v, _ in vars_} | {g for g, dg in deps.items() if dg}
     deps, dsym, ddefs = {}, {}, []
     for k, (f, e) in enumerate(M.fsym):
         direct = {v for v, _ in vars_ if v in e.free_symbols}
@@ -322,20 +349,20 @@ def chain(M):
         for v, lab in vars_:
             if v not in deps[f]:
                 continue
-            d = sp.diff(e, v) if v in direct else sp.Integer(0)
+            d = safe_diff(e, v, unknowns()) if v in direct else sp.Integer(0)
             for g in sorted(e.free_symbols & fset, key=lambda x: x.name):
                 if v in deps[g]:
-                    d += sp.diff(e, g) * dsym[(g, v)]
+                    d += safe_diff(e, g, unknowns()) * dsym[(g, v)]
             ds = sp.Symbol(f"__d{k}_{lab}", real=True)
             M.cmap[ds] = f"d{k}_{lab}"
             dsym[(f, v)] = ds
             ddefs.append((ds, d))
 
     def deriv(F, v):
-        d = sp.diff(F, v) if v in F.free_symbols else sp.Integer(0)
+        d = safe_diff(F, v, unknowns()) if v in F.free_symbols else sp.Integer(0)
         for g in sorted(F.free_symbols & fset, key=lambda x: x.name):
             if v in deps[g]:
-                d += sp.diff(F, g) * dsym[(g, v)]
+                d += safe_diff(F, g, unknowns()) * dsym[(g, v)]
         return d
     return list(M.fsym), ddefs, deriv
 

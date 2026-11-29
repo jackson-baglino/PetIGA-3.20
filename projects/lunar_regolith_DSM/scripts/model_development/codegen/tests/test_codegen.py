@@ -161,6 +161,22 @@ class TestGeneration(unittest.TestCase):
                         want = float(e.xreplace(base).evalf())
                         self.assertAlmostEqual(got.get(o, 0.0), want, delta=1e-12 * max(1.0, abs(want)), msg=o)
 
+    def test_power_with_parameter_exponent_has_a_finite_derivative_at_zero(self):
+        """(2 Min(Max(psi, 0), 1/2))**m with m a parameter (or a function of parameters only): the generated
+        derivative is m (2x)**(m - 1) 2 x', finite at psi = 0, not SymPy's 0/0 form (2026-11-29, run 3)."""
+        m = json.loads((MODELS / "examples" / "example_uniform_heat.json").read_text())
+        m["name"] = "sharpen"
+        m["params"].append({"name": "m_e", "units": "1", "value": 4.5})
+        m["functions"] = [{"name": "m_s", "expr": "m_e*1"},
+                          {"name": "S_p", "expr": "(2*Min(Max(T - temp0, 0), 1/2))**m_s"}]
+        m["equations"]["T"]["F0"] = "C_m*T_t + S_p"
+        M = codegen.Model(m)
+        fdefs, ddefs, terms = codegen.jacobian_chain_terms(M)
+        for sym, e in ddefs + terms:
+            self.assertFalse(isinstance(e, sp.Basic) and any(
+                a.is_Pow and a.exp.is_negative for a in sp.preorder_traversal(e)
+                if isinstance(a, sp.Pow) and a.base.has(sp.Min)), (sym, e))
+
     def test_large_model_generates_quickly(self):
         """A chain of 40 nested functions in 5 fields generates in seconds (the inlined form did not finish in
         10 minutes on run 3's 48-function model)."""
