@@ -1,0 +1,15 @@
+# Run-3 acceptance tests W and E (water and energy conservation). Closed 20 x 20 um box,
+# 134 x 134 quadratic elements: h = 0.149 um <= 0.15 um, run 3's mesh spacing (W = xi_g = h; run3_S107.json,
+# S085). 136^2 nodes x 4 fields = 73,984 unknowns on 1 rank. pore_mask and the initial state come from
+# setup_W.py (-psi_file, -initial_cond).
+-ic_type ice_slab
+-dim 2
+-Lx 2.0e-5
+-Ly 2.0e-5
+-Lz 0
+-Nx 134
+-Ny 134
+-Nz 1
+-periodic 0
+-eps 8.584e-7
+-delt_t 1.0e-6
