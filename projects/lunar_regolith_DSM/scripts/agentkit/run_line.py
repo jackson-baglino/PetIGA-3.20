@@ -955,9 +955,9 @@ def report(rdir, goal, ledger, stop=None):
         fetched = fetched_papers(st)
         lines += ["", "## Papers held back from the starting library (the run had to find them)", ""]
         for h in held:
-            hit = sorted(pid for pid in fetched if pid.startswith(h["paper_id_prefix"]))
+            hit = sorted(pid for pid in fetched if held_back_match(pid, h["paper_id_prefix"]))
             lines.append(f"- {h['label']}: {'found and fetched as ' + ', '.join(hit) if hit else 'not fetched'}"
-                         " (matched by paper id prefix)")
+                         " (matched by first author and year)")
     lines += ["", "## Not checked by any script", "",
               "- Whether the chosen model type is the best one (the scores are the mathematician's judgment).",
               "- Whether a quoted claim supports the use made of it (the quote is checked, the paraphrase is not).",
@@ -969,6 +969,16 @@ def report(rdir, goal, ledger, stop=None):
               "- Transport in a temperature gradient, the ice conductivity, and front kinetics above supersaturation "
               "1e-3: not tested.", ""]
     (rdir / "REPORT.md").write_text("\n".join(lines) + "\n")
+
+
+def held_back_match(pid, prefix):
+    """A fetched paper id matches a held-back paper's "author_year" prefix when it starts with the prefix, or starts
+    with the first author and carries the year (2026-11-29: run 3 fetched Yu, Chen & Thornton 2012 as
+    yu_chen_thornton_2012 and the report said "not fetched")."""
+    if pid.startswith(prefix):
+        return True
+    author, _, year = prefix.partition("_")
+    return bool(year) and pid.startswith(author + "_") and f"_{year}" in pid
 
 
 def status(rdir, goal, ledger):
