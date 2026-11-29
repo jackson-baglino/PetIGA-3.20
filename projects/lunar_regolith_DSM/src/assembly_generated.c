@@ -84,8 +84,9 @@ PetscErrorCode Residual_G(IGAPoint pnt, PetscReal shift, const PetscScalar *V, P
          * (2026-11-29): B-spline bases sum to 1 only to round-off, so a field held exactly at a bound (run 3's
          * psi_s = 1 in the pore) reads 1 + 2e-16 at quadrature points, and run 3's first test failed every
          * step with DIVERGED_FUNCTION_DOMAIN at Newton iteration 0. */
-        const PetscReal tol_lo = 1e-12 * PetscMax(1.0, PetscAbsReal(g->lo[i]));
-        const PetscReal tol_hi = 1e-12 * PetscMax(1.0, PetscAbsReal(g->hi[i]));
+        const PetscReal span = (PetscIsInfReal(g->lo[i]) || PetscIsInfReal(g->hi[i])) ? 0.0 : g->hi[i] - g->lo[i];
+        const PetscReal tol_lo = 1e-12 * PetscMax(1.0, PetscAbsReal(g->lo[i])) + g->bounds_margin * span;
+        const PetscReal tol_hi = 1e-12 * PetscMax(1.0, PetscAbsReal(g->hi[i])) + g->bounds_margin * span;
         if (u[i] < g->lo[i] - tol_lo || u[i] > g->hi[i] + tol_hi) {
             if (g->snes) SNESSetFunctionDomainError(g->snes);
             return 0;

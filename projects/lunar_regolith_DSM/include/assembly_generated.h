@@ -25,6 +25,8 @@ typedef struct {
     PetscReal       t_out, t_interv;
     PetscInt        outp;
     IGA             iga_c;              /* dof = 4, for the contract snapshots */
+    PetscReal bounds_margin;  /* -gen_bounds_margin: allowed overshoot of a field's bounds, as a fraction of
+                                * their span (2026-11-29; the hand-written solver allows phi in [-0.05, 1.05]) */
 } GenCtx;
 
 /* Mesh, time and output settings that lunar_main.c has already parsed. */

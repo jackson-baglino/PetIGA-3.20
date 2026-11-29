@@ -391,7 +391,7 @@ static PetscErrorCode RandomFields(Vec v, PetscRandom rnd, PetscInt nf, const Pe
  *        "both"  J(shift a) v, a = 10              vs [F(U + h v, V + a h v) - F(U - h v, V - a h v)] / 2h
  * Prints the numbers (lines start with TEST_GENERATED) and returns; studies/codegen/tests/check_selftest.py
  * grades them. */
-static PetscErrorCode SelfTest(GenCtx *g)
+static PetscErrorCode SelfTest(GenCtx *g, const GenRunOpts *o)
 {
     const GenModel *M = g->model;
     const PetscInt nf = M->nf;
@@ -434,6 +434,18 @@ static PetscErrorCode SelfTest(GenCtx *g)
 
     ierr = RandomFields(U, rnd, nf, g->tlo, g->thi); CHKERRQ(ierr);
     ierr = RandomFields(V, rnd, nf, nlo, nhi); CHKERRQ(ierr);
+    if (o->initial_cond[0] != '\0') {
+        /* The state of a real run (2026-11-29): -initial_cond with -test_generated checks the Jacobian at that
+         * state, with U_t = 0, instead of at a random interior state (run 3's first test could not take a step
+         * from a state the random self-test never reaches: sharp grains, pure pore, phi at 0 and 1). */
+        ierr = IGAReadVec(g->iga, U, o->initial_cond); CHKERRQ(ierr);
+        ierr = VecZeroEntries(V); CHKERRQ(ierr);
+        ierr = PetscPrintf(PETSC_COMM_WORLD, " TEST_GENERATED state from %s, U_t = 0\n", o->initial_cond); CHKERRQ(ierr);
+        /* Fields of a real state sit on their bounds (psi_s = 1 in the pore, phi = 0 and 1), and the bounds check
+         * zeroes the residual at any point a perturbation pushes out of bounds, which would make the finite
+         * differences meaningless. The derivative check is of the expressions, so bounds are off here. */
+        for (PetscInt f = 0; f < nf; f++) { g->lo[f] = PETSC_NINFINITY; g->hi[f] = PETSC_INFINITY; }
+    }
     ierr = PetscPrintf(PETSC_COMM_WORLD, "\n TEST_GENERATED model %s sha256 %s fields %d aux_file %d\n", M->name,
                        M->sha256, (int)nf, (int)g->aux_from_file); CHKERRQ(ierr);
     for (PetscInt f = 0; f < nf; f++) {
@@ -550,6 +562,8 @@ PetscErrorCode GenRun(AppCtx *user, const GenRunOpts *o)
                     M->name, M->param_names[k], M->param_names[k]);
     }
     M->ranges(g.par, g.lo, g.hi, g.tlo, g.thi, g.rate);
+    g.bounds_margin = 0.0;
+    ierr = PetscOptionsGetReal(NULL, NULL, "-gen_bounds_margin", &g.bounds_margin, NULL); CHKERRQ(ierr);
 
     ierr = PetscPrintf(PETSC_COMM_WORLD,
                        "\n================================================================================\n"
@@ -572,7 +586,7 @@ PetscErrorCode GenRun(AppCtx *user, const GenRunOpts *o)
                        : "planar", o->periodic == 1 ? ", periodic" : ""); CHKERRQ(ierr);
 
     if (o->test) {
-        ierr = SelfTest(&g); CHKERRQ(ierr);
+        ierr = SelfTest(&g, o); CHKERRQ(ierr);
     } else {
         Vec U;
         TS ts;
