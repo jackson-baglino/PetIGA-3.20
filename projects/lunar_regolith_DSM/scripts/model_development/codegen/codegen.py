@@ -435,6 +435,23 @@ def generate_c(M, text, sha):
             body.append(f"    par[{k}] = (PetscReal)NAN;")
         else:
             body.append(f"    par[{k}] = {float(p['value'])!r};")
+    # A resolution parameter whose value rule (resolution.choice) uses only parameters with fixed values gets that
+    # rule as its default; a -gen_<name> option still overrides it (2026-11-30: run 3's repair added eps_g, and
+    # every locked test, which sets only the lengths it knows, stopped on its missing value).
+    fixed = {n: k for k, (n, p) in enumerate(zip(M.params, M.data["params"]))
+             if not ("from" in p or "condition" in p or "resolution" in p)}
+    for k, p in enumerate(M.data["params"]):
+        choice = (p.get("resolution") or {}).get("choice")
+        if not choice:
+            continue
+        try:
+            e = sp.sympify(choice, locals={n: sp.Symbol(n) for n in M.params})
+        except (sp.SympifyError, TypeError, SyntaxError):
+            continue
+        names = {str(x) for x in e.free_symbols}
+        if names and names <= set(fixed):
+            e = e.xreplace({sp.Symbol(n): sp.Symbol(f"par[{fixed[n]}]") for n in names})
+            body.append(f"    par[{k}] = {sp.ccode(e)};   /* {p['name']}: its value rule {choice} (override: -gen_{p['name']}) */")
     body.append("}")
     body.append("")
 
