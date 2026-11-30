@@ -25,6 +25,8 @@ typedef struct {
     PetscReal       t_out, t_interv;
     PetscInt        outp;
     IGA             iga_c;              /* dof = 4, for the contract snapshots */
+    PetscBool monitor_fields; /* -gen_monitor_fields: print each field's residual and update norms at every
+                                 Newton iteration (2026-11-29, energy-drift diagnosis) */
     PetscReal bounds_margin;  /* -gen_bounds_margin: allowed overshoot of a field's bounds, as a fraction of
                                 * their span (2026-11-29; the hand-written solver allows phi in [-0.05, 1.05]) */
 } GenCtx;

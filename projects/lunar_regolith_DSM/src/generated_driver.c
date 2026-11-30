@@ -336,6 +336,11 @@ static PetscErrorCode GenConverged(SNES snes, PetscInt it, PetscReal xnorm, Pets
         ierr = VecStrideNorm(dX, i, NORM_2, &ndX); CHKERRQ(ierr);
         if (it == 0) g->norm0[i] = (nF < 1.0e-30) ? 1.0 : nF;
         const PetscBool ok = (PetscBool)(nF <= rtol * g->norm0[i] || nF < atol || ndX <= stol * nX);
+        if (g->monitor_fields) {
+            ierr = PetscPrintf(PETSC_COMM_WORLD, "  GENMON it %d field %d |F| %.6e |F|/|F0| %.3e |dX|/|X| %.3e ok %d\n",
+                               (int)it, (int)i, (double)nF, (double)(nF / g->norm0[i]),
+                               (double)(nX > 0 ? ndX / nX : ndX), (int)ok); CHKERRQ(ierr);
+        }
         if (!ok) all = PETSC_FALSE;
     }
     if (it >= 1 && all) *reason = SNES_CONVERGED_FNORM_RELATIVE;
@@ -564,6 +569,8 @@ PetscErrorCode GenRun(AppCtx *user, const GenRunOpts *o)
     M->ranges(g.par, g.lo, g.hi, g.tlo, g.thi, g.rate);
     g.bounds_margin = 0.0;
     ierr = PetscOptionsGetReal(NULL, NULL, "-gen_bounds_margin", &g.bounds_margin, NULL); CHKERRQ(ierr);
+    g.monitor_fields = PETSC_FALSE;
+    ierr = PetscOptionsGetBool(NULL, NULL, "-gen_monitor_fields", &g.monitor_fields, NULL); CHKERRQ(ierr);
 
     ierr = PetscPrintf(PETSC_COMM_WORLD,
                        "\n================================================================================\n"
