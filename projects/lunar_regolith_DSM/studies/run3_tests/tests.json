@@ -1287,6 +1287,62 @@
     "1"
    ],
    "author": "main session, 2026-11-29: asked for by the user"
+  },
+  {
+   "id": "RPW_trace",
+   "claim": "Diagnostic of the repaired model (run 3, S123): RP_W to t = 0.5 s with a snapshot every step and the bounds check widened to a full span, to see which field leaves its bounds, where and how fast (RP_W stopped at t = 0.17 s on DIVERGED_FUNCTION_DOMAIN).",
+   "runner": "solver",
+   "geometry": "r3_box20um_N134",
+   "experiment": "r3_closed_20s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "candidate",
+    "-t_start",
+    "0",
+    "-dt_start",
+    "1e-6",
+    "-psi_file",
+    "studies/full_run/data/RPW_trace/pore_mask.dat",
+    "-initial_cond",
+    "studies/full_run/data/RPW_trace/state.dat",
+    "-gen_alpha_c",
+    "0.001",
+    "-gen_theta",
+    "1.5707963267948966",
+    "-gen_h_m",
+    "1.492537313432836e-07",
+    "-gen_W",
+    "1.492537313432836e-07",
+    "-gen_xi_g",
+    "1.492537313432836e-07",
+    "-gen_ell_s",
+    "6.108472217815262e-07",
+    "-gen_bounds_margin",
+    "1.0",
+    "-outp",
+    "1",
+    "-t_final",
+    "0.5"
+   ],
+   "ranks": 1,
+   "wall_minutes": 25,
+   "setup": "setup_W.py",
+   "setup_args": [
+    "--id",
+    "RPW_trace",
+    "--model",
+    "candidate"
+   ],
+   "check": "check_W.py",
+   "check_args": [
+    "--tol",
+    "0.02",
+    "--sat-tol",
+    "0.05"
+   ],
+   "author": "main session, 2026-11-29 night (overnight repair supervision)"
   }
  ]
 }
