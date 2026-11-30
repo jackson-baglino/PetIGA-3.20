@@ -1069,6 +1069,9 @@ def main(argv=None):
                            help="the user grants N more agent calls for the whole run (after a budget stop; "
                                 "2026-11-27); recorded in the ledger with --reason")
             p.add_argument("--reason", help="why the user granted the extension (required with --extend)")
+            p.add_argument("--new-goal", metavar="GOAL.json",
+                           help="continue the run under a new goal file (the user's decision, with --reason); the "
+                                "old goal is kept in the run folder and the change is a ledger event")
             p.add_argument("--decision", help="a user decision to record before resuming (e.g. overriding a "
                                               "repeat stop); written to the ledger as by the user")
     a = ap.parse_args(argv)
@@ -1080,10 +1083,24 @@ def main(argv=None):
         (rdir / "goal_path.txt").write_text(str(Path(a.goal).resolve()) + "\n")
     else:
         rdir = Path(a.run).resolve()
+        new_goal = getattr(a, "new_goal", None)
+        if new_goal:
+            # The user continues a run under a new goal (2026-11-29: run 3 gets an acceptance-test milestone).
+            # The old goal is kept next to the ledger and the change is a ledger event, so the record stays whole.
+            if not a.reason:
+                sys.exit("--new-goal needs --reason (it is recorded in the ledger as the user's decision)")
+            load_goal(new_goal)
+            old_sha = agentlib.sha256(rdir / "goal.json")
+            shutil.copyfile(rdir / "goal.json", rdir / f"goal_{old_sha[:12]}.json")
+            shutil.copyfile(new_goal, rdir / "goal.json")
+            (rdir / "goal_path.txt").write_text(str(Path(new_goal).resolve()) + "\n")
         goal = load_goal((rdir / "goal_path.txt").read_text().strip())
         if agentlib.sha256(rdir / "goal.json") != goal["_goal_sha"]:
             sys.exit("the goal file changed since the run started; refusing")
     ledger = Ledger(rdir / "ledger.jsonl")
+    if getattr(a, "new_goal", None):
+        ledger.add("goal_changed", by="user", reason=a.reason, old_goal=f"goal_{old_sha[:12]}.json",
+                   new_goal=str(Path(a.new_goal).resolve()), new_sha=goal["_goal_sha"])
     if getattr(a, "extend", None):
         if not a.reason:
             sys.exit("--extend needs --reason (it is recorded in the ledger as the user's decision)")
