@@ -1,0 +1,29 @@
+# =============================================================================
+# geometry/cryosuction/t2v2_box750x300um_pairBW_R150-50_th60_eps1.48um.opts   (make_type125_inputs.py, 2026-11-30)
+#
+# Plan type 2 v2: large cap (150 um) on the warm side (x = 0 end), small (50 um) cold.
+# Box 750 x 300 um. Regolith wall y0 (contact-angle BC from the experiment);
+# y1 is not a wall (90-degree phi face, sealed, insulating). Caps start at theta =
+# 60 deg, the wall-BC angle (user 2026-11-30: no relaxation transient): each is a
+# disc of arc radius R centered R cos(theta) below the wall (-ice_grain_*):
+#   cap at x = 250.0 um, arc radius 150.0 um, base 259.8 um, height 75.00 um, area 1.3819e-08 m^2
+#   cap at x = 600.0 um, arc radius 50.0 um, base 86.6 um, height 25.00 um, area 1.5355e-09 m^2
+# eps 1.4783e-06 m, h = eps/sqrt(2): Nx 718, Ny 287. dtmax = 2 tau_sub = 4.3816e+03 s.
+# =============================================================================
+-ic_type multi_grains
+-dim 2
+-Nx 718
+-Ny 287
+-Nz 1
+-Lx 7.500000e-04
+-Ly 3.000000e-04
+-Lz 0
+-ice_grain_cx 2.500000e-04,6.000000e-04
+-ice_grain_cy -7.500000e-05,-2.500000e-05
+-ice_grain_R  1.500000e-04,5.000000e-05
+-eps 1.4783e-06
+-eps_valid_temp -20
+-delt_t 1.0e-4
+-periodic 0
+-wall_faces y0
+-dtmax 4.3816e+03

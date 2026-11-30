@@ -1,0 +1,26 @@
+# experiment/cryosuction/t2v2_T-20_iso_sat_theta60_150d_ac1e-2.opts   (make_type125_inputs.py, 2026-11-30)
+#
+# Plan 2A-2 (v2): both x faces at rho_vs(T0) (h = 1): the neighbor and the ends compete for the vapor.
+# Thermal: isothermal at -20 C (T fixed on the boundary). Vapor set "res". Wall angle theta = 60 deg (D1) from
+# Young (gamma_is = 0.3 - 0.109 cos theta). 150 days, 401 snapshots (2.667 a day).
+# -dtmax is in the GEOMETRY file (2 tau_sub depends on its eps).
+#
+-temp -20.0
+-humidity 1.0
+-grad_temp0 0.0,0.0,0.0
+-flag_BC_Tfix 1
+-flag_BC_rhovfix 1
+-rhovfix_faces x0,x1
+-rhovfix_lo 1.0000000000                 # h = 1, 1 + d0 chi with chi = 0.0000e+00 1/m
+-rhovfix_hi 1.0000000000
+-phi_open_bc 0                          # 90-degree phi face on every non-wall face
+-t_final 1.296000e+07
+-n_out 401
+-beta_sub0 7.9408e+05                     # K&P beta0 at -20 C, alpha_c = 1e-2
+-gamma_ia 0.109
+-gamma_as 0.3
+-gamma_is 0.2455000                     # cos(theta) = +0.500000
+-dtCFL 1
+-outp 0
+-outp_dphi 0.5                          # extra snapshot when phi changed by 0.5 anywhere (solver e5a593e7)
+-outp_dphi_min_dt 3600                  # at most one such snapshot an hour

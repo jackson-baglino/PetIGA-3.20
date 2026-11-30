@@ -1,0 +1,10 @@
+# Plan type 2 v2 (larger caps, start at 60 deg) (make_type125_inputs.py, 2026-11-30). RUNS.md IDs in the comments.
+t2v2_box750x300um_pairBW_R150-50_th60_eps1.48um:t2v2_T-20_iso_closed_theta60_150d_ac1e-2   # 2A-1v2
+t2v2_box750x300um_pairBW_R150-50_th60_eps1.48um:t2v2_T-20_iso_sat_theta60_150d_ac1e-2   # 2A-2v2
+t2v2_box750x300um_pairBW_R150-50_th60_eps1.48um:t2v2_T-20_G0.2warmtop_closed_theta60_150d_ac1e-2   # 2B-1v2
+t2v2_box750x300um_pairBW_R150-50_th60_eps1.48um:t2v2_T-20_G0.4warmtop_closed_theta60_150d_ac1e-2   # 2B-2v2
+t2v2_box750x300um_pairBW_R150-50_th60_eps1.48um:t2v2_T-20_G0.8warmtop_closed_theta60_150d_ac1e-2   # 2B-3v2
+t2v2_box750x300um_pairBW_R150-50_th60_eps1.48um:t2v2_T-20_G2warmtop_closed_theta60_60d_ac1e-2   # 2B-4v2
+t2v2_box750x300um_pairBW_R150-50_th60_eps1.48um:t2v2_T-20_G20warmtop_closed_theta60_15d_ac1e-2   # 2B-5v2
+t2v2_box750x300um_pairBC_R150-50_th60_eps1.48um:t2v2_T-20_G0.4warmtop_closed_theta60_150d_ac1e-2   # 2B-6v2
+t2v2_box750x300um_pairBC_R150-50_th60_eps1.48um:t2v2_T-20_G20warmtop_closed_theta60_15d_ac1e-2   # 2B-7v2

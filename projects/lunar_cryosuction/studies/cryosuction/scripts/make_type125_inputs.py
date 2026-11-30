@@ -9,6 +9,8 @@ preprocess/scratch/layouts and studies/scratch/type5_tests_2026-11-09.txt.
 Type 1  one ice cap on a flat regolith wall (y0), box 600 x 300 um; the far
         face y1 is not a wall (90-degree phi face, sealed, insulating).
 Type 2  several caps on the same wall, box 600 or 900 x 300 um.
+Type 2 v2 (2026-11-30, --only 2v2): caps of 150 and 50 um starting at 60 deg in a
+        750 x 300 um box; see TYPE2V2 below.
 
 Initial angles (user, 2026-11-09): droplets and caps start at liquid water's
 angle on regolith, THETA_WATER = 40 deg for now; lenses start at the wall-BC
@@ -65,27 +67,29 @@ def write(path: Path, text: str, dry: bool):
 
 
 # ------------------------------------------------------------- caps (1, 2)
-def cap_geometry(name, lx, ly, caps, eps, purpose, dry):
-    """Box lx x ly, wall y0; caps = [(x_center, R_arc)] at THETA_WATER."""
-    ct = math.cos(math.radians(THETA_WATER))
+def cap_geometry(name, lx, ly, caps, eps, purpose, dry, theta0=THETA_WATER):
+    """Box lx x ly, wall y0; caps = [(x_center, R_arc)] starting at theta0 (default THETA_WATER)."""
+    ct = math.cos(math.radians(theta0))
     nx, ny = math.ceil(lx * math.sqrt(2) / eps), math.ceil(ly * math.sqrt(2) / eps)
-    half = [R * math.sin(math.radians(THETA_WATER)) for _, R in caps]
+    half = [R * math.sin(math.radians(theta0)) for _, R in caps]
     for (x, _), b in zip(caps, half):
         assert b < x < lx - b, f"{name}: cap at {x} runs off the wall"
     for k in range(len(caps) - 1):
         gap = (caps[k + 1][0] - half[k + 1]) - (caps[k][0] + half[k])
         assert gap > 6 * eps, f"{name}: caps {k},{k+1} closer than 6 eps ({gap:.2e} m)"
     lines = "".join(f"#   cap at x = {x/um:.1f} um, arc radius {R/um:.1f} um, base {2*b/um:.1f} um, "
-                    f"height {R*(1-ct)/um:.2f} um, area {R*R*(math.radians(THETA_WATER)-math.sin(math.radians(THETA_WATER))*ct):.4e} m^2\n"
+                    f"height {R*(1-ct)/um:.2f} um, area {R*R*(math.radians(theta0)-math.sin(math.radians(theta0))*ct):.4e} m^2\n"
                     for (x, R), b in zip(caps, half))
     dtmax = 2 * tau_sub(eps)
+    start = (f"{THETA_WATER:g} deg (liquid water on regolith, user 2026-11-09, placeholder value)"
+             if theta0 == THETA_WATER else f"{theta0:g} deg, the wall-BC angle (user 2026-11-30: no relaxation transient)")
     text = f"""# =============================================================================
 # geometry/cryosuction/{name}.opts   (make_type125_inputs.py, {TODAY})
 #
 # {purpose}
 # Box {lx/um:.0f} x {ly/um:.0f} um. Regolith wall y0 (contact-angle BC from the experiment);
 # y1 is not a wall (90-degree phi face, sealed, insulating). Caps start at theta =
-# {THETA_WATER:g} deg (liquid water on regolith, user 2026-11-09, placeholder value): each is a
+# {start}: each is a
 # disc of arc radius R centered R cos(theta) below the wall (-ice_grain_*):
 {lines}# eps {eps:.4e} m, h = eps/sqrt(2): Nx {nx}, Ny {ny}. dtmax = 2 tau_sub = {dtmax:.4e} s.
 # =============================================================================
@@ -302,10 +306,65 @@ def type2(dry):
     tests_file(STUDY / "type2_tests.txt", "Plan type 2", rows, dry)
 
 
+# ------------------------------------------------------- type 2, v2 (2026-11-30)
+# User, 2026-11-30: the v1 caps (20-50 um at 40 deg) vanished in 1-3 days, so the
+# dynamics were over at the start. v2 follows the July runs
+# (tgrad_2026-07/batch_2026-07-24__20.05.41_Tgrad_sanity: 150 and 50 um grains, box
+# 750 x 300 um): caps of arc radius 150 and 50 um starting AT the wall angle
+# (60 deg), eps from comp_eps (--Rave 5e-5 --vn 1e-10 --safety 0.25: eps/R 3 %).
+# The talk's first case is the isothermal pair (Gibbs-Thomson exchange between two
+# neighbors): closed box and saturated ends (both x faces at rho_vs(T0)).
+# Ripening drive d0 (1/50 um - 1/150 um) = 1.35e-5, cancelled by G* = 0.40 K/m over
+# the 350 um center distance (plan_estimates.py section 2); the ladder brackets it.
+EPS2V2 = 1.4783e-6                   # comp_eps.py --Lx 7.5e-4 --Ly 3e-4 --Rave 5e-5 --T0 -20 --alpha 1e-2 --vn 1e-10 --safety 0.25
+LX2V2, LY2V2 = 7.5e-4, 3.0e-4
+R_BIG, R_SMALL = 1.5e-4, 5.0e-5
+# (ID, geometry tag, G [K/m], vapor set, days)
+TYPE2V2 = [
+    ("2A-1", "pairBW", 0, "closed", 150),
+    ("2A-2", "pairBW", 0, "sat", 150),
+    ("2B-1", "pairBW", 0.2, "closed", 150),
+    ("2B-2", "pairBW", 0.4, "closed", 150),
+    ("2B-3", "pairBW", 0.8, "closed", 150),
+    ("2B-4", "pairBW", 2.0, "closed", 60),
+    ("2B-5", "pairBW", 20.0, "closed", 15),
+    ("2B-6", "pairBC", 0.4, "closed", 150),
+    ("2B-7", "pairBC", 20.0, "closed", 15),
+]
+
+
+def type2v2(dry):
+    dtmax = 2 * tau_sub(EPS2V2)
+    print("\nType 2 v2 geometry (eps %.4e, dtmax %.4e)" % (EPS2V2, dtmax))
+    geo = {
+        "pairBW": ([(2.5e-4, R_BIG), (6.0e-4, R_SMALL)], "large cap (150 um) on the warm side (x = 0 end), small (50 um) cold"),
+        "pairBC": ([(1.5e-4, R_SMALL), (5.0e-4, R_BIG)], "large cap (150 um) on the cold side, small (50 um) warm (mirror of pairBW)"),
+    }
+    names = {tag: cap_geometry(f"t2v2_box750x300um_{tag}_R150-50_th60_eps1.48um", LX2V2, LY2V2, caps, EPS2V2,
+                               f"Plan type 2 v2: {what}.", dry, theta0=THETA_BC)
+             for tag, (caps, what) in geo.items()}
+    print("\nType 2 v2 experiments")
+    made, rows = {}, []
+    for rid, gtag, G, vapor, days in TYPE2V2:
+        key = (G, vapor, days)
+        if key not in made:
+            # time-uniform snapshots no closer than 2.2 dtmax (the solver's output check needs > 2 dtmax)
+            n_out = min(N_OUT, int(days * DAY / (2.2 * dtmax)) + 1)
+            mid = "iso_sat" if vapor == "sat" else f"{thermal_tag(G)}_closed"
+            name = f"t2v2_T-20_{mid}_theta60_{days:g}d_ac1e-2"
+            purpose = {("closed", True): "Plan 2A-1 (v2): Gibbs-Thomson exchange alone, water conserved.",
+                       ("sat", True): "Plan 2A-2 (v2): both x faces at rho_vs(T0) (h = 1): the neighbor and the ends compete for the vapor.",
+                       }.get((vapor, G == 0), f"Plan 2B (v2): closed box at G = {G:g} K/m (ripening cancelled at G* = 0.40 K/m).")
+            made[key] = experiment(name, LX2V2, G, "res" if vapor == "sat" else vapor, days, purpose, dry,
+                                   h=1.0, chi=0.0, n_out=n_out)
+        rows.append((f"{rid}v2", names[gtag], made[key]))      # v2 suffix: v1 used the same IDs
+    tests_file(STUDY / "type2v2_tests.txt", "Plan type 2 v2 (larger caps, start at 60 deg)", rows, dry)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--only", default="1,2")
+    ap.add_argument("--only", default="1,2", help="comma list of 1, 2, 2v2")
     a = ap.parse_args()
     want = set(a.only.split(","))
     print(f"theta: caps start at {THETA_WATER:g} deg (water placeholder), lenses at {THETA_BC:g} deg (BC, D1)")
@@ -313,6 +372,8 @@ def main() -> int:
         type1(a.dry_run)
     if "2" in want:
         type2(a.dry_run)
+    if "2v2" in want:
+        type2v2(a.dry_run)
     return 0
 
 
