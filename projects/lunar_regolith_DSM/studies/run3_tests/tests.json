@@ -1343,6 +1343,60 @@
     "0.05"
    ],
    "author": "main session, 2026-11-29 night (overnight repair supervision)"
+  },
+  {
+   "id": "RPGT_JAC",
+   "claim": "Diagnostic (overnight supervision): the generated Jacobian of the current candidate model against finite differences at RP_GT_R5's initial state (no grain, an ice disk), where the S123 model's Newton solver failed its line search at the first iteration of every attempted step.",
+   "runner": "solver",
+   "geometry": "r3_GT_box22um_N147",
+   "experiment": "r3_GT_isothermal_2e4s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "candidate",
+    "-psi_file",
+    "studies/full_run/data/RPGT_JAC/pore_mask.dat",
+    "-initial_cond",
+    "studies/full_run/data/RPGT_JAC/state.dat",
+    "-gen_alpha_c",
+    "0.001",
+    "-gen_theta",
+    "1.5707963267948966",
+    "-gen_h_m",
+    "1.4965986394557823e-07",
+    "-gen_W",
+    "1.4965986394557823e-07",
+    "-gen_xi_g",
+    "1.4965986394557823e-07",
+    "-gen_ell_s",
+    "6.116777418411966e-07",
+    "-gen_bounds_margin",
+    "0.05",
+    "-test_generated",
+    "1"
+   ],
+   "ranks": 1,
+   "wall_minutes": 30,
+   "setup": "setup_GT.py",
+   "setup_args": [
+    "--id",
+    "RPGT_JAC",
+    "--geometry",
+    "r3_GT_box22um_N147",
+    "--radius",
+    "5e-06",
+    "--model",
+    "candidate"
+   ],
+   "check": "check_selftest.py",
+   "check_args": [
+    "--jacobian-tol",
+    "1e-6",
+    "--residual-tol",
+    "1e300"
+   ],
+   "author": "main session, 2026-11-29 night"
   }
  ]
 }
