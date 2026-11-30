@@ -1,1 +1,1 @@
-/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/workflows/model-development/goal/goal_v3.json
+/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/workflows/model-development/goal/goal_v3r.json
