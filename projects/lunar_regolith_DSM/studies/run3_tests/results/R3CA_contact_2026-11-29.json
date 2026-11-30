@@ -1,0 +1,83 @@
+{
+ "comment": "Run-3 ice-grain contact tests, 2026-11-29, first runs on run 3's model (per-field Newton tolerances). film_gas_share = gas_fraction/(ice+gas) at wall-band nodes whose pore-side neighbor 1 um up is ice (check_CA.py); check_CA_direct.json in each run folder is check_CA.py run directly on the unfinished runs. R3CA_90_ext: phi set to its wall value inside the grain at t = 0 instead of the model's from_contract value 0.",
+ "runs": {
+  "R3CA_90": {
+   "run_folder": "/Users/jacksonbaglino/SimulationResults/review_scratch/2026-11-29_run3_contact/R3CA_90/runs/r3_CA_box24x14um_N240x140/2026-11-29__16.31.50_r3_CA_isothermal_5e6s_md_R3CA_90",
+   "t_end_s": 6.3318,
+   "domain_errors": 51,
+   "timed_out": false
+  },
+  "R3CA_90_trace": {
+   "run_folder": "/Users/jacksonbaglino/SimulationResults/review_scratch/2026-11-29_run3_contact/R3CA_90_trace/runs/r3_CA_box24x14um_N240x140/2026-11-29__16.37.03_r3_CA_isothermal_5e6s_md_R3CA_90_trace",
+   "t_end_s": 6.555791,
+   "domain_errors": 0,
+   "timed_out": false,
+   "n_snapshots": 45,
+   "film_share_first": 1.0,
+   "film_share_last": 0.8453828514750178,
+   "film_share_max": 1.0,
+   "grain_ice_max": 0.0004471588574908705,
+   "theta_last": 90.58959544003864
+  },
+  "R3CA_90_ext": {
+   "run_folder": "/Users/jacksonbaglino/SimulationResults/review_scratch/2026-11-29_run3_contact/R3CA_90_ext/runs/r3_CA_box24x14um_N240x140/2026-11-29__18.14.51_r3_CA_isothermal_5e6s_md_R3CA_90_ext",
+   "t_end_s": 6.756268,
+   "domain_errors": 0,
+   "timed_out": false,
+   "n_snapshots": 44,
+   "film_share_first": 0.03566402473041541,
+   "film_share_last": 0.03214963731558784,
+   "film_share_max": 0.03568172697867278,
+   "grain_ice_max": 0.0004534240763479248,
+   "theta_last": 90.00199731928173
+  },
+  "R3CA_60": {
+   "run_folder": "/Users/jacksonbaglino/SimulationResults/review_scratch/2026-11-29_run3_contact/R3CA_60/runs/r3_CA_box24x14um_N240x140/2026-11-29__16.43.19_r3_CA_isothermal_5e6s_md_R3CA_60",
+   "t_end_s": 0.6901454,
+   "domain_errors": 51,
+   "timed_out": false,
+   "n_snapshots": 2,
+   "film_share_first": 1.0,
+   "film_share_last": 1.0,
+   "film_share_max": 1.0,
+   "grain_ice_max": 2.9563202248388053e-10,
+   "theta_last": 90.00000064876573
+  },
+  "R3CA_120": {
+   "run_folder": "/Users/jacksonbaglino/SimulationResults/review_scratch/2026-11-29_run3_contact/R3CA_120/runs/r3_CA_box24x14um_N240x140/2026-11-29__16.50.23_r3_CA_isothermal_5e6s_md_R3CA_120",
+   "t_end_s": 1572.429,
+   "domain_errors": 51,
+   "timed_out": false,
+   "n_snapshots": 2,
+   "film_share_first": 1.0,
+   "film_share_last": 1.0,
+   "film_share_max": 1.0,
+   "grain_ice_max": 3.1431915499819423e-10,
+   "theta_last": 89.99999930476912
+  },
+  "R3FILM_90": {
+   "run_folder": "/Users/jacksonbaglino/SimulationResults/review_scratch/2026-11-29_run3_contact/R3FILM_90/runs/r3_CA_box24x14um_N240x140/2026-11-29__17.02.17_r3_CA_isothermal_5e6s_md_R3FILM_90",
+   "t_end_s": 220.5755,
+   "domain_errors": 0,
+   "timed_out": true,
+   "n_snapshots": 2,
+   "film_share_first": 1.0,
+   "film_share_last": 1.0,
+   "film_share_max": 1.0,
+   "grain_ice_max": 2.8394800112001286e-10,
+   "theta_last": null
+  },
+  "R3FILM_150": {
+   "run_folder": "/Users/jacksonbaglino/SimulationResults/review_scratch/2026-11-29_run3_contact/R3FILM_150/runs/r3_CA_box24x14um_N240x140/2026-11-29__17.32.18_r3_CA_isothermal_5e6s_md_R3FILM_150",
+   "t_end_s": 7291.831,
+   "domain_errors": 0,
+   "timed_out": true,
+   "n_snapshots": 2,
+   "film_share_first": 1.0,
+   "film_share_last": 1.0,
+   "film_share_max": 1.0,
+   "grain_ice_max": 3.352128359605378e-10,
+   "theta_last": null
+  }
+ }
+}
