@@ -676,7 +676,11 @@ def build(model_path, out_dir):
     M.solver = json.loads(side.read_text()) if side.exists() else {}
     na = M.solver.get("newton_atol")
     if na is not None and set(na) != set(M.fields):
-        raise Reject(f"{side.name}: newton_atol must name exactly the fields {M.fields}, got {sorted(na)}")
+        # A model whose fields changed (the full run's candidate is rewritten by the agents): keep the values of
+        # the fields that still exist; a field without one uses the SNES tolerances (-1 in the descriptor).
+        print(f"codegen: {side.name} names {sorted(na)}, the model has {M.fields}; fields without a value use the "
+              "SNES tolerances", file=sys.stderr)
+        M.solver = {**M.solver, "newton_atol": {f: na.get(f, -1.0) for f in M.fields}}
     out = Path(out_dir)
     cname = f"gen_{M.name}.c"
     ctext = generate_c(M, text, sha)

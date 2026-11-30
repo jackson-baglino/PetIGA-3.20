@@ -111,7 +111,7 @@ class TestGeneration(unittest.TestCase):
 
     def test_committed_files_are_current(self):
         for path in sorted(MODELS.glob("*.json")):
-            if path.stem == "candidate":        # the full run's working copy, not a committed model
+            if path.stem == "candidate" or path.name.endswith(".solver.json"):   # working copy; solver settings
                 continue
             self.assertEqual(codegen.main([str(path), "--out", str(ROOT / "src" / "generated"), "--check"]), 0)
 
@@ -249,13 +249,14 @@ class TestSolverSidecar(unittest.TestCase):
             sha = re.search(r"[0-9a-f]{64}", p).group(0)
             self.assertIn(sha, c)
 
-    def test_newton_atol_must_name_every_field(self):
+    def test_newton_atol_for_a_missing_field_falls_back(self):
         with tempfile.TemporaryDirectory() as d:
             m = Path(d) / "heat_psi.json"
             m.write_bytes((MODELS / "heat_psi.json").read_bytes())
             (Path(d) / "heat_psi.solver.json").write_text(json.dumps({"newton_atol": {"phi": 1e-11}}))
-            with self.assertRaises(Reject):
-                codegen.build(m, d)
+            files, _ = codegen.build(m, d)
+            c = next(txt for p, txt in files.items() if p.name == "gen_heat_psi.c")
+            self.assertIn("static const PetscReal newton_atol[1] = {-1.0};", c)
 
 
 class TestContractRoundTrip(unittest.TestCase):
