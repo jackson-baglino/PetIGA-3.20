@@ -1,0 +1,10 @@
+# Run-3 ice-grain contact tests: isothermal -20 C, closed box, alpha_c = 1 (set in tests.json) so that the
+# cap reshapes within the run. Estimate: a cap of radius 5 um moves at about D rho_vs d0 / (rho_i R l) ~ 1e-12 m/s
+# (diffusion-limited at alpha_c = 1), so a few um of reshaping take a few 1e6 s.
+-temp -20.0
+-humidity 1.0
+-grad_temp0 0.0,0.0,0.0
+-t_final 5.0e6
+-dtmax 5.0e4
+-outp 0
+-n_out 21

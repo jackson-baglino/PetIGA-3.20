@@ -122,3 +122,26 @@ class Setup3(C.Setup):
         self.ws.write_vec(path, arr)
         print(f"wrote {path}: pore_mask range [{mask.min():.4g}, {mask.max():.4g}], aux names {names}")
         return path
+
+
+def write_consistent_psi_s(s, path, mask2d, Lx, Nx, Ly, Ny, ell):
+    """Replace psi_s in the state file `path` (written by Setup3.write_state) by its smoothed solution
+    (consistent_psi_s), as setup_W.py does; returns the psi_s array."""
+    nx, ny = s.shape3[0], s.shape3[1]
+    arr = C.read_nodes(path, (nx, ny), len(s.mod.FIELDS))
+    psi = consistent_psi_s(mask2d, Lx, Nx, Ly, Ny, ell)
+    arr[..., list(s.mod.FIELDS).index("psi_s")] = psi
+    s.ws.write_vec(path, arr[:, :, None, :])
+    print(f"psi_s replaced by its smoothed solution: range [{psi.min():.4g}, {psi.max():.4g}]")
+    return psi
+
+
+def d0_at(T_C):
+    """Capillary length d0 = gamma_iv m_w / (rho_i k_B T) [m] (the brief's definition), parameters.json values."""
+    return pval("gamma_iv") * M_W / (pval("rho_i") * K_B * (float(T_C) + 273.15))
+
+
+def cap_radius(area, theta):
+    """Radius of a circular ice cap of the given area (per unit depth) on a flat wall at contact angle theta
+    (radians, measured through the ice): area = R^2 (theta - sin theta cos theta)."""
+    return math.sqrt(area / (theta - math.sin(theta) * math.cos(theta)))

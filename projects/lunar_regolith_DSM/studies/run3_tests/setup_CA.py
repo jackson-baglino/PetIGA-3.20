@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Setup of run-3 ice-grain contact tests: ice on a flat grain wall in a closed box, isothermal.
+
+    setup_CA.py --project P --model run3 --id R3CA_60 --geometry r3_CA_box24x14um_N240 --shape cap --theta-deg 60
+    setup_CA.py ... --id R3FILM_150 --shape layer --theta-deg 150
+
+The grain fills y < y_w = 4 um (pore_mask 0 there, 1 above, at the nodes; psi_s at the solution of the model's
+smoothing equation, common3.write_consistent_psi_s).
+--shape cap:   a half-disk of ice, centre (12, 4) um, radius 5 um: contact angle 90 deg at the start. At the
+               prescribed angle theta the area-preserving equilibrium cap has radius R_eq (common3.cap_radius);
+               the gas starts at rho_vs (1 + d0/R_eq), its equilibrium level.
+--shape layer: a flat ice layer on the wall over the whole width, 4 um < y < 9 um; gas at rho_vs (flat ice).
+ice_fraction = pore_mask * phi_0, phi_0 the model's flat profile (common3.interface_profile) with width W. T = -20 C.
+Resolution (user, 2026-11-29: 5 to 10 elements across the 0.05-0.95 band of an interface): W = xi_g = 0.15 um on
+a mesh h = 0.1 um, i.e. 2 ln 19 W / sqrt 2 / h = 6.2 elements across the ice band and 2 ln 10 xi_g / h = 6.9
+across the wall band; h_m = h and ell_s = sqrt(h_m R_gmin) (run3_S107.json rules).
+"""
+import math
+import os
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common3 import (C, R_GMIN, Setup3, cap_radius, d0_at, interface_profile, rho_vs,  # noqa: E402
+                     write_consistent_psi_s)
+
+Y_WALL = 4.0e-6
+W_TEST = 1.5e-7          # m, ice-gas width and grain-wall width of these tests
+
+
+def main(argv=None):
+    ap = Setup3.parser(__doc__)
+    ap.add_argument("--id", required=True)
+    ap.add_argument("--geometry", required=True)
+    ap.add_argument("--shape", choices=("cap", "layer"), required=True)
+    ap.add_argument("--theta-deg", type=float, required=True)
+    ap.add_argument("--temp", type=float, default=-20.0)
+    a = ap.parse_args(argv)
+    s = Setup3(a.id, a.geometry, a)
+    opts = C.read_opts_files(s.opts_paths)
+    Lx, Ly, Nx, Ny = float(opts["-Lx"]), float(opts["-Ly"]), int(opts["-Nx"]), int(opts["-Ny"])
+    h = Lx / Nx
+    um = 1e-6
+    mask = (s.Y > Y_WALL).astype(float)
+    if a.shape == "cap":
+        R0 = 5 * um
+        ice = mask * interface_profile(np.hypot(s.X - 12 * um, s.Y - Y_WALL), R0, W_TEST)
+        R_eq = cap_radius(0.5 * math.pi * R0 ** 2, math.radians(a.theta_deg))
+        rho = float(rho_vs(a.temp)) * (1.0 + d0_at(a.temp) / R_eq)
+        print(f"cap: R0 = {R0:.3g} m at 90 deg; equilibrium at {a.theta_deg} deg: R_eq = {R_eq:.4g} m, "
+              f"base {2 * R_eq * math.sin(math.radians(a.theta_deg)):.4g} m")
+    else:
+        ice = mask * interface_profile(s.Y, 9 * um, W_TEST)
+        rho = float(rho_vs(a.temp))
+    s.write_mask(mask)
+    ell = math.sqrt(h * R_GMIN)
+    par = {"temp0": a.temp, "h_m": h, "W": W_TEST, "xi_g": W_TEST, "ell_s": ell, "alpha_c": 1.0,
+           "theta": math.radians(a.theta_deg)}
+    path = s.write_state(mask, ice, a.temp, rho, par=par)
+    write_consistent_psi_s(s, path, mask[..., 0], Lx, Nx, Ly, Ny, ell)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
