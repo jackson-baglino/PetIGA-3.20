@@ -1,0 +1,10 @@
+{
+ "id": "RP_W",
+ "pass": false,
+ "passed_run_test": false,
+ "check": null,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S166_test/RP_W/runs/r3_box20um_N134/2026-11-30__10.53.20_r3_closed_20s_md_RP_W",
+ "wall_seconds": 1500.1,
+ "error": null,
+ "details": null
+}

@@ -1467,7 +1467,7 @@
   },
   {
    "id": "RPW_mon",
-   "claim": "Diagnostic (repair supervision): RP_W on the S142 model with per-field Newton norms.",
+   "claim": "Diagnostic (repair supervision): RP_W on the current candidate model with per-field Newton norms, to 6e-5 s.",
    "runner": "solver",
    "geometry": "r3_box20um_N134",
    "experiment": "r3_closed_20s",
@@ -1503,7 +1503,7 @@
     "-snes_max_it",
     "12",
     "-t_final",
-    "3e-6"
+    "6e-5"
    ],
    "ranks": 1,
    "wall_minutes": 25,

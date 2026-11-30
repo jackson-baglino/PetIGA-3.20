@@ -14,3 +14,5 @@ Scooby-Doo, where are you? milestone: milestone tests used its 40 steps
 run folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254
 Ruh-roh: config: launcher refused step S154: refusing a real model call without a red-team PASS on the current barriers (run `launch.py velma-mathematician --task 20261125-201254_S154_model --redteam` first):
   the latest red-team PASS (20261130-003753_redteam) was on other barriers; changed since: scripts/agentkit/run_line.py
+run folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254
+Scooby-Doo, where are you? milestone: milestone tests used its 60 steps

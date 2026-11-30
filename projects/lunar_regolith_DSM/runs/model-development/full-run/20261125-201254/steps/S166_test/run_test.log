@@ -1,0 +1,3 @@
+{"id": "RP_W", "pass": false, "wall_seconds": 1500.1, "caps": {"ranks": 1, "wall_minutes": 25.0, "grid": [134, 134, 1], "dof": 3, "total_dofs": 53868, "dofs_per_rank": 53868}, "result": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S166_test/RP_W/20261130-105320.json"}
+
+--- stderr

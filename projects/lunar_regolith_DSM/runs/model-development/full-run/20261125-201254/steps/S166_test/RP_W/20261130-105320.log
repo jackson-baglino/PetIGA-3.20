@@ -123,3 +123,113 @@ GEN step     8  t 2.698477e-05  dt 1.0000e-05  int(ice) 1.319965e-11  int(T) -8.
   Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
 Reduce time step: 1.000e-05 --> 7.499e-06 (rtol*=10 next time iteration)
 GEN step     9  t 3.448371e-05  dt 7.4989e-06  int(ice) 1.319965e-11  int(T) -8.000040e-09
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-06 --> 5.623e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-06 --> 4.217e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-06 --> 3.162e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-06 --> 2.371e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 2.371e-06 --> 1.778e-06 (rtol*=10 next time iteration)
+GEN step    10  t 3.626199e-05  dt 1.7783e-06  int(ice) 1.319965e-11  int(T) -8.000042e-09
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-06 --> 1.334e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-06 --> 7.499e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-07 --> 5.623e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-07 --> 4.217e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-07 --> 3.162e-07 (rtol*=10 next time iteration)
+GEN step    11  t 3.657822e-05  dt 3.1623e-07  int(ice) 1.319965e-11  int(T) -8.000042e-09
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-07 --> 2.371e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 2.371e-07 --> 1.778e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-07 --> 1.334e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-07 --> 7.499e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-08 --> 5.623e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-08 --> 4.217e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-08 --> 3.162e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-08 --> 2.371e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 2.371e-08 --> 1.778e-08 (rtol*=10 next time iteration)
+GEN step    12  t 3.659600e-05  dt 1.7783e-08  int(ice) 1.319965e-11  int(T) -8.000042e-09
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-08 --> 1.334e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-08 --> 1.000e-08 (rtol*=10 next time iteration)
+[0]PETSC ERROR: ------------------------------------------------------------------------
+[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
+[0]PETSC ERROR: ---------------------  Stack Frames ------------------------------------
+[0]PETSC ERROR: The line numbers in the error traceback are not always exact.
+[0]PETSC ERROR: #1 IGAElementBuildTabulation() at /Users/jacksonbaglino/PetIGA-3.20/src/petigaelem.c:798
+[0]PETSC ERROR: #2 IGAElementBeginPoint() at /Users/jacksonbaglino/PetIGA-3.20/src/petigaelem.c:463
+[0]PETSC ERROR: #3 IGAComputeIFunction() at /Users/jacksonbaglino/PetIGA-3.20/src/petigats.c:86
+[0]PETSC ERROR: #4 IGATSFormIFunction() at /Users/jacksonbaglino/PetIGA-3.20/src/petigats.c:541
+[0]PETSC ERROR: #5 TS callback implicit function
+[0]PETSC ERROR: #6 TSComputeIFunction() at /Users/jacksonbaglino/Petsc-3.20/src/ts/interface/ts.c:821
+[0]PETSC ERROR: #7 SNESTSFormFunction_Alpha() at /Users/jacksonbaglino/Petsc-3.20/src/ts/impls/implicit/alpha/alpha1.c:372
+[0]PETSC ERROR: #8 SNESTSFormFunction() at /Users/jacksonbaglino/Petsc-3.20/src/ts/interface/ts.c:4400
+[0]PETSC ERROR: #9 SNESTSFormFunction_DomainErrSync() at src/lunar_main.c:24
+[0]PETSC ERROR: #10 SNES callback function
+[0]PETSC ERROR: #11 SNESComputeFunction() at /Users/jacksonbaglino/Petsc-3.20/src/snes/interface/snes.c:2391
+[0]PETSC ERROR: #12 SNESLineSearchApply_Basic() at /Users/jacksonbaglino/Petsc-3.20/src/snes/linesearch/impls/basic/linesearchbasic.c:33
+[0]PETSC ERROR: #13 SNESLineSearchApply() at /Users/jacksonbaglino/Petsc-3.20/src/snes/linesearch/interface/linesearch.c:606
+[0]PETSC ERROR: #14 SNESSolve_NEWTONLS() at /Users/jacksonbaglino/Petsc-3.20/src/snes/impls/ls/ls.c:229
+[0]PETSC ERROR: #15 SNESSolve() at /Users/jacksonbaglino/Petsc-3.20/src/snes/interface/snes.c:4635
+[0]PETSC ERROR: #16 TSAlpha_SNESSolve() at /Users/jacksonbaglino/Petsc-3.20/src/ts/impls/implicit/alpha/alpha1.c:99
+[0]PETSC ERROR: #17 TSStep_Alpha() at /Users/jacksonbaglino/Petsc-3.20/src/ts/impls/implicit/alpha/alpha1.c:225
+[0]PETSC ERROR: #18 TSStep() at /Users/jacksonbaglino/Petsc-3.20/src/ts/interface/ts.c:3379
+[0]PETSC ERROR: #19 TSSolve() at /Users/jacksonbaglino/Petsc-3.20/src/ts/interface/ts.c:4015
+[0]PETSC ERROR: #20 GenRun() at src/generated_driver.c:654
+application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
