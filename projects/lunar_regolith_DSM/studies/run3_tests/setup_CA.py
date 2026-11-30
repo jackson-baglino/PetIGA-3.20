@@ -11,6 +11,9 @@ smoothing equation, common3.write_consistent_psi_s).
                the gas starts at rho_vs (1 + d0/R_eq), its equilibrium level.
 --shape layer: a flat ice layer on the wall over the whole width, 4 um < y < 9 um; gas at rho_vs (flat ice).
 ice_fraction = pore_mask * phi_0, phi_0 the model's flat profile (common3.interface_profile) with width W. T = -20 C.
+--extend-phi (diagnostic, model-specific: writes run 3's field phi directly): inside the grain mask, phi is set to
+its value at the wall above (extension along the wall normal), instead of the 0 that the model's from_contract
+gives there. 2026-11-29, user: separates the gas layer made by the initial mapping from one made by the equations.
 Resolution (user, 2026-11-29: 5 to 10 elements across the 0.05-0.95 band of an interface): W = xi_g = 0.15 um on
 a mesh h = 0.1 um, i.e. 2 ln 19 W / sqrt 2 / h = 6.2 elements across the ice band and 2 ln 10 xi_g / h = 6.9
 across the wall band; h_m = h and ell_s = sqrt(h_m R_gmin) (run3_S107.json rules).
@@ -36,6 +39,7 @@ def main(argv=None):
     ap.add_argument("--shape", choices=("cap", "layer"), required=True)
     ap.add_argument("--theta-deg", type=float, required=True)
     ap.add_argument("--temp", type=float, default=-20.0)
+    ap.add_argument("--extend-phi", action="store_true")
     a = ap.parse_args(argv)
     s = Setup3(a.id, a.geometry, a)
     opts = C.read_opts_files(s.opts_paths)
@@ -59,6 +63,16 @@ def main(argv=None):
            "theta": math.radians(a.theta_deg)}
     path = s.write_state(mask, ice, a.temp, rho, par=par)
     write_consistent_psi_s(s, path, mask[..., 0], Lx, Nx, Ly, Ny, ell)
+    if a.extend_phi:
+        nx, ny = s.shape3[0], s.shape3[1]
+        arr = C.read_nodes(path, (nx, ny), len(s.mod.FIELDS))
+        k = list(s.mod.FIELDS).index("phi")
+        j_wall = int(np.argmax(mask[0, :, 0] > 0.5))          # first pore node row above the flat wall
+        for j in range(j_wall):
+            arr[:, j, k] = arr[:, j_wall, k]
+        s.ws.write_vec(path, arr[:, :, None, :])
+        print(f"phi extended into the grain from node row {j_wall} (y = {s.Y[0, j_wall, 0]:.4g} m): "
+              f"phi in the grain now [{arr[:, :j_wall, k].min():.4g}, {arr[:, :j_wall, k].max():.4g}]")
     return 0
 
 
