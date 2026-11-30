@@ -1,0 +1,10 @@
+# Run-3 repair tests (2026-11-29 night): the ice-grain contact tests over 200 s at -20 C. The 5e6 s runs did not
+# finish in 30 minutes; 200 s is long enough to see whether a gas layer forms or closes at the contact and whether
+# the fields stay in their bounds, not long enough for a cap to change its contact angle.
+-temp -20.0
+-humidity 1.0
+-grad_temp0 0.0,0.0,0.0
+-t_final 200.0
+-dtmax 50.0
+-outp 0
+-n_out 11

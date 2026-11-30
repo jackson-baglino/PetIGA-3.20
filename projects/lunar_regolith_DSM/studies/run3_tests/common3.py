@@ -127,6 +127,9 @@ class Setup3(C.Setup):
 def write_consistent_psi_s(s, path, mask2d, Lx, Nx, Ly, Ny, ell):
     """Replace psi_s in the state file `path` (written by Setup3.write_state) by its smoothed solution
     (consistent_psi_s), as setup_W.py does; returns the psi_s array."""
+    if "psi_s" not in s.mod.FIELDS:          # a model without this smoothing field (the agents may change it)
+        print(f"model {s.mod.NAME} has no field psi_s; initial state left as its from_contract wrote it")
+        return None
     nx, ny = s.shape3[0], s.shape3[1]
     arr = C.read_nodes(path, (nx, ny), len(s.mod.FIELDS))
     psi = consistent_psi_s(mask2d, Lx, Nx, Ly, Ny, ell)

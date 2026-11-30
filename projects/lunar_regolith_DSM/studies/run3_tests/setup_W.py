@@ -15,7 +15,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common3 import C, R_GMIN, Setup3, consistent_psi_s, interface_profile, rho_vs  # noqa: E402
+from common3 import R_GMIN, Setup3, interface_profile, rho_vs, write_consistent_psi_s  # noqa: E402
 
 H = 2.0e-5 / 134      # m, mesh spacing of r3_box20um_N134 (= W)
 
@@ -38,14 +38,7 @@ def main(argv=None):
            "theta": np.pi / 2}
     path = s.write_state(mask, ice, -20.0, a.rho_v_frac * float(rho_vs(-20.0)), par=par)
     # psi_s at the solution of its own equation (no time derivative), not the sharp mask (common3.consistent_psi_s)
-    nx, ny = s.shape3[0], s.shape3[1]
-    nf = len(s.mod.FIELDS)
-    arr = C.read_nodes(path, (nx, ny), nf)                  # (nx, ny, nf), the layout write_vec wrote
-    k = list(s.mod.FIELDS).index("psi_s")
-    psi = consistent_psi_s(mask[..., 0], 2.0e-5, 134, 2.0e-5, 134, par["ell_s"])
-    arr[..., k] = psi
-    s.ws.write_vec(path, arr[:, :, None, :])
-    print(f"psi_s replaced by its smoothed solution: range [{psi.min():.4g}, {psi.max():.4g}]")
+    write_consistent_psi_s(s, path, mask[..., 0], 2.0e-5, 134, 2.0e-5, 134, par["ell_s"])
     return 0
 
 

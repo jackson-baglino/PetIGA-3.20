@@ -1,0 +1,17 @@
+{
+ "locked": "2026-11-29T21:52:02",
+ "by": "main session, provisional, for the overnight repair run the user asked for on 2026-11-29; tolerances as written by the main session, to be reviewed and re-locked by the user",
+ "files": {
+  "tests.json": "4c0fb9c7c08d418ccf653bdf3a2b569ead304a006d51366715a52b44d1592582",
+  "check_W.py": "1705eee3d2e512bfa4ec193980d8e66ec31884d74740b5654963d7e3d284cc63",
+  "setup_W.py": "67514cc82f1964ba7329929fdda92da8b9ccfe99f75ade9f6ec4ddba810a9ec0",
+  "check_GT.py": "22f4795bd29e47d9671ffb836fdb2509b10ef405a3c64f7b21fbdf5a4181cd70",
+  "setup_GT.py": "250b3cfeabb54fffe2f658f5989850b5d9fdf0f2234ea2e92d4bab45f8d0e282",
+  "check_CA.py": "37db407fca4ab297fccc0532a951b60e23782ea82e941f74f2da91db15746c45",
+  "setup_CA.py": "1bd3427d73b68ecbbeefb97c2818ba2ee699ecd2b96efb0585c204f92ee4a6ac",
+  "check_selftest.py": "e5ea02600d5e92dec6e07372c4298e60cdfe6b8811a46a7293037381ecae65b9",
+  "common3.py": "9d3904aa4c7db7df0fe91be271ce76349775ddc5f9f7e70443b81fc629175ae9",
+  "exact_integrals.py": "6708eafba48dff29646c74f485644ffd06bd9e31c63b50a7ba89a7cf2b5d89f3",
+  "profile_diagnostics.py": "ce818d6f9e8c83217f0fa21e7612d75735982b89fe7f88c511909b711814cf9d"
+ }
+}
