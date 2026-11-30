@@ -947,6 +947,60 @@
     "0.01"
    ],
    "author": "main session, 2026-11-29: ice-grain contact tests asked for by the user; written from the brief's wetting requirement (section 3.7: Young's angle, no gas layer between ice and a grain it touches); mesh by the user's rule (5-10 elements across an interface band); tolerances to be locked by the user"
+  },
+  {
+   "id": "R3W_mon",
+   "claim": "Energy-drift diagnostic: R3W with the default tolerances, printing each field's residual norm at every Newton iteration, to see which fields the per-field test accepts and at what residual. R3W_tight (per-field rtol 1e-9, atol and stol off) did not finish one step in 25 min: the whole residual norm stalled at 1.2e-12 from 1.75e-12 and Newton hit its 50-iteration limit 29 times.",
+   "runner": "solver",
+   "geometry": "r3_box20um_N134",
+   "experiment": "r3_closed_20s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "run3",
+    "-t_start",
+    "0",
+    "-dt_start",
+    "1e-6",
+    "-psi_file",
+    "studies/full_run/data/R3W_mon/pore_mask.dat",
+    "-initial_cond",
+    "studies/full_run/data/R3W_mon/state.dat",
+    "-gen_alpha_c",
+    "0.001",
+    "-gen_theta",
+    "1.5707963267948966",
+    "-gen_h_m",
+    "1.492537313432836e-07",
+    "-gen_W",
+    "1.492537313432836e-07",
+    "-gen_xi_g",
+    "1.492537313432836e-07",
+    "-gen_ell_s",
+    "6.108472217815262e-07",
+    "-gen_bounds_margin",
+    "0.05",
+    "-gen_monitor_fields",
+    "-snes_converged_reason"
+   ],
+   "ranks": 1,
+   "wall_minutes": 25,
+   "setup": "setup_W.py",
+   "setup_args": [
+    "--id",
+    "R3W_mon",
+    "--model",
+    "run3"
+   ],
+   "check": "check_W.py",
+   "check_args": [
+    "--tol",
+    "0.02",
+    "--sat-tol",
+    "0.05"
+   ],
+   "author": "main session, 2026-11-29: energy diagnostics approved by the user"
   }
  ]
 }
