@@ -1155,6 +1155,61 @@
     "1"
    ],
    "author": "main session, 2026-11-29"
+  },
+  {
+   "id": "R3W_default",
+   "claim": "Check of the default: R3W to t = 6 s with no tolerance flags, so the per-field Newton tolerances come from run3_S107.solver.json through the generated code (2026-11-29). The model's own energy must match R3W_atol (1.05e-12 J/m at 5.3 s), not R3W (7.1e-10 J/m).",
+   "runner": "solver",
+   "geometry": "r3_box20um_N134",
+   "experiment": "r3_closed_20s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "run3",
+    "-t_start",
+    "0",
+    "-dt_start",
+    "1e-6",
+    "-psi_file",
+    "studies/full_run/data/R3W_default/pore_mask.dat",
+    "-initial_cond",
+    "studies/full_run/data/R3W_default/state.dat",
+    "-gen_alpha_c",
+    "0.001",
+    "-gen_theta",
+    "1.5707963267948966",
+    "-gen_h_m",
+    "1.492537313432836e-07",
+    "-gen_W",
+    "1.492537313432836e-07",
+    "-gen_xi_g",
+    "1.492537313432836e-07",
+    "-gen_ell_s",
+    "6.108472217815262e-07",
+    "-gen_bounds_margin",
+    "0.05",
+    "-t_final",
+    "6.0",
+    "-snes_converged_reason"
+   ],
+   "ranks": 1,
+   "wall_minutes": 25,
+   "setup": "setup_W.py",
+   "setup_args": [
+    "--id",
+    "R3W_default",
+    "--model",
+    "run3"
+   ],
+   "check": "check_W.py",
+   "check_args": [
+    "--tol",
+    "0.02",
+    "--sat-tol",
+    "0.05"
+   ],
+   "author": "main session, 2026-11-29"
   }
  ]
 }
