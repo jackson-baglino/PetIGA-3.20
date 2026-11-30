@@ -405,17 +405,27 @@ def contract_checks(model, contract_py, tmp):
             g = rng.uniform(0.0, 1.0) if rng.random() < 0.5 else 1.0
             c = mod.to_contract(u, {GEOM: g}, par)
             back = mod.from_contract(c, {GEOM: g}, par)
-            for k in u:
-                if k in evolving:
-                    worst_rt = max(worst_rt, abs(float(back[k]) - u[k]) / max(abs(u[k]), 1e-30))
+            if g == 1.0:
+                # no grain: every evolving field must come back exactly
+                for k in u:
+                    if k in evolving:
+                        worst_rt = max(worst_rt, abs(float(back[k]) - u[k]) / max(abs(u[k]), 1e-30))
+            else:
+                # in the diffuse grain surface a field may have no effect on the outputs there (2026-11-30, run 3's
+                # repair: the ice field inside the grain), so it need not come back; the outputs must: converting
+                # the recovered fields forward again gives the same output quantities
+                c2 = mod.to_contract({**u, **{k: back[k] for k in back}}, {GEOM: g}, par)
+                for k in c:
+                    worst_rt = max(worst_rt, abs(float(c2[k]) - float(c[k])) / max(abs(float(c[k])), 1e-30))
             worst_vol = max(worst_vol, float(c["ice_fraction"]) + float(c["gas_fraction"]) - 1.0)
             for k in ("ice_fraction", "gas_fraction"):
                 if not -1e-12 <= float(c[k]) <= 1 + 1e-12:
                     bad_range.append(f"{k}={float(c[k]):.3g}")
         checks.append({"check": "contract round trip of the fields with a time derivative", "pass": worst_rt < 1e-9,
-                       "details": f"worst relative error {worst_rt:.2e} over 20 random states, fields "
-                                  f"{sorted(evolving)} (fields without a time derivative are solved each step and "
-                                  "need only a finite starting value)"})
+                       "details": f"worst relative error {worst_rt:.2e} over 20 random states: fields "
+                                  f"{sorted(evolving)} where pore_mask = 1; the output quantities after a second "
+                                  "forward conversion where 0 < pore_mask < 1 (fields without a time derivative "
+                                  "are solved each step and need only a finite starting value)"})
         checks.append({"check": "ice + gas <= 1", "pass": worst_vol < 1e-9,
                        "details": f"largest ice + gas - 1 = {worst_vol:.2e}"})
         checks.append({"check": "fractions in [0, 1]; every field has a test_range", "pass": not bad_range,
