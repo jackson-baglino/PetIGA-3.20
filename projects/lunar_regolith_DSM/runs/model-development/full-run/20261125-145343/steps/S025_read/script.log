@@ -1,0 +1,38 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_read.py --paper-id jafari_2020_51fe --questions runs/model-development/full-run/20261125-145343/steps/S025_read/questions.json --out runs/model-development/full-run/20261125-145343/steps/S025_read/untrusted
+--- stdout
+{
+ "paper_id": "jafari_2020_51fe",
+ "copy": "5974e19b33e5ac48",
+ "pages": 25,
+ "questions": 4,
+ "claims": 34,
+ "claims_by_question": {
+  "Q1": 3,
+  "Q2": 2,
+  "Q3": 1,
+  "Q4": 28
+ },
+ "quote_ok": 31,
+ "quote_on_cited_page": 31,
+ "symbols": 34,
+ "flags": 9,
+ "equations_mineru": 18,
+ "equations_mineru_numbered": 18,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {
+  "0": 31
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 205028,
+  "cache_read_input_tokens": 169174,
+  "output_tokens": 25819,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}
+
+--- stderr
+

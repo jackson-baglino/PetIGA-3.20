@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "chen_2010_1e03",
+  "doi": "10.1002/hyp.7787",
+  "title": "Structural evolution during ice‐sphere sintering",
+  "year": 2010,
+  "copy_sha256": "d4dfd858a224911e775af4ac66e9992f8ebe4a20f43b4b01abba8db5a327dd30",
+  "content": "library/papers/chen_2010_1e03/content/d4dfd858a224911e",
+  "exists": false
+ }
+}
+{
+ "paper_id": "chen_2010_1e03",
+ "doi": "10.1002/hyp.7787",
+ "copy_sha256": "d4dfd858a224911e775af4ac66e9992f8ebe4a20f43b4b01abba8db5a327dd30",
+ "pages": 7,
+ "equations": 1,
+ "numbered_equations": 0,
+ "headings": 11,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 2033,
+ "seconds": 78.9,
+ "event": {
+  "time": "2026-11-25T16:39:26",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "chen_2010_1e03",
+  "doi": "10.1002/hyp.7787",
+  "copy_sha256": "d4dfd858a224911e775af4ac66e9992f8ebe4a20f43b4b01abba8db5a327dd30",
+  "card_sha256": "b0e2d9cf568e65589960f4ab746aefbd6561a3019f8a241e86103744426e3ce9",
+  "manifest_sha256": "135532bd1f9673d7777f928160ca2d89ec9665fc422ff40457ecac9d387b5fae",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

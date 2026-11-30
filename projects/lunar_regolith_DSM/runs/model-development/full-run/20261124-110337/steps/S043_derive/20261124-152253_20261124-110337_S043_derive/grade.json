@@ -1,0 +1,35 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 1
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['psi', 'phi', 'rho_v', 'T', 'D_v']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "1 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": "kg / m ** 3 / s"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "13 of 13 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: R_vap + R_ice - R_013 = 0 ; d_t W - div F1 - R_013 = 0\\n    vapor storage weight = (1 - phi(x, y, z, t))*psi(x, y, z) ; flux weight F1/(D_v grad rho_v) = (1 - phi(x, y, z, t))*psi(x, y, z) ; equal: True\\n    coefficient of d_t phi in R_013 = (rho_i - rho_v(x, y, z, t))*psi(x, y, z) ; exchange mdot cancels and is rho_i*psi(x, y, z)*Derivative(phi(x, y, z, t), t)\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: integral over periodic cell of d_x F1 = 0 => d/dt int W dV = 0 when R_013 = 0\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: R_014 - R_013 - d_t G = 0 ; S014 storage weight = 1 , flux weight = psi*(1 - phi)\\n    1D closed cell, pore|grain 40um|pore, eps = 8.584e-07 m, t = 4e-4 s: S014 weight 1: rel. change of contract water int psi rho_v = -8.799e-13; weight psi+delta_v: rel. change of contract water int psi rho_v = 2.651e-14\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s8', 'rerun_ok': True, 'rerun_printed': 'S8: S014: contract water change / ice change = 3.287e-01 ; / vapor content = 5.949e-02\\nS8: new: contract water change / ice change = 2.121e-06 ; / vapor content = 3.839e-07\\n    bound delta_v = 9.235e-07\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: F1 at psi = 0: [0, 0, 0]\\n    psi di"
+    }
+  ],
+  "exit": 0
+}

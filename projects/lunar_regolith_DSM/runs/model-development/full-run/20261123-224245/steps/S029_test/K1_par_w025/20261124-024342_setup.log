@@ -1,0 +1,4 @@
+/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/src/generated/gen_candidate_contract.py:52: RuntimeWarning: invalid value encountered in divide
+  'phi': one + (c['ice_fraction']/aux['psi']),
+wrote /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/studies/full_run/data/K1_par_w025/psi.dat: psi range [0, 1], aux names ['psi']
+from_contract returned non-finite values

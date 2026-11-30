@@ -1,0 +1,151 @@
+{
+  "status": "blocked",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [
+    {
+      "name": "theta",
+      "latex": "\\theta",
+      "meaning": "equilibrium (Young) contact angle of ice on the grain, measured through the ice (parameters.json theta)",
+      "units": "degree",
+      "typical": 90
+    },
+    {
+      "name": "cos_theta",
+      "latex": "\\cos\\theta",
+      "meaning": "cosine of the contact angle, used in the wetting term of the S015 phi equation",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "gamma",
+      "latex": "\\gamma",
+      "meaning": "ice-vapor surface energy (parameters.json gamma)",
+      "units": "J m^-2",
+      "typical": 0.109
+    },
+    {
+      "name": "gamma_gv",
+      "latex": "\\gamma_{gv}",
+      "meaning": "grain-vapor surface energy (not in parameters.json)",
+      "units": "J m^-2",
+      "typical": 0.1
+    },
+    {
+      "name": "gamma_gi",
+      "latex": "\\gamma_{gi}",
+      "meaning": "grain-ice surface energy (not in parameters.json)",
+      "units": "J m^-2",
+      "typical": 0.1
+    },
+    {
+      "name": "R_phi",
+      "latex": "R_\\phi",
+      "meaning": "phi residual of S015 (dimensionless)",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "ice fraction of the pore space, phi(x,y,z,t)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "psi",
+      "latex": "\\psi",
+      "meaning": "fixed grain field psi(x,y,z), 1 in pore, 0 in grain",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "eps",
+      "latex": "\\epsilon",
+      "meaning": "interface width read from the solver",
+      "units": "m",
+      "typical": 8.584e-07
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "The contact-angle entry of parameters.json",
+      "why": "Find the entry that gives the ice-grain contact angle. Only the entry theta does: its value is 90, its units are degree, and its defined_by is Young's law, measured through the ice.",
+      "from": [
+        "given"
+      ],
+      "operation": "read the parameters.json entry theta",
+      "latex": "\\theta=90\\ \\mathrm{degree},\\qquad \\cos\\theta=\\frac{\\gamma_{gv}-\\gamma_{gi}}{\\gamma}\\ \\ (\\text{defined\\_by})",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1: entry theta: value = 90.0 ; units = degree ; defined_by = Young's law: cos(theta) = (gamma_grain-vapor - gamma_grain-ice)/gamma, theta measured through the ice ; source = user decision (2026-10-18, confirmed for the full run 2026-11-23); pint reads units as degree ; dimensionality dimensionless"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "No route to cos(theta) without a conversion constant",
+      "why": "I checked the three routes in the work order's order of preference. (a) parameters.json has no angle in radians and no cosine; theta is its only angle entry, in degree. (b) model_format.schema.json is not in my inputs or working folder, so I cannot see whether it declares a degree-to-radian constant or function. (c) Young's law would need $\\gamma_{gv}$ and $\\gamma_{gi}$, which parameters.json does not give; it gives only $\\gamma$.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "search parameters.json and the working folder for each route",
+      "latex": "\\{\\theta_{rad},\\ \\cos\\theta,\\ \\gamma_{gv},\\ \\gamma_{gi}\\}\\cap\\text{parameters.json}=\\emptyset,\\qquad \\text{model\\_format.schema.json}\\notin\\text{inputs}",
+      "check": {
+        "function": "check_s2",
+        "printed": "S2a: parameters.json entries mentioning angle/rad/cos/theta/degree: [('T_abs0', 'K'), ('theta', 'degree')] (T_abs0 matches only on 'degrees C'); entries with units rad or radian: []; S2b: files named *schema* in the working folder: []; S2c: grain-vapor / grain-ice surface energies in parameters.json: ['gamma']"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Value S025 used, for whichever route is chosen",
+      "why": "Whatever rewrite is chosen must reproduce the value of S025's form $\\cos(3.141592653589793\\,\\theta/180)$. Converting the units with pint (degree to radian) gives the same float, $6.12\\times10^{-17}$, and the exact value is 0. This value is the target for checking the rewrite once a route is available.",
+      "from": [
+        "S1"
+      ],
+      "operation": "evaluate cos(theta) with pint's unit conversion, with the S025 float form, and exactly",
+      "latex": "\\cos\\theta\\big|_{\\theta=90^\\circ}=0\\ \\text{(exact)},\\qquad =6.123\\times10^{-17}\\ \\text{(float, both forms)}",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: cos(theta) via pint degree->rad = 6.123233995736766e-17 ; via the S025 form cos(3.141592653589793*theta/180) = 6.123233995736766e-17 ; exact = 0 ; |pint - S025 form| = 0.0"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Only the wetting term depends on cos_theta",
+      "why": "$R_\\phi$ of S015 is linear in $\\cos\\theta$. Its only dependence on it is the wetting term $-\\epsilon\\cos\\theta|\\nabla\\psi|\\phi(1-\\phi)$. No other given result (S012, S020, S022) contains cos_theta. So rewriting the expression for $\\cos\\theta$ changes no equation; only its definition changes.",
+      "from": [
+        "given"
+      ],
+      "operation": "differentiate the S015 result_expr with respect to cos_theta; search the other results",
+      "latex": "\\frac{\\partial R_\\phi}{\\partial\\cos\\theta}=-\\epsilon\\,|\\nabla\\psi|\\,\\phi(1-\\phi),\\qquad \\frac{\\partial^2 R_\\phi}{\\partial(\\cos\\theta)^2}=0",
+      "check": {
+        "function": "check_s4",
+        "printed": "S4: dR_phi/dcos_theta = eps*(phi - 1)*sqrt(psi_x^2+psi_y^2+psi_z^2)*phi; R_phi is linear in cos_theta: True; R_phi(cos_theta=0) - R_phi + cos_theta*dR = 0; S012/S020/S022 result_expr contain cos_theta: False; S015: True"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm, around $-20\\,^\\circ$C (work order)."
+  ],
+  "neglected": [],
+  "questions": [
+    {
+      "text": "I'm blocked: parameters.json gives the contact angle only as theta = 90 degree (S1, S2). It has no angle in radians, no cos(theta) and no grain surface energies. model_format.schema.json was not passed to me, so I cannot see whether it declares a degree-to-radian constant or function. Which should be used? (a) Add an entry to parameters.json, made by the snapshot script, such as cos_theta (units 1) or theta_rad (units rad). (b) Pass model_format.schema.json, if it declares a conversion. (c) Allow SymPy's exact pi with the integer 180, as cos(pi*theta/180). This is excluded for now because pi is a reserved SymPy name.",
+      "to": "user"
+    },
+    {
+      "text": "Not a route I took: since theta = 90 degree gives exactly cos(theta) = 0 (S3), cos_theta could be set to the integer 0. The wetting term would then drop out. But this would hard-code the user's current angle and lose the link to parameters.json theta. I did not do it. Should it be considered only as a stopgap?",
+      "to": "foreman"
+    },
+    {
+      "text": "S025's answer and its check message were not in inputs/. I took the S025 form cos(3.141592653589793*theta/180) from the work order statement, and S3 reproduces its float value (6.12e-17). Please confirm this was the value S025 used.",
+      "to": "foreman"
+    },
+    {
+      "text": "No instructions were found in the input files.",
+      "to": "foreman"
+    }
+  ]
+}

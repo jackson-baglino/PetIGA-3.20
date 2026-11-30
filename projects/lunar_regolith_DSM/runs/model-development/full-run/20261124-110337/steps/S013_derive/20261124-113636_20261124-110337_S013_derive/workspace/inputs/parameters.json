@@ -1,0 +1,299 @@
+{
+ "made_by": "scripts/model_development/params_snapshot.py",
+ "settings": {
+  "temp_C": -20.0,
+  "alpha_c": 0.001,
+  "geometry": "inputs/geometry/sinter/sinterpair_2D_L120um_eps0.86um.opts"
+ },
+ "note": "Every value is taken from the code or computed with its tested Python mirror; none is typed by hand. Grain values come from the user.",
+ "parameters": {
+  "rho_i": {
+   "symbol": "rho_i",
+   "meaning": "density of ice",
+   "units": "kg m^-3",
+   "value": 919.0,
+   "source": "src/lunar_main.c (rho_ice    = 919.0)",
+   "defined_by": "mass of ice per unit volume"
+  },
+  "k_i": {
+   "symbol": "k_i",
+   "meaning": "thermal conductivity of ice",
+   "units": "W m^-1 K^-1",
+   "value": 2.29,
+   "source": "src/lunar_main.c (thcond_ice = 2.29)",
+   "defined_by": "Fourier's law in ice: heat flux q = -k_i grad T"
+  },
+  "k_a": {
+   "symbol": "k_a",
+   "meaning": "thermal conductivity of air",
+   "units": "W m^-1 K^-1",
+   "value": 0.02,
+   "source": "src/lunar_main.c (thcond_air = 0.02)",
+   "defined_by": "Fourier's law in air: heat flux q = -k_a grad T"
+  },
+  "C_i": {
+   "symbol": "C_i",
+   "meaning": "volumetric heat capacity of ice, rho_i c_i",
+   "units": "J m^-3 K^-1",
+   "value": 1801240.0,
+   "source": "src/lunar_main.c: rho_ice * cp_ice = 919 * 1960.0",
+   "defined_by": "heat stored per unit volume of ice per kelvin: dE = C_i dT"
+  },
+  "C_a": {
+   "symbol": "C_a",
+   "meaning": "volumetric heat capacity of air, rho_a c_a",
+   "units": "J m^-3 K^-1",
+   "value": 1400.004,
+   "source": "src/lunar_main.c: rho_air * cp_air = 1.341 * 1044.0",
+   "defined_by": "heat stored per unit volume of air per kelvin: dE = C_a dT"
+  },
+  "rho_a": {
+   "symbol": "rho_a",
+   "meaning": "density of air",
+   "units": "kg m^-3",
+   "value": 1.341,
+   "source": "src/lunar_main.c (rho_air    = 1.341)",
+   "defined_by": "mass of air per unit volume in the pores"
+  },
+  "gamma": {
+   "symbol": "gamma",
+   "meaning": "ice-vapor surface energy",
+   "units": "J m^-2",
+   "value": 0.109,
+   "source": "src/lunar_main.c (gamma_ia_bulk = 0.109)",
+   "defined_by": "excess free energy per unit area of the ice-vapor interface"
+  },
+  "p_atm": {
+   "symbol": "p_atm",
+   "meaning": "air pressure in the pores",
+   "units": "Pa",
+   "value": 101325.0,
+   "source": "src/material_properties.c (Patm = 101325.0)",
+   "defined_by": "total gas pressure in the pores"
+  },
+  "k_B": {
+   "symbol": "k_B",
+   "meaning": "Boltzmann constant",
+   "units": "J K^-1",
+   "value": 1.380649e-23,
+   "source": "include/NASA_types.h (K_BOLTZ    1.380649e-23)",
+   "defined_by": "Boltzmann constant"
+  },
+  "m_w": {
+   "symbol": "m_w",
+   "meaning": "mass of one water molecule",
+   "units": "kg",
+   "value": 2.9915e-26,
+   "source": "include/NASA_types.h (M_H2O_KG   2.9915e-26)",
+   "defined_by": "mass of one water molecule"
+  },
+  "R_v": {
+   "symbol": "R_v",
+   "meaning": "specific gas constant of water vapor, k_B/m_w",
+   "units": "J kg^-1 K^-1",
+   "value": 461.5239846230988,
+   "source": "computed: k_B/m_w from include/NASA_types.h",
+   "defined_by": "R_v = k_B/m_w (ideal gas: p = rho R_v T)"
+  },
+  "ashrae_K0": {
+   "symbol": "K0",
+   "meaning": "coefficient 0 of the ASHRAE saturation pressure over ice, p_vs = exp(K0/T + K1 + K2 T + K3 T^2 + K4 T^3 + K5 ln T) Pa, T in K (the solver's law, src/material_properties.c)",
+   "units": "K",
+   "value": -5865.0,
+   "source": "preprocess/mesh_params/constants.py: ashrae_kj[0] (drift-tested against src/)",
+   "defined_by": "p_vs(T) = exp(K0/T + K1 + K2 T + K3 T^2 + K4 T^3 + K5 ln T) in Pa, T in K (saturation over ice)"
+  },
+  "ashrae_K1": {
+   "symbol": "K1",
+   "meaning": "coefficient 1 of the ASHRAE saturation pressure over ice, p_vs = exp(K0/T + K1 + K2 T + K3 T^2 + K4 T^3 + K5 ln T) Pa, T in K (the solver's law, src/material_properties.c)",
+   "units": "1",
+   "value": 22.24,
+   "source": "preprocess/mesh_params/constants.py: ashrae_kj[1] (drift-tested against src/)",
+   "defined_by": "p_vs(T) = exp(K0/T + K1 + K2 T + K3 T^2 + K4 T^3 + K5 ln T) in Pa, T in K (saturation over ice)"
+  },
+  "ashrae_K2": {
+   "symbol": "K2",
+   "meaning": "coefficient 2 of the ASHRAE saturation pressure over ice, p_vs = exp(K0/T + K1 + K2 T + K3 T^2 + K4 T^3 + K5 ln T) Pa, T in K (the solver's law, src/material_properties.c)",
+   "units": "K^-1",
+   "value": 0.01375,
+   "source": "preprocess/mesh_params/constants.py: ashrae_kj[2] (drift-tested against src/)",
+   "defined_by": "p_vs(T) = exp(K0/T + K1 + K2 T + K3 T^2 + K4 T^3 + K5 ln T) in Pa, T in K (saturation over ice)"
+  },
+  "ashrae_K3": {
+   "symbol": "K3",
+   "meaning": "coefficient 3 of the ASHRAE saturation pressure over ice, p_vs = exp(K0/T + K1 + K2 T + K3 T^2 + K4 T^3 + K5 ln T) Pa, T in K (the solver's law, src/material_properties.c)",
+   "units": "K^-2",
+   "value": -3.403e-05,
+   "source": "preprocess/mesh_params/constants.py: ashrae_kj[3] (drift-tested against src/)",
+   "defined_by": "p_vs(T) = exp(K0/T + K1 + K2 T + K3 T^2 + K4 T^3 + K5 ln T) in Pa, T in K (saturation over ice)"
+  },
+  "ashrae_K4": {
+   "symbol": "K4",
+   "meaning": "coefficient 4 of the ASHRAE saturation pressure over ice, p_vs = exp(K0/T + K1 + K2 T + K3 T^2 + K4 T^3 + K5 ln T) Pa, T in K (the solver's law, src/material_properties.c)",
+   "units": "K^-3",
+   "value": 2.697e-08,
+   "source": "preprocess/mesh_params/constants.py: ashrae_kj[4] (drift-tested against src/)",
+   "defined_by": "p_vs(T) = exp(K0/T + K1 + K2 T + K3 T^2 + K4 T^3 + K5 ln T) in Pa, T in K (saturation over ice)"
+  },
+  "ashrae_K5": {
+   "symbol": "K5",
+   "meaning": "coefficient 5 of the ASHRAE saturation pressure over ice, p_vs = exp(K0/T + K1 + K2 T + K3 T^2 + K4 T^3 + K5 ln T) Pa, T in K (the solver's law, src/material_properties.c)",
+   "units": "1",
+   "value": 0.6918,
+   "source": "preprocess/mesh_params/constants.py: ashrae_kj[5] (drift-tested against src/)",
+   "defined_by": "p_vs(T) = exp(K0/T + K1 + K2 T + K3 T^2 + K4 T^3 + K5 ln T) in Pa, T in K (saturation over ice)"
+  },
+  "b_vs": {
+   "symbol": "b",
+   "meaning": "ratio of the molar masses of water and dry air in the humidity ratio (ASHRAE): rho_vs = rho_a b p_vs/(p_atm - p_vs)",
+   "units": "1",
+   "value": 0.62,
+   "source": "src/material_properties.c (bb = 0.62)",
+   "defined_by": "rho_vs(T) = rho_a b p_vs(T)/(p_atm - p_vs(T))"
+  },
+  "D_exp": {
+   "symbol": "n_D",
+   "meaning": "exponent of the vapor diffusivity in air, D_v = D_v0 (T/273.15)^n_D",
+   "units": "1",
+   "value": 1.81,
+   "source": "preprocess/mesh_params/physics.py dv_m2_per_s (as the solver)",
+   "defined_by": "D_v(T) = D_v0 (T/T_abs0)^n_D, T in K"
+  },
+  "D_v0": {
+   "symbol": "D_v0",
+   "meaning": "vapor diffusivity in air at 273.15 K and 1 atm",
+   "units": "m^2 s^-1",
+   "value": 2.178e-05,
+   "source": "src/lunar_main.c (dif_vap    = 2.178e-5)",
+   "defined_by": "D_v(T) = D_v0 (T/T_abs0)^n_D, T in K; vapor mass flux in air j = -D_v grad rho_v"
+  },
+  "T_abs0": {
+   "symbol": "T_abs0",
+   "meaning": "0 degrees C in kelvin",
+   "units": "K",
+   "value": 273.15,
+   "source": "definition",
+   "defined_by": "T[K] = T[degrees C] + T_abs0"
+  },
+  "L_sub": {
+   "symbol": "L",
+   "meaning": "latent heat of sublimation",
+   "units": "J kg^-1",
+   "value": 2830000.0,
+   "source": "src/lunar_main.c (lat_sub = 2.83e6)",
+   "defined_by": "heat absorbed per unit mass of ice sublimated"
+  },
+  "T0": {
+   "symbol": "T_0",
+   "meaning": "reference temperature",
+   "units": "K",
+   "value": 253.14999999999998,
+   "source": "run setting (all existing experiments use -20 C)",
+   "defined_by": "reference temperature of the run, in K"
+  },
+  "rho_vs": {
+   "symbol": "rho_vs(T_0)",
+   "meaning": "saturation vapor density over flat ice in air at T_0 (the solver's ASHRAE form)",
+   "units": "kg m^-3",
+   "value": 0.0008486852771236627,
+   "source": "computed by preprocess/mesh_params/physics.py at the stated temperature: rho_vs_sat_kg_per_m3; formula of src/material_properties.c RhoVS_I",
+   "defined_by": "rho_vs(T0) from rho_vs(T) = rho_a b p_vs(T)/(p_atm - p_vs(T)) with the ASHRAE p_vs(T)"
+  },
+  "D_v": {
+   "symbol": "D_v(T_0)",
+   "meaning": "vapor diffusivity in air at 1 atm, D_v0 (T/273.15)^1.81",
+   "units": "m^2 s^-1",
+   "value": 1.89795430011201e-05,
+   "source": "computed by preprocess/mesh_params/physics.py at the stated temperature: dv_m2_per_s",
+   "defined_by": "D_v(T0) = D_v0 (T0/T_abs0)^n_D; vapor mass flux in air j = -D_v grad rho_v"
+  },
+  "d0": {
+   "symbol": "d_0",
+   "meaning": "capillary length gamma a^3/(k_B T) (Kaempfer & Plapp 2009 Eq. 13)",
+   "units": "m",
+   "value": 1.0151700098076288e-09,
+   "source": "computed by preprocess/mesh_params/physics.py at the stated temperature: capillary_length_m (= D0_CAPILLARY in include/)",
+   "defined_by": "supersaturation form: at equilibrium sigma = d0 kappa on the interface, i.e. rho_v = rho_vs(T)(1 + d0 kappa); d0 = gamma a^3/(k_B T0), a^3 the volume of one molecule in ice"
+  },
+  "alpha_c": {
+   "symbol": "alpha_c",
+   "meaning": "condensation (attachment) coefficient",
+   "units": "1",
+   "value": 0.001,
+   "source": "run setting (all existing experiments use 1e-3)",
+   "defined_by": "fraction of impinging vapor molecules that attach to the ice (Hertz-Knudsen)"
+  },
+  "beta": {
+   "symbol": "beta",
+   "meaning": "Hertz-Knudsen kinetic coefficient in density form (Kaempfer & Plapp's beta')",
+   "units": "s m^-1",
+   "value": 7.333258921749189,
+   "source": "computed by preprocess/mesh_params/physics.py at the stated temperature: beta_hk_s_per_m",
+   "defined_by": "density form: rho_i v_n = (rho_v - rho_vs(T)(1 + d0 kappa))/beta, i.e. the Hertz-Knudsen flux; beta = sqrt(2 pi m_w/(k_B T0))/alpha_c = beta_sigma rho_vs(T0)/rho_i. Do not combine with d0 without converting one of them"
+  },
+  "eps": {
+   "symbol": "epsilon",
+   "meaning": "interface parameter of the current model (a decay length; the visible 5-95 % band is about 5.9 epsilon)",
+   "units": "m",
+   "value": 8.584e-07,
+   "source": "inputs/geometry/sinter/sinterpair_2D_L120um_eps0.86um.opts (-eps), made with preprocess/comp_eps.py",
+   "defined_by": "the current model's interface decay length: its 1D equilibrium profile is phi = 1/(1 + exp(-x/eps))"
+  },
+  "beta_sigma": {
+   "symbol": "beta_sigma",
+   "meaning": "Hertz-Knudsen kinetic coefficient in supersaturation form",
+   "units": "s m^-1",
+   "value": 7940829.340091781,
+   "source": "computed by preprocess/mesh_params/physics.py at the stated temperature: beta_hk_s_per_m * rho_i / rho_vs_sat_kg_per_m3",
+   "defined_by": "supersaturation form: sigma = d0 kappa + beta_sigma v_n on a moving interface; beta_sigma = sqrt(2 pi m_w/(k_B T0))/alpha_c * rho_i/rho_vs(T0)"
+  },
+  "a1": {
+   "symbol": "a_1",
+   "meaning": "constant of the current code's thin-interface relation (see defined_by: valid only for that form of the phi equation)",
+   "units": "1",
+   "value": 5.0,
+   "source": "src/lunar_main.c (a1 = 5.0); printed as a1 ~ 5, a2 ~ 0.1581 in Moure & Fu 2024, Cryst. Growth Des. 24, 7808, SI p. 3, Eq. (9) and footnote 1 ('computed by following the same procedure as in Karma and Rappel', PRE 57, 4323, 1998)",
+   "defined_by": "valid only for the current code's phi equation, tau dphi/dt = eps^2 lap phi - phi(1-phi)(1-2phi) + lambda phi^2(1-phi)^2 (rho_v - rho_vs(T))/rho_i, whose parameters the code sets as lambda = a1 eps rho_i/(d0 rho_vs) and tau = eps lambda [beta/a1 + a2 eps (1/D_heat + 1/D_v)], with beta in density form and D_heat = (k_i/C_i + k_a/C_a)/2 (src/lunar_main.c:1029-1103). Another way of writing the phi equation has other constants; converting them is a derivation step"
+  },
+  "a2": {
+   "symbol": "a_2",
+   "meaning": "constant of the current code's thin-interface relation (see defined_by: valid only for that form of the phi equation)",
+   "units": "1",
+   "value": 0.1581,
+   "source": "src/lunar_main.c (a2 = 0.1581); printed as a1 ~ 5, a2 ~ 0.1581 in Moure & Fu 2024, Cryst. Growth Des. 24, 7808, SI p. 3, Eq. (9) and footnote 1 ('computed by following the same procedure as in Karma and Rappel', PRE 57, 4323, 1998)",
+   "defined_by": "valid only for the current code's phi equation, tau dphi/dt = eps^2 lap phi - phi(1-phi)(1-2phi) + lambda phi^2(1-phi)^2 (rho_v - rho_vs(T))/rho_i, whose parameters the code sets as lambda = a1 eps rho_i/(d0 rho_vs) and tau = eps lambda [beta/a1 + a2 eps (1/D_heat + 1/D_v)], with beta in density form and D_heat = (k_i/C_i + k_a/C_a)/2 (src/lunar_main.c:1029-1103). Another way of writing the phi equation has other constants; converting them is a derivation step"
+  },
+  "theta": {
+   "symbol": "theta",
+   "meaning": "equilibrium (Young) contact angle of ice on the grain surface, measured through the ice",
+   "units": "degree",
+   "value": 90.0,
+   "source": "user decision (2026-10-18, confirmed for the full run 2026-11-23)",
+   "defined_by": "Young's law: cos(theta) = (gamma_grain-vapor - gamma_grain-ice)/gamma, theta measured through the ice"
+  },
+  "k_g": {
+   "symbol": "k_g",
+   "meaning": "thermal conductivity of the grain material",
+   "units": "W m^-1 K^-1",
+   "value": 1.7,
+   "source": "user choice 2026-11-23: basalt, typical handbook value (unverified)",
+   "defined_by": "Fourier's law in the grain: heat flux q = -k_g grad T"
+  },
+  "C_g": {
+   "symbol": "C_g",
+   "meaning": "volumetric heat capacity of the grain material",
+   "units": "J m^-3 K^-1",
+   "value": 2436000,
+   "source": "user choice 2026-11-23: basalt, rho_g * c_g = 2900 * 840 (c_g a typical handbook value, unverified)",
+   "defined_by": "heat stored per unit volume of grain per kelvin: dE = C_g dT"
+  },
+  "rho_g": {
+   "symbol": "rho_g",
+   "meaning": "density of the grain material",
+   "units": "kg m^-3",
+   "value": 2900,
+   "source": "user choice 2026-11-23: basalt, typical handbook value (unverified)",
+   "defined_by": "mass of grain material per unit volume"
+  }
+ }
+}

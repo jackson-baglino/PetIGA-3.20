@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S139_derive",
+  "goal": "derive",
+  "statement": "Retry of S138 with one change: S138 failed only in parsing, because the name 'e' was not declared. Declare every name you use. Never write a bare 'e': use exp(...) or a declared name such as e_t. Otherwise redo S138: start from S123 plus S135 and change only how phi is defined and stored near and inside grains, so that the back map recovers phi exactly on every state with pore_mask in [0, 1] (S137.Q1). Keep the S135 aims: grain-side ice creates no gas and stores nothing; no gas layer under ice at a grain (req. 4.5); phi within its bounds; no-grain equations identical to S107. State the residual at t = 0 in each equation and the effect on stored water and energy.\nS136 text (S137.Q2, S138.Q1): gas_fraction = w - phi_e, the air volume. State the departures: outputs vs m_t and e_t differ by delta_a rho_v f_ice (relative about 5.3e-11); forward gas departure about 1.5 delta_w. Show that the outputs are conserved in time up to this bound. Keep the clamp of ice_fraction to [0, w] as a round-off guard only. m_sh is removed and dC_dt is folded into de_dt. Remove chi_c, m_ra, b_min, x_leak, ell_st, ell_sl, R_gmin and the S138.Q1 list only if nothing references them.\nS138.Q2: gas_fraction = w - phi_e is confirmed. S138.Q3: the volume-defect gate is accepted; state as known limits that states outside the image get no guarantee, plus the S135.Q1-Q3 limits.\nInclude a fast numeric round-trip check (under 30 s), with no symbolic simplification.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

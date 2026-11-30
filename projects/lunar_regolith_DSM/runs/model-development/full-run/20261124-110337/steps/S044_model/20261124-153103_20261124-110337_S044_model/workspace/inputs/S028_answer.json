@@ -1,0 +1,319 @@
+{
+  "status": "done",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [
+    {
+      "name": "norm_grad_psi",
+      "latex": "|\\nabla\\psi|",
+      "meaning": "norm of the gradient of the grain field, sqrt(grad_psi_x^2+grad_psi_y^2+grad_psi_z^2), in the wetting term",
+      "units": "m^-1",
+      "typical": 300000
+    },
+    {
+      "name": "X_vs",
+      "latex": "X(T)",
+      "meaning": "pressure ratio p_vs(T)/p_vs(T_0) of S022 S4",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}(T)",
+      "meaning": "saturation vapor density over flat ice, S022 form, T in degrees C",
+      "units": "kg m^-3",
+      "typical": 0.000849
+    },
+    {
+      "name": "rho_vs0",
+      "latex": "\\rho_{vs0}",
+      "meaning": "saturation vapor density at T_0 (parameters.json rho_vs)",
+      "units": "kg m^-3",
+      "typical": 0.000849
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v(T)",
+      "meaning": "vapor diffusivity in air, D_v0((T+T_abs0)/T_abs0)^n_D",
+      "units": "m^2 s^-1",
+      "typical": 1.9e-05
+    },
+    {
+      "name": "D_v0T",
+      "latex": "D_v(T_0)",
+      "meaning": "vapor diffusivity at T_0 (parameters.json D_v), used in tau_phi",
+      "units": "m^2 s^-1",
+      "typical": 1.9e-05
+    },
+    {
+      "name": "n_D",
+      "latex": "n_D",
+      "meaning": "temperature exponent of D_v (parameters.json D_exp)",
+      "units": "1",
+      "typical": 1.81
+    },
+    {
+      "name": "D_heat",
+      "latex": "D_{heat}",
+      "meaning": "mean thermal diffusivity (k_i/C_i+k_a/C_a)/2",
+      "units": "m^2 s^-1",
+      "typical": 7.8e-06
+    },
+    {
+      "name": "lambda_phi",
+      "latex": "\\lambda_\\phi",
+      "meaning": "phase-field coupling constant a_1 eps rho_i/(d_0 rho_vs0) (S015 S11)",
+      "units": "1",
+      "typical": 4580000000
+    },
+    {
+      "name": "tau_phi",
+      "latex": "\\tau_\\phi",
+      "meaning": "phase-field relaxation time (S015 S11)",
+      "units": "s",
+      "typical": 5860
+    },
+    {
+      "name": "beta_hk",
+      "latex": "\\beta",
+      "meaning": "Hertz-Knudsen coefficient in density form (parameters.json beta), renamed because beta is a SymPy function",
+      "units": "s m^-1",
+      "typical": 7.33
+    },
+    {
+      "name": "cos_theta",
+      "latex": "\\cos\\theta",
+      "meaning": "parameters.json cos_theta, used directly as a param (S026.Q1 option a)",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "C_vol",
+      "latex": "C(\\psi,\\phi)",
+      "meaning": "volume-fraction heat capacity per unit volume",
+      "units": "J m^-3 K^-1",
+      "typical": 901320
+    },
+    {
+      "name": "k_eff",
+      "latex": "k(\\psi,\\phi)",
+      "meaning": "volume-fraction thermal conductivity",
+      "units": "W m^-1 K^-1",
+      "typical": 1.155
+    },
+    {
+      "name": "K0",
+      "latex": "K_0",
+      "meaning": "ASHRAE coefficient 0 (K2..K5 likewise, parameters.json ashrae_K2..K5)",
+      "units": "K",
+      "typical": -5865
+    },
+    {
+      "name": "phase_lo",
+      "latex": "\\phi_{lo}^{solver}",
+      "meaning": "solver lower phase bound, used as the lower bound of phi",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "phase_hi",
+      "latex": "\\phi_{hi}^{solver}",
+      "meaning": "solver upper phase bound, used as the upper bound of phi",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "f_ice",
+      "latex": "f_{ice}",
+      "meaning": "ice volume fraction (contract ice_fraction)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "f_gas",
+      "latex": "f_{gas}",
+      "meaning": "gas volume fraction (contract gas_fraction)",
+      "units": "1",
+      "typical": 0.5
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Fields, aux field and parameters",
+      "why": "The fields are $\\phi$ (1), $T$ (degC) and $\\rho_v$ (kg m$^{-3}$), in that order, plus the aux field $\\psi$ (default 1), whose gradient is available as grad_psi_x/y/z. Every numeric parameter is read from parameters.json by scratch/gen_model.py, so none is typed by hand. $\\epsilon$ comes from the solver. $\\beta$ is renamed beta_hk because beta is a SymPy function. $\\cos\\theta$ is the parameters.json entry cos_theta, used directly, and no function named cos_theta exists.",
+      "from": [
+        "given"
+      ],
+      "operation": "collect fields and parameters from S012, S013-S016, S020, S022 and parameters.json",
+      "latex": "u=(\\phi,T,\\rho_v),\\quad \\psi\\ \\text{aux},\\quad \\epsilon\\leftarrow\\text{solver},\\quad \\{\\rho_i,\\rho_a,b,\\rho_{vs0},T_0,T_{abs0},K_0,K_2..K_5,D_{v0},n_D,D_v(T_0),k_{i,a,g},C_{i,a,g},L,d_0,\\beta,a_1,a_2,\\cos\\theta\\}\\leftarrow\\text{parameters.json}",
+      "check": {
+        "function": "check_params",
+        "printed": "PARAMS: all values equal parameters.json: True; eps<-solver eps; cos_theta=0.0 (cos_theta equal); phase_lo, phase_hi <- solver"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Helper functions",
+      "why": "Write each material law as a function. $D_v$ comes from S013 S12, $X$ and $\\rho_{vs}$ from S022 S4 and S6, $\\lambda_\\phi$, $\\tau_\\phi$ and $D_{heat}$ from S015 S11, and $C$ and $k$ from S016 S1 and S2. The $\\epsilon$-dependent quantities keep their derivation names lambda_phi and tau_phi.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "substitution of the derivation formulas",
+      "latex": "\\rho_{vs}=\\frac{\\rho_a b\\rho_{vs0}X}{\\rho_a b+\\rho_{vs0}(1-X)},\\ \\lambda_\\phi=\\frac{a_1\\epsilon\\rho_i}{d_0\\rho_{vs0}},\\ \\tau_\\phi=\\epsilon\\lambda_\\phi\\Big[\\frac{\\beta}{a_1}+a_2\\epsilon\\Big(\\frac{1}{D_{heat}}+\\frac{1}{D_v(T_0)}\\Big)\\Big],\\ D_v=D_{v0}\\Big(\\frac{T+T_{abs0}}{T_{abs0}}\\Big)^{n_D}",
+      "check": {
+        "function": "check_functions",
+        "printed": "FUNC rho_vs: model - S022 law = 0; FUNC D_v: model - S013 S12 = 0; FUNC lambda_phi, tau_phi, D_heat: model - S015 S11 = 0 0 0; FUNC C_vol, k_eff: model - S016 S1/S2 = 0 0"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "phi equation",
+      "why": "This is the S015 result in the form $F_0-\\nabla\\cdot F_1$, with storage $\\tau_\\phi$ everywhere (the S015 S6 regularization), and the wetting term using the param cos_theta.",
+      "from": [
+        "S2",
+        "given"
+      ],
+      "operation": "split the S015 residual into F0 and F1",
+      "latex": "F_0=\\tau_\\phi\\partial_t\\phi+\\psi\\phi(1-\\phi)(1-2\\phi)-\\psi\\lambda_\\phi\\phi^2(1-\\phi)^2\\frac{\\rho_v-\\rho_{vs}(T)}{\\rho_i}-\\epsilon\\cos\\theta|\\nabla\\psi|\\phi(1-\\phi),\\quad F_1=\\psi\\epsilon^2\\nabla\\phi",
+      "check": {
+        "function": "check_eq_phi",
+        "printed": "EQ phi: model residual - S015 result_expr = 0"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Energy equation",
+      "why": "This is the S016 result per unit volume. $F_1=k\\nabla T$ is in W m$^{-2}$ and is minus the physical heat flux, as the solver form requires.",
+      "from": [
+        "S2",
+        "given"
+      ],
+      "operation": "split the S016 residual into F0 and F1",
+      "latex": "F_0=C(\\psi,\\phi)\\partial_tT+\\psi(C_i-C_a)(T+T_{abs0}-T_0)\\partial_t\\phi-L\\rho_i\\psi\\partial_t\\phi,\\quad F_1=k(\\psi,\\phi)\\nabla T",
+      "check": {
+        "function": "check_eq_T",
+        "printed": "EQ T: model residual - S016 result_expr = 0"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Water equation",
+      "why": "This is the S014 result per unit volume, with the ghost-vapor storage. $F_1$ is in kg m$^{-2}$ s$^{-1}$ and is minus the physical vapor mass flux.",
+      "from": [
+        "S2",
+        "given"
+      ],
+      "operation": "split the S014 residual into F0 and F1",
+      "latex": "F_0=\\psi\\rho_i\\partial_t\\phi+\\partial_t\\rho_v,\\quad F_1=\\psi(1-\\phi)D_v(T)\\nabla\\rho_v",
+      "check": {
+        "function": "check_eq_rho_v",
+        "printed": "EQ rho_v: model residual - S014 result_expr = 0"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Units of every term",
+      "why": "Check with pint that every $F_0$ term and $\\nabla\\cdot F_1$ have the units of their equation: 1 for $\\phi$, J m$^{-3}$ s$^{-1}$ for $T$ and kg m$^{-3}$ s$^{-1}$ for $\\rho_v$. In this check $T$ is treated as a temperature difference from $0\\,^\\circ$C (S022 A3).",
+      "from": [
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "operation": "dimensional analysis with pint",
+      "latex": "[F_0^\\phi]=1,\\ [F_1^\\phi]=\\mathrm{m};\\quad [F_0^T]=\\mathrm{J\\,m^{-3}s^{-1}},\\ [F_1^T]=\\mathrm{W\\,m^{-2}};\\quad [F_0^{\\rho_v}]=\\mathrm{kg\\,m^{-3}s^{-1}},\\ [F_1^{\\rho_v}]=\\mathrm{kg\\,m^{-2}s^{-1}}",
+      "check": {
+        "function": "check_units",
+        "printed": "UNITS eq phi: 4 F0 terms in 1: all True; F1 in m: True; div F1 in F0 units: True. eq T: 3 terms J/(m^3*s) True; F1 W/m^2 True. eq rho_v: 2 terms kg/(m^3*s) True; F1 kg/(m^2*s) True; all 9 functions have their declared units"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Contract maps and round trip",
+      "why": "These are the S020 fraction maps. The inverse $\\phi=f_{ice}/\\psi$ is the S020 form $f_{ice}/(f_{ice}+f_{gas})$, since $f_{ice}+f_{gas}=\\psi$ identically. Because it divides by $\\psi$, $\\phi$ gets grain_value 0 (S015 A4, S020 S6). $T$ and $\\rho_v$ map to themselves and need no grain value.",
+      "from": [
+        "given",
+        "S1"
+      ],
+      "operation": "definition and inversion of the S020 map",
+      "latex": "f_{ice}=\\psi\\phi,\\ f_{gas}=\\psi(1-\\phi),\\ f_{ice}+f_{gas}=\\psi;\\qquad \\phi=\\frac{f_{ice}}{\\psi}\\ (\\psi>0),\\ \\phi=0\\ (\\psi=0)",
+      "check": {
+        "function": "check_contract",
+        "printed": "CONTRACT: all from/to maps finite at psi in {0,1e-12,1e-6,1e-3,1} x share {0,0.5,1}: True; round trip contract->fields->contract max error where psi>0: 0.00e+00; fields->contract->fields: 0.00e+00; ice_fraction + gas_fraction - psi = 0; grain_value of phi = 0"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Test ranges as plain numbers",
+      "why": "The test ranges are the S020 ranges, each computed with a tool. $\\phi\\in[0,1]$. $T\\in[2(T_0-T_{abs0}),0]=[-40,0]$ degC. $\\rho_v\\in[0,\\rho_{vs}(0\\,^\\circ\\mathrm C)]$, evaluated with the S022 law. None of the three is written as a symbolic expression.",
+      "from": [
+        "S2",
+        "given"
+      ],
+      "operation": "numerical evaluation with parameters.json values",
+      "latex": "\\phi\\in[0,1],\\quad T\\in[-40,0]\\ ^\\circ\\mathrm C,\\quad \\rho_v\\in[0,\\ 5.047249117\\times10^{-3}]\\ \\mathrm{kg\\,m^{-3}}",
+      "check": {
+        "function": "check_test_range",
+        "printed": "RANGE: 2(T0 - T_abs0) = -40.0 degC; rho_vs(0 C) from the model function = 0.005047249117166234; model rho_v test_range [0, 0.005047249117166228]; on T in [-40,0]: rho_vs in [1.0550e-04, 5.0472e-03], T+T_abs0 min 233.15 K"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Format rules: names, literals, eps values",
+      "why": "Confirm the format rules. No declared name is a SymPy, Python keyword or builtin name. No bare non-integer literal appears in any expression, and no pi or 180. Every token used is declared. The $\\epsilon$-dependent quantities reproduce the S015 numbers and scale with $\\epsilon$ as expected.",
+      "from": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S7"
+      ],
+      "operation": "token scan and numerical evaluation",
+      "latex": "\\lambda_\\phi(\\epsilon_{par})=4.5781\\times10^{9},\\quad \\tau_\\phi(\\epsilon_{par})=5.8604\\times10^{3}\\ \\mathrm{s}",
+      "check": {
+        "function": "check_literals",
+        "printed": "LITERALS: bare non-integer literals in expressions: []; bare integers used: ['0','1','2','3']; NAMES (check_names): reserved/keyword clashes: []; undeclared tokens: []; pi: False, 180: False; EPS (check_eps_values): lambda_phi = 4.5781e+09, tau_phi = 5.8604e+03 s; SCHEMA (check_schema, manual; jsonschema not installed): problems found: []"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm, around $-20\\,^\\circ$C (work order).",
+    "A2: The derivation results S014 (water), S015 ($\\phi$, with $\\lambda_\\phi$ and $\\tau_\\phi$), S016 (energy), S020 (fractions and test ranges) and S022 ($\\rho_{vs}$) are taken as given and passed.",
+    "A3: In unit checks, the solver $T$ (degC) counts as a temperature difference from $0\\,^\\circ$C, so $T+T_{abs0}$ is in K (S022 A3).",
+    "A4: The solver phase bounds phase_lo and phase_hi are suitable bounds for $\\phi$."
+  ],
+  "neglected": [
+    {
+      "effect": "Every effect the derivations S013-S016, S020 and S022 neglected",
+      "why": "No term was dropped or added in writing model.json: the SymPy checks show that each residual equals its derivation's result_expr exactly."
+    }
+  ],
+  "questions": [
+    {
+      "text": "The outputs of S023-S025 were not in inputs/, so I could carry over only the fixes the work order lists in items (1)-(7). Are there other fixes from those checks that model.json must include?",
+      "to": "foreman"
+    },
+    {
+      "text": "The bounds of $\\phi$ are the solver params [phase_lo, phase_hi], whose values are not in my inputs. Exact bounds [0, 1] would cause domain errors at small Galerkin overshoots. $T$ and $\\rho_v$ have no bounds, because the schema needs two finite ends and parameters.json gives no upper end. Is that acceptable?",
+      "to": "foreman"
+    },
+    {
+      "text": "The jsonschema package is not installed, so model.json was checked against the schema only by a hand-written structural check (no problems found). The runner's own schema check should confirm it.",
+      "to": "foreman"
+    },
+    {
+      "text": "T is declared with units 'degC', and the unit checks treat $T+T_{abs0}$ as kelvin. If the runner's pint check rejects offset units in products such as $C\\,\\partial_tT$, should T be declared as 'delta_degC'?",
+      "to": "foreman"
+    },
+    {
+      "text": "As in S013 and S016, $F_1$ is minus the physical flux, because the solver form is $F_0-\\nabla\\cdot F_1$ (the same as the format example $k\\nabla T$). Please confirm that the locked tests read it with that sign.",
+      "to": "foreman"
+    },
+    {
+      "text": "from_contract writes $\\phi$ = ice_fraction/psi, as the schema example does. That equals the S020 form ice/(ice+gas) whenever the contract satisfies ice + gas = $\\psi$. Is that the intended form?",
+      "to": "foreman"
+    }
+  ]
+}

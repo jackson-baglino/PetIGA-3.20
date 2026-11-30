@@ -1,0 +1,16 @@
+{
+  "task_id": "20261124-110337_S012_choose",
+  "goal": "choose",
+  "statement": "Score at least four distinct model types from the read literature on all seven criteria of brief section 5 (0-3 each), citing checked claim IDs for every score that rests on the literature, and choose one, giving the reason. Candidates should span at least: the current two-phase ice/vapor phase field with grains only at the domain boundary; a three-phase field (ice, gas, grain as a phase); a fixed grain field psi entering a two-phase ice/vapor phase field (the diffuse-solid or smoothed-boundary approach), with a wetting or contact-angle term; and an interfacially consistent multi-phase formulation (sintering or compound-droplet type). For each one, state how it handles the meeting of the stationary grain surface and the moving ice surface without spurious films, whether water and energy are conserved exactly, how it recovers Gibbs-Thomson with d0, how it imposes the contact angle, how it reduces at psi = 1, and whether it fits the required solver form of section 6. Record every doubt as a question.\n\nYour inputs are in inputs/: goal.md (the goal brief; read it all, especially sections 3 to 7), parameters.json, and the claims files of the papers read so far (*claims.json). Each claim has an id, a verbatim quote, and quote_check.ok, which is true when a script found the quote on its page; each claims file also lists the paper's extracted equations (marked mineru-extraction, not quote-checked).\n\nScore at least four distinct model types found in these papers on each of the seven criteria of the brief (section 5), from 0 to 3. For every score that rests on the literature, cite the ids of claims whose quote_check.ok is true; give the verbatim quote text in your reason, not a paraphrase. Criterion 6 (the required solver form, section 6) is a hard constraint: a type that cannot be written in that form scores 0 and cannot be chosen. Then choose one type.\n\nWrite choice.json in your working folder with exactly this shape: {\"candidates\": [{\"name\": str, \"description\": str, \"scores\": {\"1\": {\"score\": 0-3, \"claims\": [claim ids], \"why\": str}, ..., \"7\": {...}}}], \"chosen\": the name of one candidate, \"reason\": str, \"fields\": [{\"name\": str, \"units\": str, \"meaning\": str}], \"equations\": [one sentence per equation to be derived]}. In scratch/check.py write a function check_choice() that loads choice.json and asserts that every candidate scores all seven criteria; name it as the check of your scoring step. Return status done with result_expr \"\" and your scoring in steps.",
+  "symbols": [],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm, around -20 C, as in the brief"
+  ],
+  "deliverable": {
+    "kind": "file",
+    "allowed_names": [],
+    "notes": "choice.json in the working folder; result_expr is empty"
+  },
+  "hand_estimate": null
+}

@@ -1,0 +1,115 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 9
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['psi', 'phi', 'f_ice', 'f_gas', 'f_grain', 'rho_vs']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "9 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": "K"
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": "K"
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 8",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 8 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 9",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 9 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "10 of 10 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: N_phi(0) = 0 ; N_phi(1) = 0\\nS1: N_phi / (phi(1-phi)) = ct*ep*gn - lam*ph*ps*s*(ph - 1) + ps*(2*ph - 1)\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: R_phi[phi=0] = 0 ; R_phi[phi=1] = 0\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: explicit 1D runs (drive s = +-0.02, lambda = 50, cos theta = 0.5, 4000 steps): min phi = 0.000e+00, max phi = 1.000000\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: f_ice+f_gas+f_grain = 1 ; f_ice+f_gas = ps ; d f_ice/d phi = ps ; d f_gas/d phi = -ps\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': ' 0) -> (f_ice, f_gas, f_grain) = (0, 0, 1)\\n   (phi, psi) = (1, 1) -> (f_ice, f_gas, f_grain) = (1, 0, 0)\\n   (phi, psi) = (0.5, 0.5) -> (f_ice, f_gas, f_grain) = (0.25, 0.25, 0.5)\\n   phi = -0.01: f_ice range over psi in (0,1] = [-1.000e-02, -1.000e-14], f_gas range = [1.010e-12, 1.010e+00]\\n   phi = 1.01: f_ice range over psi in (0,1] = [1.010e-12, 1.010e+00], f_gas range = [-1.000e-02, -1.000e-14]\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'S6: round trip max |psi_back - psi| = 1.1e-16, max |phi_back - phi| = 1.1e-16\\n', 'rerun_error': None}, {'step': 'S7', 'function': 'check_"
+    }
+  ],
+  "exit": 0
+}

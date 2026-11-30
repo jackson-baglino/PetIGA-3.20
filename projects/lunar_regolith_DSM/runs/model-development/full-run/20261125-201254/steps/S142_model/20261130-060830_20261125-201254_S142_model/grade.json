@@ -1,0 +1,73 @@
+{
+  "check": "model",
+  "pass": true,
+  "details": {
+    "fields": [
+      "phi",
+      "rho_v",
+      "T_K"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": true,
+      "details": [
+        "largest demonstration mesh at the expected conditions: 5.76e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip of the fields with a time derivative",
+      "pass": true,
+      "details": "worst relative error 2.52e-11 over 20 random states: fields ['T_K', 'phi', 'rho_v'] where pore_mask = 1; the output quantities after a second forward conversion where 0 < pore_mask < 1 (fields without a time derivative are solved each step and need only a finite starting value)"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "10 of 10 steps; [{'step': 'S1', 'function': 'check_diff_s123', 'rerun_ok': True, 'rerun_printed': \"t', 'J_x', 'J_y', 'J_z', 'de_dt', 'dm_dt', 'e_t', 'f_gas', 'f_ice', 'k_v', 'm_t', 'w_wt'] ; params removed ['R_gmin', 'b_min', 'c_ext', 'chi_c', 'ell_s', 'ell_sl', 'ell_st', 'm_ra', 'x_leak', 'xi_g'] ; param values changed ['G_g'] ; W bounds/choice/mesh rule unchanged {'bounds': True, 'choice': True, 'elements_per_length': True} ; fields ['psi_s', 'phi', 'rho_v', 'T_K'] -> ['phi', 'rho_v', 'T_K']\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_s139', 'rerun_ok': True, 'rerun_printed': 'S139: 31 tuple entries; definitions checked 22, max relative residual over 40 states 1.6e-15 ; skipped (PDEs with Derivative of products, or back-map/initial entries) [21, 22, 24, 25, 26, 27, 28, 29, 30] ; field equations equal S139 term by term [phiF0, phiF1, rhoF0, rhoF1, TF0, TF1]: [True, True, True, True, True, True] ; 1.38 s\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s139', 'rerun_ok': True, 'rerun_printed': 'S139: 31 tuple entries; definitions checked 22, max relative residual over 40 states 1.6e-15 ; skipped (PDEs with Derivative of products, or back-map/initial entri"
+    }
+  ],
+  "exit": 0
+}

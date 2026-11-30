@@ -1,0 +1,135 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 11
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'psi_s', 'rho_v', 'pore_mask', 'chi_p', 'f_i0', 'd_g', 'phi_0', 'rho_vin', 'rho_v0', 'psi_0', 'T_in', 'T_K0', 'S_sh', 'dS_sh', 'gpsi_n', 'F_wet', 'w_wt', 'a_g', 'phi_c', 'm_t', 'f_ice', 'f_gas']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "11 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": false,
+      "details": "terms with different units: Derivative(d_g(x, y, z), x)*Derivative(phi_0(x, y, z), x) is 1 / [length]; [('-chi_p(x, y, z)*f_i0(x, y, z)', 'dimensionless'), ('chi_p(x, y, z)*phi_0(x, y, z)*pore_mask(x, y, z)', 'dimensionless')]"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": false,
+      "details": "terms with different units: Derivative(d_g(x, y, z), x)*Derivative(rho_v0(x, y, z), x) is [mass] / [length] ** 4; [('chi_p(x, y, z)*rho_v0(x, y, z)', '[mass] / [length] ** 3'), ('-chi_p(x, y, z)*rho_vin(x, y, z)', '[mass] / [length] ** 3')]"
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": "K"
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": "1 / m"
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 8",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 8 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 9",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 9 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 10",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 10 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 11",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 11 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "16 of 17 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: S_m pore side = 1 - exp(-d/xi)/2 ; grain side = exp(-d/xi)/2 ; elliptic residuals 0 0 ; dS/d(depth) + S/xi = 0\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: grain-side gas old = xi/2 ; new = xi*(1 - s)/2 (0 at s=1: 0 ) ; net ice change vs gridded: new = 0 , old = -s*xi/2\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: grad d.grad phi_0, flat wall = 0 ; disk grain = 0\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: S_m pore side = 1 - exp(-d/xi)/2 ; grain side = exp(-d/xi)/2 ; elliptic residuals 0 0 ; dS/d(depth) + S/xi = 0\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: lim_{S->0} phi_t = sqrt(2)*c*delta_a*phi*(1 - phi)/(delta_w*tau) ; minus target: 0\\n    r_g tau_phi / |cos theta| = sqrt(2) delta_a/delta_w = 14.142 ; at 150 deg: 12.247 ; at 20 deg: 13.289\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s4b', 'rerun_ok': True, 'rerun_printed': 'S4b: 90-deg extended profile residual = 0 ; F_wet factor cos(90 deg) = 0\\n', 'rerun_error': None}, {'step': 'S7', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: theta=150, start phi=1-1e-12 at 200 K: after 20 tau_phi phi = -1.887e-22, rho_v = 919 kg/m3 (rho_i = 919, rho_vs = 1.76e-06); i"
+    }
+  ],
+  "exit": 1
+}

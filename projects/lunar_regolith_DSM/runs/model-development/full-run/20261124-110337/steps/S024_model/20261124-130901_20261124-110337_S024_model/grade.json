@@ -1,0 +1,68 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "phi",
+      "T",
+      "rho_v"
+    ]
+  },
+  "checks": [
+    {
+      "check": "fields include T and rho_v (the tests fix them by name)",
+      "pass": true,
+      "details": [
+        "phi",
+        "T",
+        "rho_v"
+      ]
+    },
+    {
+      "check": "every physical number is a value from parameters.json",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "every quantity that depends on eps is named in a derivation step given as input",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "the interface width eps is read from the solver; 'from' names only eps, temp0, phase_lo, phase_hi",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip",
+      "pass": true,
+      "details": "worst relative error 1.15e-16 over 20 random states"
+    },
+    {
+      "check": "ice + gas = psi",
+      "pass": true,
+      "details": "worst |ice + gas - psi| = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (psi = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": false,
+      "details": "psi=0, ice share 0: {'error': 'ZeroDivisionError: float division by zero'}; psi=0, ice share 0.5: {'error': 'ZeroDivisionError: float division by zero'}; psi=0, ice share 1: {'error': 'ZeroDivisionError: float division by zero'}"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "13 of 13 steps; [{'step': 'S1', 'function': 'check_schema', 'rerun_ok': True, 'rerun_printed': \"SCHEMA (hand-written rules): errors = [] ; fields = ['phi', 'T', 'rho_v'] ; T, rho_v present: True\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_params', 'rerun_ok': True, 'rerun_printed': \"  cos_theta = 0 ; cos(theta=90.0 deg) = 6.1e-17\\nPARAMS: mismatches with parameters.json (value or units): [] ; from solver: {'eps': 'eps', 'phase_lo': 'phase_lo', 'phase_hi': 'phase_hi'}\\n  bare numbers in expressions: ['1', '2', '3']\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_rho_vs', 'rerun_ok': True, 'rerun_printed': 'RHO_VS: S022 residual with model rho_vs, symbolic = 0\\nRHO_VS: S022 residual with model rho_vs at T = -40, -20, 0 degC: [0.0, 0.0, 0.0]\\n  rho_vs(-20) = 8.4868527712e-04 vs parameters.json rho_vs 8.4868527712e-04\\n  D_v(-20) = 1.8979543001e-05 vs parameters.json D_v 1.8979543001e-05\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_eq_phi', 'rerun_ok': True, 'rerun_printed': 'EQ phi: model residual - S015 result (rho_vs, tau_phi, lambda_phi as named) = 0\\n  lambda_phi - S015 S11 = 0 ; tau_phi - S015 S11 = 0\\n  at parameters.json eps: lambda_ph"
+    }
+  ],
+  "exit": 1
+}

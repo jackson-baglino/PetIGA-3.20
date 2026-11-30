@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S152_derive",
+  "goal": "derive",
+  "statement": "One derivation step on the S142 model: make the residual smooth and every unknown determined at grain-surface states. Evidence: tests with no grain pass. Tests with a grain (RP_W, CA_90, FILM_90/150) stop at step 1. The first Newton update changes rho_v by 1e4-1e5 times its size. Jacobian check: phi and T_K columns match finite differences. rho_v columns match to 1e-4 when rho_v or rho_v_t is perturbed alone, but differ by 3e-2 when both are perturbed together. Suspects: (a) a Max, Min, Abs, cap or clamp in the ice-field definition or vapor storage, active near the grain, possibly coupling rho_v with rho_v_t; (b) a vapor storage or diffusion coefficient that nearly vanishes where the grain indicator is at its floor, leaving rho_v undetermined inside grains. Tasks: (1) List every non-smooth function in each F0 and F1, and say whether it is active at a flat ice layer touching a flat grain wall with gas at saturation. (2) Show which suspect explains the mismatch and the large update. (3) Replace each offending term with a smooth form, or add the minimum needed to determine every unknown inside grains. For each change, give its error bound and show exact conservation (req. 4.3), states within bounds (4.8), and no gas layer or ice in the grain (4.5). (4) Show that the no-grain equations stay identical to S142. (5) Give every new length or coefficient its bounds, value rule and mesh rule. Use only names that S142, S139 or S135 define, or that you define here.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

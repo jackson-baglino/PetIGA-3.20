@@ -1,0 +1,43 @@
+{
+ "id": "RP_CA_90",
+ "claim": "As R3CA_60 with the prescribed angle 90 deg: the half-disk is already at equilibrium and must stay at 90 deg to 5 deg, with no gas film and no ice in the grain.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 2,
+  "wall_minutes": 30.0,
+  "grid": [
+   240,
+   140,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 100800,
+  "dofs_per_rank": 50400
+ },
+ "started": "20261129-234444",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S130_test/RP_CA_90/20261129-234444_setup.log"
+ },
+ "exit": 91,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S130_test/RP_CA_90/runs/r3_CA_box24x14um_N240x140/2026-11-29__23.44.46_r3_CA_isothermal_200s_md_RP_CA_90",
+ "check": {
+  "pass": false,
+  "error": "run stopped at t = 0 s before t_final = 200 s",
+  "exit": 1
+ },
+ "pass": false,
+ "wall_seconds": 1218.1
+}

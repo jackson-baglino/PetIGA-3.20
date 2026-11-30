@@ -1,0 +1,622 @@
+{
+  "status": "done",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [
+    {
+      "name": "psi",
+      "latex": "\\psi",
+      "meaning": "fixed grain field (aux), 1 in pore space, 0 in grain",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "ice fraction of the pore space (unknown field)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "T",
+      "latex": "T",
+      "meaning": "temperature (unknown field), degrees C as in the solver",
+      "units": "degC",
+      "typical": -20
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "vapor mass density (unknown field)",
+      "units": "kg m^-3",
+      "typical": 0.000849
+    },
+    {
+      "name": "f_ice",
+      "latex": "f_{ice}",
+      "meaning": "contract ice volume fraction (ice_fraction)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "f_gas",
+      "latex": "f_{gas}",
+      "meaning": "contract gas volume fraction (gas_fraction)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "eps",
+      "latex": "\\epsilon",
+      "meaning": "interface width, read from the solver (from: eps)",
+      "units": "m",
+      "typical": 8.584e-07
+    },
+    {
+      "name": "temp0",
+      "latex": "T_{run}",
+      "meaning": "solver run temperature temp0 (-20 degC); used only to compute the T test_range",
+      "units": "degC",
+      "typical": -20
+    },
+    {
+      "name": "phase_lo",
+      "latex": "\\phi_{lo}^{solver}",
+      "meaning": "solver lower phase bound (from: phase_lo), used as the lower phi bound",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "phase_hi",
+      "latex": "\\phi_{hi}^{solver}",
+      "meaning": "solver upper phase bound (from: phase_hi), used as the upper phi bound",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "density of ice (parameters.json rho_i)",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "C_i",
+      "latex": "C_i",
+      "meaning": "volumetric heat capacity of ice (parameters.json)",
+      "units": "J m^-3 K^-1",
+      "typical": 1801240
+    },
+    {
+      "name": "C_a",
+      "latex": "C_a",
+      "meaning": "volumetric heat capacity of air (parameters.json)",
+      "units": "J m^-3 K^-1",
+      "typical": 1400.004
+    },
+    {
+      "name": "C_g",
+      "latex": "C_g",
+      "meaning": "volumetric heat capacity of grain (parameters.json)",
+      "units": "J m^-3 K^-1",
+      "typical": 2436000
+    },
+    {
+      "name": "k_i",
+      "latex": "k_i",
+      "meaning": "thermal conductivity of ice (parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 2.29
+    },
+    {
+      "name": "k_a",
+      "latex": "k_a",
+      "meaning": "thermal conductivity of air (parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 0.02
+    },
+    {
+      "name": "k_g",
+      "latex": "k_g",
+      "meaning": "thermal conductivity of grain (parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 1.7
+    },
+    {
+      "name": "L_sub",
+      "latex": "L",
+      "meaning": "latent heat of sublimation (parameters.json L_sub)",
+      "units": "J kg^-1",
+      "typical": 2830000
+    },
+    {
+      "name": "T_abs0",
+      "latex": "T_{abs0}",
+      "meaning": "0 degC in kelvin (parameters.json)",
+      "units": "K",
+      "typical": 273.15
+    },
+    {
+      "name": "T0",
+      "latex": "T_0",
+      "meaning": "reference temperature (parameters.json T0)",
+      "units": "K",
+      "typical": 253.15
+    },
+    {
+      "name": "rho_a",
+      "latex": "\\rho_a",
+      "meaning": "density of air (parameters.json)",
+      "units": "kg m^-3",
+      "typical": 1.341
+    },
+    {
+      "name": "b_vs",
+      "latex": "b",
+      "meaning": "molar-mass ratio in the humidity ratio (parameters.json b_vs)",
+      "units": "1",
+      "typical": 0.62
+    },
+    {
+      "name": "p_atm",
+      "latex": "p_{atm}",
+      "meaning": "air pressure (parameters.json); appears only in the original law used to compute the rho_v test_range",
+      "units": "Pa",
+      "typical": 101325
+    },
+    {
+      "name": "rho_vs0",
+      "latex": "\\rho_{vs0}",
+      "meaning": "saturation vapor density at T_0 (parameters.json rho_vs)",
+      "units": "kg m^-3",
+      "typical": 0.000848685
+    },
+    {
+      "name": "K0",
+      "latex": "K_0",
+      "meaning": "ASHRAE coefficient 0 (parameters.json ashrae_K0)",
+      "units": "K",
+      "typical": -5865
+    },
+    {
+      "name": "K1",
+      "latex": "K_1",
+      "meaning": "ASHRAE coefficient 1 (parameters.json ashrae_K1); used only in the original law for the test_range",
+      "units": "1",
+      "typical": 22.24
+    },
+    {
+      "name": "K2",
+      "latex": "K_2",
+      "meaning": "ASHRAE coefficient 2",
+      "units": "K^-1",
+      "typical": 0.01375
+    },
+    {
+      "name": "K3",
+      "latex": "K_3",
+      "meaning": "ASHRAE coefficient 3",
+      "units": "K^-2",
+      "typical": -3.403e-05
+    },
+    {
+      "name": "K4",
+      "latex": "K_4",
+      "meaning": "ASHRAE coefficient 4",
+      "units": "K^-3",
+      "typical": 2.697e-08
+    },
+    {
+      "name": "K5",
+      "latex": "K_5",
+      "meaning": "ASHRAE coefficient 5",
+      "units": "1",
+      "typical": 0.6918
+    },
+    {
+      "name": "D_v0",
+      "latex": "D_{v0}",
+      "meaning": "vapor diffusivity at 273.15 K (parameters.json D_v0)",
+      "units": "m^2 s^-1",
+      "typical": 2.178e-05
+    },
+    {
+      "name": "n_D",
+      "latex": "n_D",
+      "meaning": "exponent of D_v (parameters.json D_exp)",
+      "units": "1",
+      "typical": 1.81
+    },
+    {
+      "name": "D_v0T",
+      "latex": "D_v(T_0)",
+      "meaning": "vapor diffusivity at T_0 (parameters.json D_v)",
+      "units": "m^2 s^-1",
+      "typical": 1.898e-05
+    },
+    {
+      "name": "d0",
+      "latex": "d_0",
+      "meaning": "capillary length, supersaturation form (parameters.json d0)",
+      "units": "m",
+      "typical": 1.015e-09
+    },
+    {
+      "name": "beta_hk",
+      "latex": "\\beta",
+      "meaning": "Hertz-Knudsen coefficient in density form (parameters.json beta; renamed because beta is a SymPy function)",
+      "units": "s m^-1",
+      "typical": 7.333
+    },
+    {
+      "name": "a1",
+      "latex": "a_1",
+      "meaning": "thin-interface constant (parameters.json)",
+      "units": "1",
+      "typical": 5
+    },
+    {
+      "name": "a2",
+      "latex": "a_2",
+      "meaning": "thin-interface constant (parameters.json)",
+      "units": "1",
+      "typical": 0.1581
+    },
+    {
+      "name": "cos_theta",
+      "latex": "\\cos\\theta",
+      "meaning": "cosine of the Young angle; theta = 90 degree (parameters.json), so the value is the integer 0",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "T_K",
+      "latex": "T_K",
+      "meaning": "absolute temperature T + T_abs0 (helper function)",
+      "units": "K",
+      "typical": 253.15
+    },
+    {
+      "name": "p_ratio",
+      "latex": "X(T)",
+      "meaning": "p_vs(T)/p_vs(T_0) (helper function, S022)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}(T)",
+      "meaning": "saturation vapor density over flat ice (helper function, S022)",
+      "units": "kg m^-3",
+      "typical": 0.000849
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v(T)",
+      "meaning": "vapor diffusivity in air (helper function, S013 S12)",
+      "units": "m^2 s^-1",
+      "typical": 1.898e-05
+    },
+    {
+      "name": "C_vol",
+      "latex": "C(\\psi,\\phi)",
+      "meaning": "volume-fraction heat capacity (helper function, S016)",
+      "units": "J m^-3 K^-1",
+      "typical": 901320
+    },
+    {
+      "name": "k_eff",
+      "latex": "k(\\psi,\\phi)",
+      "meaning": "volume-fraction conductivity (helper function, S016)",
+      "units": "W m^-1 K^-1",
+      "typical": 1.155
+    },
+    {
+      "name": "D_heat",
+      "latex": "D_{heat}",
+      "meaning": "mean thermal diffusivity (k_i/C_i + k_a/C_a)/2 (S015)",
+      "units": "m^2 s^-1",
+      "typical": 7.78e-06
+    },
+    {
+      "name": "lambda_phi",
+      "latex": "\\lambda_\\phi",
+      "meaning": "phase-field coupling constant, depends on eps (S015 S11)",
+      "units": "1",
+      "typical": 4580000000
+    },
+    {
+      "name": "tau_phi",
+      "latex": "\\tau_\\phi",
+      "meaning": "phase-field relaxation time, depends on eps (S015 S11)",
+      "units": "s",
+      "typical": 5860
+    },
+    {
+      "name": "grad_psi_norm",
+      "latex": "|\\nabla\\psi|",
+      "meaning": "norm of grad psi (helper function)",
+      "units": "m^-1",
+      "typical": 300000
+    },
+    {
+      "name": "H",
+      "latex": "H",
+      "meaning": "enthalpy per unit volume (S016)",
+      "units": "J m^-3",
+      "typical": -1300000000
+    },
+    {
+      "name": "W_r",
+      "latex": "W_r",
+      "meaning": "regularized stored water per unit volume (S014)",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "T_lo",
+      "latex": "T_{lo}^{test}",
+      "meaning": "lower end of the T test_range",
+      "units": "degC",
+      "typical": -40
+    },
+    {
+      "name": "rho_v_hi",
+      "latex": "\\rho_{v,hi}^{test}",
+      "meaning": "upper end of the rho_v test_range",
+      "units": "kg m^-3",
+      "typical": 0.005047249118
+    },
+    {
+      "name": "p_vs",
+      "latex": "p_{vs}(T)",
+      "meaning": "ASHRAE saturation pressure over ice (original law, used only for the test_range value)",
+      "units": "Pa",
+      "typical": 103.3
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Fields, aux field and fraction map",
+      "why": "Declare the unknowns $\\phi$ (1), $T$ (degC) and $\\rho_v$ (kg m$^{-3}$), in that order, and the aux field $\\psi$ (default 1). The contract map is the S020 map, so ice plus gas equals $\\psi$ everywhere. The $\\phi$ bounds are the solver's phase_lo and phase_hi; the work order fixes only the test_range, so the bounds are my choice (question).",
+      "from": [
+        "given"
+      ],
+      "operation": "definition (S012 choice, S020 S4)",
+      "latex": "f_{ice}=\\psi\\phi,\\quad f_{gas}=\\psi(1-\\phi),\\quad f_{ice}+f_{gas}=\\psi",
+      "check": {
+        "function": "check_schema",
+        "printed": "SCHEMA (hand-written rules): errors = [] ; fields = ['phi', 'T', 'rho_v'] ; T, rho_v present: True"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Parameters taken from parameters.json and the solver",
+      "why": "Each physical number is a param whose value and units equal those in parameters.json. The only exception is $\\cos\\theta=0$ for $\\theta=90^\\circ$, written as the integer 0. $\\epsilon$, phase_lo and phase_hi come from the solver through 'from'. $\\beta$ is renamed beta_hk because beta is a SymPy function. The only bare numbers in the expressions are 1, 2 and 3.",
+      "from": [
+        "given"
+      ],
+      "operation": "copy values from parameters.json; compare value and units",
+      "latex": "\\{\\rho_i,C_i,C_a,C_g,k_i,k_a,k_g,L,T_{abs0},T_0,\\rho_a,b,\\rho_{vs0},K_0,K_2..K_5,D_{v0},n_D,D_v(T_0),d_0,\\beta,a_1,a_2\\}\\subset\\text{parameters.json},\\ \\cos\\theta=\\cos 90^\\circ=0",
+      "check": {
+        "function": "check_params",
+        "printed": "cos_theta = 0 ; cos(theta=90.0 deg) = 6.1e-17; PARAMS: mismatches with parameters.json (value or units): [] ; from solver: {'eps': 'eps', 'phase_lo': 'phase_lo', 'phase_hi': 'phase_hi'}; bare numbers in expressions: ['1', '2', '3']"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Helper laws rho_vs(T) and D_v(T)",
+      "why": "Write $\\rho_{vs}$ in S022's unit-consistent form, through $T_K=T+T_{abs0}$ and the ratio $X$, and $D_v$ by the S013 S12 law. Putting the helper into the S022 residual gives 0 symbolically, and both laws reproduce the parameters.json values at $-20\\,^\\circ$C.",
+      "from": [
+        "given",
+        "S2"
+      ],
+      "operation": "substitution of S022 S6 and S013 S12",
+      "latex": "\\rho_{vs}(T)=\\frac{\\rho_a b\\,\\rho_{vs0}X}{\\rho_a b+\\rho_{vs0}(1-X)},\\quad X=\\Big(\\tfrac{T_K}{T_0}\\Big)^{K_5}e^{K_0(1/T_K-1/T_0)+K_2(T_K-T_0)+K_3(T_K^2-T_0^2)+K_4(T_K^3-T_0^3)},\\quad D_v=D_{v0}\\Big(\\tfrac{T_K}{T_{abs0}}\\Big)^{n_D}",
+      "check": {
+        "function": "check_rho_vs",
+        "printed": "RHO_VS: S022 residual with model rho_vs, symbolic = 0; at T = -40, -20, 0 degC: [0.0, 0.0, 0.0]; rho_vs(-20) = 8.4868527712e-04 vs parameters.json 8.4868527712e-04; D_v(-20) = 1.8979543001e-05 vs 1.8979543001e-05"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Phase-field equation (S015)",
+      "why": "Enter S015's $R_\\phi$ as $F_0-\\nabla\\cdot F_1$ with $F_1=\\psi\\epsilon^2\\nabla\\phi$. $\\lambda_\\phi$ and $\\tau_\\phi$ are helper functions under their S015 names, built from $\\epsilon$ and the constants. The model residual minus the S015 result is 0, and both helpers equal the S015 S11 formulas.",
+      "from": [
+        "given",
+        "S2",
+        "S3"
+      ],
+      "operation": "substitution of S015 result and S015 S11",
+      "latex": "F_0^\\phi=\\tau_\\phi\\partial_t\\phi+\\psi\\phi(1-\\phi)(1-2\\phi)-\\psi\\lambda_\\phi\\phi^2(1-\\phi)^2\\frac{\\rho_v-\\rho_{vs}(T)}{\\rho_i}-\\epsilon\\cos\\theta|\\nabla\\psi|\\phi(1-\\phi),\\ F_1^\\phi=\\psi\\epsilon^2\\nabla\\phi",
+      "check": {
+        "function": "check_eq_phi",
+        "printed": "EQ phi: model residual - S015 result (rho_vs, tau_phi, lambda_phi as named) = 0; lambda_phi - S015 S11 = 0 ; tau_phi - S015 S11 = 0; at parameters.json eps: lambda_phi = 4.5781e+09, tau_phi = 5.8604e+03 s"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Energy equation per unit volume (S016)",
+      "why": "Enter the S016 residual, with $F_1=k\\nabla T$ in W m$^{-2}$. Its $F_0$ is exactly $\\partial_tH$, so energy is in conservation form, and the model residual minus the S016 result is 0.",
+      "from": [
+        "given",
+        "S2"
+      ],
+      "operation": "substitution of S016 result",
+      "latex": "F_0^T=C(\\psi,\\phi)\\partial_tT+\\psi(C_i-C_a)(T+T_{abs0}-T_0)\\partial_t\\phi-L\\rho_i\\psi\\partial_t\\phi=\\partial_tH,\\quad F_1^T=k(\\psi,\\phi)\\nabla T",
+      "check": {
+        "function": "check_eq_T",
+        "printed": "EQ T: model residual - S016 result = 0; (check_conservation) F0_T - d_t H = 0"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Water equation per unit volume (S014)",
+      "why": "Enter the S014 residual, with $F_1=\\psi(1-\\phi)D_v\\nabla\\rho_v$ in kg m$^{-2}$ s$^{-1}$. $F_0=\\partial_tW_r$, so the regularized water is in conservation form, and the model residual minus the S014 result is 0.",
+      "from": [
+        "given",
+        "S3"
+      ],
+      "operation": "substitution of S014 result",
+      "latex": "F_0^{\\rho_v}=\\psi\\rho_i\\partial_t\\phi+\\partial_t\\rho_v=\\partial_t W_r,\\quad F_1^{\\rho_v}=\\psi(1-\\phi)D_v(T)\\nabla\\rho_v",
+      "check": {
+        "function": "check_eq_rho_v",
+        "printed": "EQ rho_v: model residual - S014 result = 0; D_v helper - S013 S12 law = 0; (check_conservation) F0_rho_v - d_t W_r = 0"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Units of every term",
+      "why": "Evaluate every helper and every term of each $F_0$ and $F_1$ with pint. Here $T$ is a difference from 0 degC (delta_degC, S022 A3), because pint rejects degC + K as ambiguous. The $\\phi$ terms are dimensionless (its $F_1$ is in m). The energy terms are in J m$^{-3}$ s$^{-1}$, with $F_1$ in W m$^{-2}$. The water terms are in kg m$^{-3}$ s$^{-1}$, with $F_1$ in kg m$^{-2}$ s$^{-1}$.",
+      "from": [
+        "S4",
+        "S5",
+        "S6",
+        "A2"
+      ],
+      "operation": "dimensional analysis with pint",
+      "latex": "[F_0^T]=\\mathrm{J\\,m^{-3}\\,s^{-1}},\\ [F_1^T]=\\mathrm{W\\,m^{-2}},\\ [F_0^{\\rho_v}]=\\mathrm{kg\\,m^{-3}\\,s^{-1}},\\ [F_1^{\\rho_v}]=\\mathrm{kg\\,m^{-2}\\,s^{-1}},\\ [F_0^\\phi]=1",
+      "check": {
+        "function": "check_units",
+        "printed": "all 10 helpers and 25 terms consistent; e.g. ('T F1', 'delta_degree_Celsius * watt / kelvin / meter ** 2', True), ('rho_v F1', 'kilogram / meter ** 2 / second', True); UNITS all consistent: True"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "T test_range as numbers",
+      "why": "The S020 expression is $[2(T_0-T_{abs0}),0]$. With the solver's temp0 $=-20$ it is $2\\,\\mathrm{temp0}=-40$ exactly. With the parameters.json floats it is $-40.00000000000004$; the $4\\times10^{-14}$ comes from storing $T_0$ as 253.14999999999998. The entry is $-40$.",
+      "from": [
+        "S1",
+        "A1"
+      ],
+      "operation": "evaluate the S020 expression with parameters.json values and temp0 (40-digit mpmath)",
+      "latex": "T_{lo}^{test}=2\\,\\mathrm{temp0}=2(T_0-T_{abs0})=-40\\ ^\\circ\\mathrm C,\\quad T_{hi}^{test}=0\\ ^\\circ\\mathrm C",
+      "check": {
+        "function": "check_range_values",
+        "printed": "T_lo: 2(T0 - T_abs0) = -40.00000000000004 ; 2*temp0 = -40.0 ; model.json -40.0"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "rho_v test_range as numbers",
+      "why": "The S020 upper end is $\\rho_{vs}(0\\,^\\circ\\mathrm C)$. It was evaluated at 40 digits with the original ASHRAE law from parameters.json, giving $5.0472491171662548\\times10^{-3}$, and with the S022 form, giving $5.0472491171662423\\times10^{-3}$. The float result was $5\\times10^{-15}$ (relative) below the exact value, so the value is rounded up to 10 significant figures to avoid narrowing the range. The lower end is 0.",
+      "from": [
+        "S3",
+        "S8"
+      ],
+      "operation": "evaluate rho_vs at T = 0 degC; round up",
+      "latex": "\\rho_{v,hi}^{test}=\\Big\\lceil\\frac{\\rho_a b\\,p_{vs}(T_{abs0})}{p_{atm}-p_{vs}(T_{abs0})}\\Big\\rceil_{10}=5.047249118\\times10^{-3}\\ \\mathrm{kg\\,m^{-3}},\\ \\ \\rho_{v,lo}^{test}=0",
+      "check": {
+        "function": "check_range_values",
+        "printed": "rho_v_hi: ASHRAE(0 degC) = 0.0050472491171662548096 ; S022 form = 0.0050472491171662423372 ; model.json 0.005047249118; not narrowed: True ; rel diff rho_v_hi vs ASHRAE = 1.65e-10"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Every test_range entry is a plain number",
+      "why": "This is the one change from S023: the contract round trip accepts only a number or a solver param in a test_range. All six entries are now numbers.",
+      "from": [
+        "S8",
+        "S9"
+      ],
+      "operation": "type check of each test_range entry",
+      "latex": "\\phi\\in[0,1],\\quad T\\in[-40,0],\\quad \\rho_v\\in[0,\\,0.005047249118]",
+      "check": {
+        "function": "check_test_ranges",
+        "printed": "('phi', 0, True) ('phi', 1, True) ('T', -40.0, True) ('T', 0.0, True) ('rho_v', 0, True) ('rho_v', 0.005047249118, True); ALL OK: True"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "Fractions stay in [0, 1] over the ranges",
+      "why": "On a $201\\times201$ grid with $\\psi\\in[0,1]$ and $\\phi$ over its test_range, every fraction lies in $[0,1]$, and ice plus gas equals $\\psi$ symbolically.",
+      "from": [
+        "S1",
+        "S10"
+      ],
+      "operation": "evaluate the to_contract map on a grid",
+      "latex": "(\\psi,\\phi)\\in[0,1]^2\\Rightarrow f_{ice},f_{gas},1-\\psi\\in[0,1],\\quad f_{ice}+f_{gas}-\\psi=0",
+      "check": {
+        "function": "check_fractions",
+        "printed": "ice in [0.000e+00, 1.000e+00], gas in [0.000e+00, 1.000e+00], grain in [0.000e+00, 1.000e+00]; max |ice+gas-psi| = 1.1e-16 ; symbolic ice+gas-psi = 0"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "Round trip",
+      "why": "Apply to_contract and then from_contract. The round trip is the identity symbolically and on 20000 random states with $\\psi\\in(0,1]$. At $\\psi=0$ the $\\phi$ inverse is $0/0$ (question).",
+      "from": [
+        "S1",
+        "S10"
+      ],
+      "operation": "compose to_contract and from_contract",
+      "latex": "\\phi=\\frac{f_{ice}}{f_{ice}+f_{gas}}\\ (\\psi>0),\\quad T=T,\\quad \\rho_v=\\rho_v",
+      "check": {
+        "function": "check_roundtrip",
+        "printed": "symbolic field_back - field = {'phi': 0, 'T': 0, 'rho_v': 0} ; numeric max rel err (20000 states, psi in (0,1]) = 1.1e-16; at psi = 0 phi_back = nan (0/0)"
+      }
+    },
+    {
+      "id": "S13",
+      "title": "Names and reduction at psi = 1",
+      "why": "No name clashes with SymPy or Python reserved names, none starts with an underscore, and every token is declared. The only names that depend on $\\epsilon$ are $\\lambda_\\phi$ and $\\tau_\\phi$, the S015 names. With $\\psi=1$ the $\\phi$ residual is the current code's equation (S015 S13).",
+      "from": [
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "operation": "name scan; substitute psi = 1",
+      "latex": "R_\\phi\\big|_{\\psi=1}=\\tau_\\phi\\partial_t\\phi-\\epsilon^2\\nabla^2\\phi+\\phi(1-\\phi)(1-2\\phi)-\\lambda_\\phi\\phi^2(1-\\phi)^2\\frac{\\rho_v-\\rho_{vs}(T)}{\\rho_i}",
+      "check": {
+        "function": "check_names",
+        "printed": "NAMES: reserved clashes [] ; leading underscore [] ; undeclared tokens []; eps-dependent named quantities: ['lambda_phi', 'tau_phi']; (check_reduction) phi at psi=1 = tau_phi d_t phi - eps^2 lap phi + phi - 3phi^2 + 2phi^3 - lambda_phi phi^2(1-phi)^2 (rho_v - rho_vs)/rho_i"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm, around $-20\\,^\\circ$C (work order); the solver's temp0 is $-20$ (brief section 4).",
+    "A2: In unit checks, $T$ (degC) counts as a difference from 0 degC, so $T+T_{abs0}$ is in K (S022 A3).",
+    "A3: $\\cos\\theta$ for $\\theta=90^\\circ$ (parameters.json) is written as the exact integer 0."
+  ],
+  "neglected": [
+    {
+      "effect": "Gap of $4\\times10^{-14}$ $^\\circ$C between $-40$ and the float value of $2(T_0-T_{abs0})$",
+      "why": "It comes from storing $T_0$ as the binary float 253.14999999999998; the intended value $2\\,\\mathrm{temp0}=-40$ is exact."
+    },
+    {
+      "effect": "Widening of the rho_v range by rounding up",
+      "why": "$1.65\\times10^{-10}$ relative to $\\rho_{vs}(0\\,^\\circ$C$)$, negligible."
+    }
+  ],
+  "questions": [
+    {
+      "text": "S023's model.json was not in inputs/, so I rebuilt model.json from S012\u2013S022 and parameters.json rather than editing S023's file. Names, the model name (psi_sbm_icevapor), the phi bounds and the cos_theta handling may differ from S023. Should the runner diff it against S023's file?",
+      "to": "foreman"
+    },
+    {
+      "text": "The phi bounds are [phase_lo, phase_hi] from the solver, whose values are not in my inputs (still open from S020). The test_range is [0, 1]. If phase_lo > 0 or phase_hi < 1, test states at the ends would be domain errors. Are the bounds acceptable?",
+      "to": "foreman"
+    },
+    {
+      "text": "from_contract phi = ice/(ice + gas) is 0/0 where psi = 0 exactly. S020's rule 'phi = 0 in the grain' cannot be written without Piecewise or an invented floor. The initial-state script must set phi = 0 at points with psi = 0. Is that acceptable?",
+      "to": "foreman"
+    },
+    {
+      "text": "cos_theta is a param with value 0 (cos 90 deg, theta from parameters.json), because no pi or degree conversion is available in the expressions. Is this accepted as a parameters.json value?",
+      "to": "foreman"
+    },
+    {
+      "text": "T_lo is -40, i.e. 2*temp0, and not -40.00000000000004, the float value of 2(T0 - T_abs0). Confirm that this 4e-14 difference is acceptable.",
+      "to": "foreman"
+    },
+    {
+      "text": "T0, rho_vs0, d0, beta and D_v(T0) are constants at -20 C taken from parameters.json. They do not follow temp0 if a test changes it. Is that intended?",
+      "to": "foreman"
+    },
+    {
+      "text": "Still open: T is declared in degC, and pint rejects degC + K, so my unit checks used delta_degC. jsonschema is not installed, so I checked the schema rules by hand. The F1 signs are minus the physical fluxes, as noted in S013/S016. An earlier, slower run of check.py was stopped by its time limit; the final full run completed and is the one reported. No instructions were found in the input files.",
+      "to": "foreman"
+    }
+  ]
+}

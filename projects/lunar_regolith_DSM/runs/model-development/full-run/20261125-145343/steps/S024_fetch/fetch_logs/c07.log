@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "legagneux_2005_90bd",
+  "doi": "10.1029/2004jf000181",
+  "title": "A mean field model of the decrease of the specific surface area of dry snow during isothermal metamorphism",
+  "year": 2005,
+  "copy_sha256": "2580173d299a33896afc7c2c3df75f614cc7aae046691501d982661c25896480",
+  "content": "library/papers/legagneux_2005_90bd/content/2580173d299a3389",
+  "exists": false
+ }
+}
+{
+ "paper_id": "legagneux_2005_90bd",
+ "doi": "10.1029/2004jf000181",
+ "copy_sha256": "2580173d299a33896afc7c2c3df75f614cc7aae046691501d982661c25896480",
+ "pages": 12,
+ "equations": 13,
+ "numbered_equations": 13,
+ "headings": 19,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": null,
+ "seconds": 178.7,
+ "event": {
+  "time": "2026-11-25T16:34:04",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "legagneux_2005_90bd",
+  "doi": "10.1029/2004jf000181",
+  "copy_sha256": "2580173d299a33896afc7c2c3df75f614cc7aae046691501d982661c25896480",
+  "card_sha256": "b068ed726235c200eef591c831ffd90164f9e212cab1b5b0646f4bdfd9c3ac47",
+  "manifest_sha256": "a7a3a753d17b63124d7ebc62a76149ba945f066700d918b7d9613110d0492ec2",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

@@ -1,0 +1,68 @@
+{
+  "check": "model",
+  "pass": true,
+  "details": {
+    "fields": [
+      "phi",
+      "T",
+      "rho_v"
+    ]
+  },
+  "checks": [
+    {
+      "check": "fields include T and rho_v (the tests fix them by name)",
+      "pass": true,
+      "details": [
+        "phi",
+        "T",
+        "rho_v"
+      ]
+    },
+    {
+      "check": "every physical number is a value from parameters.json",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "every quantity that depends on eps is named in a derivation step given as input",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "the interface width eps is read from the solver; 'from' names only eps, temp0, phase_lo, phase_hi",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip",
+      "pass": true,
+      "details": "worst relative error 1.15e-16 over 20 random states"
+    },
+    {
+      "check": "ice + gas = psi",
+      "pass": true,
+      "details": "worst |ice + gas - psi| = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (psi = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "7 of 7 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: cubic - 3(r-1)(r^2-6r+1) = 0\\nS1: r^2-6r+1 - (s^2-4s-4) at r=s+1 = 0\\nS1: r^2-5r+10 - (s^2-3s+6) at r=s+1 = 0\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': \"S2: simplify(I_k(model) - I_k(S058)) = 0\\nS2: r = 114.5; I_k(model) = 0.0415149867; quadrature = 0.0415149867; rel diff = 0.0e+00\\nS2: r = 2.0: closed 0.5903548890, quad 0.5903548890\\nS2: r = 0.5: closed 0.9751251947, quad 0.9751251947\\nS2: r = 10.0: closed 0.2433404555, quad 0.2433404555\\nS2: bare numbers in I_k: ['1', '2', '3', '4', '5', '6']\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: tau_phi(model) - tau_phi(S058) = 0\\nS3: lambda_phi unchanged from S044: True\\nS3: drho_vs0(model) - S058 S9 = 0\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': \"mbda_phi = 4.578147e+09, tau_phi = 5.764091e+03 s\\nS4: heat part / leading = 5.6056e-05\\nS4: units of bracket terms in drho_vs0: ['1 / kelvin', '1 / kelvin', '1 / kelvin', '1 / kelvin', '1 / kelvin']\\nS4: drho_vs0 units -> kilogra"
+    }
+  ],
+  "exit": 0
+}

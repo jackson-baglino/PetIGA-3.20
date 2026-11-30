@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "oktasendra_2025_acc8",
+  "doi": "10.48550/arxiv.2504.19941",
+  "title": "The Diffuse Solid Method for Wetting and Multiphase Fluid Simulations in Complex Geometries",
+  "year": 2025,
+  "copy_sha256": "7697fe51c4e621d4482f53f3be8365fae9e6cdb53d0a60062786bbf115e6d491",
+  "content": "library/papers/oktasendra_2025_acc8/content/7697fe51c4e621d4",
+  "exists": false
+ }
+}
+{
+ "paper_id": "oktasendra_2025_acc8",
+ "doi": "10.48550/arxiv.2504.19941",
+ "copy_sha256": "7697fe51c4e621d4482f53f3be8365fae9e6cdb53d0a60062786bbf115e6d491",
+ "pages": 23,
+ "equations": 66,
+ "numbered_equations": 60,
+ "headings": 27,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 0,
+ "seconds": 295.1,
+ "event": {
+  "time": "2026-11-23T22:48:23",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "oktasendra_2025_acc8",
+  "doi": "10.48550/arxiv.2504.19941",
+  "copy_sha256": "7697fe51c4e621d4482f53f3be8365fae9e6cdb53d0a60062786bbf115e6d491",
+  "card_sha256": "b97241a81ac8f02a5c0b25418cf63510892354534559e988080767e7c9847772",
+  "manifest_sha256": "6dd6d3ffc842ae953c3a1fc6cf845aa869f460446bdbf74cc83703a14d7c4f90",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

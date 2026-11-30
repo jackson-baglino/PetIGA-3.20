@@ -1,0 +1,32 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_fetch.py --candidates runs/model-development/full-run/20261125-145343/steps/S017_search/candidates.json --pick c23,c20 --zotero-only --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-145343/steps/S031_fetch
+--- stdout
+c23: already in library as pinzer_2012_6753
+c20: already in library as plapp_2011
+{
+ "fetch": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-145343/steps/S031_fetch/fetch.json",
+ "statuses": {
+  "already_in_library": 2
+ },
+ "papers": [
+  {
+   "pick": "c23",
+   "paper_id": "pinzer_2012_6753",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c20",
+   "paper_id": "plapp_2011",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  }
+ ],
+ "index_papers": null
+}
+
+--- stderr
+

@@ -1,0 +1,41 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_read.py --paper-id fourteau_2021_70f7 --questions runs/model-development/full-run/20261125-145343/steps/S011_read/questions.json --out runs/model-development/full-run/20261125-145343/steps/S011_read/untrusted
+--- stdout
+{
+ "paper_id": "fourteau_2021_70f7",
+ "copy": "bf63d9b62585cdc4",
+ "pages": 18,
+ "questions": 6,
+ "claims": 51,
+ "claims_by_question": {
+  "Q1": 3,
+  "Q2": 6,
+  "Q3": 12,
+  "Q4": 21,
+  "Q5": 13,
+  "Q6": 5
+ },
+ "quote_ok": 42,
+ "quote_on_cited_page": 42,
+ "symbols": 38,
+ "flags": 10,
+ "equations_mineru": 32,
+ "equations_mineru_numbered": 32,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {
+  "0": 42
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 149074,
+  "cache_read_input_tokens": 102893,
+  "output_tokens": 30856,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}
+
+--- stderr
+warning: invalid marked content and clip nesting
+

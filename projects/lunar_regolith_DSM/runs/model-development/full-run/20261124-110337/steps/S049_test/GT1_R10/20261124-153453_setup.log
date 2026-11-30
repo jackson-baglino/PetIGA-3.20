@@ -1,0 +1,2 @@
+wrote /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/studies/full_run/data/GT1_R10/psi.dat: psi range [1, 1], aux names ['psi']
+wrote /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/studies/full_run/data/GT1_R10/state.dat: model candidate, fields ('phi', 'T', 'rho_v'), nodes (130, 130, 1)

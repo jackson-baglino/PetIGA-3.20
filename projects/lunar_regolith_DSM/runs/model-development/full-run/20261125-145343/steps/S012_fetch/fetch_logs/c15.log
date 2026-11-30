@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "demange_2017_0dfe",
+  "doi": "10.1103/physreve.96.022803",
+  "title": "Growth kinetics and morphology of snowflakes in supersaturated atmosphere using a three-dimensional phase-field model",
+  "year": 2017,
+  "copy_sha256": "978c6319ba119c6f0fd0998006529e0cb1fe0ceccd4a0a70d6867b70839f2b5f",
+  "content": "library/papers/demange_2017_0dfe/content/978c6319ba119c6f",
+  "exists": false
+ }
+}
+{
+ "paper_id": "demange_2017_0dfe",
+ "doi": "10.1103/physreve.96.022803",
+ "copy_sha256": "978c6319ba119c6f0fd0998006529e0cb1fe0ceccd4a0a70d6867b70839f2b5f",
+ "pages": 13,
+ "equations": 13,
+ "numbered_equations": 10,
+ "headings": 23,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 0,
+ "seconds": 200.6,
+ "event": {
+  "time": "2026-11-25T15:52:31",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "demange_2017_0dfe",
+  "doi": "10.1103/physreve.96.022803",
+  "copy_sha256": "978c6319ba119c6f0fd0998006529e0cb1fe0ceccd4a0a70d6867b70839f2b5f",
+  "card_sha256": "1fc1e19f1624e5b1bdd4dc066ca565a7035df7c4e45c9b8f12524188e5a847e4",
+  "manifest_sha256": "e14253048fb5ef71e498d45450bd4afdaee3b6f9d5f4f2e44ec17272d4c52e35",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

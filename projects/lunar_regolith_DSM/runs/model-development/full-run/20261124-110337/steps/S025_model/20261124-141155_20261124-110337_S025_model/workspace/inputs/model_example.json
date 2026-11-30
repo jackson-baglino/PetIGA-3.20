@@ -1,0 +1,79 @@
+{
+ "name": "calib_heat_psi",
+ "description": "Calibration reference for the full run's layered-conduction test: heat_psi with the run's parameter values (parameters.json: k_a, k_g, C_a, C_g). Linear blend in psi.",
+ "fields": [
+  {
+   "name": "T",
+   "units": "K",
+   "test_range": [
+    "temp0 - 1",
+    "temp0 + 1"
+   ],
+   "rate_scale": 0.001
+  }
+ ],
+ "aux": [
+  {
+   "name": "psi",
+   "units": "1",
+   "default": 1,
+   "description": "grain indicator: 1 = pore space, 0 = grain"
+  }
+ ],
+ "params": [
+  {
+   "name": "temp0",
+   "units": "K",
+   "from": "temp0"
+  },
+  {
+   "name": "k_pore",
+   "units": "W/(m*K)",
+   "value": 0.02,
+   "description": "pore gas conductivity"
+  },
+  {
+   "name": "k_grain",
+   "units": "W/(m*K)",
+   "value": 1.7,
+   "description": "grain conductivity"
+  },
+  {
+   "name": "C_pore",
+   "units": "J/(m^3*K)",
+   "value": 1400.004,
+   "description": "pore gas heat capacity per volume"
+  },
+  {
+   "name": "C_grain",
+   "units": "J/(m^3*K)",
+   "value": 2436000,
+   "description": "grain heat capacity per volume"
+  }
+ ],
+ "functions": [
+  {
+   "name": "k",
+   "expr": "psi*k_pore + (1 - psi)*k_grain"
+  },
+  {
+   "name": "C",
+   "expr": "psi*C_pore + (1 - psi)*C_grain"
+  }
+ ],
+ "equations": {
+  "T": {
+   "F0": "C*T_t",
+   "F1": "k*grad_T_i"
+  }
+ },
+ "to_contract": {
+  "ice_fraction": "0",
+  "gas_fraction": "psi",
+  "T": "T",
+  "rho_v": "0"
+ },
+ "from_contract": {
+  "T": "T"
+ }
+}

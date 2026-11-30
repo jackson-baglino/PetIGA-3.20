@@ -1,0 +1,68 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "phi",
+      "T",
+      "rho_v"
+    ]
+  },
+  "checks": [
+    {
+      "check": "fields include T and rho_v (the tests fix them by name)",
+      "pass": true,
+      "details": [
+        "phi",
+        "T",
+        "rho_v"
+      ]
+    },
+    {
+      "check": "every physical number is a value from parameters.json",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "every quantity that depends on eps is named in a derivation step given as input",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "the interface width eps is read from the solver; 'from' names only eps, temp0, phase_lo, phase_hi",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip",
+      "pass": true,
+      "details": "worst relative error 1.15e-16 over 20 random states"
+    },
+    {
+      "check": "ice + gas = psi",
+      "pass": true,
+      "details": "worst |ice + gas - psi| = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (psi = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": false,
+      "details": "psi=0, ice share 0: {'error': 'ZeroDivisionError: float division by zero'}; psi=0, ice share 0.5: {'error': 'ZeroDivisionError: float division by zero'}; psi=0, ice share 1: {'error': 'ZeroDivisionError: float division by zero'}"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "11 of 11 steps; [{'step': 'S1', 'function': 'check_ranges', 'rerun_ok': True, 'rerun_printed': \"test ranges (numeric): {'phi': [0.0, 1.0], 'T': [-21.0, -19.0], 'rho_v': [0.0007638167494112964, 0.000933553804836029]}\\n  min C_vol on box = 1400.0 J/m^3/K (>0); p_vs/p_atm at -19 C = 1.12e-03 (denominator p_atm - p_vs > 0)\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_params', 'rerun_ok': True, 'rerun_printed': \"params: values equal parameters.json: True [] ; not from parameters.json: ['unit_K', 'unit_Pa', 'cos_theta'] ; from solver: [('eps', 'eps'), ('temp0', 'temp0')]\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_functions', 'rerun_ok': True, 'rerun_printed': '8.4868527712e-04 (parameters.json 8.4868527712e-04, rel 0.0e+00); D_v = 1.8979543001e-05 (parameters.json 1.8979543001e-05, rel -2.2e-16)\\n  lambda_phi = 4.5781e+09, tau_phi = 5.8604e+03 s, D_heat = 7.7785e-06 (S015 S11: 4.5781e+09, 5.8604e+03, 7.7785e-06)\\n  lambda_phi - S015 = 0 ; tau_phi - S015 = 0\\n  rho_vs(T)/rho_vs0 over T test range [-21, -19] C: 0.9081 .. 1.1004 (rho_v test range 0.9 .. 1.1)\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_functions', 'rerun_ok': True, 'rerun_print"
+    }
+  ],
+  "exit": 1
+}

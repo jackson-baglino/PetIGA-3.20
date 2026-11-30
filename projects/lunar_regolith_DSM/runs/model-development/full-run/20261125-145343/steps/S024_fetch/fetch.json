@@ -1,0 +1,115 @@
+{
+ "made": "2026-11-25T16:39:26",
+ "tool": "lit_fetch.py",
+ "candidates": "runs/model-development/full-run/20261125-145343/steps/S001_search/candidates.json",
+ "candidates_sha256": "8c537455862af89d75332723f714ce37b1bf7344a9719494726aa6127ca1129f",
+ "picks": [
+  "c13",
+  "c07",
+  "c18",
+  "c23"
+ ],
+ "dry_run": false,
+ "zotero_only": true,
+ "statuses": {
+  "added": 4
+ },
+ "papers": [
+  {
+   "pick": "c13",
+   "status": "added",
+   "id": "c13",
+   "title": "The Impact of Diffusive Water Vapor Transport on Snow Profiles in Deep and Shallow Snow Covers and on Sea Ice",
+   "doi": "10.3389/feart.2020.00249",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "FUG7IPBI",
+   "sha256": "5974e19b33e5ac482ba9178fe323e18ae3e726ae731810fd0ef1cbbb66016cf4",
+   "size": 9215323,
+   "doi_used": "10.3389/feart.2020.00249",
+   "paper_id": "jafari_2020_51fe",
+   "metadata_source": "crossref",
+   "pages": 25,
+   "equations": 18,
+   "numbered_equations": 18,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c07",
+   "status": "added",
+   "id": "c07",
+   "title": "A mean field model of the decrease of the specific surface area of dry snow during isothermal metamorphism",
+   "doi": "10.1029/2004jf000181",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "4MCJFN3M",
+   "sha256": "2580173d299a33896afc7c2c3df75f614cc7aae046691501d982661c25896480",
+   "size": 1623964,
+   "doi_used": "10.1029/2004jf000181",
+   "paper_id": "legagneux_2005_90bd",
+   "metadata_source": "crossref",
+   "pages": 12,
+   "equations": 13,
+   "numbered_equations": 13,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c18",
+   "status": "added",
+   "id": "c18",
+   "title": "A rigorous approach to the specific surface area evolution in snow during temperature gradient metamorphism",
+   "doi": "10.5194/tc-18-1653-2024",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "I27CM823",
+   "sha256": "6b045ffdcb14c34785fbcf2f0b061c1b2c065cd071d78fb5eaee71d99de27cc3",
+   "size": 5281068,
+   "doi_used": "10.5194/tc-18-1653-2024",
+   "paper_id": "braun_2024_cdcd",
+   "metadata_source": "crossref",
+   "pages": 16,
+   "equations": 28,
+   "numbered_equations": 28,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c23",
+   "status": "added",
+   "id": "c23",
+   "title": "Structural evolution during ice‐sphere sintering",
+   "doi": "10.1002/hyp.7787",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "HB495CXI",
+   "sha256": "d4dfd858a224911e775af4ac66e9992f8ebe4a20f43b4b01abba8db5a327dd30",
+   "size": 422224,
+   "doi_used": "10.1002/hyp.7787",
+   "paper_id": "chen_2010_1e03",
+   "metadata_source": "crossref",
+   "pages": 7,
+   "equations": 1,
+   "numbered_equations": 0,
+   "failed_pages": 0
+  }
+ ],
+ "index": {
+  "papers": 30,
+  "n_chunks": 12995,
+  "by_kind": {
+   "claim": {
+    "chunks": 230,
+    "papers": 9
+   },
+   "equation": {
+    "chunks": 1463,
+    "papers": 30
+   },
+   "page": {
+    "chunks": 11302,
+    "papers": 30
+   }
+  },
+  "built_at": "2026-11-25T16:39:26",
+  "files_sha256": "6d0a235555cbed89ce45459447b57b45ade13e8624d87b9275ae1ad2306576dd"
+ }
+}

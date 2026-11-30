@@ -1,0 +1,318 @@
+{
+  "status": "done",
+  "result_expr": "",
+  "result_latex": "\\begin{aligned}&T:\\ -\\big[C\\,\\partial_tT+(T_K-T_0)(C_i-C_a)\\psi\\partial_t\\phi-\\rho_iL\\psi\\partial_t\\phi\\big]-\\nabla\\cdot\\mathbf{q}=0,\\quad \\mathbf{q}=-k\\nabla T,\\ k=\\psi[\\phi k_i+(1-\\phi)k_a]+(1-\\psi)k_g,\\ C=\\psi\\phi C_i+\\psi(1-\\phi)C_a+(1-\\psi)C_g\\\\&\\rho_v:\\ -\\big[(\\rho_i-\\rho_v)\\psi\\partial_t\\phi+\\psi(1-\\phi)\\partial_t\\rho_v\\big]-\\nabla\\cdot\\mathbf{J}=0,\\quad \\mathbf{J}=-D_v\\psi(1-\\phi)\\nabla\\rho_v\\end{aligned}",
+  "symbols": [
+    {
+      "name": "q",
+      "latex": "\\mathbf{q}",
+      "meaning": "heat flux, the F1 of the energy equation, $-k\\nabla T$",
+      "units": "W m^-2",
+      "typical": 5
+    },
+    {
+      "name": "J",
+      "latex": "\\mathbf{J}",
+      "meaning": "vapor mass flux, the F1 of the water equation, $-D_v\\psi(1-\\phi)\\nabla\\rho_v$",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-07
+    },
+    {
+      "name": "kmix",
+      "latex": "k",
+      "meaning": "conductivity, linear in the volume fractions $\\psi\\phi$, $\\psi(1-\\phi)$ and $1-\\psi$",
+      "units": "W m^-1 K^-1",
+      "typical": 1.15
+    },
+    {
+      "name": "Cvol",
+      "latex": "C",
+      "meaning": "heat capacity per unit volume, the volume-fraction sum of $\\rho c$",
+      "units": "J m^-3 K^-1",
+      "typical": 901320
+    },
+    {
+      "name": "T_K",
+      "latex": "T_K",
+      "meaning": "absolute temperature $T+T_{abs0}$",
+      "units": "K",
+      "typical": 253.15
+    },
+    {
+      "name": "T_abs0",
+      "latex": "T_{abs0}",
+      "meaning": "0 degrees C in kelvin (parameters.json)",
+      "units": "K",
+      "typical": 273.15
+    },
+    {
+      "name": "T0",
+      "latex": "T_0",
+      "meaning": "reference temperature (parameters.json)",
+      "units": "K",
+      "typical": 253.15
+    },
+    {
+      "name": "C_i",
+      "latex": "C_i",
+      "meaning": "$\\rho c$ of ice",
+      "units": "J m^-3 K^-1",
+      "typical": 1801240
+    },
+    {
+      "name": "C_a",
+      "latex": "C_a",
+      "meaning": "$\\rho c$ of air",
+      "units": "J m^-3 K^-1",
+      "typical": 1400
+    },
+    {
+      "name": "C_g",
+      "latex": "C_g",
+      "meaning": "$\\rho c$ of grain",
+      "units": "J m^-3 K^-1",
+      "typical": 2436000
+    },
+    {
+      "name": "k_i",
+      "latex": "k_i",
+      "meaning": "conductivity of ice",
+      "units": "W m^-1 K^-1",
+      "typical": 2.29
+    },
+    {
+      "name": "k_a",
+      "latex": "k_a",
+      "meaning": "conductivity of air",
+      "units": "W m^-1 K^-1",
+      "typical": 0.02
+    },
+    {
+      "name": "k_g",
+      "latex": "k_g",
+      "meaning": "conductivity of grain",
+      "units": "W m^-1 K^-1",
+      "typical": 1.7
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "ice density",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "L_sub",
+      "latex": "L",
+      "meaning": "latent heat of sublimation",
+      "units": "J kg^-1",
+      "typical": 2830000
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v",
+      "meaning": "vapor diffusivity in air at $T_0$",
+      "units": "m^2 s^-1",
+      "typical": 1.9e-05
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}^0",
+      "meaning": "saturation vapor density at $T_0$",
+      "units": "kg m^-3",
+      "typical": 0.00085
+    },
+    {
+      "name": "alpha_src",
+      "latex": "\\alpha_{src}",
+      "meaning": "coupling rate",
+      "units": "s^-1",
+      "typical": 781519
+    },
+    {
+      "name": "supersat",
+      "latex": "\\sigma",
+      "meaning": "supersaturation $(\\rho_v-\\rho_{vsI})/\\rho_{vsI}$",
+      "units": "1",
+      "typical": 0.001
+    },
+    {
+      "name": "rho_vsI",
+      "latex": "\\rho_{vsI}(T)",
+      "meaning": "saturation vapor density over flat ice at $T$ (S018, unchanged)",
+      "units": "kg m^-3",
+      "typical": 0.00085
+    },
+    {
+      "name": "F0",
+      "latex": "F_0",
+      "meaning": "time and source part of an equation",
+      "units": "varies",
+      "typical": 0
+    },
+    {
+      "name": "F1",
+      "latex": "\\mathbf{F}_1",
+      "meaning": "flux part of an equation",
+      "units": "varies",
+      "typical": 0
+    },
+    {
+      "name": "R",
+      "latex": "R",
+      "meaning": "residual $F_0-\\nabla\\cdot\\mathbf{F}_1$",
+      "units": "varies",
+      "typical": 0
+    },
+    {
+      "name": "w",
+      "latex": "w",
+      "meaning": "water per unit volume $\\psi[\\rho_i\\phi+(1-\\phi)\\rho_v]$",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "E",
+      "latex": "E",
+      "meaning": "energy density $C(T_K-T_0)-\\rho_iL\\psi\\phi$ (S015)",
+      "units": "J m^-3",
+      "typical": -1300000000
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Diagnosis: S020 flux signs",
+      "why": "In S020 the energy $\\mathbf{F}_1$ was $k\\nabla T$ and the water $\\mathbf{F}_1$ was $\\psi(1-\\phi)D_v\\nabla\\rho_v$. Both are minus the physical fluxes. Brief section 6 and the work order require $\\mathbf{F}_1$ to be the heat flux and the vapor mass flux themselves. The S020 coefficients $k$ and $C$ were already linear volume-fraction sums, so the sign is the only flux error found.",
+      "from": [
+        "given"
+      ],
+      "operation": "compare S020 F1 with Fourier's and Fick's laws",
+      "latex": "\\mathbf{F}_1^{S020,T}=k\\nabla T=-\\mathbf{q},\\qquad \\mathbf{F}_1^{S020,\\rho_v}=D_v\\psi(1-\\phi)\\nabla\\rho_v=-\\mathbf{J}",
+      "check": {
+        "function": "check_same_pde",
+        "printed": "T: R_new + R_S020 = 0 ; rho_v: R_new + R_S020 = 0 (the new residuals are exactly minus the S020 ones)"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Heat flux with linear conductivity",
+      "why": "Fourier's law with the conductivity linear in the three volume fractions. $k$ equals $k_g$ in grain, has no $\\psi^2$ term, and contains no blended $\\rho$ or $c$. Every $k$ is a parameters.json value.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "definition (Fourier's law, S015 S3)",
+      "latex": "\\mathbf{q}=-k\\nabla T,\\quad k=\\psi[\\phi k_i+(1-\\phi)k_a]+(1-\\psi)k_g",
+      "check": {
+        "function": "check_energy_flux",
+        "printed": "F1 - (-k grad T) = 0; k(psi=0)=k_g, k(1,1)=k_i, k(1,0)=k_a; d2k/dpsi2 = 0; d2k/dphi2 = 0; rho or C in k: False"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Heat capacity",
+      "why": "Brief section 4 asks for the volume-fraction sum of $\\rho c$, with no blended density times blended specific heat. This is the same helper as in S020, and the check confirms it.",
+      "from": [
+        "given"
+      ],
+      "operation": "definition (S015 S2)",
+      "latex": "C=\\psi\\phi C_i+\\psi(1-\\phi)C_a+(1-\\psi)C_g",
+      "check": {
+        "function": "check_heat_capacity",
+        "printed": "C - [psi phi C_i + psi(1-phi) C_a + (1-psi) C_g] = 0 ; contains rho_a or rho_i: False"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Energy equation with F1 = q",
+      "why": "Multiply the S015 S7 residual by $-1$. Then $\\mathbf{F}_1=\\mathbf{q}$ and $F_0=-\\partial_tE$. The PDE and its solutions are unchanged, and the units are W m$^{-3}$ for every $F_0$ term and W m$^{-2}$ for $\\mathbf{F}_1$.",
+      "from": [
+        "S2",
+        "S3",
+        "given"
+      ],
+      "operation": "multiply the S015 residual by -1",
+      "latex": "F_0^T=-C\\partial_tT-(T_K-T_0)(C_i-C_a)\\psi\\partial_t\\phi+\\rho_iL\\psi\\partial_t\\phi,\\quad \\mathbf{F}_1^T=-k\\nabla T",
+      "check": {
+        "function": "check_s015_s014",
+        "printed": "R_T + R_S015 = 0; check_units: T F0 3 terms all kg m^-1 s^-3 (W m^-3); F1 kg s^-3 (W m^-2); div F1 = F0 units"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Water equation with F1 = J",
+      "why": "Multiply the S014 S10 residual by $-1$. Then $\\mathbf{F}_1=\\mathbf{J}=-D_v\\psi(1-\\phi)\\nabla\\rho_v$, which is linear in the gas fraction and has no other $\\psi$ factor or regularization constant. It vanishes in grain, so grains are impermeable.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "multiply the S014 residual by -1",
+      "latex": "F_0^{\\rho_v}=-(\\rho_i-\\rho_v)\\psi\\partial_t\\phi-\\psi(1-\\phi)\\partial_t\\rho_v,\\quad \\mathbf{F}_1^{\\rho_v}=-D_v\\psi(1-\\phi)\\nabla\\rho_v",
+      "check": {
+        "function": "check_water_flux",
+        "printed": "F1 - (-D_v psi (1-phi) grad rho_v) = 0 ; F1 at psi=0: 0 ; d2F1/dpsi2 = 0; check_s015_s014: R_rho_v + R_S014 = 0; units F0 kg m^-3 s^-1, F1 kg m^-2 s^-1"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "phi equation and saturation law unchanged",
+      "why": "The work order keeps the $\\phi$ equation (S017 S12) and $\\rho_{vsI}(T)$ (S018). The check confirms that both are identical to S020.",
+      "from": [
+        "given"
+      ],
+      "operation": "comparison with S020",
+      "latex": "R_\\phi^{new}-R_\\phi^{S020}=0",
+      "check": {
+        "function": "check_same_pde",
+        "printed": "phi: R_new - R_S020 = 0 ; rho_vsI expr identical: True"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Flat front: consistent sources",
+      "why": "Differentiate each $F_0$ with respect to the shared rate $\\psi\\partial_t\\phi$. At $T_K=T_0$ the energy coefficient is $\\rho_iL$ (W m$^{-3}$ per s$^{-1}$), and the water coefficient is $-(\\rho_i-\\rho_v)$. So the heat released per kg of water taken from the vapor is $L$, up to $\\rho_v/\\rho_i\\approx9\\times10^{-7}$. Adding $L$ times the water equation cancels the ice latent term, as in S015 S8. The $\\phi$ drive is the S017 form $2\\alpha_{src}\\psi(\\rho_{vs}^0/\\rho_i)\\sigma\\phi^2(1-\\phi)^2$.",
+      "from": [
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "operation": "differentiate each F0 with respect to $\\psi\\partial_t\\phi$; add $L F_0^{\\rho_v}$ to $F_0^T$",
+      "latex": "\\frac{\\partial F_0^T}{\\partial(\\psi\\partial_t\\phi)}\\Big|_{T_K=T_0}=\\rho_iL,\\quad \\frac{\\partial F_0^{\\rho_v}}{\\partial(\\psi\\partial_t\\phi)}=-(\\rho_i-\\rho_v),\\quad \\frac{\\partial(F_0^T+LF_0^{\\rho_v})}{\\partial(\\psi\\partial_t\\phi)}=-(T_K-T_0)(C_i-C_a)+L\\rho_v",
+      "check": {
+        "function": "check_flat_front",
+        "printed": "T coef at T0: L_sub*rho_i (True); water coef = -(rho_i - rho_v): True; latent source units kg m^-1 s^-3 = L_sub * water source units; phi drive equals S017 form: True; F0_T + L F0_w phi_t part: -psi*((C_i-C_a)(T_K-T0) - L_sub*rho_v); ratio deviation 9.2e-07"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Parameters, tokens, contract",
+      "why": "Every valued parameter equals its parameters.json value. The one exception is cos_theta, which is $\\cos 90^\\circ=0$ from parameters.json theta. The only bare numbers are the integers 1, 2 and 3. The contract keeps ice + gas $=\\psi$ and round-trips wherever $\\psi>0$.",
+      "from": [
+        "given"
+      ],
+      "operation": "compare with parameters.json; token scan; substitution round trip",
+      "latex": "\\psi\\phi+\\psi(1-\\phi)=\\psi,\\qquad \\phi=\\text{ice}/\\psi",
+      "check": {
+        "function": "check_params",
+        "printed": "params not equal to parameters.json: [] ; bare numbers ['1','2','3'] ; undeclared tokens [] ; check_contract: ice + gas - psi = 0 ; round trip error 0"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm, around $-20\\,^\\circ$C, as in the brief. $T$ is in degrees C with unit string 'K', so only temperature differences reach pint.",
+    "A2: Brief section 6 and the work order define $\\mathbf{F}_1$ as the physical flux ($\\mathbf{q}=-k\\nabla T$, $\\mathbf{J}=-D_v\\psi(1-\\phi)\\nabla\\rho_v$). This requires multiplying the energy and water equations by $-1$, which leaves their solutions unchanged."
+  ],
+  "neglected": [
+    {
+      "effect": "No physics added or removed",
+      "why": "The new energy and water residuals are exactly minus the S015 and S014 residuals (check_s015_s014). The neglected effects of those derivations carry over unchanged."
+    }
+  ],
+  "questions": [
+    "Sign convention conflict: model_example.json, which is labeled as the calibration reference for the layered-conduction test, uses $\\mathbf{F}_1=+k\\nabla T$ with $F_0=+C\\partial_tT$. This revision follows the work order and brief section 6 ($\\mathbf{F}_1=-k\\nabla T$, all of $F_0$ negated). If K1 reads $\\mathbf{F}_1$ with the example's sign, please say so, and the flip should be undone.",
+    "Likely cause of the K1 and D1 failures that this revision was not allowed to change: where $\\psi=0$ (grain layers), every term of the $\\phi$ and $\\rho_v$ equations vanishes, so their Jacobian rows are zero there. Also, from_contract $\\phi=$ ice_fraction$/\\psi$ is 0/0 in grain. The S020 $k$ and $D$ were already linear and correct, apart from the sign. Should the next step derive a grain-interior term, for example $(1-\\psi)\\partial_t\\phi$ and $(1-\\psi)\\partial_t\\rho_v$ in $F_0$ (fluxes unchanged), together with a from_contract value of $\\phi$ inside the grain?",
+    "Possible causes of the flat-front (F1) failure, both outside this revision's scope and still open from S017: (a) a factor 2 in how the code uses alpha_src ($2\\alpha_{src}$ here); (b) tau_sub = 5858 s does not match the Kaempfer & Plapp mapping for $\\beta$ at $\\alpha_c=10^{-3}$. The source terms themselves are consistent (S7). Also, the $\\rho_v$ storage $\\psi(1-\\phi)$ vanishes in bulk ice.",
+    "Missing from parameters.json: cos_theta. The value 0 is used, which is $\\cos 90^\\circ$ from parameters.json theta. All other needed parameters (k_i, k_a, k_g, C_i, C_a, C_g, D_v, rho_i, L_sub, ...) are present."
+  ]
+}

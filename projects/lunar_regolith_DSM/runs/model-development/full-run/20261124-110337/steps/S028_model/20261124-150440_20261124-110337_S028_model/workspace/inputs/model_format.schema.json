@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lunar_regolith_DSM/codegen/model.schema.json",
+  "title": "Phase-field model as data (model.json)",
+  "description": "A model for -residual_model generated. codegen.py turns it into C kernels with an exact Jacobian. The weak residual of field i at a quadrature point is R_ai = N_a F0_i + sum_l dN_a/dx_l F1_il (strong form F0_i - div F1_i = 0): second order in space, first order in time. NAMES usable in field expressions: each field u; its time derivative u_t; its gradient components grad_u_x, grad_u_y, grad_u_z; each aux field a and grad_a_x/_y/_z (no a_t: aux fields are fixed); every param; every function defined earlier in the list; the coordinates x, y, z [m] and the time t [s]. Components beyond the run's dimension are zero. Allowed operators: + - * / ** ( ) and the functions exp, log, sqrt, tanh, sinh, cosh, sin, cos, Abs, Max, Min. Numbers may use a decimal point and an exponent (2.5e-3). Names must match [A-Za-z][A-Za-z0-9_]* and must not start with '_'. A kink (Max, Min, Abs) is differentiated as a step that is 0 at the kink itself. T is in degrees Celsius in this solver.",
+  "type": "object",
+  "required": ["name", "fields", "aux", "params", "equations", "to_contract", "from_contract"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "description": "C identifier of the model, selected at run time with -generated_model <name>.",
+      "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,31}$"
+    },
+    "description": {"type": "string"},
+    "fields": {
+      "description": "The unknowns, in DOF order (N >= 1).",
+      "type": "array", "minItems": 1, "maxItems": 16,
+      "items": {
+        "type": "object",
+        "required": ["name", "units", "test_range"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"$ref": "#/$defs/name"},
+          "units": {"$ref": "#/$defs/units"},
+          "description": {"type": "string"},
+          "test_range": {
+            "description": "[lo, hi] for the random state of -test_generated: choose it away from every kink (clamps, floors). Numbers or expressions in params.",
+            "type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/number_or_expr"}
+          },
+          "rate_scale": {
+            "description": "Size of the random time derivative in -test_generated [units/s]. Default 1e-3 (hi - lo).",
+            "$ref": "#/$defs/number_or_expr"
+          },
+          "grain_value": {
+            "description": "Optional (2026-11-24). Value of this field inside the grain (psi = 0), where the pore map of from_contract may be undefined (e.g. phi = ice_fraction/psi). from_contract uses it at points with psi == 0 exactly, and the pore map everywhere else. Number or expression in params and the contract quantities.",
+            "$ref": "#/$defs/number_or_expr"
+          },
+          "bounds": {
+            "description": "[lo, hi]: a trial state with this field outside is a SNES domain error (the line search backs off). Numbers or expressions in params; omit for none.",
+            "type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/number_or_expr"}
+          }
+        }
+      }
+    },
+    "aux": {
+      "description": "Fixed fields read from -aux_file (alias -psi_file), a PETSc binary vector on the solver mesh with the aux fields interleaved in this order (write_state.py aux). Must contain psi (grain indicator: 1 = pore space, 0 = grain).",
+      "type": "array", "minItems": 1, "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["name", "units", "default"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"$ref": "#/$defs/name"},
+          "units": {"$ref": "#/$defs/units"},
+          "description": {"type": "string"},
+          "default": {"description": "Value everywhere when no aux file is given (psi: 1).", "type": "number"}
+        }
+      }
+    },
+    "params": {
+      "description": "Named constants. Each is a number (value) or an existing solver parameter (from). Any of them can be overridden at run time with -gen_<name> <value>.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "units"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"$ref": "#/$defs/name"},
+          "units": {"$ref": "#/$defs/units"},
+          "description": {"type": "string"},
+          "value": {"type": "number"},
+          "from": {
+            "description": "AppCtx member the solver already computes (after all of its options and derived quantities).",
+            "enum": ["eps", "mob_sub", "alph_sub", "temp0", "hum0", "xi_T", "xi_v", "rho_ice", "rho_air",
+                     "cp_ice", "cp_air", "thcond_ice", "thcond_air", "lat_sub", "dif_vap", "air_lim",
+                     "gamma_ia_bulk", "beta_sub0", "d0_sub0", "rhovs0", "derived_M", "phase_lo", "phase_hi",
+                     "Lx", "Ly", "Lz"]
+          }
+        },
+        "oneOf": [{"required": ["value"]}, {"required": ["from"]}]
+      }
+    },
+    "functions": {
+      "description": "Helper expressions (material laws), in order; each may use fields, aux, params, coordinates and earlier functions. They are substituted before differentiation.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "expr"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"$ref": "#/$defs/name"},
+          "units": {"$ref": "#/$defs/units"},
+          "description": {"type": "string"},
+          "expr": {"$ref": "#/$defs/expr"}
+        }
+      }
+    },
+    "equations": {
+      "description": "One entry per field, keyed by field name. F1 is either a list of up to three components [x, y, z] (missing ones are 0), or the keys F1x/F1y/F1z, or one vector string in which every grad_<name>_i stands for component i (for example \"k*grad_T_i\").",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["F0"],
+        "additionalProperties": false,
+        "properties": {
+          "F0": {"$ref": "#/$defs/expr"},
+          "F1": {
+            "oneOf": [
+              {"$ref": "#/$defs/expr"},
+              {"type": "array", "minItems": 1, "maxItems": 3, "items": {"$ref": "#/$defs/expr"}}
+            ]
+          },
+          "F1x": {"$ref": "#/$defs/expr"},
+          "F1y": {"$ref": "#/$defs/expr"},
+          "F1z": {"$ref": "#/$defs/expr"},
+          "description": {"type": "string"}
+        }
+      }
+    },
+    "to_contract": {
+      "description": "The contract quantities in terms of fields, aux, params and coordinates (no derivatives). Written at every snapshot.",
+      "type": "object",
+      "required": ["ice_fraction", "gas_fraction", "T", "rho_v"],
+      "additionalProperties": false,
+      "properties": {
+        "ice_fraction": {"$ref": "#/$defs/expr"},
+        "gas_fraction": {"$ref": "#/$defs/expr"},
+        "T": {"$ref": "#/$defs/expr"},
+        "rho_v": {"$ref": "#/$defs/expr"}
+      }
+    },
+    "from_contract": {
+      "description": "Every field in terms of the contract quantities (ice_fraction, gas_fraction, T, rho_v), aux, params and coordinates. Here T and rho_v mean the contract quantities, whatever the fields are called.",
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/expr"}
+    },
+    "compare_with": {
+      "description": "-test_generated also evaluates this hand-written residual on the same state (fields must be phi, T, rho_v in that order).",
+      "enum": ["A1"]
+    }
+  },
+  "$defs": {
+    "name": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$"},
+    "units": {"description": "pint-readable units; \"1\" for dimensionless.", "type": "string", "minLength": 1},
+    "expr": {"type": "string", "minLength": 1, "maxLength": 6000},
+    "number_or_expr": {"oneOf": [{"type": "number"}, {"$ref": "#/$defs/expr"}]}
+  }
+}

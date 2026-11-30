@@ -1,0 +1,54 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_fetch.py --candidates runs/model-development/full-run/20261125-145343/steps/S001_search/candidates.json --pick c15,c06,c09,c21 --zotero-only --out runs/model-development/full-run/20261125-145343/steps/S012_fetch
+--- stdout
+c15: adding from zotero (MinerU extraction; this takes minutes)
+c15: added demange_2017_0dfe pages=13 equations=13
+c06: adding from zotero (MinerU extraction; this takes minutes)
+c06: added libbrecht_2014_e4b4 pages=8 equations=9
+c09: adding from zotero (MinerU extraction; this takes minutes)
+c09: added molaro_2019_079b pages=34 equations=41
+c21: adding from zotero (MinerU extraction; this takes minutes)
+c21: added gundlach_2018_c403 pages=16 equations=20
+{
+ "fetch": "runs/model-development/full-run/20261125-145343/steps/S012_fetch/fetch.json",
+ "statuses": {
+  "added": 4
+ },
+ "papers": [
+  {
+   "pick": "c15",
+   "paper_id": "demange_2017_0dfe",
+   "source": "zotero",
+   "status": "added",
+   "pages": 13,
+   "equations": 13
+  },
+  {
+   "pick": "c06",
+   "paper_id": "libbrecht_2014_e4b4",
+   "source": "zotero",
+   "status": "added",
+   "pages": 8,
+   "equations": 9
+  },
+  {
+   "pick": "c09",
+   "paper_id": "molaro_2019_079b",
+   "source": "zotero",
+   "status": "added",
+   "pages": 34,
+   "equations": 41
+  },
+  {
+   "pick": "c21",
+   "paper_id": "gundlach_2018_c403",
+   "source": "zotero",
+   "status": "added",
+   "pages": 16,
+   "equations": 20
+  }
+ ],
+ "index_papers": 25
+}
+
+--- stderr
+

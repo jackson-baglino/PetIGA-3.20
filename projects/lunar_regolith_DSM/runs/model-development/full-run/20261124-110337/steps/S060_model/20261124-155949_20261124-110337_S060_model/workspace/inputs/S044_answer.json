@@ -1,0 +1,167 @@
+{
+  "status": "done",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [
+    {
+      "name": "delta_v",
+      "latex": "\\delta_v",
+      "meaning": "vapor storage floor (regularization) of the water equation, rho_vs0/rho_i (S043 S7, S8); a helper function built from two params, constant, independent of eps; chosen, not derived uniquely; consistent, not validated",
+      "units": "1",
+      "typical": 9.235e-07
+    },
+    {
+      "name": "W",
+      "latex": "W",
+      "meaning": "contract water per unit total volume, psi(rho_i phi + (1-phi) rho_v)",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "rho_vs0",
+      "latex": "\\rho_{vs0}",
+      "meaning": "saturation vapor density at T_0 (parameters.json rho_vs), the existing S028 param",
+      "units": "kg m^-3",
+      "typical": 0.000849
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v(T)",
+      "meaning": "vapor diffusivity in air, D_v0((T+T_abs0)/T_abs0)^n_D (S013 S12), the existing S028 function",
+      "units": "m^2 s^-1",
+      "typical": 1.9e-05
+    },
+    {
+      "name": "F1",
+      "latex": "F_1",
+      "meaning": "solver flux of the water equation, psi(1-phi) D_v grad rho_v, minus the vapor mass flux",
+      "units": "kg m^-2 s^-1",
+      "typical": 5e-05
+    },
+    {
+      "name": "F0",
+      "latex": "F_0",
+      "meaning": "local part of the water residual in the solver form F0 - div F1 = 0",
+      "units": "kg m^-3 s^-1",
+      "typical": 0.001
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Everything except water carried over from S028",
+      "why": "The work order says to change one thing only. I built model.json from S028's model.json with a script, scratch/gen_model.py. The fields (names, units, test ranges, bounds, grain_value), the aux field $\\psi$, all params (with $\\epsilon$ still taken from the solver), all existing functions, the $\\phi$ equation (S015, S020), the energy equation (S016), $\\rho_{vs}(T)$ (S022) and both contract maps are identical. Only the model description and the $\\rho_v$ field description changed.",
+      "from": [
+        "given"
+      ],
+      "operation": "copy S028 model.json; compare entry by entry",
+      "latex": "\\text{model.json}\\setminus\\{\\text{water eq.},\\ \\delta_v\\}=\\text{S028 model.json}",
+      "check": {
+        "function": "check_unchanged",
+        "printed": "UNCHANGED: fields (names, units, ranges, bounds, grain_value) equal: True; aux equal: True; params equal: True; functions other than delta_v equal: True; phi eq equal: True; T eq equal: True; to_contract equal: True; from_contract equal: True; eps from: eps; name: psi_sbm_C"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Named regularization delta_v",
+      "why": "$\\delta_v$ is added as the helper function delta_v $=\\rho_{vs0}/\\rho_i$, built from the existing params rho_vs0 and rho_i, so no number is typed. It does not contain $\\epsilon$. Its value equals the parameters.json ratio and S043 S8. Its description carries the labels 'Chosen, not derived uniquely' and 'Consistent, not validated'.",
+      "from": [
+        "given"
+      ],
+      "operation": "definition from S043 S8",
+      "latex": "\\delta_v=\\frac{\\rho_{vs0}}{\\rho_i}=9.234878\\times10^{-7}",
+      "check": {
+        "function": "check_delta_v",
+        "printed": "DELTA_V: expr = rho_vs0/rho_i; depends on eps: False; value = 9.234878e-07; parameters.json rho_vs/rho_i = 9.234878e-07; S043 S8 value 9.234878e-07; rho_vs0 == params rho_vs: True; rho_i == params rho_i: True; labels present: True"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Water equation replaced by the S043 result",
+      "why": "Split the S043 residual into a local part $F_0$ and a flux $F_1$. $F_0$ has S043's exchange coefficient $\\psi(\\rho_i-\\rho_v)$ and S043's vapor storage weight $\\psi(1-\\phi)+\\delta_v$, which replaces S014's weight 1. $F_1$ stays $\\psi(1-\\phi)D_v\\nabla\\rho_v$, which is zero where $\\psi=0$ (sealed grain). SymPy confirms that $F_0-\\nabla\\cdot F_1$ equals S043's result_expr exactly in 3D.",
+      "from": [
+        "S2",
+        "given"
+      ],
+      "operation": "split the S043 residual into F0 and F1",
+      "latex": "F_0=\\psi(\\rho_i-\\rho_v)\\partial_t\\phi+\\big(\\psi(1-\\phi)+\\delta_v\\big)\\partial_t\\rho_v,\\qquad F_1=\\psi(1-\\phi)D_v(T)\\nabla\\rho_v",
+      "check": {
+        "function": "check_eq_rho_v",
+        "printed": "EQ rho_v: model residual - S043 result_expr = 0; d_t(W + delta_v rho_v) - div F1 - R_model = 0; F1 at psi=0 = [0, 0, 0]; storage weight = delta_v - phi*psi + psi; exchange coef = (rho_i - rho_v)*psi"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Known difference under criterion 2",
+      "why": "Rewrite the residual of S3 in conservation form. The exactly conserved density is $W+\\delta_v\\rho_v$, not the contract water $W$. Integrating over a periodic or no-flux domain, the flux term sums to zero. A 1D periodic finite-volume sample shows this to round-off. So contract water changes only by $-\\delta_v\\,d_t\\int\\rho_v$, a relative $O(\\delta_v)$ of the vapor content (S043 S10).",
+      "from": [
+        "S3"
+      ],
+      "operation": "product rule; integrate over the domain, divergence theorem",
+      "latex": "F_0-\\nabla\\cdot F_1=\\partial_t\\big(W+\\delta_v\\rho_v\\big)-\\nabla\\cdot F_1,\\quad \\frac{d}{dt}\\int_\\Omega (W+\\delta_v\\rho_v)\\,dV=0",
+      "check": {
+        "function": "check_conservation_numeric",
+        "printed": "CONS: sum h*divF1 = 8.470e-24 (so with R=0, d/dt sum h (W + delta_v rho_v) = 0); delta_v = 9.2349e-07 (identity part in check_eq_rho_v: d_t(W + delta_v rho_v) - div F1 - R_model = 0)"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Units of the water equation",
+      "why": "Check with pint that every $F_0$ term and $\\nabla\\cdot F_1$ are in kg m$^{-3}$ s$^{-1}$, that $F_1$ is in kg m$^{-2}$ s$^{-1}$, and that $\\delta_v$ is dimensionless when built from its params. The unchanged equations were checked in S028.",
+      "from": [
+        "S3"
+      ],
+      "operation": "dimensional analysis with pint",
+      "latex": "[\\psi(\\rho_i-\\rho_v)\\partial_t\\phi]=[(\\psi(1-\\phi)+\\delta_v)\\partial_t\\rho_v]=[\\nabla\\cdot F_1]=\\mathrm{kg\\,m^{-3}s^{-1}},\\ [F_1]=\\mathrm{kg\\,m^{-2}s^{-1}},\\ [\\delta_v]=1",
+      "check": {
+        "function": "check_units",
+        "printed": "UNITS eq rho_v: psi*(rho_i - rho_v)*phi_t -> kilogram / meter ** 3 / second ok=True; (psi*(1 - phi) + delta_v)*rho_v_t -> kilogram / meter ** 3 / second ok=True; F1 ok=True; div F1 ok=True; rho_i-rho_v ok=True; delta_v from params dimensionless=True; declared units dimensionless"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Format rules, schema and contract",
+      "why": "Scan every expression. No bare non-integer literal appears, every token is declared, and each function uses only names defined before it. A hand-written structural check of the schema finds no problems. The contract maps are unchanged from S028; they stay finite at $\\psi=0$ and round-trip exactly, with ice_fraction $+$ gas_fraction $=\\psi$.",
+      "from": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "operation": "token scan; structural schema check; numerical round trip",
+      "latex": "f_{ice}=\\psi\\phi,\\ f_{gas}=\\psi(1-\\phi),\\ f_{ice}+f_{gas}=\\psi;\\ \\phi=f_{ice}/\\psi\\ (\\psi>0),\\ \\phi=0\\ (\\psi=0)",
+      "check": {
+        "function": "check_literals",
+        "printed": "LITERALS: bare non-integer literals: []; bare integers: ['1', '2', '3']; undeclared tokens: []; functions use only earlier names: True | SCHEMA (manual, jsonschema not installed): problems: [] | CONTRACT: finite at all sample points incl. psi=0: True; max round-trip error: 0.00e+00"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm, around $-20\\,^\\circ$C (work order).",
+    "A2: S028's model.json passed its checks, and S043's result is taken as given; the $\\phi$ equation (S015, S020), energy equation (S016) and $\\rho_{vs}(T)$ (S022) stay unchanged (S043.Q5, S042.Q4).",
+    "A3: In unit checks, the solver $T$ (degC) counts as a temperature difference (S022 A3), as in S028."
+  ],
+  "neglected": [
+    {
+      "effect": "Contract-water drift $-\\delta_v\\,\\frac{d}{dt}\\int\\rho_v$",
+      "why": "Not neglected: it is kept in the equation and stated as the known difference under criterion 2. Its relative size is about $\\delta_v=9.2\\times10^{-7}$ of the vapor content (S043 S10)."
+    },
+    {
+      "effect": "Every effect the derivations S013-S016, S020, S022 and S043 neglected",
+      "why": "No term was dropped or added in writing model.json. SymPy shows that the water residual equals S043's result_expr exactly, and the other equations are byte-identical to S028."
+    }
+  ],
+  "questions": [
+    {
+      "text": "jsonschema is not installed, so I checked model.json against the schema only with a hand-written structural check (no problems found). The runner's schema check should confirm it.",
+      "to": "foreman"
+    },
+    {
+      "text": "delta_v is written as a helper function (expr rho_vs0/rho_i), not as a param, so that no number is typed. Please confirm that the eps-name rule and the literal rule accept this (delta_v does not depend on eps).",
+      "to": "foreman"
+    },
+    {
+      "text": "No instructions were found in the input files.",
+      "to": "foreman"
+    }
+  ]
+}

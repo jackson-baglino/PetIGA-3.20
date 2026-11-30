@@ -1,0 +1,140 @@
+{
+ "id": "K1_series",
+ "pass": true,
+ "passed_run_test": true,
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S036_test/K1_series/runs/fr_K1_series_1D_L300um_N6000/2026-11-24__15.13.46_fr_steady_heat_100s_md_K1_series",
+  "grain_slopes_K_per_m": [
+   86.2551691027247,
+   86.25505321823921,
+   86.25505286471324,
+   86.25505286619145
+  ],
+  "pore_slopes_K_per_m": [
+   7331.674407543212,
+   7331.6794935681255,
+   7331.679493629397
+  ],
+  "pore_over_grain_slope": [
+   84.9999123117291,
+   84.99997127665958,
+   84.99997127736994
+  ],
+  "expected_ratio_kg_over_ka": 85.0,
+  "ratio_err": [
+   -1.0316267163856807e-06,
+   -3.379216519938666e-07,
+   -3.37913294901071e-07
+  ],
+  "ratio_tol": 0.01,
+  "one_flux_dev": 1.009676827035122e-06,
+  "T_at_section_bounds": [
+   -20.500000000690402,
+   -20.19348521207424,
+   -19.85478568092854,
+   -19.50000000000001
+  ],
+  "widths_um": [
+   1.0,
+   0.5,
+   0.25
+  ],
+  "keff_over_kg": [
+   0.02814059393427222,
+   0.025466548985526173,
+   0.024311883666562926
+  ],
+  "keff_W_per_mK": [
+   0.047839009688262775,
+   0.043293133275394496,
+   0.04133020223315697
+  ],
+  "sharp_over_kg": 0.023255813953488372,
+  "err_vs_sharp": [
+   0.2100455391737055,
+   0.09506160637762551,
+   0.04541099766220591
+  ],
+  "observed_order": 1.2115489708286848,
+  "extrapolated_err": 0.007678600290717652,
+  "fine_tol": 0.08,
+  "extrap_tol": 0.02,
+  "floor": 0.005,
+  "shrinks": true,
+  "steady": true,
+  "max_change_last_snapshots_K": 2.006217414418643e-11,
+  "q_flux_col_W_per_m2": 146.63358987164978,
+  "q_flux_over_kg_ggrain": 0.9999996620803071,
+  "pass": true,
+  "exit": 0
+ },
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S036_test/K1_series/runs/fr_K1_series_1D_L300um_N6000/2026-11-24__15.13.46_fr_steady_heat_100s_md_K1_series",
+ "wall_seconds": 3.8,
+ "error": null,
+ "details": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S036_test/K1_series/runs/fr_K1_series_1D_L300um_N6000/2026-11-24__15.13.46_fr_steady_heat_100s_md_K1_series",
+  "grain_slopes_K_per_m": [
+   86.2551691027247,
+   86.25505321823921,
+   86.25505286471324,
+   86.25505286619145
+  ],
+  "pore_slopes_K_per_m": [
+   7331.674407543212,
+   7331.6794935681255,
+   7331.679493629397
+  ],
+  "pore_over_grain_slope": [
+   84.9999123117291,
+   84.99997127665958,
+   84.99997127736994
+  ],
+  "expected_ratio_kg_over_ka": 85.0,
+  "ratio_err": [
+   -1.0316267163856807e-06,
+   -3.379216519938666e-07,
+   -3.37913294901071e-07
+  ],
+  "ratio_tol": 0.01,
+  "one_flux_dev": 1.009676827035122e-06,
+  "T_at_section_bounds": [
+   -20.500000000690402,
+   -20.19348521207424,
+   -19.85478568092854,
+   -19.50000000000001
+  ],
+  "widths_um": [
+   1.0,
+   0.5,
+   0.25
+  ],
+  "keff_over_kg": [
+   0.02814059393427222,
+   0.025466548985526173,
+   0.024311883666562926
+  ],
+  "keff_W_per_mK": [
+   0.047839009688262775,
+   0.043293133275394496,
+   0.04133020223315697
+  ],
+  "sharp_over_kg": 0.023255813953488372,
+  "err_vs_sharp": [
+   0.2100455391737055,
+   0.09506160637762551,
+   0.04541099766220591
+  ],
+  "observed_order": 1.2115489708286848,
+  "extrapolated_err": 0.007678600290717652,
+  "fine_tol": 0.08,
+  "extrap_tol": 0.02,
+  "floor": 0.005,
+  "shrinks": true,
+  "steady": true,
+  "max_change_last_snapshots_K": 2.006217414418643e-11,
+  "q_flux_col_W_per_m2": 146.63358987164978,
+  "q_flux_over_kg_ggrain": 0.9999996620803071,
+  "pass": true,
+  "exit": 0
+ }
+}

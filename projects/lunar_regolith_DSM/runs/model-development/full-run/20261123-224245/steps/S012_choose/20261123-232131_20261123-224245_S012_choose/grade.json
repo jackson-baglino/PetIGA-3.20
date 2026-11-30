@@ -1,0 +1,110 @@
+{
+  "check": "choose",
+  "pass": true,
+  "details": {
+    "candidates": [
+      "A_two_phase_grain_as_boundary",
+      "B_smoothed_boundary_two_phase_in_pore",
+      "C_three_phase_ice_gas_grain",
+      "D_interfacially_consistent_sintering",
+      "E_volume_conserving_allen_cahn"
+    ],
+    "chosen": "B_smoothed_boundary_two_phase_in_pore"
+  },
+  "checks": [
+    {
+      "check": "four candidates",
+      "pass": true,
+      "details": "5 candidates"
+    },
+    {
+      "check": "all criteria scored 0-3",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "chosen is a candidate",
+      "pass": true,
+      "details": "B_smoothed_boundary_two_phase_in_pore"
+    },
+    {
+      "check": "chosen fits the solver form",
+      "pass": true,
+      "details": "criterion 6 score 3"
+    },
+    {
+      "check": "cited claims exist",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "cited claims passed the quote check",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "the choice rests on checked claims for criteria 1-4",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "fields listed",
+      "pass": true,
+      "details": 4
+    },
+    {
+      "check": "equations listed",
+      "pass": true,
+      "details": 4
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": [
+        {
+          "step": "S1",
+          "function": "check_choice",
+          "rerun_ok": true,
+          "rerun_printed": "candidates: 5 all score 7 criteria; claims cited: 55 (all ok, quotes verbatim)\ntotals: {'A_two_phase_grain_as_boundary': 16, 'B_smoothed_boundary_two_phase_in_pore': 20, 'C_three_phase_ice_gas_grain': 14, 'D_interfacially_consistent_sintering': 10, 'E_volume_conserving_allen_cahn': 3} chosen: B_smoothed_boundary_two_phase_in_pore criterion 6: 3\n",
+          "rerun_error": null
+        },
+        {
+          "step": "S2",
+          "function": "check_s2",
+          "rerun_ok": true,
+          "rerun_printed": "psi*(SBM eq) - conservative form = 0\n",
+          "rerun_error": null
+        },
+        {
+          "step": "S3",
+          "function": "check_s3",
+          "rerun_ok": true,
+          "rerun_printed": "blended - vfsum = phi*(c_a - c_i)*(phi - 1)*(rho_a - rho_i) ; equals target: True\nphi=1/2: c_i=1960.0 c_a=1044.0 J/kg/K; blended=6.912e+05, vfsum=9.013e+05, rel diff=-0.233\nunits C: joule / kelvin / meter ** 3 | units rho*c: joule / kelvin / meter ** 3\n",
+          "rerun_error": null
+        },
+        {
+          "step": "S4",
+          "function": "check_s4",
+          "rerun_ok": true,
+          "rerun_printed": "residual(psi=1) - KP residual = 0\n",
+          "rerun_error": null
+        },
+        {
+          "step": "S5",
+          "function": "check_choice",
+          "rerun_ok": true,
+          "rerun_printed": "candidates: 5 all score 7 criteria; claims cited: 55 (all ok, quotes verbatim)\ntotals: {'A_two_phase_grain_as_boundary': 16, 'B_smoothed_boundary_two_phase_in_pore': 20, 'C_three_phase_ice_gas_grain': 14, 'D_interfacially_consistent_sintering': 10, 'E_volume_conserving_allen_cahn': 3} chosen: B_smoothed_boundary_two_phase_in_pore criterion 6: 3\n",
+          "rerun_error": null
+        },
+        {
+          "step": "S6",
+          "function": "check_choice",
+          "rerun_ok": true,
+          "rerun_printed": "candidates: 5 all score 7 criteria; claims cited: 55 (all ok, quotes verbatim)\ntotals: {'A_two_phase_grain_as_boundary': 16, 'B_smoothed_boundary_two_phase_in_pore': 20, 'C_three_phase_ice_gas_grain': 14, 'D_interfacially_consistent_sintering': 10, 'E_volume_conserving_allen_cahn': 3} chosen: B_smoothed_boundary_two_phase_in_pore criterion 6: 3\n",
+          "rerun_error": null
+        }
+      ]
+    }
+  ],
+  "exit": 0
+}

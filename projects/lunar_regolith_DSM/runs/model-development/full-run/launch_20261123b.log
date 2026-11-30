@@ -1,0 +1,3 @@
+run folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245
+Ruh-roh: config: launcher refused step S012: refusing a real model call without a red-team PASS on the current barriers (run `launch.py beth-mathematician --task 20261123-224245_S012_choose --redteam` first):
+  the latest red-team PASS (20261123-215850_redteam) was on other barriers; changed since: scripts/agentkit/run_line.py

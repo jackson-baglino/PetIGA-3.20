@@ -1,0 +1,25 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 0
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'rho_v', 'T_K', 'pore_mask', 'S_g', 'w_wt', 'c_p', 'y_c', 'phi_e', 'dphe', 'a_s', 'f_ice', 'f_gas', 'm_t', 'C_v', 'e_t', 'k_v', 'G_n', 'J_x', 'J_y', 'J_z', 'D_v', 'tau_phi', 'G_lim', 'f_dw', 'g_tl', 'U_s', 'lam_c', 'F_wet', 'I_c', 'G_c', 'G_u', 'rho_vc', 'T_c']"
+    },
+    {
+      "check": "parses",
+      "pass": false,
+      "details": "names neither in the work order nor declared in symbols: ['e']"
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "13 of 13 steps; [{'step': 'S1', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: max |f_ice + f_gas - w| (phi<=1) = 2.7755575615628914e-16\\nS3: min f_gas on phi in [0,1] = 0.0 ; max f_gas - delta_w(1-S) where phi>=S: 1.0587911840678754e-22\\nS3: sympy w - S - delta_w(1-S) = 0\\nS3: sympy (S + c) - (S + c y/(y+c)) - c^2/(y+c) = 0\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': '0\\nS2: min dphi_e/dphi for S<1, phi in [0,1] = 9.99644811372491e-13 (> 0: strictly increasing)\\nS2: S=0.0: slope below = 1.000000, above = 0.999001\\nS2: S=0.3: slope below = 1.000000, above = 0.998574\\nS2: S=0.9: slope below = 1.000000, above = 0.990099\\nS2: sympy (S+y) - y^2/(y+c) - (S + c y/(y+c)) = 0\\nS2: sympy d/dy[(S+y) - y^2/(y+c)] - c^2/(y+c)^2 = 0\\nS2: sympy 1 - y(y+2c)/(y+c)^2 - c^2/(y+c)^2 = 0\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': '0\\nS2: min dphi_e/dphi for S<1, phi in [0,1] = 9.99644811372491e-13 (> 0: strictly increasing)\\nS2: S=0.0: slope below = 1.000000, above = 0.999001\\nS2: S=0.3: slope below = 1.000000, above = 0.998574\\nS2: S=0.9: slope below = 1.000000, above = 0.990099\\nS2: sympy (S+y) - y^2/(y+c) - (S + c y/(y+c)) = 0\\nS2: sympy d/dy[(S+y) - y^2/(y+c)] - c^2/(y+c)^2 = 0\\nS2: sympy 1 - y(y+2c)/(y+c)^2 - c^2/(y+c)^2 = 0\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: max |f_ice + f_gas - w| (phi<=1) = "
+    }
+  ],
+  "exit": 1
+}

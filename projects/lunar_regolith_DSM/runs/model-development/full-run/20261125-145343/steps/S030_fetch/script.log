@@ -1,0 +1,24 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_fetch.py --candidates runs/model-development/full-run/20261125-145343/steps/S017_search/candidates.json --pick c07 --zotero-only --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-145343/steps/S030_fetch
+--- stdout
+c07: adding from zotero (MinerU extraction; this takes minutes)
+c07: failed  pages=None equations=None
+{
+ "fetch": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-145343/steps/S030_fetch/fetch.json",
+ "statuses": {
+  "failed": 1
+ },
+ "papers": [
+  {
+   "pick": "c07",
+   "paper_id": null,
+   "source": "zotero",
+   "status": "failed",
+   "pages": null,
+   "equations": null
+  }
+ ],
+ "index_papers": null
+}
+
+--- stderr
+

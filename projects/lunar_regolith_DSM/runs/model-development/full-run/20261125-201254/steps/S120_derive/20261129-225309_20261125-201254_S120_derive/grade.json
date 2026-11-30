@@ -1,0 +1,215 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 19
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['psi_s', 'phi', 'rho_v', 'T_K', 'pore_mask', 'S_sh', 'w_wt', 'a_g', 'tau_phi', 'G_lim', 'f_dw', 'g_tl', 'U_s', 'lam_c', 'F_wet', 'D_v', 'rho_vs', 'd_0', 'D_e', 'tau_e', 'chi_e', 'N_psi', 'G_e', 'F_ex_x', 'F_ex_y', 'F_ex_z', 'f_ice', 'f_gas', 'm_t', 'w_b', 'psi_b', 'phi_b']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "19 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": "m ** 2 / s"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": "s"
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": "1 / m ** 2"
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 8",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 8 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 9",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 9 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 10",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 10 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 11",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 11 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 12",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 12 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 13",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 13 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 14",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 14 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 15",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 15 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 16",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 16 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 17",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 17 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 18",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 18 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 19",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 19 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "13 of 15 steps; [{'step': 'S1', 'function': None, 'rerun': 'no check named'}, {'step': 'S2', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: D_e meter ** 2 / second ; tau_e second ; N_psi 1 / meter ** 2 ; G_e dimensionless ; F_ex meter ; S W^2 grad phi meter ; same: True ; xi_g^2/tau_e == D_e: True\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: min eig/max eig of tau D_e chi n n^T = -4.5e-16 (>= -1e-15 means PSD) ; chi_e at pore_mask=1: 0 ; at S=0: 0 ; at pore_mask=0, S=1/2, w=1/2: 1/4\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: D_e meter ** 2 / second ; tau_e second ; N_psi 1 / meter ** 2 ; G_e dimensionless ; F_ex meter ; S W^2 grad phi meter ; same: True ; xi_g^2/tau_e == D_e: True\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': \"S3: (1/S) d/ds(S^2 dphi/ds) - [S phi'' + (2S/xi) phi'] = 0 ; constant phi is steady: True\\n\", 'rerun_error': None}, {'step': 'S6', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: min eig/max eig of tau D_e chi n n^T = -4.5e-16 (>= -1e-15 means PSD) ; chi_e at pore_mask=1: 0 ; at S=0: 0 ; at pore_mask=0, S=1/2, w=1/2: 1/4\\n', 'rerun_error': None}, {'step': 'S7', 'function': 'check_s8', 'rerun_ok': True, 'rerun_printed': 'S8: extension flux at deep end -> 0 ; at pore end (pore_mask = 1) = 0 ; so the integral of div F_ex across the layer is 0\\n', 'rer"
+    }
+  ],
+  "exit": 0
+}

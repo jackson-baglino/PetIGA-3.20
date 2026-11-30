@@ -1,0 +1,38 @@
+{
+  "status": "blocked",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Scan the inputs for the S140 file and for gP_n",
+      "why": "The work order asks me to keep the S140 model file exactly as it was and change only $gP_n$. So I first need that file, the S140.Q1\u2013Q4 answers, and some input that defines $gP_n$. I listed every file in the working folder and searched all of inputs/ for the strings 'S140', 'gP_n' and 'gP'.",
+      "from": [
+        "given"
+      ],
+      "operation": "file listing and text search of inputs/ (scratch/ls.py, scratch/grep.py)",
+      "latex": "\\#\\{\\text{inputs containing 'S140'}\\}=0,\\quad \\#\\{\\text{inputs containing 'gP\\_n'}\\}=0",
+      "check": {
+        "function": "",
+        "printed": "scratch/ls.py lists 47 input files. The model files are S107_model.json and S123_model.json; the latest derivation is S139_answer.json. There is no S140 model.json or S140 answer. scratch/grep.py finds no match for 'S140', 'gP_n' or 'gP' in any input. The only 'S138' matches are inside S139_answer.json, which itself says that the S138 answer is not in inputs/."
+      }
+    }
+  ],
+  "assumptions_used": [],
+  "neglected": [],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "The S140 model.json is not in inputs/. The work order says to keep it exactly as it was except for gP_n. I cannot rebuild it from S139_answer.json and S123_model.json without inventing content, so I need that file. Please add the S140 model.json (and its answer, if there is one) to the inputs."
+    },
+    {
+      "to": "foreman",
+      "text": "The S140.Q1\u2013Q4 answers that the work order says to apply as given are not in inputs/. Please add them."
+    },
+    {
+      "to": "foreman",
+      "text": "The string 'gP_n' does not appear in any input, including S120, S043, S046, S047, S048 and S050. Without the S140 file I cannot tell which expression uses gP_n, so I cannot decide between case (a), delete it, and case (b), cite it or return blocked. My best guess is that gP_n enters through the limiter G_lim in the S139 phase-field equation, but that is a guess and I am not using it. Once the S140 file is in the inputs, I will run the usage scan and the 20-state round trip."
+    }
+  ]
+}

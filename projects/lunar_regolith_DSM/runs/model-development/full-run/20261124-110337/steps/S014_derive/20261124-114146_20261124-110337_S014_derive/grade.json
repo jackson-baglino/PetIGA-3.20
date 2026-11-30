@@ -1,0 +1,35 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 1
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['psi', 'phi', 'rho_v', 'T', 'D_v']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "1 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": "kg / m ** 3 / s"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "9 of 10 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: coefficient of d_t rho_v in S013: (1 - phi(x, y, z, t))*psi(x, y, z) | psi=0 -> 0 | phi=1 -> 0\\n    1-phi at 10 eps inside ice = 4.540e-05\\n    1-phi at 20 eps inside ice = 2.061e-09\\n    1-phi at 40 eps inside ice = 4.248e-18\\n    machine epsilon (double) = 2.220446049250313e-16\\n', 'rerun_error': None}, {'step': 'S2', 'function': None, 'rerun': 'no check named'}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': \"S3: W + (f_ice + f_grain) rho_v - (psi rho_i phi + rho_v) = 0\\n    units of terms: ['kilogram / meter ** 3', 'kilogram / meter ** 3']\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: R_r - (R_013 + d_t G) = 0 ; R_r - expanded form = 0\\n    coefficient of d_t rho_v in R_r: 1\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: psi rho_i d_t phi -> kilogram / meter ** 3 / second\\nS5: d_t rho_v -> kilogram / meter ** 3 / second\\nS5: div(psi(1-phi) D grad rho_v) -> kilogram / meter ** 3 / second\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'S6: reg=False: min storage = 3.059e-07, min eig(J) = 1.013e-06, cond = 1.756e+08\\nS6: reg=True: min storage = 1.000e+00, min eig(J) = 1.000e+00, cond = 1.779e+02\\n    K is positive semidefinite: min eig(K) = -1.472e-15\\n', 'rerun_error': None}, {'step': 'S"
+    }
+  ],
+  "exit": 0
+}

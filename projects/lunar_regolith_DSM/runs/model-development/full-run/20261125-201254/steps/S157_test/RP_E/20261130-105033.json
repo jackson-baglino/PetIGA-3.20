@@ -1,0 +1,43 @@
+{
+ "id": "RP_E",
+ "claim": "Energy is conserved through phase change: in the same box without the grain, the change of sensible heat plus the latent heat of the water that changed phase is zero to 5 % of the latent part, and water is conserved as in R3W.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 25.0,
+  "grid": [
+   134,
+   134,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 53868,
+  "dofs_per_rank": 53868
+ },
+ "started": "20261130-105033",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S157_test/RP_E/20261130-105033_setup.log"
+ },
+ "exit": 95,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S157_test/RP_E/runs/r3_box20um_N134/2026-11-30__10.50.33_r3_closed_20s_md_RP_E",
+ "check": {
+  "pass": false,
+  "error": "cannot tell whether the run finished: FileNotFoundError: [Errno 2] No such file or directory: '/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S157_test/RP_E/runs/r3_box20um_N134/2026-11-30__10.50.33_r3_closed_20s_md_RP_E/gen_evo.dat'",
+  "exit": 1
+ },
+ "pass": false,
+ "wall_seconds": 0.3
+}

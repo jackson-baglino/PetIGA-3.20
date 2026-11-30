@@ -1,0 +1,6 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/run_locked_test.py --id K1_par_w05 --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S069_test
+--- stdout
+{"id": "K1_par_w05", "pass": true}
+
+--- stderr
+

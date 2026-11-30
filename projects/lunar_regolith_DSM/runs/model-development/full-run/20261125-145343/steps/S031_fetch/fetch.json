@@ -1,0 +1,36 @@
+{
+ "made": "2026-11-25T17:58:37",
+ "tool": "lit_fetch.py",
+ "candidates": "runs/model-development/full-run/20261125-145343/steps/S017_search/candidates.json",
+ "candidates_sha256": "316382950095544a26c2c0af713bfe35758aa98523958089f20b29786125523e",
+ "picks": [
+  "c23",
+  "c20"
+ ],
+ "dry_run": false,
+ "zotero_only": true,
+ "statuses": {
+  "already_in_library": 2
+ },
+ "papers": [
+  {
+   "pick": "c23",
+   "status": "already_in_library",
+   "id": "c23",
+   "title": "Vapor flux and recrystallization during dry snow metamorphism under a steady temperature gradient as observed by time-lapse micro-tomography",
+   "doi": "10.5194/tc-6-1141-2012",
+   "arxiv_id": null,
+   "paper_id": "pinzer_2012_6753"
+  },
+  {
+   "pick": "c20",
+   "status": "already_in_library",
+   "id": "c20",
+   "title": "Unified derivation of phase-field models for alloy solidification from a grand-potential functional",
+   "doi": "10.1103/physreve.84.031601",
+   "arxiv_id": null,
+   "paper_id": "plapp_2011"
+  }
+ ],
+ "index": null
+}

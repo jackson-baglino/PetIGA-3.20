@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "chadwick_2018_c8fb",
+  "doi": "10.1149/2.0701810jes",
+  "title": "Numerical Modeling of Localized Corrosion Using Phase-Field and Smoothed Boundary Methods",
+  "year": 2018,
+  "copy_sha256": "37922be4f17e8bfd3af35bd014b27d36969ba85ff8eb8667d2fb9a36755e061c",
+  "content": "library/papers/chadwick_2018_c8fb/content/37922be4f17e8bfd",
+  "exists": false
+ }
+}
+{
+ "paper_id": "chadwick_2018_c8fb",
+ "doi": "10.1149/2.0701810jes",
+ "copy_sha256": "37922be4f17e8bfd3af35bd014b27d36969ba85ff8eb8667d2fb9a36755e061c",
+ "pages": 16,
+ "equations": 34,
+ "numbered_equations": 33,
+ "headings": 12,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 631,
+ "seconds": 244.4,
+ "event": {
+  "time": "2026-11-23T22:52:28",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "chadwick_2018_c8fb",
+  "doi": "10.1149/2.0701810jes",
+  "copy_sha256": "37922be4f17e8bfd3af35bd014b27d36969ba85ff8eb8667d2fb9a36755e061c",
+  "card_sha256": "925de880638156cdac022ee182884b10d354128821334df10cba862466490da7",
+  "manifest_sha256": "4eef0eb513b5499ca27dce7612976c4821c4d4014ff7184dae02e00a04b32fbd",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S134_derive",
+  "goal": "derive",
+  "statement": "One derivation step: re-derive from_contract as LOCAL expressions only, starting from S123 and S133. Change nothing else; leave the extension term in the equations as it is (a later step handles it). Per the answers to S133.Q1-Q3: no initialize entry and no harness extension. from_contract may use only the contract quantities, pore_mask and grad pore_mask at the same point; take normals from grad pore_mask.\n(1) psi_s: make it independent of the ice and exactly equal to its no-grain value where no grain is near (as in the Gibbs-Thomson tests). Near grains, state and bound the residual in psi_s's own equation at t = 0 and the psi_s change it causes at the first step.\n(2) Ice field on the grain side of the diffuse grain surface: derive a local extension from the local values and the normal. It must leave no gas layer under ice that touches a grain (brief 12.2) and keep the ice field in [0, 1].\n(3) Round trip: the back map must be exact on every state. The forward map must return the given fractions exactly at pore points away from walls. In the wall band, bound the departure and show that the water counted through the output fractions stays conserved.\nFor each change, state the residual at t = 0 in each equation and the effect on stored water and energy. Keep the checks self-contained and fast.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

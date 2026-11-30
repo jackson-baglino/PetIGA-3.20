@@ -1,0 +1,146 @@
+{
+ "id": "RP_FILM_90",
+ "claim": "A flat ice layer covering a flat grain wall, gas at saturation, contact angle 90 deg: no gas film forms between the ice and the grain at any snapshot (gas share of the pore at the contact <= 0.05) and no ice enters the grain (<= 0.01).",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 2,
+  "wall_minutes": 30.0,
+  "grid": [
+   240,
+   140,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 100800,
+  "dofs_per_rank": 50400
+ },
+ "started": "20261129-221512",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S117_test/RP_FILM_90/20261129-221512_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S117_test/RP_FILM_90/runs/r3_CA_box24x14um_N240x140/2026-11-29__22.15.13_r3_CA_isothermal_200s_md_RP_FILM_90",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S117_test/RP_FILM_90/runs/r3_CA_box24x14um_N240x140/2026-11-29__22.15.13_r3_CA_isothermal_200s_md_RP_FILM_90",
+  "n_snapshots": 12,
+  "snapshots": [
+   {
+    "snapshot": "contract_00000.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 1.0,
+    "film_gas_share_mean": 0.5,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00001.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 1.0,
+    "film_gas_share_mean": 0.499982417529226,
+    "grain_ice_max": 2.8394800112001286e-10
+   },
+   {
+    "snapshot": "contract_00051.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 0.8053686331939339,
+    "film_gas_share_mean": 0.3796924819926371,
+    "grain_ice_max": 4.4819957249148995e-07
+   },
+   {
+    "snapshot": "contract_00062.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 0.8053414269926963,
+    "film_gas_share_mean": 0.37964758151605604,
+    "grain_ice_max": 4.482551932952837e-07
+   },
+   {
+    "snapshot": "contract_00073.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 0.8053142213142497,
+    "film_gas_share_mean": 0.37960267249409146,
+    "grain_ice_max": 4.483108349404137e-07
+   },
+   {
+    "snapshot": "contract_00084.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 0.8052875212265199,
+    "film_gas_share_mean": 0.37955775190666924,
+    "grain_ice_max": 4.4836730614875614e-07
+   },
+   {
+    "snapshot": "contract_00096.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 0.8052963108118556,
+    "film_gas_share_mean": 0.379508507771764,
+    "grain_ice_max": 4.4848883289609586e-07
+   },
+   {
+    "snapshot": "contract_00107.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 0.8071982739448018,
+    "film_gas_share_mean": 0.37945014582604947,
+    "grain_ice_max": 4.516392428292029e-07
+   },
+   {
+    "snapshot": "contract_00118.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 0.8739393719187368,
+    "film_gas_share_mean": 0.37541489230987196,
+    "grain_ice_max": 6.770777493138714e-07
+   },
+   {
+    "snapshot": "contract_00129.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 0.93219948126209,
+    "film_gas_share_mean": 0.2970016656264853,
+    "grain_ice_max": 2.0294984531296623e-05
+   },
+   {
+    "snapshot": "contract_00137.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 0.9402364634943224,
+    "film_gas_share_mean": 0.2796481077016744,
+    "grain_ice_max": 2.920767197988865e-05
+   },
+   {
+    "snapshot": "contract_00144.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 0.9417483233427224,
+    "film_gas_share_mean": 0.2763133774389457,
+    "grain_ice_max": 3.287436473145168e-05
+   }
+  ],
+  "film_tol": 0.05,
+  "grain_ice_tol": 0.01,
+  "failures": [
+   "contract_00000.dat: gas share 1 at the ice-grain contact",
+   "contract_00001.dat: gas share 1 at the ice-grain contact",
+   "contract_00051.dat: gas share 0.805 at the ice-grain contact",
+   "contract_00062.dat: gas share 0.805 at the ice-grain contact",
+   "contract_00073.dat: gas share 0.805 at the ice-grain contact",
+   "contract_00084.dat: gas share 0.805 at the ice-grain contact",
+   "contract_00096.dat: gas share 0.805 at the ice-grain contact",
+   "contract_00107.dat: gas share 0.807 at the ice-grain contact",
+   "contract_00118.dat: gas share 0.874 at the ice-grain contact",
+   "contract_00129.dat: gas share 0.932 at the ice-grain contact",
+   "contract_00137.dat: gas share 0.94 at the ice-grain contact",
+   "contract_00144.dat: gas share 0.942 at the ice-grain contact"
+  ],
+  "pass": false,
+  "exit": 1
+ },
+ "pass": false,
+ "wall_seconds": 1386.1
+}

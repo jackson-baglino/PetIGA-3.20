@@ -1,0 +1,52 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_fetch.py --candidates /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S001_search/candidates.json --pick c04,c15,c23,c11 --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S007_fetch
+--- stdout
+c04: already in library as yang_2023_0890
+c15: already in library as yang_2023_b568
+c23: adding from arxiv (MinerU extraction; this takes minutes)
+c23: added frank_2017_c434 pages=11 equations=23
+c11: already in library as bouvet_2022_d195
+{
+ "fetch": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S007_fetch/fetch.json",
+ "statuses": {
+  "already_in_library": 3,
+  "added": 1
+ },
+ "papers": [
+  {
+   "pick": "c04",
+   "paper_id": "yang_2023_0890",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c15",
+   "paper_id": "yang_2023_b568",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c23",
+   "paper_id": "frank_2017_c434",
+   "source": "arxiv",
+   "status": "added",
+   "pages": 11,
+   "equations": 23
+  },
+  {
+   "pick": "c11",
+   "paper_id": "bouvet_2022_d195",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  }
+ ],
+ "index_papers": 16
+}
+
+--- stderr
+

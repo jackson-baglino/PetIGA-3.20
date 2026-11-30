@@ -1,0 +1,426 @@
+{
+  "status": "done",
+  "result_expr": "psi(x, y, z)*(rho_i - rho_v(x, y, z, t))*Derivative(phi(x, y, z, t), t) + (psi(x, y, z)*(1 - phi(x, y, z, t)) + delta_v)*Derivative(rho_v(x, y, z, t), t) - Derivative(psi(x, y, z)*(1 - phi(x, y, z, t))*D_v(T(x, y, z, t))*Derivative(rho_v(x, y, z, t), x), x) - Derivative(psi(x, y, z)*(1 - phi(x, y, z, t))*D_v(T(x, y, z, t))*Derivative(rho_v(x, y, z, t), y), y) - Derivative(psi(x, y, z)*(1 - phi(x, y, z, t))*D_v(T(x, y, z, t))*Derivative(rho_v(x, y, z, t), z), z)",
+  "result_latex": "R_\\delta = \\psi(\\rho_i-\\rho_v)\\,\\partial_t\\phi + \\big(\\psi(1-\\phi)+\\delta_v\\big)\\,\\partial_t\\rho_v - \\nabla\\cdot\\big[\\psi(1-\\phi)D_v(T)\\nabla\\rho_v\\big] = \\partial_t\\big[\\psi\\rho_i\\phi+(\\psi(1-\\phi)+\\delta_v)\\rho_v\\big]-\\nabla\\cdot F_1 = 0,\\quad F_1=\\psi(1-\\phi)D_v(T)\\nabla\\rho_v,\\quad \\delta_v=\\frac{\\rho_{vs}(T_0)}{\\rho_i}",
+  "symbols": [
+    {
+      "name": "psi",
+      "latex": "\\psi",
+      "meaning": "fixed grain field psi(x,y,z): 1 in pore space, 0 in grain; independent of time",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "ice fraction of the pore space, phi(x,y,z,t)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "vapor density rho_v(x,y,z,t): physical in the gas, a ghost value where the gas fraction is below delta_v",
+      "units": "kg m^-3",
+      "typical": 0.000849
+    },
+    {
+      "name": "T",
+      "latex": "T",
+      "meaning": "temperature T(x,y,z,t) in degrees C (solver unit)",
+      "units": "degC",
+      "typical": -20
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "density of ice (parameters.json rho_i)",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v(T)",
+      "meaning": "vapor diffusivity in air, D_v0((T+T_abs0)/T_abs0)^n_D (S013 S12)",
+      "units": "m^2 s^-1",
+      "typical": 1.9e-05
+    },
+    {
+      "name": "rho_vs0",
+      "latex": "\\rho_{vs}(T_0)",
+      "meaning": "saturation vapor density over flat ice at T_0 (parameters.json rho_vs)",
+      "units": "kg m^-3",
+      "typical": 0.000849
+    },
+    {
+      "name": "delta_v",
+      "latex": "\\delta_v",
+      "meaning": "vapor storage floor (regularization), defined as rho_vs0/rho_i: the vapor-to-ice density ratio",
+      "units": "1",
+      "typical": 9.2e-07
+    },
+    {
+      "name": "f_gas",
+      "latex": "f_{gas}",
+      "meaning": "gas volume fraction psi(1-phi)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "j",
+      "latex": "\\mathbf{j}",
+      "meaning": "Fick vapor mass flux in air, -D_v grad rho_v",
+      "units": "kg m^-2 s^-1",
+      "typical": 0.0001
+    },
+    {
+      "name": "J",
+      "latex": "\\mathbf{J}",
+      "meaning": "physical vapor mass flux per unit total area, -F_1",
+      "units": "kg m^-2 s^-1",
+      "typical": 5e-05
+    },
+    {
+      "name": "F1",
+      "latex": "F_1",
+      "meaning": "solver flux of the water equation, psi(1-phi) D_v grad rho_v (minus the physical flux)",
+      "units": "kg m^-2 s^-1",
+      "typical": 5e-05
+    },
+    {
+      "name": "n_g",
+      "latex": "\\hat{\\mathbf n}_g",
+      "meaning": "unit normal of the grain surface, from pore into grain",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "c",
+      "latex": "c",
+      "meaning": "storage weight: the coefficient of d_t rho_v in a water residual",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "D_eff",
+      "latex": "D_{eff}",
+      "meaning": "effective diffusivity of the rho_v equation, flux weight times D_v divided by storage weight",
+      "units": "m^2 s^-1",
+      "typical": 1.9e-05
+    },
+    {
+      "name": "W",
+      "latex": "W",
+      "meaning": "contract water per unit volume, psi(rho_i phi + (1-phi) rho_v)",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "W_delta",
+      "latex": "W_\\delta",
+      "meaning": "conserved stored water, W + delta_v rho_v",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "R_013",
+      "latex": "R_{013}",
+      "meaning": "S013 water residual (storage weight psi(1-phi))",
+      "units": "kg m^-3 s^-1",
+      "typical": 0
+    },
+    {
+      "name": "R_014",
+      "latex": "R_{014}",
+      "meaning": "S014 water residual (storage weight 1), the one in model.json",
+      "units": "kg m^-3 s^-1",
+      "typical": 0
+    },
+    {
+      "name": "R_c",
+      "latex": "R_c",
+      "meaning": "water residual with a general storage weight c",
+      "units": "kg m^-3 s^-1",
+      "typical": 0
+    },
+    {
+      "name": "R_delta",
+      "latex": "R_\\delta",
+      "meaning": "water residual of this step (result)",
+      "units": "kg m^-3 s^-1",
+      "typical": 0
+    },
+    {
+      "name": "ell",
+      "latex": "\\ell",
+      "meaning": "decay length of the logistic grain edge, psi = 1/(1+exp(d/ell)) with d the depth into the grain",
+      "units": "m",
+      "typical": 1e-06
+    },
+    {
+      "name": "L_g",
+      "latex": "L_g",
+      "meaning": "grain-layer thickness in the series test",
+      "units": "m",
+      "typical": 4e-05
+    },
+    {
+      "name": "L_p",
+      "latex": "L_p",
+      "meaning": "pore length on each side of the grain layer in the 1D sketch (assumed)",
+      "units": "m",
+      "typical": 4e-05
+    },
+    {
+      "name": "t_D",
+      "latex": "t_D",
+      "meaning": "pore diffusion time L_p^2/D_v",
+      "units": "s",
+      "typical": 8.4e-05
+    },
+    {
+      "name": "Delta_rho",
+      "latex": "\\Delta\\rho_v",
+      "meaning": "vapor density difference imposed across the series sample",
+      "units": "kg m^-3",
+      "typical": 8.5e-06
+    },
+    {
+      "name": "a_s",
+      "latex": "a_s",
+      "meaning": "implicit time-integrator shift, of order 1/Delta t",
+      "units": "s^-1",
+      "typical": 1000
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Flux vanishes in grain and ice",
+      "why": "Start from the S013/S014 flux: Fick's law in air, weighted by the gas fraction $f_{gas}=\\psi(1-\\phi)$. It carries the factor $\\psi$, so it is identically zero where $\\psi=0$, whatever $\\nabla\\rho_v$ is. It is also zero in ice. Graded item (1), first half.",
+      "from": [
+        "given"
+      ],
+      "operation": "evaluate F_1 at psi = 0 and phi = 1",
+      "latex": "F_1=-\\mathbf J=\\psi(1-\\phi)D_v(T)\\nabla\\rho_v,\\qquad F_1\\big|_{\\psi=0}=F_1\\big|_{\\phi=1}=0",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1: F1 at psi=0 -> 0 ; F1 at phi=1 -> 0 ; units of F1: kilogram / meter ** 2 / second"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "No-flux grain surface in the sharp limit",
+      "why": "Multiply the pore balance by $\\psi$ and use the product rule. As the edge sharpens, $\\nabla\\psi\\to-\\hat{\\mathbf n}_g\\,\\delta_\\Gamma$, so the extra term $-\\mathbf j\\cdot\\nabla\\psi$ is a surface source $\\hat{\\mathbf n}_g\\cdot\\mathbf j$ on the grain surface. Writing the equation as $\\nabla\\cdot(\\psi\\mathbf j)$ with no such source therefore imposes $\\hat{\\mathbf n}_g\\cdot\\mathbf j=0$. This holds only if the storage inside the edge layer also vanishes with the layer; S4 shows that S014 violates this.",
+      "from": [
+        "S1",
+        "A3"
+      ],
+      "operation": "multiply by psi, product rule",
+      "latex": "\\psi\\nabla\\cdot\\mathbf j=\\nabla\\cdot(\\psi\\mathbf j)-\\mathbf j\\cdot\\nabla\\psi\\ \\xrightarrow{\\ \\nabla\\psi\\to-\\hat{\\mathbf n}_g\\delta_\\Gamma\\ }\\ \\nabla\\cdot(\\psi\\mathbf j)+\\delta_\\Gamma\\,\\hat{\\mathbf n}_g\\cdot\\mathbf j",
+      "check": {
+        "function": "check_s2",
+        "printed": "S2: psi div j - [div(psi j) - j.grad psi] = 0"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Steady leak through the grain layer is negligible",
+      "why": "In steady 1D series flow the flux is uniform, so the resistances $\\int dx/(\\psi D_v)$ add. For a logistic edge, $\\psi$ at the center of a 40 $\\mu$m layer is $2\\times10^{-9}$ (for $\\ell=1\\,\\mu$m), so the steady leak is $1.2\\times10^{-7}$ of the free-gas flux. The flux $F_1$ therefore does not leak vapor through the grain, and the suspected cause is not the one at work.",
+      "from": [
+        "S1",
+        "A4"
+      ],
+      "operation": "integrate 1/(psi D_v) across the layer (series resistances)",
+      "latex": "\\frac{J}{J_{free}}=\\frac{2L_p+L_g}{2L_p+\\int_0^{L_g}\\psi^{-1}dx}\\approx1.2\\times10^{-7}\\ (\\ell=1\\,\\mu\\mathrm m)",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: w=1.000e-06 m: min psi in grain = 2.061e-09; int dx/psi = 9.703e+02 m; steady J/J_free = 1.237e-07; w=1.695e-07 m: min psi = 5.666e-52; J/J_free = 2.006e-49"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Diagnosis: S014's storage and flux weights differ",
+      "why": "The rate at which $\\rho_v$ relaxes is set by the flux weight divided by the storage weight. In S014 (model.json) the storage weight is 1 and the flux weight is $\\psi(1-\\phi)$, so $D_{eff}\\to0$ in the grain edge. Vapor still enters this layer, but only by slow diffusion that never settles: it reaches a depth $\\ell\\ln(D_vt/\\ell^2)$ and draws a pore flux of about $\\Delta\\rho_v\\ell/t$. In a 1D sketch the pore flux is still 16% of the free-gas flux at $2t_D$ and 0.4% at $20t_D$, and the pore profiles are not flat. Contract water drifts by $10^{-3}$ of its value. This is the likely cause of both D1_series and W1.",
+      "from": [
+        "S1",
+        "S3",
+        "given"
+      ],
+      "operation": "divide the flux weight by the storage weight; 1D implicit finite-volume run (scratch/sim.py)",
+      "latex": "D_{eff}^{014}=\\frac{\\psi(1-\\phi)D_v}{1}\\to0,\\qquad \\frac{J}{J_{free}}\\Big|_{t=2,20,200\\,t_D}=1.6\\times10^{-1},\\ 4.1\\times10^{-3},\\ 3.8\\times10^{-4}",
+      "check": {
+        "function": "check_s4",
+        "printed": "S4: S014, w=1um, t/tD=2: J/Jfree (high pore) = 1.647e-01, grad/free = 1.647e-01, contract drift = -5.665e-11 kg m^-2 (contract water ~ 1.02e-07 kg m^-2); t/tD=20: 4.089e-03, drift -8.262e-11; t/tD=200: 3.837e-04, drift -1.026e-10"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Consistent weighting conserves contract water",
+      "why": "Take a general storage weight $c$ and subtract the conservation law of the contract water $W$ (S013). The difference is $(c-\\psi(1-\\phi))\\partial_t\\rho_v$. It vanishes only when the storage weight equals the flux weight, the gas fraction. Graded item (2).",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "subtract d_t W - div F_1 from R_c",
+      "latex": "R_c-\\big(\\partial_tW-\\nabla\\cdot F_1\\big)=\\big(c-\\psi(1-\\phi)\\big)\\partial_t\\rho_v",
+      "check": {
+        "function": "check_s5",
+        "printed": "S5: R_c - (d_t W - div F1) = (c + phi*psi - psi)*Derivative(rho_v, t) ; zero iff c = psi(1-phi): True"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Named regularization delta_v",
+      "why": "With $c=\\psi(1-\\phi)$ alone, the $\\rho_v$ row is singular where $\\psi=0$ or $\\phi=1$ (S014 S1). Add a constant floor $\\delta_v$ to the storage weight. It is taken as the vapor-to-ice density ratio, which is built from physical constants and is the order of the Stefan-factor term $\\rho_v/\\rho_i$ that the current model already drops. It gives a storage condition ratio of $10^6$, far above machine precision. It does not depend on $\\epsilon$.",
+      "from": [
+        "S5",
+        "A2"
+      ],
+      "operation": "definition from parameters.json constants",
+      "latex": "c=\\psi(1-\\phi)+\\delta_v,\\qquad \\delta_v=\\frac{\\rho_{vs}(T_0)}{\\rho_i}=9.23\\times10^{-7}",
+      "check": {
+        "function": "check_s6",
+        "printed": "S6: delta_v = rho_vs0/rho_i = 9.2349e-07, units dimensionless; 1/delta_v = 1.083e+06 (condition ratio of storage rows); machine eps = 2.22e-16"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Regularized water residual",
+      "why": "Substitute the storage weight of S6 into $R_c$, keeping the flux $F_1$ unchanged. Since $\\partial_t\\psi=0$ and $\\delta_v$ is constant, the result is the time derivative of a stored density minus a divergence: it is in conservation form.",
+      "from": [
+        "S5",
+        "S6",
+        "A1"
+      ],
+      "operation": "substitute c from S6; product rule (d_t psi = 0)",
+      "latex": "R_\\delta=\\psi(\\rho_i-\\rho_v)\\partial_t\\phi+(\\psi(1-\\phi)+\\delta_v)\\partial_t\\rho_v-\\nabla\\cdot F_1=\\partial_t\\big[\\psi\\rho_i\\phi+(\\psi(1-\\phi)+\\delta_v)\\rho_v\\big]-\\nabla\\cdot F_1",
+      "check": {
+        "function": "check_s7",
+        "printed": "S7: R - [d_t(psi rho_i phi + (psi(1-phi)+delta_v) rho_v) - div F1] = 0"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Conservation and the contract-water drift",
+      "why": "Integrate over the domain and use the divergence theorem. $W_\\delta=W+\\delta_v\\rho_v$ is conserved exactly, so contract water drifts only by $-\\delta_v\\,d_t\\int\\rho_v$. In the 1D sketch that drift falls from $8\\times10^{-11}$ (S014) to $5\\times10^{-16}$ kg m$^{-2}$, against $10^{-7}$ kg m$^{-2}$ of contract water.",
+      "from": [
+        "S7"
+      ],
+      "operation": "integrate over Omega, divergence theorem",
+      "latex": "\\frac{d}{dt}\\int_\\Omega W_\\delta\\,dV=0\\ \\Rightarrow\\ \\frac{d}{dt}\\int_\\Omega W\\,dV=-\\delta_v\\frac{d}{dt}\\int_\\Omega\\rho_v\\,dV",
+      "check": {
+        "function": "check_s8",
+        "printed": "S8: integral over periodic cell of d_x F1 = 0; sim S014: drift of contract water = -8.262e-11, of conserved stored water = -1.925e-17 kg m^-2; sim consistent: contract drift = -4.730e-16, conserved -2.779e-18 kg m^-2"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Well posed where psi = 0",
+      "why": "The storage weight is now at least $\\delta_v>0$ everywhere, so the $\\rho_v$ block of the implicit Jacobian, $a_s$ times the weighted mass matrix plus a positive semidefinite stiffness matrix, is positive definite. On the 1D edge sample, the ratio of largest to smallest storage weight falls from $4.7\\times10^8$ to $1.1\\times10^6$.",
+      "from": [
+        "S6",
+        "S7",
+        "A5"
+      ],
+      "operation": "lower bound of the storage weight in the rho_v Jacobian block",
+      "latex": "c\\ge\\delta_v>0\\ \\Rightarrow\\ J_{vv}=a_sM_c+K_D\\succeq a_s\\delta_v M\\succ0",
+      "check": {
+        "function": "check_s9",
+        "printed": "S9: no delta: min storage weight = 2.113e-09; max/min = 4.732e+08; delta_v: min storage weight = 9.256e-07; max/min = 1.080e+06"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Effective diffusivity and the series test",
+      "why": "With consistent weights, $D_{eff}$ is $D_v$ in the gas and goes to 0 only where $f_{gas}\\ll\\delta_v$. The grain edge now equilibrates on the pore time scale, and only the $\\delta_v$-weighted ghost is absorbed. In the 1D sketch the pore flux falls to $1.2\\times10^{-7}$ of the free-gas flux by $20t_D$, and both pore gradients flatten. This completes graded item (1): flux zero in grain and a sealed surface.",
+      "from": [
+        "S6",
+        "S7",
+        "S3"
+      ],
+      "operation": "divide the flux weight by the storage weight; 1D implicit finite-volume run (scratch/sim.py)",
+      "latex": "D_{eff}=\\frac{\\psi(1-\\phi)D_v}{\\psi(1-\\phi)+\\delta_v}\\to\\begin{cases}D_v/(1+\\delta_v)&\\text{gas}\\\\0&\\psi\\to0\\end{cases},\\qquad \\frac{J}{J_{free}}\\Big|_{20t_D}=1.2\\times10^{-7}",
+      "check": {
+        "function": "check_s10",
+        "printed": "S10: limits gas -> D/(delta_v + 1), grain -> 0; consistent w=1um t/tD=2: R=3.416e-02; 20: 1.242e-07; 200: 1.237e-07; w=0.169um t/tD=20: 1.410e-09; 200: 7.634e-09 (grad/free same)"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "Reduction at psi = 1",
+      "why": "Set $\\psi=1$. The result equals the S013 reduction (Moure & Fu Eq. 14 with $\\xi_v=1$) plus $\\delta_v\\partial_t\\rho_v$, a relative change of $\\delta_v/(1-\\phi)$ in the gas. It differs from S014 by $-\\partial_t(\\phi\\rho_v)+\\delta_v\\partial_t\\rho_v$, that is, by the removal of the ghost vapor stored in the ice. Graded item (3).",
+      "from": [
+        "S7",
+        "given"
+      ],
+      "operation": "substitute psi = 1; subtract the S013 and S014 residuals",
+      "latex": "R_\\delta\\big|_{\\psi=1}-R_{013}\\big|_{\\psi=1}=\\delta_v\\partial_t\\rho_v,\\qquad R_\\delta\\big|_{\\psi=1}-R_{014}\\big|_{\\psi=1}=\\delta_v\\partial_t\\rho_v-\\partial_t(\\phi\\rho_v)",
+      "check": {
+        "function": "check_s11",
+        "printed": "S11: R(psi=1) - R_013(psi=1) = delta_v*Derivative(rho_v, t); R(psi=1) - R_014(psi=1) = delta_v*Derivative(rho_v, t) - phi*Derivative(rho_v, t) - rho_v*Derivative(phi, t)"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "Units of every term",
+      "why": "Check that every term of $R_\\delta$ has the units of the water equation, kg m$^{-3}$ s$^{-1}$ (brief section 6).",
+      "from": [
+        "S7"
+      ],
+      "operation": "dimensional analysis with pint",
+      "latex": "[\\psi(\\rho_i-\\rho_v)\\partial_t\\phi]=[(\\psi(1-\\phi)+\\delta_v)\\partial_t\\rho_v]=[\\nabla\\cdot F_1]=\\mathrm{kg\\,m^{-3}\\,s^{-1}}",
+      "check": {
+        "function": "check_s12",
+        "printed": "S12: psi(rho_i-rho_v) d_t phi -> kilogram / meter ** 3 / second; (psi(1-phi)+delta_v) d_t rho_v -> kilogram / meter ** 3 / second; div(psi(1-phi) D_v grad rho_v) -> kilogram / meter ** 3 / second"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm, around $-20\\,^\\circ$C; Fickian diffusion with $D_v(T)$; $\\partial_t\\psi=0$ (work order, brief section 4, S013).",
+    "A2: The regularization may change only the storage, not the flux, and its constant is built from parameters.json values: $\\delta_v=\\rho_{vs}(T_0)/\\rho_i$ (a choice, justified in S6).",
+    "A3: Grains are impermeable and hold no water; ice carries no vapor flux (brief section 4).",
+    "A4: For the 1D sketch only (scratch/sim.py; the locked test is not visible): pore 40 $\\mu$m | grain 40 $\\mu$m | pore 40 $\\mu$m, logistic $\\psi$ with decay length $\\ell=1\\,\\mu$m or $1\\,\\mu$m$/5.9$, $\\phi=0$, Dirichlet $\\rho_v=\\rho_{vs}$ and $1.01\\rho_{vs}$ at the ends, uniform initial $\\rho_v$, implicit Euler, $h=0.05\\,\\mu$m.",
+    "A5: The solver integrates implicitly in time with shift $a_s>0$ (generic solver loop)."
+  ],
+  "neglected": [
+    {
+      "effect": "Added storage $\\delta_v\\partial_t\\rho_v$ in the gas",
+      "why": "Kept in the result. Its relative size in the gas is $\\delta_v/(1-\\phi)\\approx9.2\\times10^{-7}$, the same order as the Stefan factor $\\rho_v/\\rho_i$."
+    },
+    {
+      "effect": "Drift of contract water caused by the ghost $\\delta_v\\rho_v$",
+      "why": "Kept in the equation. It is bounded by $\\delta_v\\,\\Delta\\!\\int\\rho_v$, relative size at most about $10^{-6}$ of the vapor content; in the 1D sketch it is $5\\times10^{-16}$ against $10^{-7}$ kg m$^{-2}$ ($5\\times10^{-9}$ relative)."
+    },
+    {
+      "effect": "Steady conduction through the grain center, where $\\psi\\ne0$ exactly for a logistic edge",
+      "why": "$J/J_{free}\\approx1.2\\times10^{-7}$ for $\\ell=1\\,\\mu$m, and $10^{-49}$ for $\\ell=0.17\\,\\mu$m (S3)."
+    },
+    {
+      "effect": "Stefan flow, Knudsen correction, Soret diffusion",
+      "why": "As in S013: relative sizes about $10^{-3}$, $\\lesssim10^{-1}$ in the narrowest necks and about $10^{-2}$; not in parameters.json."
+    }
+  ],
+  "questions": [
+    {
+      "text": "Finding: the flux $F_1$ does not leak through the grain (steady leak $\\sim10^{-7}$, S3). In a 1D sketch the failure comes from the S014 storage weight 1, which differs from the flux weight $\\psi(1-\\phi)$. The grain edge then absorbs vapor slowly, with the pore flux decaying only as $1/t$ (16% of the free-gas flux at $2t_D$), and contract water drifts by $10^{-3}$. The fix here changes the water equation's $F_0$, not $F_1$: $F_0=\\psi(\\rho_i-\\rho_v)\\phi_t+(\\psi(1-\\phi)+\\delta_v)\\rho_{v,t}$, with $F_1$ unchanged. Please confirm that the model.json update should replace the S014 storage in this way.",
+      "to": "foreman"
+    },
+    {
+      "text": "The 1D sketch assumed the geometry, boundary values, initial state and duration of D1_series (A4); the locked test is not visible to me. If D1_series runs a steady solve (no time derivative) rather than time stepping, $\\rho_v$ in the grain stays undetermined whatever $\\delta_v$ is. Does the test time-step?",
+      "to": "foreman"
+    },
+    {
+      "text": "Removing the ghost vapor from the ice ($\\phi=1$) changes the vapor storage inside the ice side of the diffuse interface relative to the K&P form, which the thin-interface constant $a_2$ in $\\tau_\\phi$ assumed. Should a derivation step check whether $a_2$ (and the kinetics test) still holds with storage weight $(1-\\phi)+\\delta_v$?",
+      "to": "foreman"
+    },
+    {
+      "text": "With the exchange rate $\\psi\\rho_i\\partial_t\\phi$, the energy source $L\\rho_i\\psi\\partial_t\\phi$ in model.json stays consistent; the term $-\\psi\\rho_v\\partial_t\\phi$ belongs to the vapor storage. Confirm that no change to the energy equation is wanted.",
+      "to": "foreman"
+    },
+    {
+      "text": "Is $\\delta_v=\\rho_{vs}(T_0)/\\rho_i$ acceptable as the named regularization? It is a choice justified by its order of magnitude, not derived uniquely; any value between about $10^{-10}$ (conditioning) and the test tolerances would also work.",
+      "to": "foreman"
+    }
+  ]
+}

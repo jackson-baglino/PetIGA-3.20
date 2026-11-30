@@ -1,0 +1,40 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_read.py --paper-id demmenie_2025_ea90 --questions runs/model-development/full-run/20261125-145343/steps/S006_read/questions.json --out runs/model-development/full-run/20261125-145343/steps/S006_read/untrusted
+--- stdout
+{
+ "paper_id": "demmenie_2025_ea90",
+ "copy": "972387f9e920a507",
+ "pages": 6,
+ "questions": 6,
+ "claims": 25,
+ "claims_by_question": {
+  "Q1": 11,
+  "Q2": 10,
+  "Q3": 5,
+  "Q4": 3,
+  "Q5": 1,
+  "Q6": 7
+ },
+ "quote_ok": 20,
+ "quote_on_cited_page": 20,
+ "symbols": 13,
+ "flags": 8,
+ "equations_mineru": 3,
+ "equations_mineru_numbered": 3,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {
+  "0": 20
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 50353,
+  "cache_read_input_tokens": 18681,
+  "output_tokens": 9202,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}
+
+--- stderr
+

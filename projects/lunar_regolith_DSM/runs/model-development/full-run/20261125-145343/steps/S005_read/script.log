@@ -1,0 +1,41 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_read.py --paper-id bouvet_2024_3aa7 --questions runs/model-development/full-run/20261125-145343/steps/S005_read/questions.json --out runs/model-development/full-run/20261125-145343/steps/S005_read/untrusted
+--- stdout
+{
+ "paper_id": "bouvet_2024_3aa7",
+ "copy": "f00d0849170b3016",
+ "pages": 29,
+ "questions": 6,
+ "claims": 67,
+ "claims_by_question": {
+  "Q1": 32,
+  "Q2": 20,
+  "Q3": 3,
+  "Q4": 4,
+  "Q5": 18,
+  "Q6": 15
+ },
+ "quote_ok": 62,
+ "quote_on_cited_page": 66,
+ "symbols": 39,
+ "flags": 11,
+ "equations_mineru": 114,
+ "equations_mineru_numbered": 95,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {
+  "0": 64
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 22,
+  "cache_creation_input_tokens": 239247,
+  "cache_read_input_tokens": 497431,
+  "output_tokens": 63857,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}
+
+--- stderr
+warning: invalid marked content and clip nesting
+

@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "demmenie_2025_ea90",
+  "doi": "10.1021/acs.jpclett.5c00050",
+  "title": "Ice Sintering by Sublimation and Condensation",
+  "year": 2025,
+  "copy_sha256": "972387f9e920a50757921f87b6a613762079fcf93ad01e308badd2b6afe5ac09",
+  "content": "library/papers/demmenie_2025_ea90/content/972387f9e920a507",
+  "exists": false
+ }
+}
+{
+ "paper_id": "demmenie_2025_ea90",
+ "doi": "10.1021/acs.jpclett.5c00050",
+ "copy_sha256": "972387f9e920a50757921f87b6a613762079fcf93ad01e308badd2b6afe5ac09",
+ "pages": 6,
+ "equations": 3,
+ "numbered_equations": 3,
+ "headings": 9,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 2103,
+ "seconds": 95.3,
+ "event": {
+  "time": "2026-11-25T15:03:08",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "demmenie_2025_ea90",
+  "doi": "10.1021/acs.jpclett.5c00050",
+  "copy_sha256": "972387f9e920a50757921f87b6a613762079fcf93ad01e308badd2b6afe5ac09",
+  "card_sha256": "25dc4f9067f90eeea0aedf8d5f5d0afaffedbaf02da653da5c7d23fcedafcf28",
+  "manifest_sha256": "02d59315d18f53e93c41c99888de2b642bd2d4f5e3b42404f74cc7d6e43cc81b",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

@@ -1,0 +1,5 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/scripts/model_development/run_test.py --tests /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/studies/full_run/tests/tests.json --id JAC --project /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S143_codegen/tests
+{"id": "JAC", "pass": true, "wall_seconds": 23.8, "caps": {"ranks": 1, "wall_minutes": 10.0, "grid": [198, 149, 1], "dof": 3, "total_dofs": 88506, "dofs_per_rank": 88506}, "result": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S143_codegen/tests/JAC/20261130-061523.json"}
+
+--- stderr
+

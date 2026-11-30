@@ -1,0 +1,35 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 1
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['psi', 'phi', 'rho_v', 'T', 'D_v']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "1 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": "kg / m ** 3 / s"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": false,
+      "details": "0 of 12 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': \"check.py does not import: ModuleNotFoundError: No module named 'sim'\"}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': \"check.py does not import: ModuleNotFoundError: No module named 'sim'\"}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': \"check.py does not import: ModuleNotFoundError: No module named 'sim'\"}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': \"check.py does not import: ModuleNotFoundError: No module named 'sim'\"}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': \"check.py does not import: ModuleNotFoundError: No module named 'sim'\"}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': \"check.py does not import: ModuleNotFoundError: No module named 'sim'\"}, {'step': 'S7', 'function': 'check_s7', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': \"check.py does not import: ModuleNotFoundError: No module named 'sim'\"}, {'step': 'S8', 'function': 'check_s8', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': \"check.py does not import: ModuleNotFoundError: No module named 'sim'\"}, {'step': 'S9', 'function': 'check_s9', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': \"check.py does not import: ModuleNotFoundError: No mod"
+    }
+  ],
+  "exit": 1
+}

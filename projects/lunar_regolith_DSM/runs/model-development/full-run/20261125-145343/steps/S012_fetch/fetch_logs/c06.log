@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "libbrecht_2014_e4b4",
+  "doi": "10.48550/arxiv.1407.0740",
+  "title": "Toward a Comprehensive Model of Snow Crystal Growth: 3. The Correspondence Between Ice Growth from Water Vapor and Ice Growth from Liquid Water",
+  "year": 2014,
+  "copy_sha256": "cb033268aca70d360f86655de499a3504a54948c4fb07ec1d7692d5dacf96663",
+  "content": "library/papers/libbrecht_2014_e4b4/content/cb033268aca70d36",
+  "exists": false
+ }
+}
+{
+ "paper_id": "libbrecht_2014_e4b4",
+ "doi": "10.48550/arxiv.1407.0740",
+ "copy_sha256": "cb033268aca70d360f86655de499a3504a54948c4fb07ec1d7692d5dacf96663",
+ "pages": 8,
+ "equations": 9,
+ "numbered_equations": 6,
+ "headings": 9,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 0,
+ "seconds": 80.4,
+ "event": {
+  "time": "2026-11-25T15:53:52",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "libbrecht_2014_e4b4",
+  "doi": "10.48550/arxiv.1407.0740",
+  "copy_sha256": "cb033268aca70d360f86655de499a3504a54948c4fb07ec1d7692d5dacf96663",
+  "card_sha256": "a0f5f98ae9cbd820acc2140d81f42bdadddf7f46a7cfb82a1c7c690347ba4e2c",
+  "manifest_sha256": "7b8800584544d6a6a1938be87fe43b4b2ad3aa8a55b8c91384a93c712272d440",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

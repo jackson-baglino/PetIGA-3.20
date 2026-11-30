@@ -1,0 +1,54 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_fetch.py --candidates /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S001_search/candidates.json --pick c04,c08,c16,c15 --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S002_fetch
+--- stdout
+c04: already in library as kaempfer_plapp_2009
+c08: adding from arxiv (MinerU extraction; this takes minutes)
+c08: added oktasendra_2025_acc8 pages=23 equations=66
+c16: adding from zotero (MinerU extraction; this takes minutes)
+c16: added chadwick_2018_c8fb pages=16 equations=34
+c15: adding from zotero (MinerU extraction; this takes minutes)
+c15: added zhang_2016_4685 pages=15 equations=42
+{
+ "fetch": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S002_fetch/fetch.json",
+ "statuses": {
+  "already_in_library": 1,
+  "added": 3
+ },
+ "papers": [
+  {
+   "pick": "c04",
+   "paper_id": "kaempfer_plapp_2009",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c08",
+   "paper_id": "oktasendra_2025_acc8",
+   "source": "arxiv",
+   "status": "added",
+   "pages": 23,
+   "equations": 66
+  },
+  {
+   "pick": "c16",
+   "paper_id": "chadwick_2018_c8fb",
+   "source": "zotero",
+   "status": "added",
+   "pages": 16,
+   "equations": 34
+  },
+  {
+   "pick": "c15",
+   "paper_id": "zhang_2016_4685",
+   "source": "zotero",
+   "status": "added",
+   "pages": 15,
+   "equations": 42
+  }
+ ],
+ "index_papers": 13
+}
+
+--- stderr
+

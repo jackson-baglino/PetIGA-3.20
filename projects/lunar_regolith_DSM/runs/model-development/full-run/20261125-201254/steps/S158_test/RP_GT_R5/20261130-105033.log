@@ -1,0 +1,154 @@
+
+=========================================================================
+  Lunar regolith DSM simulation workflow
+  Project root : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM
+  Geometry     : r3_GT_box22um_N147  (/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/geometry/full_run/r3_GT_box22um_N147.opts)
+  Experiment   : r3_GT_isothermal_2e4s  (/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/experiment/full_run/r3_GT_isothermal_2e4s.opts)
+  Title        : md_RP_GT_R5
+=========================================================================
+------------------------------------------------------------
+Grid from -Nx/-Ny/-Nz; ranks set by LUNAR_NPROCS: Nx=147, Ny=147, Nz=1
+Total DoFs:     3 × Nx × Ny × Nz = 64827
+Target/core:    200000 DoFs
+Chosen NPROCS:  1  (cap: 12 logical cores)
+------------------------------------------------------------
+
+--- Compiling ---
+Project root: /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM
+make: Nothing to be done for `all'.
+✅ Compilation successful.
+
+--- Creating output folder ---
+Output folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S158_test/RP_GT_R5/runs/r3_GT_box22um_N147/2026-11-30__10.50.33_r3_GT_isothermal_2e4s_md_RP_GT_R5
+
+--- Staging output folder ---
+  Copied postprocess/ → /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S158_test/RP_GT_R5/runs/r3_GT_box22um_N147/2026-11-30__10.50.33_r3_GT_isothermal_2e4s_md_RP_GT_R5/postprocess/ (scratch/ excluded)
+✅ Staging complete.
+
+--- Running simulation ---
+Executable   : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/lunar_regolith_dsm
+Solver       : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/solver.opts
+Geometry     : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/geometry/full_run/r3_GT_box22um_N147.opts
+Experiment   : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/experiment/full_run/r3_GT_isothermal_2e4s.opts
+Output path  : /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S158_test/RP_GT_R5/runs/r3_GT_box22um_N147/2026-11-30__10.50.33_r3_GT_isothermal_2e4s_md_RP_GT_R5
+Processes    : 1
+
+Extra opts   : -residual_model generated -generated_model candidate -t_start 0 -dt_start 1e-5 -psi_file studies/full_run/data/RP_GT_R5/pore_mask.dat -initial_cond studies/full_run/data/RP_GT_R5/state.dat -gen_alpha_c 0.001 -gen_theta 1.5707963267948966 -gen_h_m 1.4965986394557823e-07 -gen_W 1.4965986394557823e-07 -gen_xi_g 1.4965986394557823e-07 -gen_ell_s 6.116777418411966e-07 -gen_bounds_margin 0.05
+Running on 1 processes.
+
+
+[0]PETSC ERROR: --------------------- Error Message --------------------------------------------------------------
+[0]PETSC ERROR: Missing or incorrect user input
+[0]PETSC ERROR: model candidate: parameter eps_g has no value; set it with -gen_eps_g
+[0]PETSC ERROR: WARNING! There are unused option(s) set! Could be the program crashed before usage or a spelling mistake, etc!
+[0]PETSC ERROR:   Option left: name:-gen_bounds_margin value: 0.05 source: command line
+[0]PETSC ERROR:   Option left: name:-gen_ell_s value: 6.116777418411966e-07 source: command line
+[0]PETSC ERROR:   Option left: name:-gen_xi_g value: 1.4965986394557823e-07 source: command line
+[0]PETSC ERROR:   Option left: name:-ksp_atol value: 1e-30 source: file
+[0]PETSC ERROR:   Option left: name:-ksp_converged_reason value: ::failed source: file
+[0]PETSC ERROR:   Option left: name:-ksp_gmres_restart value: 200 source: file
+[0]PETSC ERROR:   Option left: name:-ksp_max_it value: 1000 source: file
+[0]PETSC ERROR:   Option left: name:-ksp_rtol value: 1e-08 source: file
+[0]PETSC ERROR:   Option left: name:-ksp_type value: bcgs source: file
+[0]PETSC ERROR:   Option left: name:-Lz value: 0 source: file
+[0]PETSC ERROR:   Option left: name:-Nz value: 1 source: file
+[0]PETSC ERROR:   Option left: name:-pc_asm_overlap value: 1 source: file
+[0]PETSC ERROR:   Option left: name:-pc_type value: asm source: file
+[0]PETSC ERROR:   Option left: name:-psi_file value: studies/full_run/data/RP_GT_R5/pore_mask.dat source: command line
+[0]PETSC ERROR:   Option left: name:-snes_atol value: 1e-06 source: file
+[0]PETSC ERROR:   Option left: name:-snes_converged_reason value: ::failed source: file
+[0]PETSC ERROR:   Option left: name:-snes_linesearch_type value: basic source: file
+[0]PETSC ERROR:   Option left: name:-snes_max_it value: 50 source: file
+[0]PETSC ERROR:   Option left: name:-snes_rtol value: 1e-06 source: file
+[0]PETSC ERROR:   Option left: name:-snes_stol value: 1e-06 source: file
+[0]PETSC ERROR:   Option left: name:-snes_type value: newtonls source: file
+[0]PETSC ERROR:   Option left: name:-sub_pc_factor_levels value: 3 source: file
+[0]PETSC ERROR:   Option left: name:-sub_pc_type value: ilu source: file
+[0]PETSC ERROR:   Option left: name:-ts_alpha_radius value: 0.5 source: file
+[0]PETSC ERROR:   Option left: name:-vi_bounds value: 0 source: file
+[0]PETSC ERROR: See https://petsc.org/release/faq/ for trouble shooting.
+[0]PETSC ERROR: Petsc Release Version 3.20.1, unknown 
+[0]PETSC ERROR: /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/lunar_regolith_dsm on a MAC_Si-M2_MPICH-4.3.0_PETSC-3.20_GCC-12.4.0_DEBUG named dhcp-101-103.caltech.edu by jacksonbaglino Mon Nov 30 10:50:33 2026
+[0]PETSC ERROR: Configure options --with-cc=gcc --with-cxx=g++ --with-fc=gfortran-12 --with-debugging=yes --with-cuda=no --with-mpi=yes --with-shared-libraries=0 --with-64-bit-indices=0 COPTFLAGS="-O3 -march=native -mtune=native" CXXOPTFLAGS="-O3 -march=native -mtune=native" --download-mpich --download-fblaslapack --download-metis --download-parmetis --download-superlu_dist --download-cmake PETSC_ARCH=MAC_Si-M2_MPICH-4.3.0_PETSC-3.20_GCC-12.4.0_DEBUG
+[0]PETSC ERROR: #1 GenRun() at src/generated_driver.c:573
+[0]PETSC ERROR: #2 main() at src/lunar_main.c:1183
+[0]PETSC ERROR: PETSc Option Table entries:
+[0]PETSC ERROR: -adap 1 (source: file)
+[0]PETSC ERROR: -C 1 (source: file)
+[0]PETSC ERROR: -delt_t 1.0e-5 (source: file)
+[0]PETSC ERROR: -dim 2 (source: file)
+[0]PETSC ERROR: -dof 3 (source: file)
+[0]PETSC ERROR: -dt_start 1e-5 (source: command line)
+[0]PETSC ERROR: -dtmax 1000.0 (source: file)
+[0]PETSC ERROR: -eps 8.584e-7 (source: file)
+[0]PETSC ERROR: -flag_BC_rhovfix 0 (source: file)
+[0]PETSC ERROR: -flag_BC_Tfix 0 (source: file)
+[0]PETSC ERROR: -flag_Tdep 0 (source: file)
+[0]PETSC ERROR: -gen_alpha_c 0.001 (source: command line)
+[0]PETSC ERROR: -gen_bounds_margin 0.05 (source: command line)
+[0]PETSC ERROR: -gen_ell_s 6.116777418411966e-07 (source: command line)
+[0]PETSC ERROR: -gen_h_m 1.4965986394557823e-07 (source: command line)
+[0]PETSC ERROR: -gen_theta 1.5707963267948966 (source: command line)
+[0]PETSC ERROR: -gen_W 1.4965986394557823e-07 (source: command line)
+[0]PETSC ERROR: -gen_xi_g 1.4965986394557823e-07 (source: command line)
+[0]PETSC ERROR: -generated_model candidate (source: command line)
+[0]PETSC ERROR: -grad_temp0 0.0,0.0,0.0 (source: file)
+[0]PETSC ERROR: -humidity 1.0 (source: file)
+[0]PETSC ERROR: -ic_type ice_slab (source: file)
+[0]PETSC ERROR: -initial_cond studies/full_run/data/RP_GT_R5/state.dat (source: command line)
+[0]PETSC ERROR: -ksp_atol 1e-30 (source: file)
+[0]PETSC ERROR: -ksp_converged_reason ::failed (source: file)
+[0]PETSC ERROR: -ksp_gmres_restart 200 (source: file)
+[0]PETSC ERROR: -ksp_max_it 1000 (source: file)
+[0]PETSC ERROR: -ksp_rtol 1e-08 (source: file)
+[0]PETSC ERROR: -ksp_type bcgs (source: file)
+[0]PETSC ERROR: -Lambda 0.0 (source: file)
+[0]PETSC ERROR: -Lx 2.2e-05 (source: file)
+[0]PETSC ERROR: -Ly 2.2e-05 (source: file)
+[0]PETSC ERROR: -Lz 0 (source: file)
+[0]PETSC ERROR: -max_rej 50 (source: file)
+[0]PETSC ERROR: -n_out 11 (source: file)
+[0]PETSC ERROR: -NRmax 15 (source: file)
+[0]PETSC ERROR: -NRmin 5 (source: file)
+[0]PETSC ERROR: -Nx 147 (source: file)
+[0]PETSC ERROR: -Ny 147 (source: file)
+[0]PETSC ERROR: -Nz 1 (source: file)
+[0]PETSC ERROR: -outp 0 (source: file)
+[0]PETSC ERROR: -output_path /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S158_test/RP_GT_R5/runs/r3_GT_box22um_N147/2026-11-30__10.50.33_r3_GT_isothermal_2e4s_md_RP_GT_R5 (source: command line)
+[0]PETSC ERROR: -p 2 (source: file)
+[0]PETSC ERROR: -pc_asm_overlap 1 (source: file)
+[0]PETSC ERROR: -pc_type asm (source: file)
+[0]PETSC ERROR: -periodic 0 (source: file)
+[0]PETSC ERROR: -pf_monitor 1 (source: file)
+[0]PETSC ERROR: -pf_output 1 (source: file)
+[0]PETSC ERROR: -phase_hi 1.05 (source: file)
+[0]PETSC ERROR: -phase_lo -0.05 (source: file)
+[0]PETSC ERROR: -psi_file studies/full_run/data/RP_GT_R5/pore_mask.dat (source: command line)
+[0]PETSC ERROR: -residual_model generated (source: command line)
+[0]PETSC ERROR: -snes_atol 1e-06 (source: file)
+[0]PETSC ERROR: -snes_converged_reason ::failed (source: file)
+[0]PETSC ERROR: -snes_linesearch_type basic (source: file)
+[0]PETSC ERROR: -snes_max_it 50 (source: file)
+[0]PETSC ERROR: -snes_rtol 1e-06 (source: file)
+[0]PETSC ERROR: -snes_stol 1e-06 (source: file)
+[0]PETSC ERROR: -snes_type newtonls (source: file)
+[0]PETSC ERROR: -sub_pc_factor_levels 3 (source: file)
+[0]PETSC ERROR: -sub_pc_type ilu (source: file)
+[0]PETSC ERROR: -t_final 2.0e4 (source: file)
+[0]PETSC ERROR: -t_start 0 (source: command line)
+[0]PETSC ERROR: -temp -20.0 (source: file)
+[0]PETSC ERROR: -ts_alpha_radius 0.5 (source: file)
+[0]PETSC ERROR: -vi_bounds 0 (source: file)
+[0]PETSC ERROR: ----------------End of Error Message -------send entire error message to petsc-maint@mcs.anl.gov----------
+application called MPI_Abort(MPI_COMM_SELF, 95) - process 0
+⚠️  Simulation exited with code 95 (continuing to post-processing)
+
+--- Copying source code ---
+✅ Source code copied to /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S158_test/RP_GT_R5/runs/r3_GT_box22um_N147/2026-11-30__10.50.33_r3_GT_isothermal_2e4s_md_RP_GT_R5/src
+
+=========================================================================
+  ⚠️  Workflow completed with simulation errors (exit code 95)
+  Results: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S158_test/RP_GT_R5/runs/r3_GT_box22um_N147/2026-11-30__10.50.33_r3_GT_isothermal_2e4s_md_RP_GT_R5
+  Figures: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S158_test/RP_GT_R5/runs/r3_GT_box22um_N147/2026-11-30__10.50.33_r3_GT_isothermal_2e4s_md_RP_GT_R5/plots
+=========================================================================
+

@@ -1,0 +1,47 @@
+{
+  "task_id": "20261124-110337_S022_derive",
+  "goal": "derive",
+  "statement": "Close open question S021.Q4 by deriving one relation: the saturation vapor density rho_vs as a function of the solver temperature T (degrees C). This is the expression used in the phi equation (S015), the water equation (S013/S014), the energy equation (S016) and the rho_v test_range (S020). Evidence: S021's codegen unit check rejected phi.F0 with 'log of a dimensional argument' on (temp0 + T) and 'terms with different units' inside the exp. Declared function units are therefore not accepted. Show in small graded steps: (1) the units that parameters.json gives each coefficient of the ASHRAE law (from its defined_by), and the units of the conversion offset to kelvin; (2) a rewritten form of the same law in which every log or exp argument is dimensionless and every summed term has the same units, so that it passes a strict unit check. Use only values from parameters.json or the solver. Introduce no new constant. If a reference quantity is needed and none exists in parameters.json, record that as a question; do not invent it. (3) Check with a script that the rewritten form matches the original numerically over the S020 temperature test_range. (4) Show that the rho_v test_range upper end from S020 is unchanged. Also state where else rho_vs appears and confirm that those equations are unchanged apart from this rewrite. Avoid reserved SymPy names. Record every doubt as a question.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen model (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...). Declare every symbol and function you use in symbols, with units and a typical SI value at -20 C; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example phi(x, y, z, t).",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm, around -20 C, as in the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

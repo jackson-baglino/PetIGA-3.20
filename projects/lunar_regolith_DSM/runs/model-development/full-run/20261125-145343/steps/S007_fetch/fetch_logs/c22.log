@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "strachota_2025_9226",
+  "doi": "10.1103/84nb-b6bd",
+  "title": "Three-dimensional phase-field simulations of water freezing and thawing at pore scale",
+  "year": 2025,
+  "copy_sha256": "844b95dc4d560d8552f82180485bb0a7c87620b5f51cd163f136f0a8d59d333e",
+  "content": "library/papers/strachota_2025_9226/content/844b95dc4d560d85",
+  "exists": false
+ }
+}
+{
+ "paper_id": "strachota_2025_9226",
+ "doi": "10.1103/84nb-b6bd",
+ "copy_sha256": "844b95dc4d560d8552f82180485bb0a7c87620b5f51cd163f136f0a8d59d333e",
+ "pages": 16,
+ "equations": 37,
+ "numbered_equations": 32,
+ "headings": 32,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 0,
+ "seconds": 232.2,
+ "event": {
+  "time": "2026-11-25T15:25:28",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "strachota_2025_9226",
+  "doi": "10.1103/84nb-b6bd",
+  "copy_sha256": "844b95dc4d560d8552f82180485bb0a7c87620b5f51cd163f136f0a8d59d333e",
+  "card_sha256": "84d294176498b2fc28be7dc0df0eded861577de31fd3ddb093712cbf0df21769",
+  "manifest_sha256": "a863088c6748ff71e315f6058556b978d527b13786a25bec5533a968c26328ec",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

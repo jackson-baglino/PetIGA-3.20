@@ -1,0 +1,263 @@
+{
+  "status": "done",
+  "result_expr": "",
+  "result_latex": "\\text{chosen: B, smoothed-boundary two-phase model; fields } \\phi, T, \\rho_v \\text{ with fixed } \\psi;\\; C(\\phi,\\psi)=\\psi\\phi C_i+\\psi(1-\\phi)C_a+(1-\\psi)C_g",
+  "symbols": [
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "ice fraction of the pore space (1 ice, 0 gas); ice volume fraction is $\\psi\\phi$",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "psi",
+      "latex": "\\psi",
+      "meaning": "fixed grain field, 1 in pore space, 0 in grain (given by the brief)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "C",
+      "latex": "C(\\phi,\\psi)",
+      "meaning": "heat capacity per unit volume, volume-fraction sum of the phases' $\\rho c$",
+      "units": "J m^-3 K^-1",
+      "typical": 900000
+    },
+    {
+      "name": "C_blend",
+      "latex": "C_{b}(\\phi)",
+      "meaning": "current model's blended heat capacity $[\\phi\\rho_i+(1-\\phi)\\rho_a][\\phi c_i+(1-\\phi)c_a]$",
+      "units": "J m^-3 K^-1",
+      "typical": 690000
+    },
+    {
+      "name": "C_i",
+      "latex": "C_i",
+      "meaning": "volumetric heat capacity of ice (parameters.json)",
+      "units": "J m^-3 K^-1",
+      "typical": 1801240
+    },
+    {
+      "name": "C_a",
+      "latex": "C_a",
+      "meaning": "volumetric heat capacity of air (parameters.json)",
+      "units": "J m^-3 K^-1",
+      "typical": 1400
+    },
+    {
+      "name": "C_g",
+      "latex": "C_g",
+      "meaning": "volumetric heat capacity of grain (parameters.json)",
+      "units": "J m^-3 K^-1",
+      "typical": 2436000
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "ice density",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "rho_a",
+      "latex": "\\rho_a",
+      "meaning": "air density",
+      "units": "kg m^-3",
+      "typical": 1.341
+    },
+    {
+      "name": "c_i",
+      "latex": "c_i",
+      "meaning": "specific heat of ice, $C_i/\\rho_i$",
+      "units": "J kg^-1 K^-1",
+      "typical": 1960
+    },
+    {
+      "name": "c_a",
+      "latex": "c_a",
+      "meaning": "specific heat of air, $C_a/\\rho_a$",
+      "units": "J kg^-1 K^-1",
+      "typical": 1044
+    },
+    {
+      "name": "c",
+      "latex": "c(x,t)",
+      "meaning": "generic transported concentration in the SBM equation of Chadwick et al.",
+      "units": "kg m^-3",
+      "typical": 0.00085
+    },
+    {
+      "name": "D",
+      "latex": "D",
+      "meaning": "generic diffusivity in the SBM equation",
+      "units": "m^2 s^-1",
+      "typical": 1.9e-05
+    },
+    {
+      "name": "tau",
+      "latex": "\\tau",
+      "meaning": "phase-field relaxation time",
+      "units": "s",
+      "typical": 5858
+    },
+    {
+      "name": "W",
+      "latex": "W",
+      "meaning": "phase-field interface width",
+      "units": "m",
+      "typical": 8.6e-07
+    },
+    {
+      "name": "lambda",
+      "latex": "\\lambda",
+      "meaning": "phase-field coupling constant",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "du",
+      "latex": "\\Delta u",
+      "meaning": "supersaturation driving term $u-u_{eq}(T)$",
+      "units": "1",
+      "typical": 1e-06
+    },
+    {
+      "name": "eps_w",
+      "latex": "\\epsilon",
+      "meaning": "length multiplying the wetting term (Yang et al. 2023)",
+      "units": "m",
+      "typical": 8.6e-07
+    },
+    {
+      "name": "theta",
+      "latex": "\\theta",
+      "meaning": "ice-grain contact angle",
+      "units": "rad",
+      "typical": 1.5708
+    },
+    {
+      "name": "R",
+      "latex": "R",
+      "meaning": "residual $F_0-\\nabla\\cdot F_1$ of the $\\phi$ equation",
+      "units": "1",
+      "typical": 0
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Checked claims and candidate types",
+      "why": "I read all claims files and kept only claims with quote_check.ok true. They give five distinct model types: (A) the current two-phase model with the grain as the domain edge, (B) the smoothed-boundary method with a fixed $\\psi$, (C) a ternary ice-gas-grain phase field, (D) the interfacially consistent sintering model, and (E) volume-conserving Allen-Cahn. Every cited quote is copied by script from the claims files, so it is verbatim.",
+      "from": [
+        "given"
+      ],
+      "operation": "inventory of claims with quote_check.ok = true, grouped by model type",
+      "latex": "\\{A,B,C,D,E\\},\\quad \\text{claims cited}=55,\\ \\text{all } \\mathrm{ok}=\\mathrm{true}",
+      "check": {
+        "function": "check_choice",
+        "printed": "candidates: 5 all score 7 criteria; claims cited: 55 (all ok, quotes verbatim)"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "SBM transport is in conservation form",
+      "why": "Chadwick's SBM equation carries $1/\\psi$ factors and the paper does not state conservation. Multiplying by $\\psi$ gives a divergence form, because $\\psi$ does not depend on time. This supports criterion 2 for B.",
+      "from": [
+        "given",
+        "A2"
+      ],
+      "operation": "multiply the SBM equation by $\\psi$ and use $\\partial_t\\psi=0$",
+      "latex": "\\psi\\left[\\partial_t c-\\frac{1}{\\psi}\\nabla\\cdot(\\psi D\\nabla c)\\right]=\\partial_t(\\psi c)-\\nabla\\cdot(\\psi D\\nabla c)",
+      "check": {
+        "function": "check_s2",
+        "printed": "psi*(SBM eq) - conservative form = 0"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Heat-capacity difference (criterion 5)",
+      "why": "The brief asks for the difference between the volume-fraction sum of $\\rho c$ and the current blended product. Expanding the product gives a term that vanishes in the bulk phases and peaks inside the interface. With the parameters.json values at $\\phi=1/2$, the blended value is 23 % lower ($6.91\\times10^5$ vs $9.01\\times10^5$ J m$^{-3}$ K$^{-1}$).",
+      "from": [
+        "given",
+        "A3",
+        "A4"
+      ],
+      "operation": "expand the blended product and subtract the volume-fraction sum (at $\\psi=1$)",
+      "latex": "C_b(\\phi)-\\left[\\phi\\rho_i c_i+(1-\\phi)\\rho_a c_a\\right]=-\\phi(1-\\phi)(\\rho_i-\\rho_a)(c_i-c_a)",
+      "check": {
+        "function": "check_s3",
+        "printed": "blended - vfsum = phi*(c_a - c_i)*(phi - 1)*(rho_a - rho_i) ; equals target: True; phi=1/2: blended=6.912e+05, vfsum=9.013e+05, rel diff=-0.233; units J/K/m^3 for both"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Reduction of B at psi = 1",
+      "why": "For B, I write the $\\psi$-weighted phase-field residual, which includes the $|\\nabla\\psi|$ wetting term of Yang et al. Setting $\\psi\\equiv1$ returns the Kaempfer-Plapp residual exactly. This supports criterion 5 (only the heat capacity of S3 differs).",
+      "from": [
+        "given",
+        "S2"
+      ],
+      "operation": "substitute $\\psi=1$, $\\nabla\\psi=0$",
+      "latex": "R=\\psi\\left[\\tau\\partial_t\\phi-(\\phi-\\phi^3)-\\lambda\\Delta u(1-\\phi^2)^2\\right]+\\epsilon\\phi(\\phi-1)|\\nabla\\psi|\\cos\\theta-\\nabla\\cdot(\\psi W^2\\nabla\\phi)\\;\\xrightarrow{\\psi=1}\\;\\tau\\partial_t\\phi-(\\phi-\\phi^3)-\\lambda\\Delta u(1-\\phi^2)^2-W^2\\nabla^2\\phi",
+      "check": {
+        "function": "check_s4",
+        "printed": "residual(psi=1) - KP residual = 0"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Scores on the seven criteria",
+      "why": "Each candidate gets a 0-3 score on every criterion, with the verbatim quotes in the reasons. Criterion 6 is scored strictly: E needs a ratio of domain integrals as its Lagrange multiplier, so it cannot be written as $F_0-\\nabla\\cdot F_1=0$ and scores 0.",
+      "from": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "operation": "score each type against brief section 5 and sum the scores",
+      "latex": "\\Sigma_A=16,\\ \\Sigma_B=20,\\ \\Sigma_C=14,\\ \\Sigma_D=10,\\ \\Sigma_E=3\\ (\\text{E: criterion }6=0)",
+      "check": {
+        "function": "check_choice",
+        "printed": "totals: A 16, B 20, C 14, D 10, E 3; chosen: B_smoothed_boundary_two_phase_in_pore criterion 6: 3"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Choice and fields",
+      "why": "B is the only type with at least 2 on every criterion, and it passes criterion 6. It keeps the calibrated two-phase physics and adds grains through the fixed $\\psi$ without a third phase. The contract maps ice to $\\psi\\phi$, gas to $\\psi(1-\\phi)$ and grain to $1-\\psi$.",
+      "from": [
+        "S5"
+      ],
+      "operation": "choose the highest-scoring admissible type",
+      "latex": "\\text{chosen}=B:\\ (\\phi,T,\\rho_v;\\psi),\\quad C(\\phi,\\psi)=\\psi\\phi C_i+\\psi(1-\\phi)C_a+(1-\\psi)C_g",
+      "check": {
+        "function": "check_choice",
+        "printed": "chosen in candidates, criterion 6 > 0, fields include T and rho_v; choice.json written"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions, air at 1 atm near $-20\\,^\\circ$C, as in the brief.",
+    "A2: The grain field $\\psi$ is fixed in time ($\\partial_t\\psi=0$), as in brief section 4.",
+    "A3: The heat capacity per unit volume is the volume-fraction sum of the phases' $\\rho c$ (brief section 4).",
+    "A4: The specific heats are $c_i=C_i/\\rho_i$ and $c_a=C_a/\\rho_a$, computed from parameters.json."
+  ],
+  "neglected": [
+    {
+      "effect": "Inside the grain ($\\psi=0$), the $\\psi$-weighted $\\phi$ and water equations degenerate",
+      "why": "This is not neglected but deferred to the derivation. A non-degenerate time term there (for example $\\tau\\partial_t\\phi$ without the $\\psi$ factor) keeps the equations solvable and does not change the physics in the pore. It is listed in choice.json."
+    },
+    {
+      "effect": "Moving the Yang et al. wetting term from Cahn-Hilliard to our Allen-Cahn $\\phi$ equation",
+      "why": "The term is local and of the same form, but its derivation for Allen-Cahn is a derivation step and not taken from a paper. For $\\theta=90^\\circ$ (parameters.json), $\\cos\\theta=0$ and the term vanishes."
+    },
+    {
+      "effect": "Moure & Fu time-scaling factors $\\xi_T$ and $\\xi_v$",
+      "why": "They change transients, not the equilibrium or the conservation form. Keeping them or not is a stated choice for the derivation."
+    }
+  ],
+  "questions": [
+    "Not blocking: inside the grain, should $\\phi$ and $\\rho_v$ be frozen by a non-degenerate time term (my plan), or should the derivation use another regularization? The brief does not fix this."
+  ]
+}

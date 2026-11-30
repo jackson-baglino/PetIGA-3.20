@@ -1,0 +1,56 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_fetch.py --candidates runs/model-development/full-run/20261125-145343/steps/S001_search/candidates.json --pick c22,c16,c12,c05 --zotero-only --out runs/model-development/full-run/20261125-145343/steps/S007_fetch
+--- stdout
+c22: adding from zotero (MinerU extraction; this takes minutes)
+c22: added strachota_2025_9226 pages=16 equations=37
+c16: already in library as yang_2023_0890
+c12: adding from zotero (MinerU extraction; this takes minutes)
+c12: added fourteau_2021_fe26 pages=17 equations=19
+c05: adding from zotero (MinerU extraction; this takes minutes)
+c05: added fourteau_2021_70f7 pages=18 equations=32
+{
+ "fetch": "runs/model-development/full-run/20261125-145343/steps/S007_fetch/fetch.json",
+ "statuses": {
+  "added": 3,
+  "already_in_library": 1
+ },
+ "papers": [
+  {
+   "pick": "c22",
+   "paper_id": "strachota_2025_9226",
+   "source": "zotero",
+   "status": "added",
+   "pages": 16,
+   "equations": 37
+  },
+  {
+   "pick": "c16",
+   "paper_id": "yang_2023_0890",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c12",
+   "paper_id": "fourteau_2021_fe26",
+   "source": "zotero",
+   "status": "added",
+   "pages": 17,
+   "equations": 19
+  },
+  {
+   "pick": "c05",
+   "paper_id": "fourteau_2021_70f7",
+   "source": "zotero",
+   "status": "added",
+   "pages": 18,
+   "equations": 32
+  }
+ ],
+ "index_papers": 21
+}
+
+--- stderr
+warning: invalid marked content and clip nesting
+warning: invalid marked content and clip nesting
+

@@ -1,0 +1,18 @@
+{
+ "id": "RP_CA_90",
+ "pass": false,
+ "passed_run_test": false,
+ "check": {
+  "pass": false,
+  "error": "run stopped at t = 6.3318 s before t_final = 200 s",
+  "exit": 1
+ },
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S116_test/RP_CA_90/runs/r3_CA_box24x14um_N240x140/2026-11-29__22.10.35_r3_CA_isothermal_200s_md_RP_CA_90",
+ "wall_seconds": 278.0,
+ "error": null,
+ "details": {
+  "pass": false,
+  "error": "run stopped at t = 6.3318 s before t_final = 200 s",
+  "exit": 1
+ }
+}

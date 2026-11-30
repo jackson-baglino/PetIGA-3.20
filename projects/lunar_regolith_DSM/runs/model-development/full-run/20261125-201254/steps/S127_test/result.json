@@ -1,0 +1,18 @@
+{
+ "id": "RP_GT_R5",
+ "pass": false,
+ "passed_run_test": false,
+ "check": {
+  "pass": false,
+  "error": "run stopped at t = 0 s before t_final = 20000 s",
+  "exit": 1
+ },
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S127_test/RP_GT_R5/runs/r3_GT_box22um_N147/2026-11-29__23.40.58_r3_GT_isothermal_2e4s_md_RP_GT_R5",
+ "wall_seconds": 70.5,
+ "error": null,
+ "details": {
+  "pass": false,
+  "error": "run stopped at t = 0 s before t_final = 20000 s",
+  "exit": 1
+ }
+}

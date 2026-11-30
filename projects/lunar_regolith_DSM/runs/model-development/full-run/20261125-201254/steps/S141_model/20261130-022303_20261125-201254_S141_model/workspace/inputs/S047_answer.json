@@ -1,0 +1,665 @@
+{
+  "status": "done",
+  "result_expr": "(rho_i*beta_sub(T(x, y, z, t))*(delta_w + (1 - delta_w)*psi_s)*v_gap/psi_s - rho_vs(T(x, y, z, t))*(U_s - d_0(T(x, y, z, t))*chi + d_0(T(x, y, z, t))*p_bar*(1 + cos_theta)), Derivative(psi(x, y, z, t)*(W**2*Derivative(phi(x, y, z, t), y)**2/2 - phi(x, y, z, t)**2*(1 - phi(x, y, z, t))**2), y) + Derivative(psi(x, y, z, t), y)*((W*Derivative(phi(x, y, z, t), y) + 2**(1/2)*cos_theta*phi(x, y, z, t)*(1 - phi(x, y, z, t)))**2/2 + sin_theta**2*phi(x, y, z, t)**2*(1 - phi(x, y, z, t))**2), E_gap - gamma_iv*(psi_h*(1 + cos_theta) - cos_theta), ell_foot - (xi_g*(cos_theta**2)**(1/2) + 0.4901291*W)/sin_theta, m_ig - xi_g/2 - delta_w*b_g)",
+  "result_latex": "\\Big(\\ \\rho_i\\beta_{sub}\\tfrac{w_s}{\\psi_s}v_{gap}-\\rho_{vs}\\big[U_s-d_0\\chi+d_0\\bar p(1+\\cos\\theta)\\big],\\ \\ \\partial_y\\big[\\psi(\\tfrac{W^2}{2}\\phi_y^2-f)\\big]+\\psi_y\\big[\\tfrac12(W\\phi_y+\\sqrt2\\cos\\theta\\,\\phi(1-\\phi))^2+\\sin^2\\theta\\,f\\big],\\ \\ E_{gap}-\\gamma_{iv}\\big[\\psi_h(1+\\cos\\theta)-\\cos\\theta\\big],\\ \\ \\ell_{foot}-\\frac{\\xi_g|\\cos\\theta|+\\frac{\\ln2}{\\sqrt2}W}{\\sin\\theta},\\ \\ m_{ig}-\\frac{\\xi_g}{2}-\\delta_wb_g\\ \\Big)=(0,\\,0,\\,0,\\,\\le0,\\,\\le0)",
+  "symbols": [
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "ice phase field phi(x,y,z,t), 1 in ice, 0 in gas (S039, S043, S046)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "psi",
+      "latex": "\\psi",
+      "meaning": "smoothed pore indicator psi(x,y,z,t) of S043 R_psi; flat wall: 1/2 e^{y/xi_g} in the grain (y<0), 1 - 1/2 e^{-y/xi_g} in the pore",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "T",
+      "latex": "T",
+      "meaning": "temperature field (S043)",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "W",
+      "latex": "W",
+      "meaning": "ice-gas interface width (numerical length, S031/S039)",
+      "units": "m",
+      "typical": 7e-07
+    },
+    {
+      "name": "xi_g",
+      "latex": "\\xi_g",
+      "meaning": "smoothing length of the grain surface in psi (numerical length, S043)",
+      "units": "m",
+      "typical": 5e-07
+    },
+    {
+      "name": "delta_w",
+      "latex": "\\delta_w",
+      "meaning": "storage-weight regularization of S043, w = delta_w + (1 - delta_w) psi",
+      "units": "1",
+      "typical": 1e-06
+    },
+    {
+      "name": "w_wt",
+      "latex": "w",
+      "meaning": "storage weight delta_w + (1 - delta_w) psi (S043)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "theta",
+      "latex": "\\theta",
+      "meaning": "prescribed Young contact angle through the ice, run condition 20 to 160 degrees (parameters.json)",
+      "units": "1",
+      "typical": 1.571
+    },
+    {
+      "name": "cos_theta",
+      "latex": "\\cos\\theta",
+      "meaning": "cosine of the prescribed contact angle (run condition, one symbol)",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "sin_theta",
+      "latex": "\\sin\\theta",
+      "meaning": "sine of the prescribed contact angle (run condition, one symbol; positive for 20 to 160 degrees)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "ice density (parameters.json)",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "gamma_iv",
+      "latex": "\\gamma_{iv}",
+      "meaning": "ice-vapor surface energy (parameters.json)",
+      "units": "J m^-2",
+      "typical": 0.109
+    },
+    {
+      "name": "beta_sub",
+      "latex": "\\beta_{sub}(T)",
+      "meaning": "Hertz-Knudsen coefficient sqrt(2 pi m_w/(k_B T))/alpha_c (parameters.json interface_relations)",
+      "units": "s m^-1",
+      "typical": 0.84
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}(T)",
+      "meaning": "saturation vapor density over flat ice, S038 (claim murphy_2005_322a-c001)",
+      "units": "kg m^-3",
+      "typical": 6e-07
+    },
+    {
+      "name": "d_0",
+      "latex": "d_0(T)",
+      "meaning": "capillary length gamma_iv m_w/(rho_i k_B T) (parameters.json)",
+      "units": "m",
+      "typical": 1.3e-09
+    },
+    {
+      "name": "tau_phi",
+      "latex": "\\tau_\\phi(T)",
+      "meaning": "phase-field relaxation time, S041 R2 / S043 R_6",
+      "units": "s",
+      "typical": 20000
+    },
+    {
+      "name": "a_k",
+      "latex": "a_k",
+      "meaning": "thin-interface kinetic constant 0.5539003 (S041 R4)",
+      "units": "1",
+      "typical": 0.5539
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v(T)",
+      "meaning": "diffusivity of water vapor in air, S038 (Massman 1998 claims)",
+      "units": "m^2 s^-1",
+      "typical": 1.2e-05
+    },
+    {
+      "name": "beta_eff",
+      "latex": "\\beta_{eff}",
+      "meaning": "effective phase-field kinetic coefficient beta_sub + a_k (1 - rho_vs/rho_i) W/D_v implied by tau_phi of S041",
+      "units": "s m^-1",
+      "typical": 0.87
+    },
+    {
+      "name": "U_s",
+      "latex": "U_s",
+      "meaning": "gas-side supersaturation rho_v/rho_vs - 1 next to the ice surface that faces the grain",
+      "units": "1",
+      "typical": 0.001
+    },
+    {
+      "name": "chi",
+      "latex": "\\chi",
+      "meaning": "curvature of the ice surface, positive where the ice is convex",
+      "units": "m^-1",
+      "typical": 100000
+    },
+    {
+      "name": "p_bar",
+      "latex": "\\bar p",
+      "meaning": "kernel-averaged wall gradient of ln psi across the ice interface (S046 S6); about 1/(xi_g(2e^{d/xi_g}-1)) at distance d from the wall for W << xi_g, 1/xi_g inside the grain tail",
+      "units": "m^-1",
+      "typical": 2000000
+    },
+    {
+      "name": "c_n",
+      "latex": "c",
+      "meaning": "wall-normal component n . n_w of the ice-surface normal (S046); c = -1 on a surface that faces the grain across a gap",
+      "units": "1",
+      "typical": -1
+    },
+    {
+      "name": "v_gap",
+      "latex": "v_{gap}",
+      "meaning": "normal velocity of the ice surface that faces the grain across a gas gap, positive for growth (toward the grain)",
+      "units": "m s^-1",
+      "typical": 1e-12
+    },
+    {
+      "name": "psi_s",
+      "latex": "\\psi_s",
+      "meaning": "value of psi at the ice surface that faces the grain",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "w_s",
+      "latex": "w_s",
+      "meaning": "value of w at that surface, delta_w + (1 - delta_w) psi_s",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "chi_ph_w",
+      "latex": "\\chi_{ph}^{w}",
+      "meaning": "phantom curvature left after the wetting term, p_bar (c - cos theta) (S046)",
+      "units": "m^-1",
+      "typical": -100000
+    },
+    {
+      "name": "f_dw",
+      "latex": "f",
+      "meaning": "double-well potential phi^2 (1 - phi)^2 of S039",
+      "units": "1",
+      "typical": 0.06
+    },
+    {
+      "name": "f_w",
+      "latex": "f_w(\\phi)",
+      "meaning": "dimensionless wall energy -sqrt(2) W cos(theta)(phi^2/2 - phi^3/3) of S046",
+      "units": "m",
+      "typical": 5e-08
+    },
+    {
+      "name": "F_tot",
+      "latex": "\\mathcal{F}",
+      "meaning": "total interfacial free energy of S046 S2 (functional of phi)",
+      "units": "J",
+      "typical": 1e-12
+    },
+    {
+      "name": "H_e",
+      "latex": "H",
+      "meaning": "energy density scale 3 sqrt(2) gamma_iv/W of S046 S1",
+      "units": "J m^-3",
+      "typical": 660000
+    },
+    {
+      "name": "sigma_d",
+      "latex": "\\sigma",
+      "meaning": "surface energy of the dimensionless functional, sqrt(2) W/6",
+      "units": "m",
+      "typical": 1.65e-07
+    },
+    {
+      "name": "Phi",
+      "latex": "\\Phi(s)",
+      "meaning": "1D equilibrium profile 1/(1+exp(sqrt(2) s)) of S039/S046, 1 in ice",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "E_1",
+      "latex": "E_1(y)",
+      "meaning": "first-integral quantity psi (W^2 phi_y^2/2 - f) of a stationary 1D state",
+      "units": "1",
+      "typical": 0.01
+    },
+    {
+      "name": "B_br",
+      "latex": "B",
+      "meaning": "dissipation bracket (W phi_y + sqrt(2) cos(theta) phi(1-phi))^2/2 + sin^2(theta) f, >= 0",
+      "units": "1",
+      "typical": 0.01
+    },
+    {
+      "name": "h_gap",
+      "latex": "h",
+      "meaning": "position of the ice surface above the nominal wall psi = 1/2 (gap thickness when h > 0)",
+      "units": "m",
+      "typical": 1e-06
+    },
+    {
+      "name": "psi_h",
+      "latex": "\\psi_h",
+      "meaning": "psi at the ice-surface position h, psi(h)",
+      "units": "1",
+      "typical": 0.9
+    },
+    {
+      "name": "E_gap",
+      "latex": "E_{gap}",
+      "meaning": "interfacial energy per unit wall area of a flat ice slab whose surface faces the grain at height h (sharp-ice limit), relative to bare gas on the wall",
+      "units": "J m^-2",
+      "typical": 0.1
+    },
+    {
+      "name": "ell_foot",
+      "latex": "\\ell_{foot}",
+      "meaning": "foot length: 2/xi_g times the gas volume per unit contact-line length that lies in the grain tail (y<0) under the ice-covered wall, i.e. the wall length of a fully gas-filled tail with the same gas",
+      "units": "m",
+      "typical": 1.4e-06
+    },
+    {
+      "name": "V_foot",
+      "latex": "V_{foot}",
+      "meaning": "gas volume per unit contact-line length in the grain tail under the ice-covered wall, xi_g ell_foot/2",
+      "units": "m^2",
+      "typical": 3.5e-13
+    },
+    {
+      "name": "g_X",
+      "latex": "g(X)",
+      "meaning": "gas volume per unit wall area in the grain tail at distance X from the contact line, under the ice",
+      "units": "m",
+      "typical": 1e-07
+    },
+    {
+      "name": "X_c",
+      "latex": "X",
+      "meaning": "distance along the wall from the contact line into the ice-covered side",
+      "units": "m",
+      "typical": 1e-06
+    },
+    {
+      "name": "k_b",
+      "latex": "k_b",
+      "meaning": "inverse decay length sqrt(2)|cos(theta)|/W of the ice profile along the wall normal",
+      "units": "m^-1",
+      "typical": 2700000
+    },
+    {
+      "name": "I_k",
+      "latex": "I(k_b)",
+      "meaning": "integral int_0^inf e^{-Y/xi_g} ln(1+e^{-k_b Y}) dY, between 0 and min(xi_g ln2, pi^2/(12 k_b))",
+      "units": "m",
+      "typical": 3e-07
+    },
+    {
+      "name": "Y_d",
+      "latex": "Y",
+      "meaning": "depth below the nominal wall, -y",
+      "units": "m",
+      "typical": 1e-07
+    },
+    {
+      "name": "m_ig",
+      "latex": "m_{ig}",
+      "meaning": "ice volume per unit wall area inside a grain region of thickness b_g, int w phi dy over the grain",
+      "units": "m",
+      "typical": 2.5e-07
+    },
+    {
+      "name": "b_g",
+      "latex": "b_g",
+      "meaning": "thickness of the grain (or of the grain side considered) along the wall normal",
+      "units": "m",
+      "typical": 5e-06
+    },
+    {
+      "name": "y_f",
+      "latex": "y_f",
+      "meaning": "freezing depth xi_g ln(2 delta_w) below which psi < delta_w and phi no longer changes (S043 S12)",
+      "units": "m",
+      "typical": -6.6e-06
+    },
+    {
+      "name": "t_c",
+      "latex": "t_c",
+      "meaning": "time for the wall drive alone (U = 0) to move a surface at the wall by one xi_g",
+      "units": "s",
+      "typical": 200000
+    },
+    {
+      "name": "ell_c",
+      "latex": "\\ell_c",
+      "meaning": "smallest ice-grain contact length the simulation must represent (contact patch, bridge foot)",
+      "units": "m",
+      "typical": 5e-06
+    },
+    {
+      "name": "eps_c",
+      "latex": "\\epsilon_c",
+      "meaning": "allowed relative error of an ice-grain contact length",
+      "units": "1",
+      "typical": 0.1
+    },
+    {
+      "name": "M_tot",
+      "latex": "\\mathcal{M}",
+      "meaning": "total water mass in the domain (S043 S8)",
+      "units": "kg",
+      "typical": 1e-10
+    },
+    {
+      "name": "E_tot",
+      "latex": "\\mathcal{E}",
+      "meaning": "total energy in the domain relative to ice at T_0 (S043 S8)",
+      "units": "J",
+      "typical": 1e-07
+    },
+    {
+      "name": "J",
+      "latex": "\\mathbf{J}",
+      "meaning": "water flux of S043 (physical flux psi J)",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-07
+    },
+    {
+      "name": "F_E",
+      "latex": "\\mathbf{F}_E",
+      "meaning": "energy flux of S043, -k grad T + L_sub psi J",
+      "units": "W m^-2",
+      "typical": 1
+    },
+    {
+      "name": "nu",
+      "latex": "\\boldsymbol{\\nu}",
+      "meaning": "outward unit normal of the domain boundary",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "m_wat",
+      "latex": "m",
+      "meaning": "water mass per unit pore volume rho_i phi + (1-phi) rho_v (S043)",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "e_en",
+      "latex": "e",
+      "meaning": "energy per unit volume of S043",
+      "units": "J m^-3",
+      "typical": 1000
+    },
+    {
+      "name": "f_i",
+      "latex": "f_i",
+      "meaning": "ice volume fraction w phi (S043 output contract)",
+      "units": "1",
+      "typical": 0.4
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Gradient-flow form of the wetted equation",
+      "why": "With $U=0$ and $G_{lim}=0$, the wetted residual $R_2^w$ of S046 is the variational derivative of the S046 functional $\\mathcal F$, relaxed with the weight $w\\tau_\\phi$. So $\\mathcal F$ never increases. Every later energy argument rests on this. The wetting term $\\propto\\phi(1-\\phi)$ vanishes at $\\phi=0$ and $\\phi=1$.",
+      "from": [
+        "given",
+        "A2"
+      ],
+      "operation": "Euler-Lagrange derivative of the 1D integrand $\\psi(\\tfrac{W^2}{2}\\phi_y^2+f)+\\psi_yf_w(\\phi)$, compared with $R_2^w-w\\tau_\\phi\\phi_t$",
+      "latex": "w\\tau_\\phi\\,\\partial_t\\phi=-\\frac{1}{H}\\frac{\\delta\\mathcal F}{\\delta\\phi}\\ \\Rightarrow\\ \\frac{d\\mathcal F}{dt}=-H\\int_\\Omega w\\tau_\\phi(\\partial_t\\phi)^2\\,dV\\le0",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1: dF/dphi - (R_2^w - w tau phi_t) at U=0 = 0 ; wetting term at phi=0, phi=1: [0, 0]"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "First integral of a stationary flat state",
+      "why": "Take a flat wall ($\\psi=\\psi(y)$, $\\psi_y>0$) and a flat ice surface parallel to it, so $\\phi=\\phi(y)$. Multiply the stationary 1D equation by $\\phi_y$ and complete the square. Because $\\cos^2\\theta+\\sin^2\\theta=1$, the source of $E_1=\\psi(\\tfrac{W^2}{2}\\phi_y^2-f)$ is a negative-definite form times $\\psi_y$. This identity and the proof built on it (S3) are my own.",
+      "from": [
+        "S1",
+        "A3"
+      ],
+      "operation": "multiply $R_2^w=0$ (1D, $U=0$) by $\\phi_y$, use the chain rule, complete the square",
+      "latex": "\\frac{d}{dy}\\Big[\\psi\\Big(\\frac{W^2}{2}\\phi_y^2-f\\Big)\\Big]=-\\psi_y\\Big[\\tfrac12\\big(W\\phi_y+\\sqrt2\\cos\\theta\\,\\phi(1-\\phi)\\big)^2+\\sin^2\\theta\\,f\\Big]",
+      "check": {
+        "function": "check_s2",
+        "printed": "S2: dE1/dy - (-psi'[(Wq + c sqrt(2f))^2/2 + sin^2 f]) = 0"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "No stationary gas gap at any angle",
+      "why": "Integrate S2 over the line. $E_1\\to0$ deep in the grain ($\\psi\\to0$) and in bulk ice ($\\phi\\to1$, $\\phi_y\\to0$), so $\\int\\psi_yB\\,dy=0$ with $B\\ge0$ and $\\psi_y>0$ everywhere. Then $\\sin^2\\theta f\\equiv0$, so $\\phi\\equiv1$. No flat gas film of any thickness, and no partial contact, is stationary for any $\\theta\\in(0^\\circ,180^\\circ)$, including $160^\\circ$, and for any $W$ and $\\xi_g$. Gap profiles at $20^\\circ$, $90^\\circ$ and $160^\\circ$ give $\\int\\psi_yB>0$; $160^\\circ$ gives the smallest value.",
+      "from": [
+        "S2",
+        "A3"
+      ],
+      "operation": "integrate S2 over $(-\\infty,\\infty)$ and use the end values of $E_1$",
+      "latex": "0=E_1(\\infty)-E_1(-\\infty)=-\\int_{-\\infty}^{\\infty}\\psi_y\\,B\\,dy,\\quad B\\ge0,\\ \\psi_y>0\\ \\Rightarrow\\ \\sin^2\\theta\\,f(\\phi)\\equiv0\\ \\Rightarrow\\ \\phi\\equiv1",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: min int psi' B dy over W/xi in (0.2,1.4), h/xi in (-2,0,2): theta=20: 6.268e-03 ; theta=90: 3.231e-03 ; theta=160: 1.949e-04 ; E1 at the ends ~ 0.0e+00"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Gap energy decreases as the gap closes",
+      "why": "S3 says a gap cannot stay; this step gives the direction. In the sharp-ice limit, the S046 functional of a slab whose surface sits at height $h$ is $\\sigma\\psi(h)$ for the ice surface plus $f_w(1)(1-\\psi(h))$ for the wetted wall. Its slope $\\gamma_{iv}(1+\\cos\\theta)\\psi'(h)$ is positive for every $\\theta<180^\\circ$, and the total drop is the Young spreading coefficient $\\gamma_{rv}+\\gamma_{iv}-\\gamma_{ri}=\\gamma_{iv}(1+\\cos\\theta)$ (claims zhang_2016_4685-c004, junseokkim_2012_2527-c001). At $160^\\circ$ this is $0.0603\\gamma_{iv}$: the weakest drive, but still positive. Quadrature with the diffuse profile at $W/\\xi_g=0.2$ and $1.4$ gives $dE/dh>0$ at every sampled $h$.",
+      "from": [
+        "S1",
+        "given",
+        "A3"
+      ],
+      "operation": "evaluate $\\mathcal F$ per unit area on $\\phi=\\Phi((h-y)/W)$ and take $W/\\xi_g\\to0$",
+      "latex": "E_{gap}(h)=\\gamma_{iv}\\big[\\psi_h(1+\\cos\\theta)-\\cos\\theta\\big],\\qquad\\frac{dE_{gap}}{dh}=\\gamma_{iv}(1+\\cos\\theta)\\,\\psi'(h)>0",
+      "check": {
+        "function": "check_s4",
+        "printed": "S4: E/sigma - [psi(h)(1+cos)-cos] at W/xi=0.05: max 8.3e-04 (20), 6.9e-04 (90), 6.5e-04 (160) ; min dE/dh/(sigma(1+cos)) > 0: 1.43e-03 (W/xi=0.2), 2.76e-03 (W/xi=1.4) at all three angles ; E(+inf)-E(-inf) per sigma = 1.9397, 1.0, 0.0603"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Speed of the surface that faces the grain",
+      "why": "Combine the S046 interface balance (curvature $\\chi+\\bar p(c-\\cos\\theta)$) with the S043 S10 kinetics (factor $w/\\psi$). Across a gap, $\\mathbf n$ points toward the grain, so $c=-1$ and $\\chi_{ph}^w=-\\bar p(1+\\cos\\theta)\\le0$. The wall term therefore adds a growth drive $d_0\\bar p(1+\\cos\\theta)\\ge0$ and never opposes closing. Growing ice ($U_s>d_0\\chi$) closes the gap at its growth speed, helped by this term. At $U_s=0$ the wall term alone moves the surface: at $193$ K, $\\xi_g=0.5\\,\\mu$m and $160^\\circ$ it is slow, $\\xi_g/v$ from $1.9\\times10^5$ s ($\\alpha_c=1$) to $4\\times10^7$ s ($\\alpha_c=10^{-3}$).",
+      "from": [
+        "given",
+        "S4",
+        "A5"
+      ],
+      "operation": "substitute $c=-1$ into S046 S6 and add the S043 S10 kinetic term",
+      "latex": "\\rho_i\\beta_{sub}\\frac{w_s}{\\psi_s}v_{gap}=\\rho_{vs}\\big[U_s-d_0\\chi+d_0\\bar p\\,(1+\\cos\\theta)\\big]",
+      "check": {
+        "function": "check_s5",
+        "printed": "S5: chi_ph^w = -3.88e6, -2.00e6, -1.21e5 1/m at 20, 90, 160 (all <0); d0 p(1+cos) = 5.16e-3, 2.66e-3, 1.61e-4; at 160: alpha_c=1e-3 v_wall=1.24e-14 m/s, xi/v=4.02e7 s; alpha_c=1 v_wall=2.57e-12 m/s, xi/v=1.94e5 s"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Dynamic check: a 2 xi_g gap closes at 20, 90 and 160 degrees",
+      "why": "S3 to S5 are static or asymptotic, so I relax the full 1D wetted equation with $U=0$ (vapor held at saturation, as in S043 S11). The setup is grain, a gas gap of $2\\xi_g$, then ice. The gas in the pore side ($\\psi\\ge1/2$) drops to rounding level at all three angles and both widths. The ice front then moves on into the grain tail, as S9 allows.",
+      "from": [
+        "S1",
+        "S3",
+        "S5",
+        "A4"
+      ],
+      "operation": "implicit (BDF) time integration of $w\\phi_t=\\partial_y(\\psi W^2\\phi_y)-\\psi f'+\\sqrt2W\\cos\\theta\\,\\phi(1-\\phi)\\psi_y$ on $y/\\xi_g\\in[-8,10]$",
+      "latex": "\\int_{y>0}w(1-\\phi)\\,dy:\\ 1.6\\text{--}1.8\\,\\xi_g\\ \\longrightarrow\\ <3\\times10^{-16}\\,\\xi_g\\quad(\\theta=20^\\circ,90^\\circ,160^\\circ;\\ W/\\xi_g=0.5,1.4)",
+      "check": {
+        "function": "check_s6",
+        "printed": "S6: W/xi=0.5: pore gas 1.584 -> 1.46e-16 (20), 1.32e-16 (90), 2.00e-16 (160) xi; front y/xi 2.0 -> -7.60, -3.80, -7.85 ; W/xi=1.4: pore gas 1.766 -> 2.1e-17, 2.1e-16, 1.6e-17 xi; front -> -8.00, -7.95, -7.60"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Gas foot under the ice at a contact line",
+      "why": "Near a contact line on a flat wall, the equilibrium is the tilted profile $\\phi=\\Phi((x\\sin\\theta+y\\cos\\theta)/W)$, exact for any $\\psi(y)$ (S046 S5). The ice covers the wall at $x<0$. For $\\theta>90^\\circ$ its surface continues into the grain tail at depth $X|\\tan\\theta|$, leaving gas below it. I integrate the gas $w(1-\\phi)$ over the grain tail under the ice. Integrating in closed form over $x$ leaves a single integral; the formula is mine.",
+      "from": [
+        "given",
+        "A3",
+        "A5"
+      ],
+      "operation": "integrate $\\tfrac12e^{y/\\xi_g}(1-\\Phi)$ over $x<0$, $y<0$, with $\\int_{-\\infty}^{a}(1-\\Phi)=\\ln(1+e^{\\sqrt2a})/\\sqrt2$",
+      "latex": "\\ell_{foot}=\\frac{2V_{foot}}{\\xi_g}=\\xi_g\\max(0,-\\cot\\theta)+\\frac{W}{\\sqrt2\\,\\xi_g\\sin\\theta}I(k_b),\\quad I=\\int_0^\\infty e^{-Y/\\xi_g}\\ln(1+e^{-k_bY})dY,\\quad g(X)\\simeq\\frac{\\xi_g}{2}e^{-X|\\tan\\theta|/\\xi_g}",
+      "check": {
+        "function": "check_s7",
+        "printed": "S7: ell_foot/xi quad vs formula: 20 deg 0.04395/0.04389 (W/xi=0.2), 1.14490/1.14479 (1.4); 90 deg 0.09809/0.09803, 0.68621/0.68618; 160 deg 2.79134/2.79137, 3.89229/3.89227 ; theta=160 g(X)/(xi/2) at X/xi=1, 2.75, 5: 0.695, 0.368, 0.162"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Bound on the foot and the remaining error",
+      "why": "Since $\\ln(1+e^{-k_bY})\\le\\ln2$, $I\\le\\xi_g\\ln2$, which gives an upper bound valid for all $W$, $\\xi_g$ and $\\theta$. Equality holds at $90^\\circ$. At $160^\\circ$ the bound is $2.75\\xi_g+1.43W$ (2.38 $\\mu$m at $W=0.7$, $\\xi_g=0.5\\,\\mu$m; the actual value is 1.95 $\\mu$m). Remaining error: a gas volume $V_{foot}\\approx\\tfrac12\\xi_g^2|\\cot\\theta|$ per unit contact-line length, all below the nominal wall ($\\psi<1/2$). It is $O(\\xi_g^2)$ in volume and $O(\\xi_g)$ in contact length, plus a $W$ part that is $\\pi^2W^2/(24\\xi_g\\sin\\theta|\\cos\\theta|)$ for $W\\ll\\xi_g|\\cos\\theta|$ and at most $0.49W/\\sin\\theta$.",
+      "from": [
+        "S7"
+      ],
+      "operation": "bound $I\\le\\xi_g\\ln2$, and $I\\approx\\pi^2/(12k_b)$ for $k_b\\xi_g\\gg1$",
+      "latex": "\\ell_{foot}\\le\\frac{\\xi_g|\\cos\\theta|+\\frac{\\ln2}{\\sqrt2}W}{\\sin\\theta},\\qquad \\ell_{foot}=\\xi_g\\max(0,-\\cot\\theta)+\\frac{\\pi^2W^2}{24\\,\\xi_g\\sin\\theta|\\cos\\theta|}+O\\Big(\\frac{W^4}{\\xi_g^3}\\Big)",
+      "check": {
+        "function": "check_s8",
+        "printed": "S8: theta=160: bound 2.7475 xi + 1.4330 W; ell - bound = -6.9e-2, -2.4e-1, -8.6e-1, -1.1 at W/xi=0.05, 0.2, 1.4, 3.0; asym 2.7507 vs 2.7505 (0.05), 2.7987 vs 2.7914 (0.2), poor at 1.4 and 3.0 ; theta=20: ell - bound < -2.8 ; theta=90: ell - bound = +2e-9 to +1.2e-7 (equality; the excess is quadrature error)"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Ice stays out of grains",
+      "why": "$\\phi\\in[0,1]$ is kept with the wetting term (S10), so $f_i=w\\phi\\le w$. Ice per unit wall area inside a grain is then at most $\\int_{grain}w\\,dy\\le\\xi_g/2+\\delta_wb_g$. That is exactly the pore volume the smoothing moves into the grain, $\\int_{y<0}\\psi=\\int_{y>0}(1-\\psi)=\\xi_g/2$. So ice never takes up grain volume beyond the smeared pore volume, and that volume vanishes as $\\xi_g\\to0$. Below $y_f=\\xi_g\\ln(2\\delta_w)$, $\\phi$ is frozen (S043 S12). This holds for every $\\theta$, including the ice foot below gas at $\\theta<90^\\circ$ (volume $\\tfrac12\\xi_g^2\\cot\\theta$ per unit line, from S7 with ice and gas swapped).",
+      "from": [
+        "S10",
+        "given",
+        "A6"
+      ],
+      "operation": "bound $\\int w\\phi\\,dy$ by $\\int w\\,dy$ over the grain",
+      "latex": "m_{ig}=\\int_{-b_g}^{0}w\\phi\\,dy\\le\\int_{-b_g}^{0}w\\,dy\\le\\frac{\\xi_g}{2}+\\delta_wb_g,\\qquad y_f=\\xi_g\\ln(2\\delta_w)",
+      "check": {
+        "function": "check_s9",
+        "printed": "S9: int_grain w dy / xi = 0.4999868 <= 0.50001 (dw=1e-6, b=10 xi); 0.5000395 <= 0.50004 (1e-6, 40); 0.5000723 <= 0.5001 (1e-5, 10); 0.500395 <= 0.5004 (1e-5, 40) ; pore deficit 0.5 = grain-side 0.5 ; y_f/xi = -13.12, -10.82"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Conservation (4.3) and bounds (4.8) unchanged",
+      "why": "Light check. The wetting term appears only in $R_2$; the water and energy residuals of S043 contain no $\\cos\\theta$. They remain divergence laws for any evolution of $\\phi$, so S043 S8 still gives exact conservation. The new term is $\\propto\\phi(1-\\phi)$ and vanishes where $\\phi$ first touches 0 or 1, so the first-touch arguments of S043 S9 for $\\phi\\in[0,1]$ hold unchanged. $\\rho_v\\ge0$ is untouched because $R_3$ did not change. The fractions $f_i$, $f_g$, $f_r$ stay in $[0,1]$.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "compare the S046 and S043 residual strings; evaluate the difference at $\\phi\\in\\{0,1\\}$; divergence theorem",
+      "latex": "\\frac{d\\mathcal M}{dt}=-\\oint_{\\partial\\Omega}\\psi\\mathbf J\\cdot\\boldsymbol\\nu\\,dA=0,\\quad\\frac{d\\mathcal E}{dt}=-\\oint_{\\partial\\Omega}\\mathbf F_E\\cdot\\boldsymbol\\nu\\,dA=0,\\quad R_2^w-R_2=-\\sqrt2W\\cos\\theta\\,\\phi(1-\\phi)|\\nabla\\psi|\\overset{\\phi\\in\\{0,1\\}}{=}0",
+      "check": {
+        "function": "check_s10",
+        "printed": "S10: cos_theta appears in S043 residuals: all False ; S046 R_2^w - S043 R_2 = sqrt(2) W cos_theta |grad psi| (phi^2 - phi) ; at phi=0, 1: [0, 0] ; closed-box sum of d/dt(w m) dx = -1.3e-15"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "Units",
+      "why": "Every term of the speed relation is in kg m$^{-3}$. $E_{gap}$ is in J m$^{-2}$, and $\\ell_{foot}$ and $m_{ig}$ are lengths. $E_1$ and $B$ are dimensionless.",
+      "from": [
+        "S2",
+        "S4",
+        "S5",
+        "S8",
+        "S9"
+      ],
+      "operation": "pint unit evaluation of every term",
+      "latex": "[\\rho_i\\beta_{sub}v]=[\\rho_{vs}U]=[\\rho_{vs}d_0\\chi]=[\\rho_{vs}d_0\\bar p]=\\mathrm{kg\\,m^{-3}},\\ [E_{gap}]=\\mathrm{J\\,m^{-2}},\\ [\\ell_{foot}]=[m_{ig}]=\\mathrm m",
+      "check": {
+        "function": "check_s11",
+        "printed": "S11: velocity relation: all 'kilogram / meter ** 3' ; E_gap terms: joule / meter ** 2 ; ell_foot terms: meter meter ; ice in grain: meter meter ; E1 dimensionless"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "Collected result",
+      "why": "This collects the gap-surface speed (S5), the first integral behind the no-film proof (S2/S3), the gap energy (S4), the foot bound (S8) and the ice-in-grain bound (S9). The last two are upper bounds (residual $\\le0$). The check parses the tuple and confirms that it uses no reserved names.",
+      "from": [
+        "S2",
+        "S4",
+        "S5",
+        "S8",
+        "S9"
+      ],
+      "operation": "collect the equations",
+      "latex": "\\big(R_v,\\ R_{E_1},\\ R_E,\\ R_{foot},\\ R_{ig}\\big)=(0,0,0,\\le0,\\le0)",
+      "check": {
+        "function": "check_result",
+        "printed": "RESULT: len 5 ; functions [T, beta_sub, d_0, phi, psi, rho_vs] ; reserved used [] ; foot bound at 160 deg, W=0.7, xi=0.5 um: 2.3769 um"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; $T$ from $-80$ to $0\\,^\\circ$C with differences of order 1 K; $\\theta$ from $20^\\circ$ to $160^\\circ$, $\\alpha_c\\in[10^{-4},1]$ (task.json, parameters.json).",
+    "A2: The S043 equations with the S046 wetting term $-\\sqrt2W\\cos\\theta\\,\\phi(1-\\phi)|\\nabla\\psi|$ in $R_2$, the S041 coefficients $\\lambda_c$, $\\tau_\\phi$, $a_k$ and the S042 conductivity are given.",
+    "A3: Locally flat wall with the S043 Helmholtz profile $\\psi(y)$, $\\psi_y>0$; for S2 to S4 also a flat ice surface parallel to the wall, with bulk ice far into the pore ($\\phi\\to1$, $\\phi_y\\to0$).",
+    "A4: Vapor supply at the gap: the gap is open to the pore gas at its edges, so $U$ near the gap is set by the pore (held at $U=0$ in S6, as in S043 S11).",
+    "A5: Thin-interface regime of S041/S046 ($W\\chi\\ll1$) for S5; flat ice surface and flat wall near the contact line for S7 and S8 (the exact S046 S5 solution).",
+    "A6: $\\delta_w\\ll1$ ($10^{-6}$ to $10^{-5}$); $\\phi$ is frozen where $\\psi\\lesssim\\delta_w$ (S043 S12)."
+  ],
+  "neglected": [
+    {
+      "effect": "Sealed gaps (no lateral vapor supply)",
+      "why": "Not neglected in the model, only outside this derivation. A gas pocket fully enclosed by ice and grain cannot fill: the water balance $R_3$ allows only $\\Delta\\phi\\sim\\rho_v/\\rho_i\\approx10^{-9}$ from local vapor, and $\\sigma_v$ then stops growth. This is physical (trapped gas), but S6 does not cover it."
+    },
+    {
+      "effect": "Motion of the ice front inside the grain tail with limited vapor supply",
+      "why": "In S6 vapor is held at saturation, so the front moves down to the domain end at $-8\\xi_g$. In the full model, once ice covers the wall the front below it gets vapor only through the tail gas. Either way $m_{ig}\\le\\xi_g/2+\\delta_wb_g$ (S9), so the bound holds; only the depth depends on this."
+    },
+    {
+      "effect": "Grain-surface curvature $\\kappa_g$ in S3, S4 and S7",
+      "why": "All three use a flat wall. Corrections are of relative order $\\xi_g\\kappa_g$ (S043 S13: surface shift $\\xi_g^2\\kappa_g/2$), about 5% at $\\xi_g=0.5\\,\\mu$m and a $10\\,\\mu$m grain radius."
+    },
+    {
+      "effect": "Curvature of the ice surface in the foot (S7)",
+      "why": "The foot uses the flat tilted solution. A cap of curvature $\\chi$ bends over the foot length, giving a relative change $O(\\chi\\ell_{foot})$, about 0.3 for a $5\\,\\mu$m cap at $160^\\circ$. The bound is therefore an estimate for small caps."
+    },
+    {
+      "effect": "$\\delta_w$ part of the gas below the frozen depth",
+      "why": "Excluded from $V_{foot}$. Gas content there is at most $\\delta_w$ per unit volume, a storage regularization rather than a phase (S043 S12, S046 $K_{pin}$)."
+    },
+    {
+      "effect": "Higher orders in $W/\\xi_g$ of the asymptotic foot formula",
+      "why": "$O(W^4/\\xi_g^3)$. The asymptotic form is within 0.3% at $W/\\xi_g=0.2$, but it overestimates by 35% at $1.4$. There use the exact $I(k_b)$ or the bound, which holds for all $W$."
+    }
+  ],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "S045's answer, including S045.Q3, is not in my inputs. I used the work order's wording: a foot of order $\\xi_g|\\cot\\theta|$, with $160^\\circ$ as the weakest closing case. I defined the foot depth as $\\ell_{foot}=2V_{foot}/\\xi_g$, the wall length of a fully gas-filled grain tail holding the same gas, measured under the ice-covered wall. Please confirm that this matches S045.Q3."
+    },
+    {
+      "to": "foreman",
+      "text": "Conditions this step adds for the bounds step on W and xi_g: (K1, foot) $\\ell_{foot}\\le(\\xi_g|\\cos\\theta|+0.49W)/\\sin\\theta\\le\\epsilon_c\\ell_c$, which at $160^\\circ$ is $2.75\\xi_g+1.43W\\le\\epsilon_c\\ell_c$, with $\\ell_c$ the smallest ice-grain contact length to represent. (K2, closing time at $U\\approx0$) $t_c\\approx\\rho_i\\beta_{eff}\\xi_g^2/(\\rho_{vs}d_0(1+\\cos\\theta))$ must be short compared with the test time. It scales as $\\xi_g^2$, is 16.6 times longer at $160^\\circ$ than at $90^\\circ$, and at 193 K with $\\xi_g=0.5\\,\\mu$m it runs from $1.9\\times10^5$ s ($\\alpha_c=1$) to $4\\times10^7$ s ($\\alpha_c=10^{-3}$). Growing ice ($U>d_0\\chi$) does not depend on it. (K3, ice in grains) at most $\\xi_g/2+\\delta_wb_g$ per unit wall area, the S043 smear; there is no new condition beyond $\\xi_g/2\\ll$ pore size. (K4, mesh) no new rule: the ice surface crosses the wall layer over $\\xi_g|\\cot\\theta|\\ge\\xi_g$ along the wall, so resolving $\\xi_g$ (S043) and $W$ (S039) suffices. This is my argument, not checked numerically on a mesh. No condition on the sign of the closing drive is needed: it holds for every $W$, $\\xi_g$ and $\\theta<180^\\circ$ (S3, S5)."
+    },
+    {
+      "to": "foreman",
+      "text": "Which parts are mine and which are cited: The first integral and the proof that no flat gas film is stationary (S2, S3), the sharp-limit gap energy (S4), the combined gap speed (S5), the foot formula and its bounds (S7, S8), and the ice-in-grain bound (S9) are my own. From checked claims (all quote checks ok): the wall free energy as a surface integral (junseokkim_2012_2527-c003, -c004), the diffuse contact-angle term in the Allen-Cahn form (yu_chen_thornton_2012-c021, -c022, -c083), Young's law (zhang_2016_4685-c004, junseokkim_2012_2527-c001), and the no-flux smoothed-boundary form (yu_chen_thornton_2012-c013)."
+    },
+    {
+      "to": "foreman",
+      "text": "I do not have the derive_v3 schema file. The answer was returned through the structured-output tool, which validates it against its schema. If derive_v3 differs from that schema, please check it separately."
+    }
+  ]
+}

@@ -1,0 +1,403 @@
+{
+  "status": "done",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [
+    {
+      "name": "pore_mask",
+      "latex": "P_m",
+      "meaning": "aux field: gridded grain geometry, 1 in pore and 0 in grain at the mesh nodes",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "S_g",
+      "latex": "S_g",
+      "meaning": "local pore indicator, clamped pore_mask (S135 S1)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "w_wt",
+      "latex": "w",
+      "meaning": "pore (storage) weight, fixed in time",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "sig_g",
+      "latex": "\\sigma",
+      "meaning": "floored indicator max(S_g, delta_w) (S139 S3)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "a_r",
+      "latex": "a",
+      "meaning": "start of the ice-cap ramp, sigma - delta_w",
+      "units": "1",
+      "typical": 0.999999
+    },
+    {
+      "name": "lam_s",
+      "latex": "\\lambda",
+      "meaning": "scale of the stored-ice map (S139 S3)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "kap",
+      "latex": "\\kappa",
+      "meaning": "ramp strength in [0,1) (S139 S3)",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "R_d",
+      "latex": "R_\\delta",
+      "meaning": "C^1 ramp min(max(X,0),delta_w)^2/(2 delta_w) + max(X - delta_w, 0), written inline",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "r_d",
+      "latex": "r_\\delta",
+      "meaning": "ramp slope min(max(X,0),delta_w)/delta_w, written inline",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "phi_e",
+      "latex": "\\phi_e",
+      "meaning": "stored ice content (S139 S4)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "dphi_e",
+      "latex": "\\phi_e'",
+      "meaning": "d phi_e / d phi",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "a_s",
+      "latex": "a_s",
+      "meaning": "gas share of the pore weight with the delta_a floor",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "f_ice",
+      "latex": "f_{ice}",
+      "meaning": "contract ice fraction",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "f_gas",
+      "latex": "f_{gas}",
+      "meaning": "contract gas fraction",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "m_t",
+      "latex": "m_t",
+      "meaning": "stored water per unit volume",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "e_t",
+      "latex": "e_t",
+      "meaning": "stored energy per unit volume relative to T_0",
+      "units": "J m^-3",
+      "typical": 1000
+    },
+    {
+      "name": "C_v",
+      "latex": "C_v",
+      "meaning": "volumetric heat capacity",
+      "units": "J m^-3 K^-1",
+      "typical": 1000000
+    },
+    {
+      "name": "k_v",
+      "latex": "k_v",
+      "meaning": "thermal conductivity",
+      "units": "W m^-1 K^-1",
+      "typical": 1
+    },
+    {
+      "name": "J",
+      "latex": "\\mathbf J",
+      "meaning": "water flux per gas-weighted area (functions J_x, J_y, J_z); physical flux S_g J",
+      "units": "kg m^-2 s^-1",
+      "typical": 3e-09
+    },
+    {
+      "name": "G_n",
+      "latex": "G_n",
+      "meaning": "projected gradient (S107)",
+      "units": "K kg m^-3",
+      "typical": 0.0001
+    },
+    {
+      "name": "dm_dt",
+      "latex": "\\dot m",
+      "meaning": "F0 of the water equation, time derivative of m_t",
+      "units": "kg m^-3 s^-1",
+      "typical": 1e-06
+    },
+    {
+      "name": "de_dt",
+      "latex": "\\dot e",
+      "meaning": "F0 of the energy equation, time derivative of e_t",
+      "units": "W m^-3",
+      "typical": 1
+    },
+    {
+      "name": "F_wet",
+      "latex": "F_{wet}",
+      "meaning": "wetting term of the phi equation",
+      "units": "1",
+      "typical": 1e-05
+    },
+    {
+      "name": "R_phi",
+      "latex": "R_\\phi",
+      "meaning": "residual of the phi equation",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "g_b",
+      "latex": "g_b",
+      "meaning": "back-map intermediate min(max(I_c,0),w)/lambda, written inline",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "u_c",
+      "latex": "u_c",
+      "meaning": "back-map intermediate, part of g_b in the quadratic piece, written inline",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "phi_b",
+      "latex": "\\phi_b",
+      "meaning": "phi recovered by from_contract",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "I_c",
+      "latex": "I_c",
+      "meaning": "contract ice_fraction given to from_contract",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "T_c",
+      "latex": "T_c",
+      "meaning": "contract temperature in degrees C",
+      "units": "K",
+      "typical": -73
+    },
+    {
+      "name": "xi_eq",
+      "latex": "\\xi_{eq}",
+      "meaning": "equivalent width of the mesh-fixed wall band (S135 S15)",
+      "units": "m",
+      "typical": 4.3e-08
+    },
+    {
+      "name": "Delta_M",
+      "latex": "\\Delta M",
+      "meaning": "water per wall area stored by grain-side relaxation (S139 S12)",
+      "units": "kg m^-2",
+      "typical": 4.5e-10
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Base file and removals",
+      "why": "I start from S123_model.json and remove the field $\\psi_s$ with its equation (S135 S1). I also remove each name on the S135.Q5 and S139.Q2 lists, but only after a scan shows that nothing references it. $W$ is now the only resolution length; its bounds, value rule and mesh rule are kept unchanged.",
+      "from": [
+        "given"
+      ],
+      "operation": "transcription of S123; deletion of unreferenced listed names; token scan",
+      "latex": "\\text{model}=\\text{S123}-\\{\\psi_s,\\xi_g,\\ell_s,c_{ext},\\chi_c,m_{ra},b_{min},x_{leak},\\ell_{st},\\ell_{sl},R_{gmin},S_{sh},dS_{sh},w_{dt},\\mathbf F_{ex},D_e,C_{v,t},dC_{dt}\\}",
+      "check": {
+        "function": "check_diff_s123",
+        "printed": "DIFF vs S123: functions removed ['C_v_t','D_e','F_ex_x','F_ex_y','F_ex_z','G_e','N_psi','S_sh','a_g','chi_e','dC_dt','dS_sh','gpsi_n','m_sh','w_dt'] ; params removed ['R_gmin','b_min','c_ext','chi_c','ell_s','ell_sl','ell_st','m_ra','x_leak','xi_g'] ; W bounds/choice/mesh rule unchanged True ; STRUCT: undeclared [] ; removed names still present [] ; unused params []"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Local grain indicator and fixed pore weight",
+      "why": "I replace $S_m(\\psi_s)$ by the clamped geometry input, as in S135 S1 and S3. The pore weight then depends only on fixed input, so $\\partial_tw=0$, and the former $w_{dt}$ terms drop out.",
+      "from": [
+        "S1"
+      ],
+      "operation": "substitution $S_m\\to S_g$, $|\\nabla S_m|\\to|\\nabla P_m|$",
+      "latex": "S_g=\\min(\\max(P_m,0),1),\\qquad w=\\delta_w+(1-\\delta_w)S_g,\\qquad \\partial_tw=0",
+      "check": {
+        "function": "check_s139",
+        "printed": "S139: definitions checked 22, max relative residual over 40 states 1.6e-15"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Stored ice map of S139",
+      "why": "I transcribe the S139 S3 and S4 map. It is strictly increasing in $\\phi$, takes the value 0 at $\\phi=0$ and $w$ at $\\phi=1$, and equals $\\phi$ where $S_g=1$. The ramps are written inline with Min and Max, so no new helper depends on $W$.",
+      "from": [
+        "S2"
+      ],
+      "operation": "definition (transcription of S139 S3, S4)",
+      "latex": "\\phi_e=\\lambda\\big(\\phi-\\kappa R_\\delta(\\phi-a)\\big),\\quad \\phi_e'=\\lambda\\big(1-\\kappa r_\\delta(\\phi-a)\\big),\\quad \\sigma=\\max(S_g,\\delta_w),\\ a=\\sigma-\\delta_w,\\ \\kappa=\\tfrac{(1-\\delta_w)(1-\\sigma)}{1-\\sigma+\\delta_w/2},\\ \\lambda=\\tfrac{w}{\\delta_w+(1-\\delta_w)\\sigma}",
+      "check": {
+        "function": "check_s139",
+        "printed": "S139: 31 tuple entries; definitions checked 22 (including sig_g, a_r, lam_s, kap, phi_e, dphi_e), max relative residual 1.6e-15"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Fractions, storage and transport in phi_e",
+      "why": "The gas share, the output fractions, the stored water and energy, the conductivity, the heat capacity and the flux are written in $\\phi_e$, as in S139. The clamp on $f_{ice}$ is a round-off guard only.",
+      "from": [
+        "S3"
+      ],
+      "operation": "substitution of S3 into the S135 S6 forms",
+      "latex": "a_s=\\delta_a+(1-\\delta_a)\\min(\\max(1-\\tfrac{\\phi_e}{w},0),1),\\ f_{ice}=\\min(\\max(\\phi_e,0),w),\\ f_{gas}=w-f_{ice},\\ m_t=\\rho_i\\phi_e+\\rho_vwa_s,\\ e_t=C_v(T_K-T_0)+L_{sub}\\rho_vwa_s",
+      "check": {
+        "function": "check_units",
+        "printed": "UNITS: functions with wrong units [] ; equations: phi dimensionless, rho_v kilogram / meter ** 3 / second, T_K kilogram / meter / second ** 3 (= W m^-3)"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Storage rates as F0",
+      "why": "Because $\\partial_tw=0$ and the clamps are inactive for $\\phi\\in[0,1]$, the chain rule gives $F_0$ of the water and energy equations as the exact time derivatives of $m_t$ and $e_t$. The continuous equations therefore conserve the totals exactly.",
+      "from": [
+        "S4"
+      ],
+      "operation": "product and chain rule in $t$ (S139 S8)",
+      "latex": "\\dot m=(\\rho_i-(1-\\delta_a)\\rho_v)\\phi_e'\\partial_t\\phi+wa_s\\partial_t\\rho_v,\\quad \\dot e=C_v\\partial_tT_K+(T_K-T_0)(c_i\\rho_i-C_g)\\phi_e'\\partial_t\\phi+L_{sub}(wa_s\\partial_t\\rho_v-(1-\\delta_a)\\rho_v\\phi_e'\\partial_t\\phi)",
+      "check": {
+        "function": "check_rates",
+        "printed": "RATES: 60 states (20 in each piece of phi_e): max rel |dm_dt - d m_t/dt| = 1.4e-21 ; max rel |de_dt - d e_t/dt| = 1.2e-18"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Field equations in F0 - div F1 form",
+      "why": "The three equations are those of S139 S14 with $R_\\phi$ from S135 S9, and without the S120 extension term. $F_1$ of the water and energy equations is minus the physical flux.",
+      "from": [
+        "S4",
+        "S5"
+      ],
+      "operation": "collect into $F_0-\\nabla\\cdot F_1$",
+      "latex": "\\dot m+\\nabla\\cdot(S_g\\mathbf J)=0,\\quad \\dot e-\\nabla\\cdot(k_v\\nabla T_K-L_{sub}S_g\\mathbf J)=0,\\quad w\\tau_\\phi(\\partial_t\\phi+G_{lim})+S_gf'-S_g\\lambda_cg'U-F_{wet}-\\nabla\\cdot(S_gW^2\\nabla\\phi)=0",
+      "check": {
+        "function": "check_s139",
+        "printed": "field equations equal S139 term by term [phiF0, phiF1, rhoF0, rhoF1, TF0, TF1]: [True, True, True, True, True, True]"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "No-grain equations equal S107",
+      "why": "With $P_m\\equiv1$ and $\\nabla P_m=0$, every $F_0$ and $F_1$ is compared numerically with S107 evaluated at $\\psi_s=1$, $\\nabla\\psi_s=0$ and $\\partial_t\\psi_s=0$.",
+      "from": [
+        "S6"
+      ],
+      "operation": "substitution $P_m=1$; numeric comparison at 50 random states",
+      "latex": "P_m\\equiv1:\\ (F_0,F_1)_{\\phi,\\rho_v,T_K}=(F_0,F_1)^{S107}_{\\phi,\\rho_v,T_K}",
+      "check": {
+        "function": "check_no_grain",
+        "printed": "NOGRAIN: max relative |model - S107|: phi F0 0.0, F1 0.0 ; rho_v F0 2.0e-16, F1 0.0 ; T_K F0 3.4e-16, F1 0.0"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Contract maps and numeric round trip",
+      "why": "to_contract writes $f_{ice}$ and $f_{gas}$ inline in fields and params. from_contract is the S139 S7 piecewise inverse, guarded by $\\min(\\max(\\cdot,0),1)$. Every map is finite at $P_m=0$, so $\\phi$ needs no grain value. The round trip is exact up to round-off amplified by $1/(0.75\\delta_w)$.",
+      "from": [
+        "S3",
+        "S4"
+      ],
+      "operation": "composition of the forward and back maps at 20 random states with pore_mask in [0,1]",
+      "latex": "\\phi_b=\\min\\!\\Big(\\max\\!\\Big(\\min(g_b,a)+\\tfrac{2u_c}{1+\\sqrt{1-2\\kappa u_c/\\delta_w}}+\\tfrac{\\max(g_b-a-\\delta_w(1-\\kappa/2),0)}{1-\\kappa},0\\Big),1\\Big),\\ g_b=\\tfrac{\\min(\\max(I_c,0),w)}{\\lambda}",
+      "check": {
+        "function": "check_roundtrip",
+        "printed": "ROUNDTRIP: 20 random states: max |phi_b - phi| = 9.85e-11 (tol 1e-9) ; max rel T_K 0.0 ; max rel rho_v 0.0 ; pass all ; max |f_ice(phi_b) - f_ice| = 1.1e-16 ; max |f_ice + f_gas - w| = 0.0 ; extremes 8.2e-11 ; all finite True ; harness [0.0, 0.3, 1.0, 0.0]"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Parameters and sources",
+      "why": "Every sourced value appears in the input step it cites. $G_g$ now cites S048 with 3.361208, the number S048 contains. $W$'s derived_in is S048 and S087, both inputs. Every function that depends on $W$ cites an input step that names it.",
+      "from": [
+        "S1"
+      ],
+      "operation": "string search of the input steps",
+      "latex": "W\\in\\Big[h_m,\\ \\min\\big(\\sqrt{\\epsilon_\\chi}R_{min},\\tfrac{\\epsilon_q\\ell_T}{2J_k(1-k_a/k_i)},\\tfrac{\\epsilon_q\\ell_T}{2G_g},\\tfrac{6s_{cap}\\gamma_{iv}m_w}{\\sqrt2\\rho_ik_BT_{off}U_{imax}}\\big)\\Big],\\ W=h_m",
+      "check": {
+        "function": "check_sources",
+        "printed": "SOURCES: sourced params whose value is not in the cited input: [] ; derived_in W S048 True, S087 True ; functions depending on W not citing an input step that names them: [] ; NUMBERS: W upper bound 1.859451e-07 with either G_g ; h_m inside: True"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Known limits in the description",
+      "why": "The description states the S139.Q1 and Q3 limits with their derived sizes: the back-map image, the 30 to 150 degree contact-angle range, the pore_mask evaluation assumption and $\\Delta M$. It also states every other S139 limit, because the S140.Q1/Q4 texts are not available. Totals stay exactly conserved.",
+      "from": [
+        "S5",
+        "S8"
+      ],
+      "operation": "numeric re-evaluation of the quoted sizes",
+      "latex": "\\tfrac{\\delta_a\\rho_{vs}(T_{off})}{\\rho_i}=5.3\\times10^{-11},\\ \\xi_{eq}=\\sqrt{p/24}\\,h=4.3\\times10^{-8}\\,\\mathrm m<7.4\\times10^{-8}\\,\\mathrm m\\ (20^\\circ,160^\\circ),\\ L_{sub}\\Delta M=1.3\\times10^{-3}\\,\\mathrm{J\\,m^{-2}}",
+      "check": {
+        "function": "check_numbers",
+        "printed": "NUMBERS: delta_a rho_vs/rho_i = 5.28e-11 ; contact bound at 20,30,150,160 deg = 7.44e-08, 4.32e-08, 4.32e-08, 7.44e-08 ; xi_eq = 4.33e-08 ; p h/2 = 1.50e-07 ; curved shift 7.5e-10 ; L_sub dM = 1.27e-03 ; 1.5 delta_w = 1.5e-06"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief (given).",
+    "A2: As in S135 A2 and S139 A3, pore_mask is evaluated with the field B-spline basis ($p=2$) from control values in $\\{0,1\\}$, and at the same points in to_contract and from_contract.",
+    "A3: As in S139 A4, the storage rates are written with the clamps inactive; this is exact for $\\phi\\in[0,1]$, which the $\\phi$ equation keeps invariant (S135 S10).",
+    "A4: The S138.Q1, S140 and S141 files are not in inputs/. Names are removed only from the S135.Q5 and S139.Q2 lists, and only when the scan shows them unreferenced."
+  ],
+  "neglected": [
+    {
+      "effect": "Change of $G_g$ from 3.36120802 to 3.361208",
+      "why": "Required so that the value appears in an input step (S048). The relative change is 6e-9, and $G_g$ enters only the $W$ upper bound, which is unchanged to 7 digits."
+    },
+    {
+      "effect": "Round-off amplification in the back map",
+      "why": "The smallest slope of $\\phi_e$ is $0.75\\delta_w$, so the recovered $\\phi$ departs by up to $10^{-10}$ (9.85e-11 measured). $f_{ice}$ is recovered to 1.1e-16."
+    },
+    {
+      "effect": "Output-vs-stored gap",
+      "why": "$m_t-(\\rho_if_{ice}+\\rho_vf_{gas})=\\delta_a\\rho_vf_{ice}$, at most 5.3e-11 of the ice mass. It is stated in the description; the stored totals are exactly conserved."
+    }
+  ],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "The S140.Q1/Q4 and S141.Q2 answers are not in inputs/. The description states the S139.Q1/Q3 limits (L1 to L4) and every other derived limit of S139 and S135 (L5 to L9), each with its size. Please confirm that this covers the S140.Q1/Q4 answers, or supply their text."
+    },
+    {
+      "to": "foreman",
+      "text": "The S138.Q1 list is not in inputs/. I removed the S135.Q5 and S139.Q2 names (xi_g, ell_s, c_ext, chi_c, m_ra, b_min, x_leak, ell_st, ell_sl, R_gmin and the psi_s/F_ex helpers) after a scan showed them unreferenced. a_g, C_v_t and dC_dt are replaced by S135/S139 definitions. Should any other S138.Q1 name be scanned?"
+    },
+    {
+      "to": "foreman",
+      "text": "S123 cited S091 for G_g = 3.36120802, but S091 is not an input. I set G_g = 3.361208 with source S048, which contains that number; the W bound is unchanged to 7 digits. Is that acceptable?"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "check": "model",
+  "pass": true,
+  "details": {
+    "fields": [
+      "phi",
+      "T",
+      "rho_v"
+    ]
+  },
+  "checks": [
+    {
+      "check": "fields include T and rho_v (the tests fix them by name)",
+      "pass": true,
+      "details": [
+        "phi",
+        "T",
+        "rho_v"
+      ]
+    },
+    {
+      "check": "every physical number is a value from parameters.json",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "every quantity that depends on eps is named in a derivation step given as input",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "the interface width eps is read from the solver; 'from' names only eps, temp0, phase_lo, phase_hi",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip",
+      "pass": true,
+      "details": "worst relative error 1.15e-16 over 20 random states"
+    },
+    {
+      "check": "ice + gas = psi",
+      "pass": true,
+      "details": "worst |ice + gas - psi| = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (psi = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "6 of 6 steps; [{'step': 'S1', 'function': 'check_unchanged', 'rerun_ok': True, 'rerun_printed': 'UNCHANGED: fields (names, units, ranges, bounds, grain_value) equal: True; aux equal: True; params equal: True; functions other than delta_v equal: True; phi eq equal: True; T eq equal: True; to_contract equal: True; from_contract equal: True; eps from: eps; name: psi_sbm_C\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_delta_v', 'rerun_ok': True, 'rerun_printed': 'DELTA_V: expr = rho_vs0/rho_i; depends on eps: False; value = 9.234878e-07; parameters.json rho_vs/rho_i = 9.234878e-07; S043 S8 value 9.234878e-07; rho_vs0 == params rho_vs: True; rho_i == params rho_i: True; labels present: True\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_eq_rho_v', 'rerun_ok': True, 'rerun_printed': 'EQ rho_v: model residual - S043 result_expr = 0; d_t(W + delta_v rho_v) - div F1 - R_model = 0; F1 at psi=0 = [0, 0, 0]; storage weight = delta_v - phi(x, y, z, t)*psi(x, y, z) + psi(x, y, z); exchange coef = (rho_i - rho_v(x, y, z, t))*psi(x, y, z)\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_conservation_numeric', 'rerun_ok': True, 'rerun_printed': 'CONS: sum h*div"
+    }
+  ],
+  "exit": 0
+}

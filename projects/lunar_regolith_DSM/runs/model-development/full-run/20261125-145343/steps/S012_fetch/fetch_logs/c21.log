@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "gundlach_2018_c403",
+  "doi": "10.1093/mnras/sty1839",
+  "title": "Sintering and sublimation of micrometre-sized water-ice particles: the formation of surface crusts on icy Solar System bodies",
+  "year": 2018,
+  "copy_sha256": "4c91347683bd6c8f5d3c890278c10f2a5fa612fafc2318dd187f79bc08385c69",
+  "content": "library/papers/gundlach_2018_c403/content/4c91347683bd6c8f",
+  "exists": false
+ }
+}
+{
+ "paper_id": "gundlach_2018_c403",
+ "doi": "10.1093/mnras/sty1839",
+ "copy_sha256": "4c91347683bd6c8f5d3c890278c10f2a5fa612fafc2318dd187f79bc08385c69",
+ "pages": 16,
+ "equations": 20,
+ "numbered_equations": 20,
+ "headings": 22,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 5271,
+ "seconds": 183.1,
+ "event": {
+  "time": "2026-11-25T16:05:14",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "gundlach_2018_c403",
+  "doi": "10.1093/mnras/sty1839",
+  "copy_sha256": "4c91347683bd6c8f5d3c890278c10f2a5fa612fafc2318dd187f79bc08385c69",
+  "card_sha256": "22299c0ef1322fbf014385c38a1ca67350617acff08eed200ea4d6fb92a15157",
+  "manifest_sha256": "bd46a0e42ebd51be99bdcc0990a719dd9cfb04c89d9f2e2f57da06145d2c235c",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

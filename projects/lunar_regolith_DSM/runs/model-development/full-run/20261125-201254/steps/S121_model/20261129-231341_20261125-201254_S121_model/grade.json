@@ -1,0 +1,96 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "psi_s",
+      "phi",
+      "rho_v",
+      "T_K"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": false,
+      "details": [
+        "params.delta_w: source 'S087' is not a derivation step given as input to this model step",
+        "params.delta_a: source 'S087' is not a derivation step given as input to this model step",
+        "params.a_k: source 'S087' is not a derivation step given as input to this model step",
+        "params.eps_v: source 'S087' is not a derivation step given as input to this model step",
+        "params.c_g: source 'S087' is not a derivation step given as input to this model step",
+        "params.q_2: source 'S087' is not a derivation step given as input to this model step",
+        "params.q_4: source 'S087' is not a derivation step given as input to this model step",
+        "params.q_6: source 'S087' is not a derivation step given as input to this model step",
+        "params.q_8: source 'S087' is not a derivation step given as input to this model step",
+        "params.n_rho: source 'S087' is not a derivation step given as input to this model step",
+        "params.R_ref: source 'S087' is not a derivation step given as input to this model step",
+        "params.h_m: source 'S087' is not a derivation step given as input to this model step"
+      ]
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": true,
+      "details": [
+        "largest demonstration mesh at the expected conditions: 7.68e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": false,
+      "details": [
+        "functions.C_v: depends on a resolution length but is not named in any input derivation",
+        "functions.C_v_t: depends on a resolution length but is not named in any input derivation",
+        "functions.G_n: depends on a resolution length but is not named in any input derivation",
+        "functions.J_x: depends on a resolution length but is not named in any input derivation",
+        "functions.J_y: depends on a resolution length but is not named in any input derivation",
+        "functions.J_z: depends on a resolution length but is not named in any input derivation",
+        "functions.N_pr: depends on a resolution length but is not named in any input derivation",
+        "functions.Q_s: depends on a resolution length but is not named in any input derivation"
+      ]
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip of the fields with a time derivative",
+      "pass": true,
+      "details": "worst relative error 1.53e-16 over 20 random states, fields ['T_K', 'phi', 'rho_v'] (fields without a time derivative are solved each step and need only a finite starting value)"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "9 of 9 steps; [{'step': 'S1', 'function': 'check_unchanged', 'rerun_ok': True, 'rerun_printed': \"UNCHANGED: functions with changed expr ['f_ice', 'f_gas'] ; removed ['phi_c'] ; added ['D_e', 'tau_e', 'chi_e', 'N_psi', 'G_e', 'F_ex_x', 'F_ex_y', 'F_ex_z', 'rho_vs_hi', 'c_v_lo', 'c_v_hi', 'f_exc', 'm_exc'] ; params changed [] ; params added ['c_v', 'k_n', 'eps_n', 'eps_e', 'Q_max', 'T_lo'] ; energy/GT/a_g functions identical: True\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_equations', 'rerun_ok': True, 'rerun_printed': 'EQUATIONS: phi F1 equals S120 S4 (x,y,z): [True, True, True] ; phi F0 unchanged from S107: True ; psi_s, rho_v, T_K equations unchanged: True\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_cv', 'rerun_ok': True, 'rerun_printed': \"CV: c_v_lo = 1.2644 ; c_v_hi = 4.9326 ; c_v = 2.0 inside: True ; tau_e [s] at temp0 -80,-40,0: {-80.0: '5.78', -40.0: '0.0212', 0.0: '0.000392'}\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_contract', 'rerun_ok': True, 'rerun_printed': 'f_ice + rho_v f_gas) = 0 ; f_ice + f_gas - w - delta_a w phi = 0\\nCONTRACT: max |S_m(psi_b) - S_m(psi)| = 3.3e-16 ; max |phi_b - phi| = 1.1e-16 ; harness (pore_mask"
+    }
+  ],
+  "exit": 1
+}

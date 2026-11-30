@@ -1,0 +1,53 @@
+{
+ "id": "K1_par_w05",
+ "claim": "Steady conduction along grain and pore layers (pore fraction 0.6, edge width 0.5 um): k_eff from the heat-flux column equals the parallel value 0.692 W/(m K) within 0.02 + 0.2 w/um = 0.12.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 15.0,
+  "grid": [
+   4,
+   4000,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 48000,
+  "dofs_per_rank": 48000
+ },
+ "started": "20261124-151350",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S037_test/K1_par_w05/20261124-151350_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S037_test/K1_par_w05/runs/fr_strip_2D_10x100um_N4x4000/2026-11-24__15.13.50_fr_steady_heat_100s_md_K1_par_w05",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S037_test/K1_par_w05/runs/fr_strip_2D_10x100um_N4x4000/2026-11-24__15.13.50_fr_steady_heat_100s_md_K1_par_w05",
+  "quantity": "heat",
+  "flux_col": "int_F1_T_x",
+  "flux": 6.92000000000657e-05,
+  "measured": 0.692000000000657,
+  "sharp": 0.6920000000000001,
+  "err": 9.492406860545088e-13,
+  "tol": 0.12000000000000001,
+  "steady": true,
+  "width_um": 0.5,
+  "max_dev_from_linear_over_drop": 4.618527782440651e-14,
+  "pass": true,
+  "exit": 0
+ },
+ "pass": true,
+ "wall_seconds": 49.7
+}

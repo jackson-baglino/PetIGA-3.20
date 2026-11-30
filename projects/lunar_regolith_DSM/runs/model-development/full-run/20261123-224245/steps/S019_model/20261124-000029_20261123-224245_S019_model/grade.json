@@ -1,0 +1,38 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "phi",
+      "T",
+      "rho_v"
+    ]
+  },
+  "checks": [
+    {
+      "check": "fields include T and rho_v (the tests fix them by name)",
+      "pass": true,
+      "details": [
+        "phi",
+        "T",
+        "rho_v"
+      ]
+    },
+    {
+      "check": "every physical number is a value from parameters.json",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": false,
+      "details": "^^^^^^^^^^^^^^^\n  File \"/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/lib/python3.11/site-packages/pint/facets/plain/quantity.py\", line 101, in wrapped\n    return f(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/lib/python3.11/site-packages/pint/facets/plain/quantity.py\", line 75, in wrapped\n    result = f(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/lib/python3.11/site-packages/pint/facets/plain/quantity.py\", line 1020, in _mul_div\n    raise OffsetUnitCalculusError(self._units, other._units)\npint.errors.OffsetUnitCalculusError: Ambiguous operation with offset unit (degree_Celsius, second). See https://pint.readthedocs.io/en/stable/user/nonmult.html for guidance."
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "10 of 10 steps; [{'step': 'S1', 'function': 'check_round_trip', 'rerun_ok': True, 'rerun_printed': 'check_round_trip: max |phi_back - phi| = 1.11e-16 (psi >= 1e-9) ; ice+gas = psi ; phi at psi = 0 -> 0.0\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_rho_vsI', 'rerun_ok': True, 'rerun_printed': 'check_rho_vsI: model - S018 = 0 ; rho_vsI(-20 C) = 0.0008486852771236633 ; parameters.json rho_vs = 0.0008486852771236627\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_phi', 'rerun_ok': True, 'rerun_printed': 'check_phi: R_model - S017 result (cosd(theta) -> cos_theta) = 0\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_water', 'rerun_ok': True, 'rerun_printed': 'check_water: R_model - S014 result = 0 ; F0 - d_t{psi[rho_i phi + (1-phi) rho_v]} = 0\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_energy', 'rerun_ok': True, 'rerun_printed': 'check_energy: R_model - S015 result = 0 ; F0 - d_t E = 0\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_same_rate', 'rerun_ok': True, 'rerun_printed': \"check_same_rate: coefficient of phi_t in F0: {'phi': psi(x, y, z), 'T': (C_a*T0 - C_a*T_abs0 - C_a*T(x, y, z, t) - C_i*T0 + C_i*T_abs0 + C_i*T"
+    }
+  ],
+  "exit": 1
+}

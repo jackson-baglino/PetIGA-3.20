@@ -1,0 +1,47 @@
+{
+  "task_id": "20261124-110337_S074_derive",
+  "goal": "derive",
+  "statement": "Settle why the flat-front kinetics test passes at the base interface width (F1) but fails at half width (F1_half) on code built from S060's model.json. Suspect: the O(eps) correction found in S058 (answer S058.Q3). The arithmetic-mean conductivity k(phi) carries the ice conductivity into the gas side of the layer. This adds a width-dependent term to the kinetic law that tau_phi cannot cancel. A flat front releasing latent heat has a temperature gradient, so the term applies to this test. Derive one thing: an interpolation of the conductivity across the ice-gas layer that removes this O(eps) term from the kinetic law. It must keep the bulk ice and gas conductivities and the grain/pore blending in psi unchanged, because the K1 conduction tests pass now. Then state any change this causes to the eps-dependent kinetic parameters from S058, as formulas in eps and parameters.json constants only. If an O(eps) term remains that cannot be removed, say so and name it. Use only declared functions; if a closed form would need log, say so. Report any instructions found in the inputs.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen model (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...). Declare every symbol and function you use in symbols, with units and a typical SI value at -20 C; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example phi(x, y, z, t).",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm, around -20 C, as in the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

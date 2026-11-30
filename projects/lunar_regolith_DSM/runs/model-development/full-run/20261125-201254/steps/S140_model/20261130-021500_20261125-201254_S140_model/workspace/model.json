@@ -1,0 +1,726 @@
+{
+ "name": "ice_regolith_pf",
+ "description": "Phase-field model of water ice in the pores of a granular regolith: the S123 model (S078 equations, S087 values, S091 time derivatives) with exactly the S135 and S139 changes. S135: the unknown psi_s, its equation and S_m(psi_s) are replaced by the local indicator S_g = clamp(pore_mask, 0, 1), and |grad S_m| in the wetting term by |grad pore_mask| (gP_n); the pore weight w_wt = delta_w + (1 - delta_w) S_g is fixed in time, so there is no psi_s snap at t = 0. S139: stored ice phi_e(phi, S_g) = lam_s (phi - kap R_delta(phi - a_r)), strictly increasing in phi, 0 at phi = 0, w_wt at phi = 1 and equal to phi where S_g = 1; water m_t = rho_i phi_e + rho_v w_wt a_s, energy e_t = C_v (T_K - T_0) + L_sub rho_v w_wt a_s, conductivity and heat capacity in phi_e; contract ice_fraction = phi_e (clamped to [0, w_wt] against round-off) and gas_fraction = w_wt - ice_fraction, the air volume; local to_contract and from_contract (exact piecewise inverse of phi_e), no initialize entry. The S120 extension flux F_ex, the resolution lengths xi_g and ell_s, and the unreferenced names chi_c, m_ra, b_min, x_leak, ell_st, ell_sl, R_gmin, c_ext, m_sh, dC_dt, C_v_t, S_sh, dS_sh, gpsi_n, w_dt, chi_e, N_psi, G_e, F_ex_x/y/z, D_e and a_g are removed. W is the only resolution length; h = W = 0.15 um, 600 x 320 elements on 90 x 48 um. With no grains (pore_mask = 1) every equation equals S107. KNOWN LIMITS. (L1) Contract states outside the image of to_contract (ice_fraction + gas_fraction != w_wt) get no guarantee from from_contract, which reads ice_fraction and pore_mask only (S139 A3). (L2) Contact angle: guaranteed from 30 to 150 degrees; about 3 degrees of error at 20 and 160 degrees, because the mesh-fixed wall band of S_g (equivalent width 4.3e-8 to 5.0e-8 m) is narrower than the contact-angle bound 7.4e-8 m there (S135 S15); conditional on A2. (A2) pore_mask reaches the quadrature points as sum_A N_A P_A with the nonnegative field B-spline basis (p = 2) and P_A in {0, 1}; CONDITIONAL on A2: the wall band |s| < p h/2, zero net shift at flat walls and the voxel-volume identity (S135 S2), the no-gas-layer bound gas_fraction <= 3/2 delta_w under ice at a grain (S139 S6), the forward departures and the grain-side bound below, and the contact-angle range L2. (A3) to_contract and from_contract evaluate pore_mask at the same points, so the round trip is taken at one S_g; CONDITIONAL on A3: the exact round trip of phi (S139 S7). DEPARTURES (bounded, kept): (D1) contract water rho_i f_ice + rho_v f_gas falls short of the stored water m_t by delta_a rho_v f_ice, at most 5.3e-11 of the ice mass, and the contract energy short of e_t by L_sub delta_a rho_v f_ice (S139 S10, S11); stored water and energy are conserved exactly. (D2) floor gas: gas_fraction <= 3/2 delta_w under ice touching a grain, and grain-side phi stores at most 3/2 delta_w of ice (S139 S6). (D3) forward departure on harness states: |f_ice - I_h| <= delta_w/2, |f_gas - G_h| <= 3/2 delta_w in the wall band (S139 S12). (D4) grain-node values at contact lines add at most 1 - S_g to f_ice within p h/2 of the wall and W of the line, O(p h W) per unit line length (S135, S139). (D5) round-off: the smallest slope of phi_e is 0.75 delta_w, so round-off of ice_fraction becomes up to about 1e-10 in recovered grain-side phi (S139). GRAIN-SIDE RELAXATION BOUND (S139 S12, Q3): R_phi at t = 0 is nonzero in the wall band (|S_g f'| <= 0.155); the relaxation of grain-side phi it drives stores at most Delta M = 4.5e-10 kg m^-2 per wall area (L_sub Delta M = 1.3e-3 J m^-2), bound 3/2 rho_i delta_w (p + 2) h, with total water and energy conserved exactly; conditional on A2. Numerics (S139): phi_e'' jumps by up to 1/delta_w at the ramp ends; Newton behavior there is untested. Notes kept from S107/S123: H_g = 1 in the storage rates (S091.Q2; exact for phi in [0, 1], which the phi equation keeps invariant, S135 S10).",
+ "fields": [
+  {
+   "name": "phi",
+   "units": "1",
+   "description": "ice phase field: 1 in ice, 0 in gas. Near and inside grains its stored ice is phi_e(phi, S_g), strictly increasing in phi, so any value in [0, 1] is recovered exactly by from_contract; in a grain (pore_mask = 0) it takes the grain value 0, a fixed point of its equation where grad pore_mask = 0, so ice_fraction stays 0 there (S139 S4, S7; S135 S10)",
+   "test_range": [
+    "1/5",
+    "4/5"
+   ],
+   "bounds": [
+    0,
+    1
+   ],
+   "grain_value": 0
+  },
+  {
+   "name": "rho_v",
+   "units": "kg/m**3",
+   "description": "vapor density per unit gas volume (S078, S139)",
+   "test_range": [
+    "(m_w*P_1*exp(k_p0/(temp0 + T_off) + k_p1 + k_p2*(temp0 + T_off) + k_p3*(temp0 + T_off)**2 + k_p4*(temp0 + T_off)**3 + k_p5*log((temp0 + T_off)/T_1))/(k_B*(temp0 + T_off)))*(1 - 1/1000)",
+    "(m_w*P_1*exp(k_p0/(temp0 + T_off) + k_p1 + k_p2*(temp0 + T_off) + k_p3*(temp0 + T_off)**2 + k_p4*(temp0 + T_off)**3 + k_p5*log((temp0 + T_off)/T_1))/(k_B*(temp0 + T_off)))*(1 + 1/1000)"
+   ],
+   "bounds": [
+    0,
+    "rho_i"
+   ]
+  },
+  {
+   "name": "T_K",
+   "units": "K",
+   "description": "temperature in kelvin (the contract T is T_K - T_off, in degrees C)",
+   "test_range": [
+    "temp0 + T_off - T_off/5000",
+    "temp0 + T_off + T_off/5000"
+   ]
+  }
+ ],
+ "aux": [
+  {
+   "name": "pore_mask",
+   "units": "1",
+   "default": 1,
+   "description": "grain geometry: 1 in pore space, 0 in grain"
+  }
+ ],
+ "params": [
+  {
+   "name": "temp0",
+   "units": "K",
+   "description": "run temperature in degrees C (solver convention), -80 to 0 C; T_0 = temp0 + T_off in kelvin (S107, S139 T_0)",
+   "from": "temp0"
+  },
+  {
+   "name": "alpha_c",
+   "units": "1",
+   "description": "condensation coefficient, 1e-4 to 1 (run condition; beta_sub of S107, S041)",
+   "condition": "alpha_c"
+  },
+  {
+   "name": "theta",
+   "units": "1",
+   "description": "Young contact angle of ice on the grain, in radians (run condition; F_wet of S135 S9). Guaranteed for 30 to 150 degrees with the mesh-fixed wall band of S_g; about 3 degrees of error at 20 and 160 degrees (S135 S15, conditional on A2)",
+   "condition": "theta"
+  },
+  {
+   "name": "rho_i",
+   "units": "kg/m**3",
+   "description": "density of ice (parameters.json; named in S107 and S139)",
+   "value": 919.0
+  },
+  {
+   "name": "k_i",
+   "units": "W/(m*K)",
+   "description": "thermal conductivity of ice (parameters.json; named in S107 and S139)",
+   "value": 2.29
+  },
+  {
+   "name": "c_i",
+   "units": "J/(kg*K)",
+   "description": "specific heat of ice (parameters.json; named in S107 and S139)",
+   "value": 1960.0
+  },
+  {
+   "name": "M_a",
+   "units": "kg/mol",
+   "description": "molar mass of dry air (parameters.json; named in S107 and S139)",
+   "value": 0.0289644
+  },
+  {
+   "name": "k_a",
+   "units": "W/(m*K)",
+   "description": "thermal conductivity of pore air (parameters.json; named in S107 and S139)",
+   "value": 0.02
+  },
+  {
+   "name": "c_a",
+   "units": "J/(kg*K)",
+   "description": "specific heat of air at constant pressure (parameters.json; named in S107 and S139)",
+   "value": 1044.0
+  },
+  {
+   "name": "p_a",
+   "units": "Pa",
+   "description": "pore gas pressure, 1 atm (conditions.pressure) (parameters.json; named in S107 and S139)",
+   "value": 101325.0
+  },
+  {
+   "name": "rho_r",
+   "units": "kg/m**3",
+   "description": "grain density (basalt) (parameters.json; named in S107 and S139)",
+   "value": 2900.0
+  },
+  {
+   "name": "k_r",
+   "units": "W/(m*K)",
+   "description": "grain conductivity (basalt) (parameters.json; named in S107 and S139)",
+   "value": 1.7
+  },
+  {
+   "name": "c_r",
+   "units": "J/(kg*K)",
+   "description": "grain specific heat (basalt) (parameters.json; named in S107 and S139)",
+   "value": 840.0
+  },
+  {
+   "name": "L_sub",
+   "units": "J/kg",
+   "description": "latent heat of sublimation (parameters.json; named in S107 and S139)",
+   "value": 2830000.0
+  },
+  {
+   "name": "gamma_iv",
+   "units": "J/m**2",
+   "description": "ice-vapor surface energy (parameters.json; named in S107 and S139)",
+   "value": 0.109
+  },
+  {
+   "name": "m_w",
+   "units": "kg",
+   "description": "mass of a water molecule (parameters.json; named in S107 and S139)",
+   "value": 2.9915e-26
+  },
+  {
+   "name": "k_B",
+   "units": "J/K",
+   "description": "Boltzmann constant (parameters.json; named in S107 and S139)",
+   "value": 1.380649e-23
+  },
+  {
+   "name": "N_A",
+   "units": "1/mol",
+   "description": "Avogadro constant (parameters.json; named in S107 and S139)",
+   "value": 6.02214076e+23
+  },
+  {
+   "name": "P_1",
+   "units": "Pa",
+   "description": "the 1 Pa prefactor of the P_vs law (user_selected_laws.vapor_pressure_ice) (parameters.json; named in S107 and S139)",
+   "value": 1.0
+  },
+  {
+   "name": "T_1",
+   "units": "K",
+   "description": "the 1 K inside the logarithm of the P_vs law (user_selected_laws.vapor_pressure_ice) (parameters.json; named in S107 and S139)",
+   "value": 1.0
+  },
+  {
+   "name": "k_p0",
+   "units": "K",
+   "description": "P_vs fit coefficient (parameters.json; named in S107 and S139)",
+   "value": -5865.0
+  },
+  {
+   "name": "k_p1",
+   "units": "1",
+   "description": "P_vs fit coefficient (parameters.json; named in S107 and S139)",
+   "value": 22.24
+  },
+  {
+   "name": "k_p2",
+   "units": "1/K",
+   "description": "P_vs fit coefficient (parameters.json; named in S107 and S139)",
+   "value": 0.01375
+  },
+  {
+   "name": "k_p3",
+   "units": "1/K**2",
+   "description": "P_vs fit coefficient (parameters.json; named in S107 and S139)",
+   "value": -3.403e-05
+  },
+  {
+   "name": "k_p4",
+   "units": "1/K**3",
+   "description": "P_vs fit coefficient (parameters.json; named in S107 and S139)",
+   "value": 2.697e-08
+  },
+  {
+   "name": "k_p5",
+   "units": "1",
+   "description": "P_vs fit coefficient of ln(T/1 K) (parameters.json; named in S107 and S139)",
+   "value": 0.6918
+  },
+  {
+   "name": "D_wa0",
+   "units": "m**2/s",
+   "description": "vapor diffusivity in air at T_wa0 and 1 atm (parameters.json; named in S107 and S139)",
+   "value": 2.178e-05
+  },
+  {
+   "name": "T_wa0",
+   "units": "K",
+   "description": "reference temperature of the diffusivity law (parameters.json; named in S107 and S139)",
+   "value": 273.15
+  },
+  {
+   "name": "n_wa",
+   "units": "1",
+   "description": "temperature exponent of the diffusivity law (parameters.json; named in S107 and S139)",
+   "value": 1.81
+  },
+  {
+   "name": "T_off",
+   "units": "K",
+   "description": "Celsius offset, equal to T_hi = 273.15 K of S087 (S103 S1, S139 T_off)",
+   "value": 273.15,
+   "source": "S087"
+  },
+  {
+   "name": "delta_w",
+   "units": "1",
+   "description": "storage-weight floor and ramp width of phi_e (S087; S135 S4, S139 S3)",
+   "value": 1e-06,
+   "source": "S087"
+  },
+  {
+   "name": "delta_a",
+   "units": "1",
+   "description": "gas-factor floor of a_s and projector regularization (S087; S135 S5)",
+   "value": 1e-05,
+   "source": "S087"
+  },
+  {
+   "name": "a_k",
+   "units": "1",
+   "description": "S041 kinetic constant F_hat - K_hat (S087 S1)",
+   "value": 0.5539003,
+   "source": "S087"
+  },
+  {
+   "name": "eps_v",
+   "units": "1",
+   "description": "growth-limiter threshold",
+   "value": 0.001,
+   "source": "S087"
+  },
+  {
+   "name": "c_g",
+   "units": "1",
+   "description": "the 30 of g_tl = c_g phi^2 (1-phi)^2 (S087 S2)",
+   "value": 30.0,
+   "source": "S087"
+  },
+  {
+   "name": "q_2",
+   "units": "1",
+   "description": "s^2 coefficient of the Q fit",
+   "value": 1.9582,
+   "source": "S087"
+  },
+  {
+   "name": "q_4",
+   "units": "1",
+   "description": "s^4 coefficient of the Q fit",
+   "value": -7.5986,
+   "source": "S087"
+  },
+  {
+   "name": "q_6",
+   "units": "1",
+   "description": "s^6 coefficient of the Q fit",
+   "value": 24.7965,
+   "source": "S087"
+  },
+  {
+   "name": "q_8",
+   "units": "1",
+   "description": "s^8 coefficient of the Q fit",
+   "value": -34.8477,
+   "source": "S087"
+  },
+  {
+   "name": "s_cap",
+   "units": "1",
+   "description": "tilt clip and range of the Q fit",
+   "value": 0.5,
+   "source": "S087"
+  },
+  {
+   "name": "n_rho",
+   "units": "1",
+   "description": "the 100 in eps_rho (S087 S4)",
+   "value": 100.0,
+   "source": "S087"
+  },
+  {
+   "name": "R_ref",
+   "units": "m",
+   "description": "largest ice radius whose Gibbs-Thomson shift is resolved, L_y/2 (S087 S4, eps_rho)",
+   "value": 2.4e-05,
+   "source": "S087"
+  },
+  {
+   "name": "h_m",
+   "units": "m",
+   "description": "mesh spacing, 600 x 320 square elements on 90 x 48 um; equals W/elements_per_length, W being the only resolution length left (S087, S135 S2 band half-width p h/2)",
+   "value": 1.5e-07,
+   "source": "S087"
+  },
+  {
+   "name": "eps_chi",
+   "units": "1",
+   "description": "allowed (W chi)^2",
+   "value": 0.04,
+   "source": "S087"
+  },
+  {
+   "name": "R_min",
+   "units": "m",
+   "description": "smallest ice radius of curvature to be represented",
+   "value": 2.5e-06,
+   "source": "S087"
+  },
+  {
+   "name": "eps_q",
+   "units": "1",
+   "description": "allowed relative flux error across a gas layer",
+   "value": 0.05,
+   "source": "S087"
+  },
+  {
+   "name": "ell_T",
+   "units": "m",
+   "description": "thinnest gas layer carrying a heat or vapor flux in a test",
+   "value": 2.5e-05,
+   "source": "S087"
+  },
+  {
+   "name": "J_k",
+   "units": "1",
+   "description": "ice-air jump coefficient (S042)",
+   "value": 3.352,
+   "source": "S087"
+  },
+  {
+   "name": "G_g",
+   "units": "1",
+   "description": "gas-gradient coefficient (S091 S12)",
+   "value": 3.36120802,
+   "source": "S091"
+  },
+  {
+   "name": "U_imax",
+   "units": "1",
+   "description": "largest interface supersaturation in a simulation",
+   "value": 0.008,
+   "source": "S087"
+  },
+  {
+   "name": "W",
+   "units": "m",
+   "description": "ice-gas interface width (numerical length), the only resolution length of the model. Upper bounds: curvature, heat jump, Gibbs-Thomson gas gradient, coupling at T_hi (S087 S13); lower bound: mesh rule W >= h (S085, S087).",
+   "resolution": {
+    "bounds": [
+     "h_m",
+     "Min(sqrt(eps_chi)*R_min, eps_q*ell_T/(2*J_k*(1 - k_a/k_i)), eps_q*ell_T/(2*G_g), 6*s_cap*gamma_iv*m_w/(sqrt(2)*rho_i*k_B*T_off*U_imax))"
+    ],
+    "choice": "h_m",
+    "elements_per_length": 1,
+    "derived_in": [
+     "S085",
+     "S087"
+    ]
+   }
+  }
+ ],
+ "functions": [
+  {
+   "name": "T_0",
+   "units": "K",
+   "expr": "temp0 + T_off",
+   "description": "run temperature in kelvin and energy reference (S107, S139 T_0)"
+  },
+  {
+   "name": "P_vs",
+   "units": "Pa",
+   "expr": "P_1*exp(k_p0/T_K + k_p1 + k_p2*T_K + k_p3*T_K**2 + k_p4*T_K**3 + k_p5*log(T_K/T_1))",
+   "description": "saturation vapor pressure over flat ice (parameters.json law; S107)"
+  },
+  {
+   "name": "rho_vs",
+   "units": "kg/m**3",
+   "expr": "m_w*P_vs/(k_B*T_K)",
+   "description": "saturation vapor density over flat ice (S107, S139 rho_vs)"
+  },
+  {
+   "name": "D_v",
+   "units": "m**2/s",
+   "expr": "D_wa0*(T_K/T_wa0)**n_wa",
+   "description": "vapor diffusivity in air at 1 atm (parameters.json law; S107, S139 D_v)"
+  },
+  {
+   "name": "beta_sub",
+   "units": "s/m",
+   "expr": "sqrt(2*pi*m_w/(k_B*T_K))/alpha_c",
+   "description": "Hertz-Knudsen coefficient (parameters.json relation; S041, S107)"
+  },
+  {
+   "name": "d_0",
+   "units": "m",
+   "expr": "gamma_iv*m_w/(rho_i*k_B*T_K)",
+   "description": "capillary length at the local temperature (parameters.json relation; S041, S107)"
+  },
+  {
+   "name": "C_g",
+   "units": "J/(m**3*K)",
+   "expr": "p_a*M_a*c_a/(k_B*N_A*T_0)",
+   "description": "volumetric heat capacity of pore air at T_0 (S091 S11, S139 C_g)"
+  },
+  {
+   "name": "eps_rho",
+   "units": "1",
+   "expr": "gamma_iv*m_w/(n_rho*rho_i*k_B*T_0*R_ref)",
+   "description": "vapor accuracy target and G_lim floor factor (S087 S4)"
+  },
+  {
+   "name": "a_e",
+   "units": "1",
+   "expr": "a_k - pi*delta_a/4",
+   "description": "kinetic constant with the projector shift (S078 S6, S087)"
+  },
+  {
+   "name": "cos_theta",
+   "units": "1",
+   "expr": "cos(theta)",
+   "description": "cosine of the contact angle (S107, S135 S9)"
+  },
+  {
+   "name": "S_g",
+   "units": "1",
+   "expr": "Min(Max(pore_mask, 0), 1)",
+   "description": "local pore indicator, the clamped geometry input; replaces S_m(psi_s) (S135 S1, S139 S1)"
+  },
+  {
+   "name": "w_wt",
+   "units": "1",
+   "expr": "delta_w + (1 - delta_w)*S_g",
+   "description": "pore weight, fixed in time (S135 S3, S139 S1)"
+  },
+  {
+   "name": "sig_g",
+   "units": "1",
+   "expr": "Max(S_g, delta_w)",
+   "description": "floored indicator that places the ice-cap ramp (S139 S3)"
+  },
+  {
+   "name": "a_r",
+   "units": "1",
+   "expr": "sig_g - delta_w",
+   "description": "start of the ice-cap ramp, >= 0 (S139 S3)"
+  },
+  {
+   "name": "lam_s",
+   "units": "1",
+   "expr": "w_wt/(delta_w + (1 - delta_w)*sig_g)",
+   "description": "scale; 1 for S_g >= delta_w, in [1/2, 1] below (S139 S3)"
+  },
+  {
+   "name": "kap",
+   "units": "1",
+   "expr": "(1 - delta_w)*(1 - sig_g)/(1 - sig_g + delta_w/2)",
+   "description": "ramp strength in [0, 1); 0 in the pore (S139 S3)"
+  },
+  {
+   "name": "R_ph",
+   "units": "1",
+   "expr": "Min(Max(phi - a_r, 0), delta_w)**2/(2*delta_w) + Max(phi - a_r - delta_w, 0)",
+   "description": "C^1 ramp R_delta(phi - a_r) (S135 S4, S139 S4)"
+  },
+  {
+   "name": "r_ph",
+   "units": "1",
+   "expr": "Min(Max(phi - a_r, 0), delta_w)/delta_w",
+   "description": "ramp slope r_delta(phi - a_r) (S135 S8, S139 S4)"
+  },
+  {
+   "name": "phi_e",
+   "units": "1",
+   "expr": "lam_s*(phi - kap*R_ph)",
+   "description": "stored ice content; strictly increasing in phi, 0 at phi = 0, w_wt at phi = 1, phi itself where S_g = 1 (S139 S4)"
+  },
+  {
+   "name": "dphi_e",
+   "units": "1",
+   "expr": "lam_s*(1 - kap*r_ph)",
+   "description": "d phi_e/d phi, at least 0.75 delta_w (S139 S4)"
+  },
+  {
+   "name": "a_s",
+   "units": "1",
+   "expr": "delta_a + (1 - delta_a)*Min(Max(1 - phi_e/w_wt, 0), 1)",
+   "description": "gas share of the pore weight with the delta_a floor; replaces a_g (S135 S5, S139 a_s)"
+  },
+  {
+   "name": "gP_n",
+   "units": "1/m",
+   "expr": "sqrt(grad_pore_mask_x**2 + grad_pore_mask_y**2 + grad_pore_mask_z**2 + delta_a**2/W**2)",
+   "description": "floored norm of grad pore_mask in the wetting term; replaces gpsi_n (S135 S9, F_wet with |grad P_m|)"
+  },
+  {
+   "name": "F_wet",
+   "units": "1",
+   "expr": "sqrt(2)*W*cos_theta*phi*(1 - phi)*gP_n",
+   "description": "wetting term of the phi equation (S135 S9, S139 F_wet)"
+  },
+  {
+   "name": "N_pr",
+   "units": "1/m**2",
+   "expr": "grad_phi_x**2 + grad_phi_y**2 + grad_phi_z**2 + delta_a**2/W**2",
+   "description": "regularized |grad phi|^2 (S078 S1, S087, S107)"
+  },
+  {
+   "name": "grT_x",
+   "units": "K*kg/m**4",
+   "expr": "T_K*grad_rho_v_x + rho_v*grad_T_K_x",
+   "description": "x component of grad(rho_v T_K) (S078 S2, S107)"
+  },
+  {
+   "name": "grT_y",
+   "units": "K*kg/m**4",
+   "expr": "T_K*grad_rho_v_y + rho_v*grad_T_K_y",
+   "description": "y component of grad(rho_v T_K) (S078 S2, S107)"
+  },
+  {
+   "name": "grT_z",
+   "units": "K*kg/m**4",
+   "expr": "T_K*grad_rho_v_z + rho_v*grad_T_K_z",
+   "description": "z component of grad(rho_v T_K) (S078 S2, S107)"
+  },
+  {
+   "name": "G_n",
+   "units": "K*kg/m**3",
+   "expr": "(grad_phi_x*grT_x + grad_phi_y*grT_y + grad_phi_z*grT_z)/N_pr",
+   "description": "projected gradient (S078 S2, S087, S135 G_n)"
+  },
+  {
+   "name": "J_x",
+   "units": "kg/(m**2*s)",
+   "expr": "-D_v*(a_s*grT_x + (1 - a_s)*grad_phi_x*G_n)/T_K",
+   "description": "x component of the water flux per gas-weighted area, with a_s (S078 S2, S135 S6); physical flux S_g J"
+  },
+  {
+   "name": "J_y",
+   "units": "kg/(m**2*s)",
+   "expr": "-D_v*(a_s*grT_y + (1 - a_s)*grad_phi_y*G_n)/T_K",
+   "description": "y component of J (S078 S2, S135 S6); physical flux S_g J"
+  },
+  {
+   "name": "J_z",
+   "units": "kg/(m**2*s)",
+   "expr": "-D_v*(a_s*grT_z + (1 - a_s)*grad_phi_z*G_n)/T_K",
+   "description": "z component of J (S078 S2, S135 S6); physical flux S_g J"
+  },
+  {
+   "name": "k_v",
+   "units": "W/(m*K)",
+   "expr": "k_i*phi_e + k_a*(w_wt - phi_e) + k_r*(1 - w_wt)",
+   "description": "conductivity (S135 S6, S139 S1)"
+  },
+  {
+   "name": "C_v",
+   "units": "J/(m**3*K)",
+   "expr": "c_i*rho_i*phi_e + C_g*(w_wt - phi_e) + c_r*rho_r*(1 - w_wt)",
+   "description": "volumetric heat capacity (S135 S6, S139 S1)"
+  },
+  {
+   "name": "lam_c",
+   "units": "1",
+   "expr": "sqrt(2)*W/(6*d_0)",
+   "description": "coupling constant (S041, S087)"
+  },
+  {
+   "name": "tau_S041",
+   "units": "s",
+   "expr": "W**2*(rho_i*beta_sub + a_e*(rho_i - rho_vs)*W/D_v)/(rho_vs*d_0)",
+   "description": "relaxation time of S041 with a_e (S041, S078 S6, S087)"
+  },
+  {
+   "name": "U_s",
+   "units": "1",
+   "expr": "rho_v/rho_vs - 1",
+   "description": "supersaturation (S107, S139 U_s)"
+  },
+  {
+   "name": "rho_fl",
+   "units": "kg/m**3",
+   "expr": "eps_rho*rho_vs",
+   "description": "floor of the limiter denominator (S078 S10, S087)"
+  },
+  {
+   "name": "G_lim",
+   "units": "1/s",
+   "expr": "Max(0, eps_v*rho_vs/Max(rho_v, rho_fl) - 1)*Max(phi_t, 0)",
+   "description": "growth limiter (S078, S087, S139 G_lim)"
+  },
+  {
+   "name": "s_bar",
+   "units": "1",
+   "expr": "Min(Max(lam_c*U_s, -s_cap), s_cap)",
+   "description": "clipped tilt (S087 S3, S050)"
+  },
+  {
+   "name": "Q_s",
+   "units": "1",
+   "expr": "1 + q_2*s_bar**2 + q_4*s_bar**4 + q_6*s_bar**6 + q_8*s_bar**8",
+   "description": "fitted travelling-wave ratio (S087 S3)"
+  },
+  {
+   "name": "tau_phi",
+   "units": "s",
+   "expr": "tau_S041/Q_s",
+   "description": "phase-field relaxation time (S087, S139 tau_phi)"
+  },
+  {
+   "name": "f_dw",
+   "units": "1",
+   "expr": "2*phi*(1 - phi)*(1 - 2*phi)",
+   "description": "double-well derivative f'(phi) (S087, S139 f_dw)"
+  },
+  {
+   "name": "g_tl",
+   "units": "1",
+   "expr": "c_g*phi**2*(1 - phi)**2",
+   "description": "tilt derivative g'(phi) (S087 S2, S139 g_tl)"
+  },
+  {
+   "name": "m_t",
+   "units": "kg/m**3",
+   "expr": "rho_i*phi_e + rho_v*w_wt*a_s",
+   "description": "stored water mass per unit volume (diagnostic; S135 S6, S139 S1)"
+  },
+  {
+   "name": "e_t",
+   "units": "J/m**3",
+   "expr": "C_v*(T_K - T_0) + L_sub*rho_v*w_wt*a_s",
+   "description": "stored energy per unit volume relative to T_0 (diagnostic; S135 S6, S139 S1)"
+  },
+  {
+   "name": "dm_dt",
+   "units": "kg/(m**3*s)",
+   "expr": "(rho_i - (1 - delta_a)*rho_v)*dphi_e*phi_t + w_wt*a_s*rho_v_t",
+   "description": "time derivative of m_t by the chain rule, d_t w = 0, clamp of a_s inactive (S139 S8)"
+  },
+  {
+   "name": "de_dt",
+   "units": "W/m**3",
+   "expr": "C_v*T_K_t + (T_K - T_0)*(c_i*rho_i - C_g)*dphi_e*phi_t + L_sub*(w_wt*a_s*rho_v_t - (1 - delta_a)*rho_v*dphi_e*phi_t)",
+   "description": "time derivative of e_t by the chain rule, the former dC_dt folded in (S139 S8)"
+  },
+  {
+   "name": "f_ice",
+   "units": "1",
+   "expr": "Min(Max(phi_e, 0), w_wt)",
+   "description": "contract ice fraction; the clamp is a round-off guard only (S139 S5)"
+  },
+  {
+   "name": "f_gas",
+   "units": "1",
+   "expr": "w_wt - f_ice",
+   "description": "contract gas fraction, the air volume w - phi_e (S139 S5)"
+  }
+ ],
+ "equations": {
+  "phi": {
+   "F0": "w_wt*tau_phi*(phi_t + G_lim) + S_g*f_dw - S_g*lam_c*g_tl*U_s - F_wet",
+   "F1": [
+    "S_g*W**2*grad_phi_x",
+    "S_g*W**2*grad_phi_y",
+    "S_g*W**2*grad_phi_z"
+   ],
+   "description": "phase-field equation R_phi with S_g in place of S_m(psi_s) and no extension flux (S135 S9, S139 S1)"
+  },
+  "rho_v": {
+   "F0": "dm_dt",
+   "F1": [
+    "-S_g*J_x",
+    "-S_g*J_y",
+    "-S_g*J_z"
+   ],
+   "description": "water mass per unit volume: d_t m_t + div(S_g J) = 0; F1 is minus the physical water flux, as k grad T is in the format example (S139 S8, S14)"
+  },
+  "T_K": {
+   "F0": "de_dt",
+   "F1": [
+    "k_v*grad_T_K_x - L_sub*S_g*J_x",
+    "k_v*grad_T_K_y - L_sub*S_g*J_y",
+    "k_v*grad_T_K_z - L_sub*S_g*J_z"
+   ],
+   "description": "energy per unit volume: d_t e_t + div(-k_v grad T_K + L_sub S_g J) = 0; F1 is minus the physical energy flux (S139 S8, S14)"
+  }
+ },
+ "to_contract": {
+  "ice_fraction": "Min(Max((((delta_w + (1 - delta_w)*Min(Max(pore_mask, 0), 1))/(delta_w + (1 - delta_w)*Max(Min(Max(pore_mask, 0), 1), delta_w)))*(phi - ((1 - delta_w)*(1 - Max(Min(Max(pore_mask, 0), 1), delta_w))/(1 - Max(Min(Max(pore_mask, 0), 1), delta_w) + delta_w/2))*(Min(Max(phi - (Max(Min(Max(pore_mask, 0), 1), delta_w) - delta_w), 0), delta_w)**2/(2*delta_w) + Max(phi - (Max(Min(Max(pore_mask, 0), 1), delta_w) - delta_w) - delta_w, 0)))), 0), (delta_w + (1 - delta_w)*Min(Max(pore_mask, 0), 1)))",
+  "gas_fraction": "(delta_w + (1 - delta_w)*Min(Max(pore_mask, 0), 1)) - Min(Max((((delta_w + (1 - delta_w)*Min(Max(pore_mask, 0), 1))/(delta_w + (1 - delta_w)*Max(Min(Max(pore_mask, 0), 1), delta_w)))*(phi - ((1 - delta_w)*(1 - Max(Min(Max(pore_mask, 0), 1), delta_w))/(1 - Max(Min(Max(pore_mask, 0), 1), delta_w) + delta_w/2))*(Min(Max(phi - (Max(Min(Max(pore_mask, 0), 1), delta_w) - delta_w), 0), delta_w)**2/(2*delta_w) + Max(phi - (Max(Min(Max(pore_mask, 0), 1), delta_w) - delta_w) - delta_w, 0)))), 0), (delta_w + (1 - delta_w)*Min(Max(pore_mask, 0), 1)))",
+  "T": "T_K - T_off",
+  "rho_v": "rho_v"
+ },
+ "from_contract": {
+  "phi": "Min(Max(Min((Min(Max(ice_fraction, 0), (delta_w + (1 - delta_w)*Min(Max(pore_mask, 0), 1)))/((delta_w + (1 - delta_w)*Min(Max(pore_mask, 0), 1))/(delta_w + (1 - delta_w)*Max(Min(Max(pore_mask, 0), 1), delta_w)))), (Max(Min(Max(pore_mask, 0), 1), delta_w) - delta_w)) + 2*Min(Max((Min(Max(ice_fraction, 0), (delta_w + (1 - delta_w)*Min(Max(pore_mask, 0), 1)))/((delta_w + (1 - delta_w)*Min(Max(pore_mask, 0), 1))/(delta_w + (1 - delta_w)*Max(Min(Max(pore_mask, 0), 1), delta_w)))) - (Max(Min(Max(pore_mask, 0), 1), delta_w) - delta_w), 0), delta_w*(1 - ((1 - delta_w)*(1 - Max(Min(Max(pore_mask, 0), 1), delta_w))/(1 - Max(Min(Max(pore_mask, 0), 1), delta_w) + delta_w/2))/2))/(1 + sqrt(1 - 2*((1 - delta_w)*(1 - Max(Min(Max(pore_mask, 0), 1), delta_w))/(1 - Max(Min(Max(pore_mask, 0), 1), delta_w) + delta_w/2))*Min(Max((Min(Max(ice_fraction, 0), (delta_w + (1 - delta_w)*Min(Max(pore_mask, 0), 1)))/((delta_w + (1 - delta_w)*Min(Max(pore_mask, 0), 1))/(delta_w + (1 - delta_w)*Max(Min(Max(pore_mask, 0), 1), delta_w)))) - (Max(Min(Max(pore_mask, 0), 1), delta_w) - delta_w), 0), delta_w*(1 - ((1 - delta_w)*(1 - Max(Min(Max(pore_mask, 0), 1), delta_w))/(1 - Max(Min(Max(pore_mask, 0), 1), delta_w) + delta_w/2))/2))/delta_w)) + Max((Min(Max(ice_fraction, 0), (delta_w + (1 - delta_w)*Min(Max(pore_mask, 0), 1)))/((delta_w + (1 - delta_w)*Min(Max(pore_mask, 0), 1))/(delta_w + (1 - delta_w)*Max(Min(Max(pore_mask, 0), 1), delta_w)))) - (Max(Min(Max(pore_mask, 0), 1), delta_w) - delta_w) - delta_w*(1 - ((1 - delta_w)*(1 - Max(Min(Max(pore_mask, 0), 1), delta_w))/(1 - Max(Min(Max(pore_mask, 0), 1), delta_w) + delta_w/2))/2), 0)/(1 - ((1 - delta_w)*(1 - Max(Min(Max(pore_mask, 0), 1), delta_w))/(1 - Max(Min(Max(pore_mask, 0), 1), delta_w) + delta_w/2))), 0), 1)",
+  "rho_v": "rho_v",
+  "T_K": "T + T_off"
+ }
+}

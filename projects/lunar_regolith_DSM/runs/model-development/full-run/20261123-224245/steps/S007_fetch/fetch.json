@@ -1,0 +1,95 @@
+{
+ "made": "2026-11-23T23:13:06",
+ "tool": "lit_fetch.py",
+ "candidates": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S001_search/candidates.json",
+ "candidates_sha256": "0c4fd2acda98f741dd84aec93f31b8b604fe23c21c0e9524648d7f0aa1d3cff9",
+ "picks": [
+  "c01",
+  "c13",
+  "c03",
+  "c09"
+ ],
+ "dry_run": false,
+ "statuses": {
+  "already_in_library": 2,
+  "added": 2
+ },
+ "papers": [
+  {
+   "pick": "c01",
+   "status": "already_in_library",
+   "id": "c01",
+   "title": "A Phase-Field Model for Wet Snow Metamorphism",
+   "doi": "10.1021/acs.cgd.4c00539",
+   "arxiv_id": "2407.21213",
+   "paper_id": "moure_fu_2024"
+  },
+  {
+   "pick": "c13",
+   "status": "added",
+   "id": "c13",
+   "title": "Modified multi-phase diffuse-interface model for compound droplets in contact with solid",
+   "doi": "10.1016/j.jcp.2023.112345",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "FI654RY4",
+   "sha256": "166c65b2dac77b39e46a518216ce853933da13398131b857ac1647b02be7c03e",
+   "size": 1484231,
+   "doi_used": "10.1016/j.jcp.2023.112345",
+   "paper_id": "yang_2023_b568",
+   "metadata_source": "crossref",
+   "pages": 16,
+   "equations": 41,
+   "numbered_equations": 33,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c03",
+   "status": "added",
+   "id": "c03",
+   "title": "A free-energy-based and interfacially consistent phase-field model for solid-state sintering without artificial void generation",
+   "doi": "10.1016/j.commatsci.2023.112387",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "JDIQGX9C",
+   "sha256": "ef7ca37141b438cf85e16eca869c57a39d948e54c44967d882b74a89dfbec35e",
+   "size": 4891663,
+   "doi_used": "10.1016/j.commatsci.2023.112387",
+   "paper_id": "yang_2023_0890",
+   "metadata_source": "crossref",
+   "pages": 16,
+   "equations": 85,
+   "numbered_equations": 85,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c09",
+   "status": "already_in_library",
+   "id": "c09",
+   "title": "Snow Equi‐Temperature Metamorphism Described by a Phase‐Field Model Applicable on Micro‐Tomographic Images: Prediction of Microstructural and Transport Properties",
+   "doi": "10.1029/2022ms002998",
+   "arxiv_id": null,
+   "paper_id": "bouvet_2022_d195"
+  }
+ ],
+ "index": {
+  "papers": 15,
+  "n_chunks": 7948,
+  "by_kind": {
+   "claim": {
+    "chunks": 230,
+    "papers": 9
+   },
+   "equation": {
+    "chunks": 1079,
+    "papers": 15
+   },
+   "page": {
+    "chunks": 6639,
+    "papers": 15
+   }
+  },
+  "built_at": "2026-11-23T23:13:06",
+  "files_sha256": "ac3accbfdb2f014a2aef823a3d24ab2a8f86112913e1699dd5071b782cbaeb44"
+ }
+}

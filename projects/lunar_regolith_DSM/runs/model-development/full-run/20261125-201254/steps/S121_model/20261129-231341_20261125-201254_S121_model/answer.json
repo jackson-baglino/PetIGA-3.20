@@ -1,0 +1,536 @@
+{
+  "status": "done",
+  "result_expr": "",
+  "result_latex": "R_\\phi=w\\tau_\\phi(\\partial_t\\phi+G_{lim})+S_mf'-S_m\\lambda_cg'U-F_{wet}-\\nabla\\cdot\\big(S_mW^2\\nabla\\phi+\\mathbf F_{ex}\\big)=0,\\quad \\mathbf F_{ex}=\\tau_\\phi D_e\\chi_eG_e\\nabla\\psi_s,\\quad f_{ice}=w\\phi,\\ f_{gas}=wa_g",
+  "symbols": [
+    {
+      "name": "psi_s",
+      "latex": "\\psi_s",
+      "meaning": "field: smoothed pore indicator (S078, unchanged)",
+      "units": "1",
+      "typical": 0.9
+    },
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "field: ice phase field; on the grain side it holds the pore-edge value carried along the grain normal",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "field: vapor density per unit gas volume",
+      "units": "kg m^-3",
+      "typical": 1e-06
+    },
+    {
+      "name": "T_K",
+      "latex": "T_K",
+      "meaning": "field: temperature in kelvin",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "pore_mask",
+      "latex": "P_m",
+      "meaning": "aux field: grain geometry, 1 in pore and 0 in grain",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "S_sh",
+      "latex": "S_m",
+      "meaning": "sharpened wall indicator $S_m(\\psi_s)$ (S087)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "w_wt",
+      "latex": "w",
+      "meaning": "storage weight $\\delta_w+(1-\\delta_w)S_m$",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "a_g",
+      "latex": "a_g",
+      "meaning": "floored, clamped gas factor $\\delta_a+(1-\\delta_a)\\min(\\max(1-\\phi,0),1)$",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "delta_a",
+      "latex": "\\delta_a",
+      "meaning": "gas-factor floor, 1e-5 (S087)",
+      "units": "1",
+      "typical": 1e-05
+    },
+    {
+      "name": "delta_w",
+      "latex": "\\delta_w",
+      "meaning": "storage-weight floor, 1e-6 (S087)",
+      "units": "1",
+      "typical": 1e-06
+    },
+    {
+      "name": "tau_phi",
+      "latex": "\\tau_\\phi",
+      "meaning": "phase-field relaxation time (S087, unchanged)",
+      "units": "s",
+      "typical": 2000
+    },
+    {
+      "name": "G_lim",
+      "latex": "G_{lim}",
+      "meaning": "growth limiter (unchanged)",
+      "units": "s^-1",
+      "typical": 0
+    },
+    {
+      "name": "f_dw",
+      "latex": "f'",
+      "meaning": "double-well derivative",
+      "units": "1",
+      "typical": 0.1
+    },
+    {
+      "name": "g_tl",
+      "latex": "g'",
+      "meaning": "tilt derivative",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "lam_c",
+      "latex": "\\lambda_c",
+      "meaning": "coupling constant $\\sqrt2W/(6d_0)$",
+      "units": "1",
+      "typical": 29
+    },
+    {
+      "name": "U_s",
+      "latex": "U",
+      "meaning": "supersaturation $\\rho_v/\\rho_{vs}-1$",
+      "units": "1",
+      "typical": 0.005
+    },
+    {
+      "name": "F_wet",
+      "latex": "F_{wet}",
+      "meaning": "wetting term of the phi equation (unchanged)",
+      "units": "1",
+      "typical": 0.1
+    },
+    {
+      "name": "W",
+      "latex": "W",
+      "meaning": "ice-gas interface width, resolution length (S087)",
+      "units": "m",
+      "typical": 1.5e-07
+    },
+    {
+      "name": "xi_g",
+      "latex": "\\xi_g",
+      "meaning": "wall-indicator width, resolution length (S087)",
+      "units": "m",
+      "typical": 1.5e-07
+    },
+    {
+      "name": "ell_s",
+      "latex": "\\ell_s",
+      "meaning": "smoothing length of $\\psi_s$, resolution length (S087)",
+      "units": "m",
+      "typical": 6.1e-07
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v",
+      "meaning": "vapor diffusivity in air (parameters.json law)",
+      "units": "m^2 s^-1",
+      "typical": 1.2e-05
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}",
+      "meaning": "saturation vapor density over flat ice (parameters.json law)",
+      "units": "kg m^-3",
+      "typical": 1e-06
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "ice density (parameters.json)",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "d_0",
+      "latex": "d_0",
+      "meaning": "capillary length $\\gamma_{iv}m_w/(\\rho_ik_BT)$",
+      "units": "m",
+      "typical": 1.3e-09
+    },
+    {
+      "name": "a_e",
+      "latex": "a_e",
+      "meaning": "kinetic constant $a_k-\\pi\\delta_a/4$ (S078)",
+      "units": "1",
+      "typical": 0.554
+    },
+    {
+      "name": "c_v",
+      "latex": "c_v",
+      "meaning": "rate factor of the normal extension, value 2 (S120 S12)",
+      "units": "1",
+      "typical": 2
+    },
+    {
+      "name": "k_n",
+      "latex": "k_n",
+      "meaning": "vapor-drop constant of a grain-side fill, 0.3161 (S120 S9)",
+      "units": "1",
+      "typical": 0.3161
+    },
+    {
+      "name": "eps_n",
+      "latex": "\\epsilon_n",
+      "meaning": "allowed relative vapor drop during a fill, 1/4 (S120 S10)",
+      "units": "1",
+      "typical": 0.25
+    },
+    {
+      "name": "eps_e",
+      "latex": "\\epsilon_e",
+      "meaning": "allowed lag $\\tau_e/\\tau_\\phi$, 0.1 (S120 S11)",
+      "units": "1",
+      "typical": 0.1
+    },
+    {
+      "name": "Q_max",
+      "latex": "Q_{max}",
+      "meaning": "largest value of the S087 Q fit, 1.26596 (S120 S11)",
+      "units": "1",
+      "typical": 1.26596
+    },
+    {
+      "name": "T_lo",
+      "latex": "T_{lo}",
+      "meaning": "lowest temperature of the brief, 193.15 K (S120 S11)",
+      "units": "K",
+      "typical": 193.15
+    },
+    {
+      "name": "T_hi",
+      "latex": "T_{hi}",
+      "meaning": "highest temperature of the brief, 273.15 K (= T_off in the file)",
+      "units": "K",
+      "typical": 273.15
+    },
+    {
+      "name": "U_imax",
+      "latex": "U_{imax}",
+      "meaning": "largest interface supersaturation, 0.008 (S087)",
+      "units": "1",
+      "typical": 0.008
+    },
+    {
+      "name": "D_e",
+      "latex": "D_e",
+      "meaning": "extension diffusivity $D_v\\rho_{vs}/(c_v\\rho_i)$",
+      "units": "m^2 s^-1",
+      "typical": 6e-15
+    },
+    {
+      "name": "tau_e",
+      "latex": "\\tau_e",
+      "meaning": "extension time over one wall width $\\xi_g^2/D_e$",
+      "units": "s",
+      "typical": 0.02
+    },
+    {
+      "name": "chi_e",
+      "latex": "\\chi_e",
+      "meaning": "grain weight of the extension $wS_m\\min(\\max(1-P_m,0),1)$",
+      "units": "1",
+      "typical": 0.1
+    },
+    {
+      "name": "N_psi",
+      "latex": "N_\\psi",
+      "meaning": "regularized $|\\nabla\\psi_s|^2+\\delta_a^2/\\ell_s^2$",
+      "units": "m^-2",
+      "typical": 600000000000
+    },
+    {
+      "name": "G_e",
+      "latex": "G_e",
+      "meaning": "normal projection $\\nabla\\psi_s\\cdot\\nabla\\phi/N_\\psi$",
+      "units": "1",
+      "typical": 0.1
+    },
+    {
+      "name": "F_ex",
+      "latex": "\\mathbf F_{ex}",
+      "meaning": "extension flux vector (functions F_ex_x, F_ex_y, F_ex_z in the file)",
+      "units": "m",
+      "typical": 1e-08
+    },
+    {
+      "name": "rho_vs_hi",
+      "latex": "\\rho_{vs}(T_{hi})",
+      "meaning": "saturation vapor density at 273.15 K",
+      "units": "kg m^-3",
+      "typical": 0.00485
+    },
+    {
+      "name": "c_v_lo",
+      "latex": "c_{v,lo}",
+      "meaning": "lower bound on $c_v$, $k_n/\\epsilon_n$",
+      "units": "1",
+      "typical": 1.264
+    },
+    {
+      "name": "c_v_hi",
+      "latex": "c_{v,hi}",
+      "meaning": "upper bound on $c_v$ (S120 S11)",
+      "units": "1",
+      "typical": 4.933
+    },
+    {
+      "name": "f_ice",
+      "latex": "f_{ice}",
+      "meaning": "contract ice fraction $w\\phi$",
+      "units": "1",
+      "typical": 0.4
+    },
+    {
+      "name": "f_gas",
+      "latex": "f_{gas}",
+      "meaning": "contract gas fraction $wa_g$",
+      "units": "1",
+      "typical": 0.4
+    },
+    {
+      "name": "m_t",
+      "latex": "m_t",
+      "meaning": "stored water per unit volume $w(\\rho_i\\phi+a_g\\rho_v)$",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "f_exc",
+      "latex": "f_{exc}",
+      "meaning": "contract excess over the pore weight, $f_{ice}+f_{gas}-w$",
+      "units": "1",
+      "typical": 5e-06
+    },
+    {
+      "name": "m_exc",
+      "latex": "m_{exc}",
+      "meaning": "water held by the excess volume, $\\rho_vf_{exc}$",
+      "units": "kg m^-3",
+      "typical": 5e-12
+    },
+    {
+      "name": "w_b",
+      "latex": "w_b",
+      "meaning": "storage weight recovered from the contract fractions",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "psi_b",
+      "latex": "\\psi_b",
+      "meaning": "back map of $\\psi_s$",
+      "units": "1",
+      "typical": 0.97
+    },
+    {
+      "name": "phi_b",
+      "latex": "\\phi_b",
+      "meaning": "back map of $\\phi$",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "m_sh",
+      "latex": "m",
+      "meaning": "sharpening exponent $\\ell_s/\\xi_g$",
+      "units": "1",
+      "typical": 4.08
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Start from S107 and keep everything else",
+      "why": "The work order lets me change only what S120 derived. I copy S107_model.json and change only the $\\phi$ flux, the contract functions and maps, the description, and the new params. The $\\psi_s$, $\\rho_v$ and $T_K$ equations, $F_0$ of $R_\\phi$, the $a_g$ floor and every energy and Gibbs-Thomson function stay byte-identical.",
+      "from": [
+        "given",
+        "A2"
+      ],
+      "operation": "copy S107 model.json; diff against it",
+      "latex": "R_{\\psi_s},\\ R_{\\rho_v},\\ R_{T_K},\\ F_0[R_\\phi],\\ a_g,\\ w,\\ S_m,\\ m_t,\\ e_t,\\ \\tau_\\phi,\\ \\lambda_c,\\ \\rho_{vs},\\ d_0\\ \\text{unchanged}",
+      "check": {
+        "function": "check_unchanged",
+        "printed": "UNCHANGED: functions with changed expr ['f_ice', 'f_gas'] ; removed ['phi_c'] ; added ['D_e', 'tau_e', 'chi_e', 'N_psi', 'G_e', 'F_ex_x', 'F_ex_y', 'F_ex_z', 'rho_vs_hi', 'c_v_lo', 'c_v_hi', 'f_exc', 'm_exc'] ; params changed [] ; params added ['c_v', 'k_n', 'eps_n', 'eps_e', 'Q_max', 'T_lo'] ; energy/GT/a_g functions identical: True"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Extension flux in F_1 of the phi equation",
+      "why": "I transcribe S120 S2-S4 as functions $D_e$, $\\chi_e$, $N_\\psi$, $G_e$ and $F_{ex,x/y/z}$, and add $\\mathbf F_{ex}$ to $F_1$ of $R_\\phi$ next to $S_mW^2\\nabla\\phi$. No S119 relaxation or signed-distance term is present, because S107 had none and none is added. SymPy confirms that each component equals the S120 S4 form.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "substitution of S120 S4 into F_1 of R_phi",
+      "latex": "F_1[R_\\phi]=S_mW^2\\nabla\\phi+\\tau_\\phi D_e\\chi_e\\frac{\\nabla\\psi_s\\cdot\\nabla\\phi}{N_\\psi}\\nabla\\psi_s,\\quad D_e=\\frac{D_v\\rho_{vs}}{c_v\\rho_i},\\ \\chi_e=wS_m\\min(\\max(1-P_m,0),1)",
+      "check": {
+        "function": "check_equations",
+        "printed": "EQUATIONS: phi F1 equals S120 S4 (x,y,z): [True, True, True] ; phi F0 unchanged from S107: True ; psi_s, rho_v, T_K equations unchanged: True"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "The extension rate factor and its bounds",
+      "why": "The extension adds a rate, not a length. Its factor $c_v=2$ (S120 S12) is a param with source S120. Its derived bounds are written as functions $c_{v,lo}$ and $c_{v,hi}$ in the params. Its value rule is the fixed value 2, which lies inside both bounds for every $T$ and $\\alpha_c$. It has no mesh rule of its own because it acts over $\\xi_g$, which the $\\xi_g$ mesh rule already resolves. With the file's choices $W=\\xi_g=h$ the bounds evaluate to the S120 numbers.",
+      "from": [
+        "S2",
+        "given"
+      ],
+      "operation": "evaluate c_v_lo, c_v_hi and tau_e from model.json with pint",
+      "latex": "c_{v,lo}=\\frac{k_n}{\\epsilon_n}=1.264\\le c_v=2\\le c_{v,hi}=\\frac{\\epsilon_ea_e(1-\\rho_{vs}(T_{hi})/\\rho_i)W^3\\rho_ik_BT_{lo}}{Q_{max}\\xi_g^2\\gamma_{iv}m_w}=4.933",
+      "check": {
+        "function": "check_cv",
+        "printed": "CV: c_v_lo = 1.2644 ; c_v_hi = 4.9326 ; c_v = 2.0 inside: True ; tau_e [s] at temp0 -80,-40,0: {-80.0: '5.78', -40.0: '0.0212', 0.0: '0.000392'}"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Output contract and its water identity",
+      "why": "As confirmed in S120.Q1, $f_{ice}=w\\phi$ (unclamped) and $f_{gas}=wa_g$. They are written inline in to_contract. With $a_g$ expanded for $\\phi\\in[0,1]$, which the field bounds enforce, the contract water equals the stored water $m_t$ identically. The fractions sum to $w(1+\\delta_a\\phi)$.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "multiply w by phi and by a_g; form rho_i f_ice + rho_v f_gas; subtract m_t",
+      "latex": "m_t-(\\rho_if_{ice}+\\rho_vf_{gas})=0,\\qquad f_{ice}+f_{gas}-w=\\delta_aw\\phi",
+      "check": {
+        "function": "check_contract",
+        "printed": "CONTRACT: m_t - (rho_i f_ice + rho_v f_gas) = 0 ; f_ice + f_gas - w - delta_a w phi = 0"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Bounded excess from the a_g floor",
+      "why": "The known departure is that $f_{ice}+f_{gas}$ can exceed 1 by $\\delta_aw\\phi\\le\\delta_a=10^{-5}$. The water this excess volume holds is $\\rho_v\\delta_aw\\phi$. With $w,\\phi\\le1$ and $\\rho_v\\le\\rho_{vs}(T_{hi})(1+U_{imax})$ at an ice surface (S087), it is at most $4.9\\times10^{-8}$ kg m$^{-3}$, which is $5.3\\times10^{-11}$ of $\\rho_i$. The file states this and adds the functions $f_{exc}$ and $m_{exc}$.",
+      "from": [
+        "S4",
+        "A3"
+      ],
+      "operation": "bound each factor of $\\rho_v\\delta_aw\\phi$ by its maximum; divide by $\\rho_i$",
+      "latex": "\\frac{m_{exc}}{\\rho_i}=\\frac{\\delta_aw\\phi\\rho_v}{\\rho_i}\\le\\frac{\\delta_a\\rho_{vs}(T_{hi})(1+U_{imax})}{\\rho_i}=5.3\\times10^{-11}",
+      "check": {
+        "function": "check_excess",
+        "printed": "EXCESS: rho_vs(T_hi) = 4.8498e-03 kg/m3 ; volume excess max delta_a = 1e-05 ; water excess max delta_a rho_vs(T_hi)(1+U_imax) = 4.889e-08 kg/m3 ; / rho_i = 5.320e-11 ; without (1+U): 5.277e-11"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "from_contract maps and grain values",
+      "why": "These are the S120 S14 back maps: $w_b$ from the fractions with the floor $\\delta_w$, then $\\psi_b=S_m^{-1}$ and $\\phi_b=f_{ice}/w_b$, clamped. $w_b\\ge\\delta_w$ keeps every map finite at grain points. The grain values are $\\psi_s=\\phi=0$, equal to the maps at harness grain inputs. The round trip through the file's strings is exact to round-off.",
+      "from": [
+        "S4"
+      ],
+      "operation": "solve S4 for w, psi_s, phi; evaluate the file strings at model states and harness inputs",
+      "latex": "w_b=\\min(\\max(f_{ice}+f_{gas}-\\delta_af_{ice},\\delta_w),1),\\ \\psi_b=S_m^{-1}\\Big(\\frac{w_b-\\delta_w}{1-\\delta_w}\\Big),\\ \\phi_b=\\min\\Big(\\max\\Big(\\frac{f_{ice}}{w_b},0\\Big),1\\Big)",
+      "check": {
+        "function": "check_contract",
+        "printed": "CONTRACT: max |S_m(psi_b) - S_m(psi)| = 3.3e-16 ; max |phi_b - phi| = 1.1e-16 ; harness (pore_mask, share) -> (psi_b, phi_b): {(0,0):(0,0),(0,0.5):(0,0),(0,1):(0,0),(1,0):(1,0),(1,0.5):(0.970199,0.500003),(1,1):(0.964685,1.0)} ; non-finite [] ; grain_value psi_s, phi: [0, 0]"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Units of every function and equation",
+      "why": "I evaluate every function of model.json with pint quantities and compare it with its declared units. In each equation, $F_0$ has the units of $\\nabla\\cdot F_1$. $\\mathbf F_{ex}$ is in m, like $S_mW^2\\nabla\\phi$.",
+      "from": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "operation": "pint evaluation of every term",
+      "latex": "[\\mathbf F_{ex}]=[S_mW^2\\nabla\\phi]=\\mathrm m,\\quad [R_\\phi]=[R_{\\psi_s}]=1,\\ [R_{\\rho_v}]=\\mathrm{kg\\,m^{-3}s^{-1}},\\ [R_{T_K}]=\\mathrm{W\\,m^{-3}}",
+      "check": {
+        "function": "check_units",
+        "printed": "UNITS: functions mismatched [] ; equations (F0 units, div F1 same): psi_s dimensionless True, phi dimensionless True, rho_v kg/m3/s True, T_K kg/(m s^3) True ; F_ex_x meter ; S_sh W^2 grad phi meter ; same: True ; D_e meter ** 2 / second"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Grain-side stiffness ratio (known numerical property)",
+      "why": "S120.Q4 asks the file to state the ratio of the extension to the pore diffusion on the grain side. Evaluated from the file at $\\alpha_c=10^{-4}$ and saturation, it is $3.7\\times10^5$ at $-80\\,^\\circ$C and $8.2\\times10^5$ at $0\\,^\\circ$C. S120.Q4 quoted about $3\\times10^5$ at $-80\\,^\\circ$C, and the ratio is larger at $0\\,^\\circ$C because $\\tau_\\phi D_e\\propto D_v\\beta_{sub}/d_0$. The file states both numbers.",
+      "from": [
+        "S2",
+        "S3"
+      ],
+      "operation": "evaluate $\\tau_\\phi D_e/W^2$ from model.json",
+      "latex": "\\frac{\\tau_\\phi D_e}{W^2}=\\frac{\\tau_\\phi}{\\tau_e}\\Big(\\frac{\\xi_g}{W}\\Big)^2\\in[3.7\\times10^5,\\,8.2\\times10^5]",
+      "check": {
+        "function": "check_stiffness",
+        "printed": "STIFF: tau_phi D_e / W^2 at alpha_c = 1e-4, U = 0, temp0 -80, 0: {-80.0: '3.67e+05', 0.0: '8.17e+05'}"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Names, sources and test ranges",
+      "why": "Every name in every expression is a field, field rate or gradient, aux, param or earlier function, and only allowed functions appear. New params cite S120, the step that contains each number. At the test-range corners, the new terms are smooth ($N_\\psi>0$) and the tilt clip is inactive. The hypotheses H1 (S120.Q2), H2 (S120.Q3) and H3 (S119.Q3) are recorded in the file description.",
+      "from": [
+        "S2",
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "operation": "parse every expression; evaluate guards at test-range corners",
+      "latex": "\\{\\text{names}\\}\\subset\\{u,\\partial_tu,\\nabla u,P_m,\\text{params},\\text{earlier functions}\\}",
+      "check": {
+        "function": "check_names",
+        "printed": "NAMES: undeclared/illegal [] ; duplicate params [] ; equations/from_contract cover fields: True ; TESTRANGE: corners inside, no kink of the new terms or tilt clip active: True"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; $T$ from $-80$ to $0\\,^\\circ$C with differences of order 1 K; $\\alpha_c\\in[10^{-4},1]$ (given).",
+    "A2: The base is inputs/S107_model.json, and the changes are those of S120 (S2-S4, S9-S14) with the S120.Q1 reading confirmed by the work order: $f_{ice}=w\\phi$ unclamped, $f_{gas}=wa_g$.",
+    "A3: At ice surfaces, $\\rho_v\\le\\rho_{vs}(T_{hi})(1+U_{imax})$ with $U_{imax}=0.008$ (S087), used to bound the water in the contract excess. The 5.3e-11 is read as this water relative to $\\rho_i$."
+  ],
+  "neglected": [
+    {
+      "effect": "Contract volume excess $f_{ice}+f_{gas}-w=\\delta_aw\\phi$",
+      "why": "Kept and stated as a known departure, at most $10^{-5}$ in volume fraction. The water it holds is at most $5.3\\times10^{-11}\\rho_i$ (S5)."
+    },
+    {
+      "effect": "Dependence of $c_{v,hi}$ on the run-time $W$ and $\\xi_g$",
+      "why": "$c_{v,hi}\\propto W^3/\\xi_g^2$ equals 4.933 at the file's choices $W=\\xi_g=h$. If either length is overridden, the file's function c_v_hi gives the new bound. This is stated in the description."
+    },
+    {
+      "effect": "Removed helper phi_c",
+      "why": "It was used only by the S103 contract, which S120 replaces. No equation used it."
+    }
+  ],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "The text of S119.Q3 (the cause of the 90-degree contact-line behavior) was not in inputs/; only S103, S107, S120, the brief, parameters.json, the schema and the example were. Hypothesis H3 in the model description therefore records it by reference only. Please supply the S119.Q3 text if it should be written out in full."
+    },
+    {
+      "to": "foreman",
+      "text": "I read the 'bounded excess from the a_g floor (at most about 5.3e-11)' as the water held by the excess volume delta_a w phi, relative to rho_i: delta_a rho_vs(T_hi)(1+U_imax)/rho_i = 5.3e-11. The volume-fraction excess itself (f_ice + f_gas - w) is up to delta_a = 1e-5, so ice_fraction + gas_fraction can exceed 1 by 1e-5. Both are stated in the file. Please confirm this is the intended reading."
+    },
+    {
+      "to": "foreman",
+      "text": "Finding: the grain-side stiffness ratio tau_phi D_e/W^2 at alpha_c = 1e-4 is 3.7e5 at -80 C (S120.Q4: about 3e5) but 8.2e5 at 0 C, so the worst case is at the warm end. The file states the range 1e5 to 1e6."
+    }
+  ]
+}

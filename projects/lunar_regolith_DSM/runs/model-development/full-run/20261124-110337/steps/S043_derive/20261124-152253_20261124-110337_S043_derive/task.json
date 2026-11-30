@@ -1,0 +1,47 @@
+{
+  "task_id": "20261124-110337_S043_derive",
+  "goal": "derive",
+  "statement": "Repeat S042 with one change: check.py must be self-contained. It may import only the standard library, sympy and numpy, and nothing from the solver or a module named 'sim'. Every check function must rerun inside your working folder. Scope, as in S042: re-derive the water equation of chosen candidate C with the fixed grain field psi, per unit volume. Evidence: locked test D1_series fails. Its description says that across a 40 um impermeable grain layer the steady vapor flux must be below 1% of the free-gas flux, and that rho_v flattens in both pores, starting from the free-gas linear profile. So the test steps in time from an initial state (this answers S042.Q2). W1 (water conservation) also fails. The parallel-layer vapor tests pass. S042 found that the flux F1 does not leak. The suspect is the vapor storage weight in F0 (S014's weight 1), which differs from the flux weighting. Show in graded steps: (1) the storage weight in F0 and the exchange term, consistent with the flux weighting, so that contract water (ice plus vapor) is conserved; (2) that F1 vanishes in grain and the grain surface is no-flux; (3) the reduction at psi = 1 against S013/S014, stating any difference; (4) the regularization that keeps the equation well posed at psi = 0, as a named quantity. Justify it from parameters.json values whose defining equations are in the same form (section 4), or from eps. Do not type a number. Say whether its value is derived or chosen.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen model (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...). Declare every symbol and function you use in symbols, with units and a typical SI value at -20 C; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example phi(x, y, z, t).",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm, around -20 C, as in the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

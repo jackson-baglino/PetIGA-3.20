@@ -1,0 +1,88 @@
+{
+ "id": "RP_GT_R5",
+ "claim": "Gibbs-Thomson: vapor in a closed box equilibrates with an ice disk of radius 5 um at rho_v/rho_vs - 1 = d0/R (0.000203) to 8 %, settled to 10 % of d0/R between the last two snapshots, with the disk radius within 10 % of its start. No grain.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 30.0,
+  "grid": [
+   147,
+   147,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 64827,
+  "dofs_per_rank": 64827
+ },
+ "started": "20261130-063718",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S146_test/RP_GT_R5/20261130-063718_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S146_test/RP_GT_R5/runs/r3_GT_box22um_N147/2026-11-30__06.37.18_r3_GT_isothermal_2e4s_md_RP_GT_R5",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S146_test/RP_GT_R5/runs/r3_GT_box22um_N147/2026-11-30__06.37.18_r3_GT_isothermal_2e4s_md_RP_GT_R5",
+  "radius_setup": 5e-06,
+  "u_measured": 0.00020269571060449465,
+  "u_expected": 0.00020300981004907413,
+  "err": -0.0015472131346930817,
+  "tol": 0.08,
+  "err_vs_R_area": -0.0009307887097872447,
+  "u_first_snapshot": 2.220446049250313e-16,
+  "u_prev_snapshot": 0.00020269527211236316,
+  "settle": 2.159955380420874e-06,
+  "settle_tol": 0.1,
+  "R_half_first": 5.000000000000001e-06,
+  "last": {
+   "u": 0.00020269571060449465,
+   "T_gas": -20.000000537333168,
+   "rho_gas": 0.000884536010610302,
+   "rho_spread_over_rhovs": 3.941358826839654e-09,
+   "R_half": 5.0005958311188445e-06,
+   "R_area": 5.0036830971868386e-06,
+   "centre": [
+    1.1000000000220647e-05,
+    1.0999999999552932e-05
+   ],
+   "n_gas_nodes": 18012,
+   "n_band_nodes": 784
+  },
+  "u_evo_t": [
+   12998.308035299802,
+   13998.3080352998,
+   14998.308035299799,
+   15998.308035299797,
+   16998.308035299797,
+   17998.308035299797,
+   18998.308035299797,
+   20000.0
+  ],
+  "u_evo": [
+   0.00020264234267286518,
+   0.0002026430467454432,
+   0.00020264369549072292,
+   0.00020264429395089323,
+   0.0002026448457403962,
+   0.0002026453549961449,
+   0.00020264582505613582,
+   0.00020264625958943405
+  ],
+  "pass": true,
+  "exit": 0
+ },
+ "pass": true,
+ "wall_seconds": 136.1
+}

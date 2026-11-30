@@ -1,0 +1,121 @@
+{
+  "check": "choose",
+  "pass": true,
+  "details": {
+    "candidates": [
+      "A: thin-interface ice-vapor phase field with smoothed-boundary grains",
+      "B: grand-potential phase field with smoothed-boundary grains",
+      "C: sharp-interface front tracking or level set",
+      "D: multi-phase-field with grain, ice and gas as separate phases",
+      "E: kinetic-limited Allen-Cahn mean-curvature flow (Snow3D type)"
+    ],
+    "chosen": "A: thin-interface ice-vapor phase field with smoothed-boundary grains"
+  },
+  "checks": [
+    {
+      "check": "four candidates",
+      "pass": true,
+      "details": "5 candidates"
+    },
+    {
+      "check": "all criteria scored 0-3",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "chosen is a candidate",
+      "pass": true,
+      "details": "A: thin-interface ice-vapor phase field with smoothed-boundary grains"
+    },
+    {
+      "check": "chosen fits the computational constraint",
+      "pass": true,
+      "details": "criterion 12 score 2"
+    },
+    {
+      "check": "cited claims exist",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "cited claims passed the quote check",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "the choice rests on checked claims for criteria 1-4",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "fields listed",
+      "pass": true,
+      "details": 4
+    },
+    {
+      "check": "equations listed",
+      "pass": true,
+      "details": 6
+    },
+    {
+      "check": "numerical lengths listed (empty if none)",
+      "pass": true,
+      "details": 3
+    },
+    {
+      "check": "literature gaps listed (empty if none)",
+      "pass": true,
+      "details": 6
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": [
+        {
+          "step": "S1",
+          "function": null,
+          "rerun": "no check named"
+        },
+        {
+          "step": "S2",
+          "function": null,
+          "rerun": "no check named"
+        },
+        {
+          "step": "S3",
+          "function": "check_choice",
+          "rerun_ok": true,
+          "rerun_printed": " OK, 5 candidates, all 12 criteria scored; chosen = A:\n   A: [2, 2, 3, 3, 2, 1, 2, 2, 2, 2, 3, 2] sum(1-11) = 24 crit12 = 2\n   B: [2, 2, 3, 3, 2, 1, 1, 2, 2, 1, 3, 2] sum(1-11) = 22 crit12 = 2\n   C: [3, 3, 3, 2, 3, 1, 3, 3, 3, 2, 2, 0] sum(1-11) = 28 crit12 = 0\n   D: [2, 1, 3, 2, 1, 2, 1, 1, 2, 1, 2, 2] sum(1-11) = 18 crit12 = 2\n   E: [1, 1, 1, 0, 0, 0, 0, 2, 2, 3, 1, 3] sum(1-11) = 11 crit12 = 3\n",
+          "rerun_error": null
+        },
+        {
+          "step": "S4",
+          "function": "check_affordability",
+          "rerun_ok": true,
+          "rerun_printed": "v*beta_sub=0.00141 m\nT=273 K alpha=0.001 beta_sub=7.06 s/m  D_v*beta_sub=0.000141 m\nT=273 K alpha=1 beta_sub=0.00706 s/m  D_v*beta_sub=1.41e-07 m\nW=2e-06 m h=5e-07 m nodes=1.76e+04 unknowns(3 fields)=5.27e+04  limit=8e5 -> fits\nW=1e-06 m h=2.5e-07 m nodes=6.97e+04 unknowns(3 fields)=2.09e+05  limit=8e5 -> fits\nW=5e-07 m h=1.25e-07 m nodes=2.78e+05 unknowns(3 fields)=8.33e+05  limit=8e5 -> exceeds\n",
+          "rerun_error": null
+        },
+        {
+          "step": "S5",
+          "function": "check_choice",
+          "rerun_ok": true,
+          "rerun_printed": " OK, 5 candidates, all 12 criteria scored; chosen = A:\n   A: [2, 2, 3, 3, 2, 1, 2, 2, 2, 2, 3, 2] sum(1-11) = 24 crit12 = 2\n   B: [2, 2, 3, 3, 2, 1, 1, 2, 2, 1, 3, 2] sum(1-11) = 22 crit12 = 2\n   C: [3, 3, 3, 2, 3, 1, 3, 3, 3, 2, 2, 0] sum(1-11) = 28 crit12 = 0\n   D: [2, 1, 3, 2, 1, 2, 1, 1, 2, 1, 2, 2] sum(1-11) = 18 crit12 = 2\n   E: [1, 1, 1, 0, 0, 0, 0, 2, 2, 3, 1, 3] sum(1-11) = 11 crit12 = 3\n",
+          "rerun_error": null
+        },
+        {
+          "step": "S6",
+          "function": "check_choice",
+          "rerun_ok": true,
+          "rerun_printed": " OK, 5 candidates, all 12 criteria scored; chosen = A:\n   A: [2, 2, 3, 3, 2, 1, 2, 2, 2, 2, 3, 2] sum(1-11) = 24 crit12 = 2\n   B: [2, 2, 3, 3, 2, 1, 1, 2, 2, 1, 3, 2] sum(1-11) = 22 crit12 = 2\n   C: [3, 3, 3, 2, 3, 1, 3, 3, 3, 2, 2, 0] sum(1-11) = 28 crit12 = 0\n   D: [2, 1, 3, 2, 1, 2, 1, 1, 2, 1, 2, 2] sum(1-11) = 18 crit12 = 2\n   E: [1, 1, 1, 0, 0, 0, 0, 2, 2, 3, 1, 3] sum(1-11) = 11 crit12 = 3\n",
+          "rerun_error": null
+        },
+        {
+          "step": "S7",
+          "function": null,
+          "rerun": "no check named"
+        }
+      ]
+    }
+  ],
+  "exit": 0
+}

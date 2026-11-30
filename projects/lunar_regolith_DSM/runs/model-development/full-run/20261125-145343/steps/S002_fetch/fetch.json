@@ -1,0 +1,96 @@
+{
+ "made": "2026-11-25T15:03:08",
+ "tool": "lit_fetch.py",
+ "candidates": "runs/model-development/full-run/20261125-145343/steps/S001_search/candidates.json",
+ "candidates_sha256": "8c537455862af89d75332723f714ce37b1bf7344a9719494726aa6127ca1129f",
+ "picks": [
+  "c04",
+  "c11",
+  "c08",
+  "c01"
+ ],
+ "dry_run": false,
+ "zotero_only": true,
+ "statuses": {
+  "already_in_library": 2,
+  "added": 2
+ },
+ "papers": [
+  {
+   "pick": "c04",
+   "status": "already_in_library",
+   "id": "c04",
+   "title": "Snow Equi‐Temperature Metamorphism Described by a Phase‐Field Model Applicable on Micro‐Tomographic Images: Prediction of Microstructural and Transport Properties",
+   "doi": "10.1029/2022ms002998",
+   "arxiv_id": null,
+   "paper_id": "bouvet_2022_d195"
+  },
+  {
+   "pick": "c11",
+   "status": "already_in_library",
+   "id": "c11",
+   "title": "Phase-field modeling of dry snow metamorphism",
+   "doi": "10.1103/physreve.79.031502",
+   "arxiv_id": null,
+   "paper_id": "kaempfer_plapp_2009"
+  },
+  {
+   "pick": "c08",
+   "status": "added",
+   "id": "c08",
+   "title": "Multiscale modeling of heat and mass transfer in dry snow: influence of the condensation coefficient and comparison with experiments",
+   "doi": "10.5194/tc-18-4285-2024",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "XA8XCCI6",
+   "sha256": "f00d0849170b3016773a30d9b6f15f929695b3bdf5d4fbc6a22a7d5f5c9abce6",
+   "size": 6029215,
+   "doi_used": "10.5194/tc-18-4285-2024",
+   "paper_id": "bouvet_2024_3aa7",
+   "metadata_source": "crossref",
+   "pages": 29,
+   "equations": 114,
+   "numbered_equations": 95,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c01",
+   "status": "added",
+   "id": "c01",
+   "title": "Ice Sintering by Sublimation and Condensation",
+   "doi": "10.1021/acs.jpclett.5c00050",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "DLAMPE2J",
+   "sha256": "972387f9e920a50757921f87b6a613762079fcf93ad01e308badd2b6afe5ac09",
+   "size": 4153804,
+   "doi_used": "10.1021/acs.jpclett.5c00050",
+   "paper_id": "demmenie_2025_ea90",
+   "metadata_source": "crossref",
+   "pages": 6,
+   "equations": 3,
+   "numbered_equations": 3,
+   "failed_pages": 0
+  }
+ ],
+ "index": {
+  "papers": 18,
+  "n_chunks": 9086,
+  "by_kind": {
+   "claim": {
+    "chunks": 230,
+    "papers": 9
+   },
+   "equation": {
+    "chunks": 1219,
+    "papers": 18
+   },
+   "page": {
+    "chunks": 7637,
+    "papers": 18
+   }
+  },
+  "built_at": "2026-11-25T15:03:08",
+  "files_sha256": "abfac1fd3f7ea97b69fc6382a02d8bd21afe3c98931a6dcc2a096d2700fecd2f"
+ }
+}

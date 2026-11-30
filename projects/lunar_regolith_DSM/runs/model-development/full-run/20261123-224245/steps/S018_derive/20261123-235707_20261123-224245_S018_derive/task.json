@@ -1,0 +1,47 @@
+{
+  "task_id": "20261123-224245_S018_derive",
+  "goal": "derive",
+  "statement": "Derive one relation only: the saturation vapor density over flat ice, rho_vsI as a function of the field T (degrees C), as used in the S017 phi equation and in the S014 water equation. Use the form used by the current model (Kaempfer & Plapp 2009 / Moure & Fu 2024). Cite claim IDs, or give the printed equation number and page marked 'equation, not quote-checked'. Write it with declared functions only (e.g. exp) and named parameters from parameters.json, such as a reference saturation density, a reference temperature, latent heat, the gas constant of water vapor and the 0 C offset in K. Use no power law with a symbolic exponent, no Python keywords as names, and no numbers from memory. Check units: kg m^-3. Show that it is consistent with how S017 uses it and with the equilibrium rho_v = rho_vsI(T)(1 + d0*kappa). Also state whether 'cosd' in S017 is the constant cosine of the contact angle, and if so rename it as a scalar parameter (e.g. cos_theta). Flag any parameter that may be missing from parameters.json.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen model (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...). Declare every symbol and function you use in symbols, with units and a typical SI value at -20 C; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example phi(x, y, z, t).",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm, around -20 C, as in the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

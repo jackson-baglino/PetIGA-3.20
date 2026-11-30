@@ -1,0 +1,35 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 1
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'psi', 'rho_v']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "1 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": "kg / m ** 3 / s"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "11 of 11 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: units of w: kilogram / meter ** 3 ; value at phi=1/2: 459.50042434263855 kilogram / meter ** 3\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: x_SE(phi_w=0) = -1 ; rho_SE(phi_w=0) = rho_i\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: MF14(two-phase) - (d_t w - div q) = 0\\nS3: units d_t w: kilogram / meter ** 3 / second ; div q: kilogram / meter ** 3 / second ; same: True\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: integrand = True\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: psi div q - [div(psi q) - q.grad psi] = 0\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'S6: -int q dpsi/ds ds = -q0 ; n_Gamma = -x_hat points into the grain, so q.n_Gamma = -q0 and the term equals -(q.n_Gamma)... -> True\\nS6: -q.grad psi - |grad psi| q.n_Gamma = 0\\n', 'rerun_error': None}, {'step': 'S7', 'function': 'check_s7', 'rerun_ok': True, 'rerun_printed': 'S7: psi*(pore eq) - [psi d_t w - div(psi q) + q.grad psi] = 0\\n', 'rerun_error': None}, {'step': 'S8', 'function': 'check_s8', 'rerun_ok': True, 'rerun_printed': '(rho_v(x, y, z, t), y) + D_v*psi(x, y, z)*Derivative(phi(x, y, z, t), z)*Derivative(rho_v(x, y, z, t), "
+    }
+  ],
+  "exit": 0
+}

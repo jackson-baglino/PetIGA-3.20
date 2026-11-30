@@ -1,0 +1,55 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_fetch.py --candidates runs/model-development/full-run/20261125-145343/steps/S001_search/candidates.json --pick c13,c07,c18,c23 --zotero-only --out runs/model-development/full-run/20261125-145343/steps/S024_fetch
+--- stdout
+c13: adding from zotero (MinerU extraction; this takes minutes)
+c13: added jafari_2020_51fe pages=25 equations=18
+c07: adding from zotero (MinerU extraction; this takes minutes)
+c07: added legagneux_2005_90bd pages=12 equations=13
+c18: adding from zotero (MinerU extraction; this takes minutes)
+c18: added braun_2024_cdcd pages=16 equations=28
+c23: adding from zotero (MinerU extraction; this takes minutes)
+c23: added chen_2010_1e03 pages=7 equations=1
+{
+ "fetch": "runs/model-development/full-run/20261125-145343/steps/S024_fetch/fetch.json",
+ "statuses": {
+  "added": 4
+ },
+ "papers": [
+  {
+   "pick": "c13",
+   "paper_id": "jafari_2020_51fe",
+   "source": "zotero",
+   "status": "added",
+   "pages": 25,
+   "equations": 18
+  },
+  {
+   "pick": "c07",
+   "paper_id": "legagneux_2005_90bd",
+   "source": "zotero",
+   "status": "added",
+   "pages": 12,
+   "equations": 13
+  },
+  {
+   "pick": "c18",
+   "paper_id": "braun_2024_cdcd",
+   "source": "zotero",
+   "status": "added",
+   "pages": 16,
+   "equations": 28
+  },
+  {
+   "pick": "c23",
+   "paper_id": "chen_2010_1e03",
+   "source": "zotero",
+   "status": "added",
+   "pages": 7,
+   "equations": 1
+  }
+ ],
+ "index_papers": 30
+}
+
+--- stderr
+warning: invalid marked content and clip nesting
+

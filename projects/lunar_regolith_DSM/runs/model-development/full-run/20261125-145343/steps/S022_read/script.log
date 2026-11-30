@@ -1,0 +1,39 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_read.py --paper-id chadwick_2018_c8fb --questions runs/model-development/full-run/20261125-145343/steps/S022_read/questions.json --out runs/model-development/full-run/20261125-145343/steps/S022_read/untrusted
+--- stdout
+{
+ "paper_id": "chadwick_2018_c8fb",
+ "copy": "37922be4f17e8bfd",
+ "pages": 16,
+ "questions": 5,
+ "claims": 34,
+ "claims_by_question": {
+  "Q1": 8,
+  "Q2": 8,
+  "Q3": 4,
+  "Q4": 11,
+  "Q5": 6
+ },
+ "quote_ok": 33,
+ "quote_on_cited_page": 34,
+ "symbols": 28,
+ "flags": 9,
+ "equations_mineru": 34,
+ "equations_mineru_numbered": 33,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {
+  "0": 34
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 129806,
+  "cache_read_input_tokens": 18777,
+  "output_tokens": 21577,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}
+
+--- stderr
+

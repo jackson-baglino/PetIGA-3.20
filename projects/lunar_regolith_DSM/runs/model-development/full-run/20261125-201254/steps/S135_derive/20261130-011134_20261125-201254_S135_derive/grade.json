@@ -1,0 +1,235 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 21
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'rho_v', 'T_K', 'pore_mask', 'S_g', 'w_wt', 'phi_e', 'a_s', 'f_ice', 'f_gas', 'm_t', 'C_v', 'e_t', 'k_v', 'G_n', 'J_x', 'J_y', 'J_z', 'D_v', 'tau_phi', 'G_lim', 'f_dw', 'g_tl', 'U_s', 'lam_c', 'F_wet', 'I_c', 'rho_vc', 'T_c']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "21 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 8",
+      "pass": true,
+      "details": "J / K / m ** 3"
+    },
+    {
+      "check": "equation 8 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 9",
+      "pass": true,
+      "details": "J / m ** 3"
+    },
+    {
+      "check": "equation 9 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 10",
+      "pass": true,
+      "details": "W / K / m"
+    },
+    {
+      "check": "equation 10 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 11",
+      "pass": true,
+      "details": "K * kg / m ** 3"
+    },
+    {
+      "check": "equation 11 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 12",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 12 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 13",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 13 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 14",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 14 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 15",
+      "pass": true,
+      "details": "kg / m ** 3 / s"
+    },
+    {
+      "check": "equation 15 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 16",
+      "pass": true,
+      "details": "W / m ** 3"
+    },
+    {
+      "check": "equation 16 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 17",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 17 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 18",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 18 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 19",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 19 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 20",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 20 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 21",
+      "pass": true,
+      "details": "K"
+    },
+    {
+      "check": "equation 21 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "16 of 16 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': \"2 = 1.5h) ; int(S-H) ds = +1.25e-03 h ; int|S'| ds = 1.000000 ; int_grain S ds = 0.2038 h\\nS1: no grain: max |sum_A N_A - 1| = 2.2e-16 -> S_g = 1, grad S_g = 0\\nS1: 2D disk (R = 12 h): grain area model int(1-S_g) = 448.0000 h^2 ; voxel count = 448.0000 h^2 ; pi R^2 = 452.3893 h^2 ; S2 range [0.000,1.000]\\nS1: curved-wall shift: B-spline p h^2 kappa/24 = 7.50e-10 m ; S123 ell_s^2 kappa/2 = 7.50e-08 m\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': \"2 = 1.5h) ; int(S-H) ds = +1.25e-03 h ; int|S'| ds = 1.000000 ; int_grain S ds = 0.2038 h\\nS1: no grain: max |sum_A N_A - 1| = 2.2e-16 -> S_g = 1, grad S_g = 0\\nS1: 2D disk (R = 12 h): grain area model int(1-S_g) = 448.0000 h^2 ; voxel count = 448.0000 h^2 ; pi R^2 = 452.3893 h^2 ; S2 range [0.000,1.000]\\nS1: curved-wall shift: B-spline p h^2 kappa/24 = 7.50e-10 m ; S123 ell_s^2 kappa/2 = 7.50e-08 m\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_s8', 'rerun_ok': True, 'rerun_printed': 'kg m^-2\\nS8: T=233.15: latent energy of that exchange L dM = 1.49e-04 J m^-2 ; band vapor stock (delta_a+delta_w) rho_vs p h = 3.94e-16 kg m^-2\\nS8: T=273.15: latent energy of that exchange L dM = 1.49e-04 J m^-2 ; band vapor stock (delta_a+delta_w) rho_vs p h = 1.60e-14 kg m^-2\\nS8: bulk ice: w(P=1) = 1.0000000000 at t = 0 and all t (no snap) ; S123 snap transferred rho_i delta_a = 9.19e-03 kg m^"
+    }
+  ],
+  "exit": 0
+}

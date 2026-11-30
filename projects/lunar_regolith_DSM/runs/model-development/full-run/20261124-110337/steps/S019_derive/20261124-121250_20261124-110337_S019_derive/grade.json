@@ -1,0 +1,25 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 0
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'psi', 'rho_v', 'T', 'f_ice', 'f_gas', 'D_v']"
+    },
+    {
+      "check": "parses",
+      "pass": false,
+      "details": "symbol name 'Lambda' is reserved"
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "11 of 11 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: N(0) = 0 ; N(1) = 0 ; N/phi polynomial: True ; N/(1-phi) polynomial: True\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: N*phi - m0*phi^2 = 0 ; m0 = (phi - 1)*(Lambda*phi**2*psi - Lambda*phi*psi - cos_theta*eps*gradpsi - 2*phi*psi + psi)\\nS2: 1D explicit run, |Lambda| up to 4.68: min phi over run = 0.000e+00, max = 1.000000\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': \"S3: interior roots of -f'+Lambda g (besides 0,1): [(Lambda - sqrt(Lambda**2 + 4) + 2)/(2*Lambda), (Lambda + sqrt(Lambda**2 + 4) + 2)/(2*Lambda)]\\nS3: with Lambda = -a1 (sigma = -d0/eps): ['0.8385', '-0.2385'] ; Lambda*rho_i/(lambda rho_vs) check a1 eps/d0 * (-d0/eps) = -5.0\\nS3: N(psi=1, Lambda=-a1) near 0: -phi\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': ',1] for psi in [0,1]: True  (min f_ice +0, min f_gas +0)\\nS4: phi = +1: all fractions in [0,1] for psi in [0,1]: True  (min f_ice +0, min f_gas +0)\\nS4: phi = +1: all fractions in [0,1] for psi in [0,1]: False  (min f_ice +0, min f_gas -0.001)\\nS4: phi = +1.1: all fractions in [0,1] for psi in [0,1]: False  (min f_ice +0, min f_gas -0.1)\\nS4: f_ice+f_gas-psi = 0 ; round trip f_ice/(f_ice+f_gas) = phi\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': "
+    }
+  ],
+  "exit": 1
+}

@@ -1,0 +1,88 @@
+{
+ "id": "RP_GT_m60_T0m20",
+ "claim": "Gibbs-Thomson at the local temperature, not the reference temperature: R3GT_R5_m60 with the model's reference temperature temp0 at -20 C while the gas is at -60 C. The vapor must still settle at d0(-60 C)/R = 0.0002411, to 8 %; a model that fixed d0 and rho_vs at temp0 would give d0(-20 C)/R = 0.0002030, 16 % low, and fail.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 30.0,
+  "grid": [
+   147,
+   147,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 64827,
+  "dofs_per_rank": 64827
+ },
+ "started": "20261130-064239",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S148_test/RP_GT_m60_T0m20/20261130-064239_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S148_test/RP_GT_m60_T0m20/runs/r3_GT_box22um_N147/2026-11-30__06.42.39_r3_GT_isothermal_m60C_md_RP_GT_m60_T0m20",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S148_test/RP_GT_m60_T0m20/runs/r3_GT_box22um_N147/2026-11-30__06.42.39_r3_GT_isothermal_m60C_md_RP_GT_m60_T0m20",
+  "radius_setup": 5e-06,
+  "u_measured": 0.00024073300062710246,
+  "u_expected": 0.00024110694040980135,
+  "err": -0.0015509291522811663,
+  "tol": 0.08,
+  "err_vs_R_area": -0.0009342927890670927,
+  "u_first_snapshot": -3.3306690738754696e-16,
+  "u_prev_snapshot": 0.00024073199558460878,
+  "settle": 4.1684511112180206e-06,
+  "settle_tol": 0.1,
+  "R_half_first": 5.000000000000001e-06,
+  "last": {
+   "u": 0.00024073300062710246,
+   "T_gas": -59.999999969587954,
+   "rho_gas": 1.1009125044149655e-05,
+   "rho_spread_over_rhovs": 6.673483703609887e-09,
+   "R_half": 5.0005947671652225e-06,
+   "R_area": 5.003683105530358e-06,
+   "centre": [
+    1.100000000096103e-05,
+    1.099999999752405e-05
+   ],
+   "n_gas_nodes": 18012,
+   "n_band_nodes": 784
+  },
+  "u_evo_t": [
+   1012119.2408315483,
+   1068353.373350583,
+   1124587.5058696177,
+   1180821.6383886524,
+   1237055.770907687,
+   1293289.9034267217,
+   1333102.250175226,
+   1359636.326018386
+  ],
+  "u_evo": [
+   0.0002407337289362932,
+   0.00024073434007121364,
+   0.0002407349150836957,
+   0.00024073545551117626,
+   0.00024073596410789655,
+   0.000240736441980971,
+   0.00024073676215019546,
+   0.00024073696948190282
+  ],
+  "pass": true,
+  "exit": 0
+ },
+ "pass": true,
+ "wall_seconds": 146.9
+}

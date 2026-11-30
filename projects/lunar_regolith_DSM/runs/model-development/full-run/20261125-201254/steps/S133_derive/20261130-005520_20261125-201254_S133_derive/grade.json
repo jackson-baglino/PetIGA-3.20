@@ -1,0 +1,75 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 5
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['psi_s', 'phi', 'psi_s0', 'phi0', 'pore_mask', 'phi_b', 'chi_g']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "5 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": "1 / m ** 2"
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "13 of 14 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: psi_b(ice) = 0.9647, psi_b(gas) = 1.0000, w(ice) = 0.99999000, dw = 1.000e-05, rho_i dw = 9.190e-03 kg/m3 ; T=193.15: rho_i*dw/rho_vs = 1.49e+04; T=273.15: rho_i*dw/rho_vs = 1.89\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: no-grain residual = 0 ; flat wall residual grain side = 0, pore side = 0 ; jump of psi at wall = 0, jump of dpsi/ds = 0\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: w_dt at psi_s_t = 0 -> 0\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: max |discrete residual| = 6.22e-13 ; psi range [0.0937, 0.9996] ; min psi in grain = 9.374e-02 > 0 ; min lap psi on interior grain nodes = 2.500e+11 1/m2 (>0) ; local maxima of psi inside grain: 0\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: f_ice - (w0/w_b) I = 0 ; f_gas - (w0/w_b) G = 0 (for G >= delta_a I)\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'S6: on model states I + G - delta_a I = w (>= delta_w, so never in Omega_g) ; back map phi = phi\\n', 'rerun_error': None}, {'step': 'S7', 'function': None, 'rerun': 'no check named'}, {'step': 'S8', 'function': 'check_s8', 'rerun_ok': True, 'rerun_printed': 'S8: grain nodes 5020, exits not fo"
+    }
+  ],
+  "exit": 0
+}

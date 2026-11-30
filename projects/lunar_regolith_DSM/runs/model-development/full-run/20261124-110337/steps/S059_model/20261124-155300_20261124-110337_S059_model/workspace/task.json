@@ -1,0 +1,16 @@
+{
+  "task_id": "20261124-110337_S059_model",
+  "goal": "model",
+  "statement": "Update model.json for chosen candidate C. Start from S044's passing model.json and change only the phi-equation kinetics, as S058 derived and graded and as answered in S058.Q1. Keep lambda_phi unchanged. In tau_phi, remove the old diffuse-layer correction term that used a2 and D_heat, and add S058's heat term with the new eps-free names drho_vs0 and I_k. Remove a2 and D_heat if nothing else uses them. Every eps-dependent quantity keeps the name it has in S058, and eps is read from the solver. Per S058.Q4: check model_format.schema.json for a declared log function. If log is declared, use it for I_k. If not, write I_k with declared functions only, or say in the answer that it cannot be done. Do not type a computed number, and do not add anything to parameters.json. Every value must come from parameters.json. Keep the gas-side extrapolated reference convention from S058 A5 and state it in the answer. Change nothing else: the water, energy and contract maps stay as in S044. Do not tune toward any test.\n\nYour inputs are in inputs/: goal.md (the goal brief; sections 6 and 7 define the required format and the output contract), parameters.json, model_format.schema.json (the exact JSON schema the code generator reads) and model_example.json (a small valid example: heat conduction through grains), the chosen model (*choice.json) and the passing derivation answers. Write model.json in your working folder: every equation of the chosen model in the form F0 - div(F1) = 0, with its fields (each with units, bounds where the field is physically bounded, and a test_range of typical values), the fixed grain field psi as an aux field, the parameters (numbers from parameters.json with their units, or solver values through 'from'), helper functions, to_contract for ice_fraction, gas_fraction, T and rho_v, and from_contract for every field. The grain fraction is 1 - psi, so ice_fraction + gas_fraction must equal psi everywhere. Inside a grain (psi = 0) a field may have no meaning, and a map such as ice_fraction/psi is 0/0 there: give such a field a 'grain_value' (its value where psi = 0, e.g. \"0\"), which from_contract uses at psi = 0 and nowhere else; every contract map must give finite values at psi = 0. Temperatures in the solver are in degrees C (temp0 = -20). The unknowns must include T (degrees C) and rho_v (kg m^-3) under exactly those names. Every physical number must be a value from parameters.json (as a param whose value equals it, or a solver value through 'from'); only integers and simple fractions may appear bare. Write the energy equation per unit volume so its F1 is the heat flux, and the water equation per unit volume so its F1 is the vapor mass flux. Keep every term the derivation kept. In scratch/check.py check what you can (units with pint, that the equations equal your derivation's results with SymPy) and name those checks in your steps. Return status done with result_expr \"\".",
+  "symbols": [],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm, around -20 C, as in the brief"
+  ],
+  "deliverable": {
+    "kind": "file",
+    "allowed_names": [],
+    "notes": "model.json in the working folder; result_expr is empty"
+  },
+  "hand_estimate": null
+}

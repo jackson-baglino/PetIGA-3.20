@@ -1,0 +1,41 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_read.py --paper-id pinzer_2012_6753 --questions /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-145343/steps/S033_read/questions.json --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-145343/steps/S033_read/untrusted
+--- stdout
+{
+ "paper_id": "pinzer_2012_6753",
+ "copy": "f167ba16c29ec0a2",
+ "pages": 15,
+ "questions": 5,
+ "claims": 46,
+ "claims_by_question": {
+  "Q1": 2,
+  "Q2": 3,
+  "Q3": 10,
+  "Q4": 23,
+  "Q5": 16
+ },
+ "quote_ok": 44,
+ "quote_on_cited_page": 44,
+ "symbols": 36,
+ "flags": 9,
+ "equations_mineru": 8,
+ "equations_mineru_numbered": 8,
+ "quote_found_on_one_other_page": 1,
+ "page_offsets": {
+  "-1": 1,
+  "0": 44
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 124475,
+  "cache_read_input_tokens": 128426,
+  "output_tokens": 28122,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}
+
+--- stderr
+warning: invalid marked content and clip nesting
+

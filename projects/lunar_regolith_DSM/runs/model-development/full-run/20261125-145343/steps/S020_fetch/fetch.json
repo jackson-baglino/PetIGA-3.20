@@ -1,0 +1,46 @@
+{
+ "made": "2026-11-25T16:20:13",
+ "tool": "lit_fetch.py",
+ "candidates": "runs/model-development/full-run/20261125-145343/steps/S017_search/candidates.json",
+ "candidates_sha256": "316382950095544a26c2c0af713bfe35758aa98523958089f20b29786125523e",
+ "picks": [
+  "c05",
+  "c06",
+  "c18"
+ ],
+ "dry_run": false,
+ "zotero_only": true,
+ "statuses": {
+  "already_in_library": 3
+ },
+ "papers": [
+  {
+   "pick": "c05",
+   "status": "already_in_library",
+   "id": "c05",
+   "title": "Phase-field method for computationally efficient modeling of solidification with arbitrary interface kinetics",
+   "doi": "10.1103/physreve.53.r3017",
+   "arxiv_id": null,
+   "paper_id": "karma_1996_a842"
+  },
+  {
+   "pick": "c06",
+   "status": "already_in_library",
+   "id": "c06",
+   "title": "Numerical Modeling of Localized Corrosion Using Phase-Field and Smoothed Boundary Methods",
+   "doi": "10.1149/2.0701810jes",
+   "arxiv_id": null,
+   "paper_id": "chadwick_2018_c8fb"
+  },
+  {
+   "pick": "c18",
+   "status": "already_in_library",
+   "id": "c18",
+   "title": "Diffuse interface simulation of ternary fluids in contact with solid",
+   "doi": "10.1016/j.jcp.2015.12.054",
+   "arxiv_id": null,
+   "paper_id": "zhang_2016_4685"
+  }
+ ],
+ "index": null
+}

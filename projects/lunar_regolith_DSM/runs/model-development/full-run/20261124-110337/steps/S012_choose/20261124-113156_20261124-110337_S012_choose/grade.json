@@ -1,0 +1,95 @@
+{
+  "check": "choose",
+  "pass": true,
+  "details": {
+    "candidates": [
+      "A: two-phase ice/vapor phase field, grains only at the domain boundary",
+      "B: three-phase field (ice, gas, grain as a phase)",
+      "C: fixed grain field psi in a two-phase ice/vapor phase field (smoothed-boundary / diffuse-solid) with a wetting term",
+      "D: interfacially consistent multi-phase formulation (sintering type, Yang et al. 2023 Model II)",
+      "E: compound-droplet multi-component Cahn-Hilliard with a fixed solid component (Yang et al. 2023, compound droplets)",
+      "F: kinetic-limited volume-conserving Allen-Cahn with a nonlocal Lagrange multiplier (Bouvet et al. 2022)"
+    ],
+    "chosen": "C: fixed grain field psi in a two-phase ice/vapor phase field (smoothed-boundary / diffuse-solid) with a wetting term"
+  },
+  "checks": [
+    {
+      "check": "four candidates",
+      "pass": true,
+      "details": "6 candidates"
+    },
+    {
+      "check": "all criteria scored 0-3",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "chosen is a candidate",
+      "pass": true,
+      "details": "C: fixed grain field psi in a two-phase ice/vapor phase field (smoothed-boundary / diffuse-solid) with a wetting term"
+    },
+    {
+      "check": "chosen fits the solver form",
+      "pass": true,
+      "details": "criterion 6 score 3"
+    },
+    {
+      "check": "cited claims exist",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "cited claims passed the quote check",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "the choice rests on checked claims for criteria 1-4",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "fields listed",
+      "pass": true,
+      "details": 4
+    },
+    {
+      "check": "equations listed",
+      "pass": true,
+      "details": 8
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": [
+        {
+          "step": "S1",
+          "function": null,
+          "rerun": "no check named"
+        },
+        {
+          "step": "S2",
+          "function": "check_choice",
+          "rerun_ok": true,
+          "rerun_printed": "OK: 6 candidates x 7 criteria scored; 65 claim citations, all quote_check.ok and verbatim in why; chosen = C: scores {'A:': [1, 2, 3, 1, 3, 3, 3], 'B:': [1, 1, 1, 2, 2, 2, 1], 'C:': [3, 3, 3, 3, 3, 3, 2], 'D:': [2, 1, 1, 2, 1, 2, 0], 'E:': [1, 1, 0, 3, 1, 2, 1], 'F:': [1, 1, 2, 0, 1, 0, 0]}\n",
+          "rerun_error": null
+        },
+        {
+          "step": "S3",
+          "function": "check_choice",
+          "rerun_ok": true,
+          "rerun_printed": "OK: 6 candidates x 7 criteria scored; 65 claim citations, all quote_check.ok and verbatim in why; chosen = C: scores {'A:': [1, 2, 3, 1, 3, 3, 3], 'B:': [1, 1, 1, 2, 2, 2, 1], 'C:': [3, 3, 3, 3, 3, 3, 2], 'D:': [2, 1, 1, 2, 1, 2, 0], 'E:': [1, 1, 0, 3, 1, 2, 1], 'F:': [1, 1, 2, 0, 1, 0, 0]}\n",
+          "rerun_error": null
+        },
+        {
+          "step": "S4",
+          "function": "check_choice",
+          "rerun_ok": true,
+          "rerun_printed": "OK: 6 candidates x 7 criteria scored; 65 claim citations, all quote_check.ok and verbatim in why; chosen = C: scores {'A:': [1, 2, 3, 1, 3, 3, 3], 'B:': [1, 1, 1, 2, 2, 2, 1], 'C:': [3, 3, 3, 3, 3, 3, 2], 'D:': [2, 1, 1, 2, 1, 2, 0], 'E:': [1, 1, 0, 3, 1, 2, 1], 'F:': [1, 1, 2, 0, 1, 0, 0]}\n",
+          "rerun_error": null
+        }
+      ]
+    }
+  ],
+  "exit": 0
+}

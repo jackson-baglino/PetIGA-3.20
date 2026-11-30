@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "molaro_2019_079b",
+  "doi": "10.1029/2018je005773",
+  "title": "The Microstructural Evolution of Water Ice in the Solar System Through Sintering",
+  "year": 2019,
+  "copy_sha256": "38ef943a879ba5f6192144c9ff0e4e8378e6ff3bf2cefcc842c715b959116272",
+  "content": "library/papers/molaro_2019_079b/content/38ef943a879ba5f6",
+  "exists": false
+ }
+}
+{
+ "paper_id": "molaro_2019_079b",
+ "doi": "10.1029/2018je005773",
+ "copy_sha256": "38ef943a879ba5f6192144c9ff0e4e8378e6ff3bf2cefcc842c715b959116272",
+ "pages": 34,
+ "equations": 41,
+ "numbered_equations": 41,
+ "headings": 41,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 242,
+ "seconds": 497.9,
+ "event": {
+  "time": "2026-11-25T16:02:10",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "molaro_2019_079b",
+  "doi": "10.1029/2018je005773",
+  "copy_sha256": "38ef943a879ba5f6192144c9ff0e4e8378e6ff3bf2cefcc842c715b959116272",
+  "card_sha256": "4a51a915346e797e4a0196657c17d3b261773efd51d91f35242f5f097cb6d9e5",
+  "manifest_sha256": "31536a755da27476729f3114488e918c9879ffce67e4c0da75f41db3d66effed",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

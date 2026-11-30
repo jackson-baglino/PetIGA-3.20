@@ -1,0 +1,150 @@
+{
+  "status": "blocked",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [
+    {
+      "name": "S_g",
+      "latex": "S_g",
+      "meaning": "local pore indicator $\\min(\\max(P_m,0),1)$ (S135 S1)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "w_wt",
+      "latex": "w",
+      "meaning": "storage weight $\\delta_w+(1-\\delta_w)S_g$ (S135 S3)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "phi_e",
+      "latex": "\\phi_e",
+      "meaning": "stored ice content, $\\phi$ capped at $S_g$ by $C^1$ ramps of width $\\delta_w$ (S135 S4)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "R_d",
+      "latex": "R_\\delta",
+      "meaning": "ramp function of S135 S4",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "a_s",
+      "latex": "a_s",
+      "meaning": "gas share of the pore weight (S135 S5)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "f_ice",
+      "latex": "f_{ice}",
+      "meaning": "contract ice fraction $=\\phi_e$",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "f_gas",
+      "latex": "f_{gas}",
+      "meaning": "contract gas fraction $=wa_s$",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "pore_mask",
+      "latex": "P_m",
+      "meaning": "aux grain geometry, 1 in pore and 0 in grain",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "phi_b",
+      "latex": "\\phi_b",
+      "meaning": "phi returned by from_contract",
+      "units": "1",
+      "typical": 0.5
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "S135 forward map of the ice fraction",
+      "why": "Under the S135 design, the contract ice fraction is the capped content $\\phi_e$. The gas fraction is $wa_s$, which depends on $\\phi$ only through $\\phi_e$. So the contract carries $\\phi$ only through $\\phi_e(\\phi,S_g)$.",
+      "from": [
+        "given"
+      ],
+      "operation": "transcription of S135 S4 and S5",
+      "latex": "f_{ice}=\\phi_e(\\phi,S_g),\\quad f_{gas}=w\\,a_s(\\phi_e/w),\\quad T=T_K-T_{off},\\quad \\rho_v=\\rho_v",
+      "check": {
+        "function": "",
+        "printed": "Transcription of S135 S4 and S5; forward() in scratch/check.py implements it."
+      }
+    },
+    {
+      "id": "S2",
+      "title": "The cap makes the map flat in phi",
+      "why": "For $\\phi>S_g+\\delta_w$, the first ramp has slope 1 and cancels the identity, so $\\partial\\phi_e/\\partial\\phi=0$ and $\\phi_e=S_g-\\delta_w/2$. At $S_g=0$, $\\phi_e=0$ for every $\\phi$. Two states that differ only in $\\phi$ above the cap therefore give the same four contract values.",
+      "from": [
+        "S1"
+      ],
+      "operation": "differentiate $\\phi_e$ in $\\phi$; evaluate at two states",
+      "latex": "\\frac{\\partial\\phi_e}{\\partial\\phi}\\Big|_{\\phi>S_g+\\delta_w}=0:\\quad (f_{ice},f_{gas})(\\phi{=}0.5,P_m{=}0.3)=(f_{ice},f_{gas})(\\phi{=}0.7,P_m{=}0.3)",
+      "check": {
+        "function": "check_noninjective",
+        "printed": "p=0.3, phi=0.5 vs 0.7 -> f_ice 0.2999995 0.2999995, f_gas 4.19999499996779e-06 (both), identical: True ; p=0: f_ice ~1e-17 for phi = 0.2 and 0.8 (round-off), f_gas = 1e-6 ; max |d phi_e| per step above the cap at S_g = 0.3: 4.5e-08 (round-off)"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "phi has a time derivative at grain points",
+      "why": "In $F_0$ of the $\\phi$ equation, $\\partial_t\\phi$ carries the coefficient $w\\tau_\\phi\\ge\\delta_w\\tau_\\phi>0$, including at $P_m=0$. So grain-node $\\phi$ is a dynamic unknown that the work order requires from_contract to recover.",
+      "from": [
+        "given"
+      ],
+      "operation": "evaluate $w$ at $P_m=0$",
+      "latex": "w|_{P_m=0}=\\delta_w=10^{-6}>0",
+      "check": {
+        "function": "check_grain_rate",
+        "printed": "w at pore_mask=0 = 1e-06 > 0 -> phi_t enters the phi equation at grain points"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Round trip over random states",
+      "why": "With the S135 S12 back map and random states ($P_m\\in[0,1]$, $\\phi$, $\\rho_v$ and $T_K$ in their test ranges), $T_K$ and $\\rho_v$ round-trip exactly, and so does $\\phi$ wherever $\\phi\\le S_g-\\delta_w$. About half the states have the cap active, and there the error in $\\phi$ reaches 1. By S2, no local from_contract can do better.",
+      "from": [
+        "S2",
+        "S3"
+      ],
+      "operation": "numerical round trip, 20000 states at each of temp0 = -80, -40, 0 C",
+      "latex": "\\max\\frac{|T_{K,b}-T_K|}{T_K}=\\max\\frac{|\\rho_{v,b}-\\rho_v|}{\\rho_v}=0,\\qquad \\max\\frac{|\\phi_b-\\phi|}{\\phi}=1\\ \\text{(cap active)}",
+      "check": {
+        "function": "check_roundtrip",
+        "printed": "temp0=-80 C: T_K 0.0e+00 ; rho_v 0.0e+00 ; phi all 1.000 ; phi where phi <= S_g - delta_w 0.0e+00 ; share of states with cap active 0.501 (-40 C: 0.503, 0 C: 0.500, same errors)"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief (given).",
+    "A2: The S135 design is taken exactly as given in S135_answer.json: $f_{ice}=\\phi_e$ and $f_{gas}=wa_s$, with $\\phi_e$ the capped content of S135 S4."
+  ],
+  "neglected": [],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "Blocked, as the work order directs for this case. Under the S135 design, the contract cannot determine grain-node phi, or any phi above the cap S_g - delta_w. The forward map f_ice = phi_e(phi, S_g) is flat in phi there: at pore_mask = 0, phi_e = 0 for every phi, and at pore_mask = 0.3, phi = 0.5 and phi = 0.7 give identical (f_ice, f_gas, T, rho_v). Yet phi_t enters the phi equation at those points with coefficient w tau_phi >= delta_w tau_phi > 0. So no from_contract can recover phi on every state; in random states about half have the cap active. T_K and rho_v round-trip exactly (error 0) with the S123/S135 maps T = T_K - T_off and T_K = T + T_off. The 0.988 T_K error in S136 therefore came from something in S136's own file, which is not in my inputs. One possibility I cannot confirm: a grain_value on T_K or rho_v, which from_contract applies at pore_mask = 0 instead of the exact map. How should the design change?",
+      "options": [
+        "Pin grain-side phi: replace w tau_phi phi_t by a non-dynamic equation where pore_mask < 1 (needs a derive step)",
+        "Relax the round-trip requirement for phi to points where phi <= S_g - delta_w (the harness states)",
+        "Make the cap strictly monotone so phi_e is invertible (needs a derive step; the inverse may not be closed-form)",
+        "Return to the S123 design with f_ice = w phi, which is invertible"
+      ]
+    },
+    {
+      "to": "foreman",
+      "text": "The statement asks for 'the S136 work-order items (1)-(5) and the answers to S136.Q1-Q3', but neither S136's work order nor its answer is in inputs/. Even after the design question is settled, I cannot apply them without their text. Please include them, or the S136 task and answer, in the next work order."
+    }
+  ]
+}

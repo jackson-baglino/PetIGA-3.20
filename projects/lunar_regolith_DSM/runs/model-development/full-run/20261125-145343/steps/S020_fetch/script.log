@@ -1,0 +1,41 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_fetch.py --candidates runs/model-development/full-run/20261125-145343/steps/S017_search/candidates.json --pick c05,c06,c18 --zotero-only --out runs/model-development/full-run/20261125-145343/steps/S020_fetch
+--- stdout
+c05: already in library as karma_1996_a842
+c06: already in library as chadwick_2018_c8fb
+c18: already in library as zhang_2016_4685
+{
+ "fetch": "runs/model-development/full-run/20261125-145343/steps/S020_fetch/fetch.json",
+ "statuses": {
+  "already_in_library": 3
+ },
+ "papers": [
+  {
+   "pick": "c05",
+   "paper_id": "karma_1996_a842",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c06",
+   "paper_id": "chadwick_2018_c8fb",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c18",
+   "paper_id": "zhang_2016_4685",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  }
+ ],
+ "index_papers": null
+}
+
+--- stderr
+

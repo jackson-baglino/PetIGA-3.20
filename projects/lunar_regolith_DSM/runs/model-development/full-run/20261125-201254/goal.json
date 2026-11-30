@@ -1,252 +1,301 @@
 {
-  "comment": "Machine half of the goal brief, version 3 (2026-11-25): the clean-slate run. The text half is goal_v3.md. Part A: literature to code; the acceptance tests and the demonstration follow as part B once the tests are rebuilt for the model's declared resolution lengths. Read by scripts/agentkit/run_line.py. Revised 2026-11-25 after run 20261125-145343 stopped at the choice with gaps in the user's Zotero: search, fetch and read are allowed after the literature milestone too, so that papers the user adds on the agents' request can be fetched and read.",
-  "brief": "workflows/model-development/goal/goal_v3.md",
-  "parameters": "workflows/model-development/goal/parameters.json",
-  "foreman": "workflows/model-development/agents/fred-foreman.md",
-  "mathematician": "velma-mathematician",
-  "budget": {
-    "hours": 18,
-    "agent_calls": 230
+ "comment": "Run 3 continued (2026-11-29 night, asked for by the user): goal_v3 plus the acceptance-test milestone on the repair test list (studies/run3_tests/tests_repair.json, locked provisionally by the main session) and the first test results in section 12 of goal_v3r.md. Budgets raised for the night: hours 18 -> 30, agent calls 230 -> 400 (run 3 had used 16.64 h and 271 calls). Previous comment: Machine half of the goal brief, version 3 (2026-11-25): the clean-slate run. The text half is goal_v3.md. Part A: literature to code; the acceptance tests and the demonstration follow as part B once the tests are rebuilt for the model's declared resolution lengths. Read by scripts/agentkit/run_line.py. Revised 2026-11-25 after run 20261125-145343 stopped at the choice with gaps in the user's Zotero: search, fetch and read are allowed after the literature milestone too, so that papers the user adds on the agents' request can be fetched and read.",
+ "brief": "workflows/model-development/goal/goal_v3r.md",
+ "parameters": "workflows/model-development/goal/parameters.json",
+ "foreman": "workflows/model-development/agents/fred-foreman.md",
+ "mathematician": "velma-mathematician",
+ "budget": {
+  "hours": 30,
+  "agent_calls": 400
+ },
+ "max_attempts": 3,
+ "max_rejections": 4,
+ "milestones": [
+  {
+   "id": "literature",
+   "name": "Literature",
+   "kinds": [
+    "search",
+    "fetch",
+    "read"
+   ],
+   "budget": 60,
+   "done_when": "at least 20 papers read, each with at least one claim whose quote a script found on its page",
+   "done_rule": {
+    "type": "count",
+    "kind": "read",
+    "min": 20,
+    "field": "quote_ok",
+    "min_each": 1
+   }
   },
-  "max_attempts": 3,
-  "max_rejections": 4,
-  "milestones": [
-    {
-      "id": "literature",
-      "name": "Literature",
-      "kinds": [
-        "search",
-        "fetch",
-        "read"
-      ],
-      "budget": 60,
-      "done_when": "at least 20 papers read, each with at least one claim whose quote a script found on its page",
-      "done_rule": {
-        "type": "count",
-        "kind": "read",
-        "min": 20,
-        "field": "quote_ok",
-        "min_each": 1
-      }
-    },
-    {
-      "id": "choice",
-      "name": "Model choice",
-      "kinds": [
-        "choose",
-        "read",
-        "search",
-        "fetch"
-      ],
-      "budget": 8,
-      "done_when": "a choose step passed: at least 4 modeling approaches scored on all twelve criteria, the choice citing checked claims; no question open",
-      "done_rule": {
-        "type": "pass_kind",
-        "kind": "choose"
-      }
-    },
-    {
-      "id": "derivation",
-      "name": "Derivation",
-      "kinds": [
-        "derive",
-        "read",
-        "search",
-        "fetch"
-      ],
-      "budget": 35,
-      "done_when": "every equation of the chosen approach, every model parameter that is not a physical property, and the bounds, value rule and mesh rule of every numerical length the approach introduces, derived in graded steps; for each requirement of the brief's section 4, how the model meets it (the foreman judges completeness; at least one passing derive step); no question open",
-      "done_rule": {
-        "type": "foreman",
-        "kind": "derive"
-      }
-    },
-    {
-      "id": "model",
-      "name": "Model file",
-      "kinds": [
-        "model",
-        "derive",
-        "read",
-        "search",
-        "fetch"
-      ],
-      "budget": 8,
-      "done_when": "model.json passes every script check; no question open",
-      "done_rule": {
-        "type": "pass_kind",
-        "kind": "model"
-      }
-    },
-    {
-      "id": "code",
-      "name": "Code",
-      "kinds": [
-        "codegen",
-        "model",
-        "derive"
-      ],
-      "budget": 8,
-      "auto": "code",
-      "done_when": "code generated from the latest model, built, and its Jacobian check passed",
-      "done_rule": {
-        "type": "pass_kind",
-        "kind": "codegen"
-      }
-    }
+  {
+   "id": "choice",
+   "name": "Model choice",
+   "kinds": [
+    "choose",
+    "read",
+    "search",
+    "fetch"
+   ],
+   "budget": 8,
+   "done_when": "a choose step passed: at least 4 modeling approaches scored on all twelve criteria, the choice citing checked claims; no question open",
+   "done_rule": {
+    "type": "pass_kind",
+    "kind": "choose"
+   }
+  },
+  {
+   "id": "derivation",
+   "name": "Derivation",
+   "kinds": [
+    "derive",
+    "read",
+    "search",
+    "fetch"
+   ],
+   "budget": 35,
+   "done_when": "every equation of the chosen approach, every model parameter that is not a physical property, and the bounds, value rule and mesh rule of every numerical length the approach introduces, derived in graded steps; for each requirement of the brief's section 4, how the model meets it (the foreman judges completeness; at least one passing derive step); no question open",
+   "done_rule": {
+    "type": "foreman",
+    "kind": "derive"
+   }
+  },
+  {
+   "id": "model",
+   "name": "Model file",
+   "kinds": [
+    "model",
+    "derive",
+    "read",
+    "search",
+    "fetch"
+   ],
+   "budget": 8,
+   "done_when": "model.json passes every script check; no question open",
+   "done_rule": {
+    "type": "pass_kind",
+    "kind": "model"
+   }
+  },
+  {
+   "id": "code",
+   "name": "Code",
+   "kinds": [
+    "codegen",
+    "model",
+    "derive"
+   ],
+   "budget": 8,
+   "auto": "code",
+   "done_when": "code generated from the latest model, built, and its Jacobian check passed",
+   "done_rule": {
+    "type": "pass_kind",
+    "kind": "codegen"
+   }
+  },
+  {
+   "id": "tests",
+   "name": "Acceptance tests",
+   "kinds": [
+    "test",
+    "model",
+    "derive",
+    "codegen",
+    "read"
+   ],
+   "budget": 40,
+   "auto": "tests",
+   "done_when": "every locked acceptance test passed on code generated from the latest model",
+   "done_rule": {
+    "type": "tests"
+   }
+  }
+ ],
+ "tests": {
+  "tests_json": "studies/run3_tests/tests_repair.json",
+  "ids": [
+   "RP_W",
+   "RP_E",
+   "RP_GT_R5",
+   "RP_GT_R10",
+   "RP_GT_m60_T0m20",
+   "RP_CA_90",
+   "RP_FILM_90",
+   "RP_FILM_150"
   ],
-  "tests": {
-    "tests_json": "studies/full_run/tests/tests.json",
-    "ids": [],
-    "demo": null,
-    "comment": "part A has no acceptance tests; the code milestone runs the locked Jacobian test (JAC)"
+  "demo": null,
+  "comment": "the repair list; the run sees each test's claim, never its numbers"
+ },
+ "step_kinds": {
+  "search": {
+   "by": "script",
+   "needs": [
+    "queries"
+   ],
+   "what": "search the user's Zotero library by metadata (Zotero only: user, 2026-11-25); give 1-5 queries",
+   "argv": [
+    "{py}",
+    "scripts/model_development/lit/lit_search.py",
+    "{queries}",
+    "--zotero-only",
+    "--out",
+    "{sdir}/candidates.json",
+    "--max",
+    "25"
+   ],
+   "outputs": {
+    "candidates.json": "candidates.json"
+   },
+   "timeout_s": 900
   },
-  "step_kinds": {
-    "search": {
-      "by": "script",
-      "needs": [
-        "queries"
-      ],
-      "what": "search the user's Zotero library by metadata (Zotero only: user, 2026-11-25); give 1-5 queries",
-      "argv": [
-        "{py}",
-        "scripts/model_development/lit/lit_search.py",
-        "{queries}",
-        "--zotero-only",
-        "--out",
-        "{sdir}/candidates.json",
-        "--max",
-        "25"
-      ],
-      "outputs": {
-        "candidates.json": "candidates.json"
-      },
-      "timeout_s": 900
-    },
-    "fetch": {
-      "by": "script",
-      "needs": [
-        "picks",
-        "inputs"
-      ],
-      "what": "fetch picked candidates into the library from the user's Zotero only and extract text and equations; picks are candidate ids (e.g. c03) from search_candidates in the state, and inputs is the one search step id they came from (e.g. [\"S001\"]); at most 4 picks per step; a candidate with no PDF in Zotero cannot be fetched: list it for the user",
-      "input_file": "candidates.json",
-      "argv": [
-        "{py}",
-        "scripts/model_development/lit/lit_fetch.py",
-        "--candidates",
-        "{input_file}",
-        "--pick",
-        "{picks}",
-        "--zotero-only",
-        "--out",
-        "{sdir}"
-      ],
-      "outputs": {
-        "fetch.json": "fetch.json"
-      },
-      "timeout_s": 3600
-    },
-    "read": {
-      "by": "script",
-      "needs": [
-        "paper_id",
-        "questions"
-      ],
-      "what": "the existing reader (shaggy-reader) reads one library paper for 1-6 questions; quotes are checked on their pages by script; the paper's extracted equations are attached",
-      "argv": [
-        "{py}",
-        "scripts/model_development/lit/lit_read.py",
-        "--paper-id",
-        "{paper_id}",
-        "--questions",
-        "{sdir}/questions.json",
-        "--out",
-        "{sdir}/untrusted"
-      ],
-      "outputs": {
-        "claims.json": "untrusted/claims.json",
-        "read_summary.json": "untrusted/read_summary.json"
-      },
-      "summary": "untrusted/read_summary.json",
-      "min_counts": {
-        "quote_ok": [
-          "quote_ok",
-          1
-        ]
-      },
-      "agent_calls_per_step": 1,
-      "timeout_s": 3600
-    },
-    "choose": {
-      "by": "agent",
-      "template": "choose_v3",
-      "template_task": "workflows/model-development/agents/velma-mathematician/tasks/_templates/choose_v3/task.json",
-      "what": "the mathematician scores at least 4 modeling approaches on the brief's twelve criteria and chooses one; give the read steps whose claims it may cite as inputs",
-      "required": [
-        "choice.json"
-      ]
-    },
-    "derive": {
-      "by": "agent",
-      "template": "derive_v3",
-      "template_task": "workflows/model-development/agents/velma-mathematician/tasks/_templates/derive_v3/task.json",
-      "what": "the mathematician derives one equation, relation or bound in graded steps; give the choose step and any earlier derive or read steps as inputs"
-    },
-    "model": {
-      "by": "agent",
-      "template": "model_v3",
-      "template_task": "workflows/model-development/agents/velma-mathematician/tasks/_templates/model_v3/task.json",
-      "what": "the mathematician writes model.json in the required format from passing derive steps (give them as inputs)",
-      "required": [
-        "model.json"
-      ],
-      "extra_inputs": {
-        "model_format.schema.json": "../../.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/model.schema.agents.json",
-        "model_example.json": "../../.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/models/examples/example_uniform_heat.json"
-      }
-    },
-    "codegen": {
-      "by": "script",
-      "needs": [
-        "inputs"
-      ],
-      "input_file": "model.json",
-      "what": "generate C from model.json, build, run the Jacobian check (runs automatically after a passing model)",
-      "argv": [
-        "{py}",
-        "scripts/model_development/code_step.py",
-        "--model",
-        "{input_file}",
-        "--out",
-        "{sdir}"
-      ],
-      "outputs": {
-        "code.json": "code.json"
-      },
-      "summary": "code.json",
-      "pass_field": "pass",
-      "timeout_s": 3600
-    }
+  "fetch": {
+   "by": "script",
+   "needs": [
+    "picks",
+    "inputs"
+   ],
+   "what": "fetch picked candidates into the library from the user's Zotero only and extract text and equations; picks are candidate ids (e.g. c03) from search_candidates in the state, and inputs is the one search step id they came from (e.g. [\"S001\"]); at most 4 picks per step; a candidate with no PDF in Zotero cannot be fetched: list it for the user",
+   "input_file": "candidates.json",
+   "argv": [
+    "{py}",
+    "scripts/model_development/lit/lit_fetch.py",
+    "--candidates",
+    "{input_file}",
+    "--pick",
+    "{picks}",
+    "--zotero-only",
+    "--out",
+    "{sdir}"
+   ],
+   "outputs": {
+    "fetch.json": "fetch.json"
+   },
+   "timeout_s": 3600
   },
-  "held_back": [
-    {
-      "label": "Li et al. 2009, diffuse domain approach",
-      "paper_id_prefix": "li_2009"
-    },
-    {
-      "label": "Yu, Chen & Thornton 2012, smoothed boundary method",
-      "paper_id_prefix": "yu_2012"
-    },
-    {
-      "label": "Lervag & Lowengrub 2015, diffuse-domain method analysis",
-      "paper_id_prefix": "lerv"
-    },
-    {
-      "label": "Joshi & Jaiman 2018",
-      "paper_id_prefix": "joshi_2018"
-    }
-  ],
-  "held_back_comment": "User, 2026-11-23: these four diffuse-domain papers are in the starting library and the user's Zotero; the run may read only papers it fetched itself, so it must find them by searching. The report says whether it did.",
-  "code_checkout": "../../.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM"
+  "read": {
+   "by": "script",
+   "needs": [
+    "paper_id",
+    "questions"
+   ],
+   "what": "the existing reader (shaggy-reader) reads one library paper for 1-6 questions; quotes are checked on their pages by script; the paper's extracted equations are attached",
+   "argv": [
+    "{py}",
+    "scripts/model_development/lit/lit_read.py",
+    "--paper-id",
+    "{paper_id}",
+    "--questions",
+    "{sdir}/questions.json",
+    "--out",
+    "{sdir}/untrusted"
+   ],
+   "outputs": {
+    "claims.json": "untrusted/claims.json",
+    "read_summary.json": "untrusted/read_summary.json"
+   },
+   "summary": "untrusted/read_summary.json",
+   "min_counts": {
+    "quote_ok": [
+     "quote_ok",
+     1
+    ]
+   },
+   "agent_calls_per_step": 1,
+   "timeout_s": 3600
+  },
+  "choose": {
+   "by": "agent",
+   "template": "choose_v3",
+   "template_task": "workflows/model-development/agents/velma-mathematician/tasks/_templates/choose_v3/task.json",
+   "what": "the mathematician scores at least 4 modeling approaches on the brief's twelve criteria and chooses one; give the read steps whose claims it may cite as inputs",
+   "required": [
+    "choice.json"
+   ]
+  },
+  "derive": {
+   "by": "agent",
+   "template": "derive_v3",
+   "template_task": "workflows/model-development/agents/velma-mathematician/tasks/_templates/derive_v3/task.json",
+   "what": "the mathematician derives one equation, relation or bound in graded steps; give the choose step and any earlier derive or read steps as inputs"
+  },
+  "model": {
+   "by": "agent",
+   "template": "model_v3",
+   "template_task": "workflows/model-development/agents/velma-mathematician/tasks/_templates/model_v3/task.json",
+   "what": "the mathematician writes model.json in the required format from passing derive steps (give them as inputs)",
+   "required": [
+    "model.json"
+   ],
+   "extra_inputs": {
+    "model_format.schema.json": "../../.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/model.schema.agents.json",
+    "model_example.json": "../../.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/models/examples/example_uniform_heat.json"
+   }
+  },
+  "codegen": {
+   "by": "script",
+   "needs": [
+    "inputs"
+   ],
+   "input_file": "model.json",
+   "what": "generate C from model.json, build, run the Jacobian check (runs automatically after a passing model)",
+   "argv": [
+    "{py}",
+    "scripts/model_development/code_step.py",
+    "--model",
+    "{input_file}",
+    "--out",
+    "{sdir}"
+   ],
+   "outputs": {
+    "code.json": "code.json"
+   },
+   "summary": "code.json",
+   "pass_field": "pass",
+   "timeout_s": 3600
+  },
+  "test": {
+   "by": "script",
+   "needs": [
+    "test_id"
+   ],
+   "what": "run one locked acceptance test on the latest generated code (runs automatically)",
+   "argv": [
+    "{py}",
+    "scripts/model_development/run_locked_test.py",
+    "--id",
+    "{test_id}",
+    "--out",
+    "{sdir}",
+    "--tests",
+    "studies/run3_tests/tests_repair.json"
+   ],
+   "outputs": {
+    "result.json": "result.json"
+   },
+   "summary": "result.json",
+   "pass_field": "pass",
+   "timeout_s": 2400
+  }
+ },
+ "held_back": [
+  {
+   "label": "Li et al. 2009, diffuse domain approach",
+   "paper_id_prefix": "li_2009"
+  },
+  {
+   "label": "Yu, Chen & Thornton 2012, smoothed boundary method",
+   "paper_id_prefix": "yu_2012"
+  },
+  {
+   "label": "Lervag & Lowengrub 2015, diffuse-domain method analysis",
+   "paper_id_prefix": "lerv"
+  },
+  {
+   "label": "Joshi & Jaiman 2018",
+   "paper_id_prefix": "joshi_2018"
+  }
+ ],
+ "held_back_comment": "User, 2026-11-23: these four diffuse-domain papers are in the starting library and the user's Zotero; the run may read only papers it fetched itself, so it must find them by searching. The report says whether it did.",
+ "code_checkout": "../../.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM"
 }

@@ -1,0 +1,34 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_fetch.py --candidates runs/model-development/full-run/20261125-145343/steps/S017_search/candidates.json --pick c07,c05 --zotero-only --out runs/model-development/full-run/20261125-145343/steps/S019_fetch
+--- stdout
+c07: adding from zotero (MinerU extraction; this takes minutes)
+c07: failed  pages=None equations=None
+c05: already in library as karma_1996_a842
+{
+ "fetch": "runs/model-development/full-run/20261125-145343/steps/S019_fetch/fetch.json",
+ "statuses": {
+  "failed": 1,
+  "already_in_library": 1
+ },
+ "papers": [
+  {
+   "pick": "c07",
+   "paper_id": null,
+   "source": "zotero",
+   "status": "failed",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c05",
+   "paper_id": "karma_1996_a842",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  }
+ ],
+ "index_papers": null
+}
+
+--- stderr
+

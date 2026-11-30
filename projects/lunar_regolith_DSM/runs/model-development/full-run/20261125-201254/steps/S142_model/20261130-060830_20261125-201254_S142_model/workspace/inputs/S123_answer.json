@@ -1,0 +1,213 @@
+{
+  "status": "done",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [
+    {
+      "name": "c_ext",
+      "latex": "c_{ext}",
+      "meaning": "dimensionless rate factor of the grain-side extension (S120's $c_v$); $D_e=D_v\\rho_{vs}/(c_{ext}\\rho_i)$; bounds $[1.264,4.933]$, value 2 (S120 S10-S12)",
+      "units": "1",
+      "typical": 2
+    },
+    {
+      "name": "D_e",
+      "latex": "D_e",
+      "meaning": "extension diffusivity $D_v\\rho_{vs}/(c_{ext}\\rho_i)$ (S120 S4)",
+      "units": "m^2 s^-1",
+      "typical": 6e-15
+    },
+    {
+      "name": "chi_e",
+      "latex": "\\chi_e",
+      "meaning": "grain weight of the extension $wS_m\\min(\\max(1-P_m,0),1)$ (S120 S3)",
+      "units": "1",
+      "typical": 0.1
+    },
+    {
+      "name": "N_psi",
+      "latex": "N_\\psi",
+      "meaning": "regularized $|\\nabla\\psi_s|^2+\\delta_a^2/\\ell_s^2$ (S120 S2)",
+      "units": "m^-2",
+      "typical": 600000000000
+    },
+    {
+      "name": "G_e",
+      "latex": "G_e",
+      "meaning": "normal projection $\\nabla\\psi_s\\cdot\\nabla\\phi/N_\\psi$ (S120 S2)",
+      "units": "1",
+      "typical": 0.1
+    },
+    {
+      "name": "F_ex_x",
+      "latex": "F_{ex,i}",
+      "meaning": "component $i$ of the extension flux $\\tau_\\phi D_e\\chi_eG_e\\partial_i\\psi_s$ in $F_1$ of the $\\phi$ equation; the model file declares F_ex_x, F_ex_y, F_ex_z",
+      "units": "m",
+      "typical": 1e-08
+    },
+    {
+      "name": "f_ice",
+      "latex": "f_{ice}",
+      "meaning": "contract ice fraction $w\\phi$, unclamped $\\phi$",
+      "units": "1",
+      "typical": 0.4
+    },
+    {
+      "name": "f_gas",
+      "latex": "f_{gas}",
+      "meaning": "contract gas fraction $wa_g$",
+      "units": "1",
+      "typical": 0.4
+    },
+    {
+      "name": "w_b",
+      "latex": "w_b",
+      "meaning": "storage weight recovered from the contract fractions, $\\min(\\max(f_{ice}+f_{gas}-\\delta_af_{ice},\\delta_w),1)$; inlined in from_contract",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "R_st",
+      "latex": "\\mathcal R_{st}",
+      "meaning": "stiffness ratio $\\tau_\\phi D_e/W^2$ of the grain-side rows of the $\\phi$ equation",
+      "units": "1",
+      "typical": 800000
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Base file: S107 plus the S120 changes",
+      "why": "The S122 file is not in inputs/, so I rebuilt it as the work order describes it. I started from S107_model.json and applied only the S120 changes: I removed $\\phi_c$ (and $dm_c$, which is now identically 0), and I left the $a_g$ floor, all other functions, the $\\psi_s$, $\\rho_v$ and $T_K$ equations, the resolution lengths and the test ranges unchanged.",
+      "from": [
+        "given",
+        "A2"
+      ],
+      "operation": "transcription of S107; diff against S107",
+      "latex": "\\text{model}=\\text{S107}-\\{\\phi_c,dm_c,p_{fl}\\}+\\{c_{ext},D_e,\\chi_e,N_\\psi,G_e,F_{ex,x},F_{ex,y},F_{ex,z}\\}",
+      "check": {
+        "function": "check_equations",
+        "printed": "DIFF vs S107: functions changed ['f_gas', 'f_ice'] removed ['dm_c', 'phi_c'] added ['D_e', 'F_ex_x', 'F_ex_y', 'F_ex_z', 'G_e', 'N_psi', 'chi_e'] ; params changed [] removed ['p_fl'] added ['c_ext']; psi_s, rho_v, T_K unchanged from S107: True"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Rate factor renamed c_ext",
+      "why": "S120's $c_v$ is renamed $c_{ext}$. It is a value param equal to 2 with source S120, which contains that number. Its bounds and value rule from S120 S10-S12 are written in the description and the param's description.",
+      "from": [
+        "given"
+      ],
+      "operation": "rename $c_v\\to c_{ext}$; value from S120 S12",
+      "latex": "\\frac{k_n}{\\epsilon_n}=1.264\\le c_{ext}=2\\le\\frac{\\epsilon_ea_e(1-\\rho_{vs}(T_{hi})/\\rho_i)W^3}{Q_{max}\\xi_g^2d_0(T_{lo})}=4.933",
+      "check": {
+        "function": "check_numbers",
+        "printed": "NAMES: c_ext 2.0 S120 ; c_v present: False ; S120 result contains 'c_v - 2': True ; NUMBERS: c_ext = 2 inside [1.264, 4.933]: True"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Phase-field equation with the extension flux",
+      "why": "$F_0$ of the $\\phi$ equation is identical to S107. $F_1$ gains the S120 extension flux. The new functions keep their S120 names, including $N_\\psi$, which depends on the resolution length $\\ell_s$.",
+      "from": [
+        "S2"
+      ],
+      "operation": "substitution of the S120 S2-S4 definitions into $F_1$",
+      "latex": "F_1^{\\phi}=S_mW^2\\nabla\\phi+\\tau_\\phi D_e\\chi_e\\frac{\\nabla\\psi_s\\cdot\\nabla\\phi}{N_\\psi}\\nabla\\psi_s,\\quad D_e=\\frac{D_v\\rho_{vs}}{c_{ext}\\rho_i}",
+      "check": {
+        "function": "check_equations",
+        "printed": "EQUATIONS vs S120: D_e True, chi_e True, N_psi True, G_e True, F_ex_x True ; phi F0 equal: True (identical to S107: True) ; phi F1 = S W^2 grad phi + F_ex: True"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Units of every function and equation",
+      "why": "Using pint, every function evaluates to its declared units. In each equation, $F_0$ has the units of $\\nabla\\cdot F_1$. $\\mathbf F_{ex}$ is in m, the same as $S_mW^2\\nabla\\phi$.",
+      "from": [
+        "S3"
+      ],
+      "operation": "pint evaluation of every term",
+      "latex": "[\\tau_\\phi D_e\\chi_eG_e\\nabla\\psi_s]=\\mathrm{s\\cdot m^2s^{-1}\\cdot m^{-1}}=\\mathrm m=[S_mW^2\\nabla\\phi]",
+      "check": {
+        "function": "check_units",
+        "printed": "UNITS: functions mismatched [] ; psi_s, phi dimensionless; rho_v kg/m3/s; T_K kg/(m s^3); all div F1 same: True ; F_ex_x [meter], S W^2 grad phi [meter], same: True"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Contract maps and back maps of S120",
+      "why": "The forward maps are $f_{ice}=w\\phi$ and $f_{gas}=wa_g$, written out in fields and params. The back maps are those of S120 S14, with $w_b$ inlined. The contract water equals $m_t$ to round-off. The volume excess is at most $\\delta_a$. At grain nodes the maps are finite and match grain_value 0.",
+      "from": [
+        "S1"
+      ],
+      "operation": "evaluate maps on a 41 x 21 grid of $(\\psi_s,\\phi)$ and at harness inputs; round trip",
+      "latex": "m_t-(\\rho_if_{ice}+\\rho_vf_{gas})=0,\\quad f_{ice}+f_{gas}-w=\\delta_aw\\phi\\le\\delta_a",
+      "check": {
+        "function": "check_contract",
+        "printed": "CONTRACT: max rel |m_t - (rho_i f_ice + rho_v f_gas)| = 3.8e-16 ; max (f_ice+f_gas-w) = 1.000e-05 ; max round-trip error = 3.3e-16 ; harness (0,*)->(0,0), (1,0.5)->(0.970199,0.500003) ; non-finite []"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Numbers stated in the description",
+      "why": "The water excess under ice comes from the floor $a_g=\\delta_a$: relative to the ice mass it is $\\delta_a\\rho_{vs}(T_{hi})/\\rho_i$. The stiffness ratio is evaluated at $U=0$ with $W=\\xi_g=h_m$. Its worst case matches the stated 8.2e5. It scales as $1/\\alpha_c$, so the stated range 1e5 to 1e6 holds at $\\alpha_c=10^{-4}$, and the description says so.",
+      "from": [
+        "S3",
+        "S5"
+      ],
+      "operation": "numerical evaluation on $T\\in\\{-80,-40,0\\}$ C, $\\alpha_c\\in\\{10^{-4},10^{-3},1\\}$",
+      "latex": "\\frac{\\delta_a\\rho_{vs}(T_{hi})}{\\rho_i}=5.3\\times10^{-11},\\qquad \\max\\frac{\\tau_\\phi D_e}{W^2}=8.2\\times10^{5}\\ (0\\,^\\circ\\mathrm C,\\ \\alpha_c=10^{-4})",
+      "check": {
+        "function": "check_numbers",
+        "printed": "NUMBERS: water excess = 5.277e-11 ; tau_phi D_e/W^2: (-80,1e-4) 3.67e+05 ... (0,1e-4) 8.17e+05, (0,1e-3) 8.18e+04, (-80,1) 6.79e+01 ; worst 8.17e+05 at (0.0, 0.0001)"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Description with H1, H2, H3 and declared names",
+      "why": "H3 is inserted verbatim and marked unconfirmed. H1 and H2 are reconstructed from S120's two hypothesis questions (see questions). Every name in every expression is declared, the only bare numbers are small integers, and the test-range corners hit no kink.",
+      "from": [
+        "S2",
+        "S5",
+        "S6"
+      ],
+      "operation": "string and name checks of model.json",
+      "latex": "\\text{undeclared}=\\varnothing",
+      "check": {
+        "function": "check_description",
+        "printed": "DESCRIPTION: H3 verbatim: True ; H1: True ; H2: True ; mentions ...: True ; NAMES: undeclared [] ; bare numbers ['0','1','2','3','4','6','8'] ; TESTRANGE: kinks hit at corners: []"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief (given).",
+    "A2: Because S122's file was not in inputs/, I take it to be what the work order says it is: S107 plus only the S120 changes, with $\\phi_c$ removed, $f_{ice}=w\\phi$, $f_{gas}=wa_g$ and the $a_g$ floor unchanged."
+  ],
+  "neglected": [
+    {
+      "effect": "Unused param p_fl",
+      "why": "S107's floor $p_{fl}$ served only the old back map of $\\phi$. The S120 back maps divide by $w_b\\ge\\delta_w$, so I removed $p_{fl}$."
+    },
+    {
+      "effect": "Function tau_e",
+      "why": "$\\tau_e=\\xi_g^2/D_e$ enters no equation. It is given only in the description."
+    }
+  ],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "The S122 model file was not in inputs/; I had only S107_model.json and S120's answer. I rebuilt S122 as the work order describes it and could not diff it against the real file. In particular, I could not copy H1 and H2 'as in S122'. I wrote them from S120's two hypothesis questions: H1 is grain-side fill starvation when ice touches a grain at t = 0, and H2 is that item 12.3 is caused by the conversion gas layer plus the psi_s snap. Please compare them with S122's H1 and H2 and replace the text if it differs."
+    },
+    {
+      "to": "foreman",
+      "text": "I removed p_fl because the S120 back maps no longer use it. If S122 kept it, it can go back without any effect."
+    },
+    {
+      "to": "foreman",
+      "text": "The stiffness ratio tau_phi D_e/W^2 scales as 1/alpha_c. It is 3.7e5 to 8.2e5 at alpha_c = 1e-4, 4e4 to 8e4 at 1e-3, and 70 to 130 at 1. The description states the '1e5 to 1e6' range with that qualifier."
+    },
+    {
+      "to": "foreman",
+      "text": "jsonschema is not installed, so the schema check was not run. The name, unit, equation, contract and test-range checks pass."
+    }
+  ]
+}

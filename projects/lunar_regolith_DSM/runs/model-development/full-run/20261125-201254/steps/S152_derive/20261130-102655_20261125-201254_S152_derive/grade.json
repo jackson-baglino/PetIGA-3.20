@@ -1,0 +1,125 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 10
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['pore_mask', 'S_g', 'F_wet', 'phi', 'rho_v', 'T_K', 'J_gx', 'J_gy', 'J_gz', 'D_v', 'J_x', 'J_y', 'J_z', 'dm_dt', 'de_dt', 'k_v', 'rho_vs', 'tau_S041']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "10 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": "kg / m ** 3 / s"
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": "W / m ** 3"
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 8",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 8 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 9",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 9 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 10",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 10 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "18 of 20 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': '                         depends on unknowns: True ; at kink at: none\\n   s_bar    Max(-s_cap, U_s*lam_c)                                       depends on unknowns: True ; at kink at: none\\n   s_bar    Min(s_cap, Max(-s_cap, U_s*lam_c))                           depends on unknowns: True ; at kink at: none\\n   kap at S_g=1: 0.0 ; G_lim at saturation: 0.0 ; s_bar at saturation: 1.6077254659922646e-14\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': '                         depends on unknowns: True ; at kink at: none\\n   s_bar    Max(-s_cap, U_s*lam_c)                                       depends on unknowns: True ; at kink at: none\\n   s_bar    Min(s_cap, Max(-s_cap, U_s*lam_c))                           depends on unknowns: True ; at kink at: none\\n   kap at S_g=1: 0.0 ; G_lim at saturation: 0.0 ; s_bar at saturation: 1.6077254659922646e-14\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': \"S2: per equation (field, F0 linear in rho_v_t, d2F0/drho_v drho_v_t == 0, rho_v_t in F1, unknowns in coeff of rho_v_t):\\n    ('phi', True, True, False, [])\\n    ('rho_v', True, True, False, ['phi'])\\n    ('T_K', True, True, False, ['phi'])\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': \"S3: phi_e(1)-w = 0 ; (w-phi_e) - lam(1-kap)(1-phi) = 0 ; ph"
+    }
+  ],
+  "exit": 0
+}

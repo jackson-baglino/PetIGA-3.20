@@ -1,0 +1,106 @@
+{
+ "made": "2026-11-25T15:33:46",
+ "tool": "lit_fetch.py",
+ "candidates": "runs/model-development/full-run/20261125-145343/steps/S001_search/candidates.json",
+ "candidates_sha256": "8c537455862af89d75332723f714ce37b1bf7344a9719494726aa6127ca1129f",
+ "picks": [
+  "c22",
+  "c16",
+  "c12",
+  "c05"
+ ],
+ "dry_run": false,
+ "zotero_only": true,
+ "statuses": {
+  "added": 3,
+  "already_in_library": 1
+ },
+ "papers": [
+  {
+   "pick": "c22",
+   "status": "added",
+   "id": "c22",
+   "title": "Three-dimensional phase-field simulations of water freezing and thawing at pore scale",
+   "doi": "10.1103/84nb-b6bd",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "YY22A7AG",
+   "sha256": "844b95dc4d560d8552f82180485bb0a7c87620b5f51cd163f136f0a8d59d333e",
+   "size": 7829219,
+   "doi_used": "10.1103/84nb-b6bd",
+   "paper_id": "strachota_2025_9226",
+   "metadata_source": "crossref",
+   "pages": 16,
+   "equations": 37,
+   "numbered_equations": 32,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c16",
+   "status": "already_in_library",
+   "id": "c16",
+   "title": "A free-energy-based and interfacially consistent phase-field model for solid-state sintering without artificial void generation",
+   "doi": "10.1016/j.commatsci.2023.112387",
+   "arxiv_id": null,
+   "paper_id": "yang_2023_0890"
+  },
+  {
+   "pick": "c12",
+   "status": "added",
+   "id": "c12",
+   "title": "Impact of water vapor diffusion and latent heat on the effective thermal conductivity of snow",
+   "doi": "10.5194/tc-15-2739-2021",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "87YGTAYT",
+   "sha256": "05d0f1629095e29f1dfba132c26796aac7511405f4c0a92041b5c9ce25706776",
+   "size": 1677861,
+   "doi_used": "10.5194/tc-15-2739-2021",
+   "paper_id": "fourteau_2021_fe26",
+   "metadata_source": "crossref",
+   "pages": 17,
+   "equations": 19,
+   "numbered_equations": 18,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c05",
+   "status": "added",
+   "id": "c05",
+   "title": "Macroscopic water vapor diffusion is not enhanced in snow",
+   "doi": "10.5194/tc-15-389-2021",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "M8QJKW8P",
+   "sha256": "bf63d9b62585cdc45ea798f7b90c646b0b31eaa04643a1508c71219354f19120",
+   "size": 889205,
+   "doi_used": "10.5194/tc-15-389-2021",
+   "paper_id": "fourteau_2021_70f7",
+   "metadata_source": "crossref",
+   "pages": 18,
+   "equations": 32,
+   "numbered_equations": 32,
+   "failed_pages": 0
+  }
+ ],
+ "index": {
+  "papers": 21,
+  "n_chunks": 10176,
+  "by_kind": {
+   "claim": {
+    "chunks": 230,
+    "papers": 9
+   },
+   "equation": {
+    "chunks": 1307,
+    "papers": 21
+   },
+   "page": {
+    "chunks": 8639,
+    "papers": 21
+   }
+  },
+  "built_at": "2026-11-25T15:33:46",
+  "files_sha256": "bdaa1acd3e98370a05a77e3ec1ca6ab3b9ffb4dbda9f5dc97e21333e5cb0e49f"
+ }
+}

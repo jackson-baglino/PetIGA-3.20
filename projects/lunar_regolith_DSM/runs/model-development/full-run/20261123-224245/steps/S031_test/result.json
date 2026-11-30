@@ -1,0 +1,10 @@
+{
+ "id": "D1_par_w05",
+ "pass": false,
+ "passed_run_test": false,
+ "check": null,
+ "run_folder": null,
+ "wall_seconds": 0.1,
+ "error": "setup failed (exit 1); see /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S031_test/D1_par_w05/20261124-024344_setup.log",
+ "details": "setup failed (exit 1); see /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S031_test/D1_par_w05/20261124-024344_setup.log"
+}

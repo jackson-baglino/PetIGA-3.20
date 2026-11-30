@@ -1,0 +1,43 @@
+{
+ "id": "RP_GT_R10",
+ "claim": "Gibbs-Thomson: vapor in a closed box equilibrates with an ice disk of radius 10 um at rho_v/rho_vs - 1 = d0/R (0.000102) to 8 %, settled to 10 % of d0/R between the last two snapshots, with the disk radius within 10 % of its start. No grain.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 2,
+  "wall_minutes": 30.0,
+  "grid": [
+   214,
+   214,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 137388,
+  "dofs_per_rank": 68694
+ },
+ "started": "20261130-105033",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S159_test/RP_GT_R10/20261130-105033_setup.log"
+ },
+ "exit": 95,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S159_test/RP_GT_R10/runs/r3_GT_box32um_N214/2026-11-30__10.50.34_r3_GT_isothermal_2e4s_md_RP_GT_R10",
+ "check": {
+  "pass": false,
+  "error": "cannot tell whether the run finished: FileNotFoundError: [Errno 2] No such file or directory: '/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S159_test/RP_GT_R10/runs/r3_GT_box32um_N214/2026-11-30__10.50.34_r3_GT_isothermal_2e4s_md_RP_GT_R10/gen_evo.dat'",
+  "exit": 1
+ },
+ "pass": false,
+ "wall_seconds": 0.3
+}
