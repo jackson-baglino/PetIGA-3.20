@@ -1,5 +1,5 @@
 {
- "comment": "Acceptance tests of run 3's model (run3_S107.json, built as -generated_model run3 in the build checkout). Draft until the user locks them.",
+ "comment": "Acceptance tests of run 3's model (run3_S107.json, built as -generated_model run3 in the build checkout). Draft until the user locks them. 2026-11-29: the run-3 tests use per-field Newton tolerances (-gen_atol_fields 1e-24,1e-16,1e-16,1e-11 for psi_s, phi, rho_v, T_K; rtol and stol off): with the solver.opts defaults every step was accepted after one Newton iteration and the energy drifted 3.5 % of the latent heat in 20 s (R3W_mon, R3W_atol).",
  "tests": [
   {
    "id": "R3W",
@@ -33,7 +33,13 @@
     "-gen_ell_s",
     "6.108472217815262e-07",
     "-gen_bounds_margin",
-    "0.05"
+    "0.05",
+    "-snes_rtol",
+    "1e-12",
+    "-snes_stol",
+    "1e-16",
+    "-gen_atol_fields",
+    "1e-24,1e-16,1e-16,1e-11"
    ],
    "ranks": 1,
    "wall_minutes": 25,
@@ -85,7 +91,13 @@
     "-gen_ell_s",
     "6.108472217815262e-07",
     "-gen_bounds_margin",
-    "0.05"
+    "0.05",
+    "-snes_rtol",
+    "1e-12",
+    "-snes_stol",
+    "1e-16",
+    "-gen_atol_fields",
+    "1e-24,1e-16,1e-16,1e-11"
    ],
    "ranks": 1,
    "wall_minutes": 25,
@@ -188,7 +200,13 @@
     "-gen_ell_s",
     "6.108472217815262e-07",
     "-gen_bounds_margin",
-    "0.05"
+    "0.05",
+    "-snes_rtol",
+    "1e-12",
+    "-snes_stol",
+    "1e-16",
+    "-gen_atol_fields",
+    "1e-24,1e-16,1e-16,1e-11"
    ],
    "ranks": 1,
    "wall_minutes": 25,
@@ -240,7 +258,13 @@
     "-gen_ell_s",
     "6.116777418411966e-07",
     "-gen_bounds_margin",
-    "0.05"
+    "0.05",
+    "-snes_rtol",
+    "1e-12",
+    "-snes_stol",
+    "1e-16",
+    "-gen_atol_fields",
+    "1e-24,1e-16,1e-16,1e-11"
    ],
    "ranks": 1,
    "wall_minutes": 30,
@@ -300,7 +324,13 @@
     "-gen_ell_s",
     "6.11417840515743e-07",
     "-gen_bounds_margin",
-    "0.05"
+    "0.05",
+    "-snes_rtol",
+    "1e-12",
+    "-snes_stol",
+    "1e-16",
+    "-gen_atol_fields",
+    "1e-24,1e-16,1e-16,1e-11"
    ],
    "ranks": 2,
    "wall_minutes": 30,
@@ -360,7 +390,13 @@
     "-gen_ell_s",
     "6.116777418411966e-07",
     "-gen_bounds_margin",
-    "0.05"
+    "0.05",
+    "-snes_rtol",
+    "1e-12",
+    "-snes_stol",
+    "1e-16",
+    "-gen_atol_fields",
+    "1e-24,1e-16,1e-16,1e-11"
    ],
    "ranks": 1,
    "wall_minutes": 30,
@@ -424,7 +460,13 @@
     "-gen_bounds_margin",
     "0.05",
     "-gen_temp0",
-    "-20"
+    "-20",
+    "-snes_rtol",
+    "1e-12",
+    "-snes_stol",
+    "1e-16",
+    "-gen_atol_fields",
+    "1e-24,1e-16,1e-16,1e-11"
    ],
    "ranks": 1,
    "wall_minutes": 30,
@@ -546,7 +588,13 @@
     "-gen_ell_s",
     "5e-07",
     "-gen_bounds_margin",
-    "0.05"
+    "0.05",
+    "-snes_rtol",
+    "1e-12",
+    "-snes_stol",
+    "1e-16",
+    "-gen_atol_fields",
+    "1e-24,1e-16,1e-16,1e-11"
    ],
    "ranks": 2,
    "wall_minutes": 30,
@@ -612,7 +660,13 @@
     "-gen_ell_s",
     "5e-07",
     "-gen_bounds_margin",
-    "0.05"
+    "0.05",
+    "-snes_rtol",
+    "1e-12",
+    "-snes_stol",
+    "1e-16",
+    "-gen_atol_fields",
+    "1e-24,1e-16,1e-16,1e-11"
    ],
    "ranks": 2,
    "wall_minutes": 30,
@@ -678,7 +732,13 @@
     "-gen_ell_s",
     "5e-07",
     "-gen_bounds_margin",
-    "0.05"
+    "0.05",
+    "-snes_rtol",
+    "1e-12",
+    "-snes_stol",
+    "1e-16",
+    "-gen_atol_fields",
+    "1e-24,1e-16,1e-16,1e-11"
    ],
    "ranks": 2,
    "wall_minutes": 30,
@@ -744,7 +804,13 @@
     "-gen_ell_s",
     "5e-07",
     "-gen_bounds_margin",
-    "0.05"
+    "0.05",
+    "-snes_rtol",
+    "1e-12",
+    "-snes_stol",
+    "1e-16",
+    "-gen_atol_fields",
+    "1e-24,1e-16,1e-16,1e-11"
    ],
    "ranks": 2,
    "wall_minutes": 30,
@@ -804,7 +870,13 @@
     "-gen_ell_s",
     "5e-07",
     "-gen_bounds_margin",
-    "0.05"
+    "0.05",
+    "-snes_rtol",
+    "1e-12",
+    "-snes_stol",
+    "1e-16",
+    "-gen_atol_fields",
+    "1e-24,1e-16,1e-16,1e-11"
    ],
    "ranks": 2,
    "wall_minutes": 30,
