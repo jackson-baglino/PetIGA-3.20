@@ -1464,6 +1464,64 @@
     "1.0151700098076286e-09"
    ],
    "author": "main session, 2026-11-30"
+  },
+  {
+   "id": "RPW_mon",
+   "claim": "Diagnostic (repair supervision): RP_W on the S142 model with per-field Newton norms.",
+   "runner": "solver",
+   "geometry": "r3_box20um_N134",
+   "experiment": "r3_closed_20s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "candidate",
+    "-t_start",
+    "0",
+    "-dt_start",
+    "1e-6",
+    "-psi_file",
+    "studies/full_run/data/RPW_mon/pore_mask.dat",
+    "-initial_cond",
+    "studies/full_run/data/RPW_mon/state.dat",
+    "-gen_alpha_c",
+    "0.001",
+    "-gen_theta",
+    "1.5707963267948966",
+    "-gen_h_m",
+    "1.492537313432836e-07",
+    "-gen_W",
+    "1.492537313432836e-07",
+    "-gen_xi_g",
+    "1.492537313432836e-07",
+    "-gen_ell_s",
+    "6.108472217815262e-07",
+    "-gen_bounds_margin",
+    "0.05",
+    "-gen_monitor_fields",
+    "-snes_converged_reason",
+    "-snes_max_it",
+    "12",
+    "-t_final",
+    "3e-6"
+   ],
+   "ranks": 1,
+   "wall_minutes": 25,
+   "setup": "setup_W.py",
+   "setup_args": [
+    "--id",
+    "RPW_mon",
+    "--model",
+    "candidate"
+   ],
+   "check": "check_W.py",
+   "check_args": [
+    "--tol",
+    "0.02",
+    "--sat-tol",
+    "0.05"
+   ],
+   "author": "main session, 2026-11-30"
   }
  ]
 }
