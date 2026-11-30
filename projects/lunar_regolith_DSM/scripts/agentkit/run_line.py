@@ -110,8 +110,10 @@ def state_of(ledger, goal):
     ms = goal["milestones"]
     st = {"milestone": 0, "steps_in_milestone": {m["id"]: 0 for m in ms}, "agent_calls": 0, "steps": [],
           "attempts": {}, "last_fail": {}, "outputs": {}, "tests": {}, "started": None, "seconds": 0.0,
-          "questions": {}, "extra_budget": {}, "extra_calls": 0}
+          "questions": {}, "extra_budget": {}, "extra_calls": 0, "step_inputs": {}}
     for e in ledger.events:
+        if e["event"] == "step_start":
+            st["step_inputs"][e["step_id"]] = list((e.get("step") or {}).get("inputs") or [])
         if e["event"] == "run_start":
             st["started"] = e.get("epoch")
         elif e["event"] == "advance":
@@ -606,7 +608,18 @@ def execute(step, sid, sdir, goal, state, rdir, fake=None):
                 "agent_calls": 1 if spec["by"] == "agent" else 0,
                 "questions": normalize_questions(r.get("questions"))}
     inputs = {}
-    for i in step.get("inputs", []):
+    wanted = list(step.get("inputs", []))
+    if kind == "model":
+        # A model step inherits what the last passing model step rested on (its inputs and that step itself), so a
+        # rebuild never loses the derivations its parameters and functions cite (2026-11-30: run 3's repair lost a
+        # step to this four times: S121, S136, S140, S153).
+        last = next((e["step_id"] for e in reversed(state["steps"]) if e["kind"] == "model" and e["verdict"] == "PASS"),
+                    None)
+        if last:
+            for i in state.get("step_inputs", {}).get(last, []) + [last]:
+                if i not in wanted and i in state["outputs"]:
+                    wanted.append(i)
+    for i in wanted:
         for path in state["outputs"][i].values():
             inputs[f"{i}_{Path(path).name}"] = path
     if spec["by"] == "script":
