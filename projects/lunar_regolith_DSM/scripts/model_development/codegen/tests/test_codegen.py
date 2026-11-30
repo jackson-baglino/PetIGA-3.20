@@ -232,6 +232,32 @@ def _load_py(path):
     return mod
 
 
+class TestSolverSidecar(unittest.TestCase):
+    """<model>.solver.json: per-field Newton tolerances go into the descriptor; the model's hash is unchanged."""
+
+    def test_newton_atol_emitted_in_field_order(self):
+        with tempfile.TemporaryDirectory() as d:
+            m = Path(d) / "heat_psi.json"
+            m.write_bytes((MODELS / "heat_psi.json").read_bytes())
+            (Path(d) / "heat_psi.solver.json").write_text(json.dumps({"newton_atol": {"T": 1e-11}}))
+            files, _ = codegen.build(m, d)
+            c = next(txt for p, txt in files.items() if p.name == "gen_heat_psi.c")
+            self.assertIn("static const PetscReal newton_atol[1] = {1e-11};", c)
+            self.assertIn("Ranges,\n    newton_atol", c)
+            plain, _ = codegen.build(MODELS / "heat_psi.json", d)
+            p = next(txt for q, txt in plain.items() if q.name == "gen_heat_psi.c")
+            sha = re.search(r"[0-9a-f]{64}", p).group(0)
+            self.assertIn(sha, c)
+
+    def test_newton_atol_must_name_every_field(self):
+        with tempfile.TemporaryDirectory() as d:
+            m = Path(d) / "heat_psi.json"
+            m.write_bytes((MODELS / "heat_psi.json").read_bytes())
+            (Path(d) / "heat_psi.solver.json").write_text(json.dumps({"newton_atol": {"phi": 1e-11}}))
+            with self.assertRaises(Reject):
+                codegen.build(m, d)
+
+
 class TestContractRoundTrip(unittest.TestCase):
     def test_A1(self):
         mod = _load_py(ROOT / "src" / "generated" / "gen_A1_contract.py")

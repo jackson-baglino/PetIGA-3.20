@@ -113,5 +113,5 @@ const GenModel gen_model_heat_psi = {
     1, 1, 5,
     field_names, field_units, aux_names, aux_default, param_names,
     "",
-    FillParams, Point, PointJac, ToContract, FromContract, Ranges
+    FillParams, Point, PointJac, ToContract, FromContract, Ranges, NULL
 };

@@ -1,0 +1,4 @@
+{
+ "comment": "Solver settings for run 3's model that are not physics (codegen reads this next to the model file; the model file and its hash stay the agents'). newton_atol: per-field absolute Newton tolerances for psi_s, phi, rho_v, T_K, above each field's round-off floor and below its residual during a step (studies/run3_tests/results/R3W_conservation_2026-11-29.json, R3W_mon and R3W_atol: energy drift 3.5e-2 -> 2.2e-5 of the latent heat). Default since 2026-11-29 (user).",
+ "newton_atol": {"psi_s": 1e-24, "phi": 1e-16, "rho_v": 1e-16, "T_K": 1e-11}
+}

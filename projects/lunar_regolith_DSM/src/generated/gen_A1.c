@@ -282,5 +282,5 @@ const GenModel gen_model_A1 = {
     3, 1, 30,
     field_names, field_units, aux_names, aux_default, param_names,
     "A1",
-    FillParams, Point, PointJac, ToContract, FromContract, Ranges
+    FillParams, Point, PointJac, ToContract, FromContract, Ranges, NULL
 };

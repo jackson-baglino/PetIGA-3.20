@@ -335,8 +335,13 @@ static PetscErrorCode GenConverged(SNES snes, PetscInt it, PetscReal xnorm, Pets
         ierr = VecStrideNorm(X, i, NORM_2, &nX); CHKERRQ(ierr);
         ierr = VecStrideNorm(dX, i, NORM_2, &ndX); CHKERRQ(ierr);
         if (it == 0) g->norm0[i] = (nF < 1.0e-30) ? 1.0 : nF;
-        const PetscReal atol_i = (g->atol_field[i] >= 0.0) ? g->atol_field[i] : atol;
-        const PetscBool ok = (PetscBool)(nF <= rtol * g->norm0[i] || nF < atol_i || ndX <= stol * nX);
+        /* Per-field mode (a per-field tolerance from -gen_atol_fields or the model): a field converges when its
+         * residual is below its own absolute tolerance (or 1e-12 of its first residual); the SNES rtol, atol and
+         * stol are not used. stol with T in kelvin accepted 2.5e-4 K updates, and atol 1e-6 was above every
+         * residual of run 3's model (energy drift 3.5 % of the latent heat in 20 s; 2026-11-29). */
+        PetscBool ok;
+        if (g->atol_field[i] >= 0.0) ok = (PetscBool)(nF < g->atol_field[i] || nF <= 1e-12 * g->norm0[i]);
+        else ok = (PetscBool)(nF <= rtol * g->norm0[i] || nF < atol || ndX <= stol * nX);
         if (g->monitor_fields) {
             ierr = PetscPrintf(PETSC_COMM_WORLD, "  GENMON it %d field %d |F| %.6e |F|/|F0| %.3e |dX|/|X| %.3e ok %d\n",
                                (int)it, (int)i, (double)nF, (double)(nF / g->norm0[i]),
@@ -570,11 +575,20 @@ PetscErrorCode GenRun(AppCtx *user, const GenRunOpts *o)
     M->ranges(g.par, g.lo, g.hi, g.tlo, g.thi, g.rate);
     g.bounds_margin = 0.0;
     ierr = PetscOptionsGetReal(NULL, NULL, "-gen_bounds_margin", &g.bounds_margin, NULL); CHKERRQ(ierr);
-    for (PetscInt i = 0; i < GEN_MAX_FIELDS; i++) g.atol_field[i] = -1.0;
+    for (PetscInt i = 0; i < GEN_MAX_FIELDS; i++) g.atol_field[i] = (M->newton_atol && i < M->nf) ? M->newton_atol[i] : -1.0;
     {
         PetscInt na = GEN_MAX_FIELDS;
-        ierr = PetscOptionsGetRealArray(NULL, NULL, "-gen_atol_fields", g.atol_field, &na, NULL); CHKERRQ(ierr);
+        PetscBool set;
+        PetscReal given[GEN_MAX_FIELDS];
+        ierr = PetscOptionsGetRealArray(NULL, NULL, "-gen_atol_fields", given, &na, &set); CHKERRQ(ierr);
+        if (set) for (PetscInt i = 0; i < na; i++) g.atol_field[i] = given[i];
     }
+    ierr = PetscPrintf(PETSC_COMM_WORLD, " Newton tolerances:"); CHKERRQ(ierr);
+    for (PetscInt i = 0; i < M->nf; i++) {
+        if (g.atol_field[i] >= 0.0) { ierr = PetscPrintf(PETSC_COMM_WORLD, " %s atol %.1e", M->field_names[i], (double)g.atol_field[i]); CHKERRQ(ierr); }
+        else { ierr = PetscPrintf(PETSC_COMM_WORLD, " %s SNES rtol/atol/stol", M->field_names[i]); CHKERRQ(ierr); }
+    }
+    ierr = PetscPrintf(PETSC_COMM_WORLD, "%s\n", M->newton_atol ? " (model default)" : " (no per-field default in this model)"); CHKERRQ(ierr);
     g.monitor_fields = PETSC_FALSE;
     ierr = PetscOptionsGetBool(NULL, NULL, "-gen_monitor_fields", &g.monitor_fields, NULL); CHKERRQ(ierr);
 

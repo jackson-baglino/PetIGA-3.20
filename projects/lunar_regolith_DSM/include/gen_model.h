@@ -46,6 +46,9 @@ typedef struct {
     /* lo/hi: domain-error bounds (+-PETSC_INFINITY for none); tlo/thi/rate: -test_generated state ranges */
     void (*ranges)(const PetscReal *par, PetscReal *lo, PetscReal *hi, PetscReal *tlo, PetscReal *thi,
                    PetscReal *rate);
+    /* Per-field absolute Newton tolerances (nf values) from the model's <model>.solver.json, or NULL; the driver's
+     * default when -gen_atol_fields is not given (2026-11-29, user: per-field tolerances are the default). */
+    const PetscReal *newton_atol;
 } GenModel;
 
 /* src/generated/gen_registry.c (written by codegen.py): every compiled model, NULL-terminated. */

@@ -519,13 +519,22 @@ def generate_c(M, text, sha):
         body.append(f"static const char *const param_names[{npar}] = {strs(M.params)};")
     else:
         body.append("static const char *const *const param_names = NULL;")
+    natol = getattr(M, "solver", {}).get("newton_atol")
+    if natol:
+        vals = ", ".join(repr(float(natol[f])) for f in M.fields)
+        body.append(f"/* per-field absolute Newton tolerances, from {name}'s .solver.json: {', '.join(M.fields)} */")
+        body.append(f"static const PetscReal newton_atol[{nf}] = {{{vals}}};")
     body.append("")
     body.append(f"const GenModel gen_model_{name} = {{")
     body.append(f'    "{name}", "{sha}",')
     body.append(f"    {nf}, {na}, {npar},")
     body.append("    field_names, field_units, aux_names, aux_default, param_names,")
     body.append(f'    "{M.data.get("compare_with", "")}",')
-    body.append("    FillParams, Point, PointJac, ToContract, FromContract, Ranges")
+    if natol:
+        body.append("    FillParams, Point, PointJac, ToContract, FromContract, Ranges,")
+        body.append("    newton_atol")
+    else:       # no per-field tolerances: the driver uses the SNES tolerances
+        body.append("    FillParams, Point, PointJac, ToContract, FromContract, Ranges, NULL")
     body.append("};")
     return "\n".join(body) + "\n"
 
@@ -661,6 +670,13 @@ def build(model_path, out_dir):
     sha = hashlib.sha256(raw).hexdigest()
     text = raw.decode()
     M = Model(json.loads(text))
+    # Solver settings that are not physics live next to the model, so the model file (and its hash) is the agents'
+    # alone: <model>.solver.json, {"newton_atol": {field: value}} (2026-11-29).
+    side = Path(model_path).with_suffix(".solver.json")
+    M.solver = json.loads(side.read_text()) if side.exists() else {}
+    na = M.solver.get("newton_atol")
+    if na is not None and set(na) != set(M.fields):
+        raise Reject(f"{side.name}: newton_atol must name exactly the fields {M.fields}, got {sorted(na)}")
     out = Path(out_dir)
     cname = f"gen_{M.name}.c"
     ctext = generate_c(M, text, sha)
