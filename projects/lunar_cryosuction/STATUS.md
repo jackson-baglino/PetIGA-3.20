@@ -167,6 +167,9 @@ Hypotheses: the user writes them; none recorded yet.
   Revised same day (user): slide 4 Gibbs-Thomson equation native with labelled terms; slide 6 figure
   without the 5-95 % label, width bar along the normal; wedges 4 s; wedge theta 60 slide hidden; driving
   forces back to a bar chart with sketches (v4); 'ice droplet' for caps; one dogbone movie per slide.
+  That rebuild erased the user's own edits (Conclusions, slides 3/6/9/13); restored 14:19 from the
+  user's 14:03 save with only the requested changes patched in (2026-AGU/scratch/patch_deck.py);
+  build_results_slides.py retired. Edit the deck only by patching the user's latest file.
 - 2026-11-22: ME295 assignment 5 on Kachmar & Ehlmann 2026 (Hapke ice-regolith spectra): summary, writeup and
   transcript in the course folder (Assignments/Assignment5). Hapke model reproduced from the paper (spectra within
   4e-5 of the authors' CaltechDATA outputs) in lunar_regolith_DSM/studies/hapke_kachmar2026 on branch
