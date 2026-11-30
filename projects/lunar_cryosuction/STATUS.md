@@ -150,6 +150,10 @@ Hypotheses: the user writes them; none recorded yet.
   pair in the shakedown. The enceladus 200k optimum is for 24 M DoF meshes.
 
 ## Done recently
+- 2026-11-30: AGU movie of the saturated grain pair (tangent-start Demmenie run, a = 0.289 inside
+  0.26-0.33): iCloud 2026-AGU/movies/grain_pair_sintering_demmenie.mp4 (1080p H.264, 15 s, 0.4 MB);
+  script enceladus_DSM/studies/molaro_2019/demmenie/movie_demmenie_slide.py (d0b5f14e). The
+  pre-necked run (6 Oct) fits a = 0.212, outside the range: not for the validation slide.
 - 2026-11-22: ME295 assignment 5 on Kachmar & Ehlmann 2026 (Hapke ice-regolith spectra): summary, writeup and
   transcript in the course folder (Assignments/Assignment5). Hapke model reproduced from the paper (spectra within
   4e-5 of the authors' CaltechDATA outputs) in lunar_regolith_DSM/studies/hapke_kachmar2026 on branch
