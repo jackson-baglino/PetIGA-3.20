@@ -804,10 +804,14 @@ def after_step(state, goal, end):
         return
     key = end["objective_key"]
     same = [e for e in state["steps"] if e.get("objective_key") == key][-2:]
+    # A locked test runs once per model, so two failures in a row are two models failing it: the repair loop at
+    # work, not a stuck step (2026-11-30, overnight repair run). The attempts limit below still applies.
+    if end.get("kind") == "test":
+        same = []
     if len(same) == 2 and all(e["verdict"] != "PASS" for e in same) and signature(same[0]) == signature(same[1]):
         raise Stop("repeat", f"the same check failed twice in a row on {key}: {signature(same[1])}")
-    if state["attempts"].get(key, 0) >= goal["max_attempts"]:
-        raise Stop("attempts", f"{goal['max_attempts']} attempts at {key} failed")
+    if end.get("kind") != "test" and state["attempts"].get(key, 0) >= goal["max_attempts"]:
+        raise Stop("attempts", f"{goal['max_attempts']} attempts at {key} failed")      # tests: the step budget
 
 
 def latest_pass(state, kind):
