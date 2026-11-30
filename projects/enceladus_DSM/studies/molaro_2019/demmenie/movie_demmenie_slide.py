@@ -23,8 +23,9 @@ One frame per snapshot, 1920 x 1080, drawn with the manuscript Figure 4 tactics
          the evaporation-condensation law w = C (t + t0)^(1/3) that Demmenie et
          al. (2025) test against (C, t0 fitted to this run, as Figure 4); the
          simulation is drawn up to the current frame. After the last snapshot
-         the free fit C (t + t0)^a fades in with its exponent and Demmenie's
-         measured range, and the movie ENDS on that frame: PowerPoint holds a
+         the free fit C (t + t0)^a fades in with its exponent (Demmenie's
+         measured range is a bullet on the slide, not in the movie), and the
+         movie ENDS on that frame: PowerPoint holds a
          video's last frame until the slide advances (leave "Rewind after
          playing" off).
 
@@ -62,7 +63,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(PP))
 import plot_molaro_validation as pmv
 import pplib
-from analyze_demmenie import DEMMENIE, HOUR, _p3, _pl, analyse
+from analyze_demmenie import HOUR, _p3, _pl, analyse
 from pplib import drop_ic, read_vts, step_of, step_times
 
 # AGU deck background (BaglinoJackson_AGU2026_draft_v3.pptx, theme bg2); the
@@ -228,10 +229,6 @@ def main():
                          label=rf"fit,  $C\,(t+t_0)^{{a}}$,  $a = {fit['a']:.2f}$")
     leg_kw = dict(fontsize=16, frameon=False, handlelength=2.6, handletextpad=0.6, loc="lower right")
     leg = [axc.legend(handles=[sim_ln, th_ln], **leg_kw)]
-    rng = axc.text(0.02, 0.98, rf"Demmenie et al. (2025), measured:  $a$ = {DEMMENIE[0]:.2f}–{DEMMENIE[1]:.2f}"
-                   "\n" rf"this simulation:  $a$ = {fit['a']:.2f}",
-                   transform=axc.transAxes, ha="left", va="top", fontsize=17, color=INK, alpha=0.0,
-                   linespacing=1.6)
 
     i0 = a.start_sample
 
@@ -251,7 +248,7 @@ def main():
         else:
             sim_ln.set_data([], []); dot.set_data([], [])
         clock.set_text(f"t = {tf[k]:.0f} h" if tf[k] >= 1 else "t = 0 h")
-        fit_ln.set_alpha(fade); rng.set_alpha(fade)
+        fit_ln.set_alpha(fade)
         if fade > 0 and len(leg[0].get_texts()) == 2:
             leg[0].remove()
             leg[0] = axc.legend(handles=[sim_ln, th_ln, fit_ln], **leg_kw)
@@ -293,10 +290,20 @@ def main():
         print(f"encoding {n} frames at {a.fps:g} fps ({len(files)} snapshots + {nf} fade-in)")
         a.out.parent.mkdir(parents=True, exist_ok=True)
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", f"{a.fps:g}", "-i", str(tmp / "f%04d.png"),
-               "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", str(a.crf),
+               # RGB -> BT.709 limited range, tagged, so players decode the deck's background colour
+               # back to within a level or two instead of guessing the matrix (untagged: BT.601 shift)
+               "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+               "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+               "-c:v", "libx264", "-x264-params", "colorprim=bt709:transfer=bt709:colormatrix=bt709",
+               "-preset", "slow", "-crf", str(a.crf),
                "-profile:v", "high", "-tune", "animation", "-r", "30", "-movflags", "+faststart", str(a.out)]
         subprocess.run(cmd, check=True)
         shutil.copy(tmp / f"f{n - 1:04d}.png", a.out.with_name(a.out.stem + "_lastframe.png"))
+        # poster for PowerPoint: the first frame as a correct BT.709 decoder returns it (zscale; the
+        # default swscale decode is 2-3 levels dark and would show as a box on the slide background)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(a.out), "-frames:v", "1", "-vf",
+                        "zscale=matrixin=709:rangein=limited:range=full,format=rgb24",
+                        str(a.out.with_name(a.out.stem + "_poster.png"))], check=True)
     finally:
         shutil.rmtree(tmp)
     print(f"movie -> {a.out}  ({a.out.stat().st_size / 1e6:.1f} MB)")
