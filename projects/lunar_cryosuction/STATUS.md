@@ -159,7 +159,11 @@ Hypotheses: the user writes them; none recorded yet.
   into Motivation / Phase-field model / Simulation results / Conclusions with a new Conclusions slide.
   Later the same day: six movie filler slides (cap pair iso and G, wedge, dogbone low/high G, type 7
   collector flux) and a driving-forces chart (figures/driving_forces/, values from supersat_compare.py)
-  added after the validation slide; the user is choosing the runs. Notes on each filler list candidates.
+  added after the validation slide. Same day, replaced by the result slides: 9 movies from
+  postprocess/slide_movie.py (driver: iCloud 2026-AGU/movies/make_slide_movies.sh; type 2 caps iso and
+  G 3.2, wedges theta 90/60, four dogbones wc 80, type 7 C1 G20 with the collector flux), driving-force
+  cards (figures/driving_forces/make_driving_forces_versions.py, 3 versions), slides built by
+  2026-AGU/scratch/build_results_slides.py with LaTeX equations (checked by a PowerPoint PDF export).
 - 2026-11-22: ME295 assignment 5 on Kachmar & Ehlmann 2026 (Hapke ice-regolith spectra): summary, writeup and
   transcript in the course folder (Assignments/Assignment5). Hapke model reproduced from the paper (spectra within
   4e-5 of the authors' CaltechDATA outputs) in lunar_regolith_DSM/studies/hapke_kachmar2026 on branch
