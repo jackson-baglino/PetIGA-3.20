@@ -170,7 +170,7 @@ def idle_seconds(events):
     was stopped for the user, or had crashed), and the waits for a usage-limit reset. The time budget counts the
     rest. (Run 20261125-201254 stopped on 'wall time 19.1 h of 18 h', of which several hours were stops waiting
     for the user's answers and a crash.)"""
-    user_written = ("user_decision", "budget_extended", "calls_extended", "question_closed")    # at resume time
+    user_written = ("user_decision", "budget_extended", "calls_extended", "goal_changed", "question_closed")  # at resume
     idle, last_work = 0.0, None
     for e in events:
         if e["event"] == "wait":
@@ -183,7 +183,7 @@ def idle_seconds(events):
                 except (KeyError, ValueError):
                     pass
             last_work = None
-        elif not (e["event"] in user_written and e.get("by") == "user") and e["event"] not in user_written[:3]:
+        elif not (e["event"] in user_written and e.get("by") == "user") and e["event"] not in user_written[:4]:
             last_work = e
     return idle
 
