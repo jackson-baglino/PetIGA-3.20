@@ -157,6 +157,9 @@ Hypotheses: the user writes them; none recorded yet.
 - 2026-11-30: AGU deck v4 (iCloud 2026-AGU/BaglinoJackson_AGU2026_draft_v4.pptx; v3 untouched): movie,
   domain schematic (figures/demmenie_domain/) and Demmenie bullets on the validation slide; deck reordered
   into Motivation / Phase-field model / Simulation results / Conclusions with a new Conclusions slide.
+  Later the same day: six movie filler slides (cap pair iso and G, wedge, dogbone low/high G, type 7
+  collector flux) and a driving-forces chart (figures/driving_forces/, values from supersat_compare.py)
+  added after the validation slide; the user is choosing the runs. Notes on each filler list candidates.
 - 2026-11-22: ME295 assignment 5 on Kachmar & Ehlmann 2026 (Hapke ice-regolith spectra): summary, writeup and
   transcript in the course folder (Assignments/Assignment5). Hapke model reproduced from the paper (spectra within
   4e-5 of the authors' CaltechDATA outputs) in lunar_regolith_DSM/studies/hapke_kachmar2026 on branch
