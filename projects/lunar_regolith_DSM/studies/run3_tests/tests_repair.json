@@ -484,7 +484,7 @@
   },
   {
    "id": "RP_D_series",
-   "claim": "Grains are impermeable to vapor: across a 40 um grain between two pores (1D, the pore ends held at 1.1 and 0.9 times saturation, no ice, -20 C), the steady vapor flux through the grain is below 1e-3 of the free-gas flux, so the vapor density flattens in each pore.",
+   "claim": "Grains are impermeable to vapor: across a 40 um grain between two pores (1D, the pore ends held at 1.005 and 0.995 times saturation, no ice, -20 C), the steady vapor flux through the grain is below 1e-3 of the free-gas flux, so the vapor density flattens in each pore. The leak is the pore vapor slope as a fraction of the free-gas slope across the whole 100 um sample.",
    "runner": "solver",
    "geometry": "fr_D1_series_1D_L100um_N2000",
    "experiment": "fr_steady_vapor_1s",
@@ -502,7 +502,7 @@
     "-dt_start",
     "1e-7",
     "-gen_dirichlet",
-    "rho_v:x0=9.727924789e-04,rho_v:x1=7.959211191e-04",
+    "rho_v:x0=8.887785830e-04,rho_v:x1=8.799350150e-04",
     "-gen_alpha_c",
     "0.001",
     "-gen_theta",

@@ -2,7 +2,7 @@
  "locked": "2026-11-29T21:52:02",
  "by": "main session, provisional, for the overnight repair run the user asked for on 2026-11-29; tolerances as written by the main session, to be reviewed and re-locked by the user",
  "files": {
-  "tests.json": "202bb1942fab99e642274d46a36be5d683fdeccbdbf5391178464146f7f9afeb",
+  "tests.json": "65b89e16a70a58fa39e6df2ba831054ced80b748c3ca1cdeee9a63fd541a2236",
   "check_W.py": "1705eee3d2e512bfa4ec193980d8e66ec31884d74740b5654963d7e3d284cc63",
   "setup_W.py": "11cbed3617b41825015a08d46c5782715923be894e1fb112fceb644764e1e7c7",
   "check_GT.py": "22f4795bd29e47d9671ffb836fdb2509b10ef405a3c64f7b21fbdf5a4181cd70",
@@ -10,11 +10,11 @@
   "check_CA.py": "37db407fca4ab297fccc0532a951b60e23782ea82e941f74f2da91db15746c45",
   "setup_CA.py": "1bd3427d73b68ecbbeefb97c2818ba2ee699ecd2b96efb0585c204f92ee4a6ac",
   "check_D_series.py": "4e015d499006e6b18c1eaf0636c3f7a661c472efaeb2740d3b125d90cccae275",
-  "setup_layers3.py": "dd02e5f854fa5e085975d52fe0c4b9e0b181a6e75b757d7993e405e58561fb30",
+  "setup_layers3.py": "bf3e06a2f9251ad34808d0f51d5fc674e1d38a9a85dd19687c74dd683d270bcb",
   "check_selftest.py": "e5ea02600d5e92dec6e07372c4298e60cdfe6b8811a46a7293037381ecae65b9",
   "common3.py": "9d3904aa4c7db7df0fe91be271ce76349775ddc5f9f7e70443b81fc629175ae9",
   "exact_integrals.py": "6708eafba48dff29646c74f485644ffd06bd9e31c63b50a7ba89a7cf2b5d89f3",
   "profile_diagnostics.py": "ce818d6f9e8c83217f0fa21e7612d75735982b89fe7f88c511909b711814cf9d"
  },
- "relocked": "2026-12-01T12:28:29 by the main session: RP_W and RP_E at 99 % saturation (user, 2026-12-01); tolerances unchanged"
+ "relocked": "2026-12-01T12:50:10 by the main session: RP_D_series near equilibrium (1.005 and 0.995 rho_vs) and its leak defined in the claim"
 }

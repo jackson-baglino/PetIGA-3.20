@@ -4,7 +4,8 @@
     setup_layers3.py --project P --model candidate --id RP_D_series
 
 The grain is a sharp pore_mask (0 for 30 < x < 70 um, 1 elsewhere, at the nodes). No ice; T = -20 C; rho_v starts
-on the free-gas steady profile, linear from 1.1 rho_vs at x = 0 to 0.9 rho_vs at x = 100 um, rho_vs the model's
+on the free-gas steady profile, linear from 1.005 rho_vs at x = 0 to 0.995 rho_vs at x = 100 um
+(near equilibrium, user 2026-12-01; was 1.1 and 0.9, which put the model's supersaturation clip in its active range), rho_vs the model's
 ideal-gas law at -20 C (common3.rho_vs); the run holds those two values at the ends (-gen_dirichlet in tests).
 Run 2's check (check_D1_series.py, through check_D_series.py) measures the vapor slope left in the pores: free gas
 gives 1, an impermeable grain 0. 2026-12-01: added for the user's decision that grains admit no vapor leak.
@@ -29,11 +30,11 @@ def main(argv=None):
     x = s.X
     mask = ((x < 30 * um) | (x > 70 * um)).astype(float)
     rvs = float(rho_vs(-20.0))
-    rho = 1.1 * rvs + (0.9 - 1.1) * rvs * (x - x.min()) / (x.max() - x.min())
+    rho = 1.005 * rvs + (0.995 - 1.005) * rvs * (x - x.min()) / (x.max() - x.min())
     s.write_mask(mask)
     par = {"temp0": -20.0, "h_m": 5e-8, "W": 1.5e-7, "alpha_c": 1e-3, "theta": np.pi / 2}
     s.write_state(mask, np.zeros(s.shape3), -20.0, rho, par=par)
-    print(f"Dirichlet values for the test flags: rho_v(x=0) = {1.1 * rvs:.9e}, rho_v(x=L) = {0.9 * rvs:.9e}")
+    print(f"Dirichlet values for the test flags: rho_v(x=0) = {1.005 * rvs:.9e}, rho_v(x=L) = {0.995 * rvs:.9e}")
     return 0
 
 
