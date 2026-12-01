@@ -1,9 +1,9 @@
 {
- "comment": "Run-3 repair test list (2026-11-29 night, asked for by the user): the physics tests the agents' repair stage must pass, on the model 'candidate'. Copied from tests.json (same claims, setups and checks); the contact tests run 200 s (r3_CA_isothermal_200s). The cap tests at 60 and 120 degrees need millions of seconds to relax and are left out. Locked provisionally by the main session for the night. 2026-12-01: RP_D_series added (no vapor leak through grains, user decision); relocked by the main session.",
+ "comment": "Run-3 repair test list (2026-11-29 night, asked for by the user): the physics tests the agents' repair stage must pass, on the model 'candidate'. Copied from tests.json (same claims, setups and checks); the contact tests run 200 s (r3_CA_isothermal_200s). The cap tests at 60 and 120 degrees need millions of seconds to relax and are left out. Locked provisionally by the main session for the night. 2026-12-01: RP_D_series added (no vapor leak through grains, user decision); relocked by the main session. 2026-12-01: RP_W and RP_E start the gas at 99 % of saturation (was 90 %; user: start every test near equilibrium, curvature still drives the evolution); relocked by the main session.",
  "tests": [
   {
    "id": "RP_W",
-   "claim": "Water is conserved: in a closed box with a grain (sharp pore_mask), an ice lens on it and gas at 90 % of saturation, the ice sublimates until the gas saturates (|u_end| <= 0.05) and total water rho_i int(ice) + int(gas rho_v) changes by at most 2 % of the water that changed phase.",
+   "claim": "Water is conserved: in a closed box with a grain (sharp pore_mask), an ice lens on it and gas at 99 % of saturation, the ice sublimates until the gas saturates (|u_end| <= 0.05) and total water rho_i int(ice) + int(gas rho_v) changes by at most 2 % of the water that changed phase.",
    "runner": "solver",
    "geometry": "r3_box20um_N134",
    "experiment": "r3_closed_20s",
@@ -42,7 +42,9 @@
     "--id",
     "RP_W",
     "--model",
-    "candidate"
+    "candidate",
+    "--rho-v-frac",
+    "0.99"
    ],
    "check": "check_W.py",
    "check_args": [
@@ -95,7 +97,9 @@
     "--id",
     "RP_E",
     "--model",
-    "candidate"
+    "candidate",
+    "--rho-v-frac",
+    "0.99"
    ],
    "check": "check_W.py",
    "check_args": [

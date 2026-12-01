@@ -2,9 +2,9 @@
  "locked": "2026-11-29T21:52:02",
  "by": "main session, provisional, for the overnight repair run the user asked for on 2026-11-29; tolerances as written by the main session, to be reviewed and re-locked by the user",
  "files": {
-  "tests.json": "c0615c8e64f91238335906ab2cf3d4c8cb155a8c10438486adfad30c8679a5ad",
+  "tests.json": "202bb1942fab99e642274d46a36be5d683fdeccbdbf5391178464146f7f9afeb",
   "check_W.py": "1705eee3d2e512bfa4ec193980d8e66ec31884d74740b5654963d7e3d284cc63",
-  "setup_W.py": "67514cc82f1964ba7329929fdda92da8b9ccfe99f75ade9f6ec4ddba810a9ec0",
+  "setup_W.py": "11cbed3617b41825015a08d46c5782715923be894e1fb112fceb644764e1e7c7",
   "check_GT.py": "22f4795bd29e47d9671ffb836fdb2509b10ef405a3c64f7b21fbdf5a4181cd70",
   "setup_GT.py": "250b3cfeabb54fffe2f658f5989850b5d9fdf0f2234ea2e92d4bab45f8d0e282",
   "check_CA.py": "37db407fca4ab297fccc0532a951b60e23782ea82e941f74f2da91db15746c45",
@@ -16,5 +16,5 @@
   "exact_integrals.py": "6708eafba48dff29646c74f485644ffd06bd9e31c63b50a7ba89a7cf2b5d89f3",
   "profile_diagnostics.py": "ce818d6f9e8c83217f0fa21e7612d75735982b89fe7f88c511909b711814cf9d"
  },
- "relocked": "2026-12-01T11:48:24 by the main session: RP_D_series added (user, 2026-12-01: no leak through grains); other tests and tolerances unchanged"
+ "relocked": "2026-12-01T12:28:29 by the main session: RP_W and RP_E at 99 % saturation (user, 2026-12-01); tolerances unchanged"
 }

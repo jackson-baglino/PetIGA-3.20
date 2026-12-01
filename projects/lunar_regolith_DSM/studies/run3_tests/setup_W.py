@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Setup of run-3 tests W (water) and E (energy): a closed 20 x 20 um box, gas at 90 % of saturation, -20 C.
+"""Setup of run-3 tests W (water) and E (energy): a closed 20 x 20 um box, gas at 90 % of saturation by default (the repair tests pass 99 %), -20 C.
 
 W: one grain disk, centre (10, 10) um, radius 5 um, given as a sharp pore_mask (0 inside, 1 outside, at the
    nodes); an ice lens on its left side, ice_fraction = pore_mask * phi_0 with phi_0 the model's flat profile
