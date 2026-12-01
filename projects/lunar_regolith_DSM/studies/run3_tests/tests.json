@@ -1851,6 +1851,69 @@
     "0.001"
    ],
    "author": "main session, 2026-12-01"
+  },
+  {
+   "id": "R3FILM_90_ext_ac3",
+   "claim": "Diagnostic of RP_FILM_90 (2026-12-01): the same ice layer at 90 deg and alpha_c = 1e-3, with phi set to its wall value inside the grain at t = 0 (--extend-phi; the user allowed initialization). If the gas pockets of RP_FILM_90 came from the phi = 0 start inside the grain, none form here.",
+   "runner": "solver",
+   "geometry": "r3_CA_box24x14um_N240x140",
+   "experiment": "r3_CA_isothermal_2e5s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "candidate",
+    "-t_start",
+    "0",
+    "-dt_start",
+    "1e-5",
+    "-psi_file",
+    "studies/full_run/data/R3FILM_90_ext_ac3/pore_mask.dat",
+    "-initial_cond",
+    "studies/full_run/data/R3FILM_90_ext_ac3/state.dat",
+    "-gen_alpha_c",
+    "1e-3",
+    "-gen_theta",
+    "1.5707963267948966",
+    "-gen_h_m",
+    "1e-07",
+    "-gen_W",
+    "1.5e-07",
+    "-gen_xi_g",
+    "1.5e-07",
+    "-gen_ell_s",
+    "5e-07",
+    "-gen_bounds_margin",
+    "0.05"
+   ],
+   "ranks": 4,
+   "wall_minutes": 30,
+   "setup": "setup_CA.py",
+   "setup_args": [
+    "--id",
+    "R3FILM_90_ext_ac3",
+    "--geometry",
+    "r3_CA_box24x14um_N240x140",
+    "--shape",
+    "layer",
+    "--theta-deg",
+    "90.0",
+    "--model",
+    "candidate",
+    "--alpha-c",
+    "1e-3",
+    "--extend-phi"
+   ],
+   "check": "check_CA.py",
+   "check_args": [
+    "--wall-y",
+    "4e-06",
+    "--film-tol",
+    "0.05",
+    "--grain-ice-tol",
+    "0.01"
+   ],
+   "author": "main session, 2026-12-01: diagnostic draft after RP_FILM_90 formed gas pockets at the wall; 4 ranks (25k unknowns per rank) so 2e5 s fits in 30 minutes"
   }
  ]
 }
