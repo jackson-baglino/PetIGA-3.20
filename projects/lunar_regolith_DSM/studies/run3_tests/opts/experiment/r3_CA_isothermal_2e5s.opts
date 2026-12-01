@@ -1,0 +1,13 @@
+# Run-3 ice-grain contact tests at alpha_c = 1e-3 (user, 2026-12-01: the tests had used alpha_c = 1, which in the
+# hand-written model needs a very fine mesh). Isothermal -20 C, closed box. tau_phi at the flat interface is about
+# 169 s at W = 1.5e-7 m (comp_resolution.py --alpha-c 1e-3); the earlier 200 s at alpha_c = 1 (tau_phi about 0.27 s)
+# was about 740 tau_phi, and 2e5 s here is about 1200 tau_phi: long enough to see whether a gas layer forms or
+# closes at the contact, not long enough for a cap to change its contact angle. dtmax = 2 tau_phi (the hand-written
+# model's rule since 2026-10-02).
+-temp -20.0
+-humidity 1.0
+-grad_temp0 0.0,0.0,0.0
+-t_final 2.0e5
+-dtmax 340.0
+-outp 0
+-n_out 11

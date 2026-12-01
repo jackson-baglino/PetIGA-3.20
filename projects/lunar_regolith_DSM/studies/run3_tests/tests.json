@@ -609,7 +609,9 @@
     "--theta-deg",
     "60.0",
     "--model",
-    "run3"
+    "run3",
+    "--alpha-c",
+    "1.0"
    ],
    "check": "check_CA.py",
    "check_args": [
@@ -681,7 +683,9 @@
     "--theta-deg",
     "90.0",
     "--model",
-    "run3"
+    "run3",
+    "--alpha-c",
+    "1.0"
    ],
    "check": "check_CA.py",
    "check_args": [
@@ -753,7 +757,9 @@
     "--theta-deg",
     "120.0",
     "--model",
-    "run3"
+    "run3",
+    "--alpha-c",
+    "1.0"
    ],
    "check": "check_CA.py",
    "check_args": [
@@ -825,7 +831,9 @@
     "--theta-deg",
     "90.0",
     "--model",
-    "run3"
+    "run3",
+    "--alpha-c",
+    "1.0"
    ],
    "check": "check_CA.py",
    "check_args": [
@@ -891,7 +899,9 @@
     "--theta-deg",
     "150.0",
     "--model",
-    "run3"
+    "run3",
+    "--alpha-c",
+    "1.0"
    ],
    "check": "check_CA.py",
    "check_args": [
@@ -1137,7 +1147,9 @@
     "--theta-deg",
     "90.0",
     "--model",
-    "run3"
+    "run3",
+    "--alpha-c",
+    "1.0"
    ],
    "check": "check_CA.py",
    "check_args": [
@@ -1269,7 +1281,9 @@
     "90.0",
     "--model",
     "run3",
-    "--extend-phi"
+    "--extend-phi",
+    "--alpha-c",
+    "1.0"
    ],
    "check": "check_CA.py",
    "check_args": [

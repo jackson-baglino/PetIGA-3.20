@@ -301,7 +301,7 @@
    "claim": "As R3CA_60 with the prescribed angle 90 deg: the half-disk is already at equilibrium and must stay at 90 deg to 5 deg, with no gas film and no ice in the grain.",
    "runner": "solver",
    "geometry": "r3_CA_box24x14um_N240x140",
-   "experiment": "r3_CA_isothermal_200s",
+   "experiment": "r3_CA_isothermal_2e5s",
    "flags": [
     "-residual_model",
     "generated",
@@ -316,7 +316,7 @@
     "-initial_cond",
     "studies/full_run/data/RP_CA_90/state.dat",
     "-gen_alpha_c",
-    "1.0",
+    "1e-3",
     "-gen_theta",
     "1.5707963267948966",
     "-gen_h_m",
@@ -343,7 +343,9 @@
     "--theta-deg",
     "90.0",
     "--model",
-    "candidate"
+    "candidate",
+    "--alpha-c",
+    "1e-3"
    ],
    "check": "check_CA.py",
    "check_args": [
@@ -360,14 +362,14 @@
     "--settle-tol",
     "1"
    ],
-   "author": "main session, 2026-11-29 night: repair list for the agents (from R3CA_90); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user"
+   "author": "main session, 2026-11-29 night: repair list for the agents (from R3CA_90); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user; 2026-12-01: alpha_c 1 -> 1e-3 and 200 s -> 2e5 s (user: alpha_c = 1 needs a much finer mesh; comp_resolution.py's kinetic share check gives W <= 2.8e-8 m at alpha_c = 1)"
   },
   {
    "id": "RP_FILM_90",
    "claim": "A flat ice layer covering a flat grain wall, gas at saturation, contact angle 90 deg: no gas film forms between the ice and the grain at any snapshot (gas share of the pore at the contact <= 0.05) and no ice enters the grain (<= 0.01).",
    "runner": "solver",
    "geometry": "r3_CA_box24x14um_N240x140",
-   "experiment": "r3_CA_isothermal_200s",
+   "experiment": "r3_CA_isothermal_2e5s",
    "flags": [
     "-residual_model",
     "generated",
@@ -382,7 +384,7 @@
     "-initial_cond",
     "studies/full_run/data/RP_FILM_90/state.dat",
     "-gen_alpha_c",
-    "1.0",
+    "1e-3",
     "-gen_theta",
     "1.5707963267948966",
     "-gen_h_m",
@@ -409,7 +411,9 @@
     "--theta-deg",
     "90.0",
     "--model",
-    "candidate"
+    "candidate",
+    "--alpha-c",
+    "1e-3"
    ],
    "check": "check_CA.py",
    "check_args": [
@@ -420,14 +424,14 @@
     "--grain-ice-tol",
     "0.01"
    ],
-   "author": "main session, 2026-11-29 night: repair list for the agents (from R3FILM_90); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user"
+   "author": "main session, 2026-11-29 night: repair list for the agents (from R3FILM_90); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user; 2026-12-01: alpha_c 1 -> 1e-3 and 200 s -> 2e5 s (user: alpha_c = 1 needs a much finer mesh; comp_resolution.py's kinetic share check gives W <= 2.8e-8 m at alpha_c = 1)"
   },
   {
    "id": "RP_FILM_150",
    "claim": "As R3FILM_90 at contact angle 150 deg, where ice does not wet the grain and a film is most favored: still no gas layer between ice and grain while they touch (brief, section 3.7).",
    "runner": "solver",
    "geometry": "r3_CA_box24x14um_N240x140",
-   "experiment": "r3_CA_isothermal_200s",
+   "experiment": "r3_CA_isothermal_2e5s",
    "flags": [
     "-residual_model",
     "generated",
@@ -442,7 +446,7 @@
     "-initial_cond",
     "studies/full_run/data/RP_FILM_150/state.dat",
     "-gen_alpha_c",
-    "1.0",
+    "1e-3",
     "-gen_theta",
     "2.6179938779914944",
     "-gen_h_m",
@@ -469,7 +473,9 @@
     "--theta-deg",
     "150.0",
     "--model",
-    "candidate"
+    "candidate",
+    "--alpha-c",
+    "1e-3"
    ],
    "check": "check_CA.py",
    "check_args": [
@@ -480,7 +486,7 @@
     "--grain-ice-tol",
     "0.01"
    ],
-   "author": "main session, 2026-11-29 night: repair list for the agents (from R3FILM_150); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user"
+   "author": "main session, 2026-11-29 night: repair list for the agents (from R3FILM_150); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user; 2026-12-01: alpha_c 1 -> 1e-3 and 200 s -> 2e5 s (user: alpha_c = 1 needs a much finer mesh; comp_resolution.py's kinetic share check gives W <= 2.8e-8 m at alpha_c = 1)"
   },
   {
    "id": "RP_D_series",

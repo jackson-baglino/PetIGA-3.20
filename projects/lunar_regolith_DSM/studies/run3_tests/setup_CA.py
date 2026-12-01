@@ -40,6 +40,8 @@ def main(argv=None):
     ap.add_argument("--theta-deg", type=float, required=True)
     ap.add_argument("--temp", type=float, default=-20.0)
     ap.add_argument("--extend-phi", action="store_true")
+    ap.add_argument("--alpha-c", type=float, default=1e-3, help="condensation coefficient in the state header "
+                    "(2026-12-01: 1e-3; was 1.0)")
     a = ap.parse_args(argv)
     s = Setup3(a.id, a.geometry, a)
     opts = C.read_opts_files(s.opts_paths)
@@ -59,7 +61,7 @@ def main(argv=None):
         rho = float(rho_vs(a.temp))
     s.write_mask(mask)
     ell = math.sqrt(h * R_GMIN)
-    par = {"temp0": a.temp, "h_m": h, "W": W_TEST, "xi_g": W_TEST, "ell_s": ell, "alpha_c": 1.0,
+    par = {"temp0": a.temp, "h_m": h, "W": W_TEST, "xi_g": W_TEST, "ell_s": ell, "alpha_c": a.alpha_c,
            "theta": math.radians(a.theta_deg)}
     path = s.write_state(mask, ice, a.temp, rho, par=par)
     write_consistent_psi_s(s, path, mask[..., 0], Lx, Nx, Ly, Ny, ell)

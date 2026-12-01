@@ -7,7 +7,8 @@ those bounds, picks the widths, and sets the mesh by the user's rule (2026-11-29
 0.05-0.95 band of every diffuse interface.
 
     venv_workflows/bin/python preprocess/comp_resolution.py --Lx 2e-5 --Ly 2e-5 [--elements 6]
-        [--model MODEL.json] [--theta-range 20 160] [--set R_min=5e-6 ...] [--safety 0.9] [--json]
+        [--model MODEL.json] [--theta-range 20 160] [--set R_min=5e-6 ...] [--safety 0.9]
+        [--alpha-c 1e-3 [--temp -20] [--kin-share 0.1]] [--json]
 
 Steps and assumptions (each printed):
 1. The ice-gas width W: W = safety * (its upper bound); the bounds contain no mesh length.
@@ -19,6 +20,14 @@ Steps and assumptions (each printed):
    the largest of that and its lower bound (over the contact-angle range), and must not exceed its upper bound.
 4. The smoothing length ell_s (if any): its value rule, clipped to its bounds.
 5. Element counts, unknowns and the ranks the run caps allow (20k to 100k unknowns per rank), and the -gen_ options.
+6. With --alpha-c: the kinetic share check (user, 2026-12-01). The model's relaxation time carries the attachment
+   kinetics, rho_i beta_sub, plus a thin-interface correction, a_e (rho_i - rho_vs) W / D_v (tau_S041). The correction
+   comes from the model's own derivation and has not been checked independently, so W is kept small enough that it
+   is at most --kin-share (default 0.1) of the bracket: W <= share/(1 - share) rho_i beta_sub D_v / (a_e (rho_i -
+   rho_vs)). This is comp_eps.py's B-VAPOR bound (eps <= D_v beta) with a stated share; it binds at large alpha_c
+   (about 2.8e-8 m at alpha_c = 1, -20 C) and not at alpha_c = 1e-3 (about 2.8e-5 m). It joins the upper bounds of
+   step 1, so the safety factor applies to it too. The tool also prints tau_phi at the flat interface (Q_s = 1) and
+   dtmax = 2 tau_phi, the time-step cap used for the hand-written model since 2026-10-02.
 A model without xi_g or ell_s (the S142 and later candidates) gets only W and the mesh. Every bound is reported with
 its binding term. Parameters can be overridden with --set (for example the smallest grain radius of a sample).
 """
@@ -67,6 +76,37 @@ def terms(expr, vals):
     return out
 
 
+def function_value(model, name, vals):
+    """Value of one of the model's functions, its own functions substituted until only parameters remain."""
+    F = model["functions"]
+    F = F if isinstance(F, dict) else {f["name"]: f for f in F}
+    syms = {n: sp.Symbol(n) for n in list(vals) + list(F)}
+    e = sp.sympify(F[name]["expr"], locals=syms)
+    for _ in range(20):
+        sub = {sp.Symbol(n): sp.sympify(F[n]["expr"], locals=syms) for n in (str(x) for x in e.free_symbols) if n in F}
+        if not sub:
+            break
+        e = e.xreplace(sub)
+    return evaluate(str(e), vals)
+
+
+def kinetic_share(model, vals, temp_c, alpha_c, share):
+    """Step 6: the W bound from the kinetic share, and tau_phi at Q_s = 1 for a given W (as a function)."""
+    v = dict(vals, T_K=temp_c + vals.get("T_off", 273.15), alpha_c=alpha_c)
+    beta, a_e = function_value(model, "beta_sub", v), function_value(model, "a_e", v)
+    dv, rvs, d0 = (function_value(model, n, v) for n in ("D_v", "rho_vs", "d_0"))
+    ri = v["rho_i"]
+    w_kin = share / (1 - share) * ri * beta * dv / (a_e * (ri - rvs))
+
+    def tau(W):
+        return W ** 2 * (ri * beta + a_e * (ri - rvs) * W / dv) / (rvs * d0)
+
+    def corr_share(W):
+        c = a_e * (ri - rvs) * W / dv
+        return c / (ri * beta + c)
+    return {"bound": w_kin, "beta_sub": beta, "a_e": a_e, "D_v": dv, "rho_vs": rvs, "d_0": d0}, tau, corr_share
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--model", default=str(DEFAULT_MODEL))
@@ -78,6 +118,9 @@ def main(argv=None):
     ap.add_argument("--safety", type=float, default=0.9, help="W = safety * its upper bound")
     ap.add_argument("--set", action="append", default=[], metavar="NAME=VALUE")
     ap.add_argument("--fields", type=int, default=0, help="unknowns per node (default: the model's field count)")
+    ap.add_argument("--alpha-c", type=float, default=None, help="condensation coefficient: adds the kinetic share bound")
+    ap.add_argument("--temp", type=float, default=-20.0, help="temperature in C for the kinetic share check")
+    ap.add_argument("--kin-share", type=float, default=0.1, help="largest share of the correction in tau_phi")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     if not 5.0 <= a.elements <= 10.0:
@@ -90,10 +133,19 @@ def main(argv=None):
     # 1. W
     wb = P["W"]["resolution"]["bounds"]
     W_up_terms = terms(wb[1], vals)
+    if a.alpha_c is not None:
+        if not 0 < a.alpha_c <= 1 or not 0 < a.kin_share < 1:
+            sys.exit("--alpha-c must be in (0, 1] and --kin-share in (0, 1)")
+        kin, tau_of, share_of = kinetic_share(model, vals, a.temp, a.alpha_c, a.kin_share)
+        W_up_terms.append((f"kinetic share <= {a.kin_share} at alpha_c = {a.alpha_c:g}, {a.temp:g} C", kin["bound"]))
     W_up = min(v for _, v in W_up_terms)
     W = a.safety * W_up
     out["W"] = {"value": W, "upper_bound": W_up, "binding": min(W_up_terms, key=lambda t: t[1])[0],
                 "upper_terms": W_up_terms, "rule": f"W = {a.safety} x upper bound"}
+    if a.alpha_c is not None:
+        t = tau_of(W)
+        out["kinetics"] = dict(kin, alpha_c=a.alpha_c, temp_c=a.temp, correction_share=share_of(W), tau_phi_flat=t,
+                               dtmax=2 * t)
     # 2. mesh
     h = BAND_PHI * W / a.elements
     out["h"] = h
@@ -150,6 +202,11 @@ def main(argv=None):
         e = out["ell_s"]
         print(f"ell_s = {e['value']:.4e} m  (value rule {e['value_rule']:.3e}; bounds [{e['lower_bound']:.3e}, "
               f"{e['upper_bound']:.3e}]: {'ok' if e['ok'] else 'EMPTY'})")
+    if "kinetics" in out:
+        k = out["kinetics"]
+        print(f"kinetics at alpha_c = {k['alpha_c']:g}, {k['temp_c']:g} C: correction share of tau_phi "
+              f"{k['correction_share']:.2%} (bound W <= {k['bound']:.3e} m for share {a.kin_share}); "
+              f"tau_phi (flat) = {k['tau_phi_flat']:.4g} s, dtmax = 2 tau_phi = {k['dtmax']:.4g} s")
     print(f"mesh {counts}  unknowns {dofs:,}  ranks within the caps: {out['ranks_allowed'][0]} to {out['ranks_allowed'][1]}")
     print("options: " + " ".join(f"{k} {v}" for k, v in out["gen_options"].items()) + " " +
           " ".join(f"-{k} {v}" for k, v in counts.items()))
