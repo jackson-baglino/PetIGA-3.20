@@ -330,7 +330,7 @@
     "-gen_bounds_margin",
     "0.05"
    ],
-   "ranks": 2,
+   "ranks": 4,
    "wall_minutes": 30,
    "setup": "setup_CA.py",
    "setup_args": [
@@ -345,7 +345,8 @@
     "--model",
     "candidate",
     "--alpha-c",
-    "1e-3"
+    "1e-3",
+    "--extend-phi"
    ],
    "check": "check_CA.py",
    "check_args": [
@@ -362,7 +363,7 @@
     "--settle-tol",
     "1"
    ],
-   "author": "main session, 2026-11-29 night: repair list for the agents (from R3CA_90); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user; 2026-12-01: alpha_c 1 -> 1e-3 and 200 s -> 2e5 s (user: alpha_c = 1 needs a much finer mesh; comp_resolution.py's kinetic share check gives W <= 2.8e-8 m at alpha_c = 1)"
+   "author": "main session, 2026-11-29 night: repair list for the agents (from R3CA_90); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user; 2026-12-01: alpha_c 1 -> 1e-3 and 200 s -> 2e5 s (user: alpha_c = 1 needs a much finer mesh; comp_resolution.py's kinetic share check gives W <= 2.8e-8 m at alpha_c = 1); 2026-12-01: phi set inside the grain at t = 0 (--extend-phi; the user allowed initialization; RP_FILM_90 with the phi = 0 start grew two gas bubbles at the wall, R3FILM_90_ext_ac3 with this start none) and 4 ranks so 2e5 s fits in 30 minutes"
   },
   {
    "id": "RP_FILM_90",
@@ -398,7 +399,7 @@
     "-gen_bounds_margin",
     "0.05"
    ],
-   "ranks": 2,
+   "ranks": 4,
    "wall_minutes": 30,
    "setup": "setup_CA.py",
    "setup_args": [
@@ -413,7 +414,8 @@
     "--model",
     "candidate",
     "--alpha-c",
-    "1e-3"
+    "1e-3",
+    "--extend-phi"
    ],
    "check": "check_CA.py",
    "check_args": [
@@ -424,7 +426,7 @@
     "--grain-ice-tol",
     "0.01"
    ],
-   "author": "main session, 2026-11-29 night: repair list for the agents (from R3FILM_90); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user; 2026-12-01: alpha_c 1 -> 1e-3 and 200 s -> 2e5 s (user: alpha_c = 1 needs a much finer mesh; comp_resolution.py's kinetic share check gives W <= 2.8e-8 m at alpha_c = 1)"
+   "author": "main session, 2026-11-29 night: repair list for the agents (from R3FILM_90); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user; 2026-12-01: alpha_c 1 -> 1e-3 and 200 s -> 2e5 s (user: alpha_c = 1 needs a much finer mesh; comp_resolution.py's kinetic share check gives W <= 2.8e-8 m at alpha_c = 1); 2026-12-01: phi set inside the grain at t = 0 (--extend-phi; the user allowed initialization; RP_FILM_90 with the phi = 0 start grew two gas bubbles at the wall, R3FILM_90_ext_ac3 with this start none) and 4 ranks so 2e5 s fits in 30 minutes"
   },
   {
    "id": "RP_FILM_150",
@@ -460,7 +462,7 @@
     "-gen_bounds_margin",
     "0.05"
    ],
-   "ranks": 2,
+   "ranks": 4,
    "wall_minutes": 30,
    "setup": "setup_CA.py",
    "setup_args": [
@@ -475,7 +477,8 @@
     "--model",
     "candidate",
     "--alpha-c",
-    "1e-3"
+    "1e-3",
+    "--extend-phi"
    ],
    "check": "check_CA.py",
    "check_args": [
@@ -486,7 +489,7 @@
     "--grain-ice-tol",
     "0.01"
    ],
-   "author": "main session, 2026-11-29 night: repair list for the agents (from R3FILM_150); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user; 2026-12-01: alpha_c 1 -> 1e-3 and 200 s -> 2e5 s (user: alpha_c = 1 needs a much finer mesh; comp_resolution.py's kinetic share check gives W <= 2.8e-8 m at alpha_c = 1)"
+   "author": "main session, 2026-11-29 night: repair list for the agents (from R3FILM_150); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user; 2026-12-01: alpha_c 1 -> 1e-3 and 200 s -> 2e5 s (user: alpha_c = 1 needs a much finer mesh; comp_resolution.py's kinetic share check gives W <= 2.8e-8 m at alpha_c = 1); 2026-12-01: phi set inside the grain at t = 0 (--extend-phi; the user allowed initialization; RP_FILM_90 with the phi = 0 start grew two gas bubbles at the wall, R3FILM_90_ext_ac3 with this start none) and 4 ranks so 2e5 s fits in 30 minutes"
   },
   {
    "id": "RP_D_series",
