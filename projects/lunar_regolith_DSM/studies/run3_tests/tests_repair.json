@@ -1,5 +1,5 @@
 {
- "comment": "Run-3 repair test list (2026-11-29 night, asked for by the user): the physics tests the agents' repair stage must pass, on the model 'candidate'. Copied from tests.json (same claims, setups and checks); the contact tests run 200 s (r3_CA_isothermal_200s). The cap tests at 60 and 120 degrees need millions of seconds to relax and are left out. Locked provisionally by the main session for the night.",
+ "comment": "Run-3 repair test list (2026-11-29 night, asked for by the user): the physics tests the agents' repair stage must pass, on the model 'candidate'. Copied from tests.json (same claims, setups and checks); the contact tests run 200 s (r3_CA_isothermal_200s). The cap tests at 60 and 120 degrees need millions of seconds to relax and are left out. Locked provisionally by the main session for the night. 2026-12-01: RP_D_series added (no vapor leak through grains, user decision); relocked by the main session.",
  "tests": [
   {
    "id": "RP_W",
@@ -477,6 +477,56 @@
     "0.01"
    ],
    "author": "main session, 2026-11-29 night: repair list for the agents (from R3FILM_150); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user"
+  },
+  {
+   "id": "RP_D_series",
+   "claim": "Grains are impermeable to vapor: across a 40 um grain between two pores (1D, the pore ends held at 1.1 and 0.9 times saturation, no ice, -20 C), the steady vapor flux through the grain is below 1e-3 of the free-gas flux, so the vapor density flattens in each pore.",
+   "runner": "solver",
+   "geometry": "fr_D1_series_1D_L100um_N2000",
+   "experiment": "fr_steady_vapor_1s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "candidate",
+    "-psi_file",
+    "studies/full_run/data/RP_D_series/pore_mask.dat",
+    "-initial_cond",
+    "studies/full_run/data/RP_D_series/state.dat",
+    "-t_start",
+    "0",
+    "-dt_start",
+    "1e-7",
+    "-gen_dirichlet",
+    "rho_v:x0=9.727924789e-04,rho_v:x1=7.959211191e-04",
+    "-gen_alpha_c",
+    "0.001",
+    "-gen_theta",
+    "1.5707963267948966",
+    "-gen_h_m",
+    "5e-08",
+    "-gen_W",
+    "1.5e-07",
+    "-gen_bounds_margin",
+    "0.05"
+   ],
+   "ranks": 1,
+   "wall_minutes": 10,
+   "setup": "setup_layers3.py",
+   "setup_args": [
+    "--id",
+    "RP_D_series",
+    "--model",
+    "candidate"
+   ],
+   "check": "check_D_series.py",
+   "check_args": [
+    "--tol",
+    "0.001",
+    "--steady-tol",
+    "0.001"
+   ],
+   "author": "main session, 2026-12-01: the user ruled that grains admit no vapor leak; run 2's D1_series on run 3's setup, gate 1e-3"
   }
  ]
 }
