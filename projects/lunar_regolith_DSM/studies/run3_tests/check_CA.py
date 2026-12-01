@@ -12,7 +12,9 @@ s = ice_fraction / pore. For every snapshot:
   band), by least squares on atanh(1 - 2 s) = (|x - c| - R) / l (l, the profile scale, fitted too). The angle
   through the ice, from Young's construction on a flat wall at y = y_w: cos(theta) = (y_w - yc) / R;
 - gas film: at the wall-band nodes (0.05 < pore < 0.95) whose pore-side neighbor 1 um up (the wall normal) is ice
-  (s > 0.9), the gas share of the pore gas_fraction / pore. Good contact: near 0; a gas film: near 1;
+  (s > 0.9), the gas share of the pore gas_fraction / pore. Good contact: near 0; a gas film: near 1. A model with a
+  sharp wall (pore 0 or 1 at every node, no band nodes) is checked at its first pore nodes instead: those with a
+  grain node among their four neighbors (added 2026-12-01 for the S180 candidate);
 - ice in the grain: the largest ice_fraction more than 1 um inside the grain (y < y_w - 1 um), beyond the
   diffuse wall band (a wall band of decay length 0.15 um holds a pore share below 1e-3 there).
 PASS when, at the last snapshot, |theta - theta_set| <= angle_tol and |theta(last) - theta(previous)| <= settle_tol
@@ -55,6 +57,12 @@ def film(mesh, ice, gas, pore, s, y_w):
     from scipy.interpolate import RegularGridInterpolator
     interp = RegularGridInterpolator((mesh.axes[0], mesh.axes[1]), s, bounds_error=False, fill_value=0.0)
     edge = (pore > 0.05) & (pore < 0.95)
+    if not edge.any():
+        # A sharp wall (2026-12-01: the S180 candidate's pore_mask is 0 or 1 at the nodes, so there is no wall band):
+        # the contact nodes are the pore nodes with a grain node among their four neighbors.
+        g = np.pad(pore < 0.05, 1, constant_values=False)
+        nb = g[:-2, 1:-1] | g[2:, 1:-1] | g[1:-1, :-2] | g[1:-1, 2:]
+        edge = (pore >= 0.95) & nb
     up = interp(np.column_stack([mesh.X[edge], mesh.Y[edge] + 1e-6]))
     touch = up > 0.9
     share = gas[edge] / np.maximum(pore[edge], 1e-12)
