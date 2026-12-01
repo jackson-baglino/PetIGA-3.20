@@ -18,6 +18,7 @@
   "check_D1_series.py": "29e8800edf0450745dd7e831512d3c7163ea4fac2b612818a2ec46bb81701ec5",
   "check_DEMO_bridge.py": "ba68a49dd4443ca15fa6126e1dd44729fc8dc205edb2156d01c51f8a1dda174b",
   "setup_DEMO_bridge.py": "8c4ddcba0aa28518f5f33e3ffe04d1ddb1eb1fde7992f802662a5cf16640fe27",
-  "common.py": "782321d47fe1a7149cf5140b436ad4a5a086f4a40ab6117a27e3db52ae6a1956"
- }
+  "common.py": "c8efee9ae9f6f5b1f7cb6184c968c2d8bfe28d3b8a58a89d0b2e06c029043525"
+ },
+ "relocked": "2026-12-01T11:47:43 by the main session, only common.py's hash: the setups now fill a run-3 model's grain field (pore_mask), which they left at 1; tests and tolerances unchanged (user, 2026-12-01: harness fixes for the redesign)"
 }

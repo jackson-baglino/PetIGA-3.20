@@ -310,8 +310,12 @@ class Setup:
 
     def aux_dict(self, psi):
         aux = {n: np.full(self.shape3, float(v)) for n, v in getattr(self.mod, "AUX_DEFAULT", {}).items()}
-        if "psi" in getattr(self.mod, "AUX", ()):
-            aux["psi"] = np.broadcast_to(psi, self.shape3).astype(float)
+        # the grain geometry field: 'psi' (run 2's models) or 'pore_mask' (run 3's, codegen GEOMETRY_NAMES); before
+        # 2026-12-01 only 'psi' was filled, so a run-3 model read pore_mask = 1 (no grain) in every run-2 setup,
+        # including the codegen step's Jacobian test
+        for g in ("psi", "pore_mask"):
+            if g in getattr(self.mod, "AUX", ()):
+                aux[g] = np.broadcast_to(psi, self.shape3).astype(float)
         return aux
 
     def write_psi(self, psi, name="psi.dat"):
@@ -319,7 +323,8 @@ class Setup:
         psi = np.broadcast_to(np.asarray(psi, dtype=float), self.shape3)
         names = list(getattr(self.mod, "AUX", ())) or ["psi"]
         aux = self.aux_dict(psi)
-        arr = np.stack([psi if n == "psi" else np.broadcast_to(aux[n], self.shape3) for n in names], axis=-1)
+        arr = np.stack([psi if n in ("psi", "pore_mask") else np.broadcast_to(aux[n], self.shape3) for n in names],
+                       axis=-1)
         path = os.path.join(self.out, name)
         self.ws.write_vec(path, arr)
         print(f"wrote {path}: psi range [{psi.min():.4g}, {psi.max():.4g}], aux names {names}")
