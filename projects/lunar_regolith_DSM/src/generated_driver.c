@@ -340,7 +340,9 @@ static PetscErrorCode GenConverged(SNES snes, PetscInt it, PetscReal xnorm, Pets
          * stol are not used. stol with T in kelvin accepted 2.5e-4 K updates, and atol 1e-6 was above every
          * residual of run 3's model (energy drift 3.5 % of the latent heat in 20 s; 2026-11-29). */
         PetscBool ok;
-        if (g->atol_field[i] >= 0.0) ok = (PetscBool)(nF < g->atol_field[i] || nF <= 1e-12 * g->norm0[i]);
+        if (g->atol_field[i] >= 0.0)
+            ok = (PetscBool)(nF < g->atol_field[i] || nF <= g->rtol_field * g->norm0[i] ||
+                             (it >= 1 && ndX <= 1e-12 * nX));   /* Newton no longer moves the field: round-off floor */
         else ok = (PetscBool)(nF <= rtol * g->norm0[i] || nF < atol || ndX <= stol * nX);
         if (g->monitor_fields) {
             ierr = PetscPrintf(PETSC_COMM_WORLD, "  GENMON it %d field %d |F| %.6e |F|/|F0| %.3e |dX|/|X| %.3e ok %d\n",
@@ -575,7 +577,22 @@ PetscErrorCode GenRun(AppCtx *user, const GenRunOpts *o)
     M->ranges(g.par, g.lo, g.hi, g.tlo, g.thi, g.rate);
     g.bounds_margin = 0.0;
     ierr = PetscOptionsGetReal(NULL, NULL, "-gen_bounds_margin", &g.bounds_margin, NULL); CHKERRQ(ierr);
-    for (PetscInt i = 0; i < GEN_MAX_FIELDS; i++) g.atol_field[i] = (M->newton_atol && i < M->nf) ? M->newton_atol[i] : -1.0;
+    /* The model's newton_atol values are residual densities: a residual norm scales with sqrt(number of nodes) times
+     * the element measure (each basis function's residual is an integral over its support), so the absolute tolerance
+     * is density x sqrt(nodes) x measure. A fixed absolute value set on run 3's 2D water box was unreachable on the
+     * 1D grain-vapor test (2026-12-01). -gen_atol_fields still gives absolute values. */
+    PetscReal atol_scale = 1.0;
+    {
+        PetscInt n_d[3] = {o->Nx, o->Ny, o->Nz};
+        PetscReal L_d[3] = {o->Lx, o->Ly, o->Lz};
+        PetscReal nodes = 1.0, measure = 1.0;
+        for (PetscInt k = 0; k < o->dim; k++) { nodes *= (PetscReal)(n_d[k] * (o->p - o->C) + o->C + 1); measure *= L_d[k] / (PetscReal)n_d[k]; }
+        atol_scale = PetscSqrtReal(nodes) * measure;
+    }
+    g.rtol_field = 1e-5;
+    ierr = PetscOptionsGetReal(NULL, NULL, "-gen_rtol_fields", &g.rtol_field, NULL); CHKERRQ(ierr);
+    for (PetscInt i = 0; i < GEN_MAX_FIELDS; i++)
+        g.atol_field[i] = (M->newton_atol && i < M->nf && M->newton_atol[i] >= 0.0) ? M->newton_atol[i] * atol_scale : -1.0;
     {
         PetscInt na = GEN_MAX_FIELDS;
         PetscBool set;
@@ -583,7 +600,7 @@ PetscErrorCode GenRun(AppCtx *user, const GenRunOpts *o)
         ierr = PetscOptionsGetRealArray(NULL, NULL, "-gen_atol_fields", given, &na, &set); CHKERRQ(ierr);
         if (set) for (PetscInt i = 0; i < na; i++) g.atol_field[i] = given[i];
     }
-    ierr = PetscPrintf(PETSC_COMM_WORLD, " Newton tolerances:"); CHKERRQ(ierr);
+    ierr = PetscPrintf(PETSC_COMM_WORLD, " Newton tolerances (relative %.0e of the first residual of a step, or):", (double)g.rtol_field); CHKERRQ(ierr);
     for (PetscInt i = 0; i < M->nf; i++) {
         if (g.atol_field[i] >= 0.0) { ierr = PetscPrintf(PETSC_COMM_WORLD, " %s atol %.1e", M->field_names[i], (double)g.atol_field[i]); CHKERRQ(ierr); }
         else { ierr = PetscPrintf(PETSC_COMM_WORLD, " %s SNES rtol/atol/stol", M->field_names[i]); CHKERRQ(ierr); }

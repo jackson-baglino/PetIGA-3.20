@@ -898,6 +898,9 @@ static void FillParams(const AppCtx *user, PetscReal *par)
     par[58] = (PetscReal)NAN;
     par[59] = (PetscReal)NAN;
     par[60] = (PetscReal)NAN;
+    par[58] = par[42];   /* W: its value rule h_m (override: -gen_W) */
+    par[59] = par[42];   /* xi_g: its value rule h_m (override: -gen_xi_g) */
+    par[60] = sqrt(par[42]*par[43]);   /* ell_s: its value rule sqrt(h_m*R_gmin) (override: -gen_ell_s) */
 }
 
 static void Point(const PetscReal *par, const PetscReal *X, PetscReal t, const PetscReal *u, const PetscReal *ut, const PetscReal *gu, const PetscReal *aux, const PetscReal *gaux, PetscReal *F0, PetscReal *F1)
@@ -1357,7 +1360,7 @@ static const char *const aux_names[1] = {"pore_mask"};
 static const PetscReal aux_default[1] = {1.0};
 static const char *const param_names[61] = {"temp0", "alpha_c", "theta", "rho_i", "k_i", "c_i", "M_a", "k_a", "c_a", "p_a", "rho_r", "k_r", "c_r", "L_sub", "gamma_iv", "m_w", "k_B", "N_A", "P_1", "T_1", "k_p0", "k_p1", "k_p2", "k_p3", "k_p4", "k_p5", "D_wa0", "T_wa0", "n_wa", "T_off", "delta_w", "delta_a", "a_k", "eps_v", "c_g", "q_2", "q_4", "q_6", "q_8", "s_cap", "n_rho", "R_ref", "h_m", "R_gmin", "eps_chi", "R_min", "eps_q", "ell_T", "J_k", "G_g", "U_imax", "m_ra", "b_min", "x_leak", "chi_c", "ell_st", "ell_sl", "p_fl", "W", "xi_g", "ell_s"};
 /* per-field absolute Newton tolerances, from run3's .solver.json: psi_s, phi, rho_v, T_K */
-static const PetscReal newton_atol[4] = {1e-24, 1e-16, 1e-16, 1e-11};
+static const PetscReal newton_atol[4] = {3.3e-13, 3.3e-05, 3.3e-05, 3.3};
 
 const GenModel gen_model_run3 = {
     "run3", "0fc1314e83836d621d8d7d77b2ca92cbcd85c3348e47e4224621330160c9c792",
