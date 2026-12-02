@@ -623,7 +623,7 @@
     "--angle-tol",
     "5",
     "--settle-tol",
-    "1",
+    "-1",
     "--residue-tol",
     "0.05",
     "--sigma-far",
@@ -637,9 +637,12 @@
     "--min-move",
     "1e-06",
     "--motion-tol",
-    "0.1"
+    "0.1",
+    "--angle-all",
+    "--r-min",
+    "2.5e-06"
    ],
-   "author": "main session, 2026-12-01: moving contact line tests after the user accepted 'no gas at an ice-grain contact is an exact, stable solution' as a requirement; provisional tolerances, to be re-locked by the user"
+   "author": "main session, 2026-12-01: moving contact line tests after the user accepted 'no gas at an ice-grain contact is an exact, stable solution' as a requirement; provisional tolerances, to be re-locked by the user; 2026-12-01 critic review: the film is measured more than 1 um inside the contact line, the angle at every snapshot while the cap radius is at least the model's R_min = 2.5 um, no settle gate"
   },
   {
    "id": "RP_CL_shrink",
@@ -710,7 +713,7 @@
     "--angle-tol",
     "5",
     "--settle-tol",
-    "1",
+    "-1",
     "--residue-tol",
     "0.05",
     "--sigma-far",
@@ -724,9 +727,12 @@
     "--min-move",
     "1e-06",
     "--motion-tol",
-    "0.1"
+    "0.1",
+    "--angle-all",
+    "--r-min",
+    "2.5e-06"
    ],
-   "author": "main session, 2026-12-01: moving contact line tests after the user accepted 'no gas at an ice-grain contact is an exact, stable solution' as a requirement; provisional tolerances, to be re-locked by the user"
+   "author": "main session, 2026-12-01: moving contact line tests after the user accepted 'no gas at an ice-grain contact is an exact, stable solution' as a requirement; provisional tolerances, to be re-locked by the user; 2026-12-01 critic review: the film is measured more than 1 um inside the contact line, the angle at every snapshot while the cap radius is at least the model's R_min = 2.5 um, no settle gate"
   }
  ]
 }

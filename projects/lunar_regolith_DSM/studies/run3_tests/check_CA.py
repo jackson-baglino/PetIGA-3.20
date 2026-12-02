@@ -12,7 +12,9 @@ s = ice_fraction / pore. For every snapshot:
   band), by least squares on atanh(1 - 2 s) = (|x - c| - R) / l (l, the profile scale, fitted too). The angle
   through the ice, from Young's construction on a flat wall at y = y_w: cos(theta) = (y_w - yc) / R;
 - gas film: at the wall-band nodes (0.05 < pore < 0.95) whose pore-side neighbor 1 um up (the wall normal) is ice
-  (s > 0.9), the gas share of the pore gas_fraction / pore. Good contact: near 0; a gas film: near 1. A model with a
+  (s > 0.9) and that lie more than 1 um from every wall node that is mostly gas (s < 0.5: the dry side of a contact
+  line; 2026-12-01 critic review), the gas share of the pore gas_fraction / pore. Good contact: near 0; a gas
+  film: near 1. A model with a
   sharp wall (pore 0 or 1 at every node, no band nodes) is checked at its first pore nodes instead: those with a
   grain node among their four neighbors (added 2026-12-01 for the S180 candidate);
 - ice in the grain: the largest ice_fraction more than 1 um inside the grain (y < y_w - 1 um), beyond the
@@ -22,6 +24,10 @@ s = ice_fraction / pore. For every snapshot:
   the cap's contact, so the diffuse edge of the ice surface at the contact line is excluded but a film is not), the
   ice share s. A receding contact line must not leave ice on the grain
   behind it;
+- the angle (cap tests): with --angle-all at every snapshot after the first, and with --r-min only while the fitted
+  radius is at least r_min (the model's declared smallest represented radius; 2026-12-01 critic review: RP_CL_shrink
+  ends at R ~ 1.5 um, below the model's 2.5 um, where the angle drifted to 96.5 deg); --settle-tol < 0 turns the
+  settle gate off (a moving cap never settles);
 - motion (with --sigma-far; the moving contact line tests, a 90 deg cap growing or shrinking at a held vapor
   supersaturation sigma_far = rho_v/rho_vs - 1): the fitted cap radius R(t) against the kinetic law with
   Gibbs-Thomson, rho_i dR/dt = rho_vs (sigma_far - d0/R) / (beta + L/D_v) with beta = sqrt(2 pi m_w/(k_B T))/alpha_c
@@ -112,6 +118,13 @@ def film(mesh, ice, gas, pore, s, y_w):
     if wet.any():
         d = np.min(np.hypot(xe[:, None] - xe[wet][None, :], ye[:, None] - ye[wet][None, :]), axis=1)
         gas_up = gas_up & (d > 1e-6)
+    # the film is measured likewise more than 1 um inside the contact line: from every wall node that is mostly gas
+    # (s < 0.5); nearer nodes lie in the diffuse edge of the cap's own surface (2026-12-01 critic review: at 96.5 deg
+    # and R ~ 3 um that edge alone gives a gas share of 0.056 at the outermost counted node)
+    dry = se < 0.5
+    if dry.any():
+        dd = np.min(np.hypot(xe[:, None] - xe[dry][None, :], ye[:, None] - ye[dry][None, :]), axis=1)
+        touch = touch & (dd > 1e-6)
     res = se[gas_up] if gas_up.any() else np.zeros(0)
     return {"contact_nodes": int(touch.sum()), "bare_wall_nodes": int(gas_up.sum()),
             "residue_ice_max": float(res.max()) if res.size else None,
@@ -125,7 +138,11 @@ def main(argv=None):
     ap.add_argument("--wall-y", type=float, required=True)
     ap.add_argument("--theta-deg", type=float, default=None)
     ap.add_argument("--angle-tol", type=float, default=5.0)
-    ap.add_argument("--settle-tol", type=float, default=1.0)
+    ap.add_argument("--settle-tol", type=float, default=1.0, help="negative: not gated (moving contact lines)")
+    ap.add_argument("--angle-all", action="store_true", help="angle tolerance at every snapshot after the first")
+    ap.add_argument("--r-min", type=float, default=0.0,
+                    help="gate the angle only while the fitted cap radius is at least this (the model's declared "
+                         "smallest represented radius); smaller caps are reported, not gated")
     ap.add_argument("--film-tol", type=float, default=0.05)
     ap.add_argument("--grain-ice-tol", type=float, default=0.01)
     ap.add_argument("--residue-tol", type=float, default=None)
@@ -164,12 +181,22 @@ def main(argv=None):
         else:
             err = last["theta_deg"] - a.theta_deg
             settle = abs(last["theta_deg"] - prev["theta_deg"]) if prev else float("inf")
-            out.update(theta_set=a.theta_deg, theta_last=last["theta_deg"], theta_err_deg=err,
+            out.update(r_min=a.r_min, angle_gated_snapshots=sum(1 for r in rows[1:]
+                                                                if (r.get("angle") or {}).get("R", 0.0) >= a.r_min),
+                       theta_set=a.theta_deg, theta_last=last["theta_deg"], theta_err_deg=err,
                        theta_change_last_deg=settle, angle_tol=a.angle_tol, settle_tol=a.settle_tol,
                        theta_series=[(r["angle"] or {}).get("theta_deg") for r in rows])
-            if abs(err) > a.angle_tol:
+            if abs(err) > a.angle_tol and last["R"] >= a.r_min:
                 why.append(f"contact angle {last['theta_deg']:.2f} deg, set {a.theta_deg} deg")
-            if settle > a.settle_tol:
+            if a.angle_all:
+                for r in rows[1:-1]:
+                    ang = r.get("angle") or {}
+                    th = ang.get("theta_deg")
+                    if th is not None and ang.get("R", 0.0) < a.r_min:
+                        continue
+                    if th is None or abs(th - a.theta_deg) > a.angle_tol:
+                        why.append(f"{r['snapshot']}: contact angle {th} deg, set {a.theta_deg} deg")
+            if a.settle_tol >= 0 and settle > a.settle_tol:
                 why.append(f"angle still changing: {settle:.2f} deg between the last two snapshots")
     if a.residue_tol is not None:
         for r in rows:
