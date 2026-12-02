@@ -11,9 +11,13 @@ smoothing equation, common3.write_consistent_psi_s).
                the gas starts at rho_vs (1 + d0/R_eq), its equilibrium level.
 --shape layer: a flat ice layer on the wall over the whole width, 4 um < y < 9 um; gas at rho_vs (flat ice).
 ice_fraction = pore_mask * phi_0, phi_0 the model's flat profile (common3.interface_profile) with width W. T = -20 C.
---extend-phi (diagnostic, model-specific: writes run 3's field phi directly): inside the grain mask, phi is set to
-its value at the wall above (extension along the wall normal), instead of the 0 that the model's from_contract
-gives there. 2026-11-29, user: separates the gas layer made by the initial mapping from one made by the equations.
+--extend-phi (model-specific: writes run 3's field phi directly): inside the grain mask, phi is set to its value at
+the wall above (extension along the wall normal), instead of the 0 that the model's from_contract gives there.
+2026-11-29, user: separates the gas layer made by the initial mapping from one made by the equations. 2026-12-01:
+used by every locked contact test; with phi = 0 in the grain RP_FILM_90 grew gas bubbles at the wall, and the user
+accepted "no gas at an ice-grain contact is an exact, stable solution" as a requirement of the model.
+--rho-v-frac F (cap only; the moving contact line tests): uniform initial rho_v = F rho_vs; the test holds the same
+value on the top boundary, so the cap grows (F > 1) or shrinks (F < 1).
 Resolution (user, 2026-11-29: 5 to 10 elements across the 0.05-0.95 band of an interface): W = xi_g = 0.15 um on
 a mesh h = 0.1 um, i.e. 2 ln 19 W / sqrt 2 / h = 6.2 elements across the ice band and 2 ln 10 xi_g / h = 6.9
 across the wall band; h_m = h and ell_s = sqrt(h_m R_gmin) (run3_S107.json rules).
@@ -40,6 +44,9 @@ def main(argv=None):
     ap.add_argument("--theta-deg", type=float, required=True)
     ap.add_argument("--temp", type=float, default=-20.0)
     ap.add_argument("--extend-phi", action="store_true")
+    ap.add_argument("--rho-v-frac", type=float, default=None,
+                    help="cap only: uniform initial rho_v = frac * rho_vs (the moving contact line tests, which hold the "
+                         "same value on the top boundary); default the cap's equilibrium value rho_vs (1 + d0/R_eq)")
     ap.add_argument("--alpha-c", type=float, default=1e-3, help="condensation coefficient in the state header "
                     "(2026-12-01: 1e-3; was 1.0)")
     a = ap.parse_args(argv)
@@ -54,6 +61,9 @@ def main(argv=None):
         ice = mask * interface_profile(np.hypot(s.X - 12 * um, s.Y - Y_WALL), R0, W_TEST)
         R_eq = cap_radius(0.5 * math.pi * R0 ** 2, math.radians(a.theta_deg))
         rho = float(rho_vs(a.temp)) * (1.0 + d0_at(a.temp) / R_eq)
+        if a.rho_v_frac is not None:
+            rho = float(rho_vs(a.temp)) * a.rho_v_frac
+            print(f"rho_v = {a.rho_v_frac} rho_vs = {rho:.9e} kg/m^3 (the value for -gen_dirichlet rho_v:y1=...)")
         print(f"cap: R0 = {R0:.3g} m at 90 deg; equilibrium at {a.theta_deg} deg: R_eq = {R_eq:.4g} m, "
               f"base {2 * R_eq * math.sin(math.radians(a.theta_deg)):.4g} m")
     else:

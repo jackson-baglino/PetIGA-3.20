@@ -17,18 +17,52 @@ s = ice_fraction / pore. For every snapshot:
   grain node among their four neighbors (added 2026-12-01 for the S180 candidate);
 - ice in the grain: the largest ice_fraction more than 1 um inside the grain (y < y_w - 1 um), beyond the
   diffuse wall band (a wall band of decay length 0.15 um holds a pore share below 1e-3 there).
+- ice left on the grain (with --residue-tol): at the contact nodes whose pore-side neighbor 1 um up is gas
+  (s < 0.01, clear of the diffuse edge of a 90 deg cap), the ice share s. A receding contact line must not leave
+  ice on the grain behind it;
+- motion (with --sigma-far; the moving contact line tests, a 90 deg cap growing or shrinking at a held vapor
+  supersaturation sigma_far = rho_v/rho_vs - 1): the fitted cap radius R(t) against the kinetic law with
+  Gibbs-Thomson, rho_i dR/dt = rho_vs (sigma_far - d0/R) / (beta + L/D_v) with beta = sqrt(2 pi m_w/(k_B T))/alpha_c
+  (the brief's Hertz-Knudsen law), d0 = gamma_iv m_w/(rho_i k_B T) and L the gas gap between the cap top and the top
+  boundary (a one-dimensional series diffusion resistance; it overstates the 2D resistance, so the prediction is
+  bracketed by the runs with L/D_v and with 0). PASS needs |R_end - R_0| >= --min-move in the direction of sigma_far
+  (the contact line moved) and R_end within that bracket widened by --motion-tol (relative to the predicted change).
+  Snapshot times from gen_evo.dat (step, t).
 PASS when, at the last snapshot, |theta - theta_set| <= angle_tol and |theta(last) - theta(previous)| <= settle_tol
 (cap tests), and at every snapshot the film share <= film_tol and the grain ice <= grain_ice_tol, and the ice
 still touches the wall (at least one contact node).
 """
 import math
 import os
+import re
 import sys
 
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common3 import C  # noqa: E402
+from common3 import C, K_B, M_W, d0_at, pval, rho_vs  # noqa: E402
+
+
+def predicted_radius(R0, t_end, sigma, alpha_c, temp_c, wall_y, box_top, with_diffusion):
+    """R(t_end) of a 90 deg cap from rho_i dR/dt = rho_vs (sigma - d0/R) / (beta + L/D_v), L = box_top - wall_y - R
+    (with_diffusion) or 0; classical RK4 in 2000 steps."""
+    T = temp_c + 273.15
+    beta = math.sqrt(2 * math.pi * M_W / (K_B * T)) / alpha_c
+    dv = pval("D_wa0") * (T / pval("T_wa0")) ** pval("n_wa")
+    ri, rvs, d0 = pval("rho_i"), float(rho_vs(temp_c)), d0_at(temp_c)
+
+    def f(R):
+        L = max(box_top - wall_y - R, 0.0) if with_diffusion else 0.0
+        return rvs * (sigma - d0 / R) / (ri * (beta + L / dv))
+    R, n = R0, 2000
+    dt = t_end / n
+    for _ in range(n):
+        k1 = f(R)
+        k2 = f(R + 0.5 * dt * k1)
+        k3 = f(R + 0.5 * dt * k2)
+        k4 = f(R + dt * k3)
+        R += dt * (k1 + 2 * k2 + 2 * k3 + k4) / 6
+    return R
 
 
 def contact_angle(mesh, s, y_w):
@@ -67,7 +101,10 @@ def film(mesh, ice, gas, pore, s, y_w):
     touch = up > 0.9
     share = gas[edge] / np.maximum(pore[edge], 1e-12)
     grain = mesh.Y < y_w - 1e-6
-    return {"contact_nodes": int(touch.sum()),
+    gas_up = up < 0.01
+    res = s[edge][gas_up] if gas_up.any() else np.zeros(0)
+    return {"contact_nodes": int(touch.sum()), "bare_wall_nodes": int(gas_up.sum()),
+            "residue_ice_max": float(res.max()) if res.size else None,
             "film_gas_share_max": float(share[touch].max()) if touch.any() else None,
             "film_gas_share_mean": float(share[touch].mean()) if touch.any() else None,
             "grain_ice_max": float(ice[grain].max()) if grain.any() else 0.0}
@@ -81,6 +118,13 @@ def main(argv=None):
     ap.add_argument("--settle-tol", type=float, default=1.0)
     ap.add_argument("--film-tol", type=float, default=0.05)
     ap.add_argument("--grain-ice-tol", type=float, default=0.01)
+    ap.add_argument("--residue-tol", type=float, default=None)
+    ap.add_argument("--sigma-far", type=float, default=None)
+    ap.add_argument("--alpha-c", type=float, default=1e-3)
+    ap.add_argument("--temp", type=float, default=-20.0)
+    ap.add_argument("--box-top", type=float, default=14e-6)
+    ap.add_argument("--min-move", type=float, default=1e-6)
+    ap.add_argument("--motion-tol", type=float, default=0.1)
     a = ap.parse_args(argv)
     mesh = C.Mesh(C.run_opts(a.run_folder))
     snaps = C.snapshots(a.run_folder)
@@ -117,6 +161,35 @@ def main(argv=None):
                 why.append(f"contact angle {last['theta_deg']:.2f} deg, set {a.theta_deg} deg")
             if settle > a.settle_tol:
                 why.append(f"angle still changing: {settle:.2f} deg between the last two snapshots")
+    if a.residue_tol is not None:
+        for r in rows:
+            if r["residue_ice_max"] is not None and r["residue_ice_max"] > a.residue_tol:
+                why.append(f"{r['snapshot']}: ice share {r['residue_ice_max']:.3g} on the grain under gas")
+        out["residue_tol"] = a.residue_tol
+    if a.sigma_far is not None:
+        first, last = rows[0].get("angle"), rows[-1].get("angle")
+        ev = C.Evo(a.run_folder)
+        steps = {int(round(v)): t for v, t in zip(ev.data[:, 0], ev.data[:, ev.time_col()])}
+        k_last = int(re.search(r"(\d+)", rows[-1]["snapshot"]).group(1))
+        t_end = steps.get(k_last)
+        if first is None or last is None or t_end is None:
+            why.append("motion: no cap radius or no time at the first or last snapshot")
+        else:
+            R0, R1 = first["R"], last["R"]
+            p_d = predicted_radius(R0, t_end, a.sigma_far, a.alpha_c, a.temp, a.wall_y, a.box_top, True)
+            p_k = predicted_radius(R0, t_end, a.sigma_far, a.alpha_c, a.temp, a.wall_y, a.box_top, False)
+            lo, hi = sorted((p_d - R0, p_k - R0))
+            slack = a.motion_tol * max(abs(lo), abs(hi))
+            moved = R1 - R0
+            out.update(motion={"R0": R0, "R_end": R1, "t_end": t_end, "moved": moved, "predicted_with_diffusion": p_d - R0,
+                               "predicted_kinetics_only": p_k - R0, "bracket": [lo - slack, hi + slack],
+                               "R_series": [(r["angle"] or {}).get("R") for r in rows]})
+            if abs(moved) < a.min_move or moved * a.sigma_far < 0:
+                why.append(f"motion: the cap radius changed by {moved:.3g} m, expected at least {a.min_move:g} m "
+                           f"{'growth' if a.sigma_far > 0 else 'shrinkage'}")
+            elif not lo - slack <= moved <= hi + slack:
+                why.append(f"motion: radius change {moved:.4g} m outside the predicted [{lo:.4g}, {hi:.4g}] m "
+                           f"widened by {a.motion_tol:g}")
     out["failures"] = why
     out["pass"] = not why
     return C.emit(out)
