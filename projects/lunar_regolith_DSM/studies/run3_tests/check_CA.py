@@ -18,8 +18,10 @@ s = ice_fraction / pore. For every snapshot:
 - ice in the grain: the largest ice_fraction more than 1 um inside the grain (y < y_w - 1 um), beyond the
   diffuse wall band (a wall band of decay length 0.15 um holds a pore share below 1e-3 there).
 - ice left on the grain (with --residue-tol): at the contact nodes whose pore-side neighbor 1 um up is gas
-  (s < 0.01, clear of the diffuse edge of a 90 deg cap), the ice share s. A receding contact line must not leave
-  ice on the grain behind it;
+  (s < 0.01) and that lie more than 1 um from every contact node with s >= 0.5 and ice above it (s >= 0.5 1 um up:
+  the cap's contact, so the diffuse edge of the ice surface at the contact line is excluded but a film is not), the
+  ice share s. A receding contact line must not leave ice on the grain
+  behind it;
 - motion (with --sigma-far; the moving contact line tests, a 90 deg cap growing or shrinking at a held vapor
   supersaturation sigma_far = rho_v/rho_vs - 1): the fitted cap radius R(t) against the kinetic law with
   Gibbs-Thomson, rho_i dR/dt = rho_vs (sigma_far - d0/R) / (beta + L/D_v) with beta = sqrt(2 pi m_w/(k_B T))/alpha_c
@@ -102,7 +104,15 @@ def film(mesh, ice, gas, pore, s, y_w):
     share = gas[edge] / np.maximum(pore[edge], 1e-12)
     grain = mesh.Y < y_w - 1e-6
     gas_up = up < 0.01
-    res = s[edge][gas_up] if gas_up.any() else np.zeros(0)
+    # behind the contact line: more than 1 um from every contact node that is mostly ice (s >= 0.5); nearer nodes lie
+    # in the diffuse edge of the ice surface itself (2026-12-01, RP_CL_shrink: 0.05-0.07 at 0.3-0.4 um from the line,
+    # at most 2.5e-4 beyond 1 um)
+    xe, ye, se = mesh.X[edge], mesh.Y[edge], s[edge]
+    wet = (se >= 0.5) & (up >= 0.5)            # ice on the wall with ice above it: the cap's contact, not a film
+    if wet.any():
+        d = np.min(np.hypot(xe[:, None] - xe[wet][None, :], ye[:, None] - ye[wet][None, :]), axis=1)
+        gas_up = gas_up & (d > 1e-6)
+    res = se[gas_up] if gas_up.any() else np.zeros(0)
     return {"contact_nodes": int(touch.sum()), "bare_wall_nodes": int(gas_up.sum()),
             "residue_ice_max": float(res.max()) if res.size else None,
             "film_gas_share_max": float(share[touch].max()) if touch.any() else None,
@@ -170,8 +180,8 @@ def main(argv=None):
         first, last = rows[0].get("angle"), rows[-1].get("angle")
         ev = C.Evo(a.run_folder)
         steps = {int(round(v)): t for v, t in zip(ev.data[:, 0], ev.data[:, ev.time_col()])}
-        k_last = int(re.search(r"(\d+)", rows[-1]["snapshot"]).group(1))
-        t_end = steps.get(k_last)
+        mk = re.search(r"(\d+)", rows[-1]["snapshot"])
+        t_end = steps.get(int(mk.group(1))) if mk else None
         if first is None or last is None or t_end is None:
             why.append("motion: no cap radius or no time at the first or last snapshot")
         else:
