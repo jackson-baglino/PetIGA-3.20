@@ -3,9 +3,9 @@
  "tests": [
   {
    "id": "RP_W",
-   "claim": "Water is conserved: in a closed box with a grain (sharp pore_mask), an ice lens on it and gas at 99 % of saturation, the ice sublimates until the gas saturates (|u_end| <= 0.05) and total water rho_i int(ice) + int(gas rho_v) changes by at most 2 % of the water that changed phase.",
+   "claim": "Water is conserved: in a closed box with a flat grain wall, a 90 deg half-disk of ice (radius 5 um) resting on it with the ice field continued into the grain, and gas at 99 % of saturation, the ice sublimates until the gas reaches its equilibrium with the ice (within 10 % of the starting gap), and total water rho_i int(ice) + int(gas rho_v) changes by at most 2 % of the water that changed phase.",
    "runner": "solver",
-   "geometry": "r3_box20um_N134",
+   "geometry": "r3_CA_box24x14um_N240x140",
    "experiment": "r3_closed_20s",
    "flags": [
     "-residual_model",
@@ -15,34 +15,43 @@
     "-t_start",
     "0",
     "-dt_start",
-    "1e-6",
+    "1e-5",
     "-psi_file",
     "studies/full_run/data/RP_W/pore_mask.dat",
     "-initial_cond",
     "studies/full_run/data/RP_W/state.dat",
     "-gen_alpha_c",
-    "0.001",
+    "1e-3",
     "-gen_theta",
     "1.5707963267948966",
     "-gen_h_m",
-    "1.492537313432836e-07",
+    "1e-07",
     "-gen_W",
-    "1.492537313432836e-07",
+    "1.5e-07",
     "-gen_xi_g",
-    "1.492537313432836e-07",
+    "1.5e-07",
     "-gen_ell_s",
-    "6.108472217815262e-07",
+    "5e-07",
     "-gen_bounds_margin",
     "0.05"
    ],
-   "ranks": 1,
-   "wall_minutes": 25,
-   "setup": "setup_W.py",
+   "ranks": 4,
+   "wall_minutes": 30,
+   "setup": "setup_CA.py",
    "setup_args": [
     "--id",
     "RP_W",
+    "--geometry",
+    "r3_CA_box24x14um_N240x140",
+    "--shape",
+    "cap",
+    "--theta-deg",
+    "90.0",
     "--model",
     "candidate",
+    "--alpha-c",
+    "1e-3",
+    "--extend-phi",
     "--rho-v-frac",
     "0.99"
    ],
@@ -50,10 +59,12 @@
    "check_args": [
     "--tol",
     "0.02",
-    "--sat-tol",
-    "0.05"
+    "--u-eq",
+    "2.0303e-04",
+    "--sat-frac",
+    "0.1"
    ],
-   "author": "main session, 2026-11-29 night: repair list for the agents (from R3W); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user"
+   "author": "main session, 2026-12-01, rebuilt after a critic review (the user asked for a better initial configuration): the earlier start had phi = 0 inside a curved grain under the lens, the lens met the grain at 117 deg while 90 deg was prescribed, the ice band was resolved by 4.2 elements, and the saturation criterion already held at t = 0. Now the contact tests' flat wall, mesh and filled start (setup_CA.py) and an equilibrium criterion; provisional, to be re-locked by the user. Earlier entry: main session, 2026-11-29 night: repair list for the agents (from R3W); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user"
   },
   {
    "id": "RP_E",
@@ -105,8 +116,10 @@
    "check_args": [
     "--tol",
     "0.02",
-    "--sat-tol",
-    "0.05",
+    "--u-eq",
+    "3.3839e-04",
+    "--sat-frac",
+    "0.1",
     "--energy-tol",
     "0.05"
    ],

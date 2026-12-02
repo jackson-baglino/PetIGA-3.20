@@ -2,13 +2,13 @@
  "locked": "2026-11-29T21:52:02",
  "by": "main session, provisional, for the overnight repair run the user asked for on 2026-11-29; tolerances as written by the main session, to be reviewed and re-locked by the user",
  "files": {
-  "tests.json": "2670dbf3fb8d505e0cae5618b84766ac07c2c80b9a34ae6eca9e41388d55370e",
-  "check_W.py": "1705eee3d2e512bfa4ec193980d8e66ec31884d74740b5654963d7e3d284cc63",
+  "tests.json": "6e11a07b1d68d9c5b57a03a3f50fe1f0a9a5101b1519e68ecff686e9fc78b221",
+  "check_W.py": "8ef2fe3a3d8968048f7e091d752a9267b1e57df2486dbd467b163a66bb8d826a",
+  "setup_CA.py": "d931556f8edbdaef56d5a8712e67f62a33d3c038e3dde9a7282bac2c07071b89",
   "setup_W.py": "11cbed3617b41825015a08d46c5782715923be894e1fb112fceb644764e1e7c7",
   "check_GT.py": "22f4795bd29e47d9671ffb836fdb2509b10ef405a3c64f7b21fbdf5a4181cd70",
   "setup_GT.py": "250b3cfeabb54fffe2f658f5989850b5d9fdf0f2234ea2e92d4bab45f8d0e282",
   "check_CA.py": "d8d7796200f565894d35a56ad9e4437e3b701555556266fbb324b70256c10eec",
-  "setup_CA.py": "d931556f8edbdaef56d5a8712e67f62a33d3c038e3dde9a7282bac2c07071b89",
   "check_D_series.py": "4e015d499006e6b18c1eaf0636c3f7a661c472efaeb2740d3b125d90cccae275",
   "setup_layers3.py": "bf3e06a2f9251ad34808d0f51d5fc674e1d38a9a85dd19687c74dd683d270bcb",
   "check_selftest.py": "e5ea02600d5e92dec6e07372c4298e60cdfe6b8811a46a7293037381ecae65b9",
@@ -17,5 +17,5 @@
   "plot_contact.py": "38ecf600b7dc3c212f4f62dacd8cd174cbc5c253994c973baf5f17d1b282be5a",
   "profile_diagnostics.py": "ce818d6f9e8c83217f0fa21e7612d75735982b89fe7f88c511909b711814cf9d"
  },
- "relocked": "2026-12-01T17:06:08 by the main session: check_CA residue measured more than 1 um behind the contact line (RP_CL_shrink failed on the diffuse edge of the ice surface, 0.3-0.4 um from the line; planted films of 0.5 and 0.1 still caught); for the user's review; earlier: 2026-12-01T16:57:00 by the main session: moving contact line tests RP_CL_grow and RP_CL_shrink (user, 2026-12-01); check_CA residue and motion checks; earlier: 2026-12-01T15:56:29 by the main session: contact tests start with phi set inside the grain (--extend-phi) on 4 ranks; earlier: 2026-12-01T14:54:04 by the main session: check_CA.py finds contact nodes at a sharp wall (the S180 candidate has no wall band); earlier: 2026-12-01T14:35:51 by the main session: contact tests (RP_CA_90, RP_FILM_90, RP_FILM_150) at alpha_c = 1e-3 over 2e5 s (user, 2026-12-01); earlier: 2026-12-01T12:50:10 by the main session: RP_D_series near equilibrium (1.005 and 0.995 rho_vs) and its leak defined in the claim"
+ "relocked": "2026-12-01T20:54:28 by the main session: RP_W rebuilt after a critic review (flat wall, 90 deg cap, filled start, equilibrium criterion); RP_E equilibrium criterion; earlier: 2026-12-01T17:06:08 by the main session: check_CA residue measured more than 1 um behind the contact line (RP_CL_shrink failed on the diffuse edge of the ice surface, 0.3-0.4 um from the line; planted films of 0.5 and 0.1 still caught); for the user's review; earlier: 2026-12-01T16:57:00 by the main session: moving contact line tests RP_CL_grow and RP_CL_shrink (user, 2026-12-01); check_CA residue and motion checks; earlier: 2026-12-01T15:56:29 by the main session: contact tests start with phi set inside the grain (--extend-phi) on 4 ranks; earlier: 2026-12-01T14:54:04 by the main session: check_CA.py finds contact nodes at a sharp wall (the S180 candidate has no wall band); earlier: 2026-12-01T14:35:51 by the main session: contact tests (RP_CA_90, RP_FILM_90, RP_FILM_150) at alpha_c = 1e-3 over 2e5 s (user, 2026-12-01); earlier: 2026-12-01T12:50:10 by the main session: RP_D_series near equilibrium (1.005 and 0.995 rho_vs) and its leak defined in the claim"
 }
