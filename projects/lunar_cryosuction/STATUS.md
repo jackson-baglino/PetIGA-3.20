@@ -176,6 +176,9 @@ Hypotheses: the user writes them; none recorded yet.
   build_results_slides.py retired. Edit the deck only by patching the user's latest file.
   2026-12-03: user starts the next deck version from talk feedback. Open: type 7 peak-flux mismatch
   (7186 vs 21558 ug/m/day between slide_movie.py and plot_collector_flux.py, unresolved).
+- 2026-12-03: type 2 v2 (9 droplet reruns, R 150/50 um) finished, downloaded, postprocessed 9/9;
+  not yet analyzed. Next deck: slide figures via the enceladus_DSM figure system; rename droplet/lens
+  (group feedback: droplet implies water, lens implies a large body).
 - 2026-11-22: ME295 assignment 5 on Kachmar & Ehlmann 2026 (Hapke ice-regolith spectra): summary, writeup and
   transcript in the course folder (Assignments/Assignment5). Hapke model reproduced from the paper (spectra within
   4e-5 of the authors' CaltechDATA outputs) in lunar_regolith_DSM/studies/hapke_kachmar2026 on branch

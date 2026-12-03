@@ -1,5 +1,21 @@
 # LOG.md — running session log (newest first)
 
+## 2026-12-03 — type 2 v2 droplet reruns downloaded and postprocessed
+- Session: 7773c314-12da-4ec7-9c31-a3cb8e3f9ee2
+- Done: batch_2026-11-30__11.50.32_type2v2 (9 runs, R 150/50 um at 60 deg) downloaded by the user with
+  hpcget; all 9 reached t_final. vtkOut linked to /Volumes/Seagate/lunar_ice_harvesting_vtk/<batch>/;
+  run_batch_postprocess.sh 9/9 OK (porosity, ssa, mass, timestep, VTK). Group feedback: "droplet" implies
+  water and "lens" implies a large segregated body; candidate names given in chat (grain-coating or
+  wall ice; ice bridge or pore-filling ice; hydrate pore-habit terms, Waite et al. 2009), not yet
+  verified against papers.
+- Remaining: (1) analyze type 2 v2 (which droplet shrinks, vanishing times vs G* = 0.40 K/m; ice_bodies.py)
+  and remake the two droplet slide movies with postprocess/slide_movie.py (driver iCloud
+  2026-AGU/movies/make_slide_movies.sh). (2) Next deck iteration: the user wants the slide figures built
+  with the figure-generation system just designed in enceladus_DSM (same consistency principles), and to
+  apply the group's feedback. (3) Choose and verify replacement names for "droplet" and "lens". (4) Still
+  open: type 7 peak-flux mismatch (7186 vs 21558 ug/m/day).
+- Bottlenecks: none.
+
 ## 2026-12-03 — AGU deck v3: motivation, sharp/diffuse and Gibbs-Thomson slides
 - Session: a5ef046c-0c9f-4ce5-a8e4-6417da93846b (worked 2026-11-29/30, wrapped 2026-12-03; earlier
   part of the session was ME295 assignment 5, logged under 2026-11-22 in STATUS)
