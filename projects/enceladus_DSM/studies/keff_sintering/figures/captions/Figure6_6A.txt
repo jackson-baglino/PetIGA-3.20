@@ -1,0 +1,9 @@
+Main points
+- Temperature sets how fast the specific surface area falls; one packing at five temperatures.
+- (b) SSA against time fans out with temperature; at 30 d it ranges from {end[-40][ssa_end_over_ref]} (-40 C) to {end[-5][ssa_end_over_ref]} (-5 C) of its initial value.
+- (c) Against theta = t/tau_sub the five curves fall onto one.
+- (d) k_eff against SSA is one curve at every temperature (across all {collapse[n_pairs]} packing-temperature pairs, within {collapse[dk_max_pct_full_range]}% over the full record).
+- Normalized at the opening frame (t = 0).
+
+Caption
+Evolution of one packing (porosity 0.325) at five temperatures. (a) The microstructure at the numbered instants of the -20 C run, with ice in solid color and the pore colored by vapor supersaturation. (b) Specific surface area relative to its initial value against time. (c) The same against sintering age theta, time divided by the sublimation time scale tau_sub. (d) Effective thermal conductivity relative to its initial value against relative specific surface area. Temperature changes how fast the surface area falls but not the path the microstructure follows. The cells are two-dimensional, so absolute conductivities are not claimed.

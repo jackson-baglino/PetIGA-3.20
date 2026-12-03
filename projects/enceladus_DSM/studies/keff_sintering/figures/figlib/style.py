@@ -369,3 +369,9 @@ def qualitative_bar(fig, cax, cmap, norm, ticks, ticklabels, left_label=None):
 
 def rgba(c):
     return to_rgba(c)
+
+
+def null_formatter():
+    """No labels (minor ticks of a log axis that has explicit major labels)."""
+    from matplotlib.ticker import NullFormatter
+    return NullFormatter()

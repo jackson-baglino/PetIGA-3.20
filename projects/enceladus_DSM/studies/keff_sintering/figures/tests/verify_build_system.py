@@ -41,8 +41,8 @@ def setup(T: Path):
     shutil.copytree(HERE / "selftest_figs", mods)
     rules = tomllib.loads((FIG_DIR / "figure_rules.toml").read_text())
     text = (FIG_DIR / "figure_rules.toml").read_text().replace(
-        'snapshot_frames = "stored4"', 'snapshot_frames = "any"')
-    assert rules["content"]["snapshot_frames"] == "stored4"
+        'snapshot_frames = "thirds"', 'snapshot_frames = "any"')
+    assert rules["content"]["snapshot_frames"] == "thirds"
     (T / "rules.toml").write_text(text)
     reg = {
         "schema": 1,

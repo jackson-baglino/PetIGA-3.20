@@ -1,0 +1,6 @@
+Main points
+- The v6 Figure 7 rebuilt by the new system (theta_r = {theta_r}, old cutoff, raw-sample fit). Reference for the port only.
+- Common exponent {p_common}; runs in fits {runs_in_fits} of {runs_available}; -40 C runs included {minus40_runs_in_fits}.
+
+Caption
+Baseline reproduction of the earlier Figure 7. Not for the manuscript.

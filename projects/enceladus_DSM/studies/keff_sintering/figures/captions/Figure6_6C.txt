@@ -1,0 +1,9 @@
+Main points
+- The same path whatever the speed; one packing at five temperatures.
+- (b) SSA against time shows that temperature changes the speed (at 30 d SSA is {end[-40][ssa_end_over_ref]} of its initial value at -40 C and {end[-5][ssa_end_over_ref]} at -5 C).
+- (c) Against theta = t/tau_sub both SSA and k_eff collapse; the speed follows tau_sub, set by the saturation vapor density, with a small systematic offset ({collapse[rate_offset_pct_by_T][-40]}% at -40 C to +{collapse[rate_offset_pct_by_T][-5]}% at -5 C).
+- (d) k_eff against SSA is one curve even where the clock is off, within {collapse[dk_max_pct_full_range]}% (median {collapse[dk_median_of_max_pct_full_range]}%) over all {collapse[n_pairs]} packing-temperature pairs, full record.
+- Normalized at the opening frame (t = 0).
+
+Caption
+Temperature sets the speed of sintering but not its path. One packing (porosity 0.325) evolves at five temperatures. (a) The microstructure at the numbered instants of the -20 C run, with ice in solid color and the pore colored by vapor supersaturation. (b) Specific surface area relative to its initial value against time. (c) Relative conductivity (solid) and relative surface area (dashed) against sintering age theta, time divided by the sublimation time scale tau_sub. (d) Relative conductivity against relative surface area. Because the conductivity is the same function of surface area at every temperature, measurements made at different temperatures can be compared through surface area alone. The cells are two-dimensional, so absolute conductivities are not claimed.

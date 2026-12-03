@@ -194,3 +194,26 @@ def collapse(ref: dict, r: dict, theta_min: float | None, n: int = 300, interp: 
     return {"dk_max_pct": float(np.abs(dk).max()), "dk_median_pct": float(np.median(np.abs(dk))),
             "dev_pct": float((np.median(ratio) / tau_ratio - 1) * 100), "tau_ratio": tau_ratio,
             "ssa_lo": float(lo), "ssa_hi": float(hi)}
+
+
+# ---------------------------------------------------------------------------
+# Helpers for plotted series
+# ---------------------------------------------------------------------------
+def seed_mean(runs, xkey: str, ykey: str, n: int = 300, legacy: bool = False):
+    """Seed mean of y on a common x grid, over the span EVERY run covers
+    (no run is extended past its last sample). Returns x, mean, min, max."""
+    i0 = [first_index(r, legacy) for r in runs]
+    lo = max(r[xkey][i] for r, i in zip(runs, i0))
+    hi = min(r[xkey][-1] for r in runs)
+    xs = np.linspace(lo, hi, n)
+    Y = np.array([np.interp(xs, r[xkey][i:], r[ykey][i:]) for r, i in zip(runs, i0)])
+    return xs, Y.mean(0), Y.min(0), Y.max(0)
+
+
+def thin_even(x, n: int = 15):
+    """Indices of at most n MEASURED samples, the nearest to an even spacing
+    in x (for drawing samples as dots; none interpolated)."""
+    x = np.asarray(x)
+    if len(x) == 0:
+        return np.array([], dtype=int)
+    return np.unique([int(np.argmin(np.abs(x - g))) for g in np.linspace(x.min(), x.max(), n)])

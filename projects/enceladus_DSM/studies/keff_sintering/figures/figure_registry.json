@@ -1511,5 +1511,256 @@
   ]
  },
  "inputs": {},
- "figures": {}
+ "figures": {
+  "Figure5": {
+   "about": "One packing of each porosity at the four stored instants, -20 C.",
+   "manuscript": "gallery",
+   "frozen": false,
+   "variants": {
+    "gallery": {
+     "module": "figs.fig5:gallery",
+     "args": {
+      "runs_by_phi": {
+       "0.275": "keff_phi0.275_T-20_s1602",
+       "0.325": "keff_phi0.325_T-20_s1702",
+       "0.375": "keff_phi0.375_T-20_s1802",
+       "0.425": "keff_phi0.425_T-20_s1902",
+       "0.475": "keff_phi0.475_T-20_s2002"
+      }
+     },
+     "runs": [
+      "keff_phi0.275_T-20_s1602",
+      "keff_phi0.325_T-20_s1702",
+      "keff_phi0.375_T-20_s1802",
+      "keff_phi0.425_T-20_s1902",
+      "keff_phi0.475_T-20_s2002"
+     ],
+     "caption": "captions/Figure5_gallery.txt"
+    }
+   }
+  },
+  "Figure6": {
+   "about": "One packing (phi 0.325, seed 1702) at five temperatures; snapshots of the -20 C run.",
+   "manuscript": null,
+   "frozen": false,
+   "variants": {
+    "baseline": {
+     "module": "figs.fig6:baseline",
+     "args": {
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "temperatures": [
+       -40,
+       -30,
+       -20,
+       -10,
+       -5
+      ],
+      "campaign": [
+       "keff_campaign"
+      ]
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure6_baseline.txt"
+    },
+    "6A": {
+     "module": "figs.fig6:v6A",
+     "args": {
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "temperatures": [
+       -40,
+       -30,
+       -20,
+       -10,
+       -5
+      ],
+      "campaign": [
+       "keff_campaign"
+      ]
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure6_6A.txt"
+    },
+    "6B": {
+     "module": "figs.fig6:v6B",
+     "args": {
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "temperatures": [
+       -40,
+       -30,
+       -20,
+       -10,
+       -5
+      ],
+      "campaign": [
+       "keff_campaign"
+      ]
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure6_6B.txt"
+    },
+    "6C": {
+     "module": "figs.fig6:v6C",
+     "args": {
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "temperatures": [
+       -40,
+       -30,
+       -20,
+       -10,
+       -5
+      ],
+      "campaign": [
+       "keff_campaign"
+      ]
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure6_6C.txt"
+    }
+   }
+  },
+  "Figure7": {
+   "about": "SSA as a state variable for k_eff across porosity and temperature.",
+   "manuscript": null,
+   "frozen": false,
+   "variants": {
+    "baseline": {
+     "module": "figs.fig7:baseline",
+     "args": {
+      "campaign": [
+       "keff_campaign"
+      ]
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure7_baseline.txt"
+    },
+    "7A_t0": {
+     "module": "figs.fig7:v7A",
+     "args": {
+      "campaign": [
+       "keff_campaign"
+      ],
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "temperatures": [
+       -40,
+       -30,
+       -20,
+       -10,
+       -5
+      ],
+      "theta_r": 0.0
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure7_7A.txt"
+    },
+    "7B_t0": {
+     "module": "figs.fig7:v7B",
+     "args": {
+      "campaign": [
+       "keff_campaign"
+      ],
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "theta_r": 0.0
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure7_7B.txt"
+    },
+    "7A_t2.8": {
+     "module": "figs.fig7:v7A",
+     "args": {
+      "campaign": [
+       "keff_campaign"
+      ],
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "temperatures": [
+       -40,
+       -30,
+       -20,
+       -10,
+       -5
+      ],
+      "theta_r": 2.8
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure7_7A.txt"
+    },
+    "7B_t2.8": {
+     "module": "figs.fig7:v7B",
+     "args": {
+      "campaign": [
+       "keff_campaign"
+      ],
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "theta_r": 2.8
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure7_7B.txt"
+    },
+    "7A_t30": {
+     "module": "figs.fig7:v7A",
+     "args": {
+      "campaign": [
+       "keff_campaign"
+      ],
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "temperatures": [
+       -40,
+       -30,
+       -20,
+       -10,
+       -5
+      ],
+      "theta_r": 30.0
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure7_7A.txt"
+    },
+    "7B_t30": {
+     "module": "figs.fig7:v7B",
+     "args": {
+      "campaign": [
+       "keff_campaign"
+      ],
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "theta_r": 30.0
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure7_7B.txt"
+    },
+    "diagnostic": {
+     "module": "figs.fig7:diagnostic",
+     "args": {
+      "campaign": [
+       "keff_campaign"
+      ]
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure7_diagnostic.txt"
+    }
+   }
+  }
+ }
 }

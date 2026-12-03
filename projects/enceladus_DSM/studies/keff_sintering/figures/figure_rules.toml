@@ -89,9 +89,11 @@ opening_t_max_s = 3600.0
 # Plotted marks and lines are measured samples only, never extrapolated.
 # Interpolation is allowed inside fits.
 measured_only = true
-# Snapshot instants: the four frames stored per run (about 0, 10, 19.5, 30 d),
-# numbered 1-4. Figure 1 uses its log-spaced strip instead.
-snapshot_frames = "stored4"
+# Snapshot instants, numbered 1-4: the opening frame, the stored frames nearest
+# 1/3 and 2/3 of the run, and the last ("thirds"). Most runs kept exactly
+# these four (about 0, 10, 19.5, 30 d); a few kept every frame, and the rule
+# picks the same instants there. Figure 1 uses its log-spaced strip instead.
+snapshot_frames = "thirds"
 # The ice phase is labelled with a solid swatch of the phi_i = 1 colour, not a colour bar.
 ice_label = "swatch"
 ice_swatch_text = '$\phi_i$'
@@ -144,3 +146,11 @@ top = 5.5
 bottom = 17.0
 colorbar_y = 10.0
 colorbar_height = 2.2
+
+[layout.single]
+# One curve panel (diagnostics).
+height = 70.0
+left = 0.10
+right = 0.97
+bottom = 0.17
+top = 0.95

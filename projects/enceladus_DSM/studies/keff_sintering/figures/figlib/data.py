@@ -62,31 +62,59 @@ def load_runs(spec) -> list[dict]:
     return [load_run(i) for i in registry.run_ids(reg(), spec)]
 
 
-def snapshots(run_id: str) -> list[dict]:
-    """The stored snapshot frames of a run from its opening frame on, in time
-    order (rules: content.snapshot_frames = "stored4", so exactly four).
+def snapshot_choice(steps, times):
+    """Indices of the snapshot instants among stored frames (rules:
+    content.snapshot_frames). "thirds": the opening frame, the frames nearest
+    1/3 and 2/3 of the way from it to the last, and the last. "any": every
+    frame from the opening one on (the self-test)."""
+    op = pplib.opening_step(steps, times)
+    if op is None:
+        raise RuntimeError("no snapshot at the opening frame")
+    i0 = steps.index(op)
+    rule = CONTENT["snapshot_frames"]
+    if rule == "any":
+        return list(range(i0, len(steps)))
+    if rule != "thirds":
+        raise ValueError(f"unknown snapshot rule {rule!r}")
+    t = np.array(times, dtype=float)
+    t0, t1 = t[i0], t[-1]
+    pick = [i0] + [int(np.nanargmin(np.abs(t - (t0 + f * (t1 - t0))))) for f in (1 / 3, 2 / 3)] + [len(t) - 1]
+    if len(set(pick)) != 4:
+        raise RuntimeError(f"snapshot instants collide: {pick}")
+    return pick
 
-    Each frame: sigma [x 1e-4], phi (ice phase), X, Y [m], t [s], step."""
+
+def snapshots(run_id: str) -> list[dict]:
+    """The snapshot instants of a run (snapshot_choice), loaded, in time order.
+
+    Each frame: sigma [x 1e-4], phi (ice phase), X, Y [m], t [s], step. Only
+    the chosen frames are read."""
     from plot_keff_snapshots import make_reader, snap_step, WANT  # noqa: E402
     d = registry.run_dir(reg(), run_id)
     files, reader = make_reader(d, "sol")
     tmap = pplib.step_times(str(d))
     steps = [snap_step(f) for f in files]
     times = [tmap.get(s, np.nan) for s in steps]
-    op = pplib.opening_step(steps, times)
-    if op is None:
-        raise RuntimeError(f"{run_id}: no snapshot at the opening frame")
-    i0 = steps.index(op)
     frames = []
-    for f, s, t in zip(files[i0:], steps[i0:], times[i0:]):
-        fl, X, Y = reader(f, want=WANT)
+    for i in snapshot_choice(steps, times):
+        fl, X, Y = reader(files[i], want=WANT)
         sig = COLOR["sigma_scale"] * pplib.supersaturation(fl["VaporDensity"], fl["Temperature"])
-        frames.append({"sigma": sig, "phi": fl["IcePhase"], "X": X, "Y": Y, "t": float(t), "step": s})
-    if CONTENT["snapshot_frames"] == "stored4" and len(frames) != 4:
-        raise RuntimeError(f"{run_id}: {len(frames)} stored frames from the opening one, rules want 4")
+        frames.append({"sigma": sig, "phi": fl["IcePhase"], "X": X, "Y": Y, "t": float(times[i]),
+                       "step": steps[i]})
     return frames
 
 
 def pore_sigma(frames) -> np.ndarray:
     """Supersaturation values in the pore (phi_i < 0.5) of the given frames."""
     return np.concatenate([f["sigma"][f["phi"] < 0.5] for f in frames])
+
+
+def snapshot_times(run_id: str) -> list[float]:
+    """Times [s] of the snapshot instants (snapshot_choice), from the file
+    names and SSA_evo.dat; the frames are not loaded."""
+    from plot_keff_snapshots import snap_step  # noqa: E402
+    d = registry.run_dir(reg(), run_id)
+    steps = sorted(snap_step(f) for f in d.glob("sol_*.dat"))
+    tmap = pplib.step_times(str(d))
+    times = [tmap.get(s, np.nan) for s in steps]
+    return [times[i] for i in snapshot_choice(steps, times)]
