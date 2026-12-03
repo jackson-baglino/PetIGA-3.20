@@ -1,3 +1,13 @@
+## 2026-12-03 — Figure build system; Figure 6 and 7 candidates
+
+- Planned with the user and a three-round critic review (plan in ~/.claude/plans/pasted-content-id-3396-there-are-flickering-sky.md): one rules file, a registry of runs per figure (local and HPC dirs), a shared library, thin per-figure modules, and a batch builder that copies unchanged figures by content fingerprint.
+- Built it in studies/keff_sintering/figures/ (figure_rules.toml, figure_registry.json, figlib/, figs/, captions/, build_figures.py, build_batch.py, tests/). Self-test of change detection 13/13, analysis unit tests pass, lint clean. Added ruff + report-only hook and .claude/rules/figures.md, copied from lunar.
+- Ported Figures 5, 6 and 7. Baselines reproduce v6. Candidates 6A/6B/6C and 7A/7B at theta_r 0, 2.8, 30 plus a local-exponent diagnostic are in /Volumes/Seagate/enceladus_DSM/EnceladusDSMFigures_2026-12-03_2/candidates/.
+- Results: the temperature collapse holds over the full record (0.272%); the state-law exponent depends on theta_r (-1.46/-1.19/-0.80) because the local exponent only settles after theta about 30.
+- Waiting on the user and advisor to choose Figures 6 and 7 (plan Stage 3); Figures 1-4 not ported yet.
+
+---
+
 ## 2026-11-19 — Intuition for the homogenization t vectors
 
 - Read Calonne 2011/2014/2019 and Auriault 2009 (ch. 4, heat conduction; the bilaminate example) for how they describe the corrector t. Calonne 2014 is the only one with a physical gloss ("fluctuations of the temperature field induced by a macroscopic gradient").
