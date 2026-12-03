@@ -150,6 +150,10 @@ Hypotheses: the user writes them; none recorded yet.
   pair in the shakedown. The enceladus 200k optimum is for 24 M DoF meshes.
 
 ## Done recently
+- 2026-11-30 (session a5ef046c): AGU v3 Gibbs-Thomson slide: ice-lens figures (flat / convex /
+  concave) from iCloud 2026-AGU/figures/gibbs_thomson/make_ice_lens_gt_figures.py; sharp vs diffuse
+  interface figures (figures/interface_models/). Zotero: 9 experiment papers added; user's manual
+  duplicate cleanup pending.
 - 2026-11-30: AGU movie of the saturated grain pair (tangent-start Demmenie run, a = 0.289 inside
   0.26-0.33): iCloud 2026-AGU/movies/grain_pair_sintering_demmenie.mp4 (1080p H.264, 15 s, 0.4 MB);
   script enceladus_DSM/studies/molaro_2019/demmenie/movie_demmenie_slide.py (d0b5f14e). The

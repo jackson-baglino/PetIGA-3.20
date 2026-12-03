@@ -1,5 +1,23 @@
 # LOG.md — running session log (newest first)
 
+## 2026-12-03 — AGU deck v3: motivation, sharp/diffuse and Gibbs-Thomson slides
+- Session: a5ef046c-0c9f-4ce5-a8e4-6417da93846b (worked 2026-11-29/30, wrapped 2026-12-03; earlier
+  part of the session was ME295 assignment 5, logged under 2026-11-22 in STATUS)
+- Done: talk images of icy regolith (iCloud 2026-AGU/TalkImages_IcyRegolith, SOURCES.md); 9 recent
+  icy-regolith experiment papers added to Zotero (duplicates and misfiling left for the user's manual
+  cleanup); motivation slides (Moon/Mars data, Johnson 2025 micro-CT) and new title subtitle; sharp vs
+  diffuse interface slides with figures/interface_models/make_interface_figures.py; Gibbs-Thomson
+  slide (v3 slide 4): figures/gibbs_thomson/make_ice_lens_gt_figures.py draws flat / convex / concave
+  ice lenses (theta 90/120/60 through the ice, cmocean ice and balance, vapor from a Laplace solve
+  with sigma = d0 chi on the interface; hatched band + red arrows show sublimation / growth), with a
+  text checker (font, overlap, lines through text). Slide 4 laid out with equal 0.38 in gaps, flat
+  panel first. Backups of each step in iCloud 2026-AGU/scratch/*_before_*.pptx.
+- Remaining: deck work continued in session 7773c314 (v4); nothing open here. User to delete the
+  scratch backups when no longer needed; Zotero cleanup (delete the 9 duplicate items, refile per the
+  steps given in this session).
+- Bottlenecks: rm is aliased to rm -i (use /bin/rm); python-pptx placeholder resize needs all four
+  of left/top/width/height; matplotlib Annotation bounding boxes include the arrow.
+
 ## 2026-12-03 — AGU deck v4: validation movie, result movies, revisions
 - Session: 7773c314-12da-4ec7-9c31-a3cb8e3f9ee2 (worked 2026-11-30, wrapped 2026-12-03)
 - Done: Demmenie validation movie (tangent-start run, a = 0.289; movie_demmenie_slide.py in
