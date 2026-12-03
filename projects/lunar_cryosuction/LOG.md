@@ -1,5 +1,27 @@
 # LOG.md — running session log (newest first)
 
+## 2026-12-03 — AGU deck v4: validation movie, result movies, revisions
+- Session: 7773c314-12da-4ec7-9c31-a3cb8e3f9ee2 (worked 2026-11-30, wrapped 2026-12-03)
+- Done: Demmenie validation movie (tangent-start run, a = 0.289; movie_demmenie_slide.py in
+  enceladus_DSM, 7.8 s, BT.709 tags, poster). postprocess/slide_movie.py (4b6d5b76): conference
+  movies with BCs, dimensions and time; nine movies made by iCloud 2026-AGU/movies/make_slide_movies.sh
+  (type 2 droplets iso and G 3.2, wedges theta 90/60 at 4 s, four dogbones wc 80, type 7 C1 G20 with
+  collector flux). Driving-force chart v4 (bars with sketches, s defined) in
+  2026-AGU/figures/driving_forces/make_driving_forces_versions.py; interface figure revised. Deck v4
+  reordered (Motivation / Phase-field model / Simulation results / Conclusions); native LaTeX
+  equations, Gibbs-Thomson terms labelled. A rebuild from an old backup erased the user's 14:03 edits
+  (Conclusions, slides 3/6/9/13); restored from their save with only the requested changes via
+  2026-AGU/scratch/patch_deck.py; build_results_slides.py retired.
+- Remaining: user is making the next deck version from audience/advisor feedback. Any later deck
+  edit by Claude: patch the user's latest saved file (check for ~$ lock file, diff contents first).
+  Open checks: type 7 peak-flux mismatch (time-weighted 1-day peak 7186 vs plot_collector_flux.py
+  21558 ug/m/day; unresolved); droplet-pair movies to be replaced by larger-droplet runs; validation
+  movie font Arial vs Franklin Gothic in the others; slide 9 wraps inside "R = 20 um"; slide numbers
+  skip hidden wedge theta 60 slide. Scratch leftovers _check_v4.pptx/.pdf in 2026-AGU/scratch for the
+  user to delete.
+- Bottlenecks: python-pptx drop-then-add needs save/reopen; PowerPoint draws underbrace labels over
+  terms (use underset).
+
 ## 2026-11-13 — Slate slide template (AGU talk and defense)
 - Session: ffbfac7f-55b4-489f-86d5-ae0ff9f85390
 - Done: Designed a PowerPoint template for the AGU talk and later the defense.
