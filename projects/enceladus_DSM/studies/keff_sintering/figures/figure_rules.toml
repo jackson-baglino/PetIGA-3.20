@@ -1,0 +1,146 @@
+# figure_rules.toml -- the rules every manuscript figure is built from.
+#
+# This file is the ONLY place a style value lives (font sizes, colours, line
+# widths, dpi, page size, layout dimensions). Figure modules in figs/ read it
+# through figlib.style and may not write such values themselves; the lint in
+# tests/lint_figs.py fails the build if they do. Changing a value here changes
+# every figure, and build_batch.py rebuilds every figure when this file changes.
+#
+# Sources for the choices: the JGR Planets figure style agreed with the user
+# (170 mm wide, <= 228 mm tall, (a)(b)(c) panels, no titles, symbol labels,
+# >= 8 pt, transparent background), the manuscript notation (phi_i ice phase,
+# varphi porosity, ice/air subscripts) and the existing scripts these rules
+# replace (pplib.MANUSCRIPT_RC, plot_keff_snapshots, compare_keff.CMAP).
+
+[page]
+width_mm = 170.0
+max_height_mm = 228.0
+min_font_pt = 8.0          # hard floor, checked on every text artist
+dpi = 600
+transparent = true
+formats = ["pdf", "png"]
+
+[font]
+# Computer Modern throughout, as the LaTeX manuscript. cmr10 has no bold,
+# no Unicode minus/micro/degree/Greek: labels write those in mathtext.
+rc = { "font.family" = "serif", "font.serif" = ["cmr10"], "mathtext.fontset" = "cm", "axes.formatter.use_mathtext" = true, "axes.unicode_minus" = true, "pdf.fonttype" = 42, "svg.fonttype" = "none" }
+panel_label = 10.0         # (a), (b), ... in bold mathtext
+axis_label = 9.0
+tick_label = 8.0
+annotation = 8.0           # legends, direct labels, snapshot titles, colour-bar labels
+mark = 8.0                 # the numeral inside a circled instant marker
+
+[color]
+ink = "#1a1a1a"            # text, reference lines, circled markers
+muted = "#5c5c5c"          # guides, the time arrow, snapshot frames
+guide = "0.55"             # dotted guide lines
+shade = "#efefef"          # background band marking a region not fitted
+band_alpha = 0.15          # seed min-max band under a mean curve
+reference_line = "#1a1a1a" # fitted / theory lines (never a data colour)
+# Temperature: sequential cmocean thermal over this span of the map.
+temperature_cmap = "thermal"
+temperature_span = [0.15, 0.85]
+# Porosity: five distinct hues, in porosity order (user, 2026-10-11).
+porosity = ["#0072B2", "#D55E00", "#009E73", "#AA3377", "#CCBB44"]
+# Phase field: ice drawn with cmocean ice, opaque above phi_i = 0.5.
+ice_cmap = "ice"
+# Supersaturation: cmocean balance, sigma = 0 white and always on the bar.
+sigma_cmap = "balance"
+sigma_scale = 1.0e4        # sigma is plotted in units of 1e-4
+sigma_linear_fraction = 300.0   # AsinhNorm linear width = vmax / this
+
+[line]
+axis = 0.6                 # spines and tick width
+tick_length = 3.0
+curve = 1.5                # data curves
+curve_thin = 0.8           # many-curve panels
+reference = 1.2            # fitted / theory line
+guide = 0.6
+frame = 0.6                # snapshot frame
+scatter_size = 16.0        # points^2
+scatter_edge = 0.4
+dot_size = 2.6             # marker size of a measured-sample dot
+
+[marker]
+circled_diameter_pt = 10.0 # circled instant number
+circled_edge = 0.9
+
+[label]
+# Symbol labels only; the caption defines the quantities.
+time_days = '$t$ [d]'
+theta = '$\theta=t/\tau_\mathrm{sub}$'
+k_abs = '$k_\mathrm{eff}$ [W m$^{-1}$ K$^{-1}$]'
+k_rel = '$k_\mathrm{eff}\,/\,k_{\mathrm{eff},%s}$'       # %s = reference subscript
+ssa_abs = 'SSA [m$^{-1}$]'
+ssa_rel = 'SSA$\,/\,$SSA$_{%s}$'
+level = '$k_{\mathrm{eff},%s}/k_\mathrm{ice}$'
+exponent = 'exponent $p$'
+porosity = '$\varphi$'
+ice_phase = '$\phi_i$'
+sigma = '$\sigma$ [$\times10^{-4}$]'
+temperature = '$%d\,^\circ$C'
+
+[content]
+# Normalize at the opening frame: the first sample with
+# opening_t_min_s <= t <= opening_t_max_s (pplib.opening_step).
+reference = "opening"
+opening_t_min_s = 1.0
+opening_t_max_s = 3600.0
+# Plotted marks and lines are measured samples only, never extrapolated.
+# Interpolation is allowed inside fits.
+measured_only = true
+# Snapshot instants: the four frames stored per run (about 0, 10, 19.5, 30 d),
+# numbered 1-4. Figure 1 uses its log-spaced strip instead.
+snapshot_frames = "stored4"
+# The ice phase is labelled with a solid swatch of the phi_i = 1 colour, not a colour bar.
+ice_label = "swatch"
+ice_swatch_text = '$\phi_i$'
+# Every caption of a k_eff figure carries this caveat.
+caveat_2d = "The cells are two-dimensional, so absolute conductivities are not claimed."
+k_ice = 2.29               # W m-1 K-1, for k_eff / k_ice
+
+[fit]
+# Power law k/k_r = (SSA/SSA_r)^p. Fits resample each run onto a grid uniform
+# in log SSA, starting at the SSA at theta_r, so output cadence does not weight
+# the fit. "legacy" keeps the old raw-sample fit (batch 1 baseline only).
+grid_points = 60
+default_method = "resampled"
+phi_max_fitted = 0.375     # porosities above this are shaded, not fitted
+
+[layout.snap4_curves3]
+# Figure 6 family: a strip of four snapshots over three curve panels.
+left = 13.0
+right = 2.5
+gap = 2.5
+colorbar_height = 2.2
+colorbar_top = 4.0
+title_height = 6.0
+colorbar_to_title = 7.0
+curve_height = 44.0
+curve_gap = 14.0
+curve_hgap = 15.0
+bottom = 12.0
+panel_label_dx = -0.30
+panel_label_dy = 1.04
+
+[layout.grid2x2]
+# Figure 7 family: four curve panels.
+height = 120.0
+left = 0.10
+right = 0.985
+bottom = 0.115
+top = 0.955
+wspace = 0.34
+hspace = 0.42
+panel_label_dx = -0.20
+panel_label_dy = 1.01
+
+[layout.gallery]
+# Figure 5: porosities in columns, instants in rows.
+left = 9.0
+right = 1.0
+gap = 1.2
+top = 5.5
+bottom = 17.0
+colorbar_y = 10.0
+colorbar_height = 2.2

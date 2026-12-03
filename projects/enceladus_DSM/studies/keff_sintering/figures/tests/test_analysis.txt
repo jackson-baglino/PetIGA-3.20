@@ -1,0 +1,22 @@
+figlib.analysis unit tests
+
+PASS  theta_r = 0 takes the opening sample, not t = 0
+PASS  normalized series start at 1 at theta_r = 0
+PASS  theta_r = 30 interpolates at theta = 30
+PASS  exact power law recovered, theta_r=0, raw   (p_ref=-0.800000 p_free=-0.800000)
+PASS  exact power law recovered, theta_r=0, resampled   (p_ref=-0.800000 p_free=-0.800000)
+PASS  exact power law recovered, theta_r=2.8, raw   (p_ref=-0.800000 p_free=-0.800000)
+PASS  exact power law recovered, theta_r=2.8, resampled   (p_ref=-0.800000 p_free=-0.800000)
+PASS  exact power law recovered, theta_r=30, raw   (p_ref=-0.800000 p_free=-0.800000)
+PASS  exact power law recovered, theta_r=30, resampled   (p_ref=-0.800000 p_free=-0.800000)
+PASS  run ending at theta 43 is kept at theta_r = 30
+PASS  legacy cutoff (1.5 theta_r = 45) drops it
+PASS  resampled grid is uniform in log SSA
+PASS  resampling stays inside the measured range
+PASS  with a transient, raw and resampled fits differ (cadence weighting)   (raw -0.2836 resampled -0.6833)
+PASS  local exponent of an exact law is p everywhere   (range -0.8000..-0.8000)
+PASS  pure time rescaling: k at matched SSA identical   (1.11e-13%)
+PASS  pure time rescaling: speed-up equals the tau ratio (to 0.05%)   (1.39e-03%)
+PASS  linear interpolation (collapse_check.py) shows a cadence artifact the log form removes   (linear 0.057%)
+
+ALL PASS
