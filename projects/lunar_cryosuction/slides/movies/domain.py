@@ -30,11 +30,12 @@ def prepare(spec, run):
 
 class Movie:
     def __init__(self, spec, run, prep, sigma, panel_height=0.0, fig=None, region=None, keys=True,
-                 compact=False):
+                 compact=False, own_clock=False):
         """panel_height [in]: room kept under the domain for a curve panel (domain_flux).
         fig, region: draw into a shared frame, inside the horizontal strip region = (left, width) [in]
         (domain_pair); keys: draw the ice swatch, sigma bar and clock (once per frame); compact: 'closed
-        box' leads the header instead of the sealed line at its right (narrow panels)."""
+        box' leads the header instead of the sealed line at its right (narrow panels); own_clock: this
+        panel's time stamp at the right of its header (side-by-side runs on different time bases)."""
         self.snaps, self.tf, self.idx, self.rho_air = prep
         norm, e, clipped = sigma
         self.norm, self.e = norm, e
@@ -125,13 +126,16 @@ class Movie:
         if cond["sealed_all"] and not compact:
             sl.text(fig, (axl + pw) / Wf, yh, sl.LABEL["sealed"], ha="right", va="center")
         self.clock = None
+        if own_clock:
+            self.clock = sl.text(fig, (axl + pw) / Wf, yh, "", ha="right", va="center")
         if keys:
             yc = (H - 0.5 * L["top_strip"]) / H
             bh = L["bar_height"] / H
             sl.ice_swatch(fig, L["swatch_x"], yc - bh, 2 * bh)
             sx, sw = L["sigma_bar_x"]
             sl.sigma_bar(fig, sx, yc - 0.2 * bh, sw, bh, norm, e, clipped)
-            self.clock = sl.clock(fig, (Wf - L["margin_right"]) / Wf, yc)
+            if not own_clock:
+                self.clock = sl.clock(fig, (Wf - L["margin_right"]) / Wf, yc)
 
         # ---- dimensions ----------------------------------------------------------------------------
         yb0 = (axb + (y0 - vy0) / (vy1 - vy0) * ph) / H

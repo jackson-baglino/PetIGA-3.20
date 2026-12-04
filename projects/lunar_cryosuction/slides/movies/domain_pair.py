@@ -7,6 +7,8 @@ at its placed size, so the fonts pass the same check as every other movie.
 Registry entry: "kind": "domain_pair", "run": the left run (for the build record), and "panels": a list of
 two specs as for 'domain' ({"run", "walls", "names"}). The frame times come from the left run; each panel
 shows its nearest earlier snapshot, and the two runs must end within 1 % of each other.
+"clock": "per_panel" instead plays each run over its own time span in the same number of frames, with
+its own time stamp in its header (runs that end at different times, e.g. two gradients).
 """
 from __future__ import annotations
 
@@ -30,6 +32,13 @@ def _panels(spec):
 
 def prepare(spec, run):
     preps = [domain.prepare(p, r) for p, r in _panels(spec)]
+    if spec.get("clock") == "per_panel":
+        n = min(len(p[1]) for p in preps)
+        out = []
+        for snaps, _, _, rho_air in preps:
+            tf, idx = sl.frame_plan(snaps, n / sl.VIDEO["fps"])
+            out.append((snaps, tf, idx, rho_air))
+        return out
     tf = preps[0][1]
     out = [preps[0]]
     for snaps, _, _, rho_air in preps[1:]:
@@ -51,10 +60,12 @@ class Movie:
         fig = sl.new_frame("pair")
         Wf, _ = fig.get_size_inches()
         self.fig = fig
+        own = spec.get("clock") == "per_panel"
         self.panels = [domain.Movie(p, r, pr, sigma, fig=fig, region=(i * Wf / 2, Wf / 2), keys=(i == 0),
-                                    compact=True)
+                                    compact=True, own_clock=own)
                        for i, ((p, r), pr) in enumerate(zip(_panels(spec), prep))]
         self.idx = [pr[2] for pr in prep]
+        self.tfs = [pr[1] for pr in prep]
         self.tf = prep[0][1]
         conds = [m.cond for m in self.panels]
         self.cond = max(conds, key=lambda c: c["G"])
@@ -66,5 +77,5 @@ class Movie:
         return [(float(t), i) for i, t in enumerate(self.tf)]
 
     def draw(self, t, i):
-        for m, idx in zip(self.panels, self.idx):
-            m.draw(t, int(idx[i]))
+        for m, idx, tf in zip(self.panels, self.idx, self.tfs):
+            m.draw(float(tf[i]), int(idx[i]))

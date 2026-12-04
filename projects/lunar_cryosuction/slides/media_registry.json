@@ -41,6 +41,14 @@
     "grain pair sintering at saturation, tangent start (enceladus_DSM)": {
       "local": "/Volumes/Seagate/enceladus_DSM/batch_2026-10-13__16.03.36_demmenie_tangent/molaro_2D_L222x188um_eps0.12um_axisym_T-20eq_R84um_tangent_mirror__molaro_T-20_hsat_150h_a1e-3_dirichlet_mirror",
       "hpc": ""
+    },
+    "wedge, contact angle 60, opening 10 deg, saturated reservoirs": {
+      "local": "/Users/jacksonbaglino/SimulationResults/HPC_results/lunar_ice_harvesting/batch_2026-11-07__08.00.47_type4/wedge_2D_om10deg_gap100um_eps0.86um__t4res_T-20_theta60_180d_ac1e-2",
+      "hpc": ""
+    },
+    "wedge, contact angle 60, opening 20 deg, saturated reservoirs": {
+      "local": "/Users/jacksonbaglino/SimulationResults/HPC_results/lunar_ice_harvesting/batch_2026-11-07__08.00.47_type4/wedge_2D_om20deg_gap100um_eps0.86um__t4res_T-20_theta60_180d_ac1e-2",
+      "hpc": ""
     }
   },
   "movies": {
@@ -162,6 +170,56 @@
         "left": "collector",
         "right": "dead end"
       }
+    },
+    "dogbones_theta60_G10_G50": {
+      "slide": null,
+      "kind": "domain_pair",
+      "clock": "per_panel",
+      "run": "dogbone 80 um neck, contact angle 60, 10 K/m",
+      "panels": [
+        {
+          "run": "dogbone 80 um neck, contact angle 60, 10 K/m",
+          "walls": [
+            "bottom",
+            "top"
+          ]
+        },
+        {
+          "run": "dogbone 80 um neck, contact angle 60, 50 K/m",
+          "walls": [
+            "bottom",
+            "top"
+          ]
+        }
+      ]
+    },
+    "wedge_theta60_om10": {
+      "slide": null,
+      "kind": "domain",
+      "run": "wedge, contact angle 60, opening 10 deg, saturated reservoirs",
+      "walls": [
+        "bottom",
+        "top"
+      ],
+      "names": {
+        "left": "reservoir",
+        "right": "reservoir"
+      },
+      "t_end_days": 90.0
+    },
+    "wedge_theta60_om20": {
+      "slide": null,
+      "kind": "domain",
+      "run": "wedge, contact angle 60, opening 20 deg, saturated reservoirs",
+      "walls": [
+        "bottom",
+        "top"
+      ],
+      "names": {
+        "left": "reservoir",
+        "right": "reservoir"
+      },
+      "t_end_days": 15.0
     }
   }
 }
