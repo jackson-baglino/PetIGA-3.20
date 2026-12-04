@@ -150,6 +150,10 @@ Hypotheses: the user writes them; none recorded yet.
   pair in the shakedown. The enceladus 200k optimum is for 24 M DoF meshes.
 
 ## Done recently
+- 2026-12-04 (session 78e1f097): deck v7 (2026-AGU/BaglinoJackson_AGU2026_draft_v7.pptx; scratch/patch_deck_v7.py):
+  v6 (two 60 deg dogbones on one slide, 90 deg dogbones out) plus a Backup section with every slide removed since the
+  version-2 draft and the type 5 ice bridge, straight pore vs 40 um throat at 0.84 K/m (no run shows a full stop in a
+  throat; resume commands given to the user). User now says 'ice bridge' for 'lens'.
 - 2026-12-04 (session 78e1f097): deck v5 (iCloud 2026-AGU/BaglinoJackson_AGU2026_draft_v5.pptx, 18 slides; v4
   untouched) from the user's change list (docs/Prompts/Slides_v2_prompt.docx) and the v4 speaker-note feedback,
   built by 2026-AGU/scratch/patch_deck_v5.py. New: side-by-side grains movie (slides kind domain_pair,
