@@ -7,7 +7,7 @@ weeks (LOG.md keeps the history), and never let it pass about 150 lines.
 Run-level detail lives in `studies/cryosuction/RUNS.md`; session history in
 `LOG.md`; the plan itself in the iCloud folder below.
 
-**Last updated:** 2026-12-03 (session 7773c314)
+**Last updated:** 2026-12-04 (session 78e1f097)
 
 ## Goal and deadline
 
@@ -150,6 +150,12 @@ Hypotheses: the user writes them; none recorded yet.
   pair in the shakedown. The enceladus 200k optimum is for 24 M DoF meshes.
 
 ## Done recently
+- 2026-12-04 (session 78e1f097): deck v5 (iCloud 2026-AGU/BaglinoJackson_AGU2026_draft_v5.pptx, 18 slides; v4
+  untouched) from the user's change list (docs/Prompts/Slides_v2_prompt.docx) and the v4 speaker-note feedback,
+  built by 2026-AGU/scratch/patch_deck_v5.py. New: side-by-side grains movie (slides kind domain_pair,
+  movies/2026-12-04/), driving forces v5, lens figures with labelled grains (figures/gibbs_thomson/v5),
+  Demmenie Fig. 2f (figures/demmenie_experiment), IguanaTex-tagged equations. Open: movies placed at 7.6-9 in
+  show fonts at 8-10 pt (rules assume 12.67 in); no type 7 run with all ice at 60 deg (C1 caps start at 40).
 - 2026-12-03 (session 78e1f097): slide movie system `slides/` (rules in slide_rules.toml, build with
   `venv_cryosuction/bin/python slides/build_media.py --all`; commits e5de296e, a6524157). All ten deck v4
   movies re-rendered under the rules into iCloud 2026-AGU/movies/2026-12-03/ (deck untouched; the user swaps

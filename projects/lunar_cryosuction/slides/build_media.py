@@ -120,10 +120,11 @@ def main():
               f"{frames[0][0] / sl.DAY:.2f}-{frames[-1][0] / sl.DAY:.2f} d, {len(frames) / sl.VIDEO['fps']:.2f} s")
         if a.check_only:
             continue
-        encs = [sl.Encoder(out / f"{n}.mp4", sl.FRAME["width_px"], sl.FRAME["height_px"])]
+        fw, fh = mv.fig.canvas.get_width_height()           # the frame's own size (full or pair)
+        encs = [sl.Encoder(out / f"{n}.mp4", fw, fh)]
         if a.lowres:
             w = sl.VIDEO["lowres_width_px"]
-            h = int(round(w * sl.FRAME["height_px"] / sl.FRAME["width_px"] / 2)) * 2
+            h = int(round(w * fh / fw / 2)) * 2
             encs.append(sl.Encoder(Path(run) / "movies" / "slide_movie_lowres.mp4", w, h, sl.VIDEO["lowres_crf"]))
         for f in frames:
             mv.draw(*f)

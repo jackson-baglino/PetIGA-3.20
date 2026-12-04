@@ -68,15 +68,19 @@ def apply():
     })
 
 
-def frame_size():
-    """(width_in, height_in, dpi) of a full 16:9 frame at its placed size."""
-    w = FRAME["placed_width_in"]
+def frame_size(kind="full"):
+    """(width_in, height_in, dpi) at the placed size: 'full' is the 16:9 frame, 'pair' the wide frame of
+    two runs side by side."""
+    if kind == "pair":
+        w, hpx = FRAME["pair_placed_width_in"], FRAME["pair_height_px"]
+    else:
+        w, hpx = FRAME["placed_width_in"], FRAME["height_px"]
     dpi = FRAME["width_px"] / w
-    return w, FRAME["height_px"] / dpi, dpi
+    return w, hpx / dpi, dpi
 
 
-def new_frame():
-    w, h, dpi = frame_size()
+def new_frame(kind="full"):
+    w, h, dpi = frame_size(kind)
     return plt.figure(figsize=(w, h), dpi=dpi, facecolor=COLOR["background"])
 
 
@@ -219,6 +223,11 @@ def frame_plan(snaps, max_seconds):
 def sigma_limit(runs_and_snaps, rho_airs):
     """One sigma limit for a group of movies: the rules' percentile of |sigma| in the air (phi_i < 0.5)
     over every snapshot each movie shows. Returns (limit, fraction of air samples beyond it)."""
+    return limit_from_samples(sigma_samples(runs_and_snaps, rho_airs))
+
+
+def sigma_samples(runs_and_snaps, rho_airs):
+    """|sigma| samples in the air (phi_i < 0.5) of every snapshot shown, up to 40 000 per snapshot."""
     rng = np.random.default_rng(0)
     samp = []
     for (snaps, idx), rho_air in zip(runs_and_snaps, rho_airs):
@@ -226,7 +235,7 @@ def sigma_limit(runs_and_snaps, rho_airs):
             f, _, _ = read_vts(snaps[k][1], want=("IcePhase", "VaporDensity", "Temperature"))
             s = np.abs(supersaturation(f["VaporDensity"], f["Temperature"], rho_air))[f["IcePhase"] < 0.5]
             samp.append(rng.choice(s, min(s.size, 40000), replace=False) if s.size else s)
-    return limit_from_samples(np.concatenate(samp))
+    return np.concatenate(samp)
 
 
 def limit_from_samples(allv):

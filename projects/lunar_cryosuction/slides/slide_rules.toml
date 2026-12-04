@@ -16,6 +16,10 @@ width_px = 1920
 height_px = 1080
 placed_width_in = 12.667          # 95 % of the slide width
 min_font_pt = 14.0                # hard floor, checked on the first, middle and last frame
+# Two runs side by side in one frame (one clock, one sigma scale), placed across the slide's content
+# width (12.133 in) above a one-line caption: 1920 x 720 px (8:3).
+pair_height_px = 720
+pair_placed_width_in = 12.133
 
 [video]
 fps = 30
@@ -73,6 +77,7 @@ warm = "warm side"
 cold = "cold side"
 insulated = "insulated"
 sealed = "sealed: no vapor in or out"
+closed_box = "closed box"          # the short form, in the header of a side-by-side panel
 regolith = 'regolith, $\theta = %d^{\circ}$'
 saturated = "saturated"
 held_humidity = "vapor at %d %% of saturation"

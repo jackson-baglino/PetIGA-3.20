@@ -29,8 +29,12 @@ def prepare(spec, run):
 
 
 class Movie:
-    def __init__(self, spec, run, prep, sigma, panel_height=0.0):
-        """panel_height [in]: room kept under the domain for a curve panel (domain_flux)."""
+    def __init__(self, spec, run, prep, sigma, panel_height=0.0, fig=None, region=None, keys=True,
+                 compact=False):
+        """panel_height [in]: room kept under the domain for a curve panel (domain_flux).
+        fig, region: draw into a shared frame, inside the horizontal strip region = (left, width) [in]
+        (domain_pair); keys: draw the ice swatch, sigma bar and clock (once per frame); compact: 'closed
+        box' leads the header instead of the sealed line at its right (narrow panels)."""
         self.snaps, self.tf, self.idx, self.rho_air = prep
         norm, e, clipped = sigma
         self.norm, self.e = norm, e
@@ -46,8 +50,9 @@ class Movie:
         self.cond = cond
 
         # ---- layout [in] ---------------------------------------------------------------------------
-        fig = sl.new_frame()
-        W, H = fig.get_size_inches()
+        fig = fig or sl.new_frame()
+        Wf, H = fig.get_size_inches()
+        xl, W = region if region else (0.0, Wf)
         dpi = fig.dpi
         band_in = L["regolith_band"]
         nw = len(walls)
@@ -63,10 +68,10 @@ class Movie:
         # the header, face labels, domain and dimension arrow move as one block, centered in the space
         # under the top strip (and above a panel), so the header stays next to the domain it describes
         spare = H - fixed_h - ph
-        axl = L["margin_left"] + 0.5 * (W - L["margin_left"] - L["margin_right"] - pw)
+        axl = xl + L["margin_left"] + 0.5 * (W - L["margin_left"] - L["margin_right"] - pw)
         axb = L["bottom_margin"] + panel_height + L["below"] + 0.5 * spare
         self.geom = dict(W=W, H=H, axl=axl, axb=axb, pw=pw, ph=ph)
-        ax = fig.add_axes((axl / W, axb / H, pw / W, ph / H))
+        ax = fig.add_axes((axl / Wf, axb / H, pw / Wf, ph / H))
         ax.set_xlim(x0, x1)
         ax.set_ylim(vy0, vy1)
         ax.set_aspect("equal")
@@ -101,32 +106,37 @@ class Movie:
                 parts.append(cond["vapor"][f])
             return ", ".join(parts)
         yl = (axb + ph + 0.10) / H
-        sl.text(fig, axl / W, yl, end_label("left"), ha="left", va="bottom")
-        sl.text(fig, (axl + pw) / W, yl, end_label("right"), ha="right", va="bottom")
+        sl.text(fig, axl / Wf, yl, end_label("left"), ha="left", va="bottom")
+        sl.text(fig, (axl + pw) / Wf, yl, end_label("right"), ha="right", va="bottom")
         if "top" not in walls:
             top = []
             if cond["G"] != 0.0 and "top" in cond["insulated"]:
                 top.append(sl.LABEL["insulated"])
             if "top" in cond["vapor"]:
                 top.append(cond["vapor"]["top"])
-            sl.text(fig, (axl + pw / 2) / W, yl, ", ".join(top), ha="center", va="bottom")
+            sl.text(fig, (axl + pw / 2) / Wf, yl, ", ".join(top), ha="center", va="bottom")
 
         # ---- header, keys, clock -------------------------------------------------------------------
         yh = (axb + ph + L["face_labels"] + 0.5 * L["header"]) / H
-        sl.text(fig, axl / W, yh, cond["header"], ha="left", va="center")
-        if cond["sealed_all"]:
-            sl.text(fig, (axl + pw) / W, yh, sl.LABEL["sealed"], ha="right", va="center")
-        yc = (H - 0.5 * L["top_strip"]) / H
-        bh = L["bar_height"] / H
-        sl.ice_swatch(fig, L["swatch_x"], yc - bh, 2 * bh)
-        sx, sw = L["sigma_bar_x"]
-        sl.sigma_bar(fig, sx, yc - 0.2 * bh, sw, bh, norm, e, clipped)
-        self.clock = sl.clock(fig, (W - L["margin_right"]) / W, yc)
+        header = cond["header"]
+        if compact and cond["sealed_all"]:
+            header = sl.LABEL["closed_box"] + ",  " + header
+        sl.text(fig, axl / Wf, yh, header, ha="left", va="center")
+        if cond["sealed_all"] and not compact:
+            sl.text(fig, (axl + pw) / Wf, yh, sl.LABEL["sealed"], ha="right", va="center")
+        self.clock = None
+        if keys:
+            yc = (H - 0.5 * L["top_strip"]) / H
+            bh = L["bar_height"] / H
+            sl.ice_swatch(fig, L["swatch_x"], yc - bh, 2 * bh)
+            sx, sw = L["sigma_bar_x"]
+            sl.sigma_bar(fig, sx, yc - 0.2 * bh, sw, bh, norm, e, clipped)
+            self.clock = sl.clock(fig, (Wf - L["margin_right"]) / Wf, yc)
 
         # ---- dimensions ----------------------------------------------------------------------------
         yb0 = (axb + (y0 - vy0) / (vy1 - vy0) * ph) / H
         yb1 = (axb + (y1 - vy0) / (vy1 - vy0) * ph) / H
-        sl.dimensions(fig, axl, axb, pw, ph, W, H, Lx, Ly, yb0, yb1)
+        sl.dimensions(fig, axl, axb, pw, ph, Wf, H, Lx, Ly, yb0, yb1)
         self._cache = (None, None)
 
     def frames(self):
@@ -144,4 +154,5 @@ class Movie:
             self.cont = self.ax.contour(self.pm.px, self.pm.py, np.where(self.pm.mask, p, 0.0), levels=[0.5],
                                         colors=sl.COLOR["ink"], linewidths=sl.LINE["interface"], zorder=3)
             self._cache = (k, None)
-        self.clock.set_text(sl.stamp(t))
+        if self.clock is not None:
+            self.clock.set_text(sl.stamp(t))

@@ -1,5 +1,5 @@
 {
-  "_about": "Every movie in the AGU 2026 deck: which run feeds it and how it is drawn. Built by slides/build_media.py; style in slide_rules.toml. 'group': movies that share one sigma limit. The grain pair (slide 10) is an enceladus_DSM run, exported by movies/grain_pair_export.py in the Enceladus venv.",
+  "_about": "Every movie in the AGU 2026 deck: which run feeds it and how it is drawn. Built by slides/build_media.py; style in slide_rules.toml. 'group': movies that share one sigma limit. The grain pair (slide 10) is an enceladus_DSM run, exported by movies/grain_pair_export.py in the Enceladus venv. 'slide': null means the movie is no longer in the deck (kept so it can be rebuilt).",
   "output_dir": "/Users/jacksonbaglino/Library/Mobile Documents/com~apple~CloudDocs/Documents/Research/Conferences/2026-AGU/movies",
   "runs": {
     "droplet pair, isothermal closed box": {
@@ -49,8 +49,27 @@
       "kind": "grain_pair",
       "run": "grain pair sintering at saturation, tangent start (enceladus_DSM)"
     },
-    "droplet_pair_isothermal": {
+    "ice_grains_isothermal_vs_gradient": {
       "slide": 11,
+      "kind": "domain_pair",
+      "run": "droplet pair, isothermal closed box",
+      "panels": [
+        {
+          "run": "droplet pair, isothermal closed box",
+          "walls": [
+            "bottom"
+          ]
+        },
+        {
+          "run": "droplet pair, 0.8 K/m, big droplet warm",
+          "walls": [
+            "bottom"
+          ]
+        }
+      ]
+    },
+    "droplet_pair_isothermal": {
+      "slide": null,
       "kind": "domain",
       "run": "droplet pair, isothermal closed box",
       "walls": [
@@ -59,7 +78,7 @@
       "group": "droplet pair"
     },
     "droplet_pair_gradient_0.8Kpm": {
-      "slide": 12,
+      "slide": null,
       "kind": "domain",
       "run": "droplet pair, 0.8 K/m, big droplet warm",
       "walls": [
