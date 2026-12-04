@@ -147,6 +147,7 @@ def main():
         (T / "registry.json").write_text(json.dumps(reg, indent=1))
         rc, st, out = batch(T)                            # registry entry changed -> rebuilt, pixels same
         case("frozen B rebuilt with identical output: passes", rc, 0, out)
+        case("registry edit to B's entry leaves A copied", st.get(A), "copied", out)
         (mods / "selftest_b.py").write_text((mods / "selftest_b.py").read_text().replace("x ** 2, style", "x ** 3, style"))
         rc, st, out = batch(T)
         case("frozen B changes without --accept: batch fails", rc, 1, out)

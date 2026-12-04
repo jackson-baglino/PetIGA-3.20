@@ -133,8 +133,13 @@ def main():
     allowed += [str(registry.input_path(reg, n)) for n in entry.get("inputs", [])]
     roots = list(reg.get("data_roots", {}).values())
     data_files, stray = [], []
+    # The registry and the rules are fingerprinted separately (the target's
+    # own registry entry; the whole rules file), so they are not whole-file
+    # inputs here: an edit to another figure's entry must not rebuild this one.
+    from figlib.build import RULES  # noqa: E402
+    covered = {os.path.abspath(str(registry.path())), os.path.abspath(str(RULES))}
     for p in sorted(_OPENED):
-        if not os.path.isfile(p) or _env_file(p):
+        if not os.path.isfile(p) or _env_file(p) or p in covered:
             continue
         if any(_under(p, r) for r in roots):
             if any(_under(p, a) for a in allowed):

@@ -30,6 +30,9 @@ PASS  two forced builds are identical (PNG pixels, PDF bytes)
 PASS  frozen B rebuilt with identical output: passes
       want 0
       got  0
+PASS  registry edit to B's entry leaves A copied
+      want copied
+      got  copied
 PASS  frozen B changes without --accept: batch fails
       want 1
       got  1
