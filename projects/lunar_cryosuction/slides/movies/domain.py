@@ -97,13 +97,21 @@ class Movie:
             return s
         sl.regolith_bands(ax, X, Y, walls, band, wall_label)
 
+        # narrow side-by-side panels: a vapor condition shared by both ends is written once, on the top band
+        shared = cond["vapor"].get("left")
+        shared = shared if (compact and shared and shared == cond["vapor"].get("right") and "top" in walls) else None
+        if shared:
+            t = ax.text(0.5 * (x0 + x1), y1 + 0.5 * band, sl.LABEL["both_ends"] % shared, ha="center",
+                        va="center", fontsize=sl.FONT["label"], color=sl.COLOR["ink"], zorder=5)
+            t.set_gid("overlap_ok")                  # written on its own band on purpose
+
         def end_label(f):
             parts = []
             if names.get(f):
                 parts.append(names[f])
             if cond["G"] != 0.0:
                 parts.append(sl.LABEL["warm"] if f == cond["warm"] else sl.LABEL["cold"])
-            if f in cond["vapor"]:
+            if f in cond["vapor"] and not shared:
                 parts.append(cond["vapor"][f])
             return ", ".join(parts)
         yl = (axb + ph + 0.10) / H

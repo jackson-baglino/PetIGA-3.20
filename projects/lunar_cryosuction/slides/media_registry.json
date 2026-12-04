@@ -49,6 +49,14 @@
     "wedge, contact angle 60, opening 20 deg, saturated reservoirs": {
       "local": "/Users/jacksonbaglino/SimulationResults/HPC_results/lunar_ice_harvesting/batch_2026-11-07__08.00.47_type4/wedge_2D_om20deg_gap100um_eps0.86um__t4res_T-20_theta60_180d_ac1e-2",
       "hpc": ""
+    },
+    "straight pore 150 um, ice bridge, 0.84 K/m": {
+      "local": "/Users/jacksonbaglino/SimulationResults/HPC_results/lunar_ice_harvesting/batch_2026-11-17__15.03.48_type5/t5_pore400x150um_flat_lens100s70_eps0.80um__t5_T-20_G0.84warmtop_hnet-flat_theta60_300d_ac1e-2",
+      "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/lunar_cryosuction/batch_2026-11-17__15.03.48_type5/t5_pore400x150um_flat_lens100s70_eps0.80um__t5_T-20_G0.84warmtop_hnet-flat_theta60_300d_ac1e-2"
+    },
+    "pore with a 40 um throat, ice bridge, 0.84 K/m": {
+      "local": "/Users/jacksonbaglino/SimulationResults/HPC_results/lunar_ice_harvesting/batch_2026-11-17__15.03.48_type5/t5_pore400x150um_wt40um_hyp_lens100s70_eps0.80um__t5_T-20_G0.84warmtop_hnet-wt40_theta60_300d_ac1e-2",
+      "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/lunar_cryosuction/batch_2026-11-17__15.03.48_type5/t5_pore400x150um_wt40um_hyp_lens100s70_eps0.80um__t5_T-20_G0.84warmtop_hnet-wt40_theta60_300d_ac1e-2"
     }
   },
   "movies": {
@@ -220,6 +228,27 @@
         "right": "reservoir"
       },
       "t_end_days": 15.0
+    },
+    "ice_bridge_straight_vs_throat_G0.84": {
+      "slide": null,
+      "kind": "domain_pair",
+      "run": "straight pore 150 um, ice bridge, 0.84 K/m",
+      "panels": [
+        {
+          "run": "straight pore 150 um, ice bridge, 0.84 K/m",
+          "walls": [
+            "bottom",
+            "top"
+          ]
+        },
+        {
+          "run": "pore with a 40 um throat, ice bridge, 0.84 K/m",
+          "walls": [
+            "bottom",
+            "top"
+          ]
+        }
+      ]
     }
   }
 }

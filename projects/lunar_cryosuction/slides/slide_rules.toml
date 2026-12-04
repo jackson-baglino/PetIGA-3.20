@@ -77,7 +77,8 @@ warm = "warm side"
 cold = "cold side"
 insulated = "insulated"
 sealed = "sealed: no vapor in or out"
-closed_box = "closed box"          # the short form, in the header of a side-by-side panel
+closed_box = "closed box"
+both_ends = "both ends: %s"         # side-by-side panels: a vapor condition both ends share, on the top band          # the short form, in the header of a side-by-side panel
 regolith = 'regolith, $\theta = %d^{\circ}$'
 saturated = "saturated"
 held_humidity = "vapor at %d %% of saturation"
