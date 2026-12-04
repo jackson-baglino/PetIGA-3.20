@@ -1,0 +1,143 @@
+"""domain -- a slide movie of one 2D run: ice over the vapor supersaturation in the whole domain.
+
+Frame, top to bottom (sizes from [layout.domain] of slide_rules.toml):
+  * ice swatch, sigma bar, time stamp;
+  * the temperature header ('T_0 = -20 C, G = 0.8 K/m' or 'T_0 = -20 C, isothermal') and, when no face
+    fixes the vapor, 'sealed: no vapor in or out';
+  * end-face roles above the panel: 'warm side' / 'cold side' for a gradient, or the registry's names
+    ('collector', 'reservoir'), with the vapor condition of a face that fixes it; the top face's own
+    condition when it is not a wall;
+  * the domain, regolith beyond the wall faces with the wall label written on the band;
+  * dimension arrows.
+No temperature is printed per face (user, 2026-12-03): weak gradients need many digits to differ.
+"""
+from __future__ import annotations
+
+import numpy as np
+
+import slidelib as sl
+from pplib import RHO_AIR_DEFAULT, opt_float, read_opts, read_vts, supersaturation
+
+
+def prepare(spec, run):
+    """(snaps, frame times, frame snapshot index, rho_air): what the sigma limit and the movie need."""
+    snaps = sl.opening_snapshots(run, spec.get("t_end_days"))
+    tf, idx = sl.frame_plan(snaps, spec.get("max_seconds", sl.VIDEO["max_seconds"]))
+    opts = read_opts(run)
+    rho_air = float(opt_float(opts, "-rho_air", RHO_AIR_DEFAULT) or RHO_AIR_DEFAULT)
+    return snaps, tf, idx, rho_air
+
+
+class Movie:
+    def __init__(self, spec, run, prep, sigma):
+        self.snaps, self.tf, self.idx, self.rho_air = prep
+        norm, e, clipped = sigma
+        self.norm, self.e = norm, e
+        L = sl.LAYOUT["domain"]
+        walls = list(spec.get("walls", []))
+        names = spec.get("names", {})
+
+        f0, X, Y = read_vts(self.snaps[0][1], want=("IcePhase",))
+        X, Y = X * 1e6, Y * 1e6                                   # um
+        x0, x1, y0, y1 = X.min(), X.max(), Y.min(), Y.max()
+        Lx, Ly = x1 - x0, y1 - y0
+        cond = sl.conditions(run, Lx * 1e-6, walls)
+        self.cond = cond
+
+        # ---- layout [in] ---------------------------------------------------------------------------
+        fig = sl.new_frame()
+        W, H = fig.get_size_inches()
+        dpi = fig.dpi
+        band_in = L["regolith_band"]
+        nw = len(walls)
+        fixed_h = L["top_strip"] + L["header"] + L["face_labels"] + L["below"] + L["bottom_margin"]
+        pw = W - L["margin_left"] - L["margin_right"]
+        ph = pw * Ly / Lx + band_in * nw
+        if ph > H - fixed_h:                                      # too tall: shrink to the height
+            ph = H - fixed_h
+            pw = (ph - band_in * nw) * Lx / Ly
+        band = band_in * Lx / pw                                  # band thickness in um
+        vy0 = y0 - (band if "bottom" in walls else 0.0)
+        vy1 = y1 + (band if "top" in walls else 0.0)
+        spare = H - fixed_h - ph
+        axl = L["margin_left"] + 0.5 * (W - L["margin_left"] - L["margin_right"] - pw)
+        axb = L["bottom_margin"] + L["below"] + 0.5 * spare
+        ax = fig.add_axes((axl / W, axb / H, pw / W, ph / H))
+        ax.set_xlim(x0, x1)
+        ax.set_ylim(vy0, vy1)
+        ax.set_aspect("equal")
+        ax.axis("off")
+        ax.set_xticks([])
+        ax.set_yticks([])
+        self.fig, self.ax = fig, ax
+
+        # ---- pixels --------------------------------------------------------------------------------
+        self.pm = sl.PixelMap(X, Y, (x0, x1, vy0, vy1), int(round(pw * dpi)), int(round(ph * dpi)))
+        self.im = ax.imshow(np.zeros(self.pm.shape + (3,)), origin="lower", extent=(x0, x1, vy0, vy1),
+                            interpolation="none", zorder=1)
+        self.cont = None
+
+        # ---- faces ---------------------------------------------------------------------------------
+        sl.face_lines(ax, X, Y, cond, walls)
+
+        def wall_label(f):
+            s = sl.LABEL["regolith"] % round(cond["wall_theta"][f])
+            if cond["G"] != 0.0 and f in cond["insulated"]:
+                s += ", " + sl.LABEL["insulated"]
+            return s
+        sl.regolith_bands(ax, X, Y, walls, band, wall_label)
+
+        def end_label(f):
+            parts = []
+            if names.get(f):
+                parts.append(names[f])
+            if cond["G"] != 0.0:
+                parts.append(sl.LABEL["warm"] if f == cond["warm"] else sl.LABEL["cold"])
+            if f in cond["vapor"]:
+                parts.append(cond["vapor"][f])
+            return ", ".join(parts)
+        yl = (axb + ph + 0.10) / H
+        sl.text(fig, axl / W, yl, end_label("left"), ha="left", va="bottom")
+        sl.text(fig, (axl + pw) / W, yl, end_label("right"), ha="right", va="bottom")
+        if "top" not in walls:
+            top = []
+            if cond["G"] != 0.0 and "top" in cond["insulated"]:
+                top.append(sl.LABEL["insulated"])
+            if "top" in cond["vapor"]:
+                top.append(cond["vapor"]["top"])
+            sl.text(fig, (axl + pw / 2) / W, yl, ", ".join(top), ha="center", va="bottom")
+
+        # ---- header, keys, clock -------------------------------------------------------------------
+        yh = (H - L["top_strip"] - 0.5 * L["header"]) / H
+        sl.text(fig, axl / W, yh, cond["header"], ha="left", va="center")
+        if cond["sealed_all"]:
+            sl.text(fig, (axl + pw) / W, yh, sl.LABEL["sealed"], ha="right", va="center")
+        yc = (H - 0.5 * L["top_strip"]) / H
+        bh = L["bar_height"] / H
+        sl.ice_swatch(fig, L["swatch_x"], yc - bh, 2 * bh)
+        sx, sw = L["sigma_bar_x"]
+        sl.sigma_bar(fig, sx, yc - 0.2 * bh, sw, bh, norm, e, clipped)
+        self.clock = sl.clock(fig, (W - L["margin_right"]) / W, yc)
+
+        # ---- dimensions ----------------------------------------------------------------------------
+        yb0 = (axb + (y0 - vy0) / (vy1 - vy0) * ph) / H
+        yb1 = (axb + (y1 - vy0) / (vy1 - vy0) * ph) / H
+        sl.dimensions(fig, axl, axb, pw, ph, W, H, Lx, Ly, yb0, yb1)
+        self._cache = (None, None)
+
+    def frames(self):
+        """[(t_frame, snapshot index)] in order."""
+        return list(zip(self.tf, self.idx))
+
+    def draw(self, t, k):
+        if self._cache[0] != k:
+            f, _, _ = read_vts(self.snaps[k][1], want=("IcePhase", "VaporDensity", "Temperature"))
+            p = np.nan_to_num(self.pm(np.clip(f["IcePhase"], 0, 1)))
+            s = np.nan_to_num(self.pm(supersaturation(f["VaporDensity"], f["Temperature"], self.rho_air)))
+            self.im.set_data(sl.compose(p, s, self.norm, self.e, self.pm.mask))
+            if self.cont is not None:
+                self.cont.remove()
+            self.cont = self.ax.contour(self.pm.px, self.pm.py, np.where(self.pm.mask, p, 0.0), levels=[0.5],
+                                        colors=sl.COLOR["ink"], linewidths=sl.LINE["interface"], zorder=3)
+            self._cache = (k, None)
+        self.clock.set_text(sl.stamp(t))

@@ -1,0 +1,139 @@
+{
+  "_about": "Every movie in the AGU 2026 deck: which run feeds it and how it is drawn. Built by slides/build_media.py; style in slide_rules.toml. 'group': movies that share one sigma limit. Grain pair (slide 10) is an enceladus_DSM run and is added when its module is ported.",
+  "output_dir": "/Users/jacksonbaglino/Library/Mobile Documents/com~apple~CloudDocs/Documents/Research/Conferences/2026-AGU/movies",
+  "runs": {
+    "droplet pair, isothermal closed box": {
+      "local": "/Users/jacksonbaglino/SimulationResults/HPC_results/lunar_ice_harvesting/batch_2026-11-30__11.50.32_type2v2/t2v2_box750x300um_pairBW_R150-50_th60_eps1.48um__t2v2_T-20_iso_closed_theta60_150d_ac1e-2",
+      "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/lunar_cryosuction/batch_2026-11-30__11.50.32_type2v2/t2v2_box750x300um_pairBW_R150-50_th60_eps1.48um__t2v2_T-20_iso_closed_theta60_150d_ac1e-2"
+    },
+    "droplet pair, 0.8 K/m, big droplet warm": {
+      "local": "/Users/jacksonbaglino/SimulationResults/HPC_results/lunar_ice_harvesting/batch_2026-11-30__11.50.32_type2v2/t2v2_box750x300um_pairBW_R150-50_th60_eps1.48um__t2v2_T-20_G0.8warmtop_closed_theta60_150d_ac1e-2",
+      "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/lunar_cryosuction/batch_2026-11-30__11.50.32_type2v2/t2v2_box750x300um_pairBW_R150-50_th60_eps1.48um__t2v2_T-20_G0.8warmtop_closed_theta60_150d_ac1e-2"
+    },
+    "wedge, contact angle 90, saturated reservoirs": {
+      "local": "/Users/jacksonbaglino/SimulationResults/HPC_results/lunar_ice_harvesting/batch_2026-11-07__08.00.47_type4/wedge_2D_om10deg_gap100um_eps0.86um__t4res_T-20_theta90_180d_ac1e-2",
+      "hpc": ""
+    },
+    "wedge, contact angle 60, saturated reservoirs": {
+      "local": "/Users/jacksonbaglino/SimulationResults/HPC_results/lunar_ice_harvesting/batch_2026-11-07__08.00.47_type4/wedge_2D_om5deg_gap100um_eps0.86um__t4res_T-20_theta60_180d_ac1e-2",
+      "hpc": ""
+    },
+    "dogbone 80 um neck, contact angle 90, 20 K/m": {
+      "local": "/Users/jacksonbaglino/SimulationResults/HPC_results/lunar_ice_harvesting/batch_2026-11-09__15.09.21_type6/dogbone_2D_L1100um_W150um_wc80um_lens90flat_eps0.86um__t6ls_T-20_G20warmtop_theta90_180d_n401_ac1e-2",
+      "hpc": ""
+    },
+    "dogbone 80 um neck, contact angle 90, 50 K/m": {
+      "local": "/Users/jacksonbaglino/SimulationResults/HPC_results/lunar_ice_harvesting/batch_2026-11-09__15.09.21_type6/dogbone_2D_L1100um_W150um_wc80um_lens90flat_eps0.86um__t6ls_T-20_G50warmtop_theta90_75d_n401_ac1e-2",
+      "hpc": ""
+    },
+    "dogbone 80 um neck, contact angle 60, 10 K/m": {
+      "local": "/Users/jacksonbaglino/SimulationResults/HPC_results/lunar_ice_harvesting/batch_2026-11-09__15.09.21_type6/dogbone_2D_L1100um_W150um_wc80um_lens60_eps0.86um__t6ls_T-20_G10warmtop_theta60_360d_n401_ac1e-2",
+      "hpc": ""
+    },
+    "dogbone 80 um neck, contact angle 60, 50 K/m": {
+      "local": "/Users/jacksonbaglino/SimulationResults/HPC_results/lunar_ice_harvesting/batch_2026-11-09__15.09.21_type6/dogbone_2D_L1100um_W150um_wc80um_lens60_eps0.86um__t6ls_T-20_G50warmtop_theta60_75d_n401_ac1e-2",
+      "hpc": ""
+    },
+    "realistic pore, configuration C1, 20 K/m, warm collector": {
+      "local": "/Users/jacksonbaglino/SimulationResults/HPC_results/lunar_ice_harvesting/batch_2026-11-15__12.14.45_type7v5/type7v5_C1_2D_L1800um_eps0.86um__t7_T-20_h0.990_G20warmcollector_theta60_60d_n401_ac1e-2",
+      "hpc": ""
+    }
+  },
+  "movies": {
+    "droplet_pair_isothermal": {
+      "slide": 11,
+      "kind": "domain",
+      "run": "droplet pair, isothermal closed box",
+      "walls": [
+        "bottom"
+      ],
+      "group": "droplet pair"
+    },
+    "droplet_pair_gradient_0.8Kpm": {
+      "slide": 12,
+      "kind": "domain",
+      "run": "droplet pair, 0.8 K/m, big droplet warm",
+      "walls": [
+        "bottom"
+      ],
+      "group": "droplet pair"
+    },
+    "wedge_theta90": {
+      "slide": 13,
+      "kind": "domain",
+      "run": "wedge, contact angle 90, saturated reservoirs",
+      "walls": [
+        "bottom",
+        "top"
+      ],
+      "names": {
+        "left": "reservoir",
+        "right": "reservoir"
+      },
+      "max_seconds": 4.0
+    },
+    "wedge_theta60": {
+      "slide": 14,
+      "kind": "domain",
+      "run": "wedge, contact angle 60, saturated reservoirs",
+      "walls": [
+        "bottom",
+        "top"
+      ],
+      "names": {
+        "left": "reservoir",
+        "right": "reservoir"
+      },
+      "max_seconds": 4.0
+    },
+    "dogbone_theta90_G20": {
+      "slide": 16,
+      "kind": "domain",
+      "run": "dogbone 80 um neck, contact angle 90, 20 K/m",
+      "walls": [
+        "bottom",
+        "top"
+      ]
+    },
+    "dogbone_theta90_G50": {
+      "slide": 17,
+      "kind": "domain",
+      "run": "dogbone 80 um neck, contact angle 90, 50 K/m",
+      "walls": [
+        "bottom",
+        "top"
+      ]
+    },
+    "dogbone_theta60_G10": {
+      "slide": 18,
+      "kind": "domain",
+      "run": "dogbone 80 um neck, contact angle 60, 10 K/m",
+      "walls": [
+        "bottom",
+        "top"
+      ]
+    },
+    "dogbone_theta60_G50": {
+      "slide": 19,
+      "kind": "domain",
+      "run": "dogbone 80 um neck, contact angle 60, 50 K/m",
+      "walls": [
+        "bottom",
+        "top"
+      ]
+    },
+    "realistic_pore_C1_G20": {
+      "slide": 20,
+      "kind": "domain_flux",
+      "run": "realistic pore, configuration C1, 20 K/m, warm collector",
+      "walls": [
+        "bottom",
+        "top"
+      ],
+      "names": {
+        "left": "collector",
+        "right": "dead end"
+      }
+    }
+  }
+}

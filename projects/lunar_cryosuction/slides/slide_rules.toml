@@ -1,0 +1,93 @@
+# slide_rules.toml -- the rules every slide movie (and later every slide figure) is built from.
+#
+# This file is the ONLY place a style value lives: frame size, fonts, colors, line widths, frame rate,
+# codec, label wording, time-stamp format and layout dimensions. Movie modules in slides/movies/ read it
+# through slidelib and do not write such values themselves. Changing a value here changes every movie.
+#
+# Sources: the AGU 2026 deck theme (BaglinoJackson_AGU2026_draft_v4.pptx theme1.xml: background, ink,
+# muted, accent; Franklin Gothic), postprocess/slide_movie.py (the movies in deck v4), and the Enceladus
+# manuscript figure rules (enceladus_DSM/studies/keff_sintering/figures/figure_rules.toml): ice keyed by
+# one swatch, supersaturation on cmocean balance with 0 white, one rules file.
+
+[frame]
+# 16:9, the full slide. Sizes are in inches AS PLACED on the 13.333 x 7.5 in slide (the movie fills
+# placed_width_in), so every point size below is the size the audience sees.
+width_px = 1920
+height_px = 1080
+placed_width_in = 12.667          # 95 % of the slide width
+min_font_pt = 14.0                # hard floor, checked on the first, middle and last frame
+
+[video]
+fps = 30
+codec = "libx264"
+pix_fmt = "yuv420p"
+crf = 18
+preset = "slow"
+tune = "animation"
+color = "bt709"                    # primaries, transfer and matrix tags (PowerPoint on macOS and Windows)
+max_seconds = 8.0                  # default length; a movie may set its own in the registry
+lowres_width_px = 1280             # --lowres copies for run folders
+lowres_crf = 23
+
+[time]
+# Opening frame: the first snapshot at t >= open_t_min_s (no upper cap). The snapshot at t = 0 and the
+# first step (t = dt) carry the uniform initial vapor field, a flash on a projector.
+open_t_min_s = 1.0
+# Frames are spaced evenly in time; each shows the nearest earlier snapshot.
+stamp = "t = {days:.1f} days"
+
+[font]
+family = ["Franklin Gothic Book", "DejaVu Sans"]
+files_dir = "/Applications/Microsoft PowerPoint.app/Contents/Resources/DFonts"
+files = ["Franklin Gothic Book.ttf", "Franklin Gothic Demi.ttf"]
+mathtext = "cm"
+label = 17.0                       # face labels, header, dimension labels, bar labels
+tick = 15.0                        # color-bar ticks, curve-panel ticks
+clock = 22.0                       # time stamp
+
+[color]
+background = "#EEF2F5"
+ink = "#1C2229"
+muted = "#66707C"
+accent = "#8A1F2E"                 # faces that fix a value
+regolith = "#B8AB95"
+ice_cmap = "ice"                   # cmocean; ice is drawn opaque above phi_i = 0.5
+sigma_cmap = "balance"             # cmocean; sigma = 0 is the map's white middle
+cmap_levels = 4096               # colormaps interpolated to this many levels (no visible steps)
+sigma_percentile = 99.5            # the limit: this percentile of |sigma| in the air over all frames used
+
+[line]
+fixed_face = 3.0                   # solid accent line: the face fixes T or rho_v
+free_face = 1.8                    # dashed muted line: insulated and sealed
+free_face_dash = [4.0, 2.5]
+interface = 1.0                    # phi_i = 0.5 contour
+dimension = 1.2
+bar_outline = 0.8
+
+[label]
+ice = 'ice ($\phi_i = 1$)'
+sigma = '$\sigma$ [$\times10^{%d}$]'
+header_gradient = '$T_0 = %s^{\circ}\mathrm{C}$,  $G = %s$ K/m'
+header_isothermal = '$T_0 = %s^{\circ}\mathrm{C}$, isothermal'
+warm = "warm side"
+cold = "cold side"
+insulated = "insulated"
+sealed = "sealed: no vapor in or out"
+regolith = 'regolith, $\theta = %d^{\circ}$'
+saturated = "saturated"
+held_humidity = "vapor at %d %% of saturation"
+length = "%d µm"
+
+[layout.domain]
+# One simulation domain filling the frame width. Heights in inches, top to bottom.
+margin_left = 1.00                 # the vertical dimension arrow and its label
+margin_right = 0.35
+top_strip = 0.80                   # ice swatch, sigma bar, clock
+header = 0.50                      # temperature line and the vapor line
+face_labels = 0.42                 # end-face roles above the panel
+regolith_band = 0.36               # thickness of the regolith band drawn beyond a wall face
+below = 0.62                       # horizontal dimension arrow
+bottom_margin = 0.12
+bar_height = 0.17
+swatch_x = 0.10                    # left edge of the ice swatch, figure fraction
+sigma_bar_x = [0.42, 0.28]         # left edge and width of the sigma bar, figure fraction
