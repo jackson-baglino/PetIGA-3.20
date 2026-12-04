@@ -1623,12 +1623,32 @@
       "keff_campaign"
      ],
      "caption": "captions/Figure6_6C.txt"
+    },
+    "6D": {
+     "module": "figs.fig6:v6D",
+     "args": {
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "temperatures": [
+       -40,
+       -30,
+       -20,
+       -10,
+       -5
+      ],
+      "campaign": [
+       "keff_campaign"
+      ]
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure6_6D.txt"
     }
    }
   },
   "Figure7": {
    "about": "SSA as a state variable for k_eff across porosity and temperature.",
-   "manuscript": null,
+   "manuscript": "7B_t30",
    "frozen": false,
    "variants": {
     "baseline": {
@@ -1741,7 +1761,8 @@
        "keff_campaign"
       ],
       "snap_run": "keff_phi0.325_T-20_s1702",
-      "theta_r": 30.0
+      "theta_r": 30.0,
+      "number_instants": false
      },
      "runs": [
       "keff_campaign"

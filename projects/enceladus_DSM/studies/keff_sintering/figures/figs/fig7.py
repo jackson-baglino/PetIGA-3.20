@@ -40,7 +40,7 @@ def _set_log_ticks(axis_obj, lo, hi, step):
     axis_obj.set_minor_formatter(style.null_formatter())
 
 
-def _panel_k_time(a, groups, phis, col, T, legacy, snap_days):
+def _panel_k_time(a, groups, phis, col, T, legacy, snap_days, number_instants=True):
     """(a) k_eff(t) by porosity at T: seed mean with the seed min-max band,
     labelled at the right end; the snapshot instants as dotted guides."""
     for p in phis:
@@ -50,7 +50,7 @@ def _panel_k_time(a, groups, phis, col, T, legacy, snap_days):
         style.text(a, x[-1] + 0.7, y[-1], rf"${p:g}$", va="center")
     for j, d in enumerate(snap_days):
         style.guide_v(a, d)
-        if snap_days is not BASELINE_MARKS:
+        if snap_days is not BASELINE_MARKS and number_instants:
             style.circled(a, d, 1.0, j + 1, transform=a.get_xaxis_transform(), clip_on=False)
     if snap_days is BASELINE_MARKS:
         style.text(a, 30.7, 1.0, style.label("porosity"), va="center")
@@ -206,7 +206,7 @@ def v7A(campaign, snap_run, temperatures, theta_r, T=-20):
     return fig, _values(law, phis, good, p0, p0f, theta_r, method, runs)
 
 
-def v7B(campaign, snap_run, theta_r, T=-20):
+def v7B(campaign, snap_run, theta_r, T=-20, number_instants=True):
     """User's: (a) k(t) by porosity, (b) the state law, (c) level, (d) exponent."""
     runs = data.load_runs(campaign)
     groups = _by_group(runs)
@@ -216,7 +216,7 @@ def v7B(campaign, snap_run, theta_r, T=-20):
     law, phis, good, p0, p0f = _state_law(runs, theta_r, legacy=False, method=method)
     col = style.colors_porosity(sorted({r["phi"] for r in runs}))
     snap_days = [t / style.DAY for t in data.snapshot_times(snap_run)]
-    _panel_k_time(a, groups, sorted(col), col, T, False, snap_days)
+    _panel_k_time(a, groups, sorted(col), col, T, False, snap_days, number_instants)
     _panel_law(b, law, good, p0, col, theta_r)
     lf = _panel_level(c, law, phis, good, col, theta_r)
     _panel_exponent(d, law, phis, col, p0)

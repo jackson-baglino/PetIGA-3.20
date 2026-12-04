@@ -1,0 +1,8 @@
+Main points
+- One packing at five temperatures, normalized at the reference age theta_r = {theta_r}.
+- (b) k_eff and (c) SSA against time fan out with temperature.
+- (d) k_eff against SSA is one curve at every temperature (within {collapse[dk_max_pct_full_range]}% over all {collapse[n_pairs]} packing-temperature pairs, full record).
+- (e) SSA against theta = t/tau_sub collapses; the speed follows tau_sub with a small offset ({collapse[rate_offset_pct_by_T][-40]}% at -40 C to +{collapse[rate_offset_pct_by_T][-5]}% at -5 C).
+
+Caption
+Evolution of one packing (porosity 0.325) at five temperatures. (a) The microstructure at the numbered instants of the -20 C run, with ice in solid color and the pore colored by vapor supersaturation. (b) Effective thermal conductivity and (c) specific surface area against time, each relative to its value at the reference age theta_r. (d) Relative conductivity against relative surface area. (e) Relative surface area against sintering age theta, time divided by the sublimation time scale tau_sub. Temperature changes how fast the microstructure evolves but not the path it follows. The cells are two-dimensional, so absolute conductivities are not claimed.
