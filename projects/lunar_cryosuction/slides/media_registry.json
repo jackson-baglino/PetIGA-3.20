@@ -1,5 +1,5 @@
 {
-  "_about": "Every movie in the AGU 2026 deck: which run feeds it and how it is drawn. Built by slides/build_media.py; style in slide_rules.toml. 'group': movies that share one sigma limit. Grain pair (slide 10) is an enceladus_DSM run and is added when its module is ported.",
+  "_about": "Every movie in the AGU 2026 deck: which run feeds it and how it is drawn. Built by slides/build_media.py; style in slide_rules.toml. 'group': movies that share one sigma limit. The grain pair (slide 10) is an enceladus_DSM run, exported by movies/grain_pair_export.py in the Enceladus venv.",
   "output_dir": "/Users/jacksonbaglino/Library/Mobile Documents/com~apple~CloudDocs/Documents/Research/Conferences/2026-AGU/movies",
   "runs": {
     "droplet pair, isothermal closed box": {
@@ -37,9 +37,18 @@
     "realistic pore, configuration C1, 20 K/m, warm collector": {
       "local": "/Users/jacksonbaglino/SimulationResults/HPC_results/lunar_ice_harvesting/batch_2026-11-15__12.14.45_type7v5/type7v5_C1_2D_L1800um_eps0.86um__t7_T-20_h0.990_G20warmcollector_theta60_60d_n401_ac1e-2",
       "hpc": ""
+    },
+    "grain pair sintering at saturation, tangent start (enceladus_DSM)": {
+      "local": "/Volumes/Seagate/enceladus_DSM/batch_2026-10-13__16.03.36_demmenie_tangent/molaro_2D_L222x188um_eps0.12um_axisym_T-20eq_R84um_tangent_mirror__molaro_T-20_hsat_150h_a1e-3_dirichlet_mirror",
+      "hpc": ""
     }
   },
   "movies": {
+    "grain_pair_sintering_demmenie": {
+      "slide": 10,
+      "kind": "grain_pair",
+      "run": "grain pair sintering at saturation, tangent start (enceladus_DSM)"
+    },
     "droplet_pair_isothermal": {
       "slide": 11,
       "kind": "domain",

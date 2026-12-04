@@ -29,7 +29,8 @@ def prepare(spec, run):
 
 
 class Movie:
-    def __init__(self, spec, run, prep, sigma):
+    def __init__(self, spec, run, prep, sigma, panel_height=0.0):
+        """panel_height [in]: room kept under the domain for a curve panel (domain_flux)."""
         self.snaps, self.tf, self.idx, self.rho_air = prep
         norm, e, clipped = sigma
         self.norm, self.e = norm, e
@@ -50,7 +51,7 @@ class Movie:
         dpi = fig.dpi
         band_in = L["regolith_band"]
         nw = len(walls)
-        fixed_h = L["top_strip"] + L["header"] + L["face_labels"] + L["below"] + L["bottom_margin"]
+        fixed_h = L["top_strip"] + L["header"] + L["face_labels"] + L["below"] + L["bottom_margin"] + panel_height
         pw = W - L["margin_left"] - L["margin_right"]
         ph = pw * Ly / Lx + band_in * nw
         if ph > H - fixed_h:                                      # too tall: shrink to the height
@@ -59,9 +60,12 @@ class Movie:
         band = band_in * Lx / pw                                  # band thickness in um
         vy0 = y0 - (band if "bottom" in walls else 0.0)
         vy1 = y1 + (band if "top" in walls else 0.0)
+        # the header, face labels, domain and dimension arrow move as one block, centered in the space
+        # under the top strip (and above a panel), so the header stays next to the domain it describes
         spare = H - fixed_h - ph
         axl = L["margin_left"] + 0.5 * (W - L["margin_left"] - L["margin_right"] - pw)
-        axb = L["bottom_margin"] + L["below"] + 0.5 * spare
+        axb = L["bottom_margin"] + panel_height + L["below"] + 0.5 * spare
+        self.geom = dict(W=W, H=H, axl=axl, axb=axb, pw=pw, ph=ph)
         ax = fig.add_axes((axl / W, axb / H, pw / W, ph / H))
         ax.set_xlim(x0, x1)
         ax.set_ylim(vy0, vy1)
@@ -108,7 +112,7 @@ class Movie:
             sl.text(fig, (axl + pw / 2) / W, yl, ", ".join(top), ha="center", va="bottom")
 
         # ---- header, keys, clock -------------------------------------------------------------------
-        yh = (H - L["top_strip"] - 0.5 * L["header"]) / H
+        yh = (axb + ph + L["face_labels"] + 0.5 * L["header"]) / H
         sl.text(fig, axl / W, yh, cond["header"], ha="left", va="center")
         if cond["sealed_all"]:
             sl.text(fig, (axl + pw) / W, yh, sl.LABEL["sealed"], ha="right", va="center")

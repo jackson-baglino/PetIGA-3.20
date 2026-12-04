@@ -226,9 +226,36 @@ def sigma_limit(runs_and_snaps, rho_airs):
             f, _, _ = read_vts(snaps[k][1], want=("IcePhase", "VaporDensity", "Temperature"))
             s = np.abs(supersaturation(f["VaporDensity"], f["Temperature"], rho_air))[f["IcePhase"] < 0.5]
             samp.append(rng.choice(s, min(s.size, 40000), replace=False) if s.size else s)
-    allv = np.concatenate(samp)
+    return limit_from_samples(np.concatenate(samp))
+
+
+def limit_from_samples(allv):
+    """(the rules' percentile of |sigma| samples, fraction beyond it)."""
     lim = float(np.percentile(allv, COLOR["sigma_percentile"])) or 1e-12
     return lim, float(np.mean(allv > lim))
+
+
+def running_mean_time(t, J, window_s):
+    """Time-weighted running mean of J over [t - w/2, t + w/2] (clipped to the record): the integral of J
+    (trapezoids) over the window divided by its length, so short solver steps do not weigh more than long
+    ones. Returns (mean at each t, cumulative integral of J from t[0])."""
+    cJ = np.concatenate([[0.0], np.cumsum(0.5 * (J[1:] + J[:-1]) * np.diff(t))])
+    lo = np.clip(t - 0.5 * window_s, t[0], t[-1])
+    hi = np.clip(t + 0.5 * window_s, t[0], t[-1])
+    return (np.interp(hi, t, cJ) - np.interp(lo, t, cJ)) / np.maximum(hi - lo, 1e-300), cJ
+
+
+def collector_flux(run, window_days):
+    """(t [s], 1-day time-weighted mean of the vapor flux out through x = 0 [kg/s per m], harvested share of
+    the initial ice). J is J_vap_x0 of bflux.dat; the initial ice is ice_kg_per_m in the first row of
+    water_budget.csv (postprocess/water_budget.py)."""
+    import csv
+    b = np.loadtxt(Path(run, "bflux.dat"), comments="#")
+    t, J = b[:, 0], b[:, 2]
+    with open(Path(run, "water_budget.csv")) as fh:
+        M0 = float(next(csv.DictReader(fh))["ice_kg_per_m"])
+    Jm, cJ = running_mean_time(t, J, window_days * DAY)
+    return t, Jm, cJ / M0
 
 
 # ---------------------------------------------------------------------------------------------------------

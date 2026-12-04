@@ -77,6 +77,10 @@ regolith = 'regolith, $\theta = %d^{\circ}$'
 saturated = "saturated"
 held_humidity = "vapor at %d %% of saturation"
 length = "%d µm"
+flux_y = '$J_c$ [µg m$^{-1}$ day$^{-1}$]'
+flux_title = "vapor flux out through the collector (1-day mean, per meter of depth)"
+harvested = "harvested: %.1f %% of the initial ice"
+time_axis = "time [days]"
 
 [layout.domain]
 # One simulation domain filling the frame width. Heights in inches, top to bottom.
@@ -91,3 +95,44 @@ bottom_margin = 0.12
 bar_height = 0.17
 swatch_x = 0.10                    # left edge of the ice swatch, figure fraction
 sigma_bar_x = [0.42, 0.28]         # left edge and width of the sigma bar, figure fraction
+
+[layout.flux_panel]
+# The collector-flux panel under the domain (realistic pore). Heights in inches.
+height = 2.30                      # room kept under the domain, including the axis labels
+axes_bottom = 0.62                 # axes bottom above the frame bottom (x label below it)
+axes_top_gap = 0.45                # between the axes top and the panel's top (its title)
+window_days = 1.0                  # running mean, TIME-weighted (mass per time), not a sample mean
+curve = 2.4
+dot = 7.0
+
+[layout.grain_pair]
+# Grain pair (Demmenie validation): the mirrored section on the left (pair axis up the frame), the neck
+# width against time on the right. Inches.
+margin_left = 0.30
+panel_top_gap = 0.20               # under the header
+panel_bottom = 0.25
+gap = 1.25                         # between the section and the curve axes (the w axis label sits in it)
+curve_right = 0.25
+curve_bottom = 0.85
+curve_top_gap = 0.35
+scalebar_um = 50.0
+neck_bar_min_um = 8.0              # draw the w(t) bar only once the neck is this wide
+start_sample = 2                   # first neck_width.csv sample on the curve (as manuscript Figure 4: samples 0-1
+                                   # span a gap the output does not resolve)
+fade_seconds = 1.0                 # the end fit fades in over the last snapshot
+export_h_um = 0.25                 # grid spacing of the export (deck v4)
+zwin_um = 178.0
+rwin_um = 98.0
+curve_sim = 3.4
+curve_theory = 2.6
+curve_fit = 2.0
+dot = 10.0
+
+[label.grain_pair]
+outer = "outer boundary: saturated vapor"
+neck_y = '$w$ [µm]'
+neck_bar = '$w(t)$'
+sim = "simulation"
+theory = 'theory, $C\,(t+t_0)^{1/3}$ (Demmenie et al. 2025)'
+fit = 'fit, $C\,(t+t_0)^{a}$, $a = %.2f$'
+scalebar = "%d µm"

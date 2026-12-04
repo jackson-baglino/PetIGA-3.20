@@ -51,6 +51,26 @@ class Colors(unittest.TestCase):
         self.assertTrue(np.allclose(rgb[0, 0], sl.ice_rgb(), atol=2e-3))
 
 
+class Flux(unittest.TestCase):
+    def test_time_weighted_not_sample_weighted(self):
+        """Many short steps at a high flux, then long steps at a low one: the mean is the time average."""
+        t = np.r_[np.linspace(0, 100, 1001), np.linspace(200, 86400, 50)]
+        J = np.where(t <= 100, 10.0, 1.0)
+        Jm, cJ = sl.running_mean_time(t, J, 86400.0)
+        exact = (10.0 * 100 + 0.5 * (10.0 + 1.0) * 100 + 1.0 * (86400 - 200)) / 86400   # trapezoids
+        self.assertAlmostEqual(cJ[-1] / 86400, exact, places=9)
+        # first sample: window clipped to [0, 43200]; 1000 + 550 kg/m from the first 200 s, then J = 1
+        first = (10.0 * 100 + 0.5 * 11.0 * 100 + 1.0 * (43200 - 200)) / 43200
+        self.assertAlmostEqual(Jm[0], first, places=9)
+        self.assertLess(Jm[0], 1.1)                       # a sample mean over the same window is about 8.6
+        self.assertAlmostEqual(Jm[-1], 1.0, places=9)     # last half day: J = 1 throughout
+
+    def test_constant(self):
+        t = np.sort(np.r_[0, np.random.default_rng(1).uniform(0, 1e6, 300), 1e6])
+        Jm, _ = sl.running_mean_time(t, np.full(t.size, 2.5), 86400.0)
+        self.assertTrue(np.allclose(Jm, 2.5))
+
+
 class Frames(unittest.TestCase):
     def test_even_in_time(self):
         t = np.r_[np.linspace(1, 10, 50), np.linspace(11, 1000, 10)]      # dense, then sparse

@@ -28,6 +28,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "movies"))
+import numpy as np  # noqa: E402
+
 import slidelib as sl  # noqa: E402
 
 
@@ -85,8 +87,12 @@ def main():
         members = sorted(m for m in need if g and reg["movies"][m].get("group") == g) or [n]
         key = g or n
         if key not in sigma:
-            lim, clipped = sl.sigma_limit([(preps[m][0], preps[m][2]) for m in members],
-                                          [preps[m][3] for m in members])
+            if all(hasattr(mods[m], "sigma_samples") for m in members):
+                lim, clipped = sl.limit_from_samples(np.concatenate([mods[m].sigma_samples(preps[m])
+                                                                     for m in members]))
+            else:
+                lim, clipped = sl.sigma_limit([(preps[m][0], preps[m][2]) for m in members],
+                                              [preps[m][3] for m in members])
             norm, e = sl.sigma_scale(lim)
             sigma[key] = (norm, e, clipped, lim, members)
             print(f"sigma limit +-{lim:.4g} for {', '.join(members)} ({100 * clipped:.2f} % of air samples beyond)")
@@ -110,7 +116,7 @@ def main():
                 print("   ", p)
             failed.append(n)
             continue
-        print(f"{n}: checks pass; {len(frames)} frames, {len(set(i for _, i in frames))} snapshots, "
+        print(f"{n}: checks pass; {len(frames)} frames, {len(set(f[1] for f in frames))} snapshots, "
               f"{frames[0][0] / sl.DAY:.2f}-{frames[-1][0] / sl.DAY:.2f} d, {len(frames) / sl.VIDEO['fps']:.2f} s")
         if a.check_only:
             continue
@@ -119,8 +125,8 @@ def main():
             w = sl.VIDEO["lowres_width_px"]
             h = int(round(w * sl.FRAME["height_px"] / sl.FRAME["width_px"] / 2)) * 2
             encs.append(sl.Encoder(Path(run) / "movies" / "slide_movie_lowres.mp4", w, h, sl.VIDEO["lowres_crf"]))
-        for t, k in frames:
-            mv.draw(t, k)
+        for f in frames:
+            mv.draw(*f)
             rgb = sl.rgb_of(mv.fig)
             for enc in encs:
                 enc.add(rgb)
@@ -134,9 +140,10 @@ def main():
             f"commit     {commit()}\n"
             f"rules      slide_rules.toml sha256 {rules_hash}\n"
             f"frames     {len(frames)} at {sl.VIDEO['fps']} fps = {len(frames) / sl.VIDEO['fps']:.2f} s; "
-            f"{len(set(i for _, i in frames))} snapshots, {frames[0][0]:.6g}-{frames[-1][0]:.6g} s\n"
+            f"{len(set(f[1] for f in frames))} snapshots, {frames[0][0]:.6g}-{frames[-1][0]:.6g} s\n"
             f"sigma      +-{lim:.6g} (bar x 1e{e}), shared by {', '.join(members)}\n"
-            f"T_0, G     {c['T0']:.4f} C, {c['G']:g} K/m (outp.txt end faces, checked against the options)\n")
+            f"T_0, G     {c['T0']:.4f} C, {c['G']:g} K/m (outp.txt end faces, checked against the options)\n"
+            + (f"{mv.flux_note}\n" if hasattr(mv, "flux_note") else ""))
         print(f"   wrote {out / (n + '.mp4')}")
     if failed:
         sys.exit(f"build_media: {len(failed)} movie(s) failed the checks: {', '.join(failed)}")
