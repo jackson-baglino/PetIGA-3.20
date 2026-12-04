@@ -150,6 +150,10 @@ Hypotheses: the user writes them; none recorded yet.
   pair in the shakedown. The enceladus 200k optimum is for 24 M DoF meshes.
 
 ## Done recently
+- 2026-12-04 (session 78e1f097): deck v9 (2026-AGU/BaglinoJackson_AGU2026_draft_v9.pptx, from the user's v8 with
+  the advisor's notes; scratch/patch_deck_v9.py): titles anchored at the top (slide master); zoom slide laid out;
+  w(t) on the validation photo and movie; grains and dogbones as two movies each, played in sequence, one color bar;
+  driving forces v7 (figures/driving_forces); word labels on the harvesting movie (movies/2026-12-04_v9).
 - 2026-12-04 (session 78e1f097): deck v8 (2026-AGU/BaglinoJackson_AGU2026_draft_v8.pptx, from the user's edited v7;
   scratch/patch_deck_v8.py): every movie and figure built at its placed width, nothing below 14 pt as seen (registry
   placed_width_in; movies/2026-12-04_v8; gibbs_thomson/v6; driving_forces_v6_bars); sentence-case titles; slide 9

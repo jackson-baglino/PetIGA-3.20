@@ -111,9 +111,12 @@ class Movie:
                                 arrowprops=dict(arrowstyle="|-|, widthA=0.35, widthB=0.35", color=sl.COLOR["ink"],
                                                 lw=1.6, shrinkA=0, shrinkB=0), zorder=6)
         self.bar.set_gid("overlap_ok")
-        self.blab = axg.annotate(LB["neck_bar"], xy=(0, 0), xytext=(0, 5), textcoords="offset points",
-                                 ha="center", va="bottom", fontsize=sl.FONT["label"], zorder=6)
-        self.blab.set_gid("overlap_ok")              # inside the ice bridge, on purpose
+        # the label sits just outside the neck, on a light box, so it reads from the first frame (user,
+        # 2026-12-04: label w(t) on the first frame), when the neck is only a few um wide
+        self.blab = axg.annotate(LB["neck_bar"], xy=(0, 0), xytext=(6, 0), textcoords="offset points",
+                                 ha="left", va="center", fontsize=sl.FONT["label"], zorder=6)
+        self.blab.set_bbox(dict(facecolor="white", alpha=0.8, lw=0, pad=1.5))
+        self.blab.set_gid("overlap_ok")              # over the image on purpose, beside the neck
 
         # ---- neck width curve -----------------------------------------------------------------------
         cx0 = G["margin_left"] + gw + G["gap"]
@@ -165,7 +168,7 @@ class Movie:
             show = w > G["neck_bar_min_um"]
             if show:
                 self.bar.xy, self.bar.xyann = (w / 2, zc), (-w / 2, zc)
-                self.blab.xy = (0.0, zc)
+                self.blab.xy = (w / 2, zc)
             self.bar.set_visible(show)
             self.blab.set_visible(show)
             i0 = G["start_sample"]

@@ -67,7 +67,7 @@
       "placed_width_in": 7.6
     },
     "ice_grains_isothermal_vs_gradient": {
-      "slide": 8,
+      "slide": null,
       "kind": "domain_pair",
       "run": "droplet pair, isothermal closed box",
       "panels": [
@@ -203,6 +203,9 @@
       },
       "flux_panel": {
         "height": 1.7
+      },
+      "end_labels": {
+        "left": "collector ({role}): vapor held {vapor}"
       }
     },
     "dogbones_theta60_G10_G50": {
@@ -310,7 +313,53 @@
       ],
       "compact": true,
       "own_clock": true,
-      "group": "dogbone 60 halves"
+      "group": "dogbone 60 halves",
+      "keys": false
+    },
+    "ice_grains_isothermal_half": {
+      "slide": 8,
+      "run": "droplet pair, isothermal closed box",
+      "kind": "domain",
+      "walls": [
+        "bottom"
+      ],
+      "placed_width_in": 6.0,
+      "frame_px": [
+        1920,
+        1440
+      ],
+      "compact": true,
+      "own_clock": true,
+      "group": "ice grains halves",
+      "layout": {
+        "margin_left": 0.75,
+        "margin_right": 0.25,
+        "header_x": 0.25
+      },
+      "sealed_on_top": true
+    },
+    "ice_grains_gradient_half": {
+      "slide": 8,
+      "run": "droplet pair, 0.8 K/m, big droplet warm",
+      "kind": "domain",
+      "walls": [
+        "bottom"
+      ],
+      "placed_width_in": 6.0,
+      "frame_px": [
+        1920,
+        1440
+      ],
+      "compact": true,
+      "own_clock": true,
+      "group": "ice grains halves",
+      "keys": false,
+      "layout": {
+        "margin_left": 0.75,
+        "margin_right": 0.25,
+        "header_x": 0.25
+      },
+      "sealed_on_top": true
     }
   }
 }

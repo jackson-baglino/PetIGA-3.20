@@ -33,7 +33,8 @@ class Movie:
                  compact=False, own_clock=False):
         """panel_height [in]: room kept under the domain for a curve panel (domain_flux).
         fig, region: draw into a shared frame, inside the horizontal strip region = (left, width) [in]
-        (domain_pair); keys: draw the ice swatch, sigma bar and clock (once per frame); compact: 'closed
+        (domain_pair); keys: draw the ice swatch, sigma bar and clock (once per frame; the registry's
+        "keys": false leaves them to the other movie of a slide that shares the sigma scale); compact: 'closed
         box' leads the header instead of the sealed line at its right (narrow panels); own_clock: this
         panel's time stamp at the right of its header (side-by-side runs on different time bases)."""
         self.snaps, self.tf, self.idx, self.rho_air = prep
@@ -54,6 +55,7 @@ class Movie:
         fig = fig or sl.new_frame(placed_width_in=spec.get("placed_width_in"), px=spec.get("frame_px"))
         compact = compact or spec.get("compact", False)
         own_clock = own_clock or spec.get("own_clock", False)
+        keys = keys and spec.get("keys", True)     # false: the slide shows the keys once, on its other movie
         Wf, H = fig.get_size_inches()
         xl, W = region if region else (0.0, Wf)
         dpi = fig.dpi
@@ -108,6 +110,10 @@ class Movie:
             t.set_gid("overlap_ok")                  # written on its own band on purpose
 
         def end_label(f):
+            own = spec.get("end_labels", {}).get(f)      # a movie's own wording; {role} and {vapor} from the run
+            if own:
+                role = "" if cond["G"] == 0.0 else (sl.LABEL["warm"] if f == cond["warm"] else sl.LABEL["cold"])
+                return own.format(role=role, vapor=cond["vapor"].get(f, ""))
             parts = []
             if names.get(f):
                 parts.append(names[f])
@@ -119,20 +125,26 @@ class Movie:
         yl = (axb + ph + 0.10) / H
         sl.text(fig, axl / Wf, yl, end_label("left"), ha="left", va="bottom")
         sl.text(fig, (axl + pw) / Wf, yl, end_label("right"), ha="right", va="bottom")
+        # "sealed_on_top": a closed box says so on its open top face, not in the header (narrow movies with their
+        # own clock in the header row)
+        sealed_top = spec.get("sealed_on_top", False) and cond["sealed_all"] and "top" not in walls
         if "top" not in walls:
             top = []
             if cond["G"] != 0.0 and "top" in cond["insulated"]:
                 top.append(sl.LABEL["insulated"])
             if "top" in cond["vapor"]:
                 top.append(cond["vapor"]["top"])
+            if sealed_top:
+                top.append(sl.LABEL["sealed_short"] if top else sl.LABEL["sealed"])
             sl.text(fig, (axl + pw / 2) / Wf, yl, ", ".join(top), ha="center", va="bottom")
 
         # ---- header, keys, clock -------------------------------------------------------------------
         yh = (axb + ph + L["face_labels"] + 0.5 * L["header"]) / H
         header = cond["header"]
-        if compact and cond["sealed_all"]:
+        if compact and cond["sealed_all"] and not sealed_top:
             header = sl.LABEL["closed_box"] + ",  " + header
-        sl.text(fig, axl / Wf, yh, header, ha="left", va="center")
+        hx = xl + L["header_x"] if "header_x" in L else axl     # a movie may start its header left of the domain
+        sl.text(fig, hx / Wf, yh, header, ha="left", va="center")
         if cond["sealed_all"] and not compact:
             sl.text(fig, (axl + pw) / Wf, yh, sl.LABEL["sealed"], ha="right", va="center")
         self.clock = None
@@ -142,6 +154,9 @@ class Movie:
             clk = sl.top_strip(fig, H - 0.5 * L["top_strip"], norm, e, clipped, with_clock=not own_clock)
             if not own_clock:
                 self.clock = clk
+        elif not own_clock:                          # no keys on this movie, but its clock where the keys' is
+            self.clock = sl.clock(fig, (Wf - sl.LAYOUT["domain"]["margin_right"]) / Wf,
+                                  (H - 0.5 * L["top_strip"]) / H)
 
         # ---- dimensions ----------------------------------------------------------------------------
         yb0 = (axb + (y0 - vy0) / (vy1 - vy0) * ph) / H

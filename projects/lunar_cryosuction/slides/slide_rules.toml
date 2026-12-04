@@ -80,14 +80,15 @@ warm = "warm side"
 cold = "cold side"
 insulated = "insulated"
 sealed = "sealed: no vapor in or out"
+sealed_short = "sealed"
 closed_box = "closed box"
 both_ends = "both ends: %s"         # side-by-side panels: a vapor condition both ends share, on the top band          # the short form, in the header of a side-by-side panel
 regolith = 'regolith, $\theta = %d^{\circ}$'
 saturated = "saturated"
 held_humidity = "%d %% saturated"
 length = "%d µm"
-flux_y = '$J_c$ [µg m$^{-1}$ day$^{-1}$]'
-flux_title = "flux into the collector, 1-day mean"
+flux_y = '[µg m$^{-1}$ day$^{-1}$]'
+flux_title = "harvest rate: vapor flux into the collector (1-day mean)"
 harvested = "harvested: %.1f %% of the ice"
 time_axis = "time [days]"
 
@@ -126,7 +127,7 @@ curve_right = 0.25
 curve_bottom = 0.85
 curve_top_gap = 0.05
 scalebar_um = 50.0
-neck_bar_min_um = 8.0              # draw the w(t) bar only once the neck is this wide
+neck_bar_min_um = 0.0              # draw the w(t) bar once the neck is this wide (0: from the first frame)
 start_sample = 2                   # first neck_width.csv sample on the curve (as manuscript Figure 4: samples 0-1
                                    # span a gap the output does not resolve)
 fade_seconds = 1.0                 # the end fit fades in over the last snapshot
