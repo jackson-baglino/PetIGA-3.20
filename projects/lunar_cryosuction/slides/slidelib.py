@@ -68,19 +68,25 @@ def apply():
     })
 
 
-def frame_size(kind="full"):
-    """(width_in, height_in, dpi) at the placed size: 'full' is the 16:9 frame, 'pair' the wide frame of
-    two runs side by side."""
+def frame_size(kind="full", placed_width_in=None, px=None):
+    """(width_in, height_in, dpi) AT THE PLACED SIZE: 'full' is the 16:9 frame, 'pair' the wide frame of two runs
+    side by side. placed_width_in: the width the movie has on its slide (registry 'placed_width_in'); every
+    point size in the rules is then the size the audience sees. px: (width, height) in pixels, else the
+    kind's own."""
     if kind == "pair":
-        w, hpx = FRAME["pair_placed_width_in"], FRAME["pair_height_px"]
+        w, wpx, hpx = FRAME["pair_placed_width_in"], FRAME["width_px"], FRAME["pair_height_px"]
     else:
-        w, hpx = FRAME["placed_width_in"], FRAME["height_px"]
-    dpi = FRAME["width_px"] / w
+        w, wpx, hpx = FRAME["placed_width_in"], FRAME["width_px"], FRAME["height_px"]
+    if px:
+        wpx, hpx = px
+    if placed_width_in:
+        w = float(placed_width_in)
+    dpi = wpx / w
     return w, hpx / dpi, dpi
 
 
-def new_frame(kind="full"):
-    w, h, dpi = frame_size(kind)
+def new_frame(kind="full", placed_width_in=None, px=None):
+    w, h, dpi = frame_size(kind, placed_width_in, px)
     return plt.figure(figsize=(w, h), dpi=dpi, facecolor=COLOR["background"])
 
 
@@ -356,8 +362,8 @@ def ice_swatch(fig, x, y, h):
     ax.set_yticks([])
     ax.add_patch(Rectangle((0, 0), 1, 1, transform=ax.transAxes, facecolor=ice_rgb(),
                            edgecolor=COLOR["ink"], lw=LINE["bar_outline"]))
-    fig.text(x + h * H / W + 0.008, y + h / 2, LABEL["ice"], ha="left", va="center", fontsize=FONT["label"])
-    return ax
+    lab = fig.text(x + h * H / W + 0.008, y + h / 2, LABEL["ice"], ha="left", va="center", fontsize=FONT["label"])
+    return ax, lab
 
 
 def sigma_bar(fig, x, y, w, h, norm, e, clipped):
@@ -365,13 +371,47 @@ def sigma_bar(fig, x, y, w, h, norm, e, clipped):
     cb = fig.colorbar(ScalarMappable(norm=norm, cmap=cmap(COLOR["sigma_cmap"])), cax=cax,
                       orientation="horizontal", extend="both" if clipped > 0 else "neither", extendfrac=0.03)
     v = norm.vmax
-    ticks = [-v, -v / 2, 0, v / 2, v]
+    W = fig.get_size_inches()[0]
+    # five ticks need about 3 in at the tick size; a shorter bar keeps -v, 0, +v
+    ticks = [-v, -v / 2, 0, v / 2, v] if w * W >= 3.0 else [-v, 0, v]
     cb.set_ticks(ticks)
     cb.set_ticklabels([f"{t:.2g}".replace("-", "−") for t in ticks])
     cb.ax.tick_params(labelsize=FONT["tick"], width=LINE["bar_outline"], length=3, pad=2)
     cb.outline.set_linewidth(LINE["bar_outline"])
     _left_label(cax, LABEL["sigma"] % e)
     return cb
+
+
+def _width_in(fig, s, size):
+    """Width [in] of a text as drawn."""
+    t = fig.text(0, 0, s, fontsize=size)
+    w = t.get_window_extent(fig.canvas.get_renderer()).width / fig.dpi
+    t.remove()
+    return w
+
+
+def top_strip(fig, yc_in, norm, e, clipped, with_clock=True):
+    """The key strip, laid out in inches so it fits any frame width: the ice swatch at the left margin, the
+    clock at the right margin, and the sigma bar (with its label) centered in the room between them, at most
+    layout.domain.sigma_bar_in wide. Returns the clock text (or None). Stops when the bar would be too short."""
+    L = LAYOUT["domain"]
+    W, H = fig.get_size_inches()
+    bh = L["bar_height"]
+    _, lab = ice_swatch(fig, L["strip_margin"] / W, (yc_in - bh) / H, 2 * bh / H)
+    ice_right = lab.get_window_extent(fig.canvas.get_renderer()).x1 / fig.dpi
+    right = W - L["margin_right"]
+    clk = None
+    if with_clock:
+        clk = clock(fig, right / W, yc_in / H)
+        right -= _width_in(fig, stamp(999.9 * DAY), FONT["clock"])
+    a = ice_right + L["strip_gap"] + _width_in(fig, LABEL["sigma"] % e, FONT["label"]) + 0.05
+    b = right - L["strip_gap"] - 0.15                                   # 0.15: the bar's end triangles
+    bw = min(L["sigma_bar_in"], b - a)
+    if bw < 1.2:
+        raise SystemExit(f"slidelib: no room for the sigma bar in a {W:.2f} in frame ({b - a:.2f} in)")
+    x0 = a + 0.5 * (b - a - bw)
+    sigma_bar(fig, x0 / W, (yc_in - 0.2 * bh) / H, bw / W, bh / H, norm, e, clipped)
+    return clk
 
 
 def clock(fig, x, y):

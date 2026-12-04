@@ -73,16 +73,11 @@ class Movie:
         self.cond = {"T0": float(Ts[0]), "G": 0.0}
         L = sl.LAYOUT["domain"]
 
-        fig = sl.new_frame()
+        fig = sl.new_frame(placed_width_in=spec.get("placed_width_in"), px=spec.get("frame_px"))
         W, H = fig.get_size_inches()
         self.fig = fig
         # ---- top strip and header, as the domain movies --------------------------------------------
-        yc = (H - 0.5 * L["top_strip"]) / H
-        bh = L["bar_height"] / H
-        sl.ice_swatch(fig, L["swatch_x"], yc - bh, 2 * bh)
-        sx, sw = L["sigma_bar_x"]
-        sl.sigma_bar(fig, sx, yc - 0.2 * bh, sw, bh, norm, e, clipped)
-        self.clock = sl.clock(fig, (W - L["margin_right"]) / W, yc)
+        self.clock = sl.top_strip(fig, H - 0.5 * L["top_strip"], norm, e, clipped)
         yh = H - L["top_strip"] - 0.5 * L["header"]
         sl.text(fig, G["margin_left"] / W, yh / H, sl.LABEL["header_isothermal"] % sl._num(round(Ts[0], 3)),
                 ha="left", va="center")
@@ -132,7 +127,7 @@ class Movie:
         day = sl.DAY
         tc, wc = d["tc"], d["wc"]
         axc.set_xlim(0, tc[-1] / day * 1.03)
-        axc.set_ylim(0, 1.12 * max(float(wc.max()), float(d["w_fit"].max())))
+        axc.set_ylim(0, G["curve_headroom"] * max(float(wc.max()), float(d["w_fit"].max())))
         axc.set_xlabel(sl.LABEL["time_axis"], fontsize=sl.FONT["label"])
         axc.set_ylabel(LB["neck_y"], fontsize=sl.FONT["label"])
         tt = d["tt"] / day
@@ -144,7 +139,7 @@ class Movie:
         (self.fit,) = axc.plot(tt, d["w_fit"], color=sl.COLOR["ink"], lw=G["curve_fit"], ls=(0, (1.5, 2.5)),
                                dash_capstyle="round", zorder=4, alpha=0.0, label=LB["fit"] % float(d["fit_a"]))
         self.leg = axc.legend(handles=[self.sim, th, self.fit], fontsize=sl.FONT["tick"], frameon=False,
-                              loc="lower right", handlelength=2.6)
+                              loc="lower right", handlelength=2.6, labelspacing=0.3, borderaxespad=0.2)
         self.leg.legend_handles[2].set_alpha(0.0)
         self.leg.get_texts()[2].set_alpha(0.0)
         self.axc, self.axg = axc, axg

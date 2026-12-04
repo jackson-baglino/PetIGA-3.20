@@ -1,5 +1,5 @@
 {
-  "_about": "Every movie in the AGU 2026 deck: which run feeds it and how it is drawn. Built by slides/build_media.py; style in slide_rules.toml. 'group': movies that share one sigma limit. The grain pair (slide 10) is an enceladus_DSM run, exported by movies/grain_pair_export.py in the Enceladus venv. 'slide': null means the movie is no longer in the deck (kept so it can be rebuilt).",
+  "_about": "Every movie in the AGU 2026 deck: which run feeds it and how it is drawn. Built by slides/build_media.py; style in slide_rules.toml. 'group': movies that share one sigma limit. The grain pair (slide 10) is an enceladus_DSM run, exported by movies/grain_pair_export.py in the Enceladus venv. 'slide': null means the movie is no longer in the deck (kept so it can be rebuilt). 'placed_width_in': the movie's width on its slide; it is built at that width so the rules' point sizes are what the audience sees. 'frame_px', 'layout', 'flux_panel': a movie's own frame size and layout tightening.",
   "output_dir": "/Users/jacksonbaglino/Library/Mobile Documents/com~apple~CloudDocs/Documents/Research/Conferences/2026-AGU/movies",
   "runs": {
     "droplet pair, isothermal closed box": {
@@ -61,12 +61,13 @@
   },
   "movies": {
     "grain_pair_sintering_demmenie": {
-      "slide": 10,
+      "slide": 7,
       "kind": "grain_pair",
-      "run": "grain pair sintering at saturation, tangent start (enceladus_DSM)"
+      "run": "grain pair sintering at saturation, tangent start (enceladus_DSM)",
+      "placed_width_in": 7.6
     },
     "ice_grains_isothermal_vs_gradient": {
-      "slide": 11,
+      "slide": 8,
       "kind": "domain_pair",
       "run": "droplet pair, isothermal closed box",
       "panels": [
@@ -91,7 +92,8 @@
       "walls": [
         "bottom"
       ],
-      "group": "droplet pair"
+      "group": "droplet pair",
+      "placed_width_in": 7.6
     },
     "droplet_pair_gradient_0.8Kpm": {
       "slide": null,
@@ -100,10 +102,11 @@
       "walls": [
         "bottom"
       ],
-      "group": "droplet pair"
+      "group": "droplet pair",
+      "placed_width_in": 7.6
     },
     "wedge_theta90": {
-      "slide": 13,
+      "slide": "backup",
       "kind": "domain",
       "run": "wedge, contact angle 90, saturated reservoirs",
       "walls": [
@@ -114,10 +117,12 @@
         "left": "reservoir",
         "right": "reservoir"
       },
-      "max_seconds": 4.0
+      "max_seconds": 4.0,
+      "placed_width_in": 7.6,
+      "compact": true
     },
     "wedge_theta60": {
-      "slide": 14,
+      "slide": "backup",
       "kind": "domain",
       "run": "wedge, contact angle 60, saturated reservoirs",
       "walls": [
@@ -128,46 +133,52 @@
         "left": "reservoir",
         "right": "reservoir"
       },
-      "max_seconds": 4.0
+      "max_seconds": 4.0,
+      "placed_width_in": 7.6,
+      "compact": true
     },
     "dogbone_theta90_G20": {
-      "slide": 16,
+      "slide": "backup",
       "kind": "domain",
       "run": "dogbone 80 um neck, contact angle 90, 20 K/m",
       "walls": [
         "bottom",
         "top"
-      ]
+      ],
+      "placed_width_in": 7.6
     },
     "dogbone_theta90_G50": {
-      "slide": 17,
+      "slide": "backup",
       "kind": "domain",
       "run": "dogbone 80 um neck, contact angle 90, 50 K/m",
       "walls": [
         "bottom",
         "top"
-      ]
+      ],
+      "placed_width_in": 7.6
     },
     "dogbone_theta60_G10": {
-      "slide": 18,
+      "slide": null,
       "kind": "domain",
       "run": "dogbone 80 um neck, contact angle 60, 10 K/m",
       "walls": [
         "bottom",
         "top"
-      ]
+      ],
+      "placed_width_in": 7.6
     },
     "dogbone_theta60_G50": {
-      "slide": 19,
+      "slide": "backup",
       "kind": "domain",
       "run": "dogbone 80 um neck, contact angle 60, 50 K/m",
       "walls": [
         "bottom",
         "top"
-      ]
+      ],
+      "placed_width_in": 7.6
     },
     "realistic_pore_C1_G20": {
-      "slide": 20,
+      "slide": 10,
       "kind": "domain_flux",
       "run": "realistic pore, configuration C1, 20 K/m, warm collector",
       "walls": [
@@ -177,6 +188,21 @@
       "names": {
         "left": "collector",
         "right": "dead end"
+      },
+      "placed_width_in": 9.0,
+      "frame_px": [
+        1920,
+        1120
+      ],
+      "layout": {
+        "regolith_band": 0.3,
+        "below": 0.5,
+        "top_strip": 0.7,
+        "header": 0.45,
+        "face_labels": 0.38
+      },
+      "flux_panel": {
+        "height": 1.7
       }
     },
     "dogbones_theta60_G10_G50": {
@@ -213,7 +239,9 @@
         "left": "reservoir",
         "right": "reservoir"
       },
-      "t_end_days": 90.0
+      "t_end_days": 90.0,
+      "placed_width_in": 7.6,
+      "compact": true
     },
     "wedge_theta60_om20": {
       "slide": null,
@@ -230,7 +258,7 @@
       "t_end_days": 15.0
     },
     "ice_bridge_straight_vs_throat_G0.84": {
-      "slide": null,
+      "slide": "backup",
       "kind": "domain_pair",
       "run": "straight pore 150 um, ice bridge, 0.84 K/m",
       "panels": [
@@ -249,6 +277,40 @@
           ]
         }
       ]
+    },
+    "dogbone_theta60_G10_half": {
+      "slide": 9,
+      "kind": "domain",
+      "run": "dogbone 80 um neck, contact angle 60, 10 K/m",
+      "walls": [
+        "bottom",
+        "top"
+      ],
+      "placed_width_in": 6.0,
+      "frame_px": [
+        1920,
+        1440
+      ],
+      "compact": true,
+      "own_clock": true,
+      "group": "dogbone 60 halves"
+    },
+    "dogbone_theta60_G50_half": {
+      "slide": 9,
+      "kind": "domain",
+      "run": "dogbone 80 um neck, contact angle 60, 50 K/m",
+      "walls": [
+        "bottom",
+        "top"
+      ],
+      "placed_width_in": 6.0,
+      "frame_px": [
+        1920,
+        1440
+      ],
+      "compact": true,
+      "own_clock": true,
+      "group": "dogbone 60 halves"
     }
   }
 }

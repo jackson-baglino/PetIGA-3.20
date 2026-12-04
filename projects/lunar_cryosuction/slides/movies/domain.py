@@ -39,7 +39,7 @@ class Movie:
         self.snaps, self.tf, self.idx, self.rho_air = prep
         norm, e, clipped = sigma
         self.norm, self.e = norm, e
-        L = sl.LAYOUT["domain"]
+        L = {**sl.LAYOUT["domain"], **spec.get("layout", {})}      # a movie may tighten the layout (registry)
         walls = list(spec.get("walls", []))
         names = spec.get("names", {})
 
@@ -51,7 +51,9 @@ class Movie:
         self.cond = cond
 
         # ---- layout [in] ---------------------------------------------------------------------------
-        fig = fig or sl.new_frame()
+        fig = fig or sl.new_frame(placed_width_in=spec.get("placed_width_in"), px=spec.get("frame_px"))
+        compact = compact or spec.get("compact", False)
+        own_clock = own_clock or spec.get("own_clock", False)
         Wf, H = fig.get_size_inches()
         xl, W = region if region else (0.0, Wf)
         dpi = fig.dpi
@@ -137,13 +139,9 @@ class Movie:
         if own_clock:
             self.clock = sl.text(fig, (axl + pw) / Wf, yh, "", ha="right", va="center")
         if keys:
-            yc = (H - 0.5 * L["top_strip"]) / H
-            bh = L["bar_height"] / H
-            sl.ice_swatch(fig, L["swatch_x"], yc - bh, 2 * bh)
-            sx, sw = L["sigma_bar_x"]
-            sl.sigma_bar(fig, sx, yc - 0.2 * bh, sw, bh, norm, e, clipped)
+            clk = sl.top_strip(fig, H - 0.5 * L["top_strip"], norm, e, clipped, with_clock=not own_clock)
             if not own_clock:
-                self.clock = sl.clock(fig, (Wf - L["margin_right"]) / Wf, yc)
+                self.clock = clk
 
         # ---- dimensions ----------------------------------------------------------------------------
         yb0 = (axb + (y0 - vy0) / (vy1 - vy0) * ph) / H

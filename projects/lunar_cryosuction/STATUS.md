@@ -150,6 +150,10 @@ Hypotheses: the user writes them; none recorded yet.
   pair in the shakedown. The enceladus 200k optimum is for 24 M DoF meshes.
 
 ## Done recently
+- 2026-12-04 (session 78e1f097): deck v8 (2026-AGU/BaglinoJackson_AGU2026_draft_v8.pptx, from the user's edited v7;
+  scratch/patch_deck_v8.py): every movie and figure built at its placed width, nothing below 14 pt as seen (registry
+  placed_width_in; movies/2026-12-04_v8; gibbs_thomson/v6; driving_forces_v6_bars); sentence-case titles; slide 9
+  two movies played in sequence. Not checked: the double-well and interface figures' sources (~14 pt by eye).
 - 2026-12-04 (session 78e1f097): deck v7 (2026-AGU/BaglinoJackson_AGU2026_draft_v7.pptx; scratch/patch_deck_v7.py):
   v6 (two 60 deg dogbones on one slide, 90 deg dogbones out) plus a Backup section with every slide removed since the
   version-2 draft and the type 5 ice bridge, straight pore vs 40 um throat at 0.84 K/m (no run shows a full stop in a

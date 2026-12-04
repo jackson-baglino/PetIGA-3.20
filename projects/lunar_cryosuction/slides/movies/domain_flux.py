@@ -19,7 +19,7 @@ UNIT = 1e9 * sl.DAY                     # kg/s per m -> ug per m per day
 
 class Movie(DomainMovie):
     def __init__(self, spec, run, prep, sigma):
-        P = sl.LAYOUT["flux_panel"]
+        P = {**sl.LAYOUT["flux_panel"], **spec.get("flux_panel", {})}
         super().__init__(spec, run, prep, sigma, panel_height=P["height"])
         g = self.geom
         W, H = g["W"], g["H"]
@@ -41,7 +41,8 @@ class Movie(DomainMovie):
         fax.yaxis.set_major_formatter(sl.plt.FuncFormatter(lambda v, _p: f"{v:,.0f}"))
         (self.fl_line,) = fax.plot([], [], color=sl.COLOR["accent"], lw=P["curve"])
         (self.fl_dot,) = fax.plot([], [], "o", ms=P["dot"], mfc=sl.COLOR["accent"], mec="white", mew=1.4)
-        self.fl_txt = fax.text(1.0, 1.02, "", transform=fax.transAxes, ha="right", va="bottom",
+        # the harvested share sits inside the axes, upper right: the flux has fallen there by then
+        self.fl_txt = fax.text(0.99, 0.94, "", transform=fax.transAxes, ha="right", va="top",
                                fontsize=sl.FONT["label"])
         fax.set_title(sl.LABEL["flux_title"], loc="left", fontsize=sl.FONT["label"], color=sl.COLOR["muted"],
                       pad=4)
