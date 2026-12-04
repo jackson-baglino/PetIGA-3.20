@@ -150,6 +150,13 @@ Hypotheses: the user writes them; none recorded yet.
   pair in the shakedown. The enceladus 200k optimum is for 24 M DoF meshes.
 
 ## Done recently
+- 2026-12-03 (session 78e1f097): slide movie system `slides/` (rules in slide_rules.toml, build with
+  `venv_cryosuction/bin/python slides/build_media.py --all`; commits e5de296e, a6524157). All ten deck v4
+  movies re-rendered under the rules into iCloud 2026-AGU/movies/2026-12-03/ (deck untouched; the user swaps
+  them in). The new droplet pair (isothermal closed box; 0.8 K/m, big droplet warm; batch type2v2) replaces
+  the old caps movies on slides 11-12. Type 7 peak-flux mismatch resolved: plot_collector_flux.py takes a
+  sample-weighted 1-day mean (counts the start-up transient once per step); the time-weighted 7186 ug/m/day
+  is right, the two agree to 0.1 % after day 2. plot_collector_flux.py itself not changed (user to decide).
 - 2026-11-30 (session a5ef046c): AGU v3 Gibbs-Thomson slide: ice-lens figures (flat / convex /
   concave) from iCloud 2026-AGU/figures/gibbs_thomson/make_ice_lens_gt_figures.py; sharp vs diffuse
   interface figures (figures/interface_models/). Zotero: 9 experiment papers added; user's manual
@@ -174,8 +181,8 @@ Hypotheses: the user writes them; none recorded yet.
   That rebuild erased the user's own edits (Conclusions, slides 3/6/9/13); restored 14:19 from the
   user's 14:03 save with only the requested changes patched in (2026-AGU/scratch/patch_deck.py);
   build_results_slides.py retired. Edit the deck only by patching the user's latest file.
-  2026-12-03: user starts the next deck version from talk feedback. Open: type 7 peak-flux mismatch
-  (7186 vs 21558 ug/m/day between slide_movie.py and plot_collector_flux.py, unresolved).
+  2026-12-03: user starts the next deck version from talk feedback. Was open: type 7 peak-flux mismatch
+  (7186 vs 21558 ug/m/day; resolved 2026-12-03, see the slide movie entry above).
 - 2026-12-03: type 2 v2 (9 droplet reruns, R 150/50 um) finished, downloaded, postprocessed 9/9;
   not yet analyzed. Next deck: slide figures via the enceladus_DSM figure system; rename droplet/lens
   (group feedback: droplet implies water, lens implies a large body).
