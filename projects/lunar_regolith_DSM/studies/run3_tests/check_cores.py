@@ -22,6 +22,9 @@ def main(argv=None):
     ap = C.check_parser(__doc__)
     ap.add_argument("--film-tol", type=float, default=0.05)
     ap.add_argument("--model", default=None, help="also gate the model's stored water (stored_water.series)")
+    ap.add_argument("--moved-tol", type=float, default=1e-5,
+                    help="or relative to the ice mass that moved, rho_i int|ice_end - ice_start| (2026-12-05: the "
+                         "re-wetting undercut moves 1e-8 kg/m of ice and conserved stored water to 3e-7 of it)")
     ap.add_argument("--water-tol", type=float, default=1e-7,
                     help="relative to the stored water; 1e-7 is 10 times the worst drift of a correct run at the "
                          "default tolerances over 2e5 s (7.5e-9, R3_CA_90_undercut, 2026-12-04)")
@@ -63,9 +66,15 @@ def main(argv=None):
         from common3 import stored_series
         srows = stored_series(a.run_folder, a.model)
         dM = srows[-1]["stored"] - srows[0]["stored"]
+        from common3 import PAR3
+        _m = C.Mesh(C.run_opts(a.run_folder))
+        _sn = C.snapshots(a.run_folder)
+        moved = PAR3["rho_i"] * _m.integral(np.abs(C.load_contract(_sn[-1], _m)["ice_fraction"]
+                                                   - C.load_contract(_sn[0], _m)["ice_fraction"]))
         out["stored_water_change_rel"] = dM / srows[0]["stored"]
-        if abs(dM) > a.water_tol * abs(srows[0]["stored"]):
-            why.append(f"stored water changed by {dM / srows[0]['stored']:.3g} of itself")
+        if abs(dM) > max(a.water_tol * abs(srows[0]["stored"]), a.moved_tol * moved):
+            why.append(f"stored water changed by {dM / srows[0]['stored']:.3g} of itself, "
+                       f"{dM / moved if moved else float('inf'):.3g} of the ice that moved")
     from separation import check_start
     sep_ok, sep_msg = check_start(a.run_folder)
     out["separation_at_start"] = sep_msg
