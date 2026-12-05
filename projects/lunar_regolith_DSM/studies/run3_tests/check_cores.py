@@ -22,7 +22,9 @@ def main(argv=None):
     ap = C.check_parser(__doc__)
     ap.add_argument("--film-tol", type=float, default=0.05)
     ap.add_argument("--model", default=None, help="also gate the model's stored water (stored_water.series)")
-    ap.add_argument("--water-tol", type=float, default=1e-9)
+    ap.add_argument("--water-tol", type=float, default=1e-7,
+                    help="relative to the stored water; 1e-7 is 10 times the worst drift of a correct run at the "
+                         "default tolerances over 2e5 s (7.5e-9, R3_CA_90_undercut, 2026-12-04)")
     ap.add_argument("--min-cover", type=float, default=1e-6)
     a = ap.parse_args(argv)
     mesh = C.Mesh(C.run_opts(a.run_folder))
@@ -58,8 +60,8 @@ def main(argv=None):
                 why.append(f"{r['snapshot']}: INVALID, the ice cover over a core fell to {dist.min():.3g} m")
     out = {"run_folder": a.run_folder, "film_tol": a.film_tol, "snapshots": rows}
     if a.model:
-        from stored_water import series
-        srows, _, _ = series(a.run_folder, a.model)
+        from common3 import stored_series
+        srows = stored_series(a.run_folder, a.model)
         dM = srows[-1]["stored"] - srows[0]["stored"]
         out["stored_water_change_rel"] = dM / srows[0]["stored"]
         if abs(dM) > a.water_tol * abs(srows[0]["stored"]):

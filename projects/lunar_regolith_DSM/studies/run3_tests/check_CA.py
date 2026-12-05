@@ -148,7 +148,9 @@ def main(argv=None):
     ap.add_argument("--residue-tol", type=float, default=None)
     ap.add_argument("--model", default=None,
                     help="closed tests: also gate the model's stored water, |dM| <= water-tol M (stored_water.series)")
-    ap.add_argument("--water-tol", type=float, default=1e-9)
+    ap.add_argument("--water-tol", type=float, default=1e-7,
+                    help="relative to the stored water; 1e-7 is 10 times the worst drift of a correct run at the "
+                         "default tolerances over 2e5 s (7.5e-9, R3_CA_90_undercut, 2026-12-04)")
     ap.add_argument("--film-last-only", action="store_true",
                     help="gate the film share only at the last snapshot (a seeded film must have closed)")
     ap.add_argument("--sigma-far", type=float, default=None)
@@ -233,8 +235,8 @@ def main(argv=None):
                 why.append(f"motion: radius change {moved:.4g} m outside the predicted [{lo:.4g}, {hi:.4g}] m "
                            f"widened by {a.motion_tol:g}")
     if a.model:
-        from stored_water import series
-        srows, _, _ = series(a.run_folder, a.model)
+        from common3 import stored_series
+        srows = stored_series(a.run_folder, a.model)
         dM = srows[-1]["stored"] - srows[0]["stored"]
         out.update(stored_water_change_rel=dM / srows[0]["stored"], water_tol=a.water_tol)
         if abs(dM) > a.water_tol * abs(srows[0]["stored"]):

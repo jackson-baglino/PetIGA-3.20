@@ -148,3 +148,13 @@ def cap_radius(area, theta):
     """Radius of a circular ice cap of the given area (per unit depth) on a flat wall at contact angle theta
     (radians, measured through the ice): area = R^2 (theta - sin theta cos theta)."""
     return math.sqrt(area / (theta - math.sin(theta) * math.cos(theta)))
+
+
+def stored_series(run_folder, model_path):
+    """stored_water.series run in venv_workflows (it needs SymPy, which venv_lunar, the checks' environment, does not
+    have and must not gain: requirements.txt is pinned). Returns its rows. 2026-12-05."""
+    import subprocess
+    py = os.path.join(ROOT, "venv_workflows", "bin", "python")
+    out = subprocess.run([py, os.path.join(os.path.dirname(os.path.abspath(__file__)), "stored_water.py"),
+                          "--run-folder", run_folder, "--model", model_path], capture_output=True, text=True, check=True)
+    return json.loads(out.stdout.strip().splitlines()[-1])["rows"]

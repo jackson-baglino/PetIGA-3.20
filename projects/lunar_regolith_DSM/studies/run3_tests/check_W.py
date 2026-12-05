@@ -70,8 +70,8 @@ def main(argv=None):
         out["energy_tol"] = a.energy_tol
         ok = ok and abs(eb) <= a.energy_tol
     if a.model:
-        from stored_water import series
-        rows, _, _ = series(run, a.model)
+        from common3 import stored_series
+        rows = stored_series(run, a.model)
         dM = rows[-1]["stored"] - rows[0]["stored"]
         dVq = rows[-1]["vapor_qp"] - rows[0]["vapor_qp"]
         dCq = rows[-1]["counted_qp"] - rows[0]["counted_qp"]

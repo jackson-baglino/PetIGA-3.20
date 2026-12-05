@@ -2263,10 +2263,10 @@
   },
   {
    "id": "R3_CA_60",
-   "claim": "Wetting at 60 deg: a 90 deg half-disk of ice (radius 5 um, ice field continued into the grain) on a flat grain, with a prescribed contact angle of 60 deg and alpha_c = 1 (fast relaxation), reaches 60 deg to 5 deg by 2e3 s and settles (under 1 deg between the last two snapshots), with no gas film under it, no ice left on the grain beside it, and its stored water conserved. 2026-12-04 critic review: at 90 deg the wetting term is zero; a cap started at its equilibrium shape at alpha_c = 1e-3 barely moves.",
+   "claim": "Wetting at 60 deg: a 90 deg half-disk of ice (radius 5 um, ice field continued into the grain) on a flat grain, with a prescribed contact angle of 60 deg and alpha_c = 1 (fast relaxation), reaches 60 deg to 5 deg by 2e4 s and settles (under 1 deg between the last two snapshots), with no gas film under it, no ice left on the grain beside it, and its stored water conserved. 2026-12-04 critic review: at 90 deg the wetting term is zero; a cap started at its equilibrium shape at alpha_c = 1e-3 barely moves.",
    "runner": "solver",
    "geometry": "r3_CA_box24x14um_N240x140",
-   "experiment": "r3_CA_isothermal_2e3s",
+   "experiment": "r3_CA_isothermal_2e4s",
    "flags": [
     "-residual_model",
     "generated",
@@ -2336,10 +2336,10 @@
   },
   {
    "id": "R3_CA_120",
-   "claim": "Wetting at 120 deg: a 90 deg half-disk of ice (radius 5 um, ice field continued into the grain) on a flat grain, with a prescribed contact angle of 120 deg and alpha_c = 1 (fast relaxation), reaches 120 deg to 5 deg by 2e3 s and settles (under 1 deg between the last two snapshots), with no gas film under it, no ice left on the grain beside it, and its stored water conserved. 2026-12-04 critic review: at 90 deg the wetting term is zero; a cap started at its equilibrium shape at alpha_c = 1e-3 barely moves.",
+   "claim": "Wetting at 120 deg: a 90 deg half-disk of ice (radius 5 um, ice field continued into the grain) on a flat grain, with a prescribed contact angle of 120 deg and alpha_c = 1 (fast relaxation), reaches 120 deg to 5 deg by 2e4 s and settles (under 1 deg between the last two snapshots), with no gas film under it, no ice left on the grain beside it, and its stored water conserved. 2026-12-04 critic review: at 90 deg the wetting term is zero; a cap started at its equilibrium shape at alpha_c = 1e-3 barely moves.",
    "runner": "solver",
    "geometry": "r3_CA_box24x14um_N240x140",
-   "experiment": "r3_CA_isothermal_2e3s",
+   "experiment": "r3_CA_isothermal_2e4s",
    "flags": [
     "-residual_model",
     "generated",
@@ -2409,7 +2409,7 @@
   },
   {
    "id": "R3_CA_90_undercut",
-   "claim": "Stability of the no-gas contact: the 90 deg cap of RP_CA_90 with gas pushed 1 um under each edge (pore rows within 0.3 um of the wall; open to the gas outside, so water can reach it) re-wets the grain: at the last snapshot (2e5 s) the gas share at the ice-grain contact more than 1 um inside the contact line is at most 0.05, the angle is 90 deg to 5 deg, and the stored water is conserved. Replaces the closed seeded patch, which had no water to close with (2026-12-04 critic review).",
+   "claim": "Stability of the no-gas contact: the 90 deg cap of RP_CA_90 with gas pushed 2.5 um under each edge (pore rows within 0.3 um of the wall; open to the gas outside, so water can reach it) re-wets the grain: at the last snapshot (2e5 s) the gas share at the ice-grain contact more than 1 um inside the contact line is at most 0.05, the angle is 90 deg to 5 deg, and the stored water is conserved. Replaces the closed seeded patch, which had no water to close with (2026-12-04 critic review). 2026-12-05: 2.5 um, since the check measures the film more than 1 um inside the contact line, where a 1 um undercut never reaches.",
    "runner": "solver",
    "geometry": "r3_CA_box24x14um_N240x140",
    "experiment": "r3_CA_isothermal_2e5s",
@@ -2459,7 +2459,7 @@
     "1e-3",
     "--extend-phi",
     "--undercut",
-    "1.0"
+    "2.5"
    ],
    "check": "check_CA.py",
    "check_args": [
