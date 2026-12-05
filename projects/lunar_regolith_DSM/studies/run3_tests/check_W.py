@@ -3,6 +3,7 @@
 undersaturated gas.
 
     check_W.py --run-folder RUN [--tol 0.02] [--u-eq U] [--sat-frac 0.1] [--energy-tol 0.05]
+               [--model MODEL.json [--out-tol 0.5]]
 
 Contract quantities only (ice_fraction, gas_fraction, T [C], rho_v), so the check does not depend on the model.
 Water per unit depth  W = rho_i int(ice_fraction) + int(gas_fraction rho_v); dV = change of int(gas_fraction rho_v).
@@ -10,7 +11,13 @@ PASS when |W_end - W_start| <= tol |dV|, the gas reached its equilibrium with th
 rho_vs(T) - 1 over pure-gas nodes (rho_vs the model's ideal-gas law) and u_eq the equilibrium value d0/R of the ice
 body (--u-eq), equilibrium means |u_end - u_eq| <= sat_frac |u_start - u_eq|. 2026-12-01 (critic review): the
 earlier criterion |u_end| <= 0.05 already held at t = 0 for a 99 % start, so it tested nothing.
-dW is also reported relative to the ice mass (dW_over_ice), for information. With --energy-tol, also
+dW is also reported relative to the ice mass (dW_over_ice), for information.
+With --model (2026-12-04, after stored_water.py traced RP_W's error): water conservation is judged on the water the
+model itself stores (stored_water.series: rho_i q_c + rho_v A_v of the model file at the Gauss points), not on the
+node count of the clipped output fractions, which can differ from it by more than the water that changes phase:
+PASS needs |dM_stored| <= tol |dV|, with dV the change of the vapor counted at the Gauss points, and the output
+count to follow the stored water, |d(counted at the Gauss points) - dM_stored| <= out_tol |dV| (the output-contract
+claim; it fails for a conversion problem, not a water problem). The node count is still reported. With --energy-tol, also
 |dE_sensible + L_sub dV| <= energy_tol L_sub |dV|, with heat capacities per volume C_i ice + C_a gas + C_r grain,
 the grain fraction 1 - ice - gas; C_a is the ideal-gas value at the run temperature (as the model uses).
 """
@@ -29,6 +36,8 @@ def main(argv=None):
     ap.add_argument("--u-eq", type=float, default=0.0)
     ap.add_argument("--sat-frac", type=float, default=0.1)
     ap.add_argument("--energy-tol", type=float, default=None)
+    ap.add_argument("--model", default=None, help="the generated model file: judge the stored water")
+    ap.add_argument("--out-tol", type=float, default=0.5)
     a = ap.parse_args(argv)
     run = a.run_folder
     mesh = C.Mesh(C.run_opts(run))
@@ -60,6 +69,22 @@ def main(argv=None):
     if a.energy_tol is not None:
         out["energy_tol"] = a.energy_tol
         ok = ok and abs(eb) <= a.energy_tol
+    if a.model:
+        from stored_water import series
+        rows, _, _ = series(run, a.model)
+        dM = rows[-1]["stored"] - rows[0]["stored"]
+        dVq = rows[-1]["vapor_qp"] - rows[0]["vapor_qp"]
+        dCq = rows[-1]["counted_qp"] - rows[0]["counted_qp"]
+        cons_ok = abs(dM) <= a.tol * abs(dVq) and dVq > 0
+        out_ok = abs(dCq - dM) <= a.out_tol * abs(dVq)
+        out.update(stored_dM=dM, dV_qp=dVq, stored_dM_over_dV=dM / dVq if dVq else None,
+                   output_minus_stored_over_dV=(dCq - dM) / dVq if dVq else None, out_tol=a.out_tol,
+                   stored_series=[(r["t"], r["stored"] - rows[0]["stored"]) for r in rows],
+                   node_count_dW_over_dV=ratio)
+        ok = cons_ok and out_ok and abs(u_end - a.u_eq) <= a.sat_frac * abs(u_start - a.u_eq)
+        if a.energy_tol is not None:
+            ok = ok and abs(eb) <= a.energy_tol
+        out["conservation_ok"], out["output_ok"] = bool(cons_ok), bool(out_ok)
     out["pass"] = bool(ok)
     return C.emit(out)
 

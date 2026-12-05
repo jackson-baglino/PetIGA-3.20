@@ -47,6 +47,12 @@ def main(argv=None):
     ap.add_argument("--rho-v-frac", type=float, default=None,
                     help="cap only: uniform initial rho_v = frac * rho_vs (the moving contact line tests, which hold the "
                          "same value on the top boundary); default the cap's equilibrium value rho_vs (1 + d0/R_eq)")
+    ap.add_argument("--equilibrium-start", action="store_true",
+                    help="cap only: start at the equilibrium cap of the prescribed angle (radius R_eq, center "
+                         "y_w - R_eq cos(theta)) instead of the 90 deg half-disk; same ice area")
+    ap.add_argument("--seed-patch", type=float, nargs=3, default=None, metavar=("X0_UM", "X1_UM", "GAS"),
+                    help="layer only: a seeded gas patch on the wall, ice share 1 - GAS in the pore rows within "
+                         "0.3 um of the wall for X0 < x < X1 (um); with --extend-phi the grain below takes it too")
     ap.add_argument("--alpha-c", type=float, default=1e-3, help="condensation coefficient in the state header "
                     "(2026-12-01: 1e-3; was 1.0)")
     a = ap.parse_args(argv)
@@ -60,6 +66,10 @@ def main(argv=None):
         R0 = 5 * um
         ice = mask * interface_profile(np.hypot(s.X - 12 * um, s.Y - Y_WALL), R0, W_TEST)
         R_eq = cap_radius(0.5 * math.pi * R0 ** 2, math.radians(a.theta_deg))
+        if a.equilibrium_start:
+            yc = Y_WALL - R_eq * math.cos(math.radians(a.theta_deg))
+            ice = mask * interface_profile(np.hypot(s.X - 12 * um, s.Y - yc), R_eq, W_TEST)
+            print(f"equilibrium start: cap radius {R_eq:.4g} m centered {yc:.4g} m (wall {Y_WALL:.4g} m)")
         rho = float(rho_vs(a.temp)) * (1.0 + d0_at(a.temp) / R_eq)
         if a.rho_v_frac is not None:
             rho = float(rho_vs(a.temp)) * a.rho_v_frac
@@ -69,6 +79,11 @@ def main(argv=None):
     else:
         ice = mask * interface_profile(s.Y, 9 * um, W_TEST)
         rho = float(rho_vs(a.temp))
+        if a.seed_patch is not None:
+            x0, x1, gas = a.seed_patch
+            patch = (s.X > x0 * um) & (s.X < x1 * um) & (s.Y > Y_WALL) & (s.Y < Y_WALL + 0.3 * um)
+            ice = np.where(patch, mask * (1.0 - gas), ice)
+            print(f"seeded gas patch: share {gas} on {int(patch.sum())} nodes, {x0}-{x1} um, within 0.3 um of the wall")
     s.write_mask(mask)
     ell = math.sqrt(h * R_GMIN)
     par = {"temp0": a.temp, "h_m": h, "W": W_TEST, "xi_g": W_TEST, "ell_s": ell, "alpha_c": a.alpha_c,

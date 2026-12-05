@@ -146,6 +146,8 @@ def main(argv=None):
     ap.add_argument("--film-tol", type=float, default=0.05)
     ap.add_argument("--grain-ice-tol", type=float, default=0.01)
     ap.add_argument("--residue-tol", type=float, default=None)
+    ap.add_argument("--film-last-only", action="store_true",
+                    help="gate the film share only at the last snapshot (a seeded film must have closed)")
     ap.add_argument("--sigma-far", type=float, default=None)
     ap.add_argument("--alpha-c", type=float, default=1e-3)
     ap.add_argument("--temp", type=float, default=-20.0)
@@ -168,7 +170,7 @@ def main(argv=None):
     for r in rows:
         if r["contact_nodes"] == 0:
             why.append(f"{r['snapshot']}: the ice does not touch the wall")
-        elif r["film_gas_share_max"] > a.film_tol:
+        elif r["film_gas_share_max"] > a.film_tol and (not a.film_last_only or r is rows[-1]):
             why.append(f"{r['snapshot']}: gas share {r['film_gas_share_max']:.3g} at the ice-grain contact")
         if r["grain_ice_max"] > a.grain_ice_tol:
             why.append(f"{r['snapshot']}: ice fraction {r['grain_ice_max']:.3g} inside the grain")

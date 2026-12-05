@@ -50,12 +50,13 @@ def design(L, N, p=2, ng=3):
     return BSpline.design_matrix(xs, t, p).toarray(), ws, xs
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
-    ap.add_argument("--run-folder", required=True)
-    ap.add_argument("--model", required=True)
-    ap.add_argument("--rows", action="store_true")
-    a = ap.parse_args(argv)
+def series(run_folder, model_path, verbose=False):
+    """[{step, t, stored, counted, counted_qp, vapor_qp, phi/q_c ranges}] for every sol_*.dat, and the per-snapshot
+    quadrature-weighted stored and counted maps (for --rows)."""
+    class A:
+        pass
+    a = A()
+    a.run_folder, a.model = run_folder, model_path
     m = json.load(open(a.model))
     F = m["functions"] if isinstance(m["functions"], dict) else {f["name"]: f for f in m["functions"]}
     P = {p["name"]: p.get("value") for p in m["params"]}
@@ -83,7 +84,8 @@ def main(argv=None):
     cargs = sorted({str(s) for s in (ice_e.free_symbols | gas_e.free_symbols)} - {str(s) for s in cp})
     ice_f = sp.lambdify(cargs, ice_e.subs(cp), "numpy")
     gas_f = sp.lambdify(cargs, gas_e.subs(cp), "numpy")
-    print(f"stored water = {stored}  (arguments {args}, parameters {params})")
+    if verbose:
+        print(f"stored water = {stored}  (arguments {args}, parameters {params})")
     ev = C.Evo(a.run_folder)
     tmap = {int(round(s)): t for s, t in zip(ev.data[:, 0], ev.data[:, ev.time_col()])}
     sols = sorted(glob.glob(os.path.join(a.run_folder, "sol_*.dat")),
@@ -102,11 +104,22 @@ def main(argv=None):
         cnt_n = ri * mesh.integral(c["ice_fraction"]) + mesh.integral(c["gas_fraction"] * c["rho_v"])
         rows.append({"step": step, "t": tmap.get(step), "stored": float(np.sum(st * W2)),
                      "counted": float(cnt_n), "counted_qp": float(np.sum(cnt_q * W2)),
+                     "vapor_qp": float(np.sum(gas_q * q["rho_v"] * W2)),
                      "phi_min": float(u[..., fields.index("phi")].min()),
                      "phi_max": float(u[..., fields.index("phi")].max()),
                      "qc_min": float(u[..., fields.index("q_c")].min()),
                      "qc_max": float(u[..., fields.index("q_c")].max())})
         maps.append((st * W2, cnt_q * W2))
+    return rows, maps, (Nx, Ny, Ly)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
+    ap.add_argument("--run-folder", required=True)
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--rows", action="store_true")
+    a = ap.parse_args(argv)
+    rows, maps, (Nx, Ny, Ly) = series(a.run_folder, a.model, verbose=True)
     s0, c0, cq0 = rows[0]["stored"], rows[0]["counted"], rows[0]["counted_qp"]
     print(f"{'step':>5} {'t [s]':>10} {'stored - stored0':>17} {'counted - c0':>15} {'counted_qp - c0':>16} "
           f"{'phi range':>24} {'q_c range':>24}")

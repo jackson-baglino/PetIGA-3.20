@@ -24,11 +24,14 @@ GEOM = "fr_D1_series_1D_L100um_N2000"
 def main(argv=None):
     ap = Setup3.parser(__doc__)
     ap.add_argument("--id", required=True)
+    ap.add_argument("--grain", type=float, nargs=2, default=(30.0, 70.0), metavar=("X0_UM", "X1_UM"),
+                    help="the grain's extent in um (2026-12-04: a 5 um grain, 47.5-52.5, after the critic noted "
+                         "that the 40 um grain dilutes the model's documented leak)")
     a = ap.parse_args(argv)
     s = Setup3(a.id, GEOM, a)
     um = 1e-6
     x = s.X
-    mask = ((x < 30 * um) | (x > 70 * um)).astype(float)
+    mask = ((x < a.grain[0] * um) | (x > a.grain[1] * um)).astype(float)
     rvs = float(rho_vs(-20.0))
     rho = 1.005 * rvs + (0.995 - 1.005) * rvs * (x - x.min()) / (x.max() - x.min())
     s.write_mask(mask)

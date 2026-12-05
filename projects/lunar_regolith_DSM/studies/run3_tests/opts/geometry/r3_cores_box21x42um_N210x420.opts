@@ -1,0 +1,15 @@
+# Run-3 spring-configuration test (setup_cores.py): closed 21 x 42 um box, 210 x 420 quadratic elements, h = 0.1 um.
+# 212 x 422 nodes x 4 fields = 357856 unknowns on 8 ranks (44.7k per rank). Two touching ice grains (radius 6.25 um)
+# with sediment cores (radius 3 um): the spring 2026 configuration at a third of its size. W = 0.15 um gives 6.2
+# elements across the ice band (0.05-0.95).
+-ic_type ice_slab
+-dim 2
+-Lx 2.1e-05
+-Ly 4.2e-05
+-Lz 0
+-Nx 210
+-Ny 420
+-Nz 1
+-periodic 0
+-eps 8.584e-7
+-delt_t 1.0e-5
