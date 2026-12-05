@@ -2,12 +2,14 @@
 #include "gen_model.h"
 
 extern const GenModel gen_model_A1;
+extern const GenModel gen_model_candidate;
 extern const GenModel gen_model_check_two_field;
 extern const GenModel gen_model_heat_psi;
 extern const GenModel gen_model_run3;
 
 const GenModel *const gen_registry[] = {
     &gen_model_A1,
+    &gen_model_candidate,
     &gen_model_check_two_field,
     &gen_model_heat_psi,
     &gen_model_run3,
