@@ -66,6 +66,11 @@ def main(argv=None):
         out["stored_water_change_rel"] = dM / srows[0]["stored"]
         if abs(dM) > a.water_tol * abs(srows[0]["stored"]):
             why.append(f"stored water changed by {dM / srows[0]['stored']:.3g} of itself")
+    from separation import check_start
+    sep_ok, sep_msg = check_start(a.run_folder)
+    out["separation_at_start"] = sep_msg
+    if not sep_ok:
+        why.append("INVALID START (the test, not the model): " + sep_msg)
     out.update(failures=why, **{"pass": not why})
     return C.emit(out)
 

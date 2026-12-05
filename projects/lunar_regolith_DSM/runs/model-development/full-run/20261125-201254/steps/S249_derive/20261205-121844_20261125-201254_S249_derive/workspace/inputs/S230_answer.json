@@ -1,0 +1,387 @@
+{
+  "status": "done",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [
+    {
+      "name": "S_g",
+      "latex": "S_g",
+      "meaning": "clamped pore indicator Min(Max(pore_mask,0),1) (S202 function)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "chi_b",
+      "latex": "\\chi_b",
+      "meaning": "core indicator complement Min(1, S_g/delta_w) of S223 S10: 1 in the band and pore, 0 in the grain core",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "K_phi",
+      "latex": "\\mathbf K_\\phi",
+      "meaning": "grain-side extension flux of the phi equation (components Kphi_x, Kphi_y, Kphi_z)",
+      "units": "m",
+      "typical": 1e-07
+    },
+    {
+      "name": "P_n",
+      "latex": "P_n",
+      "meaning": "normal projection coefficient (grad pore_mask . grad phi)/N_g (S202 function)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "N_g",
+      "latex": "N_g",
+      "meaning": "regularized squared norm |grad pore_mask|^2 + delta_a^2/W^2 (S202 function)",
+      "units": "m^-2",
+      "typical": 44000000000000
+    },
+    {
+      "name": "N_pr",
+      "latex": "N_{pr}",
+      "meaning": "regularized |grad phi|^2 + delta_a^2/W^2 (S202 function)",
+      "units": "m^-2",
+      "typical": 10000000000000
+    },
+    {
+      "name": "a_s",
+      "latex": "a_s",
+      "meaning": "gas share of the pore flux, delta_a + (1 - delta_a) g_c (S202 function)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "eps_c",
+      "latex": "\\epsilon_c",
+      "meaning": "grain vapor conductance weight, now delta_a (S221)",
+      "units": "1",
+      "typical": 1e-05
+    },
+    {
+      "name": "delta_a",
+      "latex": "\\delta_a",
+      "meaning": "gas-factor floor and regularization (S087 param)",
+      "units": "1",
+      "typical": 1e-05
+    },
+    {
+      "name": "delta_w",
+      "latex": "\\delta_w",
+      "meaning": "floor of w_b and threshold of chi_b (S087 param)",
+      "units": "1",
+      "typical": 1e-06
+    },
+    {
+      "name": "epsilon_d",
+      "latex": "\\epsilon_d",
+      "meaning": "isotropic grain-side stiffness ratio (S174 param)",
+      "units": "1",
+      "typical": 0.00025
+    },
+    {
+      "name": "g_w",
+      "latex": "g_w",
+      "meaning": "diagnostic: gas-covered wall density (1 - phi) sqrt(N_g)",
+      "units": "m^-1",
+      "typical": 3000000
+    },
+    {
+      "name": "R_lim",
+      "latex": "R_{lim}",
+      "meaning": "diagnostic: limiter share of the phi residual, w_b tau_phi G_lim",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "lam_t",
+      "latex": "\\lambda_t",
+      "meaning": "diagnostic: tangential eigenvalue of the water conductance over D_v",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "lam_n",
+      "latex": "\\lambda_n",
+      "meaning": "diagnostic: eigenvalue of the water conductance over D_v along grad phi",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "Theta_w",
+      "latex": "\\Theta_w",
+      "meaning": "diagnostic: water transport potential rho_v T_K",
+      "units": "K kg m^-3",
+      "typical": 0.2
+    },
+    {
+      "name": "w_b",
+      "latex": "w_b",
+      "meaning": "phi relaxation weight (S202 function)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "tau_phi",
+      "latex": "\\tau_\\phi",
+      "meaning": "phase-field relaxation time (S202 function), also a diagnostic",
+      "units": "s",
+      "typical": 100
+    },
+    {
+      "name": "G_lim",
+      "latex": "G_{lim}",
+      "meaning": "growth limiter (S202 function)",
+      "units": "s^-1",
+      "typical": 0
+    },
+    {
+      "name": "m_t",
+      "latex": "m_t",
+      "meaning": "stored water per unit volume rho_i q_c + rho_v A_v",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "e_t",
+      "latex": "e_t",
+      "meaning": "stored energy per unit volume C_v (T_K - T_0) + L_sub rho_v A_v",
+      "units": "J m^-3",
+      "typical": 1000
+    },
+    {
+      "name": "J_w",
+      "latex": "\\mathbf J_w",
+      "meaning": "physical water flux S_g J + J_c",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-09
+    },
+    {
+      "name": "r_b",
+      "latex": "r_b",
+      "meaning": "grain leak ratio of S221",
+      "units": "1",
+      "typical": 0.0002
+    },
+    {
+      "name": "r_max",
+      "latex": "r_{max}",
+      "meaning": "allowed leak ratio (S221)",
+      "units": "1",
+      "typical": 0.001
+    },
+    {
+      "name": "l_g",
+      "latex": "l_g",
+      "meaning": "grain thickness on the S_g = 1/2 level set (S221)",
+      "units": "m",
+      "typical": 5e-06
+    },
+    {
+      "name": "L_c",
+      "latex": "L_c",
+      "meaning": "leak-test column length (S221)",
+      "units": "m",
+      "typical": 0.0001
+    },
+    {
+      "name": "h_m",
+      "latex": "h_m",
+      "meaning": "mesh spacing (S087 param)",
+      "units": "m",
+      "typical": 1.5e-07
+    },
+    {
+      "name": "f_ice",
+      "latex": "f_{ice}",
+      "meaning": "contract ice_fraction",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "f_gas",
+      "latex": "f_{gas}",
+      "meaning": "contract gas_fraction",
+      "units": "1",
+      "typical": 0.5
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Start from S202; list every edit",
+      "why": "The model content must be S202 plus exactly the S221 and S223 changes, the S226 floor correction and the settled diagnostics. A build script copies S202 and applies only those edits. The check compares the result with S202 item by item.",
+      "from": [
+        "given"
+      ],
+      "operation": "item-by-item comparison of model.json with S202_model.json",
+      "latex": "\\Delta(\\text{model},\\text{S202})=\\{K_{\\phi,x},K_{\\phi,y},K_{\\phi,z}\\ \\text{changed};\\ \\chi_b,g_w,R_{lim},\\lambda_t,\\lambda_n,\\Theta_w\\ \\text{added};\\ \\epsilon_c\\ \\text{value}\\}",
+      "check": {
+        "function": "check_edits",
+        "printed": "changed functions: ['Kphi_x', 'Kphi_y', 'Kphi_z'] ; added: ['chi_b', 'g_w', 'R_lim', 'lam_t', 'lam_n', 'Theta_w'] ; removed: [] ; equations changed: [] ; params changed: ['eps_c'] (eps_c 0.0001 -> 1e-05) ; fields same: True ; contract maps same: True ; only the expected edits: True"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "S221 edit: grain conductance equal to the gas floor",
+      "why": "S221 S10 sets $\\epsilon_c=\\delta_a$, below its sufficient leak bound for the smallest grain. The param has value 1e-05 with source S221. The form of $\\mathbf J_c$ does not change.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "substitution of the S221 value",
+      "latex": "\\epsilon_c=\\delta_a,\\quad \\epsilon_c-\\frac{r_{max}(l_g-2h_m)}{L_c}<0,\\quad r_b=2.15\\times10^{-4}<r_{max}",
+      "check": {
+        "function": "check_s221",
+        "printed": "eps_c = 1e-05, delta_a = 1e-05, equal: True ; r_b = 2.1491e-04 (< r_max 0.001) ; bound 4.6500e-05, eps_c below: True"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "S223 edit: extension flux only in the grain core",
+      "why": "S223 S10 replaces the prefactor $1-S_g$ of $\\mathbf K_\\phi$ by $1-\\chi_b$. I write $\\chi_b$ with Min instead of the sqrt form, because the generator differentiates a kink as a step, while the sqrt form gives 0/0 at $S_g=\\delta_w$. The check evaluates $\\mathbf K_\\phi$ at five fixed values of $S_g$.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "replacement of the prefactor; definition of $\\chi_b$",
+      "latex": "\\mathbf K_\\phi=W^2(1-\\chi_b)\\big[(1-\\epsilon_d)\\nabla P_m\\,P_n+\\epsilon_d\\nabla\\phi\\big],\\qquad \\chi_b=\\min(1,S_g/\\delta_w)",
+      "check": {
+        "function": "check_s223",
+        "printed": "S_g, chi_b, Kphi_x new, Kphi_x S202: (0, 0, 4.725e-08, 4.725e-08), (5e-07, 0.5, 2.362e-08, 4.725e-08), (1e-06, 1, 0, 4.725e-08), (0.3, 1, 0, 3.307e-08), (1, 1, 0, 0) ; core equal to S202: True ; zero for S_g >= delta_w: True ; chi_b at delta_w/2 = 1/2: True"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Same as S202 away from the band",
+      "why": "Where $S_g=1$, $1-\\chi_b=1-S_g=0$, and in the core both prefactors are 1. So every $F_0$ and $F_1$ equals S202 there, and in the band only the $\\phi$ flux differs (S223 S21). The check uses three fixed states plus one band state.",
+      "from": [
+        "S2",
+        "S3"
+      ],
+      "operation": "numerical comparison of all residual terms at fixed states",
+      "latex": "(1-\\chi_b)-(1-S_g)=S_g-\\chi_b\\neq0\\ \\text{only for}\\ 0<S_g<1",
+      "check": {
+        "function": "check_identity",
+        "printed": "max relative difference to S202 at pore_mask = 1 and in the core: {'phi': 0.0, 'q_c': 0.0, 'rho_v': 0.0, 'T_K': 0.0} ; in the band (pore_mask = 1/2): phi 5.00e-01, q_c 0, rho_v 0, T_K 0 (only phi differs): True"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Conservation form unchanged",
+      "why": "Neither edit touches the water or energy equations. Their $F_0$ is still the exact time derivative of $m_t$ and $e_t$, and $F_1$ is still minus the physical flux. I check the rates against central differences along one fixed path.",
+      "from": [
+        "S4"
+      ],
+      "operation": "central finite difference of $m_t$, $e_t$ at one fixed state",
+      "latex": "F_0^{\\rho_v}=\\partial_tm_t,\\quad F_0^{T_K}=\\partial_te_t,\\quad \\frac{d}{dt}\\int m_t\\,dV=-\\oint\\mathbf J_w\\cdot\\mathbf n\\,dA=0",
+      "check": {
+        "function": "check_s202_rates",
+        "printed": "relative difference of dm_dt, de_dt to central differences of m_t, e_t (dt = 1e-2, 1e-3): (3.3e-11, 2.5e-09), (1.5e-09, 5.9e-08)"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "S226 correction: the stated conductance floor",
+      "why": "S226 S3-S4 (Q4) shows that the floor is $\\min(\\delta_a(1+\\delta_a)/2,\\epsilon_c)$, not $\\delta_a$, because of the $B_c$ bend. Only descriptions change. I evaluate the floor at 48 fixed states.",
+      "from": [
+        "S2",
+        "given"
+      ],
+      "operation": "evaluation of $\\lambda_t$, $\\lambda_n$ at a fixed grid of $\\phi$, $S_g$, $|\\nabla\\phi|$",
+      "latex": "\\min(\\lambda_t,\\lambda_n)\\ge\\min\\big(\\tfrac12\\delta_a(1+\\delta_a),\\epsilon_c\\big)",
+      "check": {
+        "function": "check_floor",
+        "printed": "min(lam_t, lam_n) over 48 fixed states: 5.000050e-06 ; floor Min(delta_a(1+delta_a)/2, eps_c) = 5.000050e-06 ; ratio 1.000000"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Diagnostics as settled in S229.Q1-Q2",
+      "why": "I declare the diagnostics as helper functions that no equation uses: $g_w$ with $N_g$, $R_{lim}$, $\\lambda_t$, $\\lambda_n$ with $N_{pr}$, $\\Theta_w$, and the S202 $\\tau_\\phi$ as it stands. The time derivatives of $g_w$ and $\\phi_w$ are omitted and listed as omitted in the model description.",
+      "from": [
+        "S3",
+        "S6",
+        "given"
+      ],
+      "operation": "definition",
+      "latex": "g_w=(1-\\phi)\\sqrt{N_g},\\ R_{lim}=w_b\\tau_\\phi G_{lim},\\ \\lambda_t=S_ga_s+\\epsilon_c(1-S_g),\\ \\lambda_n=S_g\\Big(a_s+(1-a_s)\\frac{|\\nabla\\phi|^2}{N_{pr}}\\Big)+\\epsilon_c(1-S_g),\\ \\Theta_w=\\rho_vT_K",
+      "check": {
+        "function": "check_diagnostics",
+        "printed": "g_w uses N_g: True ; lam_n uses N_pr: True ; R_lim: w_b*tau_phi*G_lim ; tau_phi as S202: True ; functions using a diagnostic: [] ; equations using a diagnostic: [] ; time derivatives of diagnostics declared: False ; g_w at a band state 3.000000e+06 vs (1-phi)sqrt(N_g) 3.000000e+06"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "S202 contract maps kept",
+      "why": "The to_contract and from_contract maps are copied from S202 unchanged. I check the round trip at the corners of the test ranges, a second forward conversion, the fraction bounds, and finiteness at $P_m=0$.",
+      "from": [
+        "S1"
+      ],
+      "operation": "composition of the maps at fixed states",
+      "latex": "f_{ice}=\\min(\\max(q_c,0),S_g),\\ f_{gas}=\\min\\big(\\max(S_g,\\delta_w)(1-\\phi_c),S_g-f_{ice}\\big),\\ 0\\le f_{ice}+f_{gas}\\le S_g",
+      "check": {
+        "function": "check_contract",
+        "printed": "round trip at pore_mask = 1 (test-range corners): max rel error 2.8e-16 ; second forward conversion: max change 0.0e+00 ; 0 <= ice, gas and ice + gas <= S_g: True ; finite incl. pore_mask = 0: True"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Units of every term",
+      "why": "Each name gets a pint quantity, and every function, $F_0$, $F_1$ and contract map is evaluated once. Pint raises an error on any sum of unlike terms, and each result is compared with its declared units.",
+      "from": [
+        "S3",
+        "S7"
+      ],
+      "operation": "dimensional evaluation",
+      "latex": "[F_0^\\phi]=1,\\ [F_1^\\phi]=\\mathrm m,\\ [F_0^{\\rho_v}]=\\mathrm{kg\\,m^{-3}s^{-1}},\\ [F_0^{T_K}]=\\mathrm{W\\,m^{-3}},\\ [g_w]=\\mathrm m^{-1}",
+      "check": {
+        "function": "check_units",
+        "printed": "unit errors (every term of every function, F0, F1/m and contract map; pint raises on any sum of unlike terms): []"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Names, sources, descriptions and schema",
+      "why": "Every name is declared before use, there is one equation and one from_contract map per field, and no expression or description contains a decimal literal. Section references are written as 'brief section 3 item 4'. Every sourced number is found in its cited step, and the parameters.json values match the file.",
+      "from": [
+        "S1",
+        "S2",
+        "S7"
+      ],
+      "operation": "string and name comparison; structural schema check",
+      "latex": "\\text{undeclared}=\\varnothing,\\quad 24/24\\ \\text{sourced numbers found}",
+      "check": {
+        "function": "check_names",
+        "printed": "undeclared names: [] ; bare decimals in expressions: [] ; decimal literals in descriptions: [] ; one equation and one from_contract per field: True ; names unique: True ; longest expression 184. check_sources: sourced params: 24, number not found in cited step: [] ; parameters.json params not equal: [] ; value params with no source: [] ; conditions/resolution/from without value: True. check_schema (structural, jsonschema not installed): errors []"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief (given).",
+    "A2: The S229 model file is not among my inputs. I rebuilt it from S202 with the edits named in the work order (S221 $\\epsilon_c=\\delta_a$; S223 prefactor $1-\\chi_b$; S226.Q4 floor in descriptions; diagnostics per S229.Q1-Q2).",
+    "A3: Diagnostics are declared as helper functions that no equation uses, because the schema has no separate outputs section.",
+    "A4: $\\chi_b$ is written as Min(1, $S_g/\\delta_w$). This equals the S223 form $(1+S_g/\\delta_w-\\sqrt{(1-S_g/\\delta_w)^2})/2$ for $S_g\\ge0$, without its 0/0 derivative at $S_g=\\delta_w$."
+  ],
+  "neglected": [
+    {
+      "effect": "Floor of $g_w$ in the pore",
+      "why": "Because $g_w$ uses $N_g$, it equals $(1-\\phi)\\delta_a/W$ where $\\nabla P_m=0$, about 67 m$^{-1}$, against about $3\\times10^6$ m$^{-1}$ at a wall. It is a diagnostic only."
+    },
+    {
+      "effect": "Sliver $0<S_g<\\delta_w$ where $\\chi_b$ blends",
+      "why": "Width $\\sqrt{2\\delta_w}h_m$; it moves the band-entry slope ratio by at most $7\\times10^{-4}$ (S223 S12)."
+    }
+  ],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "The work order says to omit the time derivatives of $g_w$ and $\\phi_w$. No input defines $\\phi_w$, so I only list it as omitted in the model description and declare no function by that name. Please confirm that nothing else was meant."
+    },
+    {
+      "to": "foreman",
+      "text": "jsonschema is not installed here, so check_schema is a structural check (required keys, one value kind per param, allowed field keys). The full schema validation is left to the grader."
+    }
+  ]
+}

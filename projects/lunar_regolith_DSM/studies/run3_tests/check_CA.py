@@ -139,7 +139,8 @@ def film(mesh, ice, gas, pore, s, y_w):
         dd = np.min(np.hypot(xe[:, None] - xe[dry][None, :], ye[:, None] - ye[dry][None, :]), axis=1)
         touch = touch & (dd > 1e-6)
     res = se[gas_up] if gas_up.any() else np.zeros(0)
-    return {"contact_nodes": int(touch.sum()), "bare_wall_nodes": int(gas_up.sum()),
+    footprint = (float(xe[best].max() - xe[best].min()) + float(np.median(np.diff(mesh.axes[0])))) if best else 0.0
+    return {"contact_nodes": int(touch.sum()), "bare_wall_nodes": int(gas_up.sum()), "footprint_m": footprint,
             "residue_ice_max": float(res.max()) if res.size else None,
             "film_gas_share_max": float(share[touch].max()) if touch.any() else None,
             "film_gas_share_mean": float(share[touch].mean()) if touch.any() else None,
@@ -164,6 +165,9 @@ def main(argv=None):
     ap.add_argument("--water-tol", type=float, default=1e-7,
                     help="relative to the stored water; 1e-7 is 10 times the worst drift of a correct run at the "
                          "default tolerances over 2e5 s (7.5e-9, R3_CA_90_undercut, 2026-12-04)")
+    ap.add_argument("--footprint-min", type=float, default=None,
+                    help="the cap's continuous wall footprint at the last snapshot must be at least this (m): a "
+                         "lifted contact line must come back down onto the grain (2026-12-05)")
     ap.add_argument("--film-last-only", action="store_true",
                     help="gate the film share only at the last snapshot (a seeded film must have closed)")
     ap.add_argument("--sigma-far", type=float, default=None)
@@ -254,6 +258,17 @@ def main(argv=None):
         out.update(stored_water_change_rel=dM / srows[0]["stored"], water_tol=a.water_tol)
         if abs(dM) > a.water_tol * abs(srows[0]["stored"]):
             why.append(f"stored water changed by {dM / srows[0]['stored']:.3g} of itself")
+    if a.footprint_min is not None:
+        fp = rows[-1].get("footprint_m", 0.0)
+        out.update(footprint_last_m=fp, footprint_first_m=rows[0].get("footprint_m"), footprint_min=a.footprint_min)
+        if fp < a.footprint_min:
+            why.append(f"the cap's footprint on the grain is {fp * 1e6:.2f} um at the end, at least "
+                       f"{a.footprint_min * 1e6:.2f} um required (the lifted edges did not come back down)")
+    from separation import check_start
+    sep_ok, sep_msg = check_start(a.run_folder)
+    out["separation_at_start"] = sep_msg
+    if not sep_ok:
+        why.append("INVALID START (the test, not the model): " + sep_msg)
     out["failures"] = why
     out["pass"] = not why
     return C.emit(out)

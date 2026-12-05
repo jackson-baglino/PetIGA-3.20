@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S250_derive",
+  "goal": "derive",
+  "statement": "One operation, from S230 and its inputs S202, S200, S221 and S223: derive the model's own conversion of gridded ice and grain data into its fields near and inside the grains. Evidence from S249 (blocked, outputs not attached): the S202 and S230 phi fluxes give the same first step. At the RP_CA_90_undercut start, the index-1 relation between q_c and phi is broken by about 4.8e-2 at the quadrature points, against about 1.3e-7 for the plain cap. This forces a vapor jump that does not shrink with the time step, which matches the failure at 0 %. An L2 projection still gives q_c controls down to about -4.2e-2, below the bound. Requirements: (1) The conversion must preserve bounds, for example by enforcing the relation with a lumped projection onto the controls. Every control stays within its bounds, and the relation holds to the plain cap's level. (2) It must give the no-gas contact where ice touches grain (req. 4.5), including ice that touches a grain again. (3) The plain cap's start and the stored water must be unchanged. (4) It must use only pore_mask and its gradient, for any geometry. Change no S230 equation. Depend on no test setup and on no solver tolerance. Give the defining relations, the proof that bounds are preserved, and the size of the change. List every edit and every input step for the next model step.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

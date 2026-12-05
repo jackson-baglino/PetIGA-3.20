@@ -54,6 +54,8 @@ def main(argv=None):
                     help="cap only: gas pushed under each edge of the cap, in the pore rows within 0.3 um of the wall, "
                          "L um inward from each contact line and open to the gas outside (a lifted contact line "
                          "that must re-wet)")
+    ap.add_argument("--undercut-thick", type=float, default=0.3, metavar="T_UM",
+                    help="thickness of the undercut gas layer (2026-12-05: 1.5 um = 10 W, the user's separation rule)")
     ap.add_argument("--seed-patch", type=float, nargs=3, default=None, metavar=("X0_UM", "X1_UM", "GAS"),
                     help="layer only: a seeded gas patch on the wall, ice share 1 - GAS in the pore rows within "
                          "0.3 um of the wall for X0 < x < X1 (um); with --extend-phi the grain below takes it too")
@@ -77,9 +79,9 @@ def main(argv=None):
         rho = float(rho_vs(a.temp)) * (1.0 + d0_at(a.temp) / R_eq)
         if a.undercut is not None:
             rb = R_eq if a.equilibrium_start else R0
-            cut = (np.abs(s.X - 12 * um) > rb - a.undercut * um) & (s.Y > Y_WALL) & (s.Y < Y_WALL + 0.3 * um)
+            cut = (np.abs(s.X - 12 * um) > rb - a.undercut * um) & (s.Y > Y_WALL) & (s.Y < Y_WALL + a.undercut_thick * um)
             ice = np.where(cut, 0.0, ice)
-            print(f"undercut: gas on {int(cut.sum())} nodes, {a.undercut} um under each edge, within 0.3 um of the wall")
+            print(f"undercut: gas on {int(cut.sum())} nodes, {a.undercut} um under each edge, within {a.undercut_thick} um of the wall")
         if a.rho_v_frac is not None:
             rho = float(rho_vs(a.temp)) * a.rho_v_frac
             print(f"rho_v = {a.rho_v_frac} rho_vs = {rho:.9e} kg/m^3 (the value for -gen_dirichlet rho_v:y1=...)")

@@ -1,0 +1,18 @@
+{
+ "id": "RP_CA_90_undercut",
+ "pass": false,
+ "passed_run_test": false,
+ "check": {
+  "pass": false,
+  "error": "run stopped at t = 0.00123439 s before t_final = 200000 s",
+  "exit": 1
+ },
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S245_test/RP_CA_90_undercut/runs/r3_CA_box24x14um_N240x140/2026-12-05__11.44.11_r3_CA_isothermal_2e5s_md_RP_CA_90_undercut",
+ "wall_seconds": 79.8,
+ "error": null,
+ "details": {
+  "pass": false,
+  "error": "run stopped at t = 0.00123439 s before t_final = 200000 s",
+  "exit": 1
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "id": "RP_D_5um",
+ "pass": true,
+ "passed_run_test": true,
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S248_test/RP_D_5um/runs/fr_D1_series_1D_L100um_N2000/2026-12-05__12.18.05_fr_steady_vapor_1s_md_RP_D_5um",
+  "rho0": 0.000888778583,
+  "rho1": 0.000879935015,
+  "free_slope": -0.08843567999999923,
+  "pore_slopes": [
+   -1.832248835864306e-05,
+   -1.8320785050506384e-05
+  ],
+  "leak": 0.00020718434413172625,
+  "tol": 0.001,
+  "last_change_over_drho": 1.5937716815556438e-13,
+  "steady_tol": 0.001,
+  "rho_left_pore_mean": 0.0008887783544260428,
+  "rho_right_pore_mean": 0.0008799352435527072,
+  "leak_from_flux_col": 0.0002052490831506514,
+  "pass": true,
+  "exit": 0
+ },
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S248_test/RP_D_5um/runs/fr_D1_series_1D_L100um_N2000/2026-12-05__12.18.05_fr_steady_vapor_1s_md_RP_D_5um",
+ "wall_seconds": 2.0,
+ "error": null,
+ "details": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S248_test/RP_D_5um/runs/fr_D1_series_1D_L100um_N2000/2026-12-05__12.18.05_fr_steady_vapor_1s_md_RP_D_5um",
+  "rho0": 0.000888778583,
+  "rho1": 0.000879935015,
+  "free_slope": -0.08843567999999923,
+  "pore_slopes": [
+   -1.832248835864306e-05,
+   -1.8320785050506384e-05
+  ],
+  "leak": 0.00020718434413172625,
+  "tol": 0.001,
+  "last_change_over_drho": 1.5937716815556438e-13,
+  "steady_tol": 0.001,
+  "rho_left_pore_mean": 0.0008887783544260428,
+  "rho_right_pore_mean": 0.0008799352435527072,
+  "leak_from_flux_col": 0.0002052490831506514,
+  "pass": true,
+  "exit": 0
+ }
+}

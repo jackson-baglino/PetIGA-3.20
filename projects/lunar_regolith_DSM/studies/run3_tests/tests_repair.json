@@ -890,7 +890,7 @@
   },
   {
    "id": "RP_CA_90_undercut",
-   "claim": "Stability of the no-gas contact: the 90 deg cap of RP_CA_90 with gas pushed 2.5 um under each edge (pore rows within 0.3 um of the wall; open to the gas outside, so water can reach it) re-wets the grain: at the last snapshot (2e5 s) the gas share at the ice-grain contact more than 1 um inside the contact line is at most 0.05, the angle is 90 deg to 5 deg, and the stored water is conserved. Replaces the closed seeded patch, which had no water to close with (2026-12-04 critic review). 2026-12-05: 2.5 um, since the check measures the film more than 1 um inside the contact line, where a 1 um undercut never reaches.",
+   "claim": "Stability of the no-gas contact: the 90 deg cap of RP_CA_90 (radius 5 um) with each edge lifted off the grain: gas fills the 1.5 um next to the wall for 2.5 um under each edge, open to the gas outside (1.5 um = 10 W, the user's separation rule of 2026-12-05, so the gas layer is not all diffuse interface). The edges come back down: at the last snapshot (2e5 s) the cap's continuous footprint on the grain is at least 8 um (about 9 um once re-wetted at 90 deg; 5 um if the edges stay lifted), the angle is 90 deg to 5 deg, no gas film more than 1 um inside the contact line, and the stored water is conserved.",
    "runner": "solver",
    "geometry": "r3_CA_box24x14um_N240x140",
    "experiment": "r3_CA_isothermal_2e5s",
@@ -940,7 +940,9 @@
     "1e-3",
     "--extend-phi",
     "--undercut",
-    "2.5"
+    "2.5",
+    "--undercut-thick",
+    "1.5"
    ],
    "check": "check_CA.py",
    "check_args": [
@@ -956,11 +958,12 @@
     "5",
     "--settle-tol",
     "1",
-    "--film-last-only",
     "--model",
-    "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/models/candidate.json"
+    "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/models/candidate.json",
+    "--footprint-min",
+    "8e-06"
    ],
-   "author": "main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_CA_90_undercut); provisional, to be re-locked by the user"
+   "author": "main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_CA_90_undercut); provisional, to be re-locked by the user; 2026-12-05: gas layer 0.3 um -> 1.5 um (it was 2 W thick, overlapping interfaces) and a footprint gate"
   },
   {
    "id": "RP_CORE_90",

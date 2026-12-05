@@ -1,0 +1,3 @@
+{"id": "RP_CL_shrink", "pass": true, "wall_seconds": 358.0, "caps": {"ranks": 4, "wall_minutes": 30.0, "grid": [240, 140, 1], "dof": 3, "total_dofs": 100800, "dofs_per_rank": 25200}, "result": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S242_test/RP_CL_shrink/20261205-112647.json"}
+
+--- stderr
