@@ -114,7 +114,20 @@ def film(mesh, ice, gas, pore, s, y_w):
     # in the diffuse edge of the ice surface itself (2026-12-01, RP_CL_shrink: 0.05-0.07 at 0.3-0.4 um from the line,
     # at most 2.5e-4 beyond 1 um)
     xe, ye, se = mesh.X[edge], mesh.Y[edge], s[edge]
-    wet = (se >= 0.5) & (up >= 0.5)            # ice on the wall with ice above it: the cap's contact, not a film
+    # the cap's footprint: the longest run of neighboring wall nodes with ice share >= 0.5 (2026-12-05: at 60 deg the
+    # wall nodes near the contact line have gas 1 um above them, so "ice above" no longer marks the footprint); a film
+    # separated from the cap is outside it and counts
+    wet = np.zeros(se.size, bool)
+    order = np.argsort(xe)
+    run, best = [], []
+    for i in order:
+        if se[i] >= 0.5 and (not run or abs(xe[i] - xe[run[-1]]) < 1.5 * float(np.median(np.diff(mesh.axes[0])))):
+            run.append(i)
+        else:
+            run = [i] if se[i] >= 0.5 else []
+        if len(run) > len(best):
+            best = list(run)
+    wet[best] = True
     if wet.any():
         d = np.min(np.hypot(xe[:, None] - xe[wet][None, :], ye[:, None] - ye[wet][None, :]), axis=1)
         gas_up = gas_up & (d > 1e-6)
