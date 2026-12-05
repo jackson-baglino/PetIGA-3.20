@@ -31,17 +31,24 @@ def main(argv=None):
     ap.add_argument("--geometry", required=True)
     ap.add_argument("--temp", type=float, default=-20.0)
     ap.add_argument("--alpha-c", type=float, default=1e-3)
+    ap.add_argument("--single", action="store_true",
+                    help="one ice grain around one core, centered in the box (2026-12-04 critic review: the touching "
+                         "pair adds a sintering neck the check does not need)")
+    ap.add_argument("--theta-deg", type=float, default=90.0)
     a = ap.parse_args(argv)
     s = Setup3(a.id, a.geometry, a)
     opts = C.read_opts_files(s.opts_paths)
     h = float(opts["-Lx"]) / int(opts["-Nx"])
-    d_core = np.min([np.hypot(s.X - cx, s.Y - cy) for cx, cy in CENTERS], axis=0)
+    centers = CENTERS
+    if a.single:
+        centers = [(0.5 * float(opts["-Lx"]), 0.5 * float(opts["-Ly"]))]
+    d_core = np.min([np.hypot(s.X - cx, s.Y - cy) for cx, cy in centers], axis=0)
     mask = (d_core > R_CORE).astype(float)
-    ice_all = np.max([interface_profile(np.hypot(s.X - cx, s.Y - cy), R_ICE, W_TEST) for cx, cy in CENTERS], axis=0)
+    ice_all = np.max([interface_profile(np.hypot(s.X - cx, s.Y - cy), R_ICE, W_TEST) for cx, cy in centers], axis=0)
     ice = mask * ice_all
     rho = float(rho_vs(a.temp)) * (1.0 + d0_at(a.temp) / R_ICE)
     s.write_mask(mask)
-    par = {"temp0": a.temp, "h_m": h, "W": W_TEST, "alpha_c": a.alpha_c, "theta": math.pi / 2}
+    par = {"temp0": a.temp, "h_m": h, "W": W_TEST, "alpha_c": a.alpha_c, "theta": math.radians(a.theta_deg)}
     path = s.write_state(mask, ice, a.temp, rho, par=par)
     nx, ny = s.shape3[0], s.shape3[1]
     arr = C.read_nodes(path, (nx, ny), len(s.mod.FIELDS))

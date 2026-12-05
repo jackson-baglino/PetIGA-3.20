@@ -12,8 +12,8 @@ s = ice_fraction / pore. For every snapshot:
   band), by least squares on atanh(1 - 2 s) = (|x - c| - R) / l (l, the profile scale, fitted too). The angle
   through the ice, from Young's construction on a flat wall at y = y_w: cos(theta) = (y_w - yc) / R;
 - gas film: at the wall-band nodes (0.05 < pore < 0.95) whose pore-side neighbor 1 um up (the wall normal) is ice
-  (s > 0.9) and that lie more than 1 um from every wall node that is mostly gas (s < 0.5: the dry side of a contact
-  line; 2026-12-01 critic review), the gas share of the pore gas_fraction / pore. Good contact: near 0; a gas
+  (s > 0.9) and that lie more than 1 um from every wall node that is mostly gas with gas 1 um above it (the dry side
+  of a contact line; 2026-12-01 critic review; "with gas above" since 2026-12-04, so a pocket under ice still counts), the gas share of the pore gas_fraction / pore. Good contact: near 0; a gas
   film: near 1. A model with a
   sharp wall (pore 0 or 1 at every node, no band nodes) is checked at its first pore nodes instead: those with a
   grain node among their four neighbors (added 2026-12-01 for the S180 candidate);
@@ -121,8 +121,8 @@ def film(mesh, ice, gas, pore, s, y_w):
     # the film is measured likewise more than 1 um inside the contact line: from every wall node that is mostly gas
     # (s < 0.5); nearer nodes lie in the diffuse edge of the cap's own surface (2026-12-01 critic review: at 96.5 deg
     # and R ~ 3 um that edge alone gives a gas share of 0.056 at the outermost counted node)
-    dry = se < 0.5
-    if dry.any():
+    dry = (se < 0.5) & (up < 0.5)              # the outside of a contact line: gas on the wall with gas above it; a
+    if dry.any():                              # pocket under ice (ice above) is never dry (2026-12-04 critic review)
         dd = np.min(np.hypot(xe[:, None] - xe[dry][None, :], ye[:, None] - ye[dry][None, :]), axis=1)
         touch = touch & (dd > 1e-6)
     res = se[gas_up] if gas_up.any() else np.zeros(0)
@@ -146,6 +146,9 @@ def main(argv=None):
     ap.add_argument("--film-tol", type=float, default=0.05)
     ap.add_argument("--grain-ice-tol", type=float, default=0.01)
     ap.add_argument("--residue-tol", type=float, default=None)
+    ap.add_argument("--model", default=None,
+                    help="closed tests: also gate the model's stored water, |dM| <= water-tol M (stored_water.series)")
+    ap.add_argument("--water-tol", type=float, default=1e-9)
     ap.add_argument("--film-last-only", action="store_true",
                     help="gate the film share only at the last snapshot (a seeded film must have closed)")
     ap.add_argument("--sigma-far", type=float, default=None)
@@ -229,6 +232,13 @@ def main(argv=None):
             elif not lo - slack <= moved <= hi + slack:
                 why.append(f"motion: radius change {moved:.4g} m outside the predicted [{lo:.4g}, {hi:.4g}] m "
                            f"widened by {a.motion_tol:g}")
+    if a.model:
+        from stored_water import series
+        srows, _, _ = series(a.run_folder, a.model)
+        dM = srows[-1]["stored"] - srows[0]["stored"]
+        out.update(stored_water_change_rel=dM / srows[0]["stored"], water_tol=a.water_tol)
+        if abs(dM) > a.water_tol * abs(srows[0]["stored"]):
+            why.append(f"stored water changed by {dM / srows[0]['stored']:.3g} of itself")
     out["failures"] = why
     out["pass"] = not why
     return C.emit(out)

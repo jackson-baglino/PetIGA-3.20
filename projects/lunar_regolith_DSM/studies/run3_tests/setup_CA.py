@@ -50,6 +50,10 @@ def main(argv=None):
     ap.add_argument("--equilibrium-start", action="store_true",
                     help="cap only: start at the equilibrium cap of the prescribed angle (radius R_eq, center "
                          "y_w - R_eq cos(theta)) instead of the 90 deg half-disk; same ice area")
+    ap.add_argument("--undercut", type=float, default=None, metavar="L_UM",
+                    help="cap only: gas pushed under each edge of the cap, in the pore rows within 0.3 um of the wall, "
+                         "L um inward from each contact line and open to the gas outside (a lifted contact line "
+                         "that must re-wet)")
     ap.add_argument("--seed-patch", type=float, nargs=3, default=None, metavar=("X0_UM", "X1_UM", "GAS"),
                     help="layer only: a seeded gas patch on the wall, ice share 1 - GAS in the pore rows within "
                          "0.3 um of the wall for X0 < x < X1 (um); with --extend-phi the grain below takes it too")
@@ -71,6 +75,11 @@ def main(argv=None):
             ice = mask * interface_profile(np.hypot(s.X - 12 * um, s.Y - yc), R_eq, W_TEST)
             print(f"equilibrium start: cap radius {R_eq:.4g} m centered {yc:.4g} m (wall {Y_WALL:.4g} m)")
         rho = float(rho_vs(a.temp)) * (1.0 + d0_at(a.temp) / R_eq)
+        if a.undercut is not None:
+            rb = R_eq if a.equilibrium_start else R0
+            cut = (np.abs(s.X - 12 * um) > rb - a.undercut * um) & (s.Y > Y_WALL) & (s.Y < Y_WALL + 0.3 * um)
+            ice = np.where(cut, 0.0, ice)
+            print(f"undercut: gas on {int(cut.sum())} nodes, {a.undercut} um under each edge, within 0.3 um of the wall")
         if a.rho_v_frac is not None:
             rho = float(rho_vs(a.temp)) * a.rho_v_frac
             print(f"rho_v = {a.rho_v_frac} rho_vs = {rho:.9e} kg/m^3 (the value for -gen_dirichlet rho_v:y1=...)")
