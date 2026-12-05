@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S222_derive",
+  "goal": "derive",
+  "statement": "One operation, from the S202 model plus the S221 change: find why a gas wedge under an ice cap's edge on a grain is stationary, and remove it. Evidence: locked test RP_CA_90_undercut failed. A 90 deg cap with gas pushed 2.5 um under each edge, open to outside gas, closes the pocket only part of the way and stops. Requirement 4.5 says the no-gas contact must be the exact, stable solution. Tests that start with no gas pass (RP_CA_60/90/120, RP_FILM, RP_CORE, RP_CL). Suspected terms: (a) the interaction between the ice-gas interface and the diffuse grain band, which can hold a thin gas film between two diffuse interfaces as a metastable state (Wang, Spatschek, Karma 2010; S196); (b) a wall-energy or contact-angle term whose form allows a wall film or an extra stationary state (Sibley et al. 2013; S197); (c) water reaching the band under ice only through the small non-physical vapor paths (S221), so nothing can carry water there. Decide which holds the wedge and what evidence settles it. Derive one change that makes the no-gas contact the only stable state from 20 to 160 deg. Show that stored water stays exactly conserved, the S221 leak bound and the contact angle hold, fields stay in bounds, and the passing tests are undisturbed. If the design cannot do this, say so and name the term at fault.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

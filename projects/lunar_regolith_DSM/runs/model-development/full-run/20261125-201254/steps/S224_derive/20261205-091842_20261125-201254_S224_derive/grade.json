@@ -1,0 +1,35 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 1
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['U_s', 'd_0', 'chi', 'I_tau']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "1 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "8 of 8 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': '1 - chi_b at S_g=1: 0 ; F_wet in pore: sqrt(2)*da*p*(1 - p)*cos(theta) ; at theta=pi/2: 0\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': '2D: lap phi - (phi_nn - chi phi_n) with chi = 1/r: 0\\n3D: lap phi - (phi_nn - chi phi_n) with chi = 2/r: 0\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': \"max |W phi0' - sqrt2 phi0(1-phi0)| at 41 points: 5.55111512312578e-17\\nint f' phi' dn = 0 ; int g' phi' dn = c_g/30 ; int phi(1-phi) phi' dn = 1/6 ; W^2 int phi'^2 dn = sqrt(2)*W/6 (sigma_m = sqrt2 W/6: 0 )\\nnumeric int (W phi')^2 dn / W at W=1: 0.235702260395516 vs sqrt2/6 = 0.235702260395516\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': '(c_g/30) U_s - [d0 chi - d0 da cos(th)/W + (d0/sigma_m) I_tau] = 0\\nlambda_c * d0 / sigma_m = 1\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': '(c_g/30) U_s - [d0 chi - d0 da cos(th)/W + (d0/sigma_m) I_tau] = 0\\nlambda_c * d0 / sigma_m = 1\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'U_s - d0 chi = -3.680e-04 ; d0/W = 8.730e-03 ; grid pinning bound (d0/W) F_p = 5.14e-06 ; ratio mismatch/pin = 72\\nwall-floor term d0 da |cos th|/W <= 8.73e-08 (0 at 90 deg)\\nrequired interface-average tau_phi G_lim = (I_"
+    }
+  ],
+  "exit": 0
+}

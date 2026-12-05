@@ -1,0 +1,82 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "phi",
+      "q_c",
+      "rho_v",
+      "T_K"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": false,
+      "details": [
+        "equations.rho_v.description: 1e-5 (give it a named param whose 'source' is the derivation step that fixes it, e.g. \"S087\", or a checked claim)"
+      ]
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": true,
+      "details": [
+        "largest demonstration mesh at the expected conditions: 7.68e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": false,
+      "details": [
+        "functions.g_w_t: depends on a resolution length but is not named in any input derivation",
+        "functions.lambda_n: depends on a resolution length but is not named in any input derivation",
+        "functions.phi_w: depends on a resolution length but is not named in any input derivation",
+        "functions.rgm_w: depends on a resolution length but is not named in any input derivation",
+        "functions.tau_phi_out: depends on a resolution length but is not named in any input derivation"
+      ]
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip of the fields with a time derivative",
+      "pass": true,
+      "details": "worst relative error 2.45e-16 over 20 random states: fields ['T_K', 'phi', 'rho_v'] where pore_mask = 1; the output quantities after a second forward conversion where 0 < pore_mask < 1 (fields without a time derivative are solved each step and need only a finite starting value)"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "15 of 15 steps; [{'step': 'S1', 'function': 'check_diff', 'rerun_ok': True, 'rerun_printed': \"nction', 'g_w_t')\\n   ('new function', 'phi_w')\\n   ('new function', 'R_lim')\\n   ('new function', 'tau_phi_out')\\n   ('new function', 'lambda_t')\\n   ('new function', 'lambda_n')\\n   ('new function', 'Theta_w')\\n   ('new function', 'T_K_out')\\n   ('param value', 'eps_c', 0.0001, '->', 1e-05)\\n   ('param source', 'eps_c', 'S177', '->', 'S221')\\n   ('param resolution', 'W', ['S085', 'S087'], '->', ['S087'])\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_sources', 'rerun_ok': True, 'rerun_printed': \"      = 3.36121      source S091: found as ['3.36120802']\\n  U_imax     = 0.008        source S087: found as ['0.008']\\n  epsilon_d  = 0.00025      source S174: found as ['0.00025', '2.5\\\\\\\\\\\\\\\\times10^{-4}']\\n  eps_c      = 1e-05        source S221: found as ['10 um', '10^{-5}']\\nparams whose source check failed: []\\nW derived_in: ['S087'] all inputs: True\\nS087 S2 defines lambda_c = sqrt2 W/(6 d_0): True\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_kphi', 'rerun_ok': True, 'rerun_printed': 'chi_b(model) - chi_b(S223 sqrt form) at S_g in [0, 1e-07, 5e-07, 1e-06, 2e-06"
+    }
+  ],
+  "exit": 1
+}

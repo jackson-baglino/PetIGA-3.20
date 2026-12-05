@@ -1,0 +1,65 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 4
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['Delta_F0', 'R_lim', 'w_b', 'tau_phi', 'tau_S041', 'Q_s', 'G_lim', 'U_s', 'd_0', 'chi', 'v_n', 'I_lim']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "4 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": "s"
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "10 of 13 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'min G_lim over 2e5 random states: 0.0 ; nonzero G_lim with rho_v >= eps_v rho_vs or phi_t <= 0: 0 ; first factor at U_s=-1.65e-4: -0.9989998349727706 ; G_lim at measured state for phi_t = -1e-3, 0, 1e-3: [0.0, 0.0, 0.0]\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'lambda_c = 26.99 ; required slope-weighted R_lim = -9.932e-03 ; admissible: R_lim >= 0 -> contradiction: True\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'min G_lim over 2e5 random states: 0.0 ; nonzero G_lim with rho_v >= eps_v rho_vs or phi_t <= 0: 0 ; first factor at U_s=-1.65e-4: -0.9989998349727706 ; G_lim at measured state for phi_t = -1e-3, 0, 1e-3: [0.0, 0.0, 0.0]\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': \"closed: null dim 1 spread 4.9e-10 ; periodic: null dim 1 spread 5.4e-09 ; held at rho_b: max|rho - rho_b| 1.1e-10 ; held+closed: max|rho - rho_b| 1.5e-10 ; u (M u')' - [(u M u')' - M u'^2] = 0\\n\", 'rerun_error': None}, {'step': 'S5', 'function': None, 'rerun': 'no check named'}, {'step': 'S6', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': \"int phi0'^2 dn = sqrt(2)/(6*W) ; W^2 int phi0'^2 - sigma_m = 0 ; I_tau(G_lim=0) = sqrt(2)*tau*v_n/(6*W) = tau v_n sigma_m / W^2: True\\n\", 'rerun_error': None}, {'step': 'S7', 'function': 'check_s5', '"
+    }
+  ],
+  "exit": 0
+}

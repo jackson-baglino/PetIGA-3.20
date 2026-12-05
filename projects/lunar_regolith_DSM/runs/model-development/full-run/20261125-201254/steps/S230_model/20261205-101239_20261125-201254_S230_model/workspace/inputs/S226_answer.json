@@ -1,0 +1,463 @@
+{
+  "status": "done",
+  "result_expr": "(lam_t(x, y, z, t) - (S_g(x, y, z)*a_s(x, y, z, t) + eps_c*(1 - S_g(x, y, z))), lam_n(x, y, z, t) - (S_g(x, y, z)*(a_s(x, y, z, t) + (1 - a_s(x, y, z, t))*(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2 + delta_a**2/W**2)) + eps_c*(1 - S_g(x, y, z))), Theta_w(x, y, z, t) - rho_v(x, y, z, t)*T_K(x, y, z, t), Delta_J(x, y, z, t))",
+  "result_latex": "\\lambda_t=S_ga_s+\\epsilon_c(1-S_g),\\quad \\lambda_n=S_g\\Big(a_s+(1-a_s)\\frac{|\\nabla\\phi|^2}{|\\nabla\\phi|^2+\\delta_a^2/W^2}\\Big)+\\epsilon_c(1-S_g),\\quad \\Theta_w=\\rho_vT_K,\\quad \\Delta\\mathbf J=0",
+  "symbols": [
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "ice phase field (S202 field), 1 in ice, 0 in gas",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "vapor density per unit gas volume (S202 field)",
+      "units": "kg m^-3",
+      "typical": 0.00088
+    },
+    {
+      "name": "T_K",
+      "latex": "T_K",
+      "meaning": "temperature in kelvin (S202 field)",
+      "units": "K",
+      "typical": 253
+    },
+    {
+      "name": "S_g",
+      "latex": "S_g",
+      "meaning": "clamped pore indicator Min(Max(pore_mask,0),1) (S202 function)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "a_s",
+      "latex": "a_s",
+      "meaning": "gas share in the pore flux, delta_a + (1-delta_a) g_c(phi) (S202 function)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "eps_c",
+      "latex": "\\epsilon_c",
+      "meaning": "grain vapor conductance weight, 1e-5 (S221)",
+      "units": "1",
+      "typical": 1e-05
+    },
+    {
+      "name": "delta_a",
+      "latex": "\\delta_a",
+      "meaning": "gas-factor floor and projector regularization, 1e-5 (S087)",
+      "units": "1",
+      "typical": 1e-05
+    },
+    {
+      "name": "delta_w",
+      "latex": "\\delta_w",
+      "meaning": "floor of the phi relaxation weight w_b and of the contract denominator, 1e-6 (S087)",
+      "units": "1",
+      "typical": 1e-06
+    },
+    {
+      "name": "W",
+      "latex": "W",
+      "meaning": "ice-gas interface width, W = h_m (S202 resolution length)",
+      "units": "m",
+      "typical": 1.5e-07
+    },
+    {
+      "name": "h_m",
+      "latex": "h_m",
+      "meaning": "mesh spacing 1.5e-7 m (S202)",
+      "units": "m",
+      "typical": 1.5e-07
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v",
+      "meaning": "vapor diffusivity in air at 1 atm (S202 function)",
+      "units": "m^2 s^-1",
+      "typical": 1.9e-05
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}",
+      "meaning": "saturation vapor density over flat ice at T_K (S202 function)",
+      "units": "kg m^-3",
+      "typical": 0.00088
+    },
+    {
+      "name": "P_vs",
+      "latex": "P_{vs}",
+      "meaning": "saturation vapor pressure over flat ice (S202 function)",
+      "units": "Pa",
+      "typical": 103
+    },
+    {
+      "name": "U_s",
+      "latex": "U_s",
+      "meaning": "supersaturation rho_v/rho_vs - 1 (S202 function)",
+      "units": "1",
+      "typical": -0.0002
+    },
+    {
+      "name": "G_n",
+      "latex": "G_n",
+      "meaning": "projected gradient grad(phi).grad(rho_v T_K)/N_pr (S202 function)",
+      "units": "K kg m^-3",
+      "typical": 1e-05
+    },
+    {
+      "name": "N_pr",
+      "latex": "N_{pr}",
+      "meaning": "regularized |grad phi|^2 + delta_a^2/W^2 (S202 function)",
+      "units": "m^-2",
+      "typical": 10000000000000
+    },
+    {
+      "name": "r_n",
+      "latex": "r_n",
+      "meaning": "normal weight |grad phi|^2/N_pr, in [0,1)",
+      "units": "1",
+      "typical": 0.9
+    },
+    {
+      "name": "J_w",
+      "latex": "\\mathbf J_w",
+      "meaning": "physical water flux S_g J + J_c (S202)",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-07
+    },
+    {
+      "name": "M_w",
+      "latex": "\\mathbf M_w",
+      "meaning": "water conductance tensor divided by D_v: J_w = -(D_v/T_K) M_w grad(rho_v T_K)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "n_hat",
+      "latex": "\\hat{\\mathbf n}",
+      "meaning": "unit vector along grad phi",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "lam_t",
+      "latex": "\\lambda_t",
+      "meaning": "derived model output (diagnostic): eigenvalue of M_w for directions tangential to the phi isolines",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "lam_n",
+      "latex": "\\lambda_n",
+      "meaning": "derived model output (diagnostic): eigenvalue of M_w along grad phi",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "Theta_w",
+      "latex": "\\Theta_w",
+      "meaning": "derived model output (diagnostic): the water transport potential rho_v T_K, uniform at every stationary state",
+      "units": "K kg m^-3",
+      "typical": 0.22
+    },
+    {
+      "name": "Delta_J",
+      "latex": "\\Delta\\mathbf J",
+      "meaning": "change to the vapor flux J derived in this step (zero)",
+      "units": "kg m^-2 s^-1",
+      "typical": 0
+    },
+    {
+      "name": "w_test",
+      "latex": "w",
+      "meaning": "test function of the Galerkin water equation (p=2 B-spline)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "K_h",
+      "latex": "\\mathsf K",
+      "meaning": "Galerkin water conductance matrix, entries int grad N_i . D_v M_w grad N_j / T_K dV",
+      "units": "m^3 s^-1 K^-1",
+      "typical": 1e-18
+    },
+    {
+      "name": "Delta_T",
+      "latex": "\\Delta T",
+      "meaning": "temperature difference between the free surface and the wedge",
+      "units": "K",
+      "typical": 0.000365
+    },
+    {
+      "name": "Delta_U",
+      "latex": "\\Delta U_s",
+      "meaning": "reported supersaturation difference between free surface and wedge, 3.5e-5",
+      "units": "1",
+      "typical": 3.5e-05
+    },
+    {
+      "name": "kappa_p",
+      "latex": "\\kappa_p",
+      "meaning": "smallest conductance (in units of D_v) along the path between free surface and wedge",
+      "units": "1",
+      "typical": 1e-05
+    },
+    {
+      "name": "ell",
+      "latex": "\\ell",
+      "meaning": "length of that path",
+      "units": "m",
+      "typical": 1e-06
+    },
+    {
+      "name": "t_obs",
+      "latex": "t_{obs}",
+      "meaning": "observation time of the stationary state, 1.4e5 s",
+      "units": "s",
+      "typical": 140000
+    },
+    {
+      "name": "Delta_x",
+      "latex": "\\Delta x",
+      "meaning": "ice displacement driven by the path flux over t_obs",
+      "units": "m",
+      "typical": 1e-09
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "density of ice (parameters.json)",
+      "units": "kg m^-3",
+      "typical": 919
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "The water flux as a conductance tensor",
+      "why": "To ask whether any term can carry zero net flux against a gradient, I write the S202 water flux $\\mathbf J_w=S_g\\mathbf J+\\mathbf J_c$ as one tensor acting on $\\nabla(\\rho_vT_K)$. The projected term $(1-a_s)\\nabla\\phi\\,G_n$ is the rank-one part $\\hat{\\mathbf n}\\hat{\\mathbf n}^T$ weighted by $r_n=|\\nabla\\phi|^2/N_{pr}$.",
+      "from": [
+        "given"
+      ],
+      "operation": "substitution of $G_n=\\nabla\\phi\\cdot\\nabla(\\rho_vT_K)/N_{pr}$ into S202 $\\mathbf J$, $\\mathbf J_c$",
+      "latex": "\\mathbf J_w=-\\frac{D_v}{T_K}\\mathbf M_w\\nabla(\\rho_vT_K),\\quad \\mathbf M_w=S_g\\big[a_s\\mathbf I+(1-a_s)r_n\\hat{\\mathbf n}\\hat{\\mathbf n}^T\\big]+\\epsilon_c(1-S_g)\\mathbf I,\\quad r_n=\\frac{|\\nabla\\phi|^2}{|\\nabla\\phi|^2+\\delta_a^2/W^2}",
+      "check": {
+        "function": "check_units",
+        "printed": "a_s term: kilogram / meter ** 2 / second ; projected term: kilogram / meter ** 2 / second ; r = |grad phi|^2/N_pr: dimensionless"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Eigenvalues of the conductance",
+      "why": "$\\mathbf M_w$ is symmetric. Any vector normal to $\\nabla\\phi$ is an eigenvector with $\\lambda_t$; $\\nabla\\phi$ itself has $\\lambda_n$. The projected term changes only $\\lambda_n$, which is a convex combination of $a_s$ and 1 (weight $r_n<1$).",
+      "from": [
+        "S1"
+      ],
+      "operation": "apply $\\mathbf M_w$ to $\\hat{\\mathbf n}$ and to a vector normal to it",
+      "latex": "\\lambda_t=S_ga_s+\\epsilon_c(1-S_g),\\qquad \\lambda_n=S_g\\big[a_s(1-r_n)+r_n\\big]+\\epsilon_c(1-S_g)",
+      "check": {
+        "function": "check_s1",
+        "printed": "M g / g_x = (N*a + g_x**2*(1 - a) - g_y**2*(a - 1) - g_z**2*(a - 1))/N ; M t / t = a ; lam_n - [a(1-r)+r] at r=|g|^2/N: 0"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Range of the gas share",
+      "why": "From $a_s=\\delta_a+(1-\\delta_a)(1-\\phi+B_c)$, $a_s$ is 1 in gas and $\\delta_a$ in ice. Above $\\phi=1+3\\delta_a/4$ the bend gives $g_c=-\\delta_a/2$, so the true floor is $\\delta_a(1+\\delta_a)/2$, half the $\\delta_a$ stated in S221 S11. Below $\\phi=0$, $a_s>1$.",
+      "from": [
+        "given"
+      ],
+      "operation": "evaluation of $a_s(\\phi)$ over $\\phi\\in[-0.5,1.5]$",
+      "latex": "\\tfrac12\\delta_a(1+\\delta_a)\\le a_s\\le 1-\\phi_{min}\\ \\ (\\phi\\ge\\phi_{min}),\\qquad a_s\\in[\\delta_a,1]\\ \\text{on}\\ \\phi\\in[0,1]",
+      "check": {
+        "function": "check_s2",
+        "printed": "min a_s over phi in [-0.5,1.5]: 5.000050e-06 at phi-1 = 2.500e-01 ; delta_a(1+delta_a)/2 = 5.000050e-06 ; max a_s: 1.5000 ; a_s on [0,1]: min 1.000e-05 (phi=1) max 1.000 (phi=0)"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "The projected term cannot make the mobility indefinite",
+      "why": "By S2, $\\lambda_n\\ge\\min(a_s,1)S_g+\\epsilon_c(1-S_g)$ and $\\lambda_t$ is the same with $a_s$. With S3 both are positive at every point and every quadrature point, for every $\\phi$, $\\nabla\\phi$ and $S_g$. So the prime suspect, the $(1-a_s)\\nabla\\phi\\,G_n$ term, only adds conductance along $\\nabla\\phi$ (or, for $\\phi<0$, removes less than it adds). It is ruled out.",
+      "from": [
+        "S2",
+        "S3"
+      ],
+      "operation": "lower bound of the two eigenvalues; minimum of a linear function of $S_g$ on $[0,1]$",
+      "latex": "\\lambda_{min}(\\mathbf M_w)\\ge S_g\\min(a_s,1)+\\epsilon_c(1-S_g)\\ge\\min\\big(\\tfrac12\\delta_a(1+\\delta_a),\\epsilon_c\\big)=5.0\\times10^{-6}>0",
+      "check": {
+        "function": "check_s3",
+        "printed": "min eigenvalue of M_w over 2e5 random states: 5.000e-06 ; min lam_min/[S_g min(a_s,1)+eps_c(1-S_g)]: 1.000000 ; global floor min(delta_a(1+delta_a)/2, eps_c) = 5.000e-06"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "A stationary state has uniform rho_v T_K, also with a temperature field",
+      "why": "With $\\partial_tq_c=\\partial_t\\phi=\\partial_t\\rho_v=0$, the water equation is $\\nabla\\cdot\\mathbf J_w=0$. I multiply by $\\Theta_w-\\Theta_b$ with $\\Theta_w=\\rho_vT_K$ and integrate by parts. The boundary term vanishes on closed, held and periodic parts. By S4 the integrand is positive unless $\\nabla\\Theta_w=0$. This extends S225 S4 to a nonuniform $T_K$.",
+      "from": [
+        "S1",
+        "S4",
+        "A4"
+      ],
+      "operation": "multiply by $\\Theta_w-\\Theta_b$, integrate over the sample, integration by parts",
+      "latex": "0=-\\int(\\Theta_w-\\Theta_b)\\nabla\\cdot\\mathbf J_w\\,dV=-\\int\\frac{D_v}{T_K}\\nabla\\Theta_w\\cdot\\mathbf M_w\\nabla\\Theta_w\\,dV\\ \\Rightarrow\\ \\nabla(\\rho_vT_K)=0",
+      "check": {
+        "function": "",
+        "printed": "Same integration by parts as S225 S4 (checked there), with the positive weight $D_v/T_K$ and the floor of S4 (checked in check_s3)."
+      }
+    },
+    {
+      "id": "S6",
+      "title": "The discrete water operator has only constants in its null space",
+      "why": "In the $p=2$ Galerkin form with Gauss weights $>0$, $w^T\\mathsf Kw=\\sum_q\\omega_q\\nabla w\\cdot D_v\\mathbf M_w\\nabla w/T_K\\ge0$, and it is zero only if $\\nabla w=0$ at every Gauss point, which for a $p=2$ spline means $w$ constant. I build $\\mathsf K$ on a $12\\times12$ element patch at $h=W$, with a wall band, a wedge and a gap thinner than $W$. The null space is the constants. So the $h_m=W$ resolution (S222) cannot create a zero-conductance mode: it is ruled out.",
+      "from": [
+        "S4",
+        "A3"
+      ],
+      "operation": "quadratic form of the assembled matrix; eigen-decomposition",
+      "latex": "w^T\\mathsf Kw=\\sum_q\\omega_q\\frac{D_v}{T_K}\\nabla w\\cdot\\mathbf M_w\\nabla w\\big|_q>0\\ \\ \\forall w\\ne\\text{const}",
+      "check": {
+        "function": "check_s4",
+        "printed": "wedge: two smallest eigenvalues -7.072e-17 4.444e-06 (largest 1.847e+00) ; null vector spread 1.6e-10 ; K symmetric: True ; thin_gap: -4.415e-17 4.444e-06 (largest 1.422e+00) ; null vector spread 1.5e-10 ; K symmetric: True"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "The delta_w floor band is not in the flux",
+      "why": "I trace every function that $\\mathbf J$, $\\mathbf J_c$ and $\\mathbf J_w$ use in the S202 file. None depends on $\\delta_w$, $w_b$, $\\chi_b$ or $\\mathbf K_\\phi$; $W$ enters only through the $\\delta_a^2/W^2$ in $N_{pr}$. So the $\\delta_w$ floor band acts only on the $\\phi$ rows and cannot hold a vapor gradient: it is ruled out for $\\mathbf J$.",
+      "from": [
+        "given"
+      ],
+      "operation": "dependency trace of the S202 function list",
+      "latex": "\\frac{\\partial\\mathbf J_w}{\\partial\\delta_w}=0,\\qquad \\mathbf J_w=\\mathbf J_w\\big(\\phi,\\nabla\\phi,S_g,\\rho_v,T_K;\\delta_a,\\epsilon_c,W\\big)",
+      "check": {
+        "function": "check_s7",
+        "printed": "Jw_x : depends on delta_w: False ; w_b: False ; chi_b/Kphi: False ; W: True ; via: ['B_c', 'G_n', 'N_pr', 'a_s', 'g_c'] ; Jc_x: delta_w False, W False"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "A stationary U_s difference needs a temperature difference",
+      "why": "By S5, $\\rho_v=\\Theta_w/T_K$ at rest, so $1+U_s=\\Theta_wk_B/(m_wP_{vs}(T_K))$. Different $U_s$ at two points of one stationary state then need different $T_K$. At 253.15 K, $\\Delta U_s=3.5\\times10^{-5}$ needs $\\Delta T=3.65\\times10^{-4}$ K. In a stationary state with uniform held temperature the energy equation gives uniform $T_K$, so the reported state is not a stationary solution of the model.",
+      "from": [
+        "S5",
+        "A2",
+        "A4"
+      ],
+      "operation": "substitution of $\\rho_v=\\Theta_w/T_K$ into $U_s$; differentiation in $T_K$",
+      "latex": "\\frac{dU_s}{dT_K}\\Big|_{\\Theta_w}=-(1+U_s)\\frac{d\\ln P_{vs}}{dT_K}=-0.0960\\,\\mathrm K^{-1},\\qquad \\Delta T=\\frac{\\Delta U_s}{0.0960\\,\\mathrm K^{-1}}=3.65\\times10^{-4}\\,\\mathrm K",
+      "check": {
+        "function": "check_s5",
+        "printed": "(1+U_s) at uniform rho_v T_K = C*k_B*exp(-(...))/m_w ; d ln P_vs/dT at 253.15 K = 0.09596 1/K ; Delta T needed for Delta U_s = 3.50e-05 : 3.65e-04 K"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Only the delta_a floor can make the exchange invisible",
+      "why": "If $T_K$ is uniform, the state can only be nearly stationary, and the exchange it carries in $t_{obs}$ must be invisible. Through gas ($\\kappa_p=1$, 5 $\\mu$m) it would move $1.8\\times10^{-5}$ m $=119W$ of ice. Through a 1 $\\mu$m seal at the floor $a_s=\\delta_a$ it moves $6\\times10^{-3}W$, and through the grain ($\\epsilon_c$) $1.2\\times10^{-3}W$. So the term that holds the gradient is the isotropic $a_s\\nabla(\\rho_vT_K)$ at its floor: the wedge must be cut off from the free-surface gas by a region with $\\phi\\approx1$ (ice touching the wall band). That is vapor not passing through ice (brief 3.4), which is correct physics.",
+      "from": [
+        "S2",
+        "S4",
+        "A2"
+      ],
+      "operation": "flux estimate $D_v\\kappa_p\\rho_{vs}\\Delta U_s/\\ell$; displacement over $t_{obs}$",
+      "latex": "\\Delta x=\\frac{D_v\\kappa_p\\rho_{vs}\\Delta U_s\\,t_{obs}}{\\rho_i\\ell}=\\begin{cases}119\\,W&\\kappa_p=1,\\ \\ell=5\\,\\mu\\mathrm m\\\\6.0\\times10^{-3}W&\\kappa_p=\\delta_a,\\ \\ell=1\\,\\mu\\mathrm m\\\\1.2\\times10^{-3}W&\\kappa_p=\\epsilon_c,\\ \\ell=5\\,\\mu\\mathrm m\\end{cases}",
+      "check": {
+        "function": "check_s6",
+        "printed": "rho_vs(253.15 K) = 8.8436e-04 ; D_v = 1.8980e-05 ; gas path: 1.79e-05 m = 1.19e+02 W ; ice seal delta_a, 1 um: 8.95e-10 m = 5.97e-03 W ; grain eps_c, 5 um: 1.79e-10 m = 1.19e-03 W"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "The change: none to J; diagnostics declared",
+      "why": "By S4 the vapor mobility is already positive definite on every path. Raising the $\\delta_a$ floor would only add vapor transport through ice, which brief 3.4 forbids, and it would not close a sealed pocket at a physical rate. So I change nothing in $\\mathbf J$. I declare $\\lambda_t$, $\\lambda_n$ and $\\Theta_w=\\rho_vT_K$ as derived outputs, so a run can show where the path is sealed and whether $\\Theta_w$ is uniform.",
+      "from": [
+        "S4",
+        "S9"
+      ],
+      "operation": "definition",
+      "latex": "\\Delta\\mathbf J=0,\\quad \\lambda_t=S_ga_s+\\epsilon_c(1-S_g),\\quad \\lambda_n=S_g[a_s(1-r_n)+r_n]+\\epsilon_c(1-S_g),\\quad \\Theta_w=\\rho_vT_K",
+      "check": {
+        "function": "",
+        "printed": "Definition; the eigenvalue forms are checked in check_s1."
+      }
+    },
+    {
+      "id": "S11",
+      "title": "What the null change keeps, and what it does not show",
+      "why": "No equation changes, so exact water and energy conservation (S223 S18), the S221 leak bound at the coarsest mesh, the exact and stable no-gas contact from 20 to 160 degrees (S223 S12 to S16), the contact angle (S223 S20), the field bounds (S223 S17), the passing tests and the 775,376-unknown count all stay as before; the diagnostics are outputs, not fields. Re-wetting under the kinetic law with Gibbs-Thomson follows from S225 S10 only for a wedge connected to the outer gas. A sealed pocket closes only at the $\\delta_a$ rate of S9, and I cannot show that it re-wets.",
+      "from": [
+        "S10",
+        "given"
+      ],
+      "operation": "substitution $\\Delta\\mathbf J=0$ into the earlier results",
+      "latex": "N_{unk}=4(600+2)(320+2)=775376<8\\times10^5,\\qquad \\frac{d}{dt}\\int m_t\\,dV=-\\oint\\mathbf J_w\\cdot\\mathbf n\\,dA=0",
+      "check": {
+        "function": "",
+        "printed": "No new algebra: the earlier results apply unchanged (checked in S221, S223, S225)."
+      }
+    },
+    {
+      "id": "S12",
+      "title": "Units",
+      "why": "Both terms of $\\mathbf J$ are in kg m$^{-2}$ s$^{-1}$, $r_n$, $\\lambda_t$, $\\lambda_n$ and $\\Delta U_s$ are dimensionless, and the displacement of S9 is a length.",
+      "from": [
+        "S1",
+        "S8",
+        "S9"
+      ],
+      "operation": "dimensional evaluation of each term",
+      "latex": "[\\mathbf J]=\\mathrm{kg\\,m^{-2}\\,s^{-1}},\\quad [r_n]=[\\lambda_t]=[\\lambda_n]=1,\\quad [\\Delta x]=\\mathrm m,\\quad [\\Theta_w]=\\mathrm{K\\,kg\\,m^{-3}}",
+      "check": {
+        "function": "check_units",
+        "printed": "a_s term: kilogram / meter ** 2 / second ; projected term: kilogram / meter ** 2 / second ; r dimensionless ; ice displacement: meter ; dlnP/dT * DeltaT: dimensionless"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief (given).",
+    "A2: The reported RP_CA_90_undercut state (main session, 2026-12-05): $T\\approx-20\\,^\\circ$C, stationary over $t_{obs}=1.4\\times10^5$ s, $U_s\\approx-2\\times10^{-4}$ in the wedge and $-1.65\\times10^{-4}$ at the free surface.",
+    "A3: As in S202 L4, the fields are $p=2$ B-splines on the S202 mesh, and the residual is integrated with Gauss quadrature (positive weights).",
+    "A4: Each outer boundary is closed, held at a uniform vapor density and temperature, or periodic."
+  ],
+  "neglected": [
+    {
+      "effect": "Temperature dependence of $D_v/T_K$ inside the conductance",
+      "why": "It is a positive weight and enters only S5 and S6, where only its sign matters."
+    },
+    {
+      "effect": "Thin-gap geometry in the discrete check (2D patch, $12\\times12$ elements)",
+      "why": "It is a test of the null space, not a proof for every mesh. The proof is the quadratic-form argument of S6, which holds for any mesh with positive Gauss weights."
+    },
+    {
+      "effect": "Displacement estimates of S9 (path length and cross-section)",
+      "why": "These are order-of-magnitude figures. The four-order-of-magnitude gap between a gas path ($119W$) and the floor paths ($\\le6\\times10^{-3}W$) does not depend on factors of a few in $\\ell$."
+    }
+  ],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "Just as I suspected: no term of the vapor flux can hold this gradient. The water conductance is positive definite at every point and every quadrature point, with floor $\\min(\\delta_a(1+\\delta_a)/2,\\epsilon_c)=5\\times10^{-6}$ (S4). The projected $(1-a_s)\\nabla\\phi\\,G_n$ term only adds conductance along $\\nabla\\phi$. The $\\delta_w$ band is not in $\\mathbf J$ (S7), and the $p=2$, $h=W$ Galerkin operator has only constants in its null space (S6). So all three suspects are ruled out, and the requested change does not exist: the mobility is already positive definite. The state can be explained only by (a) a temperature difference of $3.65\\times10^{-4}$ K between the two points (S8), or (b) a wedge sealed from the outer gas by ice touching the wall band, so that exchange runs at the $\\delta_a$ floor (S9). Which is it? Please output $\\lambda_t$, $\\Theta_w=\\rho_vT_K$, $T_K$ and $\\phi$ along the wall from the wedge to the outer gas.",
+      "options": [
+        "Rerun and output lambda_t, Theta_w, T_K and phi along the wall",
+        "Check first whether the test holds temperature or vapor at a boundary",
+        "Evaluate the S202 water residual on the saved state with an independent script"
+      ]
+    },
+    {
+      "to": "foreman",
+      "text": "Both reported facts, the free surface stationary at $U_s\\ne d_0\\chi$ (S224, S225) and a stationary $U_s$ difference (here), contradict the model's own equations, independently of each other. If $T_K$ is uniform and the wedge is open, the likeliest common cause is outside the continuous model: how $U_s$ is computed in the printout (control values rather than point values, or $\\rho_{vs}$ at a different temperature), or a generated residual that differs from the model file. Should a script compute $\\int\\nabla w\\cdot\\mathbf J_w\\,dV$ and the $\\phi$ residual of the saved state from the model file, to compare with the solver's residual?"
+    },
+    {
+      "to": "foreman",
+      "text": "If the wedge turns out to be a sealed gas pocket, it closes only at the $\\delta_a$ rate (S9). Physically, trapped air cannot vanish either, and the model does not track air. Does the lifted-line test expect a pocket that the model has sealed to re-wet? That is a decision for the user."
+    },
+    {
+      "to": "foreman",
+      "text": "Minor correction to S221 S11 and S223: the conductance floor is $\\delta_a(1+\\delta_a)/2$, not $\\delta_a$, for $\\phi>1+3\\delta_a/4$, because of the $B_c$ bend (S3). This does not change the leak bound or the ellipticity."
+    }
+  ]
+}

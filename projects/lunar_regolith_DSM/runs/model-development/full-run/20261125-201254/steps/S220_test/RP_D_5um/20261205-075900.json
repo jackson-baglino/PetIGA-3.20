@@ -1,0 +1,57 @@
+{
+ "id": "RP_D_5um",
+ "claim": "As RP_D_series with a 5 um grain (47.5-52.5 um of a 100 um column), the smallest grain of the brief: no vapor leak through the grain beyond 1e-3 of the free-gas slope (the user's ruling of 2026-12-01: grains admit no vapor leak). 2026-12-04 critic review: the 40 um grain dilutes the model's documented leak.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 10.0,
+  "grid": [
+   2000,
+   1,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 6000,
+  "dofs_per_rank": 6000
+ },
+ "started": "20261205-075900",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S220_test/RP_D_5um/20261205-075900_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S220_test/RP_D_5um/runs/fr_D1_series_1D_L100um_N2000/2026-12-05__07.59.00_fr_steady_vapor_1s_md_RP_D_5um",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S220_test/RP_D_5um/runs/fr_D1_series_1D_L100um_N2000/2026-12-05__07.59.00_fr_steady_vapor_1s_md_RP_D_5um",
+  "rho0": 0.000888778583,
+  "rho1": 0.000879935015,
+  "free_slope": -0.08843567999999923,
+  "pore_slopes": [
+   -0.000182888303678277,
+   -0.00018287126800167286
+  ],
+  "leak": 0.0020680375124415688,
+  "tol": 0.001,
+  "last_change_over_drho": 1.348576038239391e-13,
+  "steady_tol": 0.001,
+  "rho_left_pore_mean": 0.0008887763014592463,
+  "rho_right_pore_mean": 0.0008799372963281545,
+  "leak_from_flux_col": 0.0020487202642055285,
+  "pass": false,
+  "exit": 1
+ },
+ "pass": false,
+ "wall_seconds": 2.1
+}

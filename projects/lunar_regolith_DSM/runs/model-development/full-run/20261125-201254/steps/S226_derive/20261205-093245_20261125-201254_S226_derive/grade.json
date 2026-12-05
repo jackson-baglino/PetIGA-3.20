@@ -1,0 +1,65 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 4
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'rho_v', 'T_K', 'S_g', 'a_s', 'lam_t', 'lam_n', 'Theta_w', 'Delta_J']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "4 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": "K * kg / m ** 3"
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "9 of 12 steps; [{'step': 'S1', 'function': 'check_units', 'rerun_ok': True, 'rerun_printed': 'a_s term: kilogram / meter ** 2 / second ; projected term: kilogram / meter ** 2 / second ; r = |grad phi|^2/N_pr: dimensionless\\nice displacement flux t/rho_i: meter ; dlnP/dT * DeltaT: dimensionless\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'M g / g_x = (N*a + g_x**2*(1 - a) - g_y**2*(a - 1) - g_z**2*(a - 1))/N ; M t / t = a ; lam_n - [a(1-r)+r] at r=|g|^2/N: 0\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'min a_s over phi in [-0.5,1.5]: 5.000050e-06 at phi-1 = 2.500e-01 ; delta_a(1+delta_a)/2 = 5.000050e-06 ; max a_s: 1.5000\\na_s on [0,1]: min 1.000e-05 (phi=1) max 1.000 (phi=0)\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'min eigenvalue of M_w over 2e5 random states: 5.000e-06 ; min lam_min/[S_g min(a_s,1)+eps_c(1-S_g)]: 1.000000\\nglobal floor min(delta_a(1+delta_a)/2, eps_c) = 5.000e-06\\n', 'rerun_error': None}, {'step': 'S5', 'function': None, 'rerun': 'no check named'}, {'step': 'S6', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'wedge: two smallest eigenvalues -7.072e-17 4.444e-06 (largest 1.847e+00) ; null vector spread 1.6e-10 ; K symmetric: True\\nthin_gap: two smallest eigenvalues -4.415e-17 4.444e-06 (largest 1.422e+00) ; null vector spread 1.5e-10 ; K symmetric: True\\n', 'rerun_error': None}"
+    }
+  ],
+  "exit": 0
+}
