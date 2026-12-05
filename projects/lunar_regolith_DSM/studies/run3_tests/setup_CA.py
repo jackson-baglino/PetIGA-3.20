@@ -78,10 +78,18 @@ def main(argv=None):
             print(f"equilibrium start: cap radius {R_eq:.4g} m centered {yc:.4g} m (wall {Y_WALL:.4g} m)")
         rho = float(rho_vs(a.temp)) * (1.0 + d0_at(a.temp) / R_eq)
         if a.undercut is not None:
+            # the gas region {|x - 12| > x_in, y < y_c} drawn with the model's own smooth profile (2026-12-05: an abrupt
+            # cut set phi from 1 to 0 across one element at the gap's ceiling and inner end, and the first steps failed)
             rb = R_eq if a.equilibrium_start else R0
-            cut = (np.abs(s.X - 12 * um) > rb - a.undercut * um) & (s.Y > Y_WALL) & (s.Y < Y_WALL + a.undercut_thick * um)
-            ice = np.where(cut, 0.0, ice)
-            print(f"undercut: gas on {int(cut.sum())} nodes, {a.undercut} um under each edge, within {a.undercut_thick} um of the wall")
+            x_in, y_c = rb - a.undercut * um, Y_WALL + a.undercut_thick * um
+            ax = np.abs(s.X - 12 * um)
+            inside = (ax > x_in) & (s.Y < y_c)
+            e_in = -np.minimum(ax - x_in, y_c - s.Y)                       # negative inside the gas region
+            e_out = np.where((ax <= x_in) & (s.Y >= y_c), np.hypot(x_in - ax, s.Y - y_c),
+                             np.where(ax <= x_in, x_in - ax, s.Y - y_c))
+            e = np.where(inside, e_in, e_out)
+            ice = ice * (1.0 - interface_profile(e, 0.0, W_TEST))
+            print(f"undercut: smooth gas region {a.undercut} um under each edge, {a.undercut_thick} um thick")
         if a.rho_v_frac is not None:
             rho = float(rho_vs(a.temp)) * a.rho_v_frac
             print(f"rho_v = {a.rho_v_frac} rho_vs = {rho:.9e} kg/m^3 (the value for -gen_dirichlet rho_v:y1=...)")
