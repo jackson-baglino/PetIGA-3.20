@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S179_derive",
+  "goal": "derive",
+  "statement": "Consolidation step for the model file, from S164 plus the S174 and S177 changes. S178's model.json failed the grader on sourcing only: (A) delta_s had no source (S178 declared it as a function, s_cap/100). (B) The functions Kphi_x, Kphi_y, Kphi_z, N_g and x_s depend on a resolution length, but no input derivation names them. Do not change any equation's physics.\nDerive:\n(1) delta_s for the C1 smooth s_bar form adopted in S178.Q3. Fix it as a number. Give the largest change it causes (delta_s/4 at the corner), relative to s_cap. Show that it changes nothing over the range of lambda_c*U_s used by the no-grain tests and by the W design range, from -80 C to 0 C and alpha_c from 1e-3 to 1. Give the rule for choosing its value.\n(2) Write out, under exactly the names Kphi_x, Kphi_y, Kphi_z, N_g and x_s, the grain-side phi flux components, the grain-surface normal and the smooth-form argument as they follow from S174 and S177. For each, name the resolution length it depends on and the step it comes from.\nPut each number in a named param whose source is this step. State any doubt as a question.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

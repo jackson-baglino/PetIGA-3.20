@@ -1,0 +1,25 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 0
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'pore_mask', 'S_g', 'N_g', 'phi_w', 'w_wt', 'rho_v', 'T_K', 'A_v', 'C_v', 'k_v', 'J_x', 'Jc_x', 'tau_phi', 'G_lim', 'f_dw', 'g_tl', 'lam_c', 'U_s', 'F_wet', 'Kphi_x']"
+    },
+    {
+      "check": "parses",
+      "pass": false,
+      "details": "names neither in the work order nor declared in symbols: ['J_y', 'J_z', 'Jc_y', 'Jc_z', 'Kphi_y', 'Kphi_z']"
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": false,
+      "details": "0 of 17 steps; [{'step': 'S1', 'function': 'check_s7', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': \"check.py does not import: ModuleNotFoundError: No module named 'sim1d'\"}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': \"check.py does not import: ModuleNotFoundError: No module named 'sim1d'\"}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': \"check.py does not import: ModuleNotFoundError: No module named 'sim1d'\"}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': \"check.py does not import: ModuleNotFoundError: No module named 'sim1d'\"}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': \"check.py does not import: ModuleNotFoundError: No module named 'sim1d'\"}, {'step': 'S6', 'function': 'check_s3', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': \"check.py does not import: ModuleNotFoundError: No module named 'sim1d'\"}, {'step': 'S7', 'function': None, 'rerun': 'no check named'}, {'step': 'S8', 'function': 'check_s7', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': \"check.py does not import: ModuleNotFoundError: No module named 'sim1d'\"}, {'step': 'S9', 'function': 'check_s8', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': \"check.py does not import: ModuleNotFoundError: No module named 'sim1d'\"}, {'step': 'S10', 'function': 'check_s9', 'rerun_ok': False, 'rerun_print"
+    }
+  ],
+  "exit": 1
+}

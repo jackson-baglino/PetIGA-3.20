@@ -1,0 +1,41 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_read.py --paper-id shahmardi_2021_6c1a --questions /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S195_read/questions.json --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S195_read/untrusted
+--- stdout
+{
+ "paper_id": "shahmardi_2021_6c1a",
+ "copy": "5e37c0d2c7ae6d0d",
+ "pages": 52,
+ "questions": 6,
+ "claims": 78,
+ "claims_by_question": {
+  "Q1": 22,
+  "Q2": 18,
+  "Q3": 3,
+  "Q4": 20,
+  "Q5": 17,
+  "Q6": 8
+ },
+ "quote_ok": 71,
+ "quote_on_cited_page": 72,
+ "symbols": 65,
+ "flags": 25,
+ "equations_mineru": 62,
+ "equations_mineru_numbered": 42,
+ "quote_found_on_one_other_page": 1,
+ "page_offsets": {
+  "0": 72,
+  "1": 1
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 4,
+ "usage_total": {
+  "input_tokens": 26,
+  "cache_creation_input_tokens": 438285,
+  "cache_read_input_tokens": 305342,
+  "output_tokens": 54280,
+  "calls": 4,
+  "calls_without_usage": 0
+ }
+}
+
+--- stderr
+

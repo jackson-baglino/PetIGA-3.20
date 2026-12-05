@@ -1,12 +1,12 @@
 {
- "comment": "Run 3 continued (2026-11-29 night, asked for by the user): goal_v3 plus the acceptance-test milestone on the repair test list (studies/run3_tests/tests_repair.json, locked provisionally by the main session) and the first test results in section 12 of goal_v3r.md. Budgets raised for the night: hours 18 -> 30, agent calls 230 -> 400 (run 3 had used 16.64 h and 271 calls). Previous comment: Machine half of the goal brief, version 3 (2026-11-25): the clean-slate run. The text half is goal_v3.md. Part A: literature to code; the acceptance tests and the demonstration follow as part B once the tests are rebuilt for the model's declared resolution lengths. Read by scripts/agentkit/run_line.py. Revised 2026-11-25 after run 20261125-145343 stopped at the choice with gaps in the user's Zotero: search, fetch and read are allowed after the literature milestone too, so that papers the user adds on the agents' request can be fetched and read.",
- "brief": "workflows/model-development/goal/goal_v3r.md",
+ "comment": "goal_v3r3 plus (user, 2026-12-01): requirement 4.5 stated exactly (no gas at an ice-grain contact is an exact, stable solution, and the model's conversion of gridded data produces it); the moving contact line tests RP_CL_grow and RP_CL_shrink in the locked list; section 14 of the brief (second-round results and reading). Budgets raised: hours 30 -> 40, agent calls 400 -> 480 (run 3 had used 25.62 h and 344 calls). Previous comment: goal_v3r2 plus search, fetch and read in the acceptance-test milestone and section 13 of the brief (targeted reading for the grain treatment; user, 2026-12-01). goal_v3r plus the locked test RP_D_series (user, 2026-12-01: grains admit no vapor leak). Run 3 continued (2026-11-29 night, asked for by the user): goal_v3 plus the acceptance-test milestone on the repair test list (studies/run3_tests/tests_repair.json, locked provisionally by the main session) and the first test results in section 12 of goal_v3r.md. Budgets raised for the night: hours 18 -> 30, agent calls 230 -> 400 (run 3 had used 16.64 h and 271 calls). Previous comment: Machine half of the goal brief, version 3 (2026-11-25): the clean-slate run. The text half is goal_v3.md. Part A: literature to code; the acceptance tests and the demonstration follow as part B once the tests are rebuilt for the model's declared resolution lengths. Read by scripts/agentkit/run_line.py. Revised 2026-11-25 after run 20261125-145343 stopped at the choice with gaps in the user's Zotero: search, fetch and read are allowed after the literature milestone too, so that papers the user adds on the agents' request can be fetched and read.",
+ "brief": "workflows/model-development/goal/goal_v3r4.md",
  "parameters": "workflows/model-development/goal/parameters.json",
  "foreman": "workflows/model-development/agents/fred-foreman.md",
  "mathematician": "velma-mathematician",
  "budget": {
-  "hours": 30,
-  "agent_calls": 400
+  "hours": 40,
+  "agent_calls": 480
  },
  "max_attempts": 3,
  "max_rejections": 4,
@@ -102,7 +102,9 @@
     "model",
     "derive",
     "codegen",
-    "read"
+    "read",
+    "search",
+    "fetch"
    ],
    "budget": 40,
    "auto": "tests",
@@ -122,7 +124,10 @@
    "RP_GT_m60_T0m20",
    "RP_CA_90",
    "RP_FILM_90",
-   "RP_FILM_150"
+   "RP_FILM_150",
+   "RP_D_series",
+   "RP_CL_grow",
+   "RP_CL_shrink"
   ],
   "demo": null,
   "comment": "the repair list; the run sees each test's claim, never its numbers"

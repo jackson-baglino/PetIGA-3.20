@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "shahmardi_2021_6c1a",
+  "doi": "10.1016/j.jcp.2021.110468",
+  "title": "A fully Eulerian hybrid immersed boundary-phase field model for contact line dynamics on complex geometries",
+  "year": 2021,
+  "copy_sha256": "5e37c0d2c7ae6d0d09968cb1c3036edbe4113580bd7475fe154a9582721e990e",
+  "content": "library/papers/shahmardi_2021_6c1a/content/5e37c0d2c7ae6d0d",
+  "exists": false
+ }
+}
+{
+ "paper_id": "shahmardi_2021_6c1a",
+ "doi": "10.1016/j.jcp.2021.110468",
+ "copy_sha256": "5e37c0d2c7ae6d0d09968cb1c3036edbe4113580bd7475fe154a9582721e990e",
+ "pages": 52,
+ "equations": 62,
+ "numbered_equations": 42,
+ "headings": 32,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 0,
+ "seconds": 415.7,
+ "event": {
+  "time": "2026-12-01T17:27:10",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "shahmardi_2021_6c1a",
+  "doi": "10.1016/j.jcp.2021.110468",
+  "copy_sha256": "5e37c0d2c7ae6d0d09968cb1c3036edbe4113580bd7475fe154a9582721e990e",
+  "card_sha256": "3cd29c1415232fecda72aea526e0d4fc2641fa2977c99d078916c5b4dacacdcb",
+  "manifest_sha256": "0f1ceff81f2ae6c84ab012ff37d4f3f286462f0fce0370700275fcc13342fbe0",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

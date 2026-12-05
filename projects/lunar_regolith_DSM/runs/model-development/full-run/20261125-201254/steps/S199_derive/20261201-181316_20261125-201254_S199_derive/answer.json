@@ -1,0 +1,795 @@
+{
+  "status": "done",
+  "result_expr": "(-sqrt(2)*W*cos_theta*(1 - phi(x, y, z, t))*sqrt(Derivative(pore_mask(x, y, z), x)**2 + Derivative(pore_mask(x, y, z), y)**2 + Derivative(pore_mask(x, y, z), z)**2 + delta_a**2*S_g(pore_mask(x, y, z))**2/W**2)*phi(x, y, z, t) + (G_lim(T_K(x, y, z, t), rho_v(x, y, z, t), Derivative(phi(x, y, z, t), t)) + Derivative(phi(x, y, z, t), t))*tau_phi(T_K(x, y, z, t), rho_v(x, y, z, t))*w_wt(pore_mask(x, y, z)) - S_g(pore_mask(x, y, z))*U_s(T_K(x, y, z, t), rho_v(x, y, z, t))*g_tl(phi(x, y, z, t))*lam_c(T_K(x, y, z, t)) + S_g(pore_mask(x, y, z))*f_dw(phi(x, y, z, t)) - Derivative(W**2*(1 - S_g(pore_mask(x, y, z)))*(epsilon_d*(-(Derivative(phi(x, y, z, t), x)*Derivative(pore_mask(x, y, z), x) + Derivative(phi(x, y, z, t), y)*Derivative(pore_mask(x, y, z), y) + Derivative(phi(x, y, z, t), z)*Derivative(pore_mask(x, y, z), z))*Derivative(pore_mask(x, y, z), x)/(Derivative(pore_mask(x, y, z), x)**2 + Derivative(pore_mask(x, y, z), y)**2 + Derivative(pore_mask(x, y, z), z)**2 + delta_a**2/W**2) + Derivative(phi(x, y, z, t), x)) + (Derivative(phi(x, y, z, t), x)*Derivative(pore_mask(x, y, z), x) + Derivative(phi(x, y, z, t), y)*Derivative(pore_mask(x, y, z), y) + Derivative(phi(x, y, z, t), z)*Derivative(pore_mask(x, y, z), z))*Derivative(pore_mask(x, y, z), x)/(Derivative(pore_mask(x, y, z), x)**2 + Derivative(pore_mask(x, y, z), y)**2 + Derivative(pore_mask(x, y, z), z)**2 + delta_a**2/W**2)) + W**2*S_g(pore_mask(x, y, z))*Derivative(phi(x, y, z, t), x), x) - Derivative(W**2*(1 - S_g(pore_mask(x, y, z)))*(epsilon_d*(-(Derivative(phi(x, y, z, t), x)*Derivative(pore_mask(x, y, z), x) + Derivative(phi(x, y, z, t), y)*Derivative(pore_mask(x, y, z), y) + Derivative(phi(x, y, z, t), z)*Derivative(pore_mask(x, y, z), z))*Derivative(pore_mask(x, y, z), y)/(Derivative(pore_mask(x, y, z), x)**2 + Derivative(pore_mask(x, y, z), y)**2 + Derivative(pore_mask(x, y, z), z)**2 + delta_a**2/W**2) + Derivative(phi(x, y, z, t), y)) + (Derivative(phi(x, y, z, t), x)*Derivative(pore_mask(x, y, z), x) + Derivative(phi(x, y, z, t), y)*Derivative(pore_mask(x, y, z), y) + Derivative(phi(x, y, z, t), z)*Derivative(pore_mask(x, y, z), z))*Derivative(pore_mask(x, y, z), y)/(Derivative(pore_mask(x, y, z), x)**2 + Derivative(pore_mask(x, y, z), y)**2 + Derivative(pore_mask(x, y, z), z)**2 + delta_a**2/W**2)) + W**2*S_g(pore_mask(x, y, z))*Derivative(phi(x, y, z, t), y), y) - Derivative(W**2*(1 - S_g(pore_mask(x, y, z)))*(epsilon_d*(-(Derivative(phi(x, y, z, t), x)*Derivative(pore_mask(x, y, z), x) + Derivative(phi(x, y, z, t), y)*Derivative(pore_mask(x, y, z), y) + Derivative(phi(x, y, z, t), z)*Derivative(pore_mask(x, y, z), z))*Derivative(pore_mask(x, y, z), z)/(Derivative(pore_mask(x, y, z), x)**2 + Derivative(pore_mask(x, y, z), y)**2 + Derivative(pore_mask(x, y, z), z)**2 + delta_a**2/W**2) + Derivative(phi(x, y, z, t), z)) + (Derivative(phi(x, y, z, t), x)*Derivative(pore_mask(x, y, z), x) + Derivative(phi(x, y, z, t), y)*Derivative(pore_mask(x, y, z), y) + Derivative(phi(x, y, z, t), z)*Derivative(pore_mask(x, y, z), z))*Derivative(pore_mask(x, y, z), z)/(Derivative(pore_mask(x, y, z), x)**2 + Derivative(pore_mask(x, y, z), y)**2 + Derivative(pore_mask(x, y, z), z)**2 + delta_a**2/W**2)) + W**2*S_g(pore_mask(x, y, z))*Derivative(phi(x, y, z, t), z), z), -((1 - S_g(pore_mask(x, y, z)))*(Derivative(phi(x, y, z, t), x)*Derivative(pore_mask(x, y, z), x) + Derivative(phi(x, y, z, t), y)*Derivative(pore_mask(x, y, z), y) + Derivative(phi(x, y, z, t), z)*Derivative(pore_mask(x, y, z), z))/(Derivative(pore_mask(x, y, z), x)**2 + Derivative(pore_mask(x, y, z), y)**2 + Derivative(pore_mask(x, y, z), z)**2 + delta_a**2/W**2) + phi(x, y, z, t))*S_g(pore_mask(x, y, z)) + psi(x, y, z, t), (rho_i + (1 - delta_a)*dG_s(psi(x, y, z, t), S_g(pore_mask(x, y, z)))*rho_v(x, y, z, t))*Derivative(psi(x, y, z, t), t) + (delta_a*S_g(pore_mask(x, y, z)) + eps_c*(1 - S_g(pore_mask(x, y, z))) + (1 - delta_a)*G_s(psi(x, y, z, t), S_g(pore_mask(x, y, z))))*Derivative(rho_v(x, y, z, t), t) + Derivative(-eps_c*(1 - S_g(pore_mask(x, y, z)))*(T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), x) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), x))*D_v(T_K(x, y, z, t))/T_K(x, y, z, t) - ((1 - a_s(phi(x, y, z, t)))*((T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), x) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), x))*Derivative(phi(x, y, z, t), x) + (T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), y) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), y))*Derivative(phi(x, y, z, t), y) + (T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), z) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), z))*Derivative(phi(x, y, z, t), z))*Derivative(phi(x, y, z, t), x)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2 + delta_a**2/W**2) + (T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), x) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), x))*a_s(phi(x, y, z, t)))*D_v(T_K(x, y, z, t))*S_g(pore_mask(x, y, z))/T_K(x, y, z, t), x) + Derivative(-eps_c*(1 - S_g(pore_mask(x, y, z)))*(T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), y) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), y))*D_v(T_K(x, y, z, t))/T_K(x, y, z, t) - ((1 - a_s(phi(x, y, z, t)))*((T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), x) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), x))*Derivative(phi(x, y, z, t), x) + (T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), y) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), y))*Derivative(phi(x, y, z, t), y) + (T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), z) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), z))*Derivative(phi(x, y, z, t), z))*Derivative(phi(x, y, z, t), y)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2 + delta_a**2/W**2) + (T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), y) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), y))*a_s(phi(x, y, z, t)))*D_v(T_K(x, y, z, t))*S_g(pore_mask(x, y, z))/T_K(x, y, z, t), y) + Derivative(-eps_c*(1 - S_g(pore_mask(x, y, z)))*(T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), z) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), z))*D_v(T_K(x, y, z, t))/T_K(x, y, z, t) - ((1 - a_s(phi(x, y, z, t)))*((T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), x) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), x))*Derivative(phi(x, y, z, t), x) + (T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), y) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), y))*Derivative(phi(x, y, z, t), y) + (T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), z) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), z))*Derivative(phi(x, y, z, t), z))*Derivative(phi(x, y, z, t), z)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2 + delta_a**2/W**2) + (T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), z) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), z))*a_s(phi(x, y, z, t)))*D_v(T_K(x, y, z, t))*S_g(pore_mask(x, y, z))/T_K(x, y, z, t), z), L_sub*((1 - delta_a)*dG_s(psi(x, y, z, t), S_g(pore_mask(x, y, z)))*rho_v(x, y, z, t)*Derivative(psi(x, y, z, t), t) + (delta_a*S_g(pore_mask(x, y, z)) + eps_c*(1 - S_g(pore_mask(x, y, z))) + (1 - delta_a)*G_s(psi(x, y, z, t), S_g(pore_mask(x, y, z))))*Derivative(rho_v(x, y, z, t), t)) + (-C_g + c_i*rho_i)*(-T_0 + T_K(x, y, z, t))*Derivative(psi(x, y, z, t), t) + (C_g*(S_g(pore_mask(x, y, z)) - psi(x, y, z, t)) + c_i*rho_i*psi(x, y, z, t) + c_r*rho_r*(1 - S_g(pore_mask(x, y, z))))*Derivative(T_K(x, y, z, t), t) - Derivative(-L_sub*(-eps_c*(1 - S_g(pore_mask(x, y, z)))*(T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), x) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), x))*D_v(T_K(x, y, z, t))/T_K(x, y, z, t) - ((1 - a_s(phi(x, y, z, t)))*((T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), x) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), x))*Derivative(phi(x, y, z, t), x) + (T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), y) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), y))*Derivative(phi(x, y, z, t), y) + (T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), z) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), z))*Derivative(phi(x, y, z, t), z))*Derivative(phi(x, y, z, t), x)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2 + delta_a**2/W**2) + (T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), x) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), x))*a_s(phi(x, y, z, t)))*D_v(T_K(x, y, z, t))*S_g(pore_mask(x, y, z))/T_K(x, y, z, t)) + (k_a*(S_g(pore_mask(x, y, z)) - psi(x, y, z, t)) + k_i*psi(x, y, z, t) + k_r*(1 - S_g(pore_mask(x, y, z))))*Derivative(T_K(x, y, z, t), x), x) - Derivative(-L_sub*(-eps_c*(1 - S_g(pore_mask(x, y, z)))*(T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), y) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), y))*D_v(T_K(x, y, z, t))/T_K(x, y, z, t) - ((1 - a_s(phi(x, y, z, t)))*((T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), x) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), x))*Derivative(phi(x, y, z, t), x) + (T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), y) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), y))*Derivative(phi(x, y, z, t), y) + (T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), z) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), z))*Derivative(phi(x, y, z, t), z))*Derivative(phi(x, y, z, t), y)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2 + delta_a**2/W**2) + (T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), y) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), y))*a_s(phi(x, y, z, t)))*D_v(T_K(x, y, z, t))*S_g(pore_mask(x, y, z))/T_K(x, y, z, t)) + (k_a*(S_g(pore_mask(x, y, z)) - psi(x, y, z, t)) + k_i*psi(x, y, z, t) + k_r*(1 - S_g(pore_mask(x, y, z))))*Derivative(T_K(x, y, z, t), y), y) - Derivative(-L_sub*(-eps_c*(1 - S_g(pore_mask(x, y, z)))*(T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), z) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), z))*D_v(T_K(x, y, z, t))/T_K(x, y, z, t) - ((1 - a_s(phi(x, y, z, t)))*((T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), x) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), x))*Derivative(phi(x, y, z, t), x) + (T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), y) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), y))*Derivative(phi(x, y, z, t), y) + (T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), z) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), z))*Derivative(phi(x, y, z, t), z))*Derivative(phi(x, y, z, t), z)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2 + delta_a**2/W**2) + (T_K(x, y, z, t)*Derivative(rho_v(x, y, z, t), z) + rho_v(x, y, z, t)*Derivative(T_K(x, y, z, t), z))*a_s(phi(x, y, z, t)))*D_v(T_K(x, y, z, t))*S_g(pore_mask(x, y, z))/T_K(x, y, z, t)) + (k_a*(S_g(pore_mask(x, y, z)) - psi(x, y, z, t)) + k_i*psi(x, y, z, t) + k_r*(1 - S_g(pore_mask(x, y, z))))*Derivative(T_K(x, y, z, t), z), z))",
+  "result_latex": "\\Big(R_\\phi=w\\tau_\\phi(\\partial_t\\phi+G_{lim})+S_gf'(\\phi)-S_g\\lambda_cg'(\\phi)U_s-F_{wet}(\\phi)-\\nabla\\cdot(S_gW^2\\nabla\\phi+\\mathbf K_\\phi),\\ \\ R_\\psi=\\psi-S_g\\phi_w,\\ \\ R_m=(\\rho_i+(1-\\delta_a)\\rho_vG_s')\\partial_t\\psi+A_v\\partial_t\\rho_v+\\nabla\\cdot(S_g\\mathbf J+\\mathbf J_c),\\ \\ R_e=C_v\\partial_tT_K+(T_K-T_0)(c_i\\rho_i-C_g)\\partial_t\\psi+L_{sub}\\big(A_v\\partial_t\\rho_v+(1-\\delta_a)\\rho_vG_s'\\partial_t\\psi\\big)-\\nabla\\cdot\\big(k_v\\nabla T_K-L_{sub}(S_g\\mathbf J+\\mathbf J_c)\\big)\\Big)=0,\\quad \\phi_w=\\phi+\\frac{(1-S_g)\\nabla P_m\\cdot\\nabla\\phi}{N_g},\\ A_v=S_g\\delta_a+(1-\\delta_a)G_s(\\psi,S_g)+\\epsilon_c(1-S_g)",
+  "symbols": [
+    {
+      "name": "phi",
+      "latex": "\\phi(x,y,z,t)",
+      "meaning": "ice phase field (S180 field), 1 in ice, 0 in gas; extended into grains along the wall normal",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "psi",
+      "latex": "\\psi(x,y,z,t)",
+      "meaning": "NEW field: stored ice volume per unit total volume, carried in its own form; set by the algebraic equation R_psi = 0",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v(x,y,z,t)",
+      "meaning": "vapor density per unit gas volume (S180 field)",
+      "units": "kg m^-3",
+      "typical": 1e-06
+    },
+    {
+      "name": "T_K",
+      "latex": "T_K(x,y,z,t)",
+      "meaning": "temperature in kelvin (S180 field)",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "pore_mask",
+      "latex": "P_m(x,y,z)",
+      "meaning": "geometry input, 1 in pore and 0 in grain (quadratic B-spline from control values in {0,1})",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "S_g",
+      "latex": "S_g",
+      "meaning": "clamped pore indicator Min(Max(pore_mask,0),1), written S_g(pore_mask)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "w_wt",
+      "latex": "w",
+      "meaning": "phi relaxation weight delta_w + (1-delta_w) S_g (S180), written w_wt(pore_mask)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "tau_phi",
+      "latex": "\\tau_\\phi",
+      "meaning": "phase-field relaxation time tau_S041/Q_s (S180), function of T_K and rho_v",
+      "units": "s",
+      "typical": 100
+    },
+    {
+      "name": "G_lim",
+      "latex": "G_{lim}",
+      "meaning": "growth limiter of S180, function of T_K, rho_v and phi_t",
+      "units": "s^-1",
+      "typical": 0
+    },
+    {
+      "name": "f_dw",
+      "latex": "f'(\\phi)",
+      "meaning": "double-well derivative 2 phi (1-phi)(1-2 phi) (S180), in phi not phi_w",
+      "units": "1",
+      "typical": 0.1
+    },
+    {
+      "name": "g_tl",
+      "latex": "g'(\\phi)",
+      "meaning": "tilt derivative c_g phi^2 (1-phi)^2 (S180)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "lam_c",
+      "latex": "\\lambda_c",
+      "meaning": "coupling constant sqrt(2) W/(6 d_0) (S180), function of T_K",
+      "units": "1",
+      "typical": 35
+    },
+    {
+      "name": "U_s",
+      "latex": "U_s",
+      "meaning": "supersaturation rho_v/rho_vs - 1 (S180)",
+      "units": "1",
+      "typical": 0.001
+    },
+    {
+      "name": "cos_theta",
+      "latex": "\\cos\\theta",
+      "meaning": "cosine of the Young contact angle (run condition)",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "W",
+      "latex": "W",
+      "meaning": "ice-gas interface width, the only resolution length (S180; W = h_m)",
+      "units": "m",
+      "typical": 1.5e-07
+    },
+    {
+      "name": "delta_a",
+      "latex": "\\delta_a",
+      "meaning": "gas-share floor and projector regularization, 1e-5 (S087)",
+      "units": "1",
+      "typical": 1e-05
+    },
+    {
+      "name": "epsilon_d",
+      "latex": "\\epsilon_d",
+      "meaning": "isotropic grain-side stiffness ratio, 2.5e-4 (S174)",
+      "units": "1",
+      "typical": 0.00025
+    },
+    {
+      "name": "eps_c",
+      "latex": "\\epsilon_c",
+      "meaning": "grain-gas weight for vapor storage and conductance, 1e-4 (S177)",
+      "units": "1",
+      "typical": 0.0001
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "ice density (parameters.json)",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "L_sub",
+      "latex": "L_{sub}",
+      "meaning": "latent heat of sublimation (parameters.json)",
+      "units": "J kg^-1",
+      "typical": 2830000
+    },
+    {
+      "name": "k_i",
+      "latex": "k_i",
+      "meaning": "ice conductivity (parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 2.29
+    },
+    {
+      "name": "k_a",
+      "latex": "k_a",
+      "meaning": "air conductivity (parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 0.02
+    },
+    {
+      "name": "k_r",
+      "latex": "k_r",
+      "meaning": "grain conductivity (parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 1.7
+    },
+    {
+      "name": "c_i",
+      "latex": "c_i",
+      "meaning": "ice specific heat (parameters.json)",
+      "units": "J kg^-1 K^-1",
+      "typical": 1960
+    },
+    {
+      "name": "C_g",
+      "latex": "C_g",
+      "meaning": "volumetric heat capacity of pore air at T_0 (S180)",
+      "units": "J m^-3 K^-1",
+      "typical": 1800
+    },
+    {
+      "name": "c_r",
+      "latex": "c_r",
+      "meaning": "grain specific heat (parameters.json)",
+      "units": "J kg^-1 K^-1",
+      "typical": 840
+    },
+    {
+      "name": "rho_r",
+      "latex": "\\rho_r",
+      "meaning": "grain density (parameters.json)",
+      "units": "kg m^-3",
+      "typical": 2900
+    },
+    {
+      "name": "T_0",
+      "latex": "T_0",
+      "meaning": "run temperature in kelvin, energy reference (S180)",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "G_s",
+      "latex": "G_s(\\psi,S_g)",
+      "meaning": "NEW gas share of a control volume: S_g - psi + Min(Max(v,0),delta_a/2)^2/delta_a + Max(v - delta_a/2,0) with v = psi - S_g - delta_a/4; equals S180 g_c(phi) at S_g = 1, psi = phi",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "dG_s",
+      "latex": "G_s'",
+      "meaning": "NEW dG_s/dpsi = -1 + Min(Max(v,0),delta_a/2)/(delta_a/2)",
+      "units": "1",
+      "typical": -1
+    },
+    {
+      "name": "a_s",
+      "latex": "a_s(\\phi)",
+      "meaning": "gas share delta_a + (1-delta_a) g_c(phi) used in the pore vapor flux J (S180, unchanged)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v(T_K)",
+      "meaning": "vapor diffusivity in air at 1 atm (S180 law)",
+      "units": "m^2 s^-1",
+      "typical": 1.2e-05
+    },
+    {
+      "name": "phi_w",
+      "latex": "\\phi_w",
+      "meaning": "pore-side value of phi: phi + (1-S_g)(grad P_m . grad phi)/N_g (S198)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "N_g",
+      "latex": "N_g",
+      "meaning": "|grad P_m|^2 + delta_a^2/W^2 (S179)",
+      "units": "m^-2",
+      "typical": 44000000000000
+    },
+    {
+      "name": "N_pr",
+      "latex": "N_{pr}",
+      "meaning": "|grad phi|^2 + delta_a^2/W^2 (S087)",
+      "units": "m^-2",
+      "typical": 44000000000000
+    },
+    {
+      "name": "G_n",
+      "latex": "G_n",
+      "meaning": "projected gradient (grad phi . grad(rho_v T_K))/N_pr (S180)",
+      "units": "K kg m^-3",
+      "typical": 1e-07
+    },
+    {
+      "name": "A_v",
+      "latex": "A_v",
+      "meaning": "vapor storage weight S_g delta_a + (1-delta_a) G_s + eps_c (1-S_g)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "m_t",
+      "latex": "m_t",
+      "meaning": "stored water per unit volume rho_i psi + rho_v A_v",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "e_t",
+      "latex": "e_t",
+      "meaning": "stored energy per unit volume C_v (T_K - T_0) + L_sub rho_v A_v",
+      "units": "J m^-3",
+      "typical": 1000
+    },
+    {
+      "name": "C_v",
+      "latex": "C_v",
+      "meaning": "volumetric heat capacity c_i rho_i psi + C_g (S_g - psi) + c_r rho_r (1 - S_g)",
+      "units": "J m^-3 K^-1",
+      "typical": 2000000
+    },
+    {
+      "name": "k_v",
+      "latex": "k_v",
+      "meaning": "conductivity k_i psi + k_a (S_g - psi) + k_r (1 - S_g)",
+      "units": "W m^-1 K^-1",
+      "typical": 1
+    },
+    {
+      "name": "J",
+      "latex": "\\mathbf J",
+      "meaning": "pore water flux per gas-weighted area, -D_v (a_s grad(rho_v T_K) + (1-a_s) grad(phi) G_n)/T_K (S180, unchanged)",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-09
+    },
+    {
+      "name": "J_x",
+      "latex": "J_x",
+      "meaning": "x component of J",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-09
+    },
+    {
+      "name": "J_y",
+      "latex": "J_y",
+      "meaning": "y component of J",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-09
+    },
+    {
+      "name": "J_z",
+      "latex": "J_z",
+      "meaning": "z component of J",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-09
+    },
+    {
+      "name": "J_c",
+      "latex": "\\mathbf J_c",
+      "meaning": "grain vapor flux -eps_c (1-S_g) D_v grad(rho_v T_K)/T_K (S180, unchanged)",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-13
+    },
+    {
+      "name": "Jc_x",
+      "latex": "J_{c,x}",
+      "meaning": "x component of J_c",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-13
+    },
+    {
+      "name": "Jc_y",
+      "latex": "J_{c,y}",
+      "meaning": "y component of J_c",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-13
+    },
+    {
+      "name": "Jc_z",
+      "latex": "J_{c,z}",
+      "meaning": "z component of J_c",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-13
+    },
+    {
+      "name": "Kphi",
+      "latex": "\\mathbf K_\\phi",
+      "meaning": "grain-side phi flux W^2 (1-S_g)[P + epsilon_d (I - P)] grad phi (S180, unchanged)",
+      "units": "m",
+      "typical": 1e-07
+    },
+    {
+      "name": "Kphi_x",
+      "latex": "K_{\\phi,x}",
+      "meaning": "x component of Kphi",
+      "units": "m",
+      "typical": 1e-07
+    },
+    {
+      "name": "Kphi_y",
+      "latex": "K_{\\phi,y}",
+      "meaning": "y component of Kphi",
+      "units": "m",
+      "typical": 1e-07
+    },
+    {
+      "name": "Kphi_z",
+      "latex": "K_{\\phi,z}",
+      "meaning": "z component of Kphi",
+      "units": "m",
+      "typical": 1e-07
+    },
+    {
+      "name": "F_wet",
+      "latex": "F_{wet}",
+      "meaning": "wetting term sqrt(2) W cos(theta) phi (1-phi) sqrt(|grad P_m|^2 + S_g^2 delta_a^2/W^2) (S180, in phi)",
+      "units": "1",
+      "typical": 0.1
+    },
+    {
+      "name": "R_phi",
+      "latex": "R_\\phi",
+      "meaning": "residual of the phi equation",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "R_psi",
+      "latex": "R_\\psi",
+      "meaning": "residual of the stored-ice equation",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "R_m",
+      "latex": "R_m",
+      "meaning": "residual of the water equation",
+      "units": "kg m^-3 s^-1",
+      "typical": 0
+    },
+    {
+      "name": "R_e",
+      "latex": "R_e",
+      "meaning": "residual of the energy equation",
+      "units": "W m^-3",
+      "typical": 0
+    },
+    {
+      "name": "I_h",
+      "latex": "I_h",
+      "meaning": "contract ice volume fraction (data) interpolated with the field basis",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "phi_0",
+      "latex": "\\phi_0",
+      "meaning": "phi after the one-time grain extension (S174 S13)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "d",
+      "latex": "d",
+      "meaning": "uniform grain-side deficit 1 - c of an incompletely extended phi",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "h",
+      "latex": "h",
+      "meaning": "mesh spacing (h = W = h_m)",
+      "units": "m",
+      "typical": 1.5e-07
+    },
+    {
+      "name": "alpha",
+      "latex": "\\alpha",
+      "meaning": "angle of a straight wall to the mesh axes in the 2D tests",
+      "units": "1",
+      "typical": 0.785
+    },
+    {
+      "name": "Delta_b",
+      "latex": "\\Delta_b",
+      "meaning": "one-time change of counted ice at the initialization, int (psi_0 - I_h) dA in 2D",
+      "units": "m^2",
+      "typical": 2e-16
+    },
+    {
+      "name": "N_j",
+      "latex": "N_j",
+      "meaning": "quadratic B-spline basis function of control j",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "A_gg",
+      "latex": "\\mathsf A_{gg}",
+      "meaning": "grain-grain block of the initialization matrix int grad N_j . K_g grad N_k dV",
+      "units": "m^3",
+      "typical": 1e-21
+    },
+    {
+      "name": "F",
+      "latex": "F(x)",
+      "meaning": "generic flux in the 1D divergence-theorem check",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-09
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}",
+      "meaning": "saturation vapor density over flat ice (S180 law)",
+      "units": "kg m^-3",
+      "typical": 1e-06
+    },
+    {
+      "name": "L_p",
+      "latex": "L_p",
+      "meaning": "pore depth used to express a band change as a vapor column (48 um sample height)",
+      "units": "m",
+      "typical": 4.8e-05
+    },
+    {
+      "name": "Delta",
+      "latex": "\\Delta",
+      "meaning": "stored-ice change per unit wall area (ice thickness)",
+      "units": "m",
+      "typical": 1.5e-16
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Why the S198 storage leaves the format",
+      "why": "S198 stored ice as $S_g\\phi_w$ with $\\phi_w$ built from $\\nabla\\phi$. Its time derivative contains $\\nabla\\partial_t\\phi$, which brief 7 does not plainly allow in $F_0$. The S180 storage $S_g\\phi$ does not contain it.",
+      "from": [
+        "given"
+      ],
+      "operation": "time derivative of the S198 stored ice",
+      "latex": "\\partial_t(S_g\\phi_w)=S_g\\partial_t\\phi+\\frac{S_g(1-S_g)}{N_g}\\nabla P_m\\cdot\\nabla(\\partial_t\\phi),\\quad \\phi_w=\\phi+\\frac{(1-S_g)\\nabla P_m\\cdot\\nabla\\phi}{N_g}",
+      "check": {
+        "function": "check_s1",
+        "printed": "d/dt(S_g phi_w) contains d2 phi/dx dt: True ; d/dt(S_g phi) contains it: False"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Stored ice carried as its own field",
+      "why": "I add a field $\\psi$ (stored ice per unit volume) with an algebraic equation: $F_0=\\psi-S_g\\phi_w$, $F_1=0$. $F_0$ depends only on fields, their gradients, $P_m$ and $\\nabla P_m$, so it is allowed. Storage then needs only $\\partial_t\\psi$.",
+      "from": [
+        "S1"
+      ],
+      "operation": "definition of a new unknown and its equation",
+      "latex": "R_\\psi=\\psi-S_g\\Big(\\phi+\\frac{(1-S_g)\\nabla P_m\\cdot\\nabla\\phi}{N_g}\\Big)=0",
+      "check": {
+        "function": "check_units",
+        "printed": "psi eq : all terms dimensionless, same: True"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "phi_w at the fill-0, partly extended and extended states",
+      "why": "Under full pore ice, the local conversion gives $\\phi_h=P_m$ (fill 0), and the extension gives $\\phi=1$. For every uniform grain deficit $d$, $\\phi_w$ is 1 up to a $\\delta_a^2$ regularization term. Across a 1D wall that term is at most $5\\times10^{-11}$, and its integral is $8.3\\times10^{-11}h$.",
+      "from": [
+        "S2",
+        "A2"
+      ],
+      "operation": "substitution of $\\phi=1-d(1-P_m)$ into $\\phi_w$",
+      "latex": "\\phi_w=1-\\frac{d(1-S_g)\\delta_a^2/W^2}{N_g}\\quad(d=1:\\ \\text{fill }0,\\ d=0:\\ \\text{extended})",
+      "check": {
+        "function": "check_s3",
+        "printed": "fill-0, uniform d, extended: phi_w - expected = 0 ; 1D wall, W = h: max S(1-S)(da/W)^2/N_g = 5.000e-11 ; integral = 8.333e-11 h"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Gas share and vapor storage in terms of psi",
+      "why": "The gas share of a control volume is $S_g-\\psi$, with the S177 $C^1$ bend moved to $\\psi=S_g+\\delta_a/4$. It never falls below $-\\delta_a/2$. At $S_g=1$ it is the S180 $g_c(\\phi)$ with $\\phi=\\psi$. Hence $A_v\\ge5.0\\times10^{-6}$ everywhere.",
+      "from": [
+        "S2",
+        "given"
+      ],
+      "operation": "definition; branchwise evaluation",
+      "latex": "G_s=S_g-\\psi+\\frac{\\min(\\max(v,0),\\delta_a/2)^2}{\\delta_a}+\\max(v-\\tfrac{\\delta_a}{2},0),\\ v=\\psi-S_g-\\tfrac{\\delta_a}{4},\\quad A_v=S_g\\delta_a+(1-\\delta_a)G_s+\\epsilon_c(1-S_g)",
+      "check": {
+        "function": "check_s4",
+        "printed": "max |G_s - (S_g - psi)| on psi <= S_g + da/4: 0.0 ; min G_s: -5.000000e-06 (-da/2) ; max |G_s(psi=phi, S_g=1) - g_c^S180(phi)|: 0.0 ; slope jump at bend ends: 1.00e-06 (finite-difference step) ; min A_v: 5.0000e-06"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Water storage rate",
+      "why": "With $m_t=\\rho_i\\psi+\\rho_vA_v(\\psi,S_g)$, the chain rule gives $F_0$ in terms of $\\partial_t\\psi$ and $\\partial_t\\rho_v$ only. $S_g$ is fixed in time. The result is exact on all three branches of $G_s$.",
+      "from": [
+        "S4"
+      ],
+      "operation": "chain rule on $m_t$",
+      "latex": "\\partial_tm_t=(\\rho_i+(1-\\delta_a)\\rho_vG_s')\\partial_t\\psi+A_v\\partial_t\\rho_v",
+      "check": {
+        "function": "check_s5",
+        "printed": "d m_t/dt - dm_dt per branch: linear 0, bend 0, beyond 0 ; time derivatives appearing: T_K_t, psi_t, rho_v_t"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Energy storage rate",
+      "why": "With $e_t=C_v(T_K-T_0)+L_{sub}\\rho_vA_v$, where $C_v$ uses the volume fractions $\\psi$, $S_g-\\psi$ and $1-S_g$, the chain rule again needs only $\\partial_tT_K$, $\\partial_t\\psi$ and $\\partial_t\\rho_v$.",
+      "from": [
+        "S4"
+      ],
+      "operation": "chain rule on $e_t$",
+      "latex": "\\partial_te_t=C_v\\partial_tT_K+(T_K-T_0)(c_i\\rho_i-C_g)\\partial_t\\psi+L_{sub}\\big(A_v\\partial_t\\rho_v+(1-\\delta_a)\\rho_vG_s'\\partial_t\\psi\\big)",
+      "check": {
+        "function": "check_s5",
+        "printed": "d e_t/dt - de_dt per branch: linear 0, bend 0, beyond 0"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Exact conservation in a closed sample",
+      "why": "I keep the S180 fluxes: water $S_g\\mathbf J+\\mathbf J_c$, energy $-k_v\\nabla T_K+L_{sub}(S_g\\mathbf J+\\mathbf J_c)$. $F_0$ is the exact rate of S5 and S6. Integrating over the sample and applying the divergence theorem with zero boundary flux gives $d_t\\int m_t=d_t\\int e_t=0$. This uses only allowed dependencies, so no term needs $\\nabla\\partial_t\\phi$.",
+      "from": [
+        "S5",
+        "S6",
+        "given"
+      ],
+      "operation": "integrate over the domain; divergence theorem",
+      "latex": "\\frac{d}{dt}\\int_\\Omega m_t\\,dV=-\\oint_{\\partial\\Omega}(S_g\\mathbf J+\\mathbf J_c)\\cdot\\mathbf n\\,dA=0,\\quad \\frac{d}{dt}\\int_\\Omega e_t\\,dV=0",
+      "check": {
+        "function": "check_s7",
+        "printed": "int_a^b dF/dx dx = -F(a) + F(b) -> 0 when F(a) = F(b) = 0 ; periodic sum of discrete divergence: 0.0e+00"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Unchanged away from grains",
+      "why": "At $P_m=1$ ($S_g=1$, $\\nabla P_m=0$), $R_\\psi=0$ gives $\\psi=\\phi$. Then $A_v$, $C_v$, $k_v$ and both storage rates equal their S180 forms term by term. The $\\phi$ equation and the fluxes are S180's. Wherever $\\phi$ is extended ($\\nabla\\phi=0$), $\\psi=S_g\\phi$ as in S180.",
+      "from": [
+        "S2",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "operation": "substitution $S_g=1$, $\\nabla P_m=0$, $\\psi=\\phi$",
+      "latex": "P_m\\equiv1:\\ \\psi=\\phi,\\ \\ (A_v,C_v,k_v,\\partial_tm_t,\\partial_te_t)=(\\cdot)^{S180}",
+      "check": {
+        "function": "check_s8",
+        "printed": "R_psi at S_g=1, grad P_m=0: psi - phi ; new - S180 for A_v, C_v, k_v, dm_dt, de_dt: [0, 0, 0, 0, 0] ; R_psi with grad phi = 0: psi - S_g*phi"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "phi equation kept, with phi in the double well and wetting",
+      "why": "Following S198.Q3, the $\\phi$ equation is the S180 one unchanged. $f'$, $g'$ and $F_{wet}$ act on $\\phi$, and the flux includes the grain-side extension $\\mathbf K_\\phi$. $\\phi_w$ enters only through $\\psi$.",
+      "from": [
+        "given"
+      ],
+      "operation": "transcription of the S180 phi equation",
+      "latex": "R_\\phi=w\\tau_\\phi(\\partial_t\\phi+G_{lim})+S_gf'(\\phi)-S_g\\lambda_cg'(\\phi)U_s-F_{wet}(\\phi)-\\nabla\\cdot(S_gW^2\\nabla\\phi+\\mathbf K_\\phi)",
+      "check": {
+        "function": "check_result",
+        "printed": "tuple length: 4 ; R_phi is the S180 F0 - div F1 with phi in f_dw, g_tl and F_wet"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Conversion and the 1D band change",
+      "why": "from_contract sets $\\psi=I$ (the data ice fraction) and $\\phi$ by the S180 map (fill 0 in grains). to_contract gives $\\min(\\max(\\psi,0),S_g)$ and $S_g$ minus that. Then the S174 S13 one-time extension runs. Under full ice it returns grain controls of exactly 1, so $S_g\\phi_w(\\phi_0)=S_g=I_h$: counted ice does not change. S180's count $S_g\\phi$ rose by $7h/30$ at this point.",
+      "from": [
+        "S3",
+        "S8",
+        "A2",
+        "A3"
+      ],
+      "operation": "partition of unity; Galerkin solve of the S174 S13 extension",
+      "latex": "\\int(S_g\\phi_w(\\phi_0)-I_h)\\,dn=0\\quad\\text{vs. S180: }\\int S_g(\\phi_0-\\phi_{fill0})\\,dn=\\tfrac{7}{30}h",
+      "check": {
+        "function": "check_s10",
+        "printed": "init grain controls: max |phi_0 - 1| = 4.7e-15 ; int (psi_after_init - I_h) dx = -1.3e-16 h ; int (S_g phi_w(fill0) - I_h) dx = -8.33e-11 h ; S180 count change = 0.2333 h (7/30)"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "Oblique walls under uniform cover: band change gone",
+      "why": "Under uniform ice (or gas), the constant $\\phi_0\\equiv1$ (or 0) satisfies the extension equations by partition of unity. The grain block $\\mathsf A_{gg}$ is SPD because $\\mathsf K_g$ is positive definite wherever $1-S_g>0$, which includes every grain support. So $\\phi_0$ is constant at any wall angle, $\\nabla\\phi_0=0$, and $\\psi_0=S_g\\phi_0=I_h$ exactly. Staircase walls at 0 to 63 degrees confirm this.",
+      "from": [
+        "S10",
+        "A2",
+        "A3"
+      ],
+      "operation": "uniqueness of the SPD solve; 2D quadratic-IGA evaluation at several $\\alpha$",
+      "latex": "\\phi_0\\equiv\\text{const}\\ \\Rightarrow\\ \\Delta_b=\\int(\\psi_0-I_h)\\,dA=0\\quad\\forall\\alpha",
+      "check": {
+        "function": "check_s11",
+        "printed": "alpha 0, 10, 26.57, 45, 63 deg: max|phi_0-1| <= 7.3e-15 ; min eig grain block >= 1.17e-05 ; int (psi_after - I_h) <= 8.9e-16 h^2 ; fill-0 deficit max 3.9e-09, int <= 1.3e-08 h^2 ; min |grad P_m| h in band >= 0.177"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "Contact lines on oblique walls: a residual one-time change",
+      "why": "Where a contact line meets the wall, $\\phi_0$ varies along the wall, so $\\psi_0=S_g\\phi_w(\\phi_0)$ need not equal $I_h$. On a wall along the mesh the change is 0. At 26.6 and 45 degrees I measured $\\int|\\psi_0-I_h|=0.118h^2$ per contact line, with net change $+0.009$ to $+0.010\\,h^2$ and local maximum 0.059. This is a measured value on one geometry, not a bound.",
+      "from": [
+        "S11"
+      ],
+      "operation": "2D quadratic-IGA evaluation with a contact line (initialization clipped to [0, 1])",
+      "latex": "\\alpha=0:\\ \\Delta_b=0;\\quad \\alpha\\in\\{26.6^\\circ,45^\\circ\\}:\\ \\int|\\psi_0-I_h|\\,dA=0.118h^2,\\ \\Delta_b=+0.010h^2",
+      "check": {
+        "function": "check_s12",
+        "printed": "alpha 0: int |S_g phi_w - I_h| = 0.0000 h^2 ; alpha 26.57: +0.0100 net, 0.1179 abs, max 0.059, min psi -0.0042, max(psi - S_g) 0.0163 ; alpha 45: +0.0086 net, 0.1176 abs, max 0.059"
+      }
+    },
+    {
+      "id": "S13",
+      "title": "Without the initialization the count moves in time",
+      "why": "If $\\phi$ extends itself from fill 0 by the S180 equation, the grain controls relax unevenly. $\\int S_g\\phi_w$ then dips by 0.12 to 0.22 $h$ before returning to its start value. So $\\phi_w$ removes the end change (S180: $0.233h$) but not the transient, and the one-time initialization is still needed.",
+      "from": [
+        "S3",
+        "S9",
+        "A4"
+      ],
+      "operation": "1D Galerkin quadratic-IGA integration of the S180 phi equation across a flat wall",
+      "latex": "\\max_t\\Big|\\int S_g\\phi_w\\,dn-\\int S_g\\phi_w\\,dn\\Big|_{t=0}\\Big|=0.12h\\ (20^\\circ)\\ \\text{to}\\ 0.22h\\ (160^\\circ),\\ \\text{end change}\\le4.2\\times10^{-8}h",
+      "check": {
+        "function": "check_s13",
+        "printed": "theta 20: 1.225e-01 h, end 8.3e-11 h ; theta 90: 1.497e-01 h, end 8.3e-11 h ; theta 160: 2.176e-01 h, end -4.2e-08 h ; S180 end change 0.2333 h ; phi_w in band down to -0.68"
+      }
+    },
+    {
+      "id": "S14",
+      "title": "Why any band change matters: vapor equivalent",
+      "why": "A stored-ice change $\\Delta$ per wall area must come from vapor. Even $\\Delta=10^{-9}h$ equals 0.47% of a 48 $\\mu$m vapor column at $-80^\\circ$C. So the transients of S13 would empty the pore vapor, which is the bubble mechanism of brief 14.1.",
+      "from": [
+        "S13"
+      ],
+      "operation": "ratio of the ice column to the vapor column",
+      "latex": "\\frac{\\rho_i\\Delta}{\\rho_{vs}L_p}=4.7\\times10^{-3}\\ (193\\,\\mathrm K),\\ 5.9\\times10^{-7}\\ (273\\,\\mathrm K)\\quad(\\Delta=10^{-9}h)",
+      "check": {
+        "function": "check_s14",
+        "printed": "T = 193.15 K: rho_vs = 6.153e-07, ratio 4.667e-03 ; T = 273.15 K: rho_vs = 4.850e-03, ratio 5.922e-07"
+      }
+    },
+    {
+      "id": "S15",
+      "title": "Units of every term",
+      "why": "Every term of $R_\\phi$ and $R_\\psi$ is dimensionless. Every term of $R_m$ is in kg m$^{-3}$ s$^{-1}$, and every term of $R_e$ is in W m$^{-3}$. $c_i\\rho_i$ and $C_g$ share units, and $\\mathbf J$ and $\\mathbf K_\\phi$ have the units of their fluxes.",
+      "from": [
+        "S2",
+        "S5",
+        "S6",
+        "S9"
+      ],
+      "operation": "dimensional exponent evaluation over (m, kg, s, K)",
+      "latex": "[R_\\phi]=[R_\\psi]=1,\\ [R_m]=\\mathrm{kg\\,m^{-3}s^{-1}},\\ [R_e]=\\mathrm{W\\,m^{-3}}",
+      "check": {
+        "function": "check_units",
+        "printed": "psi eq, phi eq: dimensionless, same True ; water: m^-3 kg s^-1, same True ; energy: m^-1 kg s^-3, same True ; c_i rho_i vs C_g True ; J units True ; K_phi in m True"
+      }
+    },
+    {
+      "id": "S16",
+      "title": "The model as four residuals",
+      "why": "I collect S2, S5 to S7 and S9 into the system for $(\\phi,\\psi,\\rho_v,T_K)$, written with Derivative and the declared names. The S180 one-time initialization is kept.",
+      "from": [
+        "S2",
+        "S5",
+        "S6",
+        "S7",
+        "S9"
+      ],
+      "operation": "assembly; SymPy construction and parse",
+      "latex": "(R_\\phi,\\ R_\\psi,\\ R_m,\\ R_e)=0",
+      "check": {
+        "function": "check_result",
+        "printed": "written 10797 characters ; tuple length: 4 ; names: C_g, D_v, G_lim, G_s, L_sub, S_g, T_0, T_K, U_s, W, a_s, c_i, c_r, cos_theta, dG_s, delta_a, eps_c, epsilon_d, f_dw, g_tl, k_a, k_i, k_r, lam_c, phi, pore_mask, psi, rho_i, rho_r, rho_v, t, tau_phi, w_wt, x, y, z"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief (given).",
+    "A2: As in S180 L4, $P_m$, $\\phi$ and $\\psi$ use the same $p=2$ B-spline basis, $P_m$ control values are in $\\{0,1\\}$, and the contract maps act on control values. So under full pore ice, the data give $I_h=P_m=S_g$.",
+    "A3: The S174 S13 one-time initialization (pore controls held, grain controls solve $\\int\\nabla N_j\\cdot\\mathsf K_g\\nabla\\phi_0\\,dV=0$, clip to $[0,1]$) is kept from S180 and runs before $t=0$. After it, $\\psi_0$ is set from $R_\\psi=0$.",
+    "A4: The 1D and 2D tests use $h=W$, $\\tau_\\phi=1$, $U_s=0$, straight walls, and Galerkin quadratic IGA with a consistent mass matrix.",
+    "A5: The S198 goals (a) to (d) were not among my inputs. I took them to be: (a) exact water and energy conservation within the format, (b) the conversion of gridded data gives no gas at contacts, (c) unchanged equations away from grains, and (d) a statement on the S180 band change."
+  ],
+  "neglected": [
+    {
+      "effect": "$\\delta_a^2$ regularization deficit of $\\phi_w$ at the fill-0 state (term kept)",
+      "why": "At most $5\\times10^{-11}$ locally on a flat wall and $3.9\\times10^{-9}$ on oblique walls. Integral $8.3\\times10^{-11}h$ per unit wall area. It matters only if $\\psi$ were set from fill-0 $\\phi$; with A3, $\\psi_0=I_h$ exactly under uniform cover."
+    },
+    {
+      "effect": "One-time counted-ice change at contact lines on oblique walls (kept, measured)",
+      "why": "$\\int|\\psi_0-I_h|=0.118h^2$ per contact line in 2D (net $+0.010h^2$), local maximum 0.059. It is 0 on walls along the mesh. Measured, not bounded: see questions."
+    },
+    {
+      "effect": "Pore vapor flux $\\mathbf J$ still uses $a_s(\\phi)$ and $\\nabla\\phi$ (S180, unchanged)",
+      "why": "This is out of the work order's scope. After the initialization $\\phi$ is extended, so $a_s(\\phi)=a_s(\\phi_w)$ under uniform cover, and the difference is confined to contact-line bands."
+    },
+    {
+      "effect": "$\\psi$ slightly outside $[0,S_g]$ at oblique contact lines after the initialization",
+      "why": "Observed $-0.0042\\le\\psi$ and $\\psi-S_g\\le0.016$. Outputs are clamped, so counted and stored ice differ by at most that, locally, over an area of about $h^2$."
+    },
+    {
+      "effect": "S180 known limits L1 to L5 (output offset $\\delta_a$, grain leak $\\epsilon_c$, contact-angle band error, backward-Euler $O(\\Delta t)$ storage error)",
+      "why": "Unchanged by this step. Sizes as stated in S180: $\\le5.3\\times10^{-11}$ of ice, leak $1.8\\times10^{-3}$ for a 5 $\\mu$m grain, about $3^\\circ$ at 20 and 160 degrees."
+    }
+  ],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "The S198 work order, answer and goals (a) to (d) were not in my inputs (only S174, S177, S179, S180 and the claims). I inferred the goals as stated in A5 and rebuilt the S198 $\\phi_w$ from the work order's hints. Please confirm that these are the intended goals."
+    },
+    {
+      "to": "foreman",
+      "text": "Exact conservation without $\\nabla\\partial_t\\phi$ is achieved by a new field $\\psi$ with the algebraic equation $\\psi-S_g\\phi_w=0$ ($F_1=0$). The water and energy $F_0$ then use only $\\partial_t\\psi$, $\\partial_t\\rho_v$ and $\\partial_tT_K$. Can the code generator and solver handle an equation with no time derivative (an index-1 algebraic constraint)? Its Jacobian block in $\\psi$ is the mass matrix."
+    },
+    {
+      "to": "foreman",
+      "text": "The one-time initialization is still required (S13): without it, $\\int S_g\\phi_w$ dips by 0.12 to 0.22 $h$ while $\\phi$ extends itself, and that much ice is many times the pore vapor (S14). After the extension solve, $\\psi$ must be set from $R_\\psi=0$ (an $L^2$ projection), or left at $I$, which is identical under uniform cover. Which harness step runs both?"
+    },
+    {
+      "to": "foreman",
+      "text": "Band change: under uniform ice or gas cover it is gone at every wall orientation (exactly, by uniqueness of the extension solve; numerically at most $10^{-15}h^2$ at 0 to 63 degrees). At contact lines on oblique walls a one-time change remains: $0.118h^2$ absolute per contact line in my 2D test, and 0 on walls along the mesh. This is a measurement on one geometry, not a derived bound. Is that enough, or should a bound be derived?"
+    },
+    {
+      "to": "foreman",
+      "text": "S13 also applies during a run. Ice that touches a grain again, or a contact line that advances over grain previously under gas, makes $\\phi$ extend dynamically. The counted ice $\\psi$ then dips transiently by up to about $0.2h$ per unit of newly covered wall, drawn from vapor. Neither this formulation nor S180 removes that, and it bears on the moving-contact-line tests (brief 14.3). It needs a design decision: for example, a faster grain-side relaxation (smaller $w$ in the band), or a stored-ice rate that excludes grain-side motion."
+    }
+  ]
+}

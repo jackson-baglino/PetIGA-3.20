@@ -1,0 +1,43 @@
+{
+ "id": "RP_W",
+ "claim": "Water is conserved: in a closed box with a grain (sharp pore_mask), an ice lens on it and gas at 99 % of saturation, the ice sublimates until the gas saturates (|u_end| <= 0.05) and total water rho_i int(ice) + int(gas rho_v) changes by at most 2 % of the water that changed phase.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 25.0,
+  "grid": [
+   134,
+   134,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 53868,
+  "dofs_per_rank": 53868
+ },
+ "started": "20261201-192935",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S204_test/RP_W/20261201-192935_setup.log"
+ },
+ "exit": 91,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S204_test/RP_W/runs/r3_box20um_N134/2026-12-01__19.29.36_r3_closed_20s_md_RP_W",
+ "check": {
+  "pass": false,
+  "error": "run stopped at t = 0 s before t_final = 20 s",
+  "exit": 1
+ },
+ "pass": false,
+ "wall_seconds": 58.1
+}

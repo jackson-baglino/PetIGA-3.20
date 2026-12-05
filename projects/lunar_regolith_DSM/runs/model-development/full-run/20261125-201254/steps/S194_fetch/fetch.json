@@ -1,0 +1,115 @@
+{
+ "made": "2026-12-01T17:39:45",
+ "tool": "lit_fetch.py",
+ "candidates": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S193_search/candidates.json",
+ "candidates_sha256": "02b3776c4f1b69bd1e09fc727de9b36628c41362a013907fbf84d5f832d2eb88",
+ "picks": [
+  "c25",
+  "c19",
+  "c22",
+  "c01"
+ ],
+ "dry_run": false,
+ "zotero_only": true,
+ "statuses": {
+  "added": 4
+ },
+ "papers": [
+  {
+   "pick": "c25",
+   "status": "added",
+   "id": "c25",
+   "title": "Multi-phase-field analysis of short-range forces between diffuse interfaces",
+   "doi": "10.1103/physreve.81.051601",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "JCYPA2TM",
+   "sha256": "8c9fea47467177b4d744e2b949dfd5a3e9219e12d9e9dc6c560a23acc1d9c449",
+   "size": 706506,
+   "doi_used": "10.1103/physreve.81.051601",
+   "paper_id": "wang_2010_612c",
+   "metadata_source": "crossref",
+   "pages": 24,
+   "equations": 121,
+   "numbered_equations": 115,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c19",
+   "status": "added",
+   "id": "c19",
+   "title": "A fully Eulerian hybrid immersed boundary-phase field model for contact line dynamics on complex geometries",
+   "doi": "10.1016/j.jcp.2021.110468",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "T5WF275C",
+   "sha256": "5e37c0d2c7ae6d0d09968cb1c3036edbe4113580bd7475fe154a9582721e990e",
+   "size": 5410138,
+   "doi_used": "10.1016/j.jcp.2021.110468",
+   "paper_id": "shahmardi_2021_6c1a",
+   "metadata_source": "crossref",
+   "pages": 52,
+   "equations": 62,
+   "numbered_equations": 42,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c22",
+   "status": "added",
+   "id": "c22",
+   "title": "The contact line behaviour of solid-liquid-gas diffuse-interface models",
+   "doi": "10.1063/1.4821288",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "MSG8WX6E",
+   "sha256": "29f62979aa62ef2ecdee373bb4917f2800152b821487f16c3a92a25842d08184",
+   "size": 668747,
+   "doi_used": "10.1063/1.4821288",
+   "paper_id": "sibley_2013_331a",
+   "metadata_source": "crossref",
+   "pages": 33,
+   "equations": 201,
+   "numbered_equations": 185,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c01",
+   "status": "added",
+   "id": "c01",
+   "title": "A Diffuse Domain Approximation with Transmission-Type Boundary Conditions I: Asymptotic Analysis and Numerics",
+   "doi": "10.4208/ijnam2025-1030",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "FEIIQ2KH",
+   "sha256": "85c03986e5e945701755be0b32a9847c3c695ab5968866621f4abb20888774b5",
+   "size": 5557532,
+   "doi_used": "10.4208/ijnam2025-1030",
+   "paper_id": "luong_2025_0c2e",
+   "metadata_source": "crossref",
+   "pages": 39,
+   "equations": 248,
+   "numbered_equations": 208,
+   "failed_pages": 0
+  }
+ ],
+ "index": {
+  "papers": 44,
+  "n_chunks": 20556,
+  "by_kind": {
+   "claim": {
+    "chunks": 230,
+    "papers": 9
+   },
+   "equation": {
+    "chunks": 2652,
+    "papers": 44
+   },
+   "page": {
+    "chunks": 17674,
+    "papers": 44
+   }
+  },
+  "built_at": "2026-12-01T17:39:45",
+  "files_sha256": "70884c7fa59cf16c10f0fdd46df14eb98c6a3b0110f34774836a192a14bd7b64"
+ }
+}

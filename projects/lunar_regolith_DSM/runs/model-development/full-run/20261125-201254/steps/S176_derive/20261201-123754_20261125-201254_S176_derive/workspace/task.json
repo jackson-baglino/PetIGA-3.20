@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S176_derive",
+  "goal": "derive",
+  "statement": "Second redesign step (user, 2026-12-01; answer to S174.Q3), from S164 plus the S174 change. One operation: derive vapor behavior inside the grains with eps_g removed. Grains are impermeable to vapor (brief 3.4).\n\nEvidence: on S164, RP_D_series stopped at the first step (Newton diverged). It checks a 40 um grain between two pores held at 1.1 and 0.9 times saturation, no ice, -20 C: the steady vapor flux through the grain must be below 1e-3 of the free-gas flux. Earlier diagnosis (2026-11-30): vapor may be nearly undetermined where the grain indicator is at its floor, and caps or clamps near the grain surface spoil Newton.\n\nDerive: (1) vapor diffusivity and storage inside the grains and across the diffuse grain surface, with any conductance inside grains declared a numerical device; (2) its bound, so the flux through a grain stays below 1e-3 of the free-gas flux from -80 C to 0 C for the grain sizes of brief 2, and how its value is chosen; (3) that rho_v is determined and the residual smooth everywhere, including at the indicator floor; (4) that water and energy counted through the output fractions stay conserved (4.3) and rho_v stays non-negative (4.8). Away from grains keep the S107 equations. Do not change the S174 phi treatment. List the params no expression will use after this change. State any doubt as a question.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

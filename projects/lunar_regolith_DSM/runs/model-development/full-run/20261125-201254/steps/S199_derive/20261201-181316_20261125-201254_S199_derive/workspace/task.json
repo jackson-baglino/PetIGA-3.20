@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S199_derive",
+  "goal": "derive",
+  "statement": "Retry of S198 with the same physics goals (a)-(d) and the same scope. S198 failed only in packaging: (1) Declare in symbols every name you use, including every vector component (J_x, J_y, J_z, Jc_x, Jc_y, Jc_z, Kphi_x, Kphi_y, Kphi_z and any others). (2) check.py must be self-contained: put every helper, including the 1D simulation now in sim1d, inside check.py itself. Import only the standard library, numpy, scipy and sympy, and make every check function rerun on its own. (3) Settle S198.Q1: the format (brief 7) lists the fields, their time derivatives and their gradients as allowed in F0. It does not plainly list the gradient of a time derivative, so do not rely on it. Choose a formulation in which water and energy are conserved exactly using only the allowed dependencies, for example by carrying the stored ice in its own form or by moving that term into a flux. If exact conservation cannot be had without it, state this plainly, with the term that needs it. Keep phi, not phi_w, in the double-well and wetting terms (your S198 finding at 160 degrees, S198.Q3). Keep the equations unchanged away from grains. Then either state that the S180 band change is gone, or bound it for walls oblique to the mesh.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

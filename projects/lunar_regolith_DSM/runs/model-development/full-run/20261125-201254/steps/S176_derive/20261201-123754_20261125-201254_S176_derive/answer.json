@@ -1,0 +1,515 @@
+{
+  "status": "blocked",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [
+    {
+      "name": "J_c",
+      "latex": "\\mathbf J_c",
+      "meaning": "grain-side vapor flux, a numerical device that replaces the S152 flux J_g (components J_cx, J_cy, J_cz)",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-12
+    },
+    {
+      "name": "epsilon_c",
+      "latex": "\\epsilon_c",
+      "meaning": "numerical device: isotropic vapor conductance in grains relative to D_v (replaces eps_g)",
+      "units": "1",
+      "typical": 0.00071
+    },
+    {
+      "name": "P",
+      "latex": "\\mathsf P",
+      "meaning": "regularized wall-normal projector g g^T/(|g|^2 + delta_a^2/W^2), g = grad pore_mask (S174 S4)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "p",
+      "latex": "p",
+      "meaning": "normal eigenvalue of P, |g|^2/(|g|^2 + delta_a^2/W^2)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "I",
+      "latex": "\\mathsf I",
+      "meaning": "identity tensor",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "K_c",
+      "latex": "\\mathsf K_c",
+      "meaning": "grain-side vapor conductance tensor per unit D_v, (1-S_g)[P + epsilon_c (I-P)]",
+      "units": "1",
+      "typical": 0.00071
+    },
+    {
+      "name": "S_g",
+      "latex": "S_g",
+      "meaning": "clamped pore indicator Min(Max(pore_mask,0),1) (S164)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "pore_mask",
+      "latex": "P_m",
+      "meaning": "grain geometry input, 1 in the pore and 0 in a grain (S164 aux)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "a_s",
+      "latex": "a_s",
+      "meaning": "gas share of the pore weight with the delta_a floor (S164)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v(T_K)",
+      "meaning": "vapor diffusivity in air, D_wa0 (T_K/T_wa0)^n_wa (S164)",
+      "units": "m^2 s^-1",
+      "typical": 1.16e-05
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "vapor density per unit gas volume (S164 field)",
+      "units": "kg m^-3",
+      "typical": 6e-07
+    },
+    {
+      "name": "rho_v0",
+      "latex": "\\rho_v^0",
+      "meaning": "vapor density the deep grain would have without grain-side ice change (harmonic extension of the band values)",
+      "units": "kg m^-3",
+      "typical": 6e-07
+    },
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "ice phase field (S164/S174)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "phi_e",
+      "latex": "\\phi_e(\\phi,S_g)",
+      "meaning": "stored ice content, S139/S164 map, unchanged",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "lambda_s",
+      "latex": "\\lambda",
+      "meaning": "scale of the phi_e map (S164 lam_s); 1/(2-delta_w) at S_g = 0",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "kappa_s",
+      "latex": "\\kappa",
+      "meaning": "ramp strength of the phi_e map (S164 kap); (1-delta_w)^2/(1-delta_w/2) at S_g = 0",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "epsilon_d",
+      "latex": "\\epsilon_d",
+      "meaning": "S174 isotropic grain-side phi stiffness, 2.5e-4 (S174 S15)",
+      "units": "1",
+      "typical": 0.00025
+    },
+    {
+      "name": "tau_phi",
+      "latex": "\\tau_\\phi",
+      "meaning": "phase-field relaxation time tau_S041/Q_s (S164)",
+      "units": "s",
+      "typical": 400
+    },
+    {
+      "name": "tau_S041",
+      "latex": "\\tau_{S041}",
+      "meaning": "S164 relaxation time W^2(rho_i beta_sub + a_e (rho_i - rho_vs) W/D_v)/(rho_vs d_0)",
+      "units": "s",
+      "typical": 400
+    },
+    {
+      "name": "Q_max",
+      "latex": "Q_{max}",
+      "meaning": "largest Q_s over the clipped tilt range, 1.266 (S152 S16)",
+      "units": "1",
+      "typical": 1.266
+    },
+    {
+      "name": "U_imax",
+      "latex": "U_{imax}",
+      "meaning": "largest interface supersaturation (S164 param, 0.008), used as the allowed grain-side vapor depression relative to rho_vs (as in S152 A5)",
+      "units": "1",
+      "typical": 0.008
+    },
+    {
+      "name": "C_p",
+      "latex": "C'",
+      "meaning": "vapor response coefficient rho_i epsilon_d W^2/(epsilon_c D_v delta_w tau_phi)",
+      "units": "kg m^-3",
+      "typical": 0.4
+    },
+    {
+      "name": "eps_lo_c",
+      "latex": "\\epsilon_{c,lo}",
+      "meaning": "lower bound on epsilon_c from the deep-grain vapor depression (linear piece of phi_e)",
+      "units": "1",
+      "typical": 0.00054
+    },
+    {
+      "name": "eps_hi_c",
+      "latex": "\\epsilon_{c,hi}",
+      "meaning": "upper bound on epsilon_c from the grain leak, r_lk (1 - 2 W_max/l_g)",
+      "units": "1",
+      "typical": 0.000926
+    },
+    {
+      "name": "r_lk",
+      "latex": "r_{lk}",
+      "meaning": "allowed ratio of the vapor flux through a grain to the free-gas flux, 1e-3 (RP_D test requirement quoted in the task statement)",
+      "units": "1",
+      "typical": 0.001
+    },
+    {
+      "name": "r",
+      "latex": "r",
+      "meaning": "ratio of the steady vapor flux through a grain to the free-gas flux over the grain thickness",
+      "units": "1",
+      "typical": 0.0007
+    },
+    {
+      "name": "l_g",
+      "latex": "\\ell_g",
+      "meaning": "grain size along the flux; smallest 5 um (brief section 2)",
+      "units": "m",
+      "typical": 5e-06
+    },
+    {
+      "name": "h",
+      "latex": "h",
+      "meaning": "mesh spacing, h = W",
+      "units": "m",
+      "typical": 1.5e-07
+    },
+    {
+      "name": "W_max",
+      "latex": "W_{max}",
+      "meaning": "upper bound of W from the S164 resolution block, Min(...) = 1.86e-7 m",
+      "units": "m",
+      "typical": 1.86e-07
+    },
+    {
+      "name": "c_n",
+      "latex": "c(n)",
+      "meaning": "total normal vapor conductance per unit D_v across a grain, S_g + (1-S_g)(p + epsilon_c(1-p)) (no ice)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "F_v",
+      "latex": "F",
+      "meaning": "steady 1D vapor flux through a grain",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-12
+    },
+    {
+      "name": "Delta_rho",
+      "latex": "\\Delta\\rho_v",
+      "meaning": "vapor-density difference across the grain",
+      "units": "kg m^-3",
+      "typical": 1e-07
+    },
+    {
+      "name": "Omega_d",
+      "latex": "\\Omega_d",
+      "meaning": "deep-grain region where P_m = 0 exactly (S_g = 0, grad P_m = 0)",
+      "units": "m^3",
+      "typical": 1e-15
+    },
+    {
+      "name": "a_e",
+      "latex": "a_e",
+      "meaning": "kinetic constant a_k - pi delta_a/4 (S164)",
+      "units": "1",
+      "typical": 0.554
+    },
+    {
+      "name": "beta_sub",
+      "latex": "\\beta_{sub}(T_K)",
+      "meaning": "Hertz-Knudsen coefficient (brief 3.1)",
+      "units": "s m^-1",
+      "typical": 0.0084
+    },
+    {
+      "name": "d_0",
+      "latex": "d_0(T_K)",
+      "meaning": "capillary length (brief 3.3)",
+      "units": "m",
+      "typical": 1.3e-09
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}(T_K)",
+      "meaning": "saturation vapor density over flat ice (S164)",
+      "units": "kg m^-3",
+      "typical": 6e-07
+    },
+    {
+      "name": "m_t",
+      "latex": "m_t",
+      "meaning": "stored water per unit volume (S164)",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "m_out",
+      "latex": "m_{out}",
+      "meaning": "water counted through the output fractions, rho_i f_ice + rho_v f_gas",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "f_ice",
+      "latex": "f_{ice}",
+      "meaning": "contract ice fraction (S164)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "J",
+      "latex": "\\mathbf J",
+      "meaning": "S107/S164 water flux per gas-weighted area",
+      "units": "kg m^-2 s^-1",
+      "typical": 3e-09
+    },
+    {
+      "name": "dm_dt",
+      "latex": "\\dot m",
+      "meaning": "S164 F0 of the water equation",
+      "units": "kg m^-3 s^-1",
+      "typical": 1e-06
+    },
+    {
+      "name": "de_dt",
+      "latex": "\\dot e",
+      "meaning": "S164 F0 of the energy equation",
+      "units": "W m^-3",
+      "typical": 1
+    },
+    {
+      "name": "k_v",
+      "latex": "k_v",
+      "meaning": "S164 thermal conductivity",
+      "units": "W m^-1 K^-1",
+      "typical": 1
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Grain-side vapor device replaces eps_g",
+      "why": "The S152 flux $-\\epsilon_g(1-S_g)D_v\\nabla\\rho_v$ is removed. In its place I use the same tensor shape as the S174 $\\phi$ treatment: full conductance along the wall normal inside the band (where $p\\approx1$) and a small isotropic conductance $\\epsilon_c$ in the grain. Only $\\epsilon_c$ can carry vapor through a grain, because $\\mathsf P=0$ wherever $\\nabla P_m=0$. Both parts are numerical devices: vapor does not pass through grains (brief 3.4).",
+      "from": [
+        "given",
+        "A2"
+      ],
+      "operation": "definition",
+      "latex": "\\mathbf J_c=-D_v(1-S_g)\\big[\\mathsf P+\\epsilon_c(\\mathsf I-\\mathsf P)\\big]\\nabla\\rho_v,\\quad \\mathsf P=\\frac{\\nabla P_m\\nabla P_m^T}{|\\nabla P_m|^2+\\delta_a^2/W^2}",
+      "check": {
+        "function": "check_s2",
+        "printed": "eigenvalues of (1-S)[P+eps_c(I-P)]: normal (S - 1)*(e_c*p - e_c - p), tangential e_c*(1 - S)"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "rho_v is determined everywhere, including at the indicator floor",
+      "why": "Along $\\nabla\\rho_v$, the S107 flux has smallest eigenvalue $a_s\\ge\\delta_a$. Adding $\\mathsf K_c$ gives a total conductance whose smallest eigenvalue is at least $D_v(S_ga_s+(1-S_g)\\epsilon_c)\\ge D_v\\min(\\delta_a,\\epsilon_c)>0$. So the $\\rho_v$ operator is uniformly elliptic, also where $S_g=0$. $\\mathbf J_c$ is linear in $\\nabla\\rho_v$, its coefficients depend only on the input $P_m$ and on $D_v(T_K)$, and it adds no Min, Max or clamp in the unknowns.",
+      "from": [
+        "S1",
+        "A3"
+      ],
+      "operation": "eigenvalue bound of the sum of positive semidefinite tensors",
+      "latex": "\\lambda_{min}\\big(S_g[a_s\\mathsf I+(1-a_s)\\tfrac{\\nabla\\phi\\nabla\\phi^T}{N_{pr}}]+\\mathsf K_c\\big)\\ge S_ga_s+(1-S_g)\\epsilon_c\\ge\\min(\\delta_a,\\epsilon_c)",
+      "check": {
+        "function": "check_s2",
+        "printed": "min over 4000 states of lambda_min(K_total)/(S_g a_s + (1-S_g) eps_c): 1.0"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Water and energy equations in conservation form",
+      "why": "$\\mathbf J_c$ replaces $\\mathbf J_g$ in the water flux, and $L_{sub}\\mathbf J_c$ replaces it in the energy flux. Storage is unchanged. So the totals change only through boundary fluxes, which are zero in a closed sample. The counted totals differ from the stored ones only by the S164 L6 offset, which does not depend on the flux.",
+      "from": [
+        "S1",
+        "A4"
+      ],
+      "operation": "substitution into the S164 equations; divergence theorem; identity $wa_s=f_{gas}+\\delta_af_{ice}$",
+      "latex": "\\dot m+\\nabla\\cdot(S_g\\mathbf J+\\mathbf J_c)=0,\\quad \\dot e-\\nabla\\cdot\\big(k_v\\nabla T_K-L_{sub}(S_g\\mathbf J+\\mathbf J_c)\\big)=0,\\quad m_t-m_{out}=\\delta_a\\rho_vf_{ice}",
+      "check": {
+        "function": "check_s12",
+        "printed": "int_0^L d/dx (flux) dx = -q(0) + q(L) -> 0 for zero normal flux at 0 and L; m_t - m_out = delta_a*f_ice*rho_v ; e_t - e_out = L_sub*delta_a*f_ice*rho_v. check_units: J_c kg/m^2/s; div J_c vs dm_dt True; L_sub J_c vs k_v grad T True"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Away from grains: the S107 equations",
+      "why": "Where $P_m\\equiv1$, $S_g=1$ and $\\nabla P_m=0$, so $\\mathbf J_c=0$ and every term is the S164 (and so S107) one.",
+      "from": [
+        "S1",
+        "S3"
+      ],
+      "operation": "substitution $P_m=1$",
+      "latex": "P_m\\equiv1:\\ \\mathsf K_c=0,\\ \\mathbf J_c=\\mathbf 0",
+      "check": {
+        "function": "check_s2",
+        "printed": "no-grain (S_g=1, g=0): K_c = 0.0"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Leak bound (upper bound on epsilon_c)",
+      "why": "I take a no-ice isothermal 1D grain, as in RP_D, where the normal conductance per unit $D_v$ is $c(n)\\le1$ everywhere and $c=\\epsilon_c$ on the deep part where $P_m=0$, of length at least $\\ell_g-2h$. The series resistance then bounds the flux, and the bound does not depend on temperature because $D_v$ cancels. Requiring $r\\le r_{lk}$ for the smallest grain and the largest $h=W_{max}$ gives the upper bound.",
+      "from": [
+        "S1",
+        "A2",
+        "A5"
+      ],
+      "operation": "series resistance of $\\int dn/(D_vc(n))$ over the grain span",
+      "latex": "r=\\frac{F\\ell_g}{D_v\\Delta\\rho_v}\\le\\frac{\\epsilon_c\\ell_g}{\\ell_g-2h}\\le r_{lk}\\ \\Leftarrow\\ \\epsilon_c\\le\\epsilon_{c,hi}=r_{lk}\\Big(1-\\frac{2W_{max}}{\\ell_g}\\Big)=9.26\\times10^{-4}",
+      "check": {
+        "function": "check_s8",
+        "printed": "eps_c=7.1e-4, p=2 B-spline mask: l=5 um r=7.395e-04 <= 7.553e-04; l=40 um r=7.136e-04 <= 7.154e-04; l=100 um r=7.114e-04 <= 7.121e-04 (all True). check_s10: W_max=1.8595e-07 m; eps_hi=9.2562e-04"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Deep-grain water balance with the S174 phi",
+      "why": "In $\\Omega_d$, the S174 $\\phi$ equation reduces to $\\delta_w\\tau_\\phi\\partial_t\\phi=\\epsilon_dW^2\\nabla^2\\phi$ (with $G_{lim}=0$ near saturation). The water equation is $\\rho_i\\partial_t\\phi_e+\\delta_wa_s\\partial_t\\rho_v=\\epsilon_cD_v\\nabla^2\\rho_v$. The vapor storage time $\\delta_w\\ell_g^2/(\\epsilon_cD_v)\\le1.2\\times10^{-6}$ s is $3\\times10^{-5}$ of the smallest $\\tau_\\phi$, so the balance is quasi-steady.",
+      "from": [
+        "S3",
+        "A1",
+        "A6"
+      ],
+      "operation": "substitution $S_g=0$, $\\nabla P_m=0$; drop the vapor storage (relative $3\\times10^{-5}$)",
+      "latex": "\\epsilon_cD_v\\nabla^2\\rho_v=\\rho_i\\phi_e'(\\phi)\\,\\partial_t\\phi=\\frac{\\rho_i\\epsilon_dW^2}{\\delta_w\\tau_\\phi}\\phi_e'(\\phi)\\nabla^2\\phi",
+      "check": {
+        "function": "check_s10",
+        "printed": "grain vapor time delta_w l^2/(eps_c D_v) at 100 um, 193 K: 1.21e-06 s; min tau_phi 3.89e-02 s; ratio 3.1e-05"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Depression bound on the linear piece of phi_e, and the lower bound",
+      "why": "Where $\\phi\\ge\\delta_w$, $\\phi_e'=\\lambda(1-\\kappa)$ is constant, so $\\rho_v-C'\\phi_e$ is harmonic. By the maximum principle, $|\\rho_v-\\rho_v^0|\\le C'\\,\\mathrm{osc}\\,\\phi_e\\le\\tfrac34C'\\delta_w$. Requiring $C'\\delta_w\\le U_{imax}\\rho_{vs}$ with $\\tau_\\phi\\ge\\tau_{S041}/Q_{max}$ gives the lower bound, which is largest at 193 K, $\\alpha_c=1$, $W\\to0$. Together with S5 this would leave the window $[5.39\\times10^{-4},9.26\\times10^{-4}]$.",
+      "from": [
+        "S6",
+        "A6"
+      ],
+      "operation": "maximum principle for $\\rho_v-C'\\phi_e$; substitution of $\\tau_{S041}$; maximum over the brief's ranges",
+      "latex": "\\epsilon_c\\ge\\epsilon_{c,lo}=\\frac{\\rho_i\\epsilon_dQ_{max}d_0}{U_{imax}\\big(D_v\\rho_i\\beta_{sub}+a_e(\\rho_i-\\rho_{vs})W\\big)},\\quad \\max\\epsilon_{c,lo}=2.91\\times10^{-4}\\ (W=h_m),\\ 5.39\\times10^{-4}\\ (W\\to0)",
+      "check": {
+        "function": "check_s5",
+        "printed": "water residual - (-eps_c D_v (rho_v - C' phi_e)''): 0; C' delta_w = W**2*epsilon_d*rho_i/(D_v*epsilon_c*tau_phi). check_s10: eps_lo at W=h_m max 2.9124e-04; W->0 max 5.3904e-04 at T=193.15 K, alpha_c=1.0; tau-form vs closed form 6.7e-16. check_s7c: constant-slope depression 0.67 C' delta_w at every dt (<= 0.75)"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "The small-phi ramp of phi_e breaks the bound",
+      "why": "At $S_g=0$ the S139 map has $\\phi_e'(0)=\\lambda\\approx\\tfrac12$ on $0\\le\\phi\\le\\delta_w$, which is $6.7\\times10^5$ times the linear slope. There $\\phi_e''=-\\lambda\\kappa/\\delta_w$, so $\\rho_v-C'\\phi_e$ is only subharmonic. That bounds $\\rho_v$ from above but not the depression. Every deep point passes through this ramp when ice reaches a grain wall and the S174 extension diffuses into a grain at $\\phi=0$. In a 1D test with the wall forced at the S152 rate bound $\\tau_\\phi/236$, the depression grows from 11 to 247 times $C'\\delta_w$ as the time step shrinks, with no sign of converging.",
+      "from": [
+        "S6",
+        "S7",
+        "A7"
+      ],
+      "operation": "chain rule $\\nabla^2\\phi_e=\\phi_e'\\nabla^2\\phi+\\phi_e''|\\nabla\\phi|^2$; 1D implicit simulation",
+      "latex": "\\nabla^2(\\rho_v-C'\\phi_e)=C'\\frac{\\lambda\\kappa}{\\delta_w}|\\nabla\\phi|^2\\,\\mathbb 1_{0<\\phi<\\delta_w}\\ge0,\\qquad \\min(\\rho_v-\\rho_v^0)/(C'\\delta_w)=-11,\\,-34,\\,-45,\\,-211,\\,-247\\ (\\Delta t=t_b/50\\dots t_b/12800)",
+      "check": {
+        "function": "check_s8ramp",
+        "printed": "C' phi_e' phi'' - [C' (phi_e)'' + C' lambda kappa/delta_w (phi')^2] = 0; phi_e'(0) at S_g=0: 0.50000025; linear slope/delta_w: 0.75. check_s7c: 5 um, t_b=9.534e-04: (50,-11.25),(200,-34.26),(800,-45.13),(3200,-210.87),(12800,-246.8); constant slope -0.67 throughout. check_s7b: 40 um -12.9/-35.3, 100 um -13.4/-35.6 (dt, dt/4)"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "No epsilon_c meets both bounds",
+      "why": "To keep the ramp depression below $U_{imax}\\rho_{vs}$, $\\epsilon_c$ would have to exceed $\\epsilon_{c,lo}$ by the ramp factor, which is more than 247 and still growing. That puts the lower bound above $7\\times10^{-2}$, far above $\\epsilon_{c,hi}=9.26\\times10^{-4}$. Even the weaker target $\\rho_v\\ge\\tfrac12\\rho_{vs}$ (positivity, req. 4.8) allows only about 82 to 152 times $C'\\delta_w$, which the test already exceeds. So $\\rho_v\\ge0$ cannot be shown for any grain conductance that passes the leak test while the grain-side $\\phi$ (S174) and the $\\phi_e$ map (S139) stay as they are.",
+      "from": [
+        "S5",
+        "S7",
+        "S8"
+      ],
+      "operation": "comparison of the required lower bound with the upper bound",
+      "latex": "247\\,\\epsilon_{c,lo}\\big|_{W\\to0}=0.13\\gg\\epsilon_{c,hi}=9.26\\times10^{-4}",
+      "check": {
+        "function": "check_s10",
+        "printed": "eps_lo(W->0)=5.3904e-04, eps_hi=9.2562e-04; margins at eps_c=7.1e-4 only 1.317 and 1.304 for the linear piece alone"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; $T$ from $-80$ to $0\\,^\\circ$C with differences of order 1 K; $\\alpha_c\\in[10^{-4},1]$ (given).",
+    "A2: As in S164 (L3) and S174 A2, $P_m$ is the $p=2$ B-spline of control values in $\\{0,1\\}$. So $\\nabla P_m=0$ and $\\mathsf P=0$ exactly in the deep grain ($P_m=0$) and in the pore, and the wall band has half-width $h$ on each side of $P_m=1/2$.",
+    "A3: The S107 flux, written per unit $D_v$ along $\\nabla\\rho_v$, is $a_s\\mathsf I+(1-a_s)\\nabla\\phi\\nabla\\phi^T/N_{pr}$, positive semidefinite with smallest eigenvalue at least $a_s\\ge\\delta_a$ (the temperature-gradient part is not a conductance and is unchanged).",
+    "A4: As in S164 and S174, the storage rates use the chain rule with the clamps inactive, which is exact for $\\phi\\in[0,1]$.",
+    "A5: The RP_D free-gas flux is the flux that the same vapor-density difference drives through gas of the grain's thickness $\\ell_g$; the leak is checked for $\\ell_g\\ge5\\,\\mu$m and $h\\le W_{max}$.",
+    "A6: The allowed grain-side vapor depression is $U_{imax}\\rho_{vs}$, as in S152 A5. It also keeps the clip of $\\bar s$ inactive, since $\\lambda_cU_{imax}<s_{cap}$, which serves item (3), smoothness. $G_{lim}=0$ (vapor above $\\epsilon_v\\rho_{vs}$), and $\\tau_\\phi$ is taken uniform over a grain.",
+    "A7: In the 1D test of S8, the band value of $\\phi$ at a grain wall rises from 0 to 1 no faster than $\\tau_\\phi/c_\\phi$ with $c_\\phi=236$ (S152 S16), and the grain is initially at $\\phi=0$ (S174 initialization under gas)."
+  ],
+  "neglected": [
+    {
+      "effect": "Vapor storage $\\delta_wa_s\\partial_t\\rho_v$ in the deep grain (quasi-steady balance, S6)",
+      "why": "The storage time $\\delta_w\\ell_g^2/(\\epsilon_cD_v)\\le1.2\\times10^{-6}$ s is $3\\times10^{-5}$ of the smallest $\\tau_\\phi$ (0.039 s at 193 K, $\\alpha_c=1$). It only damps the depression, so dropping it is conservative. The term stays in the equations."
+    },
+    {
+      "effect": "Factor $\\rho_i-(1-\\delta_a)\\rho_v$ replaced by $\\rho_i$ in the demand",
+      "why": "Relative size $\\rho_v/\\rho_i\\le5\\times10^{-6}$."
+    },
+    {
+      "effect": "Variation of $\\tau_\\phi$ across one grain (harmonic argument of S7)",
+      "why": "$d\\ln\\rho_{vs}/dT\\approx0.17$ K$^{-1}$ at 193 K, and temperature differences across one grain are well below 1 K, so it is under about 17% of $C'$. This does not affect the finding of S8, which exceeds the bound by more than 100 times."
+    },
+    {
+      "effect": "Band demand (S152 S15 to S17) with the new normal band conductance",
+      "why": "With normal coefficient $(1-S_g)p\\ge1/2$ in the outer band, the S152 requirement $\\ge1.02\\times10^{-3}$ is met with a margin of 982. The band depression is then $10^{-3}$ of $U_{imax}\\rho_{vs}$."
+    },
+    {
+      "effect": "Temperature-gradient (Soret-like) part of the device flux",
+      "why": "$\\mathbf J_c$ uses $\\nabla\\rho_v$ only. It is a numerical device whose leak is bounded by $r_{lk}$, and the temperature gradient changes it by $O(\\rho_v\\Delta T/T)\\le0.5\\%$ of itself."
+    }
+  ],
+  "questions": [
+    {
+      "to": "user",
+      "text": "My glasses! I can't see without my glasses! With eps_g removed, I can give the grain a vapor conductance (epsilon_c) that passes RP_D: leak at most 1e-3 needs epsilon_c <= 9.3e-4. It keeps rho_v determined and the residual smooth at the indicator floor (S1 to S5). But rho_v >= 0 cannot be shown. When ice reaches a grain wall, the S174 grain-side phi diffuses into the grain and passes through the small-phi ramp of phi_e. There each unit of phi holds half a unit of ice instead of 3e-6. The water this draws from the grain vapor depresses rho_v by more than 247 times the allowed amount, and the number keeps growing as the time step shrinks (S8, S9). Fixing this needs a change outside this order, which said not to touch the phi treatment. Which change do you allow?",
+      "options": [
+        "Make phi_e linear in grains (no ramp at S_g=0); then epsilon_c in [5.4e-4, 9.3e-4] works",
+        "Count no ice in grains: weight stored ice and f_ice by S_g",
+        "Freeze grain-side phi again (drop the S174 deep-grain diffusion)",
+        "Accept a grain leak above 1e-3"
+      ]
+    },
+    {
+      "to": "foreman",
+      "text": "RP_D free-gas flux: I took it as the flux through gas of the grain's own thickness (A5). If the test instead compares with the whole sample without the grain, the ratio is about epsilon_c L/l_g. That gives 1.33e-3 for a 5 um grain in a 9 um sample at epsilon_c = 7.1e-4, so the upper bound would have to include the sample length. Which definition does the test use?"
+    },
+    {
+      "to": "foreman",
+      "text": "No *choice.json was in inputs/ (only goal.md, parameters.json, S152_answer, S164_model, S164_answer, S174_answer). I worked from the S164 model and S174. Please confirm that nothing in the choice file bears on the grain treatment."
+    },
+    {
+      "to": "foreman",
+      "text": "Params that no expression uses after this change: eps_g, eps_gc, eps_lo, L_s (l_g would appear only in the epsilon_c bound declaration, not in any equation). New names if the derivation resumes: epsilon_c (value), r_lk = 1e-3 and Q_max = 1.266 (bound only)."
+    },
+    {
+      "to": "foreman",
+      "text": "Separate from the grain vapor, RP_D holds the pores at 1.1 and 0.9 rho_vs, so U_s = +-0.1 and lam_c U_s is about 3.5, far past s_cap = 0.5. The s_bar clip is active from the first step, and a_s sits at its Min(.,1) kink at phi = 0 (no ice). Both are S107/S164 kinks in the pore too, not grain effects, but they may matter for the Newton failure as well."
+    }
+  ]
+}

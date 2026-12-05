@@ -1,0 +1,18 @@
+{
+ "id": "RP_D_series",
+ "pass": false,
+ "passed_run_test": false,
+ "check": {
+  "pass": false,
+  "error": "run stopped at t = 0 s before t_final = 1 s",
+  "exit": 1
+ },
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S175_test/RP_D_series/runs/fr_D1_series_1D_L100um_N2000/2026-12-01__12.36.57_fr_steady_vapor_1s_md_RP_D_series",
+ "wall_seconds": 19.0,
+ "error": null,
+ "details": {
+  "pass": false,
+  "error": "run stopped at t = 0 s before t_final = 1 s",
+  "exit": 1
+ }
+}

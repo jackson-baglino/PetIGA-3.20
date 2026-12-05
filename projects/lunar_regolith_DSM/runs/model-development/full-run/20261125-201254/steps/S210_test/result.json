@@ -1,0 +1,246 @@
+{
+ "id": "RP_FILM_90",
+ "pass": true,
+ "passed_run_test": true,
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S210_test/RP_FILM_90/runs/r3_CA_box24x14um_N240x140/2026-12-01__19.58.14_r3_CA_isothermal_2e5s_md_RP_FILM_90",
+  "n_snapshots": 12,
+  "snapshots": [
+   {
+    "snapshot": "contract_00000.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00001.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": 2.220446049250315e-16,
+    "film_gas_share_mean": 1.614869854000228e-16,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00121.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00184.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00247.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00310.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00374.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00437.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00500.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00563.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00627.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00690.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   }
+  ],
+  "film_tol": 0.05,
+  "grain_ice_tol": 0.01,
+  "failures": [],
+  "pass": true,
+  "exit": 0
+ },
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S210_test/RP_FILM_90/runs/r3_CA_box24x14um_N240x140/2026-12-01__19.58.14_r3_CA_isothermal_2e5s_md_RP_FILM_90",
+ "wall_seconds": 1009.6,
+ "error": null,
+ "details": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S210_test/RP_FILM_90/runs/r3_CA_box24x14um_N240x140/2026-12-01__19.58.14_r3_CA_isothermal_2e5s_md_RP_FILM_90",
+  "n_snapshots": 12,
+  "snapshots": [
+   {
+    "snapshot": "contract_00000.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00001.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": 2.220446049250315e-16,
+    "film_gas_share_mean": 1.614869854000228e-16,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00121.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00184.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00247.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00310.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00374.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00437.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00500.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00563.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00627.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00690.dat",
+    "contact_nodes": 242,
+    "bare_wall_nodes": 0,
+    "residue_ice_max": null,
+    "film_gas_share_max": -0.0,
+    "film_gas_share_mean": 0.0,
+    "grain_ice_max": 0.0
+   }
+  ],
+  "film_tol": 0.05,
+  "grain_ice_tol": 0.01,
+  "failures": [],
+  "pass": true,
+  "exit": 0
+ }
+}

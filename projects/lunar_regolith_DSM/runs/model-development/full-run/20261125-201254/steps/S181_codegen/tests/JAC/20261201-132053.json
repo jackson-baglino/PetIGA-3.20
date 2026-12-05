@@ -1,0 +1,59 @@
+{
+ "id": "JAC",
+ "claim": "The generated Jacobian of the candidate model matches central finite differences in U, U_t and both (worst relative difference below 1e-6) on a random state. A grain field (two disks) is read, so the terms in psi and grad psi are differentiated too. Only the Jacobian is graded: the self-test also prints the residual's difference from the current model when the field count matches, which a new model is expected to differ from (found when the locked JAC ran on a calibration copy, 2026-11-23).",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 10.0,
+  "grid": [
+   198,
+   149,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 88506,
+  "dofs_per_rank": 88506
+ },
+ "started": "20261201-132053",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S181_codegen/tests/JAC/20261201-132053_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S181_codegen/tests/JAC/runs/fr_JAC_sinterpair/2026-12-01__13.20.53_dtlad60_T-20_sealed_ac1e-3_dt2tau_md_JAC",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S181_codegen/tests/JAC/runs/fr_JAC_sinterpair/2026-12-01__13.20.53_dtlad60_T-20_sealed_ac1e-3_dt2tau_md_JAC",
+  "residual": {},
+  "jacobian": {
+   "U/phi": 1.493144e-07,
+   "U/rho_v": 6.626887e-08,
+   "U/T_K": 1.43046e-07,
+   "U_t/phi": 2.589734e-16,
+   "U_t/rho_v": 2.542838e-16,
+   "U_t/T_K": 2.827707e-10,
+   "both/phi": 1.167423e-09,
+   "both/rho_v": 3.789375e-09,
+   "both/T_K": 1.425885e-07
+  },
+  "residual_tol": 1e+300,
+  "jacobian_tol": 1e-06,
+  "residual_pass": true,
+  "jacobian_pass": true,
+  "pass": true,
+  "exit": 0
+ },
+ "pass": true,
+ "wall_seconds": 23.4
+}

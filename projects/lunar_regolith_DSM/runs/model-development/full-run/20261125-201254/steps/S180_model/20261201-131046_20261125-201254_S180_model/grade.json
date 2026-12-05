@@ -1,0 +1,73 @@
+{
+  "check": "model",
+  "pass": true,
+  "details": {
+    "fields": [
+      "phi",
+      "rho_v",
+      "T_K"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": true,
+      "details": [
+        "largest demonstration mesh at the expected conditions: 5.76e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip of the fields with a time derivative",
+      "pass": true,
+      "details": "worst relative error 0.00e+00 over 20 random states: fields ['T_K', 'phi', 'rho_v'] where pore_mask = 1; the output quantities after a second forward conversion where 0 < pore_mask < 1 (fields without a time derivative are solved each step and need only a finite starting value)"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "9 of 9 steps; [{'step': 'S1', 'function': 'check_names', 'rerun_ok': True, 'rerun_printed': 'undeclared names: []\\nunused params: [] ; unused functions: []\\nremoved names still present: []\\nnon-integer bare numbers in expressions: []\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_kphi', 'rerun_ok': True, 'rerun_printed': 'S179 Kphi - model Kphi (x,y,z): [0, 0, 0] ; S179 N_g - model N_g: 0\\nphi F1 - (S_g W^2 grad phi + Kphi): [0, 0, 0]\\nK_g grad phi (S174 S5) - model Kphi: [0, 0, 0]\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_storage', 'rerun_ok': True, 'rerun_printed': \"d m_t/dt - dm_dt, d e_t/dt - de_dt per g_c branch: {'phi<=1+da/4': (0, 0), 'bend': (0, 0), 'beyond': (0, 0)}\\nmax |FD(g_c) - dg_c| around the bend: 8.274037099909037e-08 ; dg_c on [0, 1+da/4]: {-1.0} ; max |g_c - (1-phi)| on [0,1]: 0.0\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_coefficients', 'rerun_ok': True, 'rerun_printed': '(5/90) 2.9155e-03 geo mean 1.2074e-04 -> 10^floor(log10) = 0.0001; margins 29.2, 20.0\\nleak r_b 5 um: 1.797e-03, 50 um: 1.800e-04; L_s at which eps_hi = 1e-4 (5 um grains): 2.631e-03 m\\ndelta_s bound s_cap - lam_c(T_hi) U_imax = 0.1994; delta_s = "
+    }
+  ],
+  "exit": 0
+}

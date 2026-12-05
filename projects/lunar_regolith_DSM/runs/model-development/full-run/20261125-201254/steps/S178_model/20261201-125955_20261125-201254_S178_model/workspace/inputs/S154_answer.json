@@ -1,0 +1,327 @@
+{
+  "status": "done",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [
+    {
+      "name": "pore_mask",
+      "latex": "P_m",
+      "meaning": "aux field: gridded grain geometry, 1 in the pore and 0 in a grain, at the mesh nodes",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "S_g",
+      "latex": "S_g",
+      "meaning": "clamped pore indicator min(max(P_m,0),1) (S135 S1)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "F_wet",
+      "latex": "F_{wet}",
+      "meaning": "wetting term of the phi equation, with the floor weighted by S_g (C1)",
+      "units": "1",
+      "typical": 1e-05
+    },
+    {
+      "name": "J_x",
+      "latex": "\\mathbf J",
+      "meaning": "S142 water flux per gas-weighted area (functions J_x, J_y, J_z); physical pore flux S_g J",
+      "units": "kg m^-2 s^-1",
+      "typical": 3e-09
+    },
+    {
+      "name": "J_gx",
+      "latex": "\\mathbf J_g",
+      "meaning": "grain-side vapor flux (C2), functions J_gx, J_gy, J_gz",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-12
+    },
+    {
+      "name": "eps_g",
+      "latex": "\\epsilon_g",
+      "meaning": "grain vapor conductance relative to D_v; a coefficient declared in resolution form that sets no mesh spacing",
+      "units": "1",
+      "typical": 0.0017
+    },
+    {
+      "name": "eps_gc",
+      "latex": "\\epsilon_{g,c}",
+      "meaning": "chosen value of eps_g, 1.7e-3 (S152 S19)",
+      "units": "1",
+      "typical": 0.0017
+    },
+    {
+      "name": "eps_lo",
+      "latex": "\\epsilon_{lo}",
+      "meaning": "lower bound on eps_g, 1.02e-3 (S152 S17)",
+      "units": "1",
+      "typical": 0.00102
+    },
+    {
+      "name": "l_g",
+      "latex": "\\ell_g",
+      "meaning": "smallest grain size, 5 um (S152 S18)",
+      "units": "m",
+      "typical": 5e-06
+    },
+    {
+      "name": "L_s",
+      "latex": "L_s",
+      "meaning": "longest sample length along a flux, 90 um (S152 S18)",
+      "units": "m",
+      "typical": 9e-05
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v(T_K)",
+      "meaning": "vapor diffusivity in air",
+      "units": "m^2 s^-1",
+      "typical": 1.1e-05
+    },
+    {
+      "name": "k_v",
+      "latex": "k_v",
+      "meaning": "thermal conductivity (S142)",
+      "units": "W m^-1 K^-1",
+      "typical": 1
+    },
+    {
+      "name": "dm_dt",
+      "latex": "\\dot m",
+      "meaning": "F0 of the water equation, time derivative of m_t (S142)",
+      "units": "kg m^-3 s^-1",
+      "typical": 1e-06
+    },
+    {
+      "name": "de_dt",
+      "latex": "\\dot e",
+      "meaning": "F0 of the energy equation, time derivative of e_t (S142)",
+      "units": "W m^-3",
+      "typical": 1
+    },
+    {
+      "name": "m_t",
+      "latex": "m_t",
+      "meaning": "stored water per unit volume (S142)",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "e_t",
+      "latex": "e_t",
+      "meaning": "stored energy per unit volume relative to T_0 (S142)",
+      "units": "J m^-3",
+      "typical": 1000
+    },
+    {
+      "name": "a_s",
+      "latex": "a_s",
+      "meaning": "gas share of the pore weight with the delta_a floor (S142)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "phi_e",
+      "latex": "\\phi_e",
+      "meaning": "stored ice content (S142)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "w_wt",
+      "latex": "w",
+      "meaning": "pore storage weight (S142)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "phi_b",
+      "latex": "\\phi_b",
+      "meaning": "phi recovered by from_contract",
+      "units": "1",
+      "typical": 0.5
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Base file and parameter sources",
+      "why": "I start from S142_model.json unchanged. Every sourced value in it is searched for in the input derivation it cites. All of them, including $\\delta_w$, $\\delta_a$, $a_k$, $\\epsilon_v$, $c_g$ and $q_2$ to $q_8$, appear in S087, which is now an input; $G_g$ appears in S048. So the S087 sources are kept as they are.",
+      "from": [
+        "given"
+      ],
+      "operation": "transcription of S142; string search of the input derivations",
+      "latex": "\\text{model}_0=\\text{S142},\\qquad \\{\\delta_w,\\delta_a,a_k,\\epsilon_v,c_g,q_{2..8},s_{cap},n_\\rho,R_{ref},h_m,\\epsilon_\\chi,R_{min},\\epsilon_q,\\ell_T,J_k,U_{imax},T_{off}\\}\\subset\\text{S087},\\ G_g\\in\\text{S048}",
+      "check": {
+        "function": "check_sources",
+        "printed": "SOURCES: sourced params whose value is not in the cited input [] ; resolution-dependent functions without a naming citation [] ; citing inputs that name them {'N_pr': ['S087'], 'Q_s': ['S087', 'S152'], 'F_wet': ['S152', 'S135'], 'J_gx': ['S152']}"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Change C1: wetting floor weighted by S_g",
+      "why": "I replace the floor $\\delta_a^2/W^2$ under the root of $F_{wet}$ by $S_g^2\\delta_a^2/W^2$, exactly as in S152 S9. This makes $F_{wet}=0$ deep in a grain, so deep-grain $\\phi$ is frozen there.",
+      "from": [
+        "S1"
+      ],
+      "operation": "substitution of the S152 S9 form into the function F_wet",
+      "latex": "F_{wet}=\\sqrt2\\,W\\cos\\theta\\,\\phi(1-\\phi)\\sqrt{|\\nabla P_m|^2+S_g^2\\delta_a^2/W^2}",
+      "check": {
+        "function": "check_c1_c2",
+        "printed": "C1/C2 vs S152 result: residuals [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] (first entry is F_wet)"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Change C2: grain-side vapor flux",
+      "why": "I add the functions $J_{g,x},J_{g,y},J_{g,z}$ of S152 S11. They are zero where $S_g=1$ and carry vapor with conductance $\\epsilon_gD_v$ inside grains, so $\\rho_v$ stays determined there.",
+      "from": [
+        "S1"
+      ],
+      "operation": "definition (transcription of S152 S11)",
+      "latex": "\\mathbf J_g=-\\epsilon_g(1-S_g)D_v(T_K)\\nabla\\rho_v",
+      "check": {
+        "function": "check_c1_c2",
+        "printed": "entries 2 to 4 of the residual list: 0, 0, 0"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Water and energy equations with J_g",
+      "why": "$\\mathbf J_g$ is added to the physical water flux, and $L_{sub}\\mathbf J_g$ to the energy flux. Each $F_1$ is minus the physical flux, so each equation stays in conservation form per unit volume.",
+      "from": [
+        "S3"
+      ],
+      "operation": "add $\\mathbf J_g$ to $F_1$ of the $\\rho_v$ and $T_K$ equations",
+      "latex": "\\dot m+\\nabla\\cdot(S_g\\mathbf J+\\mathbf J_g)=0,\\qquad \\dot e-\\nabla\\cdot\\big(k_v\\nabla T_K-L_{sub}(S_g\\mathbf J+\\mathbf J_g)\\big)=0",
+      "check": {
+        "function": "check_c1_c2",
+        "printed": "entries 5 to 10 of the residual list (water F1 + (S_g J + J_g), energy F1 - k_v grad T + L_sub (S_g J + J_g)): all 0"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Units of every term",
+      "why": "With pint, every function is evaluated with unit-carrying values. In each equation, $F_0$ and $\\nabla\\cdot F_1$ have the same units, and so do the new terms.",
+      "from": [
+        "S2",
+        "S4"
+      ],
+      "operation": "dimensional evaluation with pint",
+      "latex": "[\\mathbf J_g]=[S_g\\mathbf J]=\\mathrm{kg\\,m^{-2}\\,s^{-1}},\\quad [L_{sub}\\mathbf J_g]=[k_v\\nabla T_K]=\\mathrm{W\\,m^{-2}},\\quad [\\nabla\\cdot\\mathbf J_g]=[\\dot m]",
+      "check": {
+        "function": "check_units",
+        "printed": "UNITS: functions with wrong units [] ; phi: F0 [dimensionless], div F1 same True ; rho_v: F0 [kilogram / meter ** 3 / second], div F1 same True ; T_K: F0 [watt / meter ** 3], div F1 same True ; J_g vs S_g J, L_sub J_g vs k grad T, div J_g vs dm_dt: [True, True, True]"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Exact conservation",
+      "why": "The energy flux is $k_v\\nabla T_K$ plus $L_{sub}$ times the water $F_1$, so the latent heat moves with the water. $F_0$ is the time derivative of the stored quantities for $\\phi\\in[0,1]$. Integrating over a closed sample therefore conserves $\\int m_t$ and $\\int e_t$ exactly.",
+      "from": [
+        "S4"
+      ],
+      "operation": "symbolic comparison of fluxes; numeric chain-rule comparison of $F_0$ with $d/dt$ of $m_t$, $e_t$",
+      "latex": "F_{1,T}=k_v\\nabla T_K+L_{sub}F_{1,\\rho_v},\\qquad \\frac{d}{dt}\\int m_t\\,dV=\\frac{d}{dt}\\int e_t\\,dV=0",
+      "check": {
+        "function": "check_conservation",
+        "printed": "CONSERVATION: energy F1 - (k_v grad T + L_sub water F1) = [0, 0, 0] ; max rel |F0 - d(stored)/dt| over 30 states = 9.4e-11 (floating-point evaluation; S142 found it exact)"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "No-grain equations identical to S142",
+      "why": "With $P_m\\equiv1$ and $\\nabla P_m=0$, the expanded $F_0$ and each $F_1$ component of all three equations are subtracted symbolically from the S142 ones. Every difference is zero. Only the six water and energy $F_1$ strings and the functions $F_{wet}$ and $\\mathbf J_g$ changed.",
+      "from": [
+        "S2",
+        "S4"
+      ],
+      "operation": "substitution $P_m=1$, $\\nabla P_m=0$; symbolic subtraction term by term",
+      "latex": "P_m\\equiv1:\\ (F_0,F_1)_{\\phi,\\rho_v,T_K}-(F_0,F_1)^{S142}_{\\phi,\\rho_v,T_K}=0",
+      "check": {
+        "function": "check_no_grain",
+        "printed": "NOGRAIN: phi.F0:0, phi.F1x/y/z:0, rho_v.F0:0, rho_v.F1x/y/z:0, T_K.F0:0, T_K.F1x/y/z:0 ; functions changed or new ['F_wet','J_gx','J_gy','J_gz']"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "eps_g declared with its bounds",
+      "why": "Following the order, $\\epsilon_g$ is a param in resolution form. Its bounds are $\\epsilon_{lo}=1.02\\times10^{-3}$ (S152 S17) and $\\epsilon_q\\ell_g/L_s$ (S152 S18), its choice is $\\epsilon_{g,c}=1.7\\times10^{-3}$, elements_per_length is 1, and its description says that it sets no mesh spacing. The series leak is 3.1% (5 $\\mu$m grains) and 0.31% (50 $\\mu$m grains), as stated in the model description as a departure from brief section 3.4.",
+      "from": [
+        "S3"
+      ],
+      "operation": "numeric evaluation of the S152 bounds and value",
+      "latex": "\\epsilon_{lo}=1.02\\times10^{-3}\\le\\epsilon_g=1.7\\times10^{-3}\\le\\frac{\\epsilon_q\\ell_g}{L_s}=2.78\\times10^{-3},\\qquad \\frac{\\epsilon_gL_s}{\\ell_g}=0.031",
+      "check": {
+        "function": "check_numbers",
+        "printed": "NUMBERS: eps_hi = 2.7778e-03 ; eps_lo = 1.020e-03 <= eps_gc = 1.7e-03 <= eps_hi: True ; sqrt(eps_lo eps_hi) = 1.6833e-03 ; leak 5 um = 0.0306, 50 um = 0.00306"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Names, numbers and structure",
+      "why": "Every name used in every expression is declared before use, no bare $e$ appears, no expression holds a decimal or exponent number, and every param is used. The schema library is not installed, so the required keys and the oneOf rule were checked by reading the file.",
+      "from": [
+        "S2",
+        "S3",
+        "S4",
+        "S8"
+      ],
+      "operation": "token scan of all expressions",
+      "latex": "\\text{undeclared}=\\varnothing,\\quad \\text{bare }e=0,\\quad \\text{unused params}=\\varnothing",
+      "check": {
+        "function": "check_struct",
+        "printed": "STRUCT: jsonschema not installed ; undeclared [] ; bare e 0 ; sci-notation numbers in exprs 0 ; decimal numbers in exprs 0 ; unused params []"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Contract maps and round trip",
+      "why": "to_contract and from_contract are the S142 maps, unchanged. A composition of the maps at 45 states, including deep-grain and pore points, recovers $\\phi$ to round-off amplified by $1/(0.75\\delta_w)$, and every value is finite at $P_m=0$.",
+      "from": [
+        "S1"
+      ],
+      "operation": "composition of forward and back maps at random states",
+      "latex": "|\\phi_b-\\phi|\\le9.5\\times10^{-11},\\quad T_K,\\rho_v\\ \\text{exact}",
+      "check": {
+        "function": "check_roundtrip",
+        "printed": "ROUNDTRIP: 45 states: max |phi_b - phi| = 9.49e-11 ; max rel T_K 0.0e+00 ; max rel rho_v 0.0e+00 ; all finite True ; contract maps identical to S142: True"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief (given).",
+    "A2: As in S142 A2, $P_m$ is evaluated with the field B-spline basis ($p=2$) from control values in $\\{0,1\\}$, at the same points in to_contract and from_contract.",
+    "A3: As in S142 A3, the storage rates use the chain rule with the clamps inactive, which is exact for $\\phi\\in[0,1]$."
+  ],
+  "neglected": [
+    {
+      "effect": "Vapor leak through grains (C2)",
+      "why": "Relative series leak $\\epsilon_gL_s/\\ell_g=3.1\\times10^{-2}$ for 5 $\\mu$m grains and $3.1\\times10^{-3}$ for 50 $\\mu$m grains. It is kept in the model and stated as a departure from brief 3.4; it conserves water and energy exactly."
+    },
+    {
+      "effect": "Kink of $a_s$ at $\\phi=1$",
+      "why": "Kept unchanged so the no-grain equations stay identical to S142. It is listed in the description as the next candidate for a smooth form."
+    },
+    {
+      "effect": "Change of $F_{wet}$ by C1",
+      "why": "At most $\\tfrac{\\sqrt2}{4}|\\cos\\theta|\\delta_a(1-S_g)\\le3.5\\times10^{-6}$ (S152 S9), and zero in the pore. Kept in the model."
+    }
+  ],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "As ordered, eps_g is declared in 'resolution' form (bounds [eps_lo, eps_q*l_g/L_s], choice eps_gc = 1.7e-3, elements_per_length = 1, derived_in S152), but it is dimensionless, not a length. If the test harness computes a mesh spacing as choice/elements_per_length for every resolution param, it would get 1.7e-3 'm' from eps_g. The description says eps_g sets no mesh spacing. Please confirm that the harness takes the mesh from W only, or allow eps_g to become a plain value param (value 0.0017, source S152)."
+    },
+    {
+      "to": "foreman",
+      "text": "The lower bound eps_lo is the single number 1.02e-3 from S152 (the supremum over h -> 0 and over the ranges), not the condition-dependent S152 S17 expression. Is the constant acceptable as the resolution lower bound?"
+    },
+    {
+      "to": "foreman",
+      "text": "N_pr and Q_s are both defined in S087 (an input now), and their descriptions cite it. Every other S087 value was confirmed in S087, so no source changed. jsonschema is not installed in the sandbox, so the schema was checked by reading the file, not by a validator."
+    }
+  ]
+}
