@@ -137,6 +137,12 @@ def state_of(ledger, goal):
             st["agent_calls"] += 1
         elif e["event"] == "tests_reset":
             st["tests"] = {}
+        elif e["event"] == "tests_retest":
+            # The user reruns named tests after changing them (2026-12-06): their results are cleared and the run
+            # returns to the tests milestone, where the runner reruns every test without a result.
+            for t in e["tests"]:
+                st["tests"].pop(t, None)
+            st["milestone"] = e["milestone_to"]
         elif e["event"] == "budget_extended" and e.get("milestone"):
             st["extra_budget"][e["milestone"]] = st["extra_budget"].get(e["milestone"], 0) + int(e["extra"])
         elif e["event"] == "calls_extended":
@@ -1091,6 +1097,8 @@ def main(argv=None):
                                 "old goal is kept in the run folder and the change is a ledger event")
             p.add_argument("--decision", help="a user decision to record before resuming (e.g. overriding a "
                                               "repeat stop); written to the ledger as by the user")
+            p.add_argument("--retest", help="comma-separated locked test ids to rerun (the user changed them); "
+                                            "clears their results and returns to the tests milestone; with --reason")
     a = ap.parse_args(argv)
     if a.cmd == "start":
         goal = load_goal(a.goal, a.dev)
@@ -1135,6 +1143,17 @@ def main(argv=None):
         ledger.add("calls_extended", extra=int(a.extend_calls), by="user", reason=a.reason)
     if getattr(a, "decision", None):
         ledger.add("user_decision", text=a.decision, by="user")
+    if getattr(a, "retest", None):
+        if not a.reason:
+            sys.exit("--retest needs --reason (it is recorded in the ledger as the user's decision)")
+        ids = [t.strip() for t in a.retest.split(",") if t.strip()]
+        bad = [t for t in ids if t not in goal["tests"]["ids"]]
+        idx = [i for i, m in enumerate(goal["milestones"]) if m.get("auto") == "tests"]
+        if bad or not ids or not idx:
+            sys.exit(f"--retest: unknown test ids {bad}, none given, or the goal has no tests milestone")
+        lock = ROOT / Path(goal["tests"]["tests_json"]).with_suffix(".json.lock")
+        ledger.add("tests_retest", tests=ids, milestone_to=idx[0], by="user", reason=a.reason,
+                   tests_lock_sha256=agentlib.sha256(lock) if lock.is_file() else None)
     if getattr(a, "answer", None):
         st = state_of(ledger, goal)
         for item in a.answer:

@@ -257,6 +257,20 @@ class Runner(unittest.TestCase):
         self.assertEqual(RL.state_of(led2, goal)["extra_calls"], 40)
         self.assertEqual(led2.verify(), [])
 
+    def test_retest_clears_named_tests_and_returns_to_the_tests_milestone(self):
+        goal = {"milestones": [{"id": "model"}, {"id": "tests", "auto": "tests"}]}
+        led = RL.Ledger(self.dir / "ledger.jsonl")
+        for t in ("W1", "GT1"):
+            led.add("step_end", step_id=t, milestone_id="tests", kind="test", test_id=t, verdict="PASS",
+                    objective_key=f"test:{t}")
+        led.add("advance", to=2, by="runner")
+        self.assertEqual(RL.state_of(led, goal)["milestone"], 2)
+        led.add("tests_retest", tests=["GT1"], milestone_to=1, by="user", reason="changed")
+        st = RL.state_of(led, goal)
+        self.assertEqual(st["milestone"], 1)
+        self.assertEqual(st["tests"], {"W1": "PASS"})
+        self.assertEqual(led.verify(), [])
+
     def test_failure_kind_names_a_setup_crash_without_numbers(self):
         sdir = self.dir / "S027_test"
         sdir.mkdir()
