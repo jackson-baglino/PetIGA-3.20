@@ -77,7 +77,7 @@
    "id": "RP_E",
    "claim": "Energy is conserved through phase change: in the same box without the grain, the change of sensible heat plus the latent heat of the water that changed phase is zero to 5 % of the latent part, and water is conserved as in R3W. Judged (2026-12-04) on the water the model itself stores (rho_i q_c + rho_v A_v at the Gauss points, stored_water.py): it changes by at most 2 % of the water that changed phase; and the output fractions follow it to 50 % of that water.",
    "runner": "solver",
-   "geometry": "r3_box20um_N134",
+   "geometry": "r3_box20um_N200",
    "experiment": "r3_closed_20s",
    "flags": [
     "-residual_model",
@@ -97,17 +97,17 @@
     "-gen_theta",
     "1.5707963267948966",
     "-gen_h_m",
-    "1.492537313432836e-07",
+    "1e-07",
     "-gen_W",
-    "1.492537313432836e-07",
+    "1.5e-07",
     "-gen_xi_g",
-    "1.492537313432836e-07",
+    "1.5e-07",
     "-gen_ell_s",
-    "6.108472217815262e-07",
+    "5e-07",
     "-gen_bounds_margin",
     "0.05"
    ],
-   "ranks": 1,
+   "ranks": 4,
    "wall_minutes": 25,
    "setup": "setup_W.py",
    "setup_args": [
@@ -117,7 +117,11 @@
     "--model",
     "candidate",
     "--rho-v-frac",
-    "0.99"
+    "0.99",
+    "--geometry",
+    "r3_box20um_N200",
+    "--W",
+    "1.5e-7"
    ],
    "check": "check_W.py",
    "check_args": [
@@ -134,7 +138,7 @@
     "--out-tol",
     "0.5"
    ],
-   "author": "main session, 2026-11-29 night: repair list for the agents (from R3E); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user",
+   "author": "2026-12-06: replaced by draft R3_E_pf, which meets the preflight rules and passed on the S230 model (~/SimulationResults/review_scratch/2026-12-06_run3_pf_drafts/R3_E_pf). Draft: main session, 2026-12-06: draft of RP_E that meets the preflight rules (h 0.1 um and W 0.15 um: 6.2 elements across the band, was 4.2); otherwise as RP_E. Previous version: main session, 2026-11-29 night: repair list for the agents (from R3E); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user",
    "preflight": {
     "drive": -0.01
    }
@@ -143,8 +147,8 @@
    "id": "RP_GT_R5",
    "claim": "Gibbs-Thomson: vapor in a closed box equilibrates with an ice disk of radius 5 um at rho_v/rho_vs - 1 = d0/R (0.000203) to 8 %, settled to 10 % of d0/R between the last two snapshots, with the disk radius within 10 % of its start. No grain.",
    "runner": "solver",
-   "geometry": "r3_GT_box22um_N147",
-   "experiment": "r3_GT_isothermal_2e4s",
+   "geometry": "r3_GT_box22um_N220",
+   "experiment": "r3_GT_isothermal_2e4s_2tau",
    "flags": [
     "-residual_model",
     "generated",
@@ -163,28 +167,30 @@
     "-gen_theta",
     "1.5707963267948966",
     "-gen_h_m",
-    "1.4965986394557823e-07",
+    "1e-07",
     "-gen_W",
-    "1.4965986394557823e-07",
+    "1.5e-07",
     "-gen_xi_g",
-    "1.4965986394557823e-07",
+    "1.5e-07",
     "-gen_ell_s",
-    "6.116777418411966e-07",
+    "5e-07",
     "-gen_bounds_margin",
     "0.05"
    ],
-   "ranks": 1,
+   "ranks": 4,
    "wall_minutes": 30,
    "setup": "setup_GT.py",
    "setup_args": [
     "--id",
     "RP_GT_R5",
     "--geometry",
-    "r3_GT_box22um_N147",
+    "r3_GT_box22um_N220",
     "--radius",
     "5e-06",
     "--model",
-    "candidate"
+    "candidate",
+    "--W",
+    "1.5e-7"
    ],
    "check": "check_GT.py",
    "check_args": [
@@ -197,7 +203,7 @@
     "--d0",
     "1.0151700098076286e-09"
    ],
-   "author": "main session, 2026-11-29 night: repair list for the agents (from R3GT_R5); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user",
+   "author": "2026-12-06: replaced by draft R3_GT_R5_pf, which meets the preflight rules and passed on the S230 model (~/SimulationResults/review_scratch/2026-12-06_run3_pf_drafts/R3_GT_R5_pf). Draft: main session, 2026-12-06: draft of RP_GT_R5 that meets the preflight rules (h 0.1 um and W 0.15 um: 6.2 elements across the band, was 4.2; dtmax 336 s = 2 tau_phi, was 1000 s); otherwise as RP_GT_R5. Previous version: main session, 2026-11-29 night: repair list for the agents (from R3GT_R5); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user",
    "preflight": {
     "drive": 0.0
    }
@@ -206,8 +212,8 @@
    "id": "RP_GT_R10",
    "claim": "Gibbs-Thomson: vapor in a closed box equilibrates with an ice disk of radius 10 um at rho_v/rho_vs - 1 = d0/R (0.000102) to 8 %, settled to 10 % of d0/R between the last two snapshots, with the disk radius within 10 % of its start. No grain.",
    "runner": "solver",
-   "geometry": "r3_GT_box32um_N214",
-   "experiment": "r3_GT_isothermal_2e4s",
+   "geometry": "r3_GT_box32um_N320",
+   "experiment": "r3_GT_isothermal_2e4s_2tau",
    "flags": [
     "-residual_model",
     "generated",
@@ -226,28 +232,30 @@
     "-gen_theta",
     "1.5707963267948966",
     "-gen_h_m",
-    "1.4953271028037383e-07",
+    "1e-07",
     "-gen_W",
-    "1.4953271028037383e-07",
+    "1.5e-07",
     "-gen_xi_g",
-    "1.4953271028037383e-07",
+    "1.5e-07",
     "-gen_ell_s",
-    "6.11417840515743e-07",
+    "5e-07",
     "-gen_bounds_margin",
     "0.05"
    ],
-   "ranks": 2,
+   "ranks": 6,
    "wall_minutes": 30,
    "setup": "setup_GT.py",
    "setup_args": [
     "--id",
     "RP_GT_R10",
     "--geometry",
-    "r3_GT_box32um_N214",
+    "r3_GT_box32um_N320",
     "--radius",
     "1e-05",
     "--model",
-    "candidate"
+    "candidate",
+    "--W",
+    "1.5e-7"
    ],
    "check": "check_GT.py",
    "check_args": [
@@ -260,7 +268,7 @@
     "--d0",
     "1.0151700098076286e-09"
    ],
-   "author": "main session, 2026-11-29 night: repair list for the agents (from R3GT_R10); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user",
+   "author": "2026-12-06: replaced by draft R3_GT_R10_pf, which meets the preflight rules and passed on the S230 model (~/SimulationResults/review_scratch/2026-12-06_run3_pf_drafts/R3_GT_R10_pf). Draft: main session, 2026-12-06: draft of RP_GT_R10 that meets the preflight rules (h 0.1 um and W 0.15 um: 6.2 elements across the band, was 4.2; dtmax 336 s = 2 tau_phi, was 1000 s); otherwise as RP_GT_R10. Previous version: main session, 2026-11-29 night: repair list for the agents (from R3GT_R10); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user",
    "preflight": {
     "drive": 0.0
    }
@@ -269,8 +277,8 @@
    "id": "RP_GT_m60_T0m20",
    "claim": "Gibbs-Thomson at the local temperature, not the reference temperature: R3GT_R5_m60 with the model's reference temperature temp0 at -20 C while the gas is at -60 C. The vapor must still settle at d0(-60 C)/R = 0.0002411, to 8 %; a model that fixed d0 and rho_vs at temp0 would give d0(-20 C)/R = 0.0002030, 16 % low, and fail.",
    "runner": "solver",
-   "geometry": "r3_GT_box22um_N147",
-   "experiment": "r3_GT_isothermal_m60C",
+   "geometry": "r3_GT_box22um_N220",
+   "experiment": "r3_GT_isothermal_m60C_2tau",
    "flags": [
     "-residual_model",
     "generated",
@@ -289,32 +297,34 @@
     "-gen_theta",
     "1.5707963267948966",
     "-gen_h_m",
-    "1.4965986394557823e-07",
+    "1e-07",
     "-gen_W",
-    "1.4965986394557823e-07",
+    "1.5e-07",
     "-gen_xi_g",
-    "1.4965986394557823e-07",
+    "1.5e-07",
     "-gen_ell_s",
-    "6.116777418411966e-07",
+    "5e-07",
     "-gen_bounds_margin",
     "0.05",
     "-gen_temp0",
     "-20"
    ],
-   "ranks": 1,
+   "ranks": 4,
    "wall_minutes": 30,
    "setup": "setup_GT.py",
    "setup_args": [
     "--id",
     "RP_GT_m60_T0m20",
     "--geometry",
-    "r3_GT_box22um_N147",
+    "r3_GT_box22um_N220",
     "--radius",
     "5e-06",
     "--temp",
     "-60",
     "--model",
-    "candidate"
+    "candidate",
+    "--W",
+    "1.5e-7"
    ],
    "check": "check_GT.py",
    "check_args": [
@@ -327,7 +337,7 @@
     "--d0",
     "1.2056781045404698e-09"
    ],
-   "author": "main session, 2026-11-29 night: repair list for the agents (from R3GT_R5_m60_T0m20); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user",
+   "author": "2026-12-06: replaced by draft R3_GT_m60_pf, which meets the preflight rules and passed on the S230 model (~/SimulationResults/review_scratch/2026-12-06_run3_pf_drafts/R3_GT_m60_pf). Draft: main session, 2026-12-06: draft of RP_GT_m60_T0m20 that meets the preflight rules (h 0.1 um and W 0.15 um: 6.2 elements across the band, was 4.2; dtmax 2.48e4 s = 2 tau_phi at -60 C, was 6.765e4 s); otherwise as RP_GT_m60_T0m20. Previous version: main session, 2026-11-29 night: repair list for the agents (from R3GT_R5_m60_T0m20); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user",
    "preflight": {
     "drive": 0.0
    }
@@ -588,7 +598,8 @@
    "author": "main session, 2026-12-01: the user ruled that grains admit no vapor leak; run 2's D1_series on run 3's setup, gate 1e-3",
    "preflight": {
     "exempt": {
-     "start_drive": "1D steady vapor diffusion between two held vapor densities: the start is the initial guess of a steady state, not a state at rest"
+     "start_drive": "1D steady vapor diffusion between two held vapor densities: the start is the initial guess of a steady state, not a state at rest",
+     "band_elements": "user, 2026-12-06: 1D test, 12.5 elements across the band, finer than the 10-element maximum; more resolution only adds accuracy and costs nothing in 1D"
     }
    }
   },
@@ -783,7 +794,7 @@
    "claim": "Wetting at 60 deg: a 90 deg half-disk of ice (radius 5 um, ice field continued into the grain) on a flat grain, with a prescribed contact angle of 60 deg and alpha_c = 1 (fast relaxation), reaches 60 deg to 5 deg by 2e4 s and settles (under 1 deg between the last two snapshots), with no gas film under it, no ice left on the grain beside it, and its stored water conserved. 2026-12-04 critic review: at 90 deg the wetting term is zero; a cap started at its equilibrium shape at alpha_c = 1e-3 barely moves.",
    "runner": "solver",
    "geometry": "r3_CA_box24x14um_N240x140",
-   "experiment": "r3_CA_isothermal_2e4s",
+   "experiment": "r3_CA_isothermal_2e5s",
    "flags": [
     "-residual_model",
     "generated",
@@ -798,7 +809,7 @@
     "-initial_cond",
     "studies/full_run/data/RP_CA_60/state.dat",
     "-gen_alpha_c",
-    "1.0",
+    "1e-3",
     "-gen_theta",
     "1.0471975511965976",
     "-gen_h_m",
@@ -827,7 +838,7 @@
     "--model",
     "candidate",
     "--alpha-c",
-    "1.0",
+    "1e-3",
     "--extend-phi"
    ],
    "check": "check_CA.py",
@@ -849,7 +860,7 @@
     "--model",
     "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/models/candidate.json"
    ],
-   "author": "main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_CA_60); provisional, to be re-locked by the user",
+   "author": "2026-12-06: replaced by draft R3_CA_60_ac3, which meets the preflight rules and passed on the S230 model (~/SimulationResults/review_scratch/2026-12-06_run3_ca_ac3/R3_CA_60_ac3). Draft: main session, 2026-12-06: draft of RP_CA_60 at alpha_c 1e-3 and 2e5 s (as RP_CA_90), at the user's request, because the audit critic noted that alpha_c = 1 is outside the kinetic-share bound at W = 1.5e-7 m. Previous version: main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_CA_60); provisional, to be re-locked by the user",
    "preflight": {
     "drive": "cap",
     "theta_deg": 60.0
@@ -860,7 +871,7 @@
    "claim": "Wetting at 120 deg: a 90 deg half-disk of ice (radius 5 um, ice field continued into the grain) on a flat grain, with a prescribed contact angle of 120 deg and alpha_c = 1 (fast relaxation), reaches 120 deg to 5 deg by 2e4 s and settles (under 1 deg between the last two snapshots), with no gas film under it, no ice left on the grain beside it, and its stored water conserved. 2026-12-04 critic review: at 90 deg the wetting term is zero; a cap started at its equilibrium shape at alpha_c = 1e-3 barely moves.",
    "runner": "solver",
    "geometry": "r3_CA_box24x14um_N240x140",
-   "experiment": "r3_CA_isothermal_2e4s",
+   "experiment": "r3_CA_isothermal_2e5s",
    "flags": [
     "-residual_model",
     "generated",
@@ -875,7 +886,7 @@
     "-initial_cond",
     "studies/full_run/data/RP_CA_120/state.dat",
     "-gen_alpha_c",
-    "1.0",
+    "1e-3",
     "-gen_theta",
     "2.0943951023931953",
     "-gen_h_m",
@@ -904,7 +915,7 @@
     "--model",
     "candidate",
     "--alpha-c",
-    "1.0",
+    "1e-3",
     "--extend-phi"
    ],
    "check": "check_CA.py",
@@ -926,7 +937,7 @@
     "--model",
     "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/models/candidate.json"
    ],
-   "author": "main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_CA_120); provisional, to be re-locked by the user",
+   "author": "2026-12-06: replaced by draft R3_CA_120_ac3, which meets the preflight rules and passed on the S230 model (~/SimulationResults/review_scratch/2026-12-06_run3_ca_ac3/R3_CA_120_ac3). Draft: main session, 2026-12-06: draft of RP_CA_120 at alpha_c 1e-3 and 2e5 s (as RP_CA_90), at the user's request, because the audit critic noted that alpha_c = 1 is outside the kinetic-share bound at W = 1.5e-7 m. Previous version: main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_CA_120); provisional, to be re-locked by the user",
    "preflight": {
     "drive": "cap",
     "theta_deg": 120.0
@@ -1007,7 +1018,7 @@
     "--footprint-min",
     "8e-06"
    ],
-   "author": "main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_CA_90_undercut); provisional, to be re-locked by the user; 2026-12-05: gas layer 0.3 um -> 1.5 um (it was 2 W thick, overlapping interfaces) and a footprint gate",
+   "author": "2026-12-06: replaced by draft R3_UC_pf, which meets the preflight rules and passed on the S230 model (~/SimulationResults/review_scratch/2026-12-06_run3_pf_drafts/R3_UC_pf). Draft: main session, 2026-12-06: draft of RP_CA_90_undercut that meets the preflight rules (the gas starts at the equilibrium of the cap left after the cut, not of the uncut cap (setup_CA.py, 2026-12-06)); otherwise as RP_CA_90_undercut. Previous version: main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_CA_90_undercut); provisional, to be re-locked by the user; 2026-12-05: gas layer 0.3 um -> 1.5 um (it was 2 W thick, overlapping interfaces) and a footprint gate",
    "preflight": {
     "drive": "cap",
     "theta_deg": 90.0
@@ -1195,9 +1206,11 @@
    "author": "main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_D_5um); provisional, to be re-locked by the user",
    "preflight": {
     "exempt": {
-     "start_drive": "1D steady vapor diffusion between two held vapor densities: the start is the initial guess of a steady state, not a state at rest"
+     "start_drive": "1D steady vapor diffusion between two held vapor densities: the start is the initial guess of a steady state, not a state at rest",
+     "band_elements": "user, 2026-12-06: 1D test, 12.5 elements across the band, finer than the 10-element maximum; more resolution only adds accuracy and costs nothing in 1D"
     }
    }
   }
- ]
+ ],
+ "preflight_gate": true
 }
