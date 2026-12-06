@@ -1,10 +1,10 @@
 # The spring case, open box (user, 2026-12-06): T = -20 C at the start and on every wall, rho_v held at saturation
 # (rho_vs(-20 C), flat ice) on every wall, 24 h of simulated time. The wall values are -gen_dirichlet flags of the run.
-# dtmax = 2 tau_phi = 336 s at W = 0.15 um, alpha_c 1e-3, -20 C (preflight dtmax). Snapshots about every hour.
+# dtmax = 2 tau_phi = 336 s at W = 0.15 um, alpha_c 1e-3, -20 C (preflight dtmax). Snapshots every 15 min (97; critic review 2026-12-06: hourly snapshots could miss a transient film, tau_phi about 169 s); about 50 MB each, 4.9 GB in all.
 -temp -20.0
 -humidity 1.0
 -grad_temp0 0.0,0.0,0.0
 -t_final 86400.0
 -dtmax 336.0
 -outp 0
--n_out 25
+-n_out 97
