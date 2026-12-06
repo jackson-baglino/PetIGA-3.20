@@ -1,0 +1,20 @@
+# Sintering pair with sediment cores, for the full run's model (user's request, 2026-11-24): the case that gave the
+# three-phase model the most trouble (spurious air bubbles forming in the ice and moving to the ice-sediment
+# interface; diag commit cdc2dabe, ic sed_core_pair, 2026-10-17). Same geometry as that case:
+#   box 100 x 62.5 um; two ice grains, radius 18.75 um, centred on the mid-line, tangent at x = 50 um;
+#   each with a centred sediment core of radius 9.375 um (the fixed grain field psi).
+# Interface width of the full run's model (eps = 0.8584 um at -20 C, alpha_c = 1e-3; the old case used 0.466 um),
+# mesh as the demonstration: 334 x 208 quadratic elements, h = 0.3 um = eps/2.9;
+# 336 x 210 nodes x 3 = 211,680 unknowns = 52,920 per rank on 4 ranks.
+# Initial state written by studies/full_run/diagnostics/setup_sedcore_pair.py.
+-ic_type ice_slab
+-dim 2
+-Lx 1.0e-4
+-Ly 6.25e-5
+-Lz 0
+-Nx 334
+-Ny 208
+-Nz 1
+-periodic 0
+-eps 8.584e-7
+-delt_t 1.0e-4

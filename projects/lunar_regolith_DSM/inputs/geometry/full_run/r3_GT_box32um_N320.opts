@@ -1,0 +1,15 @@
+# Run-3 Gibbs-Thomson test: closed 32 um square box, no grain; pore_mask and start from setup_GT.py.
+# 320 x 320 quadratic elements, h = 0.1 um; W = 0.15 um gives 6.2 elements across
+# the ice band (user's rule: 5 to 10; preflight band_elements). 103684 nodes x 4 fields = 414736 unknowns.
+# 2026-12-06: the earlier mesh (W = h) had 4.2 elements across the band, which the preflight rejects.
+-ic_type ice_slab
+-dim 2
+-Lx 3.2e-05
+-Ly 3.2e-05
+-Lz 0
+-Nx 320
+-Ny 320
+-Nz 1
+-periodic 0
+-eps 8.584e-7
+-delt_t 1.0e-5

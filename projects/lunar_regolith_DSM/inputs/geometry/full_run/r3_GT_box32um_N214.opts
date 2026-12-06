@@ -1,0 +1,15 @@
+# Run-3 Gibbs-Thomson test: closed 32 um square box, 214 x 214 quadratic elements,
+# h = 0.1495 um <= 0.15 um (run 3's mesh spacing, W = h); 46656 nodes x 4 fields = 186624 unknowns
+# on 2 rank(s). No grain; the disk edge stays >= 6 um from every wall. pore_mask and the initial state
+# come from setup_GT.py.
+-ic_type ice_slab
+-dim 2
+-Lx 3.2e-05
+-Ly 3.2e-05
+-Lz 0
+-Nx 214
+-Ny 214
+-Nz 1
+-periodic 0
+-eps 8.584e-7
+-delt_t 1.0e-5
