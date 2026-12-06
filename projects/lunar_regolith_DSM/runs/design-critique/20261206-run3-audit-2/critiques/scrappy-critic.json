@@ -1,0 +1,284 @@
+{
+  "findings": [
+    {
+      "id": "F1",
+      "area": "checks",
+      "where": "Part 8 tests_repair.json comment and every 'author' field: 'locked provisionally by the main session… to be re-locked by the user'; digest commits 8d429c65, 65a77f9b, df34f0ce, 0519231f (2026-12-05); user decision 2026-12-06T09:51; Part 1 §2 M5: 'tolerances are set by the user, so the coder cannot loosen them'",
+      "severity": "critical",
+      "problem": "The main session rewrote, relaxed and relocked the acceptance tests in response to the model's failures. The run then recorded 'success' against these tests, which the user never locked and which were not written blind to the model.",
+      "failure_scenario": "S217 and S245 failed RP_CA_90_undercut. The main session then rebuilt the test start (gap 0.3→1.5 µm, smooth profile), loosened the water gate ('also accepts 1e-5 of the ice mass that moved'), and moved RP_W/RP_E from counting output fractions to counting the model's own stored water. It checked the S230 model against the new test in-session and only then relocked. Each change may be justified, but nothing separates 'the test was wrong' from 'the test was fitted to this model'. The success stop passes because the runner sees only PASS flags.",
+      "fix": "Count a run as successful only when the user locks the final tests_repair.json, recorded by hash as a ledger event. Any edit to a locked test after a model has run on it writes a 'test_changed' event with the diff and the reason, and sets the run's status back to provisional until the user re-locks.",
+      "confidence": "high",
+      "source": null
+    },
+    {
+      "id": "F2",
+      "area": "robustness",
+      "where": "Part 7 state_of/loop: 'tests_reset' is written only when 'step[\"kind\"] in (\"model\",) and r[\"verdict\"] == \"PASS\"'; st['tests'][test_id] is keyed by id only; digest: S230 tests rerun from 2026-12-05T10:17, relocks at 12:35–13:02, success 2026-12-06",
+      "severity": "critical",
+      "problem": "A test verdict is not tied to the test definition, setup, check script or generated code it ran on, and editing tests_repair.json does not reset verdicts. So the final 'every locked test passed' can mix results from different versions of the test file.",
+      "failure_scenario": "Tests that passed on the S230 code before the 12:35–13:02 relocks kept PASS after the water gate and the undercut start changed. RP_CA_90_undercut's claim in the digest at S217 ('pore rows within 0.3 um of the wall') differs from the locked claim (1.5 µm), under the same id. A third party rerunning from the recorded files cannot tell which version produced which verdict. The check also reads the model from a mutable 'candidate.json' at an absolute path in a user worktree.",
+      "fix": "In each test step_end, record sha256 of the test entry, setup script, check script, generated code and model.json. On resume, reset any verdict whose hashes no longer match. Copy the model and check inputs into the step folder and pass relative paths in place of the absolute worktree path.",
+      "confidence": "high",
+      "source": null
+    },
+    {
+      "id": "F3",
+      "area": "checks",
+      "where": "Part 8 RP_W/RP_E claim: 'Judged (2026-12-04) on the water the model itself stores (rho_i q_c + rho_v A_v…, stored_water.py)… the output fractions follow it to 50 % of that water'; check_args '--model …candidate.json', '--out-tol 0.5'; Part 2 §8: 'Each compares the model with an answer that does not come from the model'",
+      "severity": "critical",
+      "problem": "The water test now measures conservation of a quantity the model under test defines for itself, and the only check against the independent output fractions allows a 50 % mismatch.",
+      "failure_scenario": "Suppose a model's storage term leaves out vapor held in the diffuse grain band, or has a wrong A_v. Its equations still conserve 'its own' water to rounding error, so RP_W, RP_E and every 'stored water is conserved' clause in the CA/CORE tests pass. Physical water (ice plus vapor from the output contract) can drift by up to half the water that changed phase. Brief §15.1 already says the fractions 'still differ slightly from the stored water next to the grain surface'.",
+      "fix": "Keep the stored-water gate, and add a gate that the output-contract water (computed from fractions without clipping) changes by at most a few percent of the moved water. Also add a script check that at t=0 the stored-water expression equals the output-contract water integral, so the model's storage definition is verified, not trusted.",
+      "confidence": "high",
+      "source": null
+    },
+    {
+      "id": "F4",
+      "area": "checks",
+      "where": "Part 7 execute(): 'The agents never see a test's measured or expected numbers'; but test_claim() is put into the foreman's message, and claims contain numbers ('d0/R (0.000203) to 8 %', 'within 10 % of the starting gap', 'below 1e-3'); user decisions 2026-12-05T09:17/09:32 ('U_s is about -1.65e-4', 'free-surface speed of about 4.8e-11 m/s'), 2026-12-06 ('contact angle 90.5 deg, stored water change 3e-7')",
+      "severity": "major",
+      "problem": "The rule that agents never see test numbers is broken by the test claims themselves and by user decisions shown verbatim to the foreman, which is fed into work orders. The answer-key protection is much weaker than the runner's comment says.",
+      "failure_scenario": "The foreman gets 'settle at d0/R = 0.000203 to 8 %' and measured offsets from the stalled state. It names the target in an objective, and the mathematician tunes a resolution length or a smoothing constant until the vapor offset lands inside 8 %. No grader detects tuning to a leaked target.",
+      "fix": "Keep two claim texts per test: a numberless 'agent_claim' shown to agents, and the full claim kept for the record. Run user decisions through the same NUMBER_RE masking used in failure_kind() before they reach summary_for_foreman, or record them as a separate non-agent note.",
+      "confidence": "high",
+      "source": null
+    },
+    {
+      "id": "F5",
+      "area": "checks",
+      "where": "Digest: 'Questions: 342 closed (by {foreman: 341, user: 1})'; Part 7 validate_decision 'answer' accepts any text with a 'brief_section'; Part 4: the foreman must never 'try to do the work yourself (derive…)'",
+      "severity": "major",
+      "problem": "Almost every question the mathematician raised was closed by the tool-less foreman. The only check is that it named a section of the brief, so physics doubts can be closed by an unchecked answer and the model built on it.",
+      "failure_scenario": "The runner's own comment cites a first-run mathematician who asked the question that would have exposed a factor-of-2 error. Here the foreman can answer such a question with 'brief §3.3: yes', the runner accepts it because a section is named, and the next model step goes ahead. Nothing in the report flags that the answer was the foreman's judgment.",
+      "fix": "Let the foreman close by 'answer' only questions about procedure or scope. A question that names a symbol, equation or factor must be closed by a passing derive step or deferred. List every foreman answer with its section in the run report as 'not checked by any script'.",
+      "confidence": "medium",
+      "source": null
+    },
+    {
+      "id": "F6",
+      "area": "checks",
+      "where": "Digest user decision 2026-11-28T12:38 ('the self-test step is now h = 1e-6'); 2026-11-30T10:16 ('rho_v columns with respect to rho_v alone or rho_v_t alone agree to about 1e-4, but with rho_v and rho_v_t perturbed together… differ by about 3e-2'); Part 1 §2 M5 'Full Jacobian: …including the shift terms'",
+      "severity": "major",
+      "problem": "The codegen Jacobian check passed models whose Jacobian was wrong at the tests' own starting states when u and u_t were perturbed together. Its finite-difference step was also changed after a failure, so the check that gates the code milestone does not test what M5 demands.",
+      "failure_scenario": "S142 passed codegen. At RP_W's initial state, the combined (rho_v, rho_v_t) column was off by 3e-2, Newton's line search rejected every step, and the main session had to find this by hand. A wrong shift term could equally slip through on a state where it happens to be small.",
+      "fix": "Run the Jacobian check on dF/du + a·dF/du_t with u and u_t perturbed together. Evaluate it at each locked test's initial state as well as a random state, and judge it by the minimum relative error over a sweep of h (for example 1e-4…1e-9), so round-off cannot fail it and a single tuned h cannot pass it.",
+      "confidence": "high",
+      "source": null
+    },
+    {
+      "id": "F7",
+      "area": "robustness",
+      "where": "Part 7 validate_decision: 'inputs {missing} are not passing steps'; execute() passes outputs only from state['outputs'], which holds PASS only; digest S065, S068, S097, S122, S141 blocked ('The S064 answer is not in inputs/', 'The S140 model.json is not in inputs/')",
+      "severity": "major",
+      "problem": "A retry cannot see the attempt it is meant to fix, because failed outputs are never passed on. The foreman's 'change one thing' instruction (Part 4 §2) is therefore impossible, and each such order burns a step and a call on a 'blocked' answer.",
+      "failure_scenario": "The foreman dispatches 'retry S064 with one change; everything else as in S064'. The mathematician correctly refuses to rebuild S064 from memory and returns blocked. This happened at least five times across the model and tests milestones.",
+      "fix": "When a step's objective names an earlier failed step of the same kind, or the foreman lists it in a new 'revise' field, attach that step's answer.json/model.json and its grader message, marked FAILED. This needs no new grading rules.",
+      "confidence": "high",
+      "source": null
+    },
+    {
+      "id": "F8",
+      "area": "robustness",
+      "where": "Part 7 objective_key: 'f\"{step[\"kind\"]}:{… or step[\"objective\"][:80]}\"' used by after_step's repeat and attempts rules; digest S121, S136, S153, S227 all fail \"params.delta_w: source 'S087' is not a derivation step given as input\"",
+      "severity": "major",
+      "problem": "The repeat and attempts stops are keyed on the first 80 characters of the foreman's objective text, so rewording a step defeats them. The same structural failure recurred four times over five days without a stop or an automatic fix.",
+      "failure_scenario": "Each model step got a reworded objective, so no two had the same objective_key. The d9537907 fix (inherit the last passing model's inputs) did not cover a cited step that was never an input, so S227–S229 failed the same way. In the end the main session had to instruct the foreman (2026-12-05T10:17).",
+      "fix": "Detect repeats by signature() over consecutive steps of the same kind within a milestone, whatever the objective. Also have the runner read 'source': 'Sxxx' references in model.json and add those steps as inputs automatically before grading.",
+      "confidence": "high",
+      "source": null
+    },
+    {
+      "id": "F9",
+      "area": "checks",
+      "where": "Part 1 §3.3 routes 'test: to the verifier'; Part 7 has no test route, and the foreman sees only 'FAILED (failure kind). It checks: <claim>'; user decision 2026-12-06 ('Stop the work of S249 and S250… The failure of RP_CA_90_undercut at 0 % of its time was the test's start, not the model')",
+      "severity": "major",
+      "problem": "The built runner has no way to suspect a test. The foreman is shown nothing that separates a bad start from a bad model, so every test fault went to the mathematician as a modeling task until a person stepped in.",
+      "failure_scenario": "S245 failed at 0 % of simulated time because two diffuse interfaces were 2W apart in the start state. The foreman dispatched S249/S250 to derive a model-owned conversion of gridded data, which would have changed the model to fit a broken test, until the user stopped it.",
+      "fix": "Add a script step kind 'qualify_test' (see F11) that the runner runs automatically when a test fails at 0 % or in its setup. It returns categorical verdicts (start violates the separation rule / resolution rule / first Newton step fails on the reference model) without numbers. A 'test-suspect' verdict stops the run for the user instead of starting a model repair.",
+      "confidence": "high",
+      "source": null
+    },
+    {
+      "id": "F10",
+      "area": "checks",
+      "where": "Q1, the whole digest: 21 user decisions, 15 extensions, 4 goal changes, 1 question, 25 stops, 79 commits",
+      "severity": "major",
+      "problem": "Outside inputs fall into a few root causes, and most of them were fixable before the run.",
+      "failure_scenario": "DESIGN/RUNNER: failed outputs not passable (F7); cited derive steps not inherited (d9537907, decision 12-05T10:17); foreman not shown user decisions, so it twice repeated a route the user had ruled out (d636b4db, decision 11-27T16:13); repeat stop fired on tests (ab0929fb, decisions 11-29T23:38, 11-30T00:07, 00:38); idle time counted as work (d9a3305c, 13762652, stop 11-29T21:53); no --extend-calls or --new-goal (7981cc38, f7425671); a mid-run runner commit voided the red-team PASS (config stop 11-30T10:44); no test-suspect route (F9). AGENT INSTRUCTIONS: the foreman ordered 'as in S0xx' retries; it pursued a model fix for a test fault (S249/S250); the mathematician left cited steps out of its inputs. TESTS: bad starts and insensitive checks (F11): about 25 of the commits plus decisions 11-30T10:16, 12-01T11:49, 12-06. GRADERS: model grader faults (d96163c8, 77d8f7c4, 4f5f4ced, 492fcae9, 0c8eedca, 67412a06; decisions 11-26T09:55, 11-27T17:40, 11-28T09:34); derivation grader (6d365cf1); Jacobian FD step (decision 11-28T12:38). INPUTS: scanned PDF with no text layer (decision 11-25T21:21); literature coefficients that cannot be quoted, so the user picked the laws (decisions 11-27T16:08/16:13); missing units in the P_vs fit (decision 11-28T07:22). REQUIREMENTS LEFT OPEN IN THE BRIEF: vapor leak through grains, the exact form of 4.5, initialization allowed, separation rule (4 goal changes, decisions 12-01). BUDGETS: 11 milestone stops, 3 budget stops, all 15 extensions, per-call timeout 30→60 min. OUTSIDE ANYONE'S CONTROL: 7 usage-limit waits (13.1 h); the 2 foreman call failures are probably API-side (low confidence).",
+      "fix": "Per group, the smallest change: runner fixes F7/F8 plus freezing the runner during a run (F18); a test-qualification gate before lock (F11); grader fixtures (F13); settling laws and the open requirements in the brief before start; budgets from a cost model (F12). Usage limits need only --auto-resume, which already exists.",
+      "confidence": "medium",
+      "source": null
+    },
+    {
+      "id": "F11",
+      "area": "checks",
+      "where": "Q2. Part 8 'author' notes (RP_W: 'phi = 0 inside a curved grain…, the lens met the grain at 117 deg while 90 deg was prescribed, the ice band was resolved by 4.2 elements, and the saturation criterion already held at t = 0'; RP_CA_90/FILM: 'alpha_c = 1 needs a much finer mesh… W <= 2.8e-8 m'; RP_CA_60: 'at 90 deg the wetting term is zero'; RP_D_5um: 'the 40 um grain dilutes the model's documented leak'; RP_CA_90_undercut: 'it was 2 W thick, overlapping interfaces'); brief §12.1 energy drift from 'one Newton iteration'; §15.1 water counted from clipped fractions",
+      "severity": "major",
+      "problem": "At least eight test failures or blind spots came from the test's own start, mesh, solver settings or check, not from the model. Nothing ran before a lock to catch them, so each one cost a repair round and a person.",
+      "failure_scenario": "Faults of this kind: RP_W's original start (wrong angle, band under-resolved, criterion already met at t=0); RP_W/RP_E gas at 90 % of saturation, far from equilibrium; the contact tests at alpha_c=1 below the model's own resolution bound; the phi=0-in-grain start that created the gas layer (§12.2, §14.1); energy drift from Newton tolerances; the water check reading clipped fractions; the CA test at 90° insensitive to the wetting term; the 40 µm grain hiding the leak; the undercut gap of 2W; the cap tests needing 'millions of seconds'. The Jacobian failures S108/S109 were FD round-off in the check. S156–S163 all failed at once with 'did not finish, or its check could not read it', including no-grain tests that had passed before, which looks like the environment rather than the model (low confidence).",
+      "fix": "Add a qualify_test script, required before a lock and rerun on any setup change. Checks: (1) the test's mesh and W/h/ell_s satisfy the model's declared resolution rule at its alpha_c and T (comp_resolution.py); (2) separation.py on the t=0 snapshot (interfaces ≥10W apart); (3) the t=0 state matches the claim (measured angle = prescribed, fields in bounds, phi extended into grains) and the check does not already pass at t=0; (4) the estimated relaxation time is shorter than the simulated time; (5) the check fails on at least one knocked-out-term or perturbed run (a sensitivity mutant); (6) the first 10 steps converge with tight per-field tolerances on the last accepted model; (7) the check passes on an analytic or reference field. Record the verdicts with the lock hash.",
+      "confidence": "high",
+      "source": null
+    },
+    {
+      "id": "F12",
+      "area": "efficiency",
+      "where": "Q4. Part 3 budgets (literature 60, choice 8, derivation 35, model 8, code 8, tests 40; 18→60 h; 230→640 calls); digest use (30, 6, 14, 57, 3, 140; 400 calls; 7 model and 6 tests extensions)",
+      "severity": "major",
+      "problem": "The milestone budgets were guesses, wrong by 7× for the model file and 3.5× for tests and 2× too generous for literature and derivation. Test steps, which cost no agent calls, use the same step budget as agent steps, so the budget stop works as a regular phone ping rather than a decision point.",
+      "failure_scenario": "Every new model resets 17 tests, so one repair round costs about 1 model + 1 codegen + up to 17 test steps, roughly 19 steps. The tests budget of 40 covers about two rounds; the run needed about eight (8 resets). The model milestone stopped six times one step short and each stop was extended by 8 without any change in route.",
+      "fix": "Set budgets from a cost model before the run. Tests: rounds × (2 + N_tests), with rounds taken from the prior run (about 8). Count script test steps separately from agent steps. Model file: (number of grader checks) × max_attempts, about 30. Lower literature to about 35 and derivation to about 20, and pool the slack in one overall step budget with per-milestone soft caps. Allow automatic extension within the overall cap while a progress metric (checks passed, tests passed) is rising, and stop on no progress over K rounds.",
+      "confidence": "medium",
+      "source": null
+    },
+    {
+      "id": "F13",
+      "area": "efficiency",
+      "where": "Q5. Digest 'model: 57 / 17 / 40 (derive 6/24, model 1/22, read 10/11)'; failed S051–S106",
+      "severity": "major",
+      "problem": "Most of the 40 failures in the model-file milestone were grader faults, unquotable literature numbers, missing inputs, or syntax that a local lint would have caught, not physics.",
+      "failure_scenario": "Grader faults: S058 (timeout caused by codegen substitution), 273.15, Min/Max, zero lower bounds, numbers from derive steps, and the round trip demanded of psi_s and at pore_mask=0. S093, S100, S104 and S106 failed only the round trip, and the main session said 'Resubmit S106's model.json unchanged'. Unquotable coefficients: S059, S074, S079, S081, S082 blocked on Murphy-Koop b0–b3 and D_M. Missing inputs: S065, S068, S097 (F7). Parse/units/format failures in derive steps: S054, S056, S057, S063, S064, S067, S069, S070, S077, S089, S090, S096, S101, S102 (reserved name 'Lambda', undeclared names, result_expr over 6000 chars, 'delta_kelvin'). The mesh cap needed a re-derivation (S062, F098.Q1).",
+      "fix": "(1) Before the run, test the model and derivation graders on fixtures (the example model plus deliberately broken copies), each with a known expected verdict. (2) Let the mathematician run the grader's deterministic parse, units, schema and number-sourcing checks inside its call (add check_model.py to its allowed commands). Physics tests stay hidden. (3) Put the laws (P_vs, D_wa) and the 'number from a derive step' rule in parameters.json and the brief at start. (4) F7 and F8. Together these should cut the milestone to roughly the 17 passing steps plus a few real repairs.",
+      "confidence": "medium",
+      "source": null
+    },
+    {
+      "id": "F14",
+      "area": "robustness",
+      "where": "Q3. Part 4 §5 'a different route is always better than stopping', §7 'Say stuck only when the brief does not cover a decision'; Part 7 check_stops/after_step; digest stops: milestone 11, repeat 5, budget 3",
+      "severity": "major",
+      "problem": "The foreman asked the user exactly once, correctly: the mesh cap, where brief §5 says to ask. But it kept going through long failing runs it should have flagged, and the stop rules fire on counts rather than on lack of progress.",
+      "failure_scenario": "It kept going through 40 failed model steps; through four identical 'delta_w source' failures; through S249/S250, a model redesign for what was a test fault; and, before d636b4db, it twice repeated a route the user had just ruled out. The 'be persistent… always better than stopping' instruction pushes it this way. Of the stop rules, the repeat rule fired on a library defect (the scanned PDF), on a check defect (FD round-off) and on legitimate repair rounds (tests), never on the real repeat (F8). The milestone rule fired 11 times and was extended every time without change. The call budget was reasonable.",
+      "fix": "Have the foreman stop with ask_user when two consecutive repair rounds leave the same set of tests failing at 0 % or in setup, the pattern that pointed to tests. Replace the milestone count stop with 'no new passing check or test in K steps'. Key the repeat rule on failure signature (F8) and exempt failures that the qualification step (F11) attributes to the environment or the test.",
+      "confidence": "medium",
+      "source": null
+    },
+    {
+      "id": "F15",
+      "area": "robustness",
+      "where": "Digest commits to graders during the run (d96163c8, 77d8f7c4, 4f5f4ced, 6d365cf1, 492fcae9, 0c8eedca, 67412a06, Jacobian h change); Part 7 records git_commit only at run_start/resume; Part 1 §7: 'run_md.py refuses to start if a frozen hash differs'",
+      "severity": "major",
+      "problem": "Graders changed many times while the run was open, and no step records which grader version judged it. Earlier PASS/FAIL verdicts were never re-graded, and the freeze in §7 is not built into run_line.py.",
+      "failure_scenario": "Derive steps that passed under the pre-6d365cf1 derivation grader, and a model that passed after the round-trip rule was narrowed twice, cannot be re-graded by a third party, because the ledger holds only the HEAD at each resume and many commits fell between resumes. A grader loosened to admit one model may also admit an earlier wrong one, and nobody would know.",
+      "fix": "Put the sha256 of the grader, codegen and check scripts in every step_end. When a grader changes, rerun it on every earlier PASS of that kind and record the new verdicts before resuming.",
+      "confidence": "high",
+      "source": null
+    },
+    {
+      "id": "F16",
+      "area": "assumptions",
+      "where": "Part 6: quote must be 'running text… no symbols or equations inside the quote'; model grader: 'a param citing a checked literature claim that contains it'; digest S059/S074/S079/S082; decision 2026-11-27T16:08 ('they need no literature citation')",
+      "severity": "major",
+      "problem": "The evidence rule cannot work for coefficients printed inside equations or tables. The reader is forbidden to quote them, and the grader demands a quote containing them, so the run fell back to user-supplied laws with no citation at all.",
+      "failure_scenario": "The Murphy-Koop Eq. (7) coefficients and D_M = 0.2178 cm²/s cannot pass any quote check. After four blocked model steps the user put P_vs and D_wa into parameters.json 'without citation', so the vapor law the whole model rests on is now sourced to no checked page. The brief's 'never from memory' rule is met only formally.",
+      "fix": "Add a numeric check: a parameter passes when its value appears as a numeric token on the cited page's extracted text or in the extracted equation. Record the page and equation number, and keep the prose-quote rule for claims.",
+      "confidence": "high",
+      "source": null
+    },
+    {
+      "id": "F17",
+      "area": "efficiency",
+      "where": "Part 7 auto_steps: after each new model it runs 'every locked test not yet passed' one at a time in goal['tests']['ids'] order; tests up to 30 min each, 1–4 ranks; digest '8' resets, test 50/87",
+      "severity": "minor",
+      "problem": "Each repair round reruns all 17 tests one after another in a fixed order, so a round can take about 8 h even when the grain-contact tests that fail first are known to fail at 0 % of their time.",
+      "failure_scenario": "After S142, RP_W, RP_CA_90, RP_FILM_90 and RP_FILM_150 all stopped at the first step. The no-grain tests ran first and took most of the wall time, and the foreman got the decisive failures last. Test steps also use up the milestone step budget (F12).",
+      "fix": "Order each round with the tests that failed last round first, and stop the round when a canary fails at 0 %. Run tests in parallel up to the 8-process cap (most use 1–4 ranks).",
+      "confidence": "medium",
+      "source": null
+    },
+    {
+      "id": "F18",
+      "area": "robustness",
+      "where": "Digest stop 2026-11-30T10:44 [config] 'launcher refused step S154: refusing a real model call without a red-team PASS on the current barriers… changed since: scripts/agentkit/r…'; 79 commits while open",
+      "severity": "minor",
+      "problem": "Commits made to the runner and barriers during the run voided the red-team PASS and stopped the run, and the run has no step that re-qualifies the barriers on resume.",
+      "failure_scenario": "d9537907 (input inheritance) changed run_line.py. The next model call was refused, and the run waited for a person to run the red-team and resume.",
+      "fix": "Allow runner and barrier changes only at a stop. Make 'resume' run the red-team check automatically when the barrier hashes changed, and refuse to resume on a red-team FAIL.",
+      "confidence": "high",
+      "source": null
+    },
+    {
+      "id": "F19",
+      "area": "robustness",
+      "where": "Part 7 with_retries/raise_for: an unclassified error counts as 'schema' and is retried once; digest stops 2026-11-27T16:12 and 2026-11-30T03:34 '[error] foreman: foreman call failed: (retries used)'",
+      "severity": "minor",
+      "problem": "A foreman call that fails for an unclassified reason is retried only once, with no wait. Twice this stopped an overnight run that needed a person to resume, although foreman calls are cheap and stateless.",
+      "failure_scenario": "An empty result, a crash, or an error text matching neither LIMIT_RE nor TRANSIENT_RE leaves structured_output missing. One immediate retry fails the same way and the run stops for hours.",
+      "fix": "For the foreman, retry unclassified errors with backoff (60, 300, 900 s), save stderr to the ledger, and stop only after that.",
+      "confidence": "medium",
+      "source": "https://code.claude.com/docs/en/headless"
+    },
+    {
+      "id": "F20",
+      "area": "robustness",
+      "where": "Part 7 idle_seconds/state_of: working time is recomputed from the whole ledger with the current code; digest stop 2026-11-29T21:53 'working time 49.9 h of 30 h' vs goal_v3r5.json comment '(run 3 had used 25.62 h…)', '28.77 h and 365 calls used'; digest 'agent calls counted from the ledger: 400'",
+      "severity": "minor",
+      "problem": "Budget accounting is recomputed by whatever version of the code is current, and it was patched twice mid-run. Recorded budget stops and the usage numbers in the goal comments disagree and cannot be reproduced from the ledger.",
+      "failure_scenario": "The 11-29 stop counted 49.9 h, which went to 25.62 h after 13762652 changed how goal changes count as idle time. A reader of the ledger cannot tell which figure is right.",
+      "fix": "Write the counted working seconds and agent calls into each step_end and stop event, and give the accounting rule a version number.",
+      "confidence": "medium",
+      "source": null
+    },
+    {
+      "id": "F21",
+      "area": "efficiency",
+      "where": "Q6. The ranking of changes that would most reduce user input",
+      "severity": "major",
+      "problem": "Five changes would remove most of the user inputs in this digest without lowering the bar.",
+      "failure_scenario": "Current pattern: one person diagnoses test failures, fixes graders and grants extensions about 40 times over 11 days.",
+      "fix": "(1) Test qualification before lock and on failure at 0 % (F11, F9). Removes the test-start rounds and most main-session diagnoses. Cost: a few days of scripting and about one extra short run per test. Risk: qualifying against the current model biases tests toward it, so qualify against analytic or reference fields where possible. (2) A scripted diagnostics step the foreman can dispatch (Newton and bounds trace, Jacobian at the test start, separation and resolution checks) returning categorical results. Replaces the hand-run RPW_trace, RPGT_JAC and RPW_mon diagnoses. Cost: moderate. Risk: leaking numbers, so return categories only. (3) Grader fixtures plus a local lint for the mathematician (F13). Removes most of the model-milestone failures and grader-fix decisions. Cost: small. Risk: the agent optimizes for format, which is harmless because physics stays hidden. (4) Runner retry context: attach the failed artifact, auto-resolve cited inputs, repeat detection by signature (F7, F8). Cost: about 50 lines. Risk: anchoring on a bad attempt, so the objective must still say what to change. (5) Settle in the brief before start what the user decided mid-run: vapor and diffusivity laws, grains admit no vapor leak, the exact form of 4.5, initialization allowed, the separation rule, numbers from derive steps. Cost: an hour of the user's time. Risk: bakes in choices the agents should have weighed; mark them in the report as user choices. Budget changes (F12) come next and only reduce extensions, not diagnoses.",
+      "confidence": "medium",
+      "source": null
+    },
+    {
+      "id": "F22",
+      "area": "assumptions",
+      "where": "Decision 2026-11-27T16:08: 'D_wa(T) = D_wa0 (T/T_wa0)^n_wa with D_wa0 = 2.178e-5 m^2/s, T_wa0 = 273.15 K, n_wa = 1.81'; Part 2 §3.4: 'Its diffusivity in air depends on temperature and pressure'",
+      "severity": "minor",
+      "problem": "The diffusivity law the user supplied has no pressure factor, while the brief requires pressure dependence, and no test varies pressure.",
+      "failure_scenario": "Any later use at a pressure other than the 1 atm reference (Part 2 §2 says 'about 1 atm') gives the wrong D with no check failing.",
+      "fix": "Add a (p0/p) factor with p0 = 1 atm to the law in parameters.json, or state in the brief that the pressure is fixed at 1 atm.",
+      "confidence": "medium",
+      "source": null
+    }
+  ],
+  "unclear": [
+    {
+      "where": "Part 1 (WORKFLOW.md) vs Parts 2, 3, 7",
+      "issue": "Part 1 describes run_md.py, stages M1–M9, a velma-verifier that writes the tests blind, user gates and a §7 freeze, and says 'Nothing below is built except library_search.py and add_paper.py'. The run used run_line.py with different milestones, no verifier, tests written by the main session and no freeze check. Which document is the design of record?"
+    },
+    {
+      "where": "Part 2 §8 'The acceptance tests (locked…)' vs Part 8 'locked provisionally… to be re-locked by the user'",
+      "issue": "Did the user ever lock the tests? If not, does the 2026-12-06 'success' count as a result?"
+    },
+    {
+      "where": "Digest stop 2026-11-28T12:39 '[success] every milestone is done'",
+      "issue": "Part A ended in 'success' before any physics test had run. Is that success recorded anywhere as a result?"
+    },
+    {
+      "where": "Part 7 report(): 'The ice-grain contact angle, the absence of a gas film… NOT VALIDATED by any locked test'",
+      "issue": "The report text is stale: RP_CA_*, RP_FILM_* and RP_CL_* now check these. Which statement should a reader trust?"
+    },
+    {
+      "where": "Part 8 RP_E claim 'water is conserved as in R3W'; RP_CA_90 claim 'As R3CA_60…'",
+      "issue": "These claims point to tests that are not in the locked list (R3W, R3CA_60), so the claim text the agents see is incomplete."
+    },
+    {
+      "where": "Digest decision 2026-12-06: 'footprint 5.0 to 9.0 um'; Part 8 RP_CA_90_undercut '--footprint-min 8e-06' at the last snapshot",
+      "issue": "It is unclear whether 5.0–9.0 µm is a range over time or an uncertainty. Please state the value at the last snapshot that the gate judged."
+    },
+    {
+      "where": "Part 3 comment '28.77 h and 365 calls used' (2026-12-04); digest 'agent calls counted from the ledger: 400'; stop '49.9 h of 30 h'",
+      "issue": "The usage figures disagree. Which is the authoritative count?"
+    },
+    {
+      "where": "Part 2 status line 'DRAFT 3, for the user's review, 2026-11-25'; §10 'See goal_v3.json'",
+      "issue": "The brief now holds sections dated up to 2026-12-05 and is paired with goal_v3r5.json. The status line and the file reference are out of date."
+    },
+    {
+      "where": "Part 2 §5.4 'no agent writes C' / §9; Part 1 §3 velma-modeler 'writes… src/ and include/'",
+      "issue": "The two parts contradict each other on whether agents write C."
+    }
+  ]
+}

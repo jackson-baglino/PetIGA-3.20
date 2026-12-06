@@ -1,0 +1,80 @@
+{
+  "workflow": "design-critique",
+  "run_id": "20261206-run3-audit-2",
+  "created": "2026-12-06T10:15:03-08:00",
+  "git_commit": "2932da7354f297a79a3f9fd107f6a42cd8c06506",
+  "design": {
+    "path": "runs/design-critique/bundles/run3_audit_20261206.md",
+    "sha256": "50be9a693234c22ed294eccab951a05de87e5d22d61674389f858dad8d4aad3e"
+  },
+  "schema_sha256": "38fa2d66e1178dd0c031afca99832e3bfd31c3a296cbf61a6d78a372313438ec",
+  "task_sha256": "2fe423afb7d21ae7c2192abc4f531de8188f3d26595a492c1f03c1703175e336",
+  "focus": "runs/design-critique/focus/run3_audit_20261206.md",
+  "script_sha256": "830f8a1fda061dab6412056c3b13f35c351e38ace25ce45422dd7ab0bfd214f0",
+  "tools": {
+    "claude_code": "2.1.334 (Claude Code)",
+    "mutool": "mutool version 1.24.9"
+  },
+  "critics": {
+    "scrappy-critic": {
+      "agent": "scrappy-critic",
+      "model": "claude-opus-5-5",
+      "agent_sha256": "b4b27bbd146d054b95662b1041fb8bb20ed2519142e3e71821c9b8abf9733b65",
+      "input_sha256": "86cf574853ac8604bedecd25cd1bd893a950dcdde90129fb29a6b611cc7a274b",
+      "attempts": [
+        {
+          "attempt": 1,
+          "problems": [],
+          "transcript": "runs/design-critique/20261206-run3-audit-2/transcripts/critique/scrappy-critic_try1.jsonl"
+        }
+      ],
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 132015,
+        "cache_read_input_tokens": 326328,
+        "output_tokens": 26769,
+        "output_tokens_details": {
+          "thinking_tokens": 13284
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 132015,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 16808,
+            "cache_read_input_tokens": 120150,
+            "cache_creation_input_tokens": 11865,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 11865
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "num_turns": 12,
+      "seconds": 286.8,
+      "is_error": false,
+      "error": null,
+      "output": "runs/design-critique/20261206-run3-audit-2/critiques/scrappy-critic.json",
+      "n_findings": 22,
+      "by_severity": {
+        "critical": 3,
+        "major": 14,
+        "minor": 5
+      },
+      "n_unclear": 9,
+      "n_web_sourced": 1
+    }
+  }
+}
