@@ -1,0 +1,3 @@
+{"id": "RP_GT_m60_T0m20", "pass": true, "wall_seconds": 197.2, "caps": {"ranks": 4, "wall_minutes": 30.0, "grid": [220, 220, 1], "dof": 3, "total_dofs": 145200, "dofs_per_rank": 36300}, "result": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S254_test/RP_GT_m60_T0m20/20261206-144818.json"}
+
+--- stderr

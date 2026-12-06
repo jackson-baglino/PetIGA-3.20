@@ -1,0 +1,174 @@
+{
+ "id": "RP_GT_R10",
+ "claim": "Gibbs-Thomson: vapor in a closed box equilibrates with an ice disk of radius 10 um at rho_v/rho_vs - 1 = d0/R (0.000102) to 8 %, settled to 10 % of d0/R between the last two snapshots, with the disk radius within 10 % of its start. No grain.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 6,
+  "wall_minutes": 30.0,
+  "grid": [
+   320,
+   320,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 307200,
+  "dofs_per_rank": 51200
+ },
+ "started": "20261206-144132",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S253_test/RP_GT_R10/20261206-144132_setup.log"
+ },
+ "preflight": {
+  "id": "RP_GT_R10",
+  "pass": true,
+  "checks": [
+   {
+    "rule": "fields_valid",
+    "verdict": "pass",
+    "problems": []
+   },
+   {
+    "rule": "algebraic",
+    "verdict": "pass",
+    "q_c": {
+     "max_weak_residual": 2.8421312801786965e-16,
+     "at_um": [
+      16.35,
+      7.85
+     ]
+    }
+   },
+   {
+    "rule": "band_elements",
+    "verdict": "pass",
+    "elements": {
+     "W": 6.25
+    },
+    "h_m": 1e-07
+   },
+   {
+    "rule": "kinetic_share",
+    "verdict": "pass",
+    "share": 0.0006,
+    "alpha_c": 0.001
+   },
+   {
+    "rule": "dtmax",
+    "verdict": "pass",
+    "dtmax_s": 336.0,
+    "two_tau_phi_s": 338.0062
+   },
+   {
+    "rule": "smoothness",
+    "verdict": "pass",
+    "max_slope_over_profile": 0.982
+   },
+   {
+    "rule": "separation",
+    "verdict": "pass",
+    "ice": 132.4,
+    "gas": 81.3
+   },
+   {
+    "rule": "no_gas_at_contact",
+    "verdict": "n/a",
+    "note": "no ice on a grain"
+   },
+   {
+    "rule": "min_radius",
+    "verdict": "pass",
+    "bodies": [
+     {
+      "body_radius_um": 10.054,
+      "tightest_corner_um": 9.33
+     }
+    ],
+    "R_min_um": 2.5
+   },
+   {
+    "rule": "start_drive",
+    "verdict": "pass",
+    "sigma0": 0.0,
+    "declared": 0.0,
+    "how": "declared"
+   }
+  ],
+  "exempt": {},
+  "inputs": {
+   "initial_cond": "studies/full_run/data/RP_GT_R10/state.dat",
+   "psi_file": "studies/full_run/data/RP_GT_R10/pore_mask.dat",
+   "model": "candidate",
+   "h_m": 1e-07,
+   "W": 1.5e-07,
+   "alpha_c": 0.001,
+   "temp_C": -20.0
+  }
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S253_test/RP_GT_R10/runs/r3_GT_box32um_N320/2026-12-06__14.41.33_r3_GT_isothermal_2e4s_2tau_md_RP_GT_R10",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S253_test/RP_GT_R10/runs/r3_GT_box32um_N320/2026-12-06__14.41.33_r3_GT_isothermal_2e4s_2tau_md_RP_GT_R10",
+  "radius_setup": 1e-05,
+  "u_measured": 0.00010152055483292344,
+  "u_expected": 0.0001015155442595626,
+  "err": 4.935769588176875e-05,
+  "tol": 0.08,
+  "err_vs_R_area": 0.00022005179414974485,
+  "u_first_snapshot": 2.220446049250313e-16,
+  "u_prev_snapshot": 0.00010152055531098547,
+  "settle": 4.709249582322559e-09,
+  "settle_tol": 0.1,
+  "R_half_first": 9.999999999999999e-06,
+  "last": {
+   "u": 0.00010152055483292344,
+   "T_gas": -20.000000035434603,
+   "rho_gas": 0.0008844465765201598,
+   "rho_spread_over_rhovs": 1.2603687500426305e-09,
+   "R_half": 1.0000143497354113e-05,
+   "R_area": 1.000185037858322e-05,
+   "centre": [
+    1.5999999999276125e-05,
+    1.5999999997777425e-05
+   ],
+   "n_gas_nodes": 69188,
+   "n_band_nodes": 3760
+  },
+  "u_evo_t": [
+   18024.447596240792,
+   18340.67536225763,
+   18656.903128274465,
+   18973.130894291302,
+   19289.35866030814,
+   19605.586426324975,
+   19868.56590314086,
+   20043.836088219552
+  ],
+  "u_evo": [
+   0.00010151729302498858,
+   0.00010151729296792311,
+   0.00010151729291107969,
+   0.00010151729284202382,
+   0.00010151729277829702,
+   0.00010151729270257981,
+   0.00010151729260221565,
+   0.00010151729258178754
+  ],
+  "pass": true,
+  "exit": 0
+ },
+ "pass": true,
+ "wall_seconds": 406.2
+}

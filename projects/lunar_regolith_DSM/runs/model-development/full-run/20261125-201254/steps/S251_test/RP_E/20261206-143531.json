@@ -1,0 +1,202 @@
+{
+ "id": "RP_E",
+ "claim": "Energy is conserved through phase change: in the same box without the grain, the change of sensible heat plus the latent heat of the water that changed phase is zero to 5 % of the latent part, and water is conserved as in R3W. Judged (2026-12-04) on the water the model itself stores (rho_i q_c + rho_v A_v at the Gauss points, stored_water.py): it changes by at most 2 % of the water that changed phase; and the output fractions follow it to 50 % of that water.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 4,
+  "wall_minutes": 25.0,
+  "grid": [
+   200,
+   200,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 120000,
+  "dofs_per_rank": 30000
+ },
+ "started": "20261206-143531",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S251_test/RP_E/20261206-143531_setup.log"
+ },
+ "preflight": {
+  "id": "RP_E",
+  "pass": true,
+  "checks": [
+   {
+    "rule": "fields_valid",
+    "verdict": "pass",
+    "problems": []
+   },
+   {
+    "rule": "algebraic",
+    "verdict": "pass",
+    "q_c": {
+     "max_weak_residual": 2.5842094531485213e-16,
+     "at_um": [
+      7.75,
+      9.15
+     ]
+    }
+   },
+   {
+    "rule": "band_elements",
+    "verdict": "pass",
+    "elements": {
+     "W": 6.25
+    },
+    "h_m": 1.0000000000000001e-07
+   },
+   {
+    "rule": "kinetic_share",
+    "verdict": "pass",
+    "share": 0.0006,
+    "alpha_c": 0.001
+   },
+   {
+    "rule": "dtmax",
+    "verdict": "pass",
+    "dtmax_s": 2.0,
+    "two_tau_phi_s": 338.0062
+   },
+   {
+    "rule": "smoothness",
+    "verdict": "pass",
+    "max_slope_over_profile": 0.982
+   },
+   {
+    "rule": "separation",
+    "verdict": "pass",
+    "ice": 39.2,
+    "gas": 34.7
+   },
+   {
+    "rule": "no_gas_at_contact",
+    "verdict": "n/a",
+    "note": "no ice on a grain"
+   },
+   {
+    "rule": "min_radius",
+    "verdict": "pass",
+    "bodies": [
+     {
+      "body_radius_um": 3.0,
+      "tightest_corner_um": 2.782
+     }
+    ],
+    "R_min_um": 2.5
+   },
+   {
+    "rule": "start_drive",
+    "verdict": "pass",
+    "sigma0": -0.01,
+    "declared": -0.01,
+    "how": "declared"
+   }
+  ],
+  "exempt": {},
+  "inputs": {
+   "initial_cond": "studies/full_run/data/RP_E/state.dat",
+   "psi_file": "studies/full_run/data/RP_E/pore_mask.dat",
+   "model": "candidate",
+   "h_m": 1.0000000000000001e-07,
+   "W": 1.5e-07,
+   "alpha_c": 0.001,
+   "temp_C": -20.0
+  }
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S251_test/RP_E/runs/r3_box20um_N200/2026-12-06__14.35.32_r3_closed_20s_md_RP_E",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S251_test/RP_E/runs/r3_box20um_N200/2026-12-06__14.35.32_r3_closed_20s_md_RP_E",
+  "snap_first": "contract_00000.dat",
+  "snap_last": "contract_00059.dat",
+  "dV": 3.410686446107302e-15,
+  "dW": 8.960222959003856e-19,
+  "dW_over_dV": 0.00026271025204414124,
+  "tol": 0.02,
+  "u_start": -0.010000000000000009,
+  "u_end": 0.0003953329878365608,
+  "u_eq": 0.00033839,
+  "sat_frac": 0.1,
+  "saturated": true,
+  "dW_over_ice": 3.434224013210803e-11,
+  "energy_balance": 0.024682327893190414,
+  "dT_mean_K": -0.00018477897806236244,
+  "energy_tol": 0.05,
+  "stored_dM": 8.986060040857565e-19,
+  "dV_qp": 3.4106864186613544e-15,
+  "stored_dM_over_dV": 0.00026346778735479484,
+  "output_minus_stored_over_dV": -7.644423939127364e-07,
+  "out_tol": 0.5,
+  "stored_series": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    2.2484108576423822,
+    7.803952771070284e-20
+   ],
+   [
+    5.331826499138158,
+    1.284611491294852e-19
+   ],
+   [
+    7.1101059091770775,
+    2.2155536398865314e-19
+   ],
+   [
+    8.888385319215997,
+    3.128794123369576e-19
+   ],
+   [
+    10.666664729254917,
+    4.0553687583269756e-19
+   ],
+   [
+    12.444944139293836,
+    4.2652079361194277e-19
+   ],
+   [
+    14.223223549332756,
+    5.477953975795673e-19
+   ],
+   [
+    16.001502959371678,
+    5.862824571204345e-19
+   ],
+   [
+    19.260136266639517,
+    7.591665138664675e-19
+   ],
+   [
+    20.246760411956092,
+    8.986060040857565e-19
+   ]
+  ],
+  "node_count_dW_over_dV": 0.00026271025204414124,
+  "conservation_ok": true,
+  "output_ok": true,
+  "pass": true,
+  "exit": 0
+ },
+ "pass": true,
+ "wall_seconds": 135.5
+}

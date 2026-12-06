@@ -1,0 +1,1509 @@
+
+=========================================================================
+  Lunar regolith DSM simulation workflow
+  Project root : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM
+  Geometry     : r3_CA_box24x14um_N240x140  (/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/geometry/full_run/r3_CA_box24x14um_N240x140.opts)
+  Experiment   : r3_CA_isothermal_2e5s  (/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/experiment/full_run/r3_CA_isothermal_2e5s.opts)
+  Title        : md_RP_CA_120
+=========================================================================
+------------------------------------------------------------
+Grid from -Nx/-Ny/-Nz; ranks set by LUNAR_NPROCS: Nx=240, Ny=140, Nz=1
+Total DoFs:     3 × Nx × Ny × Nz = 100800
+Target/core:    200000 DoFs
+Chosen NPROCS:  4  (cap: 12 logical cores)
+------------------------------------------------------------
+
+--- Compiling ---
+Project root: /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM
+make: Nothing to be done for `all'.
+✅ Compilation successful.
+
+--- Creating output folder ---
+Output folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S256_test/RP_CA_120/runs/r3_CA_box24x14um_N240x140/2026-12-06__15.08.41_r3_CA_isothermal_2e5s_md_RP_CA_120
+
+--- Staging output folder ---
+  Copied postprocess/ → /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S256_test/RP_CA_120/runs/r3_CA_box24x14um_N240x140/2026-12-06__15.08.41_r3_CA_isothermal_2e5s_md_RP_CA_120/postprocess/ (scratch/ excluded)
+✅ Staging complete.
+
+--- Running simulation ---
+Executable   : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/lunar_regolith_dsm
+Solver       : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/solver.opts
+Geometry     : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/geometry/full_run/r3_CA_box24x14um_N240x140.opts
+Experiment   : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/experiment/full_run/r3_CA_isothermal_2e5s.opts
+Output path  : /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S256_test/RP_CA_120/runs/r3_CA_box24x14um_N240x140/2026-12-06__15.08.41_r3_CA_isothermal_2e5s_md_RP_CA_120
+Processes    : 4
+
+Extra opts   : -residual_model generated -generated_model candidate -t_start 0 -dt_start 1e-5 -psi_file studies/full_run/data/RP_CA_120/pore_mask.dat -initial_cond studies/full_run/data/RP_CA_120/state.dat -gen_alpha_c 1e-3 -gen_theta 2.0943951023931953 -gen_h_m 1e-07 -gen_W 1.5e-07 -gen_xi_g 1.5e-07 -gen_ell_s 5e-07 -gen_bounds_margin 0.05
+Running on 4 processes.
+
+
+ Newton tolerances (relative 1e-05 of the first residual of a step, or): phi atol 6.1e-17 q_c atol 6.1e-17 rho_v atol 6.1e-19 T_K atol 6.1e-12 (model default)
+
+================================================================================
+ GENERATED MODEL candidate  (model.json sha256 5f660df44ffe6df6859c54a1230fb5e558707bfa33e8805d7a4a27b19b5fc34e)
+   fields: phi [1] q_c [1] rho_v [kg/m**3] T_K [K]
+   param temp0          = -2.0000000000e+01
+   param alpha_c        = 1.0000000000e-03
+   param theta          = 2.0943951024e+00
+   param rho_i          = 9.1900000000e+02
+   param k_i            = 2.2900000000e+00
+   param c_i            = 1.9600000000e+03
+   param M_a            = 2.8964400000e-02
+   param k_a            = 2.0000000000e-02
+   param c_a            = 1.0440000000e+03
+   param p_a            = 1.0132500000e+05
+   param rho_r          = 2.9000000000e+03
+   param k_r            = 1.7000000000e+00
+   param c_r            = 8.4000000000e+02
+   param L_sub          = 2.8300000000e+06
+   param gamma_iv       = 1.0900000000e-01
+   param m_w            = 2.9915000000e-26
+   param k_B            = 1.3806490000e-23
+   param N_A            = 6.0221407600e+23
+   param P_1            = 1.0000000000e+00
+   param T_1            = 1.0000000000e+00
+   param k_p0           = -5.8650000000e+03
+   param k_p1           = 2.2240000000e+01
+   param k_p2           = 1.3750000000e-02
+   param k_p3           = -3.4030000000e-05
+   param k_p4           = 2.6970000000e-08
+   param k_p5           = 6.9180000000e-01
+   param D_wa0          = 2.1780000000e-05
+   param T_wa0          = 2.7315000000e+02
+   param n_wa           = 1.8100000000e+00
+   param T_off          = 2.7315000000e+02
+   param delta_w        = 1.0000000000e-06
+   param delta_a        = 1.0000000000e-05
+   param a_k            = 5.5390030000e-01
+   param eps_v          = 1.0000000000e-03
+   param c_g            = 3.0000000000e+01
+   param q_2            = 1.9582000000e+00
+   param q_4            = -7.5986000000e+00
+   param q_6            = 2.4796500000e+01
+   param q_8            = -3.4847700000e+01
+   param s_cap          = 5.0000000000e-01
+   param delta_s        = 5.0000000000e-03
+   param n_rho          = 1.0000000000e+02
+   param R_ref          = 2.4000000000e-05
+   param h_m            = 1.0000000000e-07
+   param eps_chi        = 4.0000000000e-02
+   param R_min          = 2.5000000000e-06
+   param eps_q          = 5.0000000000e-02
+   param ell_T          = 2.5000000000e-05
+   param J_k            = 3.3520000000e+00
+   param G_g            = 3.3612080200e+00
+   param U_imax         = 8.0000000000e-03
+   param epsilon_d      = 2.5000000000e-04
+   param eps_c          = 1.0000000000e-05
+   param W              = 1.5000000000e-07
+   aux pore_mask from studies/full_run/data/RP_CA_120/pore_mask.dat: range [0, 1]
+   dim 2, planar
+   initial state from studies/full_run/data/RP_CA_120/state.dat; t = 0.000000e+00 s, dt = 1.000000e-05 s
+GEN step     0  t 0.000000e+00  dt 1.0000e-05  int(ice) 3.932804e-11  int(T) -6.720000e-09
+Increase time step: 1.000e-05 -> 1.334e-05 
+GEN step     1  t 1.000000e-05  dt 1.3335e-05  int(ice) 3.932804e-11  int(T) -6.720009e-09
+Increase time step: 1.334e-05 -> 1.778e-05 
+GEN step     2  t 2.333521e-05  dt 1.7783e-05  int(ice) 3.932804e-11  int(T) -6.720011e-09
+Increase time step: 1.778e-05 -> 2.371e-05 
+GEN step     3  t 4.111801e-05  dt 2.3714e-05  int(ice) 3.932804e-11  int(T) -6.720010e-09
+Increase time step: 2.371e-05 -> 3.162e-05 
+GEN step     4  t 6.483175e-05  dt 3.1623e-05  int(ice) 3.932804e-11  int(T) -6.720009e-09
+Increase time step: 3.162e-05 -> 4.217e-05 
+GEN step     5  t 9.645452e-05  dt 4.2170e-05  int(ice) 3.932804e-11  int(T) -6.720008e-09
+Increase time step: 4.217e-05 -> 5.623e-05 
+GEN step     6  t 1.386242e-04  dt 5.6234e-05  int(ice) 3.932804e-11  int(T) -6.720008e-09
+Increase time step: 5.623e-05 -> 7.499e-05 
+GEN step     7  t 1.948583e-04  dt 7.4989e-05  int(ice) 3.932805e-11  int(T) -6.720007e-09
+Increase time step: 7.499e-05 -> 1.000e-04 
+GEN step     8  t 2.698477e-04  dt 1.0000e-04  int(ice) 3.932805e-11  int(T) -6.720007e-09
+Increase time step: 1.000e-04 -> 1.334e-04 
+GEN step     9  t 3.698477e-04  dt 1.3335e-04  int(ice) 3.932805e-11  int(T) -6.720006e-09
+Increase time step: 1.334e-04 -> 1.778e-04 
+GEN step    10  t 5.031999e-04  dt 1.7783e-04  int(ice) 3.932805e-11  int(T) -6.720006e-09
+Increase time step: 1.778e-04 -> 2.371e-04 
+GEN step    11  t 6.810278e-04  dt 2.3714e-04  int(ice) 3.932805e-11  int(T) -6.720005e-09
+Increase time step: 2.371e-04 -> 3.162e-04 
+GEN step    12  t 9.181652e-04  dt 3.1623e-04  int(ice) 3.932805e-11  int(T) -6.720005e-09
+Increase time step: 3.162e-04 -> 4.217e-04 
+GEN step    13  t 1.234393e-03  dt 4.2170e-04  int(ice) 3.932806e-11  int(T) -6.720005e-09
+Increase time step: 4.217e-04 -> 5.623e-04 
+GEN step    14  t 1.656089e-03  dt 5.6234e-04  int(ice) 3.932806e-11  int(T) -6.720005e-09
+Increase time step: 5.623e-04 -> 7.499e-04 
+GEN step    15  t 2.218431e-03  dt 7.4989e-04  int(ice) 3.932806e-11  int(T) -6.720005e-09
+Increase time step: 7.499e-04 -> 1.000e-03 
+GEN step    16  t 2.968325e-03  dt 1.0000e-03  int(ice) 3.932806e-11  int(T) -6.720005e-09
+Increase time step: 1.000e-03 -> 1.334e-03 
+GEN step    17  t 3.968325e-03  dt 1.3335e-03  int(ice) 3.932806e-11  int(T) -6.720005e-09
+Increase time step: 1.334e-03 -> 1.778e-03 
+GEN step    18  t 5.301846e-03  dt 1.7783e-03  int(ice) 3.932806e-11  int(T) -6.720005e-09
+Increase time step: 1.778e-03 -> 2.371e-03 
+GEN step    19  t 7.080126e-03  dt 2.3714e-03  int(ice) 3.932806e-11  int(T) -6.720005e-09
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step    20  t 9.451500e-03  dt 3.1623e-03  int(ice) 3.932806e-11  int(T) -6.720005e-09
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step    21  t 1.261378e-02  dt 4.2170e-03  int(ice) 3.932805e-11  int(T) -6.720004e-09
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step    22  t 1.683074e-02  dt 5.6234e-03  int(ice) 3.932805e-11  int(T) -6.720004e-09
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step    23  t 2.245416e-02  dt 7.4989e-03  int(ice) 3.932805e-11  int(T) -6.720004e-09
+Increase time step: 7.499e-03 -> 1.000e-02 
+GEN step    24  t 2.995310e-02  dt 1.0000e-02  int(ice) 3.932805e-11  int(T) -6.720004e-09
+Increase time step: 1.000e-02 -> 1.334e-02 
+GEN step    25  t 3.995310e-02  dt 1.3335e-02  int(ice) 3.932804e-11  int(T) -6.720004e-09
+Increase time step: 1.334e-02 -> 1.778e-02 
+GEN step    26  t 5.328831e-02  dt 1.7783e-02  int(ice) 3.932804e-11  int(T) -6.720003e-09
+Increase time step: 1.778e-02 -> 2.371e-02 
+GEN step    27  t 7.107111e-02  dt 2.3714e-02  int(ice) 3.932804e-11  int(T) -6.720003e-09
+Increase time step: 2.371e-02 -> 3.162e-02 
+GEN step    28  t 9.478484e-02  dt 3.1623e-02  int(ice) 3.932804e-11  int(T) -6.720003e-09
+Increase time step: 3.162e-02 -> 4.217e-02 
+GEN step    29  t 1.264076e-01  dt 4.2170e-02  int(ice) 3.932805e-11  int(T) -6.720002e-09
+Increase time step: 4.217e-02 -> 5.623e-02 
+GEN step    30  t 1.685773e-01  dt 5.6234e-02  int(ice) 3.932806e-11  int(T) -6.720002e-09
+Increase time step: 5.623e-02 -> 7.499e-02 
+GEN step    31  t 2.248114e-01  dt 7.4989e-02  int(ice) 3.932807e-11  int(T) -6.720001e-09
+Increase time step: 7.499e-02 -> 1.000e-01 
+GEN step    32  t 2.998008e-01  dt 1.0000e-01  int(ice) 3.932808e-11  int(T) -6.720001e-09
+Increase time step: 1.000e-01 -> 1.334e-01 
+GEN step    33  t 3.998008e-01  dt 1.3335e-01  int(ice) 3.932809e-11  int(T) -6.720001e-09
+Increase time step: 1.334e-01 -> 1.778e-01 
+GEN step    34  t 5.331530e-01  dt 1.7783e-01  int(ice) 3.932810e-11  int(T) -6.720001e-09
+Increase time step: 1.778e-01 -> 2.371e-01 
+GEN step    35  t 7.109809e-01  dt 2.3714e-01  int(ice) 3.932810e-11  int(T) -6.720001e-09
+Increase time step: 2.371e-01 -> 3.162e-01 
+GEN step    36  t 9.481183e-01  dt 3.1623e-01  int(ice) 3.932810e-11  int(T) -6.720001e-09
+Increase time step: 3.162e-01 -> 4.217e-01 
+GEN step    37  t 1.264346e+00  dt 4.2170e-01  int(ice) 3.932809e-11  int(T) -6.720000e-09
+Increase time step: 4.217e-01 -> 5.623e-01 
+GEN step    38  t 1.686043e+00  dt 5.6234e-01  int(ice) 3.932809e-11  int(T) -6.720000e-09
+Increase time step: 5.623e-01 -> 7.499e-01 
+GEN step    39  t 2.248384e+00  dt 7.4989e-01  int(ice) 3.932809e-11  int(T) -6.720000e-09
+Increase time step: 7.499e-01 -> 1.000e+00 
+GEN step    40  t 2.998278e+00  dt 1.0000e+00  int(ice) 3.932809e-11  int(T) -6.720000e-09
+Increase time step: 1.000e+00 -> 1.334e+00 
+GEN step    41  t 3.998278e+00  dt 1.3335e+00  int(ice) 3.932809e-11  int(T) -6.720000e-09
+Increase time step: 1.334e+00 -> 1.778e+00 
+GEN step    42  t 5.331800e+00  dt 1.7783e+00  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Increase time step: 1.778e+00 -> 2.371e+00 
+GEN step    43  t 7.110079e+00  dt 2.3714e+00  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Increase time step: 2.371e+00 -> 3.162e+00 
+GEN step    44  t 9.481453e+00  dt 3.1623e+00  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Increase time step: 3.162e+00 -> 4.217e+00 
+GEN step    45  t 1.264373e+01  dt 4.2170e+00  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Increase time step: 4.217e+00 -> 5.623e+00 
+GEN step    46  t 1.686070e+01  dt 5.6234e+00  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Increase time step: 5.623e+00 -> 7.499e+00 
+GEN step    47  t 2.248411e+01  dt 7.4989e+00  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Increase time step: 7.499e+00 -> 1.000e+01 
+GEN step    48  t 2.998305e+01  dt 1.0000e+01  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Increase time step: 1.000e+01 -> 1.334e+01 
+GEN step    49  t 3.998305e+01  dt 1.3335e+01  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Increase time step: 1.334e+01 -> 1.778e+01 
+GEN step    50  t 5.331826e+01  dt 1.7783e+01  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Increase time step: 1.778e+01 -> 2.371e+01 
+GEN step    51  t 7.110106e+01  dt 2.3714e+01  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Increase time step: 2.371e+01 -> 3.162e+01 
+GEN step    52  t 9.481480e+01  dt 3.1623e+01  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Increase time step: 3.162e+01 -> 4.217e+01 
+GEN step    53  t 1.264376e+02  dt 4.2170e+01  int(ice) 3.932808e-11  int(T) -6.720000e-09
+    Linear solve did not converge due to DIVERGED_BREAKDOWN iterations 896
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 2
+Reduce time step: 4.217e+01 --> 3.162e+01 (rtol*=10 next time iteration)
+GEN step    54  t 1.580603e+02  dt 3.1623e+01  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Increase time step: 3.162e+01 -> 4.217e+01 
+GEN step    55  t 1.896831e+02  dt 4.2170e+01  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Increase time step: 4.217e+01 -> 5.623e+01 
+GEN step    56  t 2.318528e+02  dt 5.6234e+01  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Increase time step: 5.623e+01 -> 7.499e+01 
+GEN step    57  t 2.880869e+02  dt 7.4989e+01  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Increase time step: 7.499e+01 -> 1.000e+02 
+GEN step    58  t 3.630763e+02  dt 1.0000e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Increase time step: 1.000e+02 -> 1.334e+02 
+GEN step    59  t 4.630763e+02  dt 1.3335e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Increase time step: 1.334e+02 -> 1.778e+02 
+GEN step    60  t 5.964285e+02  dt 1.7783e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Increase time step: 1.778e+02 -> 2.371e+02 
+GEN step    61  t 7.742564e+02  dt 2.3714e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Increase time step: 2.371e+02 -> 3.162e+02 
+GEN step    62  t 1.011394e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    63  t 1.327622e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    64  t 1.643849e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    65  t 1.960077e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    66  t 2.276305e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    67  t 2.592533e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    68  t 2.908760e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    69  t 3.224988e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    70  t 3.541216e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    71  t 3.857444e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    72  t 4.173671e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    73  t 4.489899e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    74  t 4.806127e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    75  t 5.122355e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    76  t 5.438583e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    77  t 5.754810e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    78  t 6.071038e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.720000e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    79  t 6.387266e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    80  t 6.703494e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    81  t 7.019721e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    82  t 7.335949e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    83  t 7.652177e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    84  t 7.968405e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    85  t 8.284632e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    86  t 8.600860e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    87  t 8.917088e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    88  t 9.233316e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    89  t 9.549543e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    90  t 9.865771e+03  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    91  t 1.018200e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    92  t 1.049823e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    93  t 1.081445e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    94  t 1.113068e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    95  t 1.144691e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    96  t 1.176314e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    97  t 1.207937e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    98  t 1.239559e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step    99  t 1.271182e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   100  t 1.302805e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   101  t 1.334428e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   102  t 1.366050e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   103  t 1.397673e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   104  t 1.429296e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   105  t 1.460919e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   106  t 1.492542e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   107  t 1.524164e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   108  t 1.555787e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   109  t 1.587410e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   110  t 1.619033e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   111  t 1.650655e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   112  t 1.682278e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   113  t 1.713901e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   114  t 1.745524e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   115  t 1.777147e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   116  t 1.808769e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   117  t 1.840392e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   118  t 1.872015e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   119  t 1.903638e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   120  t 1.935260e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   121  t 1.966883e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   122  t 1.998506e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   123  t 2.030129e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   124  t 2.061752e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   125  t 2.093374e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   126  t 2.124997e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   127  t 2.156620e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   128  t 2.188243e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   129  t 2.219865e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   130  t 2.251488e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   131  t 2.283111e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   132  t 2.314734e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   133  t 2.346357e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   134  t 2.377979e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   135  t 2.409602e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   136  t 2.441225e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   137  t 2.472848e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   138  t 2.504470e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   139  t 2.536093e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   140  t 2.567716e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   141  t 2.599339e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   142  t 2.630962e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   143  t 2.662584e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   144  t 2.694207e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   145  t 2.725830e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   146  t 2.757453e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   147  t 2.789075e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   148  t 2.820698e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   149  t 2.852321e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   150  t 2.883944e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   151  t 2.915566e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   152  t 2.947189e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   153  t 2.978812e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   154  t 3.010435e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   155  t 3.042058e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   156  t 3.073680e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   157  t 3.105303e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   158  t 3.136926e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   159  t 3.168549e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   160  t 3.200171e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   161  t 3.231794e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   162  t 3.263417e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   163  t 3.295040e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   164  t 3.326663e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   165  t 3.358285e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   166  t 3.389908e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   167  t 3.421531e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   168  t 3.453154e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   169  t 3.484776e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   170  t 3.516399e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   171  t 3.548022e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   172  t 3.579645e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   173  t 3.611268e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   174  t 3.642890e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   175  t 3.674513e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   176  t 3.706136e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   177  t 3.737759e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   178  t 3.769381e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   179  t 3.801004e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   180  t 3.832627e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   181  t 3.864250e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   182  t 3.895873e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   183  t 3.927495e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   184  t 3.959118e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   185  t 3.990741e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   186  t 4.022364e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   187  t 4.053986e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   188  t 4.085609e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   189  t 4.117232e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   190  t 4.148855e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   191  t 4.180478e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   192  t 4.212100e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   193  t 4.243723e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   194  t 4.275346e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   195  t 4.306969e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   196  t 4.338591e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   197  t 4.370214e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   198  t 4.401837e+04  dt 3.1623e+02  int(ice) 3.932809e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   199  t 4.433460e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   200  t 4.465083e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   201  t 4.496705e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   202  t 4.528328e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   203  t 4.559951e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   204  t 4.591574e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   205  t 4.623196e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   206  t 4.654819e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   207  t 4.686442e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   208  t 4.718065e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   209  t 4.749688e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   210  t 4.781310e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   211  t 4.812933e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   212  t 4.844556e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   213  t 4.876179e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   214  t 4.907801e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   215  t 4.939424e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   216  t 4.971047e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   217  t 5.002670e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   218  t 5.034293e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   219  t 5.065915e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   220  t 5.097538e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   221  t 5.129161e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   222  t 5.160784e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   223  t 5.192406e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   224  t 5.224029e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   225  t 5.255652e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   226  t 5.287275e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   227  t 5.318898e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   228  t 5.350520e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   229  t 5.382143e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   230  t 5.413766e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   231  t 5.445389e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   232  t 5.477011e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   233  t 5.508634e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   234  t 5.540257e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   235  t 5.571880e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   236  t 5.603503e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   237  t 5.635125e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   238  t 5.666748e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   239  t 5.698371e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   240  t 5.729994e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   241  t 5.761616e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   242  t 5.793239e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   243  t 5.824862e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   244  t 5.856485e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   245  t 5.888107e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   246  t 5.919730e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   247  t 5.951353e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   248  t 5.982976e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   249  t 6.014599e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   250  t 6.046221e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   251  t 6.077844e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   252  t 6.109467e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   253  t 6.141090e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   254  t 6.172712e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   255  t 6.204335e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   256  t 6.235958e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   257  t 6.267581e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   258  t 6.299204e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   259  t 6.330826e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   260  t 6.362449e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   261  t 6.394072e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   262  t 6.425695e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   263  t 6.457317e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   264  t 6.488940e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   265  t 6.520563e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   266  t 6.552186e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   267  t 6.583809e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   268  t 6.615431e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   269  t 6.647054e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   270  t 6.678677e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   271  t 6.710300e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   272  t 6.741922e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   273  t 6.773545e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   274  t 6.805168e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   275  t 6.836791e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   276  t 6.868414e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   277  t 6.900036e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   278  t 6.931659e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   279  t 6.963282e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   280  t 6.994905e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   281  t 7.026527e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   282  t 7.058150e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   283  t 7.089773e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   284  t 7.121396e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   285  t 7.153019e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   286  t 7.184641e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   287  t 7.216264e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   288  t 7.247887e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   289  t 7.279510e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   290  t 7.311132e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   291  t 7.342755e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   292  t 7.374378e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   293  t 7.406001e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   294  t 7.437624e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   295  t 7.469246e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   296  t 7.500869e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   297  t 7.532492e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   298  t 7.564115e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   299  t 7.595737e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   300  t 7.627360e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   301  t 7.658983e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   302  t 7.690606e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   303  t 7.722229e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   304  t 7.753851e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   305  t 7.785474e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   306  t 7.817097e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   307  t 7.848720e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   308  t 7.880342e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   309  t 7.911965e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   310  t 7.943588e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   311  t 7.975211e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   312  t 8.006834e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   313  t 8.038456e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   314  t 8.070079e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   315  t 8.101702e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   316  t 8.133325e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   317  t 8.164947e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   318  t 8.196570e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   319  t 8.228193e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   320  t 8.259816e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   321  t 8.291439e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   322  t 8.323061e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   323  t 8.354684e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   324  t 8.386307e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   325  t 8.417930e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   326  t 8.449552e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   327  t 8.481175e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   328  t 8.512798e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   329  t 8.544421e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   330  t 8.576044e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   331  t 8.607666e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   332  t 8.639289e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   333  t 8.670912e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   334  t 8.702535e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   335  t 8.734157e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   336  t 8.765780e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   337  t 8.797403e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   338  t 8.829026e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   339  t 8.860648e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   340  t 8.892271e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   341  t 8.923894e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   342  t 8.955517e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   343  t 8.987140e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   344  t 9.018762e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   345  t 9.050385e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   346  t 9.082008e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   347  t 9.113631e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   348  t 9.145253e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   349  t 9.176876e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   350  t 9.208499e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   351  t 9.240122e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   352  t 9.271745e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   353  t 9.303367e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   354  t 9.334990e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   355  t 9.366613e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   356  t 9.398236e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   357  t 9.429858e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   358  t 9.461481e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   359  t 9.493104e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   360  t 9.524727e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   361  t 9.556350e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   362  t 9.587972e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   363  t 9.619595e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   364  t 9.651218e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   365  t 9.682841e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   366  t 9.714463e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   367  t 9.746086e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   368  t 9.777709e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   369  t 9.809332e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   370  t 9.840955e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   371  t 9.872577e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   372  t 9.904200e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   373  t 9.935823e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   374  t 9.967446e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   375  t 9.999068e+04  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   376  t 1.003069e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   377  t 1.006231e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   378  t 1.009394e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   379  t 1.012556e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   380  t 1.015718e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   381  t 1.018881e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   382  t 1.022043e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   383  t 1.025205e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   384  t 1.028367e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   385  t 1.031530e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   386  t 1.034692e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   387  t 1.037854e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   388  t 1.041016e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   389  t 1.044179e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   390  t 1.047341e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   391  t 1.050503e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   392  t 1.053666e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   393  t 1.056828e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   394  t 1.059990e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   395  t 1.063152e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   396  t 1.066315e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   397  t 1.069477e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   398  t 1.072639e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   399  t 1.075802e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   400  t 1.078964e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   401  t 1.082126e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   402  t 1.085288e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   403  t 1.088451e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   404  t 1.091613e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   405  t 1.094775e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   406  t 1.097937e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   407  t 1.101100e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   408  t 1.104262e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   409  t 1.107424e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   410  t 1.110587e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   411  t 1.113749e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   412  t 1.116911e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   413  t 1.120073e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   414  t 1.123236e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   415  t 1.126398e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   416  t 1.129560e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   417  t 1.132723e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   418  t 1.135885e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   419  t 1.139047e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   420  t 1.142209e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   421  t 1.145372e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   422  t 1.148534e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   423  t 1.151696e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   424  t 1.154858e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   425  t 1.158021e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   426  t 1.161183e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   427  t 1.164345e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   428  t 1.167508e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   429  t 1.170670e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   430  t 1.173832e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   431  t 1.176994e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   432  t 1.180157e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   433  t 1.183319e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   434  t 1.186481e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   435  t 1.189644e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   436  t 1.192806e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   437  t 1.195968e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   438  t 1.199130e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   439  t 1.202293e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   440  t 1.205455e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   441  t 1.208617e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   442  t 1.211779e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   443  t 1.214942e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   444  t 1.218104e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   445  t 1.221266e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   446  t 1.224429e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   447  t 1.227591e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   448  t 1.230753e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   449  t 1.233915e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   450  t 1.237078e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   451  t 1.240240e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   452  t 1.243402e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   453  t 1.246565e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   454  t 1.249727e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   455  t 1.252889e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   456  t 1.256051e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   457  t 1.259214e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   458  t 1.262376e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   459  t 1.265538e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   460  t 1.268700e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   461  t 1.271863e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   462  t 1.275025e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   463  t 1.278187e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   464  t 1.281350e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   465  t 1.284512e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   466  t 1.287674e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   467  t 1.290836e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   468  t 1.293999e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   469  t 1.297161e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   470  t 1.300323e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   471  t 1.303486e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   472  t 1.306648e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   473  t 1.309810e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   474  t 1.312972e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   475  t 1.316135e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   476  t 1.319297e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   477  t 1.322459e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   478  t 1.325621e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   479  t 1.328784e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   480  t 1.331946e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   481  t 1.335108e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   482  t 1.338271e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   483  t 1.341433e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   484  t 1.344595e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   485  t 1.347757e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   486  t 1.350920e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   487  t 1.354082e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   488  t 1.357244e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   489  t 1.360406e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   490  t 1.363569e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   491  t 1.366731e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   492  t 1.369893e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   493  t 1.373056e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   494  t 1.376218e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   495  t 1.379380e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   496  t 1.382542e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   497  t 1.385705e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   498  t 1.388867e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   499  t 1.392029e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   500  t 1.395192e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   501  t 1.398354e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   502  t 1.401516e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   503  t 1.404678e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   504  t 1.407841e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   505  t 1.411003e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   506  t 1.414165e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   507  t 1.417327e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   508  t 1.420490e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   509  t 1.423652e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   510  t 1.426814e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   511  t 1.429977e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   512  t 1.433139e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   513  t 1.436301e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   514  t 1.439463e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   515  t 1.442626e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   516  t 1.445788e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   517  t 1.448950e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   518  t 1.452113e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   519  t 1.455275e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   520  t 1.458437e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   521  t 1.461599e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   522  t 1.464762e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   523  t 1.467924e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   524  t 1.471086e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   525  t 1.474248e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   526  t 1.477411e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   527  t 1.480573e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   528  t 1.483735e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   529  t 1.486898e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   530  t 1.490060e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   531  t 1.493222e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   532  t 1.496384e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   533  t 1.499547e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   534  t 1.502709e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   535  t 1.505871e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   536  t 1.509034e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   537  t 1.512196e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   538  t 1.515358e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   539  t 1.518520e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   540  t 1.521683e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   541  t 1.524845e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   542  t 1.528007e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   543  t 1.531169e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   544  t 1.534332e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   545  t 1.537494e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   546  t 1.540656e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   547  t 1.543819e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   548  t 1.546981e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   549  t 1.550143e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   550  t 1.553305e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   551  t 1.556468e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   552  t 1.559630e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   553  t 1.562792e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   554  t 1.565955e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   555  t 1.569117e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   556  t 1.572279e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   557  t 1.575441e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   558  t 1.578604e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   559  t 1.581766e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   560  t 1.584928e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   561  t 1.588090e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   562  t 1.591253e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   563  t 1.594415e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   564  t 1.597577e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   565  t 1.600740e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   566  t 1.603902e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   567  t 1.607064e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   568  t 1.610226e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   569  t 1.613389e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   570  t 1.616551e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   571  t 1.619713e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   572  t 1.622876e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   573  t 1.626038e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   574  t 1.629200e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   575  t 1.632362e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   576  t 1.635525e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   577  t 1.638687e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   578  t 1.641849e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   579  t 1.645011e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   580  t 1.648174e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   581  t 1.651336e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   582  t 1.654498e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   583  t 1.657661e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   584  t 1.660823e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   585  t 1.663985e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   586  t 1.667147e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   587  t 1.670310e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   588  t 1.673472e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   589  t 1.676634e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   590  t 1.679797e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   591  t 1.682959e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   592  t 1.686121e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   593  t 1.689283e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   594  t 1.692446e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   595  t 1.695608e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   596  t 1.698770e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   597  t 1.701932e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   598  t 1.705095e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   599  t 1.708257e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   600  t 1.711419e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   601  t 1.714582e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   602  t 1.717744e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   603  t 1.720906e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   604  t 1.724068e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   605  t 1.727231e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   606  t 1.730393e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   607  t 1.733555e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   608  t 1.736718e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   609  t 1.739880e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   610  t 1.743042e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   611  t 1.746204e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   612  t 1.749367e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   613  t 1.752529e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   614  t 1.755691e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   615  t 1.758853e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   616  t 1.762016e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   617  t 1.765178e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   618  t 1.768340e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   619  t 1.771503e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   620  t 1.774665e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   621  t 1.777827e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   622  t 1.780989e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   623  t 1.784152e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   624  t 1.787314e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   625  t 1.790476e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   626  t 1.793639e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   627  t 1.796801e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   628  t 1.799963e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   629  t 1.803125e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   630  t 1.806288e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   631  t 1.809450e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   632  t 1.812612e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   633  t 1.815774e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   634  t 1.818937e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   635  t 1.822099e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   636  t 1.825261e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   637  t 1.828424e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   638  t 1.831586e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   639  t 1.834748e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   640  t 1.837910e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   641  t 1.841073e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   642  t 1.844235e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   643  t 1.847397e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   644  t 1.850560e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   645  t 1.853722e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   646  t 1.856884e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   647  t 1.860046e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   648  t 1.863209e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   649  t 1.866371e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   650  t 1.869533e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   651  t 1.872695e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   652  t 1.875858e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   653  t 1.879020e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   654  t 1.882182e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   655  t 1.885345e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   656  t 1.888507e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   657  t 1.891669e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   658  t 1.894831e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   659  t 1.897994e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   660  t 1.901156e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   661  t 1.904318e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   662  t 1.907481e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   663  t 1.910643e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   664  t 1.913805e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   665  t 1.916967e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   666  t 1.920130e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   667  t 1.923292e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   668  t 1.926454e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   669  t 1.929616e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   670  t 1.932779e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   671  t 1.935941e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   672  t 1.939103e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   673  t 1.942266e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   674  t 1.945428e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   675  t 1.948590e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   676  t 1.951752e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   677  t 1.954915e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   678  t 1.958077e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   679  t 1.961239e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   680  t 1.964402e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   681  t 1.967564e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   682  t 1.970726e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   683  t 1.973888e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   684  t 1.977051e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   685  t 1.980213e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   686  t 1.983375e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   687  t 1.986537e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   688  t 1.989700e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Max dt! can not Increase time step: 3.162e+02 -> 3.162e+02 
+GEN step   689  t 1.992862e+05  dt 3.1623e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Increase time step: 1.988e+02 -> 2.651e+02 
+GEN step   690  t 1.996024e+05  dt 2.6508e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Increase time step: 1.325e+02 -> 1.767e+02 
+GEN step   691  t 1.998675e+05  dt 1.7667e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Increase time step: 1.767e+02 -> 2.356e+02 
+GEN step   692  t 2.000442e+05  dt 2.3560e+02  int(ice) 3.932808e-11  int(T) -6.719999e-09
+Solution completed. 
+WARNING! There are options you set that were not used!
+WARNING! could be spelling mistake, etc!
+There are 6 unused database options. They are:
+Option left: name:-gen_ell_s value: 5e-07 source: command line
+Option left: name:-gen_xi_g value: 1.5e-07 source: command line
+Option left: name:-ksp_gmres_restart value: 200 source: file
+Option left: name:-Lz value: 0 source: file
+Option left: name:-Nz value: 1 source: file
+Option left: name:-vi_bounds value: 0 source: file
+✅ Simulation completed successfully.
+
+--- Copying source code ---
+✅ Source code copied to /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S256_test/RP_CA_120/runs/r3_CA_box24x14um_N240x140/2026-12-06__15.08.41_r3_CA_isothermal_2e5s_md_RP_CA_120/src
+
+=========================================================================
+  ✅ Workflow completed successfully
+  Results: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S256_test/RP_CA_120/runs/r3_CA_box24x14um_N240x140/2026-12-06__15.08.41_r3_CA_isothermal_2e5s_md_RP_CA_120
+  Figures: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S256_test/RP_CA_120/runs/r3_CA_box24x14um_N240x140/2026-12-06__15.08.41_r3_CA_isothermal_2e5s_md_RP_CA_120/plots
+=========================================================================
+
