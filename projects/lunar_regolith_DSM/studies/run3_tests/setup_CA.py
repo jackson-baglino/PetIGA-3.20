@@ -90,6 +90,12 @@ def main(argv=None):
             e = np.where(inside, e_in, e_out)
             ice = ice * (1.0 - interface_profile(e, 0.0, W_TEST))
             print(f"undercut: smooth gas region {a.undercut} um under each edge, {a.undercut_thick} um thick")
+            # 2026-12-06 (preflight start_drive): the cut removes ice, so the equilibrium cap the test relaxes to is
+            # the one with the remaining area; the gas starts at that cap's level, not the uncut cap's
+            area = C.Mesh(opts).integral(np.squeeze(ice))
+            R_eq = cap_radius(area, math.radians(a.theta_deg))
+            rho = float(rho_vs(a.temp)) * (1.0 + d0_at(a.temp) / R_eq)
+            print(f"undercut: ice area {area:.4g} m^2 left, equilibrium cap radius {R_eq:.4g} m")
         if a.rho_v_frac is not None:
             rho = float(rho_vs(a.temp)) * a.rho_v_frac
             print(f"rho_v = {a.rho_v_frac} rho_vs = {rho:.9e} kg/m^3 (the value for -gen_dirichlet rho_v:y1=...)")

@@ -112,6 +112,21 @@
    }
   },
   {
+   "case": "narrow_profile",
+   "made_by": "setup_GT.py on h = 0.1 um without --W (draws W = h), solver told W = 0.15 um",
+   "expected": "smoothness",
+   "failed_rules": [
+    "smoothness"
+   ],
+   "caught": true,
+   "details": {
+    "smoothness": {
+     "verdict": "FAIL",
+     "max_slope_over_profile": 1.44
+    }
+   }
+  },
+  {
    "case": "abrupt_cut",
    "made_by": "a gas pocket cut with no profile, 2 um long and 1.5 um thick under the cap's left edge (the first undercut start)",
    "expected": "smoothness",

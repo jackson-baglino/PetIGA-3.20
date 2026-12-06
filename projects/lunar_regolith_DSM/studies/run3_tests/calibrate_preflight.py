@@ -97,6 +97,13 @@ def main(argv=None):
                                    "--model", "candidate"])
     cases.append(("small_body", "min_radius", entry(gt, "PF_small_disk", preflight={"drive": 0.0}),
                   "setup_GT.py --radius 2e-6"))
+    # 4b. a profile drawn narrower than the declared W (W = h = 0.1 um drawn, 0.15 um declared to the solver)
+    drafts = {t["id"]: t for t in json.load(open(HERE / "tests.json"))["tests"]}
+    gt_fine = drafts["R3_GT_R5_pf"]
+    setup(project, "setup_GT.py", ["--id", "PF_narrow", "--geometry", gt_fine["geometry"], "--radius", "5e-6",
+                                   "--model", "candidate"])
+    cases.append(("narrow_profile", "smoothness", entry(gt_fine, "PF_narrow"),
+                  "setup_GT.py on h = 0.1 um without --W (draws W = h), solver told W = 0.15 um"))
     # 5 and 6. edits of the clean 90 degree cap start
     setup(project, "setup_CA.py", ["--id", "PF_clean_cap", *cap, "--extend-phi"])
     st_dir = project / "studies" / "full_run" / "data"

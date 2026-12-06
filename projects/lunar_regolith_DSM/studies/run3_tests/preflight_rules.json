@@ -31,8 +31,8 @@
   },
   "smoothness": {
    "what": "the steepest change of ice share between neighboring pore nodes, away from the grain, is at most this multiple of the flat profile's steepest slope 1/(2 sqrt 2 W)",
-   "max_ratio": 1.5,
-   "source": "the model's flat profile phi_0 = (1 - tanh(x/(sqrt 2 W)))/2 (derivation S041); catches abrupt cuts (the first undercut start, 2026-12-05)"
+   "max_ratio": 1.2,
+   "source": "the model's flat profile phi_0 = (1 - tanh(x/(sqrt 2 W)))/2 (derivation S041); catches abrupt cuts (the first undercut start, 2026-12-05) and a profile drawn narrower than the model's W (a start drawn with W = h = 0.1 um while the test declares 0.15 um has ratio 1.5); clean starts measure 0.98"
   },
   "separation": {
    "what": "every ice and gas region in the pore is at least this many W thick between two interfaces, contact lines excepted",
