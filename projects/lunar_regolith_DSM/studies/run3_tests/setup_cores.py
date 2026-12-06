@@ -35,23 +35,11 @@ def main(argv=None):
                     help="one ice grain around one core, centered in the box (2026-12-04 critic review: the touching "
                          "pair adds a sintering neck the check does not need)")
     ap.add_argument("--theta-deg", type=float, default=90.0)
-    ap.add_argument("--spring", action="store_true",
-                    help="the spring 2026 case at its real size (user, 2026-12-06): ice grains of radius 18.75 um around "
-                         "sediment cores of radius 9.375 um, touching, centered at (31.25, 43.75) and (31.25, 81.25) um "
-                         "in a 62.5 x 125 um box (weekly update 2026-05-20, slide 27; cores as in diag commit cdc2dabe)")
-    ap.add_argument("--rho-v-frac", type=float, default=None,
-                    help="uniform start rho_v = frac * rho_vs (flat-ice saturation); default rho_vs (1 + d0/R_ice), the "
-                         "grains' equilibrium. 1.0 matches walls held at saturation")
     a = ap.parse_args(argv)
-    global R_ICE, R_CORE
-    if a.spring:
-        R_ICE, R_CORE = 18.75e-6, 9.375e-6
     s = Setup3(a.id, a.geometry, a)
     opts = C.read_opts_files(s.opts_paths)
     h = float(opts["-Lx"]) / int(opts["-Nx"])
     centers = CENTERS
-    if a.spring:
-        centers = [(31.25e-6, 43.75e-6), (31.25e-6, 81.25e-6)]
     if a.single:
         centers = [(0.5 * float(opts["-Lx"]), 0.5 * float(opts["-Ly"]))]
     d_core = np.min([np.hypot(s.X - cx, s.Y - cy) for cx, cy in centers], axis=0)
@@ -59,8 +47,6 @@ def main(argv=None):
     ice_all = np.max([interface_profile(np.hypot(s.X - cx, s.Y - cy), R_ICE, W_TEST) for cx, cy in centers], axis=0)
     ice = mask * ice_all
     rho = float(rho_vs(a.temp)) * (1.0 + d0_at(a.temp) / R_ICE)
-    if a.rho_v_frac is not None:
-        rho = float(rho_vs(a.temp)) * a.rho_v_frac
     s.write_mask(mask)
     par = {"temp0": a.temp, "h_m": h, "W": W_TEST, "alpha_c": a.alpha_c, "theta": math.radians(a.theta_deg)}
     path = s.write_state(mask, ice, a.temp, rho, par=par)
