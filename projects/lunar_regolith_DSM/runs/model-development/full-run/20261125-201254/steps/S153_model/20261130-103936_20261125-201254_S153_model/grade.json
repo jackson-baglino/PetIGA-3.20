@@ -1,0 +1,89 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "phi",
+      "rho_v",
+      "T_K"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": false,
+      "details": [
+        "params.delta_w: source 'S087' is not a derivation step given as input to this model step",
+        "params.delta_a: source 'S087' is not a derivation step given as input to this model step",
+        "params.a_k: source 'S087' is not a derivation step given as input to this model step",
+        "params.eps_v: source 'S087' is not a derivation step given as input to this model step",
+        "params.c_g: source 'S087' is not a derivation step given as input to this model step",
+        "params.q_2: source 'S087' is not a derivation step given as input to this model step",
+        "params.q_4: source 'S087' is not a derivation step given as input to this model step",
+        "params.q_6: source 'S087' is not a derivation step given as input to this model step",
+        "params.q_8: source 'S087' is not a derivation step given as input to this model step",
+        "params.n_rho: source 'S087' is not a derivation step given as input to this model step",
+        "params.R_ref: source 'S087' is not a derivation step given as input to this model step",
+        "params.h_m: source 'S087' is not a derivation step given as input to this model step"
+      ]
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": true,
+      "details": [
+        "largest demonstration mesh at the expected conditions: 5.76e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": false,
+      "details": [
+        "functions.N_pr: depends on a resolution length but is not named in any input derivation",
+        "functions.Q_s: depends on a resolution length but is not named in any input derivation"
+      ]
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip of the fields with a time derivative",
+      "pass": true,
+      "details": "worst relative error 2.52e-11 over 20 random states: fields ['T_K', 'phi', 'rho_v'] where pore_mask = 1; the output quantities after a second forward conversion where 0 < pore_mask < 1 (fields without a time derivative are solved each step and need only a finite starting value)"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "9 of 9 steps; [{'step': 'S1', 'function': 'check_structure', 'rerun_ok': True, 'rerun_printed': \"STRUCT: undeclared [] ; bare e 0 ; unused params []\\nDIFF vs S142: functions changed ['F_wet'] ; added ['J_gx', 'J_gy', 'J_gz'] ; removed [] ; params changed [] ; added ['L_s', 'eps_g', 'eps_lo', 'l_g'] ; equations changed ['rho_v.F1', 'T_K.F1'] ; fields/aux same True ; contract maps same True ; function order kept True ; new names defined in S152 True\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_c1', 'rerun_ok': True, 'rerun_printed': 'C1: model F_wet - S152 entry 1 = 0 ; at S_g=1 minus S142 F_wet = 0 ; deep grain F_wet = 0\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_c2', 'rerun_ok': True, 'rerun_printed': 'C2: J_g components minus S152 entries 2-4: [0, 0, 0] ; rho_v F1(x,y,z), F0 and T_K F1(x,y,z), F0 minus S152 entries 5, 6: [0, 0, 0, 0, 0, 0, 0, 0]\\nC2: J_gx at S_g=1: 0 ; d(-F1_rho_v,x... water flux)/d grad_rho_v_x at S_g=0, J_x->0: D_v*eps_g\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_units', 'rerun_ok': True, 'rerun_printed': \" wrong units [] ; equations (F0 and F1/m same units, F0 units): {'phi': (True, 'dimensionless'), 'rho_v': (Tr"
+    }
+  ],
+  "exit": 1
+}

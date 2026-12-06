@@ -172,7 +172,7 @@ def write_memo(run, question, version, text, claims, counts, revise, step):
     outdir = run / "untrusted" / "memos"
     (outdir / f"{question}.v{version}.claims.json").write_text(json.dumps(claims, indent=1))
     with tempfile.TemporaryDirectory() as tmp:
-        res, meta = ac.call(tmp, text, "memo", "beth-synthesizer", ledger=run / "calls.jsonl",
+        res, meta = ac.call(tmp, text, "memo", "daphne-synthesizer", ledger=run / "calls.jsonl",
                             step=step, question=question, version=version)
     if res is None:
         raise SystemExit(f"Y1 failed: {meta}")

@@ -1,0 +1,92 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "phi",
+      "rho_v",
+      "T_K"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": false,
+      "details": [
+        "params.delta_w: source 'S087' is not a derivation step given as input to this model step",
+        "params.delta_a: source 'S087' is not a derivation step given as input to this model step",
+        "params.a_k: source 'S087' is not a derivation step given as input to this model step",
+        "params.eps_v: source 'S087' is not a derivation step given as input to this model step",
+        "params.c_g: source 'S087' is not a derivation step given as input to this model step",
+        "params.q_2: source 'S087' is not a derivation step given as input to this model step",
+        "params.q_4: source 'S087' is not a derivation step given as input to this model step",
+        "params.q_6: source 'S087' is not a derivation step given as input to this model step",
+        "params.q_8: source 'S087' is not a derivation step given as input to this model step",
+        "params.n_rho: source 'S087' is not a derivation step given as input to this model step",
+        "params.R_ref: source 'S087' is not a derivation step given as input to this model step",
+        "params.h_m: source 'S087' is not a derivation step given as input to this model step"
+      ]
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": true,
+      "details": [
+        "largest demonstration mesh at the expected conditions: 5.76e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": false,
+      "details": [
+        "functions.N_pr: depends on a resolution length but is not named in any input derivation",
+        "functions.Q_s: depends on a resolution length but is not named in any input derivation",
+        "functions.gP_n: depends on a resolution length but is not named in any input derivation",
+        "functions.s_bar: depends on a resolution length but is not named in any input derivation",
+        "functions.tau_S041: depends on a resolution length but is not named in any input derivation"
+      ]
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip of the fields with a time derivative",
+      "pass": false,
+      "details": "worst relative error 9.88e-01 over 20 random states, fields ['T_K', 'phi', 'rho_v'] (fields without a time derivative are solved each step and need only a finite starting value)"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": false,
+      "details": "0 of 9 steps; [{'step': 'S1', 'function': 'check_names', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}, {'step': 'S2', 'function': 'check_s135', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}, {'step': 'S3', 'function': 'check_s135', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}, {'step': 'S4', 'function': 'check_rates', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}, {'step': 'S5', 'function': 'check_units', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}, {'step': 'S6', 'function': 'check_nograin', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}, {'step': 'S7', 'function': 'check_contract', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}, {'step': 'S8', 'function': 'check_counts', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}, {'step': 'S9', 'function': 'check_ranges', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}]"
+    }
+  ],
+  "exit": 1
+}

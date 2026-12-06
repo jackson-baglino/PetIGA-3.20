@@ -1,0 +1,106 @@
+{
+ "made": "2026-11-25T20:48:45",
+ "tool": "lit_fetch.py",
+ "candidates": "runs/model-development/full-run/20261125-201254/steps/S001_search/candidates.json",
+ "candidates_sha256": "f3d5f358e49d5431a523094e99defa764e1df9f5a2de6bdd616f791d6839dea4",
+ "picks": [
+  "c24",
+  "c23",
+  "c03",
+  "c18"
+ ],
+ "dry_run": false,
+ "zotero_only": true,
+ "statuses": {
+  "added": 3,
+  "already_in_library": 1
+ },
+ "papers": [
+  {
+   "pick": "c24",
+   "status": "added",
+   "id": "c24",
+   "title": "Quantitative phase-field model of alloy solidification",
+   "doi": "10.1103/physreve.70.061604",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "DZGBJCNE",
+   "sha256": "abfe7441f55876a0c2223810c2086f561b2dfb746fac6ecfd64edf044ad9c84d",
+   "size": 426426,
+   "doi_used": "10.1103/physreve.70.061604",
+   "paper_id": "echebarria_2004_5e35",
+   "metadata_source": "crossref",
+   "pages": 51,
+   "equations": 147,
+   "numbered_equations": 139,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c23",
+   "status": "added",
+   "id": "c23",
+   "title": "Phase-Field Formulation for Quantitative Modeling of Alloy Solidification",
+   "doi": "10.1103/physrevlett.87.115701",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "JKLJL5L7",
+   "sha256": "cb3dd2319592f480452e2b9376ceca10a55e023366d44880c221672cada502c4",
+   "size": 106871,
+   "doi_used": "10.1103/physrevlett.87.115701",
+   "paper_id": "karma_2001_01ba",
+   "metadata_source": "crossref",
+   "pages": 4,
+   "equations": 22,
+   "numbered_equations": 22,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c03",
+   "status": "added",
+   "id": "c03",
+   "title": "Isogeometric analysis of the Cahn–Hilliard phase-field model",
+   "doi": "10.1016/j.cma.2008.05.003",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "YEIS2CJG",
+   "sha256": "2972b73b533484ff5cff91b1c987ee35cb4d7ff23b80f6e8a99b6e5d5b4baa94",
+   "size": 4074359,
+   "doi_used": "10.1016/j.cma.2008.05.003",
+   "paper_id": "gomez_2008_70b8",
+   "metadata_source": "crossref",
+   "pages": 20,
+   "equations": 43,
+   "numbered_equations": 43,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c18",
+   "status": "already_in_library",
+   "id": "c18",
+   "title": "The Microstructural Evolution of Water Ice in the Solar System Through Sintering",
+   "doi": "10.1029/2018je005773",
+   "arxiv_id": null,
+   "paper_id": "molaro_2019_079b"
+  }
+ ],
+ "index": {
+  "papers": 34,
+  "n_chunks": 14677,
+  "by_kind": {
+   "claim": {
+    "chunks": 230,
+    "papers": 9
+   },
+   "equation": {
+    "chunks": 1683,
+    "papers": 34
+   },
+   "page": {
+    "chunks": 12764,
+    "papers": 34
+   }
+  },
+  "built_at": "2026-11-25T20:48:45",
+  "files_sha256": "882c017265720c8b51310037deb7666f04f9f1c0cda1619811fbcfda8ad83420"
+ }
+}

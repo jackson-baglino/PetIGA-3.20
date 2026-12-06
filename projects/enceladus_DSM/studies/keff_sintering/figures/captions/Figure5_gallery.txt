@@ -1,0 +1,8 @@
+Main points
+- One packing of each porosity at four instants, numbered 1 to 4, at -20 C.
+- Vapor leaves convex grain surfaces (blue, undersaturated) and deposits in necks and concave pockets (red, supersaturated).
+- Grains round and necks thicken in every packing.
+- Instants are the stored frames at about {row_days[0]}, {row_days[1]}, {row_days[2]} and {row_days[3]} d.
+
+Caption
+Microstructural evolution of one packing at each porosity during 30 days at -20 C. Columns are porosities from 0.275 to 0.475 and rows are the numbered instants (about 0, 10, 19 and 30 days). Ice is shown in solid color. The pore is colored by the vapor supersaturation, blue where the vapor is undersaturated and ice sublimates, and red where it is supersaturated and vapor desublimates onto the ice. Sublimation from convex surfaces and deposition in necks round the grains and thicken the bonds between them.

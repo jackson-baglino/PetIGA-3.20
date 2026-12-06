@@ -1,0 +1,389 @@
+{
+  "status": "done",
+  "result_expr": "rho_vsI(T(x, y, z, t)) - rho_a*b_vs*rho_vs*exp(ashrae_K0*(1/(T(x, y, z, t) + T_abs0) - 1/T0) + ashrae_K2*(T(x, y, z, t) + T_abs0 - T0) + ashrae_K3*((T(x, y, z, t) + T_abs0)**2 - T0**2) + ashrae_K4*((T(x, y, z, t) + T_abs0)**3 - T0**3) + ashrae_K5*log((T(x, y, z, t) + T_abs0)/T0))/(rho_a*b_vs + rho_vs*(1 - exp(ashrae_K0*(1/(T(x, y, z, t) + T_abs0) - 1/T0) + ashrae_K2*(T(x, y, z, t) + T_abs0 - T0) + ashrae_K3*((T(x, y, z, t) + T_abs0)**2 - T0**2) + ashrae_K4*((T(x, y, z, t) + T_abs0)**3 - T0**3) + ashrae_K5*log((T(x, y, z, t) + T_abs0)/T0))))",
+  "result_latex": "R=\\rho_{vsI}(T)-\\frac{\\rho_a\\,b\\,\\rho_{vs}^0\\,\\mathcal{E}(T)}{\\rho_a b+\\rho_{vs}^0\\,[1-\\mathcal{E}(T)]}=0,\\quad \\mathcal{E}(T)=\\exp\\!\\Big[K_0\\Big(\\tfrac{1}{T+T_{abs0}}-\\tfrac{1}{T_0}\\Big)+K_2(T+T_{abs0}-T_0)+K_3\\big((T+T_{abs0})^2-T_0^2\\big)+K_4\\big((T+T_{abs0})^3-T_0^3\\big)+K_5\\ln\\tfrac{T+T_{abs0}}{T_0}\\Big]",
+  "symbols": [
+    {
+      "name": "rho_vsI",
+      "latex": "\\rho_{vsI}(T)",
+      "meaning": "declared function: saturation vapor density over flat ice in air at the local temperature T (degC); the same function S017 uses as rho_vsI(T(x, y, z, t))",
+      "units": "kg m^-3",
+      "typical": 0.00084869
+    },
+    {
+      "name": "T",
+      "latex": "T",
+      "meaning": "temperature field T(x, y, z, t) in degrees C (solver convention)",
+      "units": "degC",
+      "typical": -20
+    },
+    {
+      "name": "T_K",
+      "latex": "T_K",
+      "meaning": "absolute temperature T + T_abs0 (intermediate)",
+      "units": "K",
+      "typical": 253.15
+    },
+    {
+      "name": "rho_a",
+      "latex": "\\rho_a",
+      "meaning": "density of air (parameters.json rho_a)",
+      "units": "kg m^-3",
+      "typical": 1.341
+    },
+    {
+      "name": "b_vs",
+      "latex": "b",
+      "meaning": "molar-mass ratio of water to dry air in the ASHRAE humidity ratio (parameters.json b_vs)",
+      "units": "1",
+      "typical": 0.62
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}^0",
+      "meaning": "saturation vapor density over flat ice at T_0, a constant (parameters.json rho_vs); same name and meaning as in S017",
+      "units": "kg m^-3",
+      "typical": 0.00084869
+    },
+    {
+      "name": "T0",
+      "latex": "T_0",
+      "meaning": "reference temperature (parameters.json T0)",
+      "units": "K",
+      "typical": 253.15
+    },
+    {
+      "name": "T_abs0",
+      "latex": "T_{abs0}",
+      "meaning": "0 degrees C in kelvin (parameters.json T_abs0)",
+      "units": "K",
+      "typical": 273.15
+    },
+    {
+      "name": "ashrae_K0",
+      "latex": "K_0",
+      "meaning": "ASHRAE coefficient 0 (parameters.json ashrae_K0); with T in K it has units K",
+      "units": "K",
+      "typical": -5865
+    },
+    {
+      "name": "ashrae_K1",
+      "latex": "K_1",
+      "meaning": "ASHRAE coefficient 1 (parameters.json ashrae_K1); it cancels in the T_0-normalized form and is not in the result",
+      "units": "1",
+      "typical": 22.24
+    },
+    {
+      "name": "ashrae_K2",
+      "latex": "K_2",
+      "meaning": "ASHRAE coefficient 2 (parameters.json ashrae_K2)",
+      "units": "K^-1",
+      "typical": 0.01375
+    },
+    {
+      "name": "ashrae_K3",
+      "latex": "K_3",
+      "meaning": "ASHRAE coefficient 3 (parameters.json ashrae_K3)",
+      "units": "K^-2",
+      "typical": -3.403e-05
+    },
+    {
+      "name": "ashrae_K4",
+      "latex": "K_4",
+      "meaning": "ASHRAE coefficient 4 (parameters.json ashrae_K4)",
+      "units": "K^-3",
+      "typical": 2.697e-08
+    },
+    {
+      "name": "ashrae_K5",
+      "latex": "K_5",
+      "meaning": "ASHRAE coefficient 5 (parameters.json ashrae_K5)",
+      "units": "1",
+      "typical": 0.6918
+    },
+    {
+      "name": "exp",
+      "latex": "\\exp",
+      "meaning": "declared function: natural exponential of a dimensionless argument",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "log",
+      "latex": "\\ln",
+      "meaning": "declared function: natural logarithm of a dimensionless argument",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "E",
+      "latex": "\\mathcal{E}(T)",
+      "meaning": "ratio p_vs(T)/p_vs(T_0) of saturation pressures over ice (intermediate; written out in the result)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "p_vs",
+      "latex": "p_{vs}(T)",
+      "meaning": "saturation vapor pressure over flat ice, the solver's ASHRAE law (intermediate)",
+      "units": "Pa",
+      "typical": 103.3
+    },
+    {
+      "name": "p_vs0",
+      "latex": "p_{vs}^0",
+      "meaning": "p_vs at T_0, obtained from rho_vs by inverting the humidity-ratio form (intermediate; not in parameters.json)",
+      "units": "Pa",
+      "typical": 103.32
+    },
+    {
+      "name": "p_atm",
+      "latex": "p_{atm}",
+      "meaning": "air pressure in the pores (parameters.json p_atm); it cancels in the result",
+      "units": "Pa",
+      "typical": 101325
+    },
+    {
+      "name": "p_unit",
+      "latex": "p_u",
+      "meaning": "1 Pa: the unit implied by the solver's law, which gives p_vs as a bare number in Pa (intermediate; cancels)",
+      "units": "Pa",
+      "typical": 1
+    },
+    {
+      "name": "T_unit",
+      "latex": "T_u",
+      "meaning": "1 K: the unit implied inside ln T of the solver's law (intermediate; cancels)",
+      "units": "K",
+      "typical": 1
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "vapor density field rho_v(x, y, z, t)",
+      "units": "kg m^-3",
+      "typical": 0.00085
+    },
+    {
+      "name": "sigma",
+      "latex": "\\sigma",
+      "meaning": "supersaturation (rho_v - rho_vsI(T))/rho_vsI(T), as in S017 (intermediate)",
+      "units": "1",
+      "typical": 0.001
+    },
+    {
+      "name": "d0",
+      "latex": "d_0",
+      "meaning": "capillary length (parameters.json d0)",
+      "units": "m",
+      "typical": 1.0152e-09
+    },
+    {
+      "name": "kappa",
+      "latex": "\\kappa",
+      "meaning": "curvature of the ice surface, positive for convex ice",
+      "units": "m^-1",
+      "typical": 10000
+    },
+    {
+      "name": "L_sub",
+      "latex": "L",
+      "meaning": "latent heat of sublimation (parameters.json L_sub); used only in the Clausius-Clapeyron consistency step",
+      "units": "J kg^-1",
+      "typical": 2830000
+    },
+    {
+      "name": "R_v",
+      "latex": "R_v",
+      "meaning": "specific gas constant of water vapor (parameters.json R_v); used only in the consistency step",
+      "units": "J kg^-1 K^-1",
+      "typical": 461.52
+    },
+    {
+      "name": "theta",
+      "latex": "\\theta",
+      "meaning": "Young contact angle of ice on grain, through the ice (parameters.json theta)",
+      "units": "degree",
+      "typical": 90
+    },
+    {
+      "name": "cos_theta",
+      "latex": "\\cos\\theta",
+      "meaning": "proposed scalar parameter replacing S017's cosd(theta): the constant cosine of the contact angle; equals 0 for theta = 90 degrees; MISSING from parameters.json",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "R",
+      "latex": "R",
+      "meaning": "residual of the defining relation of rho_vsI",
+      "units": "kg m^-3",
+      "typical": 0
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "The current model's saturation law",
+      "why": "parameters.json documents the law used by the current solver (src/material_properties.c, RhoVS_I). It is the ASHRAE saturation pressure over ice put into the humidity-ratio form. At $T_0$ it reproduces parameters.json rho_vs exactly. The claims give only the notation $\\rho_{vs}^I(T)$ (Moure & Fu, claim S008 claims[0] and [14], $\\rho_{vs}^I$ = saturated vapor density over ice) and the role of $\\rho_{vs}(T)$ (Kaempfer & Plapp, S003 claims[5], [6]). No claim prints the formula itself, so this law is taken from parameters.json, not from a paper.",
+      "from": [
+        "given"
+      ],
+      "operation": "state the solver law from parameters.json (ashrae_K0..K5, b_vs)",
+      "latex": "p_{vs}=p_u\\exp\\!\\Big[\\frac{K_0}{T_K}+K_1+K_2T_K+K_3T_K^2+K_4T_K^3+K_5\\ln\\frac{T_K}{T_u}\\Big],\\qquad \\rho_{vsI}=\\frac{\\rho_a\\,b\\,p_{vs}}{p_{atm}-p_{vs}}",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1: solver law rho_vs(T0) = 0.0008486852771236627 ; parameters.json rho_vs = 0.0008486852771236627 ; rel diff = 0.00e+00 ; p_vs(T0) = 103.324 Pa ; units rho_a b p/(p_atm-p): kilogram / meter ** 3"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Field T in degC to kelvin",
+      "why": "The solver's field $T$ is in degrees C, but the ASHRAE law needs the absolute temperature. The offset is parameters.json T_abs0, and $T=-20\\,^\\circ$C corresponds to $T_0$.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "substitute $T_K=T+T_{abs0}$",
+      "latex": "T_K=T+T_{abs0},\\qquad T_0-T_{abs0}=-20\\,^\\circ\\mathrm{C}",
+      "check": {
+        "function": "check_s2",
+        "printed": "S2: -20 degC in K (pint) = 253.15 ; T0 - T_abs0 = -20 degC"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Normalize the pressure at T_0",
+      "why": "Divide $p_{vs}(T_K)$ by $p_{vs}(T_0)$. $K_1$ and the hidden unit scales $p_u$ and $T_u$ cancel. Every term of the exponent is then dimensionless if $K_0$ is in K, $K_2$ in K$^{-1}$, $K_3$ in K$^{-2}$ and $K_4$ in K$^{-3}$. No power law with a symbolic exponent appears.",
+      "from": [
+        "S1",
+        "S2"
+      ],
+      "operation": "divide S1 at $T_K$ by S1 at $T_0$",
+      "latex": "\\frac{p_{vs}(T)}{p_{vs}^0}=\\mathcal{E}(T)=\\exp\\!\\Big[K_0\\Big(\\tfrac{1}{T_K}-\\tfrac{1}{T_0}\\Big)+K_2(T_K-T_0)+K_3(T_K^2-T_0^2)+K_4(T_K^3-T_0^3)+K_5\\ln\\tfrac{T_K}{T_0}\\Big]",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: ln(p_vs(T)/p_vs(T0)) - ln E = 0 ; exponent term units: ['dimensionless', 'dimensionless', 'dimensionless', 'dimensionless', 'dimensionless']"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Reference pressure from rho_vs",
+      "why": "parameters.json has no $p_{vs}^0$, only $\\rho_{vs}^0$. Solving the humidity-ratio form of S1 at $T_0$ for the pressure gives $p_{vs}^0$ in named parameters. Its value matches the solver's $p_{vs}(T_0)$.",
+      "from": [
+        "S1"
+      ],
+      "operation": "solve $\\rho_{vs}^0=\\rho_a b p_{vs}^0/(p_{atm}-p_{vs}^0)$ for $p_{vs}^0$",
+      "latex": "p_{vs}^0=\\frac{p_{atm}\\,\\rho_{vs}^0}{\\rho_a b+\\rho_{vs}^0}",
+      "check": {
+        "function": "check_s4",
+        "printed": "S4: p_vs0 = p_atm*rho_vs/(b*rho_a + rho_vs) ; numeric = 103.3236468 Pa ; solver p_vs(T0) = 103.3236468 Pa"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Closed form; p_atm cancels",
+      "why": "Put $p_{vs}=p_{vs}^0\\mathcal{E}$ (S3) with S4 into the humidity-ratio form and multiply the numerator and denominator by $(\\rho_ab+\\rho_{vs}^0)/p_{atm}$. $p_{atm}$ drops out, and at $\\mathcal{E}=1$ the result is $\\rho_{vs}^0$. Every term is in kg m$^{-3}$.",
+      "from": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "operation": "substitution of S3 and S4; cancel $p_{atm}$",
+      "latex": "\\rho_{vsI}(T)=\\frac{\\rho_a\\,b\\,\\rho_{vs}^0\\,\\mathcal{E}(T)}{\\rho_a b+\\rho_{vs}^0\\,[1-\\mathcal{E}(T)]}",
+      "check": {
+        "function": "check_s5",
+        "printed": "S5: lhs - rhs = 0 ; p_atm in rhs: False ; rhs(E=1) = rho_vs ; units: kilogram / meter ** 3"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Residual form, checked against the solver law",
+      "why": "Write S5 as $R=0$ with $T_K=T+T_{abs0}$ written out. It matches the solver's ASHRAE law to round-off from $-60$ to $0\\,^\\circ$C, and it gives $\\rho_{vsI}(T_0-T_{abs0})=\\rho_{vs}^0$ exactly. That is the identity S017 relies on.",
+      "from": [
+        "S5",
+        "S2"
+      ],
+      "operation": "move all terms to one side; evaluate against S1",
+      "latex": "R=\\rho_{vsI}(T)-\\frac{\\rho_a b\\rho_{vs}^0\\mathcal{E}(T)}{\\rho_a b+\\rho_{vs}^0[1-\\mathcal{E}(T)]}=0,\\qquad \\rho_{vsI}(T_0-T_{abs0})=\\rho_{vs}^0",
+      "check": {
+        "function": "check_s6",
+        "printed": "S6: closed form vs solver law: -60C: 8.884569e-06 rel 3.7e-15 ; -40C: 1.055003e-04 rel 2.1e-15 ; -25C: 5.199882e-04 rel 3.1e-15 ; -20C: 8.486853e-04 rel 3.4e-15 ; -15C: 1.359346e-03 rel 4.7e-15 ; -5C: 3.311280e-03 rel 3.0e-15 ; 0C: 5.047249e-03 rel 2.4e-15 ; rho_vsI(T0 - T_abs0) - rho_vs = -2.9e-18 (check_result: final string parsed, rho_vsI(-12.5 C) = 1.708900e-03 = solver)"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Agreement with Clausius-Clapeyron",
+      "why": "This checks the law against the latent-heat and gas-constant parameters. The logarithmic slope of S6 at $T_0$ agrees within 0.3 % with the Clausius-Clapeyron slope $L/(R_vT_0^2)$ times the humidity-ratio factor $p_{atm}/(p_{atm}-p_{vs})$. So the ASHRAE law and parameters.json L_sub and R_v are consistent near $-20\\,^\\circ$C. S017 used the same slope, 0.0961 K$^{-1}$, in its step S4.",
+      "from": [
+        "S6",
+        "given"
+      ],
+      "operation": "differentiate $\\ln\\rho_{vsI}$ with respect to $T$ at $T_0$; compare",
+      "latex": "\\frac{d\\ln\\rho_{vsI}}{dT}\\Big|_{T_0}=0.09606\\ \\mathrm{K^{-1}}\\approx\\frac{L}{R_vT_0^2}\\,\\frac{p_{atm}}{p_{atm}-p_{vs}^0}=0.09578\\ \\mathrm{K^{-1}}",
+      "check": {
+        "function": "check_s7",
+        "printed": "S7: d ln rho_vsI/dT at T0 = 0.09606 1/K ; L/(R_v T0^2) = 0.09568 1/K ; times p_atm/(p_atm-p_vs) = 0.09578 1/K ; rel diff = 0.003 ; units L/(R_v T^2): 1 / kelvin"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Consistency with S017 and Gibbs-Thomson",
+      "why": "S017 uses this function in $\\sigma=(\\rho_v-\\rho_{vsI}(T))/\\rho_{vsI}(T)$ and uses the constant $\\rho_{vs}^0$ (parameters.json rho_vs) as the prefactor; S6 shows the two agree at $T_0$. At equilibrium ($v_n=0$), S017 step S5 gives $\\sigma=d_0\\kappa$. Solving for $\\rho_v$ gives the criterion-3 condition, and flat ice gives $\\rho_v=\\rho_{vsI}(T)$. The S014 water equation does not contain $\\rho_{vsI}$; it enters only through S017's drive and the flat-ice initial state of the gas (brief section 8).",
+      "from": [
+        "S6",
+        "given"
+      ],
+      "operation": "substitute $\\sigma$ into $\\sigma=d_0\\kappa$; solve for $\\rho_v$",
+      "latex": "\\frac{\\rho_v-\\rho_{vsI}(T)}{\\rho_{vsI}(T)}=d_0\\kappa\\iff\\rho_v=\\rho_{vsI}(T)\\,(1+d_0\\kappa)",
+      "check": {
+        "function": "check_s8",
+        "printed": "S8: rho_v at sigma = d0 kappa: rho_vsI*(d0*kappa + 1) ; flat: rho_v = rho_vsI ; S017 uses rho_vsI(T(x, y, z, t)): True ; S017 uses rho_vs constant: True ; d0 kappa at kappa=1e4 1/m: 1.02e-05"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "cosd in S017 is a constant: rename it cos_theta",
+      "why": "In S017, cosd(theta) is the cosine of parameters.json theta, a constant angle in degrees (S017 symbol list, step S11). So it is a scalar, not a field-dependent function. It should be a scalar parameter cos_theta, which is 0 for $\\theta=90^\\circ$. This parameter is not in parameters.json.",
+      "from": [
+        "given"
+      ],
+      "operation": "evaluate $\\cos\\theta$ at parameters.json theta; rename",
+      "latex": "\\mathrm{cosd}(\\theta)\\;\\to\\;\\cos\\theta=\\cos 90^\\circ=0",
+      "check": {
+        "function": "check_s9",
+        "printed": "S9: theta = 90.0 deg ; cos(theta) = 6.123e-17 ; cos_theta in parameters.json: False"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm, around $-20\\,^\\circ$C (work order; brief section 4). Because $p_{atm}$ cancels in S5, the result does not depend on the pore pressure once $\\rho_{vs}^0$ is fixed.",
+    "A2: 'The form used by the current model' means the solver's law documented in parameters.json (ASHRAE $p_{vs}$ over ice in the humidity-ratio form, src/material_properties.c RhoVS_I). parameters.json rho_vs is computed with this law, and S017 declared rho_vsI as this law. The claims do not print the formula for $\\rho_{vs}(T)$ from Kaempfer & Plapp or Moure & Fu, so I cite no equation number from those papers.",
+    "A3: With $T$ in K, the ASHRAE coefficients carry the units K ($K_0$), 1 ($K_1$, $K_5$), K$^{-1}$ ($K_2$), K$^{-2}$ ($K_3$) and K$^{-3}$ ($K_4$). parameters.json lists them as '(see meaning)'."
+  ],
+  "neglected": [
+    {
+      "effect": "Nothing dropped from the solver law",
+      "why": "S6 matches the solver's ASHRAE law to relative round-off ($<5\\times10^{-15}$) from $-60$ to $0\\,^\\circ$C. The normalization at $T_0$ is an exact rewrite, not an approximation."
+    },
+    {
+      "effect": "Difference between the ASHRAE law and a pure Clausius-Clapeyron law $\\rho_{vs}^0\\exp[(L/R_v)(1/T_0-1/T_K)]$",
+      "why": "Not used. The logarithmic slopes differ by 0.3 % at $T_0$ (S7), so over a few K the two laws differ by about $3\\times10^{-4}$ per K squared times $\\Delta T^2$, which is negligible. The ASHRAE form is kept because it is what the solver uses."
+    },
+    {
+      "effect": "Ideal-gas form $\\rho_{vs}=p_{vs}/(R_vT_K)$ instead of the humidity ratio",
+      "why": "Not used. The humidity-ratio form has $\\rho_a$ fixed at its parameters.json value and $b=0.62$, as in the solver. Changing it would change the reduction to the current model (criterion 5)."
+    },
+    {
+      "effect": "Temperature dependence of $d_0$ in $\\rho_v=\\rho_{vsI}(1+d_0\\kappa)$",
+      "why": "$d_0$ is evaluated at $T_0$ (parameters.json), as in Kaempfer & Plapp (S003 claims[6], [7]). Its relative change is about $1/T_0=0.4\\,\\%$ per K, applied to a correction $d_0\\kappa\\approx10^{-5}$."
+    }
+  ],
+  "questions": [
+    "Please confirm the form (A2). The work order lists latent heat and $R_v$ as example parameters, which suggests a Clausius-Clapeyron law. But parameters.json states that the current solver uses the ASHRAE law, and rho_vs is computed with it, so I used the ASHRAE law. If a Clausius-Clapeyron law is preferred instead, it would be R = rho_vsI(T) - rho_vs*exp(L_sub/R_v*(1/T0 - 1/(T + T_abs0))). It agrees with the ASHRAE law at $T_0$, with a slope 0.3 % lower (S7), but it does not reproduce the solver away from $-20\\,^\\circ$C.",
+    "Missing from parameters.json: cos_theta, the constant cosine of the contact angle that replaces S017's cosd(theta). Its value is 0 for theta = 90 degrees.",
+    "Not blocking: the result needs the declared functions exp and log. log appears only as $\\ln(T_K/T_0)$, whose argument is dimensionless.",
+    "Not blocking: parameters.json gives ashrae_K0..K5 without units ('(see meaning)'). The units in A3 (K, 1, K^-1, K^-2, K^-3, 1) should be added for the unit checks. ashrae_K1 and p_atm cancel and do not appear in the result.",
+    "Not blocking: no claim gives the printed equation for $\\rho_{vs}(T)$ from Kaempfer & Plapp 2009 or Moure & Fu 2024. The law rests on parameters.json (solver source), not on a quote-checked paper equation. If a citation is required, a reading step for that equation is needed."
+  ]
+}

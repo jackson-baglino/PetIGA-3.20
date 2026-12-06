@@ -1,0 +1,25 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 0
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'psi', 'rho_v', 'T', 'rho_sat']"
+    },
+    {
+      "check": "parses",
+      "pass": false,
+      "details": "symbol name 'lambda' is reserved"
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "13 of 14 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: KP Eq.33 residual: -Delta_u*lambda*(1 - Phi(x, y, z, t)**2)**2 - W**2*(Derivative(Phi(x, y, z, t), (x, 2)) + Derivative(Phi(x, y, z, t), (y, 2)) + Derivative(Phi(x, y, z, t), (z, 2))) + tau_sub*Derivative(Phi(x, y, z, t), t) + Phi(x, y, z, t)**3 - Phi(x, y, z, t)\\nS1: fixed points of Phi - Phi^3: [-1, 0, 1]\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: KP(Phi=2phi-1)/4 - [0-1 form] = 0\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': \"-phi0)/eps = 0\\nS3: eps^2 phi0'' - phi0(1-phi0)(1-2phi0) = 0\\nS3: KP profile with W = sqrt(2) eps minus phi0: 0\\nS3: 5-95 % band of phi0 = 5.889 eps (parameters.json says about 5.9 eps)\\nS3: 4*lambda_KP (W=sqrt2 eps, d0'=d0 rho_vs/rho_i) = 4.578147e+09 ; alpha_src*tau_sub = 4.578147e+09 ; ratio = 1.000000\\nS3: M_sub - eps/(3 tau_sub) = 0.000e+00 (M_sub is a combination, not an independent coefficient)\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: rho_sat(-20 C) = 8.4868527712e-04 kg m^-3 (p_vs = 103.3236 Pa); parameters.json rho_vs = 8.4868527712e-04; rel diff 0.0e+00\\nS5: d ln rho_sat/dT at -20 C = 0.0961 per K\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: lambda_c (rho_v - rho_vs)/rho_i - Lambda sigma = 0\\nS4: 4 a1 W/d0 with "
+    }
+  ],
+  "exit": 1
+}

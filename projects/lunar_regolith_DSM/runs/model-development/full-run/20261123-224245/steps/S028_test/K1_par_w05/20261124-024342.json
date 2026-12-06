@@ -1,0 +1,36 @@
+{
+ "id": "K1_par_w05",
+ "claim": "Steady conduction along grain and pore layers (pore fraction 0.6, edge width 0.5 um): k_eff from the heat-flux column equals the parallel value 0.692 W/(m K) within 0.02 + 0.2 w/um = 0.12.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 15.0,
+  "grid": [
+   4,
+   4000,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 48000,
+  "dofs_per_rank": 48000
+ },
+ "started": "20261124-024342",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 1,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S028_test/K1_par_w05/20261124-024342_setup.log"
+ },
+ "pass": false,
+ "error": "setup failed (exit 1); see /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S028_test/K1_par_w05/20261124-024342_setup.log",
+ "wall_seconds": 0.1
+}

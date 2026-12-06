@@ -1,0 +1,99 @@
+### molaro_2019_079b
+Q Q1: Which sintering mechanisms are considered (vapor transport, surface diffusion, volume diffusion, etc.), and which dominates over roughly -80 to 0 degC?
+Q Q2: What law is used for the saturation vapor pressure or density over flat ice, with its cited source and coefficients?
+Q Q3: What law or value is used for water vapor diffusivity (in a gas or in vacuum/Knudsen regime), with its source?
+Q Q4: What values are used for the ice-vapor surface energy, the condensation or sticking coefficient, and molecular volume, with their sources?
+Q Q5: How is the role of curvature (Kelvin / Gibbs-Thomson) in driving neck growth expressed?
+Q Q6: What neck growth rates or sintering time scales are reported as functions of temperature and grain size?
+FLAG: Table 5 prints Q_vap = 324 with unit J/mol, while Table 4 prints the same value 324 for nitrogen with unit kJ/mol. The unit in Table 5 may be a misprint. The paper does not say whether the constant 324 or the footnote's temperature-dependent Murphy and Koop formula is used for P_v.
+FLAG: The P_v law and its Q_vap value for water ice come only from Table 5 and Table 2 with Murphy and Koop (2005) cited. Appendix A (a10) writes the exponent as Q_v, a different symbol from Q_vap. The Ziegler (1959) formula in the Table 4 footnote is attached to methane, not water ice.
+FLAG: The paper gives no gas-phase or Knudsen water-vapor diffusivity. V3 is a Hertz-Knudsen flux (vacuum, sublimation coefficient equal to 1). The D_ov, D_os and D_ob values in Table 5 are solid-state coefficients.
+FLAG: Table 3 equations have no equation numbers. The Table 3 vapor term differs from (a9) by a factor of 2 (acknowledged by the authors on page 28). Eq. (15) differs from SA81 by a factor of 3/4 and Eq. (20) is for wires (page 9).
+FLAG: Quote verification was done only against what I read in the page images. Table 4 footnote claim uses a short text-only quote that does not itself state the Ziegler formula. Please check it.
+FLAG: The Erratum on page 34 says one Table 5 parameter was corrected, without saying which. The values read here are from the corrected version.
+FLAG: The dominance of mechanisms was computed only at homologous temperature 0.8 (-55 C) with 25 micrometre grains (Figure 10) and at 200 K and 250 K in Appendix B. The paper gives no map across -80 to 0 C. Figures 7, 9 and 10 gave only graphical data.
+FLAG: Section 2.3.1 cites equation (1) for the mean neck curvature, where the equation is (2) (printed text, page 7). Not corrected.
+FLAG: Equation (31) validity limits differ between pages. Section 5.1 (pdf p21) says not above 205 K and that the power law underpredicts at warm temperatures for grains of 1 um or larger. Appendix B4 (pdf p30) says an order-of-magnitude match only up to 200 K for grains of 10 um or larger and up to 220 K for 1 um grains. It gives underprediction ranges as '200>T<240 K', which looks like a typo. Extrapolation limit is about 130 K on p21 and about 135 K on p29.
+FLAG: The Table 3 vapor transport term (V3) and Appendix A equation (a9) differ by a factor of 2; the paper notes this (p28).
+FLAG: The text (p15) and the Figure 11 caption (p17) say the neck grew from 33 to 65 um in 57 min at -20 C. Table B1 (p31) shows 60.54 um at 57 min and 64.78 um at 78 min.
+FLAG: The Erratum (p34) says one Table 5 parameter was corrected but does not say which. The values extracted from Table 5 (p15) are as printed in this corrected version.
+FLAG: Table 5 (p15) prints Q_vap = 324 with unit J/mol, while Table 4 (p13) prints 324 kJ/mol for nitrogen. The unit in Table 5 looks inconsistent.
+FLAG: The Figure 16 caption (p21) says '10-um grain radius at a temperature of 132 K', but the x-axis is grain radius, so the caption and plot are inconsistent as printed.
+FLAG: Section 5 (p20) says Figures 15-17 and 'Table 4' present timescales to 98% completion, but Table 4 is the material-properties table. The timescale fit parameters are in Table 6.
+FLAG: Equation (20) (p9) is the wire-geometry approximation, and equation (15) differs from SA81 by a factor of 3/4. The authors could not reproduce the algebra and left (20) unchanged (p9).
+FLAG: Curvature sign conventions are described in words on p5 ('positive if radius inside the object') and again in Appendix A (p27, convex surface has a positive radius). The wording differs, so the sign of K for convex versus saddle surfaces should be checked before reuse.
+FLAG: The Table 5 reference for Omega is only the formula 4/3 pi (van der Waals radius)^3 with no citation, so no source is given for the value.
+FLAG: Table 5 gives gamma_s as 'surface free energy'. The paper does not say whether it is the ice-vapor interfacial energy, and I did not extrapolate.
+c001 p6 | All mechanisms cause mass to flow to the neck, but those that have a surface source do not cause the density to increase.
+c002 p2 | The diffusion mechanisms described by the rate equations in Table 3 are labeled, and arrows indicate the associated paths of mass flow.
+c003 p5 | is controlled by differences in the surface curvature at various points along the neck.
+c004 p7 | To calculate neck growth and densification, the rate equations (Table 3) must be solved iteratively over time
+c005 p6 | Each term is characterized by a temperature-dependent diffusion coefficient, some dependence on surface curvature
+c006 p6 | This is one of the most important diffusion mechanisms for ice during Stage 1 but is the term with the most uncertainty.
+c007 p3 | Stage 1 is characterized by growth of the necks via several surface and volume diffusion mechanisms
+c008 p13 | This drives neck growth to occur over a much shorter period than densification.
+c009 p12 | Figure 9 (right) shows that almost no densification occurs in the ice
+c010 p29 | and as such most of the other diffusion mechanisms included in Table 3 have only a small effect sintering timescales.
+c011 p30 | This results from the fact that surface diffusion dominates over vapor diffusion during the early stages of the process
+c012 p30 | suggesting that the vapor diffusion mechanism has a stronger temperature dependence than surface diffusion.
+c013 p30 | we recommend always including the surface diffusion term when calculating neck growth timescales in planetary applications
+c014 p2 | Later studies found both vapor transport and surface diffusion to be important, the latter being primarily dominant at temperatures below
+c015 p12 | theory underestimates neck growth by surface diffusion at temperatures very close to the melting temperature because, unlike other
+c016 p12 | However, the model differs dramatically from the other two studies
+c017 p16 | show a slower sintering rate than predicted by the model, though these measurements also have higher uncertainty.
+c018 p18 | clearly demonstrating that sintering rates are strongly temperature dependent.
+c019 p21 | At warmer temperatures, running the full calculation will provide a more accurate prediction.
+c020 p30 | the model has the most uncertainty in this regime due to issues with the vapor diffusion term
+c021 p22 | In its current form, the sintering model assumes a constant temperature.
+c023 p28 | We also note that the quation (a9) has an extra factor of 2 relative to the same term in
+c024 p28 | The Clausius-Clapeyron equation is then used to calculate the vapor pressure over a flat surface:
+c025 p15 | Primary reference for material property used in this calculation.
+c026 p15 | Heat of sublimation from Murphy and Koop (2005)
+c027 p13 | Properties for metals are from Swinkels and Ashby
+c028 p27 | Expression (a3) describes mass flux due to a disequilibrium with the saturated vapor pressure over a flat area.
+c029 p28 | This ignores gas-gas diffusion rates and prescribes mass conservation in the system
+c030 p12 | There are a number of issues with the way this term is derived, not the least of which is that it assumes that sintering occurs in a vacuum.
+c031 p29 | This ignores the presence of an atmosphere, even though the density of the background environment has been shown to have a significant
+c032 p25 | The effects of atmosphere on vapor transport are also not well understood
+c033 p15 | Primary reference for material property used in this calculation.
+c034 p15 | Primary reference for material property used in this calculation.
+c035 p15 | Primary reference for material property used in this calculation.
+c036 p15 | Primary reference for material property used in this calculation.
+c037 p30 | The starting density does have an influence over the rate at which sintering occurs, as more dense aggregates
+c038 p15 | Primary reference for material property used in this calculation.
+c039 p15 | Primary reference for material property used in this calculation.
+c040 p15 | Primary reference for material property used in this calculation.
+c041 p6 | A lower limit is obtained by assuming that they are Van der Waals forces
+c042 p27 | Kingery and Berg (1955) assumed that sublimation occurs with perfect efficiency and thus set
+c043 p28 | the equation assumes that the evaporation and condensation coefficients are equal
+c044 p27 | which describes the mass flow rate of molecules due to disequilibrium between the saturated vapor pressure
+c045 p13 | and for ices are from Eluszkiewicz (1991, and references therein)
+c046 p5 | amount and distribution of mass that is transported during the process is controlled by differences in the surface curvature at various points along the neck.
+c047 p1 | The process is driven thermodynamically, as the rounding and diffusion of grains minimize the surface area of the system
+c048 p5 | The surface curvature is the inverse of the radius of curvature.
+c049 p5 | is the sum of the curvatures on both saddle axes
+c050 p7 | the rate equations (Table 3) must be solved iteratively over time using numerical methods
+c051 p6 | Each term is characterized by a temperature-dependent diffusion coefficient, some dependence on surface
+c052 p6 | All mechanisms cause mass to flow to the neck
+c053 p9 | to force them to reach zero when the appropriate geometrical state has been reached
+c054 p27 | mass flow into the neck region during sintering is ultimately driven by differences in vapor pressure
+c055 p28 | is decreased relative to a flat surface. For our purposes, a more useful form
+c056 p28 | Since our system has more than one radius of curvature (Figure 2), the net mass flow from the grain
+c057 p28 | to the form presented by Swinkels and Ashby (1981) using the relations
+c058 p29 | these are mutually exclusive assumptions, as mass flow to the center of the neck would decrease pressure
+c059 p12 | There are a number of issues with the way this term is derived, not the least of which is that it assumes that sintering occurs in a vacuum.
+c060 p29 | Neck growth during sintering of water ice is dominated by vapor diffusion
+c061 p12 | The neck growth in the ice occurs over a period of several days
+c062 p12 | It predicts neck growth to be significantly slower than (b) Kingery (1960) and significantly faster than (c) Thomas et al. (1994)
+c063 p15 | During this time, the neck size grew from 33 to 65
+c064 p16 | show a good match to the model, particularly when the neck size is calculated relative to the larger grain
+c065 p31 | The grain radii were only measured once, using the three-point circle method.
+c066 p21 | Our results are not perfectly fit by a power law (see Appendix B), which underpredicts sintering timescales at warm temperatures for grains
+c067 p22 | Power law parameters for the stage 1 sintering timescale are given for grains of varying radius.
+c068 p20 | Sintering rates have a power law relationship with both of these parameters, yielding shorter timescales for smaller grains and warmer temperatures.
+c069 p21 | the warmest, daytime equatorial temperature at Europa is 132 K
+c070 p17 | with the model predicting neck sizes of 0.59 and 0.43 for grains of 5 and 50
+c071 p30 | an aggregate with an initial relative density of 0.3 is a factor of 2 longer than for a relative density of 0.5
+c072 p26 | found that it agrees within approximately 1 order of magnitude, which is consistent with the high uncertainty
+c073 p24 | If such impurities are present in small volumes, their presence will not change the diffusion coefficients of the ice.
+c074 p25 | all six of these studies appear to mistake particle radius for diameter

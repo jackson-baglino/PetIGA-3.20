@@ -242,8 +242,8 @@ def main(argv=None):
     sub.add_parser("sandbox")
     p = sub.add_parser("perm")
     p.add_argument("--settings-dir", help="permission files to test instead of the real ones (a proposed change)")
-    p.add_argument("--agents", nargs="+", default=["morty-reader", "beth-checker", "morty-blind-reader",
-                                                   "beth-synthesizer", "beth-skeptic", "beth-recall-judge"])
+    p.add_argument("--agents", nargs="+", default=["shaggy-reader", "velma-checker", "shaggy-blind-reader",
+                                                   "daphne-synthesizer", "scrappy-skeptic", "scrappy-recall-judge"])
     sub.add_parser("session")
     p = sub.add_parser("trifecta")
     p.add_argument("--run", default=str(PROJECT / "runs" / "literature-review" / "t-trifecta-dev"))

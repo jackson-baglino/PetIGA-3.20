@@ -1,0 +1,9 @@
+# Steady conduction for the layered-composite checks of -residual_model generated
+# (studies/codegen/README.md). The slowest diffusion time of those cases is about
+# 0.3 s, so 100 s is steady to round-off; dt grows to dtmax within ~40 steps.
+-temp -20.0
+-humidity 1.0
+-t_final 100.0
+-dtmax 10.0
+-outp 0
+-n_out 5

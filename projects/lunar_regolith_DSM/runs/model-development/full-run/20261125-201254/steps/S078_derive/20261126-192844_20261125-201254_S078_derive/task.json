@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S078_derive",
+  "goal": "derive",
+  "statement": "Retry of S077. It failed only in parsing: result_expr was longer than 6000 characters. Main change: keep result_expr under 6000 characters. Define each repeated sub-expression (normal projector, enhanced normal diffusivity, interpolation functions, limiter) once as a named, declared intermediate quantity. Then refer to it by name in the final equations. Do not inline them. If one result_expr still cannot fit, split the result into smaller graded steps, one equation per step. Keep the S077 content: replace the anti-trapping current with the diffusivity enhanced along the interface normal, so that no separate rate field is needed. Every unknown field (psi_s, phi, rho_v, T) must be recoverable exactly from the contract. Keep the F_0 - div F_1 form and conservation form. Keep the thin-interface results of S041, S042 and S050 and the S048/S049/S071 bounds. Give the derived error size over the full T and alpha_c ranges. List each field's forward map, back map and value inside grains. Second change (closes S077.Q1): ledger answer S073.Q3 requires G_lim to stay finite at rho_v = 0. Add a floor to G_lim built from scales already declared in S071. Label it a derived choice, state its basis and the size of the error it adds, and use matching units inside Max and Min. If no bounded floor follows from the inputs, return blocked and name the missing bound. Make every check function self-contained and fast. Do not use reserved SymPy names or a bare 'e'.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

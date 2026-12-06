@@ -1,0 +1,38 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_read.py --paper-id moure_fu_2024 --questions /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S008_read/questions.json --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S008_read/untrusted
+--- stdout
+{
+ "paper_id": "moure_fu_2024",
+ "copy": "61268456ef25098b",
+ "pages": 14,
+ "questions": 4,
+ "claims": 41,
+ "claims_by_question": {
+  "Q1": 13,
+  "Q2": 9,
+  "Q3": 14,
+  "Q4": 12
+ },
+ "quote_ok": 34,
+ "quote_on_cited_page": 37,
+ "symbols": 26,
+ "flags": 9,
+ "equations_mineru": 36,
+ "equations_mineru_numbered": 32,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {
+  "0": 37
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 116129,
+  "cache_read_input_tokens": 17807,
+  "output_tokens": 24455,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}
+
+--- stderr
+

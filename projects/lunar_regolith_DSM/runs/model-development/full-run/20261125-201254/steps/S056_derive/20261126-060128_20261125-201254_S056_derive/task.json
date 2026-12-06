@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S056_derive",
+  "goal": "derive",
+  "statement": "Retry of S054 with these changes. (A) You may use the section 7 functions Max, Min, Abs, exp, log, sqrt and tanh; declare each one you use in symbols. (B) Every step names its own check function, a Python function in the check module (for example check_s1), never a script name. Claim checks are functions too. Keep checks fast, self-contained and limited to sample points. (C) Take rho_vs from the passing murphy_2005_322a claims in S052 and state how closely it agrees with Eq. 7. Take the vapor diffusivity in air only from claims that passed in S053 or S055. Use no placeholder number. Take 273.15 from parameters.json if it is there; otherwise cite it. (D) Apply the answers to S054.Q1-Q5. Q1: keep xi_g = 0.7129 h and declare the psi resolution length as its 1.5-98.5% width, with elements_per_length >= 1. Q3: look for a division-free limiter that keeps positivity exact; otherwise give the O(eps_fl) bound and its value rule. Q4: define explicitly every function that depends on a resolution length. Q5: give the mass-preserving initial-ice mapping if a global scalar can be expressed in the section 7 format; otherwise give the simple mapping with its mass error and its scaling. (E) Otherwise keep the S054 scope: eps_grad; ell_s >= 2 xi_g; feature sizes as named params with sources; the wall-tilt constant as a named param; bounds at T = 193.15, 233.15 and 273.15 K, alpha_c = 1e-4, 1e-3 and 1, theta = 20, 90 and 160 deg; DOF counts against 8 x 100,000. No reserved SymPy names.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

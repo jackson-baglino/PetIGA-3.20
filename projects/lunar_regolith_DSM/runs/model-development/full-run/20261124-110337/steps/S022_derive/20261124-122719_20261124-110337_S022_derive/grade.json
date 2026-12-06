@@ -1,0 +1,35 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 1
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['rho_vs', 'T', 'exp']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "1 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "9 of 10 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: K0/T_K: dimensionless dimensionless=True; K1: dimensionless dimensionless=True; K2 T_K: dimensionless dimensionless=True; K3 T_K^2: dimensionless dimensionless=True; K4 T_K^3: dimensionless dimensionless=True; T+T_abs0 units = kelvin; T_abs0 units = kelvin; ln(T_K): argument dimensionless = False (the defect); exp(...) is dimensionless, but p_vs is in Pa: implicit factor 1 Pa (the defect)\\n', 'rerun_error': None}, {'step': 'S2', 'function': None, 'rerun': 'no check named'}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': \"S3: law(T)-law(T0) - target = 0; K1 cancels: 0; units of [K0(1/TK-1/T0), K2(TK-T0), K3(TK^2-T0^2), K4(TK^3-T0^3), TK/T0] = ['dimensionless', 'dimensionless', 'dimensionless', 'dimensionless', 'dimensionless'] dimensionless=[True, True, True, True, True]\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': \"S3: law(T)-law(T0) - target = 0; K1 cancels: 0; units of [K0(1/TK-1/T0), K2(TK-T0), K3(TK^2-T0^2), K4(TK^3-T0^3), TK/T0] = ['dimensionless', 'dimensionless', 'dimensionless', 'dimensionless', 'dimensionless'] dimensionless=[True, True, True, True, True]\\n\", 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: solve -> [p_atm*rho_vs0/(b*rho_a + rho_vs0)]; minus target = 0; p_vs(T0) = 103.3236468 pascal (units kilogram / meter / second ** 2); ASH"
+    }
+  ],
+  "exit": 0
+}

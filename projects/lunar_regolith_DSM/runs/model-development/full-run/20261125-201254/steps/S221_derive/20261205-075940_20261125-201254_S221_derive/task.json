@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S221_derive",
+  "goal": "derive",
+  "statement": "One operation, from the S202 model and S200: derive the bound on the vapor conductance inside the grains, i.e. the grain flux J_c and its coefficient, including the smoothed-indicator band where it applies. The goal is that steady vapor flux through a grain 5 \u00b5m thick (the smallest grain of brief section 2) in a 100 \u00b5m column stays below 1e-3 of the free-gas flux for the same imposed vapor-density difference, at every temperature from -80 \u00b0C to 0 \u00b0C. Evidence: locked test RP_D_5um failed on exactly this leak; RP_D_series (40 \u00b5m grain) passed because the thicker grain hid it. The user's ruling (2026-12-01): grains are impermeable to vapor, and any conductance inside a grain is only a numerical device. Count the flux carried through the diffuse grain-surface band on both sides of the grain, not only through the grain core. Then state the new value or rule, and show it keeps the vapor equation well posed (no zero-storage, zero-flux degeneracy, solver stays conditioned). Show it does not disturb what already passes: no-flux at the grain wall, the contact tests (RP_FILM, RP_CORE, RP_CL), and exact conservation of stored water. Change nothing else in the model. If the bound cannot be met with the current design, say so and name the term at fault.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

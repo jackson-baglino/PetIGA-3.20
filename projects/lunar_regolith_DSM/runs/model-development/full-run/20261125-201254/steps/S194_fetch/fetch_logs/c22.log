@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "sibley_2013_331a",
+  "doi": "10.1063/1.4821288",
+  "title": "The contact line behaviour of solid-liquid-gas diffuse-interface models",
+  "year": 2013,
+  "copy_sha256": "29f62979aa62ef2ecdee373bb4917f2800152b821487f16c3a92a25842d08184",
+  "content": "library/papers/sibley_2013_331a/content/29f62979aa62ef2e",
+  "exists": false
+ }
+}
+{
+ "paper_id": "sibley_2013_331a",
+ "doi": "10.1063/1.4821288",
+ "copy_sha256": "29f62979aa62ef2ecdee373bb4917f2800152b821487f16c3a92a25842d08184",
+ "pages": 33,
+ "equations": 201,
+ "numbered_equations": 185,
+ "headings": 24,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 0,
+ "seconds": 399.0,
+ "event": {
+  "time": "2026-12-01T17:33:49",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "sibley_2013_331a",
+  "doi": "10.1063/1.4821288",
+  "copy_sha256": "29f62979aa62ef2ecdee373bb4917f2800152b821487f16c3a92a25842d08184",
+  "card_sha256": "de3d8158257a0a5f0da59bc7b20feafb5ccffe8fc5096609f09a6fb666263a22",
+  "manifest_sha256": "0e01c887db3030aa6361ac95cf7d1b83848d8fd11883ed626b35179d1c15f138",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

@@ -1,0 +1,54 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_fetch.py --candidates runs/model-development/full-run/20261125-201254/steps/S001_search/candidates.json --pick c24,c23,c03,c18 --zotero-only --out runs/model-development/full-run/20261125-201254/steps/S007_fetch
+--- stdout
+c24: adding from zotero (MinerU extraction; this takes minutes)
+c24: added echebarria_2004_5e35 pages=51 equations=147
+c23: adding from zotero (MinerU extraction; this takes minutes)
+c23: added karma_2001_01ba pages=4 equations=22
+c03: adding from zotero (MinerU extraction; this takes minutes)
+c03: added gomez_2008_70b8 pages=20 equations=43
+c18: already in library as molaro_2019_079b
+{
+ "fetch": "runs/model-development/full-run/20261125-201254/steps/S007_fetch/fetch.json",
+ "statuses": {
+  "added": 3,
+  "already_in_library": 1
+ },
+ "papers": [
+  {
+   "pick": "c24",
+   "paper_id": "echebarria_2004_5e35",
+   "source": "zotero",
+   "status": "added",
+   "pages": 51,
+   "equations": 147
+  },
+  {
+   "pick": "c23",
+   "paper_id": "karma_2001_01ba",
+   "source": "zotero",
+   "status": "added",
+   "pages": 4,
+   "equations": 22
+  },
+  {
+   "pick": "c03",
+   "paper_id": "gomez_2008_70b8",
+   "source": "zotero",
+   "status": "added",
+   "pages": 20,
+   "equations": 43
+  },
+  {
+   "pick": "c18",
+   "paper_id": "molaro_2019_079b",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  }
+ ],
+ "index_papers": 34
+}
+
+--- stderr
+

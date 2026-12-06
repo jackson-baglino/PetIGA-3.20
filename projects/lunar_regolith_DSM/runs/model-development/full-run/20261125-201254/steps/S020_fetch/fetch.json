@@ -1,0 +1,106 @@
+{
+ "made": "2026-11-25T21:57:40",
+ "tool": "lit_fetch.py",
+ "candidates": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S019_search/candidates.json",
+ "candidates_sha256": "96186dee77ce8f30dd78a2e6ece9bc66e97355d2b73b9c1ef5a936cebaee2990",
+ "picks": [
+  "c14",
+  "c16",
+  "c23",
+  "c21"
+ ],
+ "dry_run": false,
+ "zotero_only": true,
+ "statuses": {
+  "added": 3,
+  "already_in_library": 1
+ },
+ "papers": [
+  {
+   "pick": "c14",
+   "status": "added",
+   "id": "c14",
+   "title": "Review of the vapour pressures of ice and supercooled water for atmospheric applications",
+   "doi": "10.1256/qj.04.94",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "6F9GKFNN",
+   "sha256": "1e2bcfd2afbbc75cc2387834a1a3e1085182afe9b10764899f4a6d179db38b76",
+   "size": 419928,
+   "doi_used": "10.1256/qj.04.94",
+   "paper_id": "murphy_2005_322a",
+   "metadata_source": "crossref",
+   "pages": 27,
+   "equations": 36,
+   "numbered_equations": 12,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c16",
+   "status": "added",
+   "id": "c16",
+   "title": "Vapor pressure formulation for ice",
+   "doi": "10.6028/jres.081a.003",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "7TC674W9",
+   "sha256": "1b0533e447ef59623dcda12ffd741ede43a713ec165d7adc97b7bf9e7f2e5a78",
+   "size": 17249463,
+   "doi_used": "10.6028/jres.081a.003",
+   "paper_id": "wexler_1977_da69",
+   "metadata_source": "crossref",
+   "pages": 16,
+   "equations": 65,
+   "numbered_equations": 58,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c23",
+   "status": "added",
+   "id": "c23",
+   "title": "Measurements of thermal properties of icy Mars regolith analogs",
+   "doi": "10.1029/2011je003938",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "ZU6FS6EZ",
+   "sha256": "a71edf0c8a66e9ae9f138e59818f0d5b71e0877ef5559fa156956eb9287a2e35",
+   "size": 1250852,
+   "doi_used": "10.1029/2011je003938",
+   "paper_id": "siegler_2012_b98c",
+   "metadata_source": "crossref",
+   "pages": 24,
+   "equations": 37,
+   "numbered_equations": 36,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c21",
+   "status": "already_in_library",
+   "id": "c21",
+   "title": "Sintering and sublimation of micrometre-sized water-ice particles: the formation of surface crusts on icy Solar System bodies",
+   "doi": "10.1093/mnras/sty1839",
+   "arxiv_id": null,
+   "paper_id": "gundlach_2018_c403"
+  }
+ ],
+ "index": {
+  "papers": 38,
+  "n_chunks": 16435,
+  "by_kind": {
+   "claim": {
+    "chunks": 230,
+    "papers": 9
+   },
+   "equation": {
+    "chunks": 1846,
+    "papers": 38
+   },
+   "page": {
+    "chunks": 14359,
+    "papers": 38
+   }
+  },
+  "built_at": "2026-11-25T21:57:40",
+  "files_sha256": "d1a2afb0a6d33265da1260f98dac56364af2c2bd43738bcb78eae4cd2eb114a6"
+ }
+}

@@ -1,0 +1,47 @@
+{
+  "task_id": "20261124-110337_S015_derive",
+  "goal": "derive",
+  "statement": "Derive the phase-field (phi) equation of chosen candidate C, with the fixed grain field psi, and settle open question S014.Q3. Show in small graded steps: (1) the phi equation in the conservation form of brief section 6, with the wetting or contact-angle contribution at the grain surface taken from the smoothed-boundary, diffuse-solid or energy-based contact-angle claims; (2) how phi is determined at every point inside the grain (psi=0), so that the phi row of the Jacobian is not singular there, while the equation in the pore is unchanged; (3) that the moving ice surface recovers Gibbs-Thomson with the known capillary length d0 and the Kaempfer & Plapp interface kinetics, with the Moure & Fu time scaling; (4) every phase-field parameter that is not a physical constant (relaxation time, coupling, any regularization parameter) derived as a named formula in the solver's eps and constants from parameters.json, combining only constants whose defining equations are in the same form (brief section 4); (5) the reduction at psi=1 to the current model, with differences stated. Cite claim IDs and equation numbers and pages, marked 'equation, not quote-checked'. Invent no values. Record every doubt as a question.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen model (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...). Declare every symbol and function you use in symbols, with units and a typical SI value at -20 C; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example phi(x, y, z, t).",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm, around -20 C, as in the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

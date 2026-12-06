@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S065_derive",
+  "goal": "derive",
+  "statement": "Retry of S064 with one change. The only failure was the units check of equation 9 (the vapor-density output map rho_vout). There, the clamp Max(0, rho_v(x, y, z, t)) was read as dimensionless, because its literal 0 carries no units while rho_vout is a mass per volume. Rewrite this clamp, and any other Max, Min or Abs with a bare-number argument, so that every argument and the result carry the same declared units. For example, clamp a dimensionless ratio to a declared density scale that has units, and restore the units outside the function. Then confirm that the unit checks of all equations pass. Everything else is as in S064 and as answered in S064.Q1 to Q5. (A) Keep the delta_a regularization of the vapor row at all times. Choose the route of S064.Q3: either raise delta_a within its derived bounds or relax eps_rho only at bulk-ice nodes. The required absolute R_phi tolerance must stay well above round-off, under a worst-case chain-rule time discretization (S064.Q2). State its cost and declare the tolerance. Show by construction that the fractions stay physical (4.8). (B) Give the psi-based contract and its exact inverse within a stated round-off tolerance, including each field's value inside grains. Give the initial-ice mass-error bound and its scaling as option (c), a known limit. Cite only the passing claims named in S064.Q5. Label your own tolerances as derived choices. Keep checks self-contained and fast.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

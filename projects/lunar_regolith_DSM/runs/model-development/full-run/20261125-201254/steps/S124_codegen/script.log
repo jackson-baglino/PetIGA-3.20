@@ -1,0 +1,6 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/code_step.py --model /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S123_model/20261129-232616_20261125-201254_S123_model/workspace/model.json --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S124_codegen
+--- stdout
+{"pass": true, "details": "Jacobian test passed; worst U/rho_v = 1.722645e-07"}
+
+--- stderr
+

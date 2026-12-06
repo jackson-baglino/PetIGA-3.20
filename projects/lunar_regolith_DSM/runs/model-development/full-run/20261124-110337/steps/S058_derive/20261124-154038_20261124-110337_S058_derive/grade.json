@@ -1,0 +1,65 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 4
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['log']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "4 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": "s"
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": "kg / K / m ** 3"
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "13 of 13 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': \"S1: eps^2 phi0'' - f'(phi0) = 0 ; phi0' - phi0(1-phi0)/eps = 0 ; int phi0'^2 dxi = 1/(6*epsilon) ; int g(phi0) phi0' dxi = 1/30\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': \"S2: kinetic: d = 5*tau*v/(epsilon*lambda) -> beta = 5*tau/(epsilon*lambda) ; static: d = 5*epsilon*kappa/lambda -> d0' = 5*epsilon/lambda ; so a1 = 5 = parameters.json a1 = 5.0\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': \"S3: d0' = 9.3750e-16 m; lambda_phi = 4.5781e+09 (S015 4.5781e+09); a1 eps/d0' = 4.5781e+09; units dimensionless\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': \"S4: with rho_v' = -rho_i v/D: residual = 0 ; flux (1-phi0) D rho_v' -> 0 in ice: 0 ; gas-side gradient: -rho_i*v/D\\n\", 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: w(-xi) - w(xi) = 0 ; int w dxi = 1 ; int w xi dxi = 0\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': \"S6: d/dxi(k q) + A phi0' = 0 ; gas gradient c/k_a: c/k_a ; ice gradient: (-A + c)/k_i\\n\", 'rerun_error': None}, {'step': 'S7', 'function': 'check_s7', 'rerun_ok': True, 'rerun_printed': 'S7: int_p^1 g - (1-p)^3(6p^2+3p+1)/30 = 0\\n    I(r) closed form = (3*r**3 - 21*r**2 + 21*r + log(r**(2*r**2*(r**2 - 5*r + 10))"
+    }
+  ],
+  "exit": 0
+}

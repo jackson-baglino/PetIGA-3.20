@@ -1,0 +1,384 @@
+{
+ "candidates": [
+  {
+   "name": "A: two-phase ice/vapor phase field, grains only at the domain boundary",
+   "description": "The current model (Kaempfer & Plapp 2009, time scaling of Moure & Fu 2024): unknowns phi (ice/gas), T and rho_v; a grain is only the edge of the mesh, carrying a contact-angle boundary condition (brief section 3).",
+   "scores": {
+    "1": {
+     "score": 1,
+     "claims": [
+      "kaempfer_plapp_2009-c047"
+     ],
+     "why": "Ice and gas only; any solid wall is a domain boundary. K&P impose walls as domain conditions: \"we imposed no mass flow at all the boundaries, resulting in homogeneous Neumann boundary conditions for the chemical potential and phase\" (kaempfer_plapp_2009-c047). No spurious film can form, but a grain cannot sit inside the domain, so pore geometry is limited to what the mesh edge can follow (brief section 3)."
+    },
+    "2": {
+     "score": 2,
+     "claims": [
+      "kaempfer_plapp_2009-c014",
+      "kaempfer_plapp_2009-c029"
+     ],
+     "why": "Water is conserved by construction of the u equation: \"Indeed, to construct the solid, water vapor has to be consumed; the prefactor\" (kaempfer_plapp_2009-c014) (Eq. 35, a divergence plus -1/2 dphi/dt, which with the u definition Eq. 32 is the time derivative of a total water density). Energy uses C(phi) dT/dt plus a latent source: \"These equations represent phase change, heat transport, and mass transport, respectively.\" (kaempfer_plapp_2009-c029); C(phi) dT/dt is not the time derivative of an energy density when C varies with phi, so energy is not exactly conserved inside the interface (brief section 4 states the same for the current code's blended rho times blended c)."
+    },
+    "3": {
+     "score": 3,
+     "claims": [
+      "kaempfer_plapp_2009-c005",
+      "kaempfer_plapp_2009-c017",
+      "kaempfer_plapp_2009-c018",
+      "kaempfer_plapp_2009-c023"
+     ],
+     "why": "Sharp-interface target: \"The vapor density satisfies a generalized Gibbs-Thomson boundary condition\" (kaempfer_plapp_2009-c005). Parameters follow from cited thin-interface results: \"In order to obtain the above result, it is necessary to assume that the diffusion field\" (kaempfer_plapp_2009-c017); \"Taking into account these variations in the so-called thin-interface limit, where\" (kaempfer_plapp_2009-c018). Numerical 1D check: \"we applied the phase-field model to the 1D test case using a capillary length of\" (kaempfer_plapp_2009-c023). The brief (section 3) reports that the current model recovers Gibbs-Thomson well at alpha_c = 1e-3."
+    },
+    "4": {
+     "score": 1,
+     "claims": [
+      "moure_fu_2024-c047"
+     ],
+     "why": "A contact angle exists only as a boundary condition on the mesh edge (brief section 3). Neither K&P nor M&F treat a substrate; M&F set junction angles only through surface tensions between ice, water and air: \"the triple junction is expected to display an equilibrium configuration defined by the surface tensions in\" (moure_fu_2024-c047)."
+    },
+    "5": {
+     "score": 3,
+     "claims": [
+      "moure_fu_2024-c015"
+     ],
+     "why": "It is the current model, so the reduction is the identity. Moure & Fu also reduce to it when water is absent: \"our model reproduces, under certain parameter regimes, the kinetics\" (moure_fu_2024-c015)."
+    },
+    "6": {
+     "score": 3,
+     "claims": [
+      "kaempfer_plapp_2009-c029"
+     ],
+     "why": "Three second-order equations, first order in time, with divergence-form fluxes: K&P's own summary \"These equations represent phase change, heat transport, and mass transport, respectively.\" (kaempfer_plapp_2009-c029). The current code already uses this form."
+    },
+    "7": {
+     "score": 3,
+     "claims": [],
+     "why": "Exists and is calibrated (brief section 3); nothing new to build, but it cannot represent the demonstration case of two interior grains (brief section 8)."
+    }
+   }
+  },
+  {
+   "name": "B: three-phase field (ice, gas, grain as a phase)",
+   "description": "Multi-phase-field Allen-Cahn system with a triple-well potential in which the grain is a third phase (made immobile), as in the ternary ice/water/air model of Moure & Fu 2024 with water replaced by grain. This is the approach the brief (section 3) reports as built, verified and abandoned.",
+   "scores": {
+    "1": {
+     "score": 1,
+     "claims": [
+      "moure_fu_2024-c036",
+      "moure_fu_2024-c047"
+     ],
+     "why": "Brief section 3: it produced a spurious thin film of gas between ice and grain. Moure & Fu report that their ternary model is \"our model is currently not suited for studying the\" (moure_fu_2024-c036) triple-junction dynamics, and that \"the triple junction is expected to display an equilibrium configuration defined by the surface tensions in\" (moure_fu_2024-c047) surface tensions, i.e. no prescribed handling of the stationary/moving meeting point."
+    },
+    "2": {
+     "score": 1,
+     "claims": [
+      "moure_fu_2024-c005",
+      "moure_fu_2024-c011"
+     ],
+     "why": "Moure & Fu obtain \"total mass conservation by assuming an equal density of ice and water\" (moure_fu_2024-c005) (an approximation); their energy equation uses \"we consider different densities for the ice and water phases for the energy equation\" (moure_fu_2024-c011), which they state introduces mass and energy conservation errors."
+    },
+    "3": {
+     "score": 1,
+     "claims": [
+      "moure_fu_2024-c019",
+      "moure_fu_2024-c028",
+      "moure_fu_2024-c015"
+     ],
+     "why": "Gibbs-Thomson is recovered only in some regimes: \"Our current formulation does not entail the mathematical additions needed\" (moure_fu_2024-c019); \"these asymptotic analyses do not readily apply to the wet snow problem\" (moure_fu_2024-c028); and \"our model reproduces, under certain parameter regimes, the kinetics\" (moure_fu_2024-c015)."
+    },
+    "4": {
+     "score": 2,
+     "claims": [
+      "moure_fu_2024-c047"
+     ],
+     "why": "The angle at a triple junction follows from the three surface tensions (Young): \"the triple junction is expected to display an equilibrium configuration defined by the surface tensions in\" (moure_fu_2024-c047); it is set indirectly through Sigma parameters, not as a separate condition."
+    },
+    "5": {
+     "score": 2,
+     "claims": [
+      "moure_fu_2024-c015"
+     ],
+     "why": "When one phase is absent it is stated to reduce to the two-phase model under conditions: \"our model reproduces, under certain parameter regimes, the kinetics\" (moure_fu_2024-c015). With psi = 1 the grain phase is absent, but the triple-well and constraint terms still differ in form from the current model."
+    },
+    "6": {
+     "score": 2,
+     "claims": [
+      "moure_fu_2024-c021",
+      "moure_fu_2024-c013"
+     ],
+     "why": "Second-order Allen-Cahn equations, first order in time: \"The resulting system of four coupled partial differential\" (moure_fu_2024-c021). The piecewise-constant mobility \"we propose a piecewise constant interpolation of M0, similar to that proposed in Miyoshi and\" (moure_fu_2024-c013) is non-smooth, which is awkward for the Jacobian check."
+    },
+    "7": {
+     "score": 1,
+     "claims": [],
+     "why": "Brief section 3: it was built and verified, then abandoned, being hard to calibrate; one more phase field plus the triple-well terms."
+    }
+   }
+  },
+  {
+   "name": "C: fixed grain field psi in a two-phase ice/vapor phase field (smoothed-boundary / diffuse-solid) with a wetting term",
+   "description": "Keep the current unknowns phi (ice fraction of the pore space), T and rho_v. The fixed field psi (1 in pore, 0 in grain) multiplies the phase-field, water and energy fluxes inside the divergence (smoothed boundary method), the grain enters the heat capacity and conductivity by volume fractions, and a wetting term proportional to |grad psi| cos(theta) imposes the contact angle. Volume fractions: ice = psi phi, gas = psi (1 - phi), grain = 1 - psi.",
+   "scores": {
+    "1": {
+     "score": 3,
+     "claims": [
+      "oktasendra_2025_acc8-c002",
+      "yang_2023_b568-c001",
+      "yang_2023_b568-c003",
+      "oktasendra_2025_acc8-c044",
+      "oktasendra_2025_acc8-c047"
+     ],
+     "why": "The grain is a fixed field, not an evolving phase: \"the solid order parameter is not updated in time, and is instead fixed upon initialization.\" (oktasendra_2025_acc8-c002); \"One component is initially fixed as a solid phase, and we solve the remaining three components to capture the dynamics of the compound droplets and ambient liquid.\" (yang_2023_b568-c001). The moving fields are solved everywhere: \"Each component is calculated in the full domain without explicit treatment of the boundary condition.\" (yang_2023_b568-c003). Because phi only splits the pore space into ice and gas, no third phase exists in the unknowns, so no gas film between ice and grain can be created by the equations. Reported defect at the contact line: \"there is small, localized distortion at the three phase contact line.\" (oktasendra_2025_acc8-c044) (negligible for the angle measurement). The diffuse solid also avoids staircase pinning: \"Both of these effects are caused by the underlying surface roughness\" (oktasendra_2025_acc8-c047)."
+    },
+    "2": {
+     "score": 3,
+     "claims": [
+      "chadwick_2018_c8fb-c003",
+      "chadwick_2018_c8fb-c005",
+      "frank_2017_c434-c009"
+     ],
+     "why": "The smoothed boundary method puts psi inside the divergence of the fluxes: \"from which the ionic concentrations and the electrostatic potential are solved in the electrolyte.\" (chadwick_2018_c8fb-c003), so a no-flux condition on the grain surface is built in: \"the SBM formulations of the governing equations (Eqs. 11 and 15) automatically incorporate the boundary conditions at the metal/electrolyte interface.\" (chadwick_2018_c8fb-c005). Written with psi multiplying the stored quantity (not dividing the flux by psi as Chadwick does), the water equation d/dt[psi(rho_i phi + rho_v (1-phi))] = div(psi (1-phi) D_v grad rho_v) is exactly conservative, and the energy equation can be written the same way for an enthalpy density. A wetting boundary energy does not change the mass balance: \"Equation (7) has no influence on mass balance and it reduces to the standard condition\" (frank_2017_c434-c009). The exact conservation of both is a derivation step still to be shown."
+    },
+    "3": {
+     "score": 3,
+     "claims": [
+      "kaempfer_plapp_2009-c005",
+      "kaempfer_plapp_2009-c018"
+     ],
+     "why": "Where psi = 1 the phi equation is the Kaempfer-Plapp equation, so the same sharp-interface target \"The vapor density satisfies a generalized Gibbs-Thomson boundary condition\" (kaempfer_plapp_2009-c005) and thin-interface parameter relations \"Taking into account these variations in the so-called thin-interface limit, where\" (kaempfer_plapp_2009-c018) apply to the free ice surface. Near the grain the psi terms change the equation within a few epsilon of the contact line only; no paper read gives a thin-interface analysis there (a question below)."
+    },
+    "4": {
+     "score": 3,
+     "claims": [
+      "yang_2023_b568-c007",
+      "yang_2023_b568-c012",
+      "oktasendra_2025_acc8-c046",
+      "frank_2017_c434-c009"
+     ],
+     "why": "A contact-angle penalty proportional to |grad phi_0| cos(theta) enters the chemical potential: \"By taking the droplet 1 as an example, it can be observed that the equivalent contact angle\" (yang_2023_b568-c007); measured angles match the prescribed ones: \"It can be seen that the computational and analytical results are quantitatively similar.\" (yang_2023_b568-c012). For the diffuse-solid ternary energy the authors write \"we find that the errors of the presented data are typically less than\" (oktasendra_2025_acc8-c046) 2 degrees. For theta = 90 degrees (parameters.json) the wall term vanishes: \"Equation (7) has no influence on mass balance and it reduces to the standard condition\" (frank_2017_c434-c009) no-flux condition."
+    },
+    "5": {
+     "score": 3,
+     "claims": [
+      "oktasendra_2025_acc8-c037"
+     ],
+     "why": "With psi = 1, grad psi = 0 every psi term drops and the equations are the current model; Oktasendra's diffuse-solid energy likewise reduces to the binary fluid energy when the solid is absent: \"Here we will describe the derivation of the surface tensions and equilibrium contact angle from the free energy given by\" (oktasendra_2025_acc8-c037). Stated difference (brief section 4): the heat capacity is the volume-fraction sum of rho c, not blended rho times blended c, so the energy equation differs inside the interface."
+    },
+    "6": {
+     "score": 3,
+     "claims": [
+      "chadwick_2018_c8fb-c003",
+      "chadwick_2018_c8fb-c008"
+     ],
+     "why": "Each equation is F0(u, du/dt, grad u, psi, grad psi) - div F1(u, grad u, psi, grad psi): psi multiplies the fluxes inside the divergence \"from which the ionic concentrations and the electrostatic potential are solved in the electrolyte.\" (chadwick_2018_c8fb-c003) and the wetting and source terms contain only |grad psi| and local fields \"Although the reaction current is defined as a continuous field throughout the entire domain, its effect is localized to the metal/electrolyte interface by the value of\" (chadwick_2018_c8fb-c008). No auxiliary or nonlocal field is needed."
+    },
+    "7": {
+     "score": 2,
+     "claims": [
+      "chadwick_2018_c8fb-c009"
+     ],
+     "why": "Same three unknowns as the current model plus the given psi; no new numerical method. Open point: inside the grain (psi = 0) the phi and rho_v equations degenerate; Chadwick discards those values: \"do not have a specific physical meaning and are discarded during analysis.\" (chadwick_2018_c8fb-c009). A regularization must be chosen (question below)."
+    }
+   }
+  },
+  {
+   "name": "D: interfacially consistent multi-phase formulation (sintering type, Yang et al. 2023 Model II)",
+   "description": "A conserved field C separates solid (grain plus ice) from vapor by Cahn-Hilliard dynamics, non-conserved fields eta_i label grain and ice, and the grain-boundary energy is multiplied by an interpolation N(C) so that no driving force for voids exists in dense regions.",
+   "scores": {
+    "1": {
+     "score": 2,
+     "claims": [
+      "yang_2023_0890-c001",
+      "yang_2023_0890-c020",
+      "yang_2023_0890-c014"
+     ],
+     "why": "Interfacial consistency is defined as \"phase-field free energy is termed interfacially consistent if it introduces no driving forces for an artificial void generation at the junctions of grain boundaries\" (yang_2023_0890-c001) and Model II has \"As such, there is no artificial driving force for void generation in a fully dense region.\" (yang_2023_0890-c020); numerically \"almost no local porosity is observed. As such, the microstructures from Model II are not shown\" (yang_2023_0890-c014). This is proven for junctions inside a dense solid, not for a moving ice surface meeting a fixed grain in vapor, and keeping the grain fixed is not part of the model."
+    },
+    "2": {
+     "score": 1,
+     "claims": [
+      "yang_2023_0890-c022"
+     ],
+     "why": "C obeys a divergence-form Cahn-Hilliard equation: \"Langevin noises are not included in Model II in this work for the same\" (yang_2023_0890-c022), so C is conserved; there is no vapor field and no energy equation, so water (ice plus vapor) and energy are not addressed."
+    },
+    "3": {
+     "score": 1,
+     "claims": [
+      "yang_2023_0890-c037"
+     ],
+     "why": "Surface energy is set by the parameter map \"Following the same procedure employed above, we have:\" (yang_2023_0890-c037), which gives curvature-driven surface motion, but there is no vapor field and no Gibbs-Thomson condition on rho_v with d0."
+    },
+    "4": {
+     "score": 2,
+     "claims": [
+      "yang_2023_0890-c041",
+      "yang_2023_0890-c042"
+     ],
+     "why": "Angles at junctions follow from the energy ratio, not a prescribed contact angle: \"the theoretical dihedral angle between two equally-sized particles at sintering equilibrium is given as\" (yang_2023_0890-c041); checked numerically: \"The corresponding phase-field simulations are performed with the parameter settings in Table 4.\" (yang_2023_0890-c042)."
+    },
+    "5": {
+     "score": 1,
+     "claims": [],
+     "why": "Without grains it is a single-solid Cahn-Hilliard/Allen-Cahn model, not the Kaempfer-Plapp model; ice kinetics would change from attachment-limited Allen-Cahn to Cahn-Hilliard."
+    },
+    "6": {
+     "score": 2,
+     "claims": [
+      "yang_2023_0890-c045"
+     ],
+     "why": "The fourth-order Cahn-Hilliard equation must be split into two second-order equations with the chemical potential as an extra field (\"employing the central finite difference scheme in spatial discretization and a forward Euler method in the temporal domain\" (yang_2023_0890-c045)); that fits the form, at the cost of one more field."
+    },
+    "7": {
+     "score": 0,
+     "claims": [],
+     "why": "Needs C, its chemical potential, grain and ice order parameters, T and rho_v, and a new coupling of sublimation to a conserved C that no paper read provides; not buildable tonight."
+    }
+   }
+  },
+  {
+   "name": "E: compound-droplet multi-component Cahn-Hilliard with a fixed solid component (Yang et al. 2023, compound droplets)",
+   "description": "N-component Cahn-Hilliard system in which one component phi_0 is the fixed solid; fluids evolve with mobility (1 - phi_0), a local Lagrange multiplier keeps the sum 1, and a |grad phi_0| cos(theta) penalty sets the contact angles. Here ice and gas would be the fluid components.",
+   "scores": {
+    "1": {
+     "score": 1,
+     "claims": [
+      "yang_2023_b568-c018",
+      "yang_2023_b568-c031"
+     ],
+     "why": "No mechanism against spurious phases is given; the authors note \"reported that the spurious phases may appear for most Lagrange multipliers.\" (yang_2023_b568-c018), and the sum of phase fields drifts: \"It can be observed that the local relative errors are close to zero.\" (yang_2023_b568-c031)."
+    },
+    "2": {
+     "score": 1,
+     "claims": [
+      "yang_2023_b568-c024",
+      "yang_2023_b568-c030",
+      "yang_2023_b568-c010"
+     ],
+     "why": "Divergence form with (1 - phi_0) mobility \"Each component is calculated in the full domain without explicit treatment of the boundary condition.\" (yang_2023_b568-c024), but the paper gives no conservation statement \"In many real-world applications, mass-conserved multi-phase physical processes are more common.\" (yang_2023_b568-c030) and no energy law: \"Therefore, we conclude that the proposed model does not correspond to an energy law.\" (yang_2023_b568-c010). No vapor or heat transport."
+    },
+    "3": {
+     "score": 0,
+     "claims": [
+      "yang_2023_b568-c021"
+     ],
+     "why": "Isothermal fluid model based on Young's equality: \"is more accurate for problems in a non-equilibrium state.\" (yang_2023_b568-c021); no phase change, so no Gibbs-Thomson condition with d0."
+    },
+    "4": {
+     "score": 3,
+     "claims": [
+      "yang_2023_b568-c007",
+      "yang_2023_b568-c012"
+     ],
+     "why": "Contact angle through the penalty term: \"By taking the droplet 1 as an example, it can be observed that the equivalent contact angle\" (yang_2023_b568-c007); agreement with prescribed angles: \"It can be seen that the computational and analytical results are quantitatively similar.\" (yang_2023_b568-c012)."
+    },
+    "5": {
+     "score": 1,
+     "claims": [],
+     "why": "Without the solid it is a standard multi-component Cahn-Hilliard model, not the Kaempfer-Plapp Allen-Cahn model."
+    },
+    "6": {
+     "score": 2,
+     "claims": [
+      "yang_2023_b568-c026"
+     ],
+     "why": "Second order after splitting into phi_l and mu_l: \"The wetting phenomenon is achieved implicitly by updating the governing equations.\" (yang_2023_b568-c026); the multiplier is local. One extra field per component."
+    },
+    "7": {
+     "score": 1,
+     "claims": [
+      "yang_2023_b568-c015"
+     ],
+     "why": "Needs a chemical-potential field per component and a new coupling of sublimation and heat; the paper needed a stabilization term: \"the stabilization term is absent and we observe that the computation blows up.\" (yang_2023_b568-c015)."
+    }
+   }
+  },
+  {
+   "name": "F: kinetic-limited volume-conserving Allen-Cahn with a nonlocal Lagrange multiplier (Bouvet et al. 2022)",
+   "description": "A single phase function u driven by mean curvature (Gibbs-Thomson in the kinetic limit) with a global Lagrange multiplier for ice volume; no vapor or temperature field.",
+   "scores": {
+    "1": {
+     "score": 1,
+     "claims": [
+      "bouvet_2022_d195-c001"
+     ],
+     "why": "Ice and air only; no grain or substrate is represented: \"Such a model implies that we assume kinetic-limited metamorphism: vapor transport in the pore space is not described.\" (bouvet_2022_d195-c001)."
+    },
+    "2": {
+     "score": 1,
+     "claims": [
+      "bouvet_2022_d195-c031",
+      "bouvet_2022_d195-c027",
+      "bouvet_2022_d195-c040"
+     ],
+     "why": "Ice volume only, through a Lagrange multiplier \"which has been added to ensure a volume conservation with an error of\" (bouvet_2022_d195-c031) with an O(epsilon^2) error; vapor is not a field \"Such a model implies that we assume kinetic-limited metamorphism: vapor transport in the pore space is not described.\" (bouvet_2022_d195-c027), and density drifts: \"Those density changes are unexpected as the model Snow3D is based on ice mass conservation.\" (bouvet_2022_d195-c040)."
+    },
+    "3": {
+     "score": 2,
+     "claims": [
+      "bouvet_2022_d195-c011",
+      "bouvet_2022_d195-c006"
+     ],
+     "why": "Matched to Gibbs-Thomson in the sharp-interface limit: \"In the sharp interface limit, it can be shown that Equation 3 can be matched to the sharp interface conditions, including\" (bouvet_2022_d195-c011), with d0 in the Kelvin relation \"describe the dependency of saturation vapor density with curvature at a given temperature using the capillary length\" (bouvet_2022_d195-c006), but only in the kinetic limit, without vapor diffusion."
+    },
+    "4": {
+     "score": 0,
+     "claims": [
+      "bouvet_2022_d195-c001"
+     ],
+     "why": "No contact angle or solid surface treated (the paper's own scope, \"Such a model implies that we assume kinetic-limited metamorphism: vapor transport in the pore space is not described.\" (bouvet_2022_d195-c001))."
+    },
+    "5": {
+     "score": 1,
+     "claims": [],
+     "why": "Without grains it is still a different model from the current one: no T or rho_v."
+    },
+    "6": {
+     "score": 0,
+     "claims": [
+      "bouvet_2022_d195-c032"
+     ],
+     "why": "Hard constraint fails: the multiplier is a ratio of integrals over the whole domain, \"Under common assumptions (periodic or Neumann boundary conditions), it can be shown that the Lagrange multiplier is written as\" (bouvet_2022_d195-c032), so the equation is not local in u and cannot be written as F0 - div F1. Score 0; cannot be chosen."
+    },
+    "7": {
+     "score": 0,
+     "claims": [],
+     "why": "Excluded by criterion 6."
+    }
+   }
+  }
+ ],
+ "chosen": "C: fixed grain field psi in a two-phase ice/vapor phase field (smoothed-boundary / diffuse-solid) with a wetting term",
+ "reason": "C is the only type that scores at least 2 on every criterion and passes the solver-form constraint with nothing beyond the generic loop. It keeps the current, calibrated Kaempfer-Plapp equations exactly where psi = 1 (criteria 3 and 5), so the existing Gibbs-Thomson and kinetics calibration carries over. It represents interior grains by the given field psi without adding a phase, so no gas film can be created between ice and grain (criterion 1, the failure of B). It conserves water and energy when psi multiplies the stored quantities and fluxes (criterion 2), and it imposes the contact angle by a |grad psi| cos(theta) term that vanishes at the parameter value theta = 90 degrees (criterion 4). A scores high but cannot place grains inside the domain; D and E would replace the ice kinetics with Cahn-Hilliard dynamics and add fields; F fails criterion 6.",
+ "fields": [
+  {
+   "name": "phi",
+   "units": "1",
+   "meaning": "ice fraction of the pore space (1 ice, 0 gas); ice volume fraction = psi*phi"
+  },
+  {
+   "name": "T",
+   "units": "degC",
+   "meaning": "temperature (solver unit, degrees C), in pore and grain"
+  },
+  {
+   "name": "rho_v",
+   "units": "kg m^-3",
+   "meaning": "water vapor mass density in the gas"
+  },
+  {
+   "name": "psi",
+   "units": "1",
+   "meaning": "given fixed grain field, 1 in pore space and 0 in grain (not an unknown); grain volume fraction = 1 - psi"
+  }
+ ],
+ "equations": [
+  "Phase-field equation for phi in smoothed-boundary form: psi tau dphi/dt = div(psi eps^2 grad phi) - psi f'(phi) + psi lambda g(phi) (rho_v - rho_vs(T)) / rho_i + a wetting term eps |grad psi| cos(theta) h'(phi), reducing to the current phi equation at psi = 1.",
+  "Water equation in conservation form: d/dt[psi (rho_i phi + rho_v (1 - phi))] - div(psi (1 - phi) D_v(T) grad rho_v) = 0, whose F1 is the vapor mass flux.",
+  "Energy equation in conservation form for an enthalpy density built from the volume-fraction heat capacity psi(phi C_i + (1 - phi) C_a) + (1 - psi) C_g and the latent heat L of sublimation, with heat flux -k grad T.",
+  "Thermal conductivity as the volume-fraction sum k = psi(phi k_i + (1 - phi) k_a) + (1 - psi) k_g.",
+  "Thin-interface relations giving lambda and tau as formulas in eps, d0, beta and the diffusivities for this form of the phi equation, checked against a1 and a2 of the current code at psi = 1.",
+  "Wetting term: the |grad psi| cos(theta) term from a grain-surface energy, shown to give the Young angle and to vanish at theta = 90 degrees.",
+  "Reduction at psi = 1: every psi term vanishes and the system equals the current model except the stated heat-capacity difference.",
+  "Contract translation: ice fraction = psi phi, gas fraction = psi (1 - phi), and back phi = ice/(ice + gas) where psi > 0, with the rule for psi = 0 still to be fixed."
+ ]
+}

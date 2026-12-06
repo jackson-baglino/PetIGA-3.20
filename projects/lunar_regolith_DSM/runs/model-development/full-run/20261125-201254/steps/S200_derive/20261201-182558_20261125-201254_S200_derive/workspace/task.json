@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S200_derive",
+  "goal": "derive",
+  "statement": "Retry of S199 with one change: S199 failed only because result_expr exceeded 6000 characters. Declare named intermediate quantities in symbols, each short and with units (grain-side ice extension, counted ice, stored water, stored energy, each flux), and write result_expr only in those names, well under 6000 characters. Keep check.py self-contained (stdlib, numpy, scipy, sympy) and declare every vector component.\nSame goals as S198/S199 (this confirms S199.Q1, S198.Q4). Start from S180 (with S174, S177, S179) and use the claims of S195, S196 and S197. Derive how the ice field is defined in the grains and the grain-surface band, through from_contract or the equations. Prefer no initialization. Away from grains, leave the equations unchanged. Keep vapor flux through grains negligible. Show: (a) no gas at a contact is an exact, stable solution at 20-160 degrees, at rest and with a moving contact line; (b) the angle is kept; (c) the ice field stays in bounds; (d) output water equals stored water. Conserve water and energy exactly with the allowed dependencies only (no gradient of a time derivative). Your counted-ice field with an algebraic equation is acceptable; state that it is an index-1 constraint. Keep the ice field itself in the double-well and wetting terms (S198.Q3). Say whether the S180 band change is gone; if not, derive a bound for oblique walls. Restate the open items of S199.Q3-Q5 as questions.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

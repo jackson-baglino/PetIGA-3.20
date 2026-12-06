@@ -1,0 +1,47 @@
+{
+  "task_id": "20261124-110337_S019_derive",
+  "goal": "derive",
+  "statement": "Settle the contract fraction map for chosen candidate C before model.json is written again. Two model attempts (S017, S018) failed at the script check 'fractions in [0, 1]; every field has a test_range'. Every other check passed, including the round trip and ice + gas = psi. Suspected quantity: the ice volume fraction as a function of phi and psi (S013 step 1). It may leave [0, 1] for phi values inside the range the phi field can take, either in the S015 phi equation or at the solver's phase bounds (the model may read phase_lo and phase_hi from the solver). Show in small graded steps: (1) the range of phi that the S015 equation admits, and its relation to the solver's phase_lo and phase_hi; (2) whether the S013 ice and gas fractions stay in [0, 1] for every psi in [0, 1] and every phi in that range, checked by script at the range ends and at interior samples; (3) if they do not, a fraction map that does stay in that interval, keeps ice + gas = psi, and keeps the contract round trip invertible. Also show the updated consequences for the S013/S014 water equation and the S016 energy equation, so that water and energy stay exactly conserved, with every change stated; (4) a test_range for phi, T (degrees C) and rho_v (kg m^-3) consistent with the result, using only values from parameters.json or the solver. Invent no values. Record every doubt as a question.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen model (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...). Declare every symbol and function you use in symbols, with units and a typical SI value at -20 C; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example phi(x, y, z, t).",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm, around -20 C, as in the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

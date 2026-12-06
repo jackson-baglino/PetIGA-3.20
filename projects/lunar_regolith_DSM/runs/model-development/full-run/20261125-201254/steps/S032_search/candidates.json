@@ -1,0 +1,1335 @@
+{
+ "made": "2026-11-25T23:06:47",
+ "tool": "lit_search.py",
+ "queries": [
+  "molecular diffusivity of water vapor in air temperature pressure Massman",
+  "thin-interface analysis phase-field unequal diffusivities conductivities",
+  "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+  "phase-field wetting boundary condition contact angle Ding Spelt",
+  "contact angle smoothed boundary phase field solid wall Warren"
+ ],
+ "max": 25,
+ "zotero_only": true,
+ "ranking": "reciprocal-rank fusion, k=60",
+ "counts": {
+  "queries": 5,
+  "per_query": [
+   {
+    "query": "molecular diffusivity of water vapor in air temperature pressure Massman",
+    "arxiv": 0,
+    "zotero": 25
+   },
+   {
+    "query": "thin-interface analysis phase-field unequal diffusivities conductivities",
+    "arxiv": 0,
+    "zotero": 25
+   },
+   {
+    "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+    "arxiv": 0,
+    "zotero": 25
+   },
+   {
+    "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+    "arxiv": 0,
+    "zotero": 25
+   },
+   {
+    "query": "contact angle smoothed boundary phase field solid wall Warren",
+    "arxiv": 0,
+    "zotero": 25
+   }
+  ],
+  "records": 191,
+  "unique": 60,
+  "kept": 25,
+  "in_zotero": 25,
+  "arxiv_only": 0,
+  "zotero_only": 25,
+  "both": 0,
+  "has_pdf": 23,
+  "in_library": 14
+ },
+ "candidates": [
+  {
+   "id": "c01",
+   "title": "Isogeometric analysis of the Cahn–Hilliard phase-field model",
+   "authors": [
+    "Gómez, Héctor",
+    "Calo, Victor M.",
+    "Bazilevs, Yuri",
+    "Hughes, Thomas J.R."
+   ],
+   "year": 2008,
+   "doi": "10.1016/j.cma.2008.05.003",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Computer Methods in Applied Mechanics and Engineering",
+   "abstract": "The Cahn–Hilliard equation involves fourth-order spatial derivatives. Finite element solutions are not common because primal variational formulations of fourth-order operators are only well deﬁned and integrable if the ﬁnite element basis functions are piecewise smooth and globally C1-continuous. There are a very limited number of two-dimensional ﬁnite elements possessing C1-continuity applicable to complex geometries, but none in three-dimensions. We propose isogeometric analysis as a technology that possesses a unique combination of attributes for complex problems involving higher-order differential operators, namely, higher-order accuracy, robustness, two- and three-dimensional geometric ﬂexibility, compact support, and, most importantly, the possibility of C1 and higher-order continuity. A NURBS-based variational formulation for the Cahn–Hilliard equation was tested on two- and three-dimensional problems. We present steady state solutions in two-dimensions and, for the ﬁrst time, in three-dimensions. To achieve these results an adaptive time-stepping method is introduced. We also present a technique for desensitizing calculations to dependence on mesh reﬁnement. This enables the calculation of topologically correct solutions on coarse meshes, opening the way to practical engineering applications of phase-ﬁeld methodology.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "G3XTBUUC",
+     "NQF5ZFG9"
+    ],
+    "pdf_attachment_keys": [
+     "YEIS2CJG",
+     "VGBGFYMB"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "gomez_2008_70b8",
+   "score": 0.108013,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 23
+    },
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 24
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 20
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 21
+    },
+    {
+     "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+     "source": "zotero",
+     "rank": 13
+    },
+    {
+     "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+     "source": "zotero",
+     "rank": 14
+    },
+    {
+     "query": "thin-interface analysis phase-field unequal diffusivities conductivities",
+     "source": "zotero",
+     "rank": 2
+    },
+    {
+     "query": "thin-interface analysis phase-field unequal diffusivities conductivities",
+     "source": "zotero",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "title": "Phase-Field Formulation for Quantitative Modeling of Alloy Solidification",
+   "authors": [
+    "Karma, Alain"
+   ],
+   "year": 2001,
+   "doi": "10.1103/physrevlett.87.115701",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Physical Review Letters",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "6Y3F8M9K",
+     "X7MICCBD"
+    ],
+    "pdf_attachment_keys": [
+     "JKLJL5L7",
+     "NBHCPCTF"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "karma_2001_01ba",
+   "score": 0.062499,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 25
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 22
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 23
+    },
+    {
+     "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+     "source": "zotero",
+     "rank": 15
+    },
+    {
+     "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+     "source": "zotero",
+     "rank": 16
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "title": "Quantitative phase-field modeling of two-phase growth",
+   "authors": [
+    "Folch, R.",
+    "Plapp, M."
+   ],
+   "year": 2005,
+   "doi": "10.1103/physreve.72.011602",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Physical Review E",
+   "abstract": "A phase-field model that allows for quantitative simulations of low-speed eutectic and peritectic solidification under typical experimental conditions is developed. Its cornerstone is a smooth free-energy functional, specifically designed so that the stable solutions that connect any two phases are completely free of the third phase. For the simplest choice for this functional, the equations of motion for each of the two solid-liquid interfaces can be mapped to the standard phase-field model of single-phase solidification with its quartic double-well potential. By applying the thin-interface asymptotics and by extending the antitrapping current previously developed for this model, all spurious corrections to the dynamics of the solid-liquid interfaces linear in the interface thickness 𝑊 can be eliminated. This means that, for small enough values of 𝑊, simulation results become independent of it. As a consequence, accurate results can be obtained using values of 𝑊 much larger than the physical interface thickness, which yields a tremendous gain in computational power and makes simulations for realistic experimental parameters feasible. Convergence of the simulation outcome with decreasing 𝑊 is explicitly demonstrated. Furthermore, the results are compared to a boundary-integral formulation of the corresponding free-boundary problem. Excellent agreement is found, except in the immediate vicinity of bifurcation points, a very sensitive situation where noticeable differences arise. These differences reveal that, in contrast to the standard assumptions of the free-boundary problem, out of equilibrium the diffuse trijunction region of the phase-field model can (i) slightly deviate from Young’s law for the contact angles, and (ii) advance in a direction that forms a finite angle with the solid-solid interface at each instant. While the deviation (i) extrapolates to zero in the limit of vanishing interface thickness, the small angle in (ii) remains roughly constant, which indicates that it might be a genuine physical effect, present even for an atomic-scale interface thickness.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "KZ6B6TFX"
+    ],
+    "pdf_attachment_keys": [
+     "9QQPQWFH"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "folch_plapp_2005",
+   "score": 0.062349,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 4
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 1
+    },
+    {
+     "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+     "source": "zotero",
+     "rank": 4
+    },
+    {
+     "query": "thin-interface analysis phase-field unequal diffusivities conductivities",
+     "source": "zotero",
+     "rank": 8
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "title": "A free-energy-based and interfacially consistent phase-field model for solid-state sintering without artificial void generation",
+   "authors": [
+    "Yang, Qingcheng",
+    "Gao, Yongxin",
+    "Kirshtein, Arkadz",
+    "Zhen, Qiang",
+    "Liu, Chun"
+   ],
+   "year": 2023,
+   "doi": "10.1016/j.commatsci.2023.112387",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Computational Materials Science",
+   "abstract": "In this work, a new free-energy-based and interfacially consistent phase-field model for solid-state sintering has been proposed. A phase-field model is considered interfacially consistent if it does not generate any spurious voids at the junctions of grain boundaries in fully dense powder compacts during sintering. A mathematical analysis of Model I, a well-known and widely employed free-energy-based phase-field model, found that it may produce a spurious driving force at the junctions of grain boundaries, which could impede the kinetic pathway of grain growth. The locally generated non-physical porosity is significantly affected by the ratio of specific grain boundary energy to specific surface energy. Building on Model I, a novel free-energy-based phase-field model, termed Model II, has been proposed to protect interfacial consistency by decoupling the respective surface energy and grain boundary energy contributions to the overall free energy of the system. The theoretical analysis of both models has been numerically confirmed. Finally, Model II has been validated by comparing the phase-field dihedral angles and dynamic neck growth with those obtained from analytical models and experiments. Given the freedom in formulating free energies as a function of phase-field variables, interfacial consistency could serve as a criterion for constructing phase-field models free from artificial phase generation.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "6L9W5STQ"
+    ],
+    "pdf_attachment_keys": [
+     "JDIQGX9C"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "yang_2023_0890",
+   "score": 0.060443,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 3
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 6
+    },
+    {
+     "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+     "source": "zotero",
+     "rank": 7
+    },
+    {
+     "query": "thin-interface analysis phase-field unequal diffusivities conductivities",
+     "source": "zotero",
+     "rank": 9
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "title": "A phase‐field based model for coupling two‐phase flow with the motion of immersed rigid bodies",
+   "authors": [
+    "Reder, Martin",
+    "Hoffrogge, Paul W.",
+    "Schneider, Daniel",
+    "Nestler, Britta"
+   ],
+   "year": 2022,
+   "doi": "10.1002/nme.6988",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "International Journal for Numerical Methods in Engineering",
+   "abstract": "Abstract\n            The interaction of immersed rigid bodies with two‐phase flow is of high interest in many applications. A model for the coupling of a Hohenberg–Halperin type model for two‐phase flow and a fictitious domain method for consideration of rigid bodies is introduced leading to a full multiphase‐field method to address the overall problem. A normalized phase variable is used alongside a method for application of wetting boundary conditions over a diffuse fluid‐solid interface. This enables the representation of capillary effects and different wetting behavior based on Young's law. A number of simulations is conducted in order to validate the model and highlight its ability to handle a variety of setups for two‐phase particulate flow. This includes dynamic wetting situations, the motion of multiple particles within the two‐phase flow and the interaction with arbitrarily shaped solid structures inside the domain.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "9N6F8XDP"
+    ],
+    "pdf_attachment_keys": [
+     "JCE4GIQK"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.059858,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 6
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 2
+    },
+    {
+     "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+     "source": "zotero",
+     "rank": 9
+    },
+    {
+     "query": "thin-interface analysis phase-field unequal diffusivities conductivities",
+     "source": "zotero",
+     "rank": 11
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "title": "Modified multi-phase diffuse-interface model for compound droplets in contact with solid",
+   "authors": [
+    "Yang, Junxiang",
+    "Li, Yibao",
+    "Kim, Junseok"
+   ],
+   "year": 2023,
+   "doi": "10.1016/j.jcp.2023.112345",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Computational Physics",
+   "abstract": "In this study, a novel diffuse-interface (phase-field) model is developed to efficiently describe the dynamics of compound droplets in contact with a solid object. Based on a classical four-component Cahn–Hilliard-type system, we propose modified governing equations, in which the solid is represented by an initially fixed phase. By considering Young's equality between surface tensions and microscale contact angles, equilibrium profiles of diffuse interfaces, and horizontal force balance between contact and interfacial angles, a correction term is derived and added into the phase-field equations to reflect the accurate contact line property for each component. The proposed model can be implemented on Eulerian grids in the absence of complicated treatment on the liquid-solid boundary. The standard finite difference method (FDM) is adopted to perform discretization in space. The linear second-order time-accurate method based on the two-step backward differentiation formula (BDF2) and a stabilization technique are adopted to update the phase-field variables. To accelerate convergence in solving the resulting fully discrete system, we use the linear multigrid method. At each time step, the calculations are completely decoupled. The numerical experiments not only indicate the desired accuracy but also show superior capability in complex geometries. Furthermore, the numerical and analytical results for the compound droplets on a flat solid are in good agreement with each other.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "8BZ63VJ7"
+    ],
+    "pdf_attachment_keys": [
+     "FI654RY4"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "yang_2023_b568",
+   "score": 0.05806,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 1
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 3
+    },
+    {
+     "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+     "source": "zotero",
+     "rank": 24
+    },
+    {
+     "query": "thin-interface analysis phase-field unequal diffusivities conductivities",
+     "source": "zotero",
+     "rank": 12
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "title": "Phase-Field Models for Multi-Component Fluid Flows",
+   "authors": [
+    "Kim, Junseok"
+   ],
+   "year": 2012,
+   "doi": "10.4208/cicp.301110.040811a",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Communications in Computational Physics",
+   "abstract": "In this paper, we review the recent development of phase-field models and their numerical methods for multi-component fluid flows with interfacial phenomena. The models consist of a Navier-Stokes system coupled with a multi-component Cahn-Hilliard system through a phase-field dependent surface tension force, variable density and viscosity, and the advection term. The classical infinitely thin boundary of separation between two immiscible fluids is replaced by a transition region of a small but finite width, across which the composition of the mixture changes continuously. A constant level set of the phase-field is used to capture the interface between two immiscible fluids. Phase-field methods are capable of computing topological changes such as splitting and merging, and thus have been applied successfully to multi-component fluid flows involving large interface deformations. Practical applications are provided to illustrate the usefulness of using a phase-field method. Computational results of various experiments show the accuracy and effectiveness of phase-field models.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "6HBGBJP6"
+    ],
+    "pdf_attachment_keys": [
+     "C7A6ITMN"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.056087,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 12
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 10
+    },
+    {
+     "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+     "source": "zotero",
+     "rank": 17
+    },
+    {
+     "query": "thin-interface analysis phase-field unequal diffusivities conductivities",
+     "source": "zotero",
+     "rank": 7
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "title": "A Phase-Field Model for Wet Snow Metamorphism",
+   "authors": [
+    "Moure, Adrian",
+    "Fu, Xiaojing"
+   ],
+   "year": 2024,
+   "doi": "10.1021/acs.cgd.4c00539",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Crystal Growth & Design",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "25GB2AS2"
+    ],
+    "pdf_attachment_keys": [
+     "7663PFVQ"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "moure_fu_2024",
+   "score": 0.055124,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 14
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 11
+    },
+    {
+     "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+     "source": "zotero",
+     "rank": 8
+    },
+    {
+     "query": "thin-interface analysis phase-field unequal diffusivities conductivities",
+     "source": "zotero",
+     "rank": 18
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "title": "A review of phase-field models, fundamentals and their applications to composite laminates",
+   "authors": [
+    "Bui, Tinh Quoc",
+    "Hu, Xiaofei"
+   ],
+   "year": 2021,
+   "doi": "10.1016/j.engfracmech.2021.107705",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Engineering Fracture Mechanics",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "HENZVRFU"
+    ],
+    "pdf_attachment_keys": [
+     "6CYKRBKF"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.054166,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 15
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 12
+    },
+    {
+     "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+     "source": "zotero",
+     "rank": 10
+    },
+    {
+     "query": "thin-interface analysis phase-field unequal diffusivities conductivities",
+     "source": "zotero",
+     "rank": 19
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "title": "Cohesive Elements or Phase-Field Fracture: Which Method Is Better for Dynamic Fracture Analyses?",
+   "authors": [
+    "Dally, Tim",
+    "Bilgen, Carola",
+    "Werner, Marek",
+    "Weinberg, Kerstin"
+   ],
+   "year": 2020,
+   "doi": "10.5772/intechopen.92180",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": null,
+   "abstract": "Numerical techniques to simulate crack propagation can roughly be divided into sharp and diffuse interface methods. Two prominent approaches to quantitative dynamic fracture analysis are compared here. Specifically, an adaptive cohesive element technique and a phase-field fracture approach are applied to simulate Hopkinson bar experiments on the fracture toughness of high-performance concrete. The experimental results are validated numerically in the sense of an inverse analysis. Both methods allow predictive numerical simulations of crack growth with an a priori unknown path and determine the related material parameter in a quantitative manner. Reliability, precision, and numerical costs differ however.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "TJAYJRDY"
+    ],
+    "pdf_attachment_keys": [
+     "2TRD4WXA"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.0537,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 17
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 14
+    },
+    {
+     "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+     "source": "zotero",
+     "rank": 23
+    },
+    {
+     "query": "thin-interface analysis phase-field unequal diffusivities conductivities",
+     "source": "zotero",
+     "rank": 6
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "title": "A review on phase-field models of brittle fracture and a new fast hybrid formulation",
+   "authors": [
+    "Ambati, Marreddy",
+    "Gerasimov, Tymofiy",
+    "De Lorenzis, Laura"
+   ],
+   "year": 2015,
+   "doi": "10.1007/s00466-014-1109-y",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Computational Mechanics",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "W2GANLGW"
+    ],
+    "pdf_attachment_keys": [
+     "BKBMHBCW"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.053441,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 16
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 13
+    },
+    {
+     "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+     "source": "zotero",
+     "rank": 11
+    },
+    {
+     "query": "thin-interface analysis phase-field unequal diffusivities conductivities",
+     "source": "zotero",
+     "rank": 20
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "title": "Growth kinetics and morphology of snowflakes in supersaturated atmosphere using a three-dimensional phase-field model",
+   "authors": [
+    "Demange, G.",
+    "Zapolsky, H.",
+    "Patte, R.",
+    "Brunel, M."
+   ],
+   "year": 2017,
+   "doi": "10.1103/physreve.96.022803",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Physical Review E",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "JZEYTPXS"
+    ],
+    "pdf_attachment_keys": [
+     "HZZ2I3YT"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "demange_2017_0dfe",
+   "score": 0.05079,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 22
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 19
+    },
+    {
+     "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+     "source": "zotero",
+     "rank": 12
+    },
+    {
+     "query": "thin-interface analysis phase-field unequal diffusivities conductivities",
+     "source": "zotero",
+     "rank": 23
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "title": "Numerical Modeling of Localized Corrosion Using Phase-Field and Smoothed Boundary Methods",
+   "authors": [
+    "Chadwick, Alexander F.",
+    "Stewart, James A.",
+    "Enrique, Raúl A.",
+    "Du, Sicen",
+    "Thornton, Katsuyo"
+   ],
+   "year": 2018,
+   "doi": "10.1149/2.0701810jes",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of The Electrochemical Society",
+   "abstract": "Numerical Modeling of Localized Corrosion Using Phase-Field and Smoothed Boundary Methods, Chadwick, Alexander F., Stewart, James A., Enrique, Raúl A., Du, Sicen, Thornton, Katsuyo",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "MH96KU6P"
+    ],
+    "pdf_attachment_keys": [
+     "L2ZIKWZ9"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "chadwick_2018_c8fb",
+   "score": 0.043659,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 2
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 4
+    },
+    {
+     "query": "thin-interface analysis phase-field unequal diffusivities conductivities",
+     "source": "zotero",
+     "rank": 24
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "title": "Computational Treatment of Interface Dynamics via Phase-Field Modeling",
+   "authors": [
+    "Bures, Miguel",
+    "Moure, Adrian",
+    "Gomez, Hector"
+   ],
+   "year": 2021,
+   "doi": "10.1007/978-3-030-62543-6_2",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": null,
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "VLMKQZK5"
+    ],
+    "pdf_attachment_keys": []
+   },
+   "has_pdf": false,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.04221,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 19
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 16
+    },
+    {
+     "query": "thin-interface analysis phase-field unequal diffusivities conductivities",
+     "source": "zotero",
+     "rank": 1
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "title": "Unified derivation of phase-field models for alloy solidification from a grand-potential functional",
+   "authors": [
+    "Plapp, Mathis"
+   ],
+   "year": 2011,
+   "doi": "10.1103/physreve.84.031601",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Physical Review E",
+   "abstract": "In the literature, two quite different phase-field formulations for the problem of alloy solidification can be found. In the first, the material in the diffuse interfaces is assumed to be in an intermediate state between solid and liquid, with a unique local composition. In the second, the interface is seen as a mixture of two phases that each retain their macroscopic properties, and a separate concentration field for each phase is introduced. It is shown here that both types of models can be obtained by the standard variational procedure if a grand-potential functional is used as a starting point instead of a free energy functional. The dynamical variable is then the chemical potential instead of the composition. In this framework, a complete analogy with phase-field models for the solidification of a pure substance can be established. This analogy is then exploited to formulate quantitative phase-field models for alloys with arbitrary phase diagrams. The precision of the method is illustrated by numerical simulations with varying interface thickness.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "A5JQ825S"
+    ],
+    "pdf_attachment_keys": [
+     "8LSUVADQ"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "plapp_2011",
+   "score": 0.042008,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 13
+    },
+    {
+     "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+     "source": "zotero",
+     "rank": 6
+    },
+    {
+     "query": "thin-interface analysis phase-field unequal diffusivities conductivities",
+     "source": "zotero",
+     "rank": 16
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "title": "Snow Equi‐Temperature Metamorphism Described by a Phase‐Field Model Applicable on Micro‐Tomographic Images: Prediction of Microstructural and Transport Properties",
+   "authors": [
+    "Bouvet, L.",
+    "Calonne, N.",
+    "Flin, F.",
+    "Geindreau, C."
+   ],
+   "year": 2022,
+   "doi": "10.1029/2022ms002998",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Advances in Modeling Earth Systems",
+   "abstract": "Abstract\n            \n              Representing snow equi‐temperature metamorphism (ETM) is key to model the evolution and properties of the snow cover. Recently, a phase‐field model describing mean curvature flow evolution on 3D microstructures was proposed (Bretin et al., 2019,\n              https://doi.org/10.1051/m2an/2018075\n              ). In the present work, this model is used to simulate snow ETM at the pore scale, considering the only process of moving interfaces by sublimation‐deposition driven by curvatures. We take 3D micro‐tomographic images of snow as input in the model and obtain a time series of simulated microstructures as output. Relating the numerical time, as defined in the model, to the real physical time involves the condensation coefficient\n              α\n              , a poorly constrained parameter in literature. A calibration was performed by fitting simulations to experimental data through the evolution of specific surface area (SSA) of snow under ETM at −2°C. A value of the condensation coefficient was obtained: (9.8 ± 0.7) × 10\n              −4\n              and was used in all the following simulations. We then show that the calibrated model enables to well reproduce an independent time series of ETM at −2°C in terms of SSA, covariance length, and mean curvature distribution. Finally, the calibrated model was used to investigate the effect of ETM on microstructure and effective transport properties (thermal conductivity, vapor diffusion, and permeability) for four different samples. As an interesting preliminary result, simulations show an enhancement of the structural anisotropy of snow in the case of initially anisotropic microstructures, such as depth hoar. Results highlight the potential of such microscale models for the development of snow property predictions for large‐scale snowpack models.\n            \n          , \n            Plain Language Summary\n            \n              Snow on the ground is a skeleton of ice in air evolving continuously under different environmental constraints. When the temperature gradient within the snowpack is weak, the snow grains tend to gradually become smoother and rounder. This so‐called equi‐temperature metamorphism (ETM) is one of the main mechanisms of snow evolution and its correct representation is crucial for snow modeling. Here, we use a mean curvature flow model, describing the smoothing of 3D microstructures, to simulate snow ETM. 3D micro‐tomographic images of snow samples are used as input; the output is a time series of 3D images showing ETM evolution. Describing ETM classically relies on the condensation coefficient\n              α\n              , a poorly constrained parameter, which drives the intensity of the evolution. We estimate this parameter for ETM at −2°C by fitting simulations to experimental data. Based on comparisons with an independent data set, we show that the model enables to well reproduce ETM at −2°C when no significant densification occurs. Finally, we use the model to investigate the effect of ETM on microstructure and effective transport properties of snow for four different samples. Overall, this work presents promising tools for snow metamorphism study and the development of predictive means for large‐scale snow models.\n            \n          , \n            Key Points\n            \n              \n                \n                  A phase‐field model of mean curvature flow is applied on the process of sublimation‐deposition, describing equi‐temperature metamorphism\n                \n                \n                  The model is calibrated through the condensation coefficient parameter by fitting experimental and simulated data at −2°C\n                \n                \n                  Equi‐temperature metamorphism is predicted on different snow microstructures; morphological and transport property changes are analyzed",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "G9TUP8Z8"
+    ],
+    "pdf_attachment_keys": [
+     "MD76TP8K"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "bouvet_2022_d195",
+   "score": 0.041705,
+   "hits": [
+    {
+     "query": "molecular diffusivity of water vapor in air temperature pressure Massman",
+     "source": "zotero",
+     "rank": 17
+    },
+    {
+     "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+     "source": "zotero",
+     "rank": 5
+    },
+    {
+     "query": "thin-interface analysis phase-field unequal diffusivities conductivities",
+     "source": "zotero",
+     "rank": 15
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "title": "Contamination of silica surfaces: Impact on water–CO2–quartz and glass contact angle measurements",
+   "authors": [
+    "Iglauer, Stefan",
+    "Salamah, Abdulsalam",
+    "Sarmadivaleh, Mohammad",
+    "Liu, Keyu",
+    "Phan, Chi"
+   ],
+   "year": 2014,
+   "doi": "10.1016/j.ijggc.2014.01.006",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "International Journal of Greenhouse Gas Control",
+   "abstract": "CO2-wettability of sandstones is a key variable which determines structural and residual trapping capacities and strongly inﬂuences multi-phase ﬂuid dynamics in the rock. An increasing number of researchers has now estimated this wettability by conducting contact angle measurements on quartz, however, there is a large uncertainty associated with the reported data. We demonstrate clearly that the main factor which leads to this broad data spread is due to surface contamination. It is clear that typically inappropriate cleaning methods were used which resulted in artiﬁcially high contact angle measurements. We used surface cleaning methods typically prescribed in the surface chemistry community and found that the water contact angle on a clean quartz substrate is low, 0–30◦, and that increases with pressure. We conclude that quartz is strongly water-wet at high pressure conditions.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "TFBD8ASH"
+    ],
+    "pdf_attachment_keys": [
+     "SYNERDZI"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.041668,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 11
+    },
+    {
+     "query": "molecular diffusivity of water vapor in air temperature pressure Massman",
+     "source": "zotero",
+     "rank": 19
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 7
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "title": "Computational Phase-Field Modeling",
+   "authors": [
+    "Gomez, Hector",
+    "Van Der Zee, Kristoffer G."
+   ],
+   "year": 2017,
+   "doi": "10.1002/9781119176817.ecm2118",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": null,
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "6BF4Z8L5"
+    ],
+    "pdf_attachment_keys": [
+     "IMAMGDY4"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.0385,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 18
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 15
+    },
+    {
+     "query": "thin-interface analysis phase-field unequal diffusivities conductivities",
+     "source": "zotero",
+     "rank": 21
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "title": "Quantitative phase-field model of alloy solidification",
+   "authors": [
+    "Echebarria, Blas",
+    "Folch, Roger",
+    "Karma, Alain",
+    "Plapp, Mathis"
+   ],
+   "year": 2004,
+   "doi": "10.1103/physreve.70.061604",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Physical Review E",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "T7P53SN4",
+     "VZ66BDDH"
+    ],
+    "pdf_attachment_keys": [
+     "DZGBJCNE",
+     "RT5JJH55"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "echebarria_2004_5e35",
+   "score": 0.032522,
+   "hits": [
+    {
+     "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+     "source": "zotero",
+     "rank": 1
+    },
+    {
+     "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+     "source": "zotero",
+     "rank": 2
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "title": "The diffuse solid method for wetting and multiphase fluid simulations in complex geometries",
+   "authors": [
+    "Oktasendra, Fandi",
+    "Rennick, Michael",
+    "Avis, Samuel J.",
+    "Panter, Jack R.",
+    "Kusumaatmaja, Halim"
+   ],
+   "year": 2025,
+   "doi": "10.1063/5.0267171",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Physics of Fluids",
+   "abstract": "We develop a diffuse solid method that is versatile and accurate for modeling wetting and multiphase flows in highly complex geometries. In this scheme, we harness N+1-component phase field models to investigate interface shapes and flow dynamics of N fluid components, and we optimize how to constrain the evolution of the component employed as the solid phase to conform to any pre-defined geometry. Implementations for phase field energy minimization and lattice Boltzmann method are presented. Our approach does not need special treatment for the fluid–solid wetting boundary condition, which makes it simple to implement. To demonstrate its broad applicability, we employ the diffuse solid method to explore wide-ranging examples, including droplet contact angle on a flat surface, particle adsorption on a fluid–fluid interface, critical pressure on micropillars and on Salvinia leaf structures, capillary rise against gravity, Lucas-Washburn's law for capillary filling, and droplet motion on a sinusoidally undulated surface. Our proposed approach can be beneficial to computationally study multiphase fluid interactions with textured solid surfaces that are ubiquitous in nature and engineering applications.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "YIGL8LAP"
+    ],
+    "pdf_attachment_keys": []
+   },
+   "has_pdf": false,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.029877,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 9
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "id": "c21",
+   "title": "A review of the molecular diffusivities of H2O, CO2, CH4, CO, O3, SO2, NH3, N2O, NO, and NO2 in air, O2 and N2 near STP",
+   "authors": [
+    "Massman, W.J."
+   ],
+   "year": 1998,
+   "doi": "10.1016/s1352-2310(97)00391-9",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Atmospheric Environment",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "3SV2C5BT",
+     "E8VB4APH"
+    ],
+    "pdf_attachment_keys": [
+     "B49GTLBJ",
+     "KAW9NN3Q"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.029631,
+   "hits": [
+    {
+     "query": "molecular diffusivity of water vapor in air temperature pressure Massman",
+     "source": "zotero",
+     "rank": 7
+    },
+    {
+     "query": "molecular diffusivity of water vapor in air temperature pressure Massman",
+     "source": "zotero",
+     "rank": 8
+    }
+   ]
+  },
+  {
+   "id": "c22",
+   "title": "Diffuse interface simulation of ternary fluids in contact with solid",
+   "authors": [
+    "Zhang, Chun-Yu",
+    "Ding, Hang",
+    "Gao, Peng",
+    "Wu, Yan-Ling"
+   ],
+   "year": 2016,
+   "doi": "10.1016/j.jcp.2015.12.054",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Computational Physics",
+   "abstract": "In this article we developed a geometrical wetting condition for diffuse-interface simulation of ternary fluid flows with moving contact lines. The wettability of the substrate in the presence of ternary fluid flows is represented by multiple contact angles, corresponding to the different material properties between the respective fluid and the substrate. Displacement of ternary fluid flows on the substrate leads to the occurrence of moving contact point, at which three moving contact lines meet. We proposed a weighted contact angle model, to replace the jump in contact angle at the contact point by a relatively smooth transition of contact angle over a region of ‘diffuse contact point’ of finite size. Based on this model, we extended the geometrical formulation of wetting condition for two-phase flows with moving contact lines to ternary flows with moving contact lines. Combining this wetting condition, a Navier–Stokes solver and a ternary-fluid model, we simulated two-dimensional spreading of a compound droplet on a substrate, and validated the numerical results of the drop shape at equilibrium by comparing against the analytical solution. We also checked the convergence rate of the simulation by investigating the axisymmetric drop spreading in a capillary tube. Finally, we applied the model to a variety of applications of practical importance, including impact of a circular cylinder into a pool of two layers of different fluids and sliding of a three-dimensional compound droplet in shear flows.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "AW9S2VCR"
+    ],
+    "pdf_attachment_keys": [
+     "G2SZB84W"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "zhang_2016_4685",
+   "score": 0.029418,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 7
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 9
+    }
+   ]
+  },
+  {
+   "id": "c23",
+   "title": "Phase-field models in materials science",
+   "authors": [
+    "Steinbach, Ingo"
+   ],
+   "year": 2009,
+   "doi": "10.1088/0965-0393/17/7/073001",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Modelling and Simulation in Materials Science and Engineering",
+   "abstract": "The phase-field method is reviewed against its historical and theoretical background. Starting from Van der Waals considerations on the structure of interfaces in materials the concept of the phase-field method is developed along historical lines. Basic relations are summarized in a comprehensive way. Special emphasis is given to the multi-phase-field method with extension to elastic interactions and fluid flow which allows one to treat multi-grain multi-phase structures in multicomponent materials. Examples are collected demonstrating the applicability of the different variants of the phase-field method in different fields of materials science.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "H27ACVME"
+    ],
+    "pdf_attachment_keys": [
+     "57KIMZAG"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "steinbach_2009",
+   "score": 0.029387,
+   "hits": [
+    {
+     "query": "quantitative phase-field one-sided model Ohno Matsuura Plapp",
+     "source": "zotero",
+     "rank": 3
+    },
+    {
+     "query": "thin-interface analysis phase-field unequal diffusivities conductivities",
+     "source": "zotero",
+     "rank": 14
+    }
+   ]
+  },
+  {
+   "id": "c24",
+   "title": "A review of techniques for measurement of contact angles and their applicability on mineral surfaces",
+   "authors": [
+    "Chau, T.T."
+   ],
+   "year": 2009,
+   "doi": "10.1016/j.mineng.2008.07.009",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Minerals Engineering",
+   "abstract": "Knowledge of the wetting characteristic of mineral surfaces is paramount in enhancing the efﬁciency of separation of valuable minerals from gangue using froth ﬂotation. The contact angle value is a useful indicator providing the hydrophobic characteristic of the solid mineral surfaces due to a close relationship between this parameter and the ﬂoatability of minerals.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "T3WQGX4F"
+    ],
+    "pdf_attachment_keys": [
+     "25MW3N9B"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.028992,
+   "hits": [
+    {
+     "query": "contact angle smoothed boundary phase field solid wall Warren",
+     "source": "zotero",
+     "rank": 10
+    },
+    {
+     "query": "phase-field wetting boundary condition contact angle Ding Spelt",
+     "source": "zotero",
+     "rank": 8
+    }
+   ]
+  },
+  {
+   "id": "c25",
+   "title": "Polynomial Fits to Saturation Vapor Pressure",
+   "authors": [
+    "Flatau, Piotr J.",
+    "Walko, Robert L.",
+    "Cotton, William R."
+   ],
+   "year": 1992,
+   "doi": "10.1175/1520-0450(1992)031<1507:pftsvp>2.0.co;2",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Applied Meteorology (1988-2005)",
+   "abstract": "The authors describe eighth- and sixth-order polynomial fits to Wexler's Hyland–Wexler's and saturationvapor-pressure expressions. Fits are provided in both least-squares and relative-error norms. Error analysis is presented. The authors show that their method is faster in comparison with the reference expressions when implemented on a CRAY-YMP.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "JGWUG4BS",
+     "UIHXM9WZ"
+    ],
+    "pdf_attachment_keys": [
+     "J9SQMUZF",
+     "58FG9M4E"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "flatau_1992_de47",
+   "score": 0.028778,
+   "hits": [
+    {
+     "query": "molecular diffusivity of water vapor in air temperature pressure Massman",
+     "source": "zotero",
+     "rank": 9
+    },
+    {
+     "query": "molecular diffusivity of water vapor in air temperature pressure Massman",
+     "source": "zotero",
+     "rank": 10
+    }
+   ]
+  }
+ ]
+}

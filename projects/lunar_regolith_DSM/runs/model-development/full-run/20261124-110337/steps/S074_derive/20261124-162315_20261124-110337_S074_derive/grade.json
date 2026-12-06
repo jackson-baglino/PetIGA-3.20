@@ -1,0 +1,55 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 3
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'psi', 'k_eff']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "3 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": "W / K / m"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": "s"
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "13 of 14 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': \"S1: d/dxi(k T') + A phi0' = 0 ; Theta' with k(0)=k_a at gas end -> 0\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': \"S2: P' - 30 g = 0 ; 1-P = -(phi - 1)**3*(6*phi**2 + 3*phi + 1) ; (1-P) - (1-phi)^3(6phi^2+3phi+1) = 0 ; numeric int w Theta = -2.36220274e+02, int (1-P) Theta' = -2.36220274e+02\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: integrand - eps[c q (rho-1/k_a) - A Q rho] = 0 ; arithmetic k: R_c = -2.355975e+02 vs -(r-1)I_k/k_a = -2.355975e+02 ; R_A = 2.075749e+00 vs I_k/k_a = 2.075749e+00\\n', 'rerun_error': None}, {'step': 'S4', 'function': None, 'rerun': 'no check named'}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: discriminant of 6phi^2+3phi+1 = -15 ; min q on (0,1) grid = 1.000e-11 (>0) ; arithmetic k: rho-1/k_a <= 0 on [0,1]: True\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'S6: rho(s=0) - 1/k_a = 0 ; rho(s=1) - 1/k_i = 0 ; q(rho - 1/k_a) + (1/k_a - 1/k_i) q s = 0\\n', 'rerun_error': None}, {'step': 'S7', 'function': 'check_s7', 'rerun_ok': True, 'rerun_printed': 'S7: a = [-47/30] ; s = phi*(47*phi - 17)/30 ; int q s = 0 ; min s = -0.051241 at phi = 0.180850 (17/94 = 0.180851); max s = 1.000000\\n', 'rerun_error': None}, {'step': 'S8', 'function': 'check_s8', 'rerun_ok': Tr"
+    }
+  ],
+  "exit": 0
+}

@@ -1,0 +1,74 @@
+{
+  "check": "model",
+  "pass": true,
+  "details": {
+    "fields": [
+      "phi",
+      "q_c",
+      "rho_v",
+      "T_K"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": true,
+      "details": [
+        "largest demonstration mesh at the expected conditions: 7.68e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip of the fields with a time derivative",
+      "pass": true,
+      "details": "worst relative error 2.45e-16 over 20 random states: fields ['T_K', 'phi', 'rho_v'] where pore_mask = 1; the output quantities after a second forward conversion where 0 < pore_mask < 1 (fields without a time derivative are solved each step and need only a finite starting value)"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "10 of 10 steps; [{'step': 'S1', 'function': 'check_edits', 'rerun_ok': True, 'rerun_printed': \"changed functions: ['Kphi_x', 'Kphi_y', 'Kphi_z'] ; added: ['chi_b', 'g_w', 'R_lim', 'lam_t', 'lam_n', 'Theta_w'] ; removed: [] ; equations changed: [] ; params changed: ['eps_c'] (eps_c 0.0001 -> 1e-05) ; fields same: True ; contract maps same: True ; only the expected edits: True\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_s221', 'rerun_ok': True, 'rerun_printed': 'eps_c = 1e-05, delta_a = 1e-05, equal: True ; r_b = 2.1491e-04 (< r_max 0.001) ; bound 4.6500e-05, eps_c below: True\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s223', 'rerun_ok': True, 'rerun_printed': \"S_g, chi_b, Kphi_x new, Kphi_x S202: ['(0, 0, 4.725e-08, 4.725e-08)', '(5e-07, 0.5, 2.362e-08, 4.725e-08)', '(1e-06, 1, 0.000e+00, 4.725e-08)', '(0.3, 1, 0.000e+00, 3.307e-08)', '(1, 1, 0.000e+00, 0.000e+00)'] ; core equal to S202: True ; zero for S_g >= delta_w: True ; chi_b at delta_w/2 = 1/2: True\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_identity', 'rerun_ok': True, 'rerun_printed': \"max relative difference to S202 at pore_mask = 1 and in the core: {'phi': 0.0, 'q_c': 0.0,"
+    }
+  ],
+  "exit": 0
+}

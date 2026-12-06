@@ -1,0 +1,32 @@
+{
+ "paper_id": "massman_1998_f7c2",
+ "copy": "06fe40fee02bd014",
+ "pages": 17,
+ "questions": 3,
+ "claims": 10,
+ "claims_by_question": {
+  "Q1": 4,
+  "Q2": 2,
+  "Q3": 6
+ },
+ "quote_ok": 2,
+ "quote_on_cited_page": 3,
+ "symbols": 5,
+ "flags": 4,
+ "equations_mineru": 6,
+ "equations_mineru_numbered": 5,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {
+  "0": 3
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 1,
+ "usage_total": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 58357,
+  "cache_read_input_tokens": 45153,
+  "output_tokens": 7110,
+  "calls": 1,
+  "calls_without_usage": 0
+ }
+}

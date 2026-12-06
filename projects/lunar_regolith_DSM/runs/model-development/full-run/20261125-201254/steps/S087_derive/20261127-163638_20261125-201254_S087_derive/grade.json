@@ -1,0 +1,885 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 86
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'psi_s', 'rho_v', 'T', 'S_sh', 'dS_sh', 'gpsi_n', 'F_wet', 'w_wt', 'a_g', 'N_pr', 'G_n', 'J_x', 'J_y', 'J_z', 'k_v', 'C_v', 'lam_c', 'tau_S041', 's_bar', 'Q_s', 'tau_phi', 'm_t', 'C_v_t', 'e_t', 'f_i', 'f_g', 'f_r', 'p_w', 'phi_0', 'f_ice0', 'D_v', 'beta_sub', 'rho_vs', 'd_0', 'b_th']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "86 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 8",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 8 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 9",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 9 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 10",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 10 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 11",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 11 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 12",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 12 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 13",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 13 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 14",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 14 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 15",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 15 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 16",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 16 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 17",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 17 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 18",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 18 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 19",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 19 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 20",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 20 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 21",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 21 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 22",
+      "pass": true,
+      "details": "1 / m"
+    },
+    {
+      "check": "equation 22 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 23",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 23 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 24",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 24 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 25",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 25 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 26",
+      "pass": true,
+      "details": "1 / m ** 2"
+    },
+    {
+      "check": "equation 26 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 27",
+      "pass": true,
+      "details": "K * kg / m ** 3"
+    },
+    {
+      "check": "equation 27 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 28",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 28 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 29",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 29 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 30",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 30 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 31",
+      "pass": true,
+      "details": "W / K / m"
+    },
+    {
+      "check": "equation 31 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 32",
+      "pass": true,
+      "details": "J / K / m ** 3"
+    },
+    {
+      "check": "equation 32 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 33",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 33 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 34",
+      "pass": true,
+      "details": "s"
+    },
+    {
+      "check": "equation 34 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 35",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 35 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 36",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 36 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 37",
+      "pass": true,
+      "details": "s"
+    },
+    {
+      "check": "equation 37 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 38",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 38 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 39",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 39 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 40",
+      "pass": true,
+      "details": "J / m ** 3"
+    },
+    {
+      "check": "equation 40 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 41",
+      "pass": true,
+      "details": "J / m ** 3"
+    },
+    {
+      "check": "equation 41 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 42",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 42 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 43",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 43 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 44",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 44 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 45",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 45 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 46",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 46 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 47",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 47 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 48",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 48 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 49",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 49 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 50",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 50 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 51",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 51 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 52",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 52 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 53",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 53 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 54",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 54 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 55",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 55 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 56",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 56 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 57",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 57 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 58",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 58 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 59",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 59 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 60",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 60 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 61",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 61 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 62",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 62 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 63",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 63 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 64",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 64 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 65",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 65 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 66",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 66 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 67",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 67 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 68",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 68 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 69",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 69 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 70",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 70 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 71",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 71 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 72",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 72 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 73",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 73 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 74",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 74 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 75",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 75 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 76",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 76 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 77",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 77 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 78",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 78 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 79",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 79 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 80",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 80 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 81",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 81 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 82",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 82 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 83",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 83 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 84",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 84 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 85",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 85 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 86",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 86 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "17 of 17 steps; [{'step': 'S1', 'function': 'check_ak', 'rerun_ok': True, 'rerun_printed': 'AK: F_hat = 0.4901291 (ln2/sqrt2 = 0.4901291) ; K_hat = -0.0637712 ; a_k = F - K = 0.5539003 ; a_e = a_k - pi/4 delta_a = 0.5538925\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_g30', 'rerun_ok': True, 'rerun_printed': \"G30: int_0^1 p^2(1-p)^2 = 1/30 ; c_g = 1/that = 30 ; g(1)-g(0) with g'=30p^2(1-p)^2: 1 ; I = sqrt(2)/6 ; lam_c = I W/(J d_0) = sqrt(2)*W/(6*d_0) ; profile residuals 0 0\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_q', 'rerun_ok': True, 'rerun_printed': 'Q: my LSQ fit q2,q4,q6,q8 = [  1.9578  -7.5938  24.8115 -35.0231] ; S049 = [  1.9582  -7.5986  24.7965 -34.8477] ; off-grid max rel resid: mine 3.8e-04, S049 coefs 3.7e-04 ; Taylor q2 ~ (Q(0.02)-1)/s^2 = 2.0205 ; Q(0.5) = 1.26603\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_rref', 'rerun_ok': True, 'rerun_printed': 'RREF: R_ref = L_y/2 = 24.0 um ; eps_rho = 5.5438e-07 (193.15 K), 3.9202e-07 (273.15 K) ; n_rho range [100, 167.2] ; rho_fl(T_lo) = 3.411e-13 vs eps_mach rho_i = 2.041e-13\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_eps_v', 'rerun_ok': True, 'rerun_printed': 'EPSV: range eps_rho = 5.54e-07 < eps_v < 1 - d0(T_lo)/R_min = 0.99823 ; e_lim = 5.54e-04 ; ell_kmin = 9.7653e-08 m ; e_neg = 9.56e-06 ; eps_v needed for e_neg <= eps_rho: 0.0172\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_dw', 'rerun_ok': True, 'rerun_printed': 'DW: delta_w = 1e-0"
+    }
+  ],
+  "exit": 0
+}

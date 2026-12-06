@@ -1,0 +1,528 @@
+[c001] ok=True p2 ['Q3']
+  T: The abstract states that the antitrapping current counterbalances the solute trapping that a mesoscopic interface thickness makes artificially large.
+  C: Dilute binary alloy, low-speed directional solidification
+[c002] ok=True p2 ['Q3']
+  T: The abstract states that the extra freedom from the antitrapping term also suppresses other thickness-scaling spurious effects (surface diffusion, curvature correction to the Stefan condition) when diffusivity is unequal in solid and liquid.
+  C: Applies when solute diffusivity is unequal in solid and liquid
+[c003] ok=True p2 ['Q1', 'Q2']
+  T: The abstract states that this freedom can make the kinetic undercooling arbitrarily small even for mesoscopic interface thickness and relaxation time, as for pure melts.
+  C: Mesoscopic values of both the interface thickness and the phase-field relaxation time; Dilute binary alloy, low-speed directional solidification
+[c004] ok=True p4 ['Q2']
+  T: The paper says the interface thickness should be chosen just small enough to resolve the interface curvature, while the Gibbs-Thomson magnitude can still be reproduced with a mesoscopic thickness.
+  C: Mesoscopic thickness means a scale comparable to the microstructure; capillarity only (surface tension from the double-well barrier height and the gradient coefficient)
+[c005] ok=True p4 ['Q1']
+  T: An extra solute contribution to the surface tension, depending on thickness, concentration and temperature, can be made to vanish by interpolating the enthalpic and entropic parts of the free energy with two different functions of the phase field, linked by an algebraic relation.
+  C: Dilute alloy free-energy built from solid and liquid free-energy densities
+[c006] ok=True p5 ['Q1', 'Q2']
+  T: Thin-interface analysis by Karma and Rappel (pure materials) shows a mesoscopic W only modifies the expression for the kinetic coefficient, so the Stefan condition and a velocity-dependent Gibbs-Thomson relation are still recovered.
+  C: Pure materials; analysis assumes only that W is small compared to the scale of the microstructure
+[c007] ok=True p5 ['Q1']
+  T: Renormalization of the kinetic coefficient lets it be made arbitrarily large, i.e. simulating local equilibrium at the interface dominated by capillarity, without a microscopic relaxation time.
+  C: Pure-melt analysis
+[c008] ok=True p6 ['Q1', 'Q3']
+  T: Almgren characterized these thickness-dependent nonequilibrium effects with a thin-interface analysis of a pure-melt phase-field model with asymmetric diffusion; analogous effects exist in alloys.
+  C: Asymmetric diffusion between solid and liquid
+[c009] ok=True p6 ['Q1', 'Q3']
+  T: Solute transport in the interface region is governed by the continuity equation (1) for a dilute alloy, with the diffusivity function interpolating from zero in solid (one-sided) to D in liquid.
+  C: Dilute alloy; one-sided model has zero diffusivity in solid
+[c010] ok=True p6 ['Q2', 'Q3']
+  T: Three corrections to the mass-conservation (Stefan) condition (interface stretching, surface diffusion, chemical-potential jump) all scale with the interface thickness and are negligible in real materials at low velocity.
+  C: Low velocity, real (microscopic) interface thickness; Asymmetric solute diffusion (effects absent when diffusion is symmetrical)
+[c011] ok=True p6 ['Q2', 'Q3']
+  T: For a mesoscopic thickness the three corrections become comparable to the normal solute gradient, modifying V_n; the model must make all three vanish.
+  C: Mesoscopic interface thickness
+[c012] ok=True p6 ['Q3']
+  T: Solute trapping is the best-known of these effects, tied to the chemical-potential jump, and appears at growth speeds where it is negligible in real materials because W is orders of magnitude too large.
+  C: W in phase-field computations is orders of magnitude larger than in reality
+[c013] ok=True p7 ['Q1', 'Q3']
+  T: Three excess-quantity conditions (Eqs. 4-6) must vanish for surface diffusion, interface stretching and chemical-potential jump respectively, given the equilibrium profile of Eq. (3).
+  C: Variational model with only two functions g~ and q~; Eq. (3) assumed valid for a slowly moving interface
+[c014] ok=True p9 ['Q3']
+  T: In the variational model it is possible to make two of the three excess quantities vanish but not all three simultaneously.
+  C: Only two free functions g~(phi) and q~(phi) available in the variational model
+[c015] ok=True p9 ['Q1', 'Q3']
+  T: Elder et al. proposed removing the chemical-potential discontinuity via the choice of dividing surface but did not account for the other two excess quantities, which generally cannot be removed by redefining the interface position when diffusion is asymmetric.
+  C: Asymmetric diffusion
+[c016] ok=True p9 ['Q2']
+  T: The authors cannot rule out variational models removing all thickness constraints but say achieving it appears extremely difficult.
+  C: 
+[c017] ok=True p10 ['Q3']
+  T: Antitrapping current is a phenomenological addition to the continuity relation that produces a net solid-to-liquid solute flux proportional to interface velocity, counteracting trapping and restoring chemical equilibrium at the interface; adjusting it modifies the third condition so Eqs. (4)-(6) can be satisfied together.
+  C: Non-variational model: equations not required to derive from one functional
+[c018] ok=True p10 ['Q1', 'Q3']
+  T: Replacing g~ by a separate function h in the continuity relation is described as critically important to obtain the same kinetic-coefficient renormalization as Karma-Rappel for pure melts.
+  C: Antitrapping current present in modified continuity relation
+[c019] ok=True p10 ['Q1']
+  T: Phase-field equation (7) of the final non-variational model, with temperature-dependent relaxation time, frozen-temperature approximation.
+  C: Frozen temperature approximation T=T0+G(z-Vp t), low velocity; Dilute binary alloy directional solidification; isotropic surface tension and kinetics
+[c020] ok=True p10 ['Q1', 'Q3']
+  T: Solute equation (8) contains the antitrapping current j_at inside the divergence, with u the dimensionless chemical-potential deviation (Eq. 9).
+  C: Frozen temperature approximation, dilute alloy
+[c021] ok=False p10 ['Q1']
+  T: Eq. (9) defines u in terms of c with the function h(phi) in place of g~.
+  C: mu_E is the equilibrium chemical potential at reference temperature T0 with liquidus concentration c_l^0; m<0 is the liquidus slope
+[c022] ok=False p10 ['Q3']
+  T: The antitrapping current is proportional to the interface speed (via the time derivative of phi), directed along the interface normal, and scaled by W and the concentration difference.
+  C: Constant a = 1/(2 sqrt 2) for the standard one-sided choices
+[c023] ok=False p11 ['Q1']
+  T: Relaxation time is temperature dependent, tau(T)=tau0(1+(T-T0)/(m c_l^0)).
+  C: Directional solidification with frozen temperature
+[c024] ok=True p11 ['Q1', 'Q3']
+  T: With h(phi)=phi, q~=(1-phi)/[1+k-(1-k)phi], g~=(15/8)(phi-2phi^3/3+phi^5/5) and a=1/(2 sqrt2), the model reduces in the thin-interface limit to the standard one-sided alloy solidification model.
+  C: The listed choices of h, q~, g~ and a; Isotropic surface tension and kinetics (anisotropy treated in IV.E)
+[c025] ok=False p11 ['Q1', 'Q2']
+  T: The chemical capillary length (Eq. 12) and the kinetic coefficient (Eq. 13) are related to phase-field parameters; the second term in the bracket of beta is the finite-thickness renormalization.
+  C: Same choices of h, q~, g~, a as above; lambda=15 lambda~/8; a1=5 sqrt2/8, a2=0.6267 (same constants as Ref. 13)
+[c026] ok=False p11 ['Q1', 'Q2']
+  T: Eq. (12): d0 = a1 W / lambda.
+  C: lambda=15 lambda~/8, a1=5 sqrt2/8
+[c027] ok=True p11 ['Q1']
+  T: The numerical constants a2 and a1 are the same as in Karma-Rappel.
+  C: Used in Eq. (13) for the beta renormalization
+[c028] ok=True p11 ['Q1']
+  T: Introducing the temperature-dependent tau(T) makes vanishing interface kinetics (local equilibrium at the interface) achievable for the full interface-temperature range of directional solidification (details in Sec. IV.C, not in these pages).
+  C: Directional solidification with frozen temperature approximation; Derivation deferred to Sec. IV.C
+[c029] ok=True p12 ['Q1']
+  T: Sharp-interface target: Gibbs-Thomson relation with curvature and linear kinetic term, with local equilibrium partition c_s=k c_l.
+  C: Idealized phase diagram with straight liquidus and solidus of slopes m and m/k; Interface in local equilibrium; isotropic surface tension and kinetic coefficient; Temperature field fixed by external conditions (heat diffuses much faster than impurities)
+[c030] ok=True p13 ['Q1']
+  T: Isothermal sharp-interface problem: Stefan condition (18) and concentration boundary condition (19) with capillary length d0=Gamma/Delta T0 and beta=1/[mu_k Delta T0].
+  C: One-sided model (zero solid diffusivity); Isothermal at T0<Tm; D is liquid diffusivity
+[c031] ok=True p13 ['Q1']
+  T: Directional solidification uses the frozen temperature approximation giving Eq. (23) for the interface concentration.
+  C: Temperature gradient G along z, pulling speed Vp
+[c032] ok=True p14 ['Q1']
+  T: Sharp-interface target in supersaturation U: diffusion in liquid (26), Stefan (27), and Gibbs-Thomson-type boundary condition (28) with d0, beta and thermal length.
+  C: One-sided, dilute, directional solidification
+[c033] ok=True p14 ['Q1']
+  T: The variational phase-field model uses a free energy with gradient term, double well and alloy free energy f_AB, and gradient dynamics for phi and c; solute mobility is chosen to give Fick's law in the liquid.
+  C: Temperature field is fixed by external constraints (no heat equation)
+[c034] ok=True p15 ['Q1']
+  T: Solute mobility M=(v0/(R Tm)) D q~(phi) c, with q~ interpolating from 0 in solid to 1 in liquid and setting diffusivity through the interface.
+  C: Chosen so as to obtain Fick's law in the liquid
+[c035] ok=True p16 ['Q1']
+  T: Free energy of each phase is expanded to first order in T-Tm, neglecting (T-Tm)c terms, to recover straight liquidus and solidus; common tangent gives k=exp(-v0 Delta eps/(R Tm)) and the van't Hoff liquidus slope m.
+  C: Dilute alloy; first order in T-Tm; terms of order (T-Tm)c neglected
+[c036] ok=True p17 ['Q1']
+  T: Entropy and internal energy are interpolated with two different functions (g~ for entropy, g-bar for internal energy), with g~(+-1)=g-bar(+-1)=+-1 and zero slope at +-1 so that phi=+-1 remain bulk solutions.
+  C: Requirement g~'(+-1)=g-bar'(+-1)=0 for phi=+-1 to remain bulk equilibrium solutions for any c and T
+[c037] ok=True p17 ['Q1']
+  T: Equilibrium concentration profile follows from stationary mu: c0(x)=c_l k^{[1+g-bar(phi0)]/2}.
+  C: Equilibrium conditions dF/dc=mu_E and dF/dphi=0
+[c038] ok=True p18 ['Q1']
+  T: Requiring the right-hand side of the equilibrium phi equation to vanish gives a relation (51) between g~ and g-bar; then the phi profile is tanh with W=(sigma/H)^(1/2) independent of concentration.
+  C: Condition (51) must be satisfied; otherwise no analytic phi solution is known for generic g~, g-bar
+[c039] ok=True p19 ['Q1', 'Q2']
+  T: With condition (51) the surface tension is gamma = I W H with I=2 sqrt2/3, independent of concentration and temperature; otherwise gamma depends on concentration and W in an unphysically large way for mesoscopic W.
+  C: Condition (51) satisfied; I = 2 sqrt2 / 3
+[c040] ok=True p19 ['Q1', 'Q2']
+  T: Because the tanh profile is independent of concentration, the relation between phase-field and sharp-interface parameters is independent of local concentration, which avoids spurious kinetic corrections.
+  C: Condition (51) satisfied
+[c041] ok=False p19 ['Q1']
+  T: Variational phase-field equation (56) in terms of local supersaturation relative to c0(phi,T), with tau=1/[K_phi(T) H].
+  C: Variational model with condition (51) satisfied
+[c042] ok=True p20 ['Q1', 'Q2']
+  T: The coupling lambda~ equals I Delta T0 W/(2 Gamma): a dimensionless ratio of interface thickness times freezing range to the Gibbs-Thomson constant, so changing W changes lambda~.
+  C: H = gamma/(I W); Delta T0=|m|(1-k)c_l^0 freezing range
+[c043] ok=True p20 ['Q1']
+  T: In the non-variational formulation, g~ in the definition of u is replaced by a free function h(phi) with h(+-1)=+-1 (no zero-slope requirement); equilibrium properties are preserved, c0(phi) changes, and h=phi gives the lowest concentration gradients and coarser-mesh convergence.
+  C: h(+-1)=+-1
+[c044] ok=True p21 ['Q3']
+  T: h and q are free interpolation functions but still insufficient to cancel the three spurious effects; an added antitrapping term provides the third degree of freedom.
+  C: h interpolates +1 to -1 and q from 0 to 1
+[c045] ok=True p21 ['Q2', 'Q3']
+  T: Solute trapping occurs when solute cannot escape the advancing front fast enough; critical speed scales as D/W, so trapping sets in at much lower speeds when W is much larger than the real interface.
+  C: Estimate from comparing W/V with W^2/D
+[c046] ok=True p21 ['Q3']
+  T: The antitrapping current must be proportional to interface speed (d_t phi), directed solid to liquid along n=-grad phi/|grad phi|, proportional to W and to the local concentration difference; a shape function a(phi) adds freedom and must be chosen for the correct thin-interface limit.
+  C: Normal n expression holds up to higher-order corrections in the interface thickness; The current profile through the interface is not known a priori
+[c047] ok=True p22 ['Q3']
+  T: Antitrapping current with shape function a(phi) enters the concentration equation in divergence form, and the equation no longer derives from a functional F.
+  C: j_at = a(phi) W (1-k) c_l^0 e^u (d phi/dt) n
+[c048] ok=True p22 ['Q1', 'Q3']
+  T: Final equations in phi and supersaturation U: Eq. (68) for phi and Eq. (69) for U containing the antitrapping term a(phi)W[1+(1-k)U] d_t phi grad phi/|grad phi| and the h-dependent source terms.
+  C: g~(phi)=(15/8)(phi-2phi^3/3+phi^5/5); q=q~[1+k-(1-k)h]/2; g=(8/15)g~; Temperature T(z)=T0+G(z-Vp t), tau=tau0[1-(1-k)(z-Vp t)/l_T]
+[c049] ok=False p23 ['Q1']
+  T: Phase-field Eq. (68) in U variables, with temperature-dependent relaxation time; identical to the equation analyzed by Karma-Rappel.
+  C: lambda = 15 lambda~/8 (Eq. 70); Choices of Eqs. (65)-(67)
+[c050] ok=True p23 ['Q1', 'Q2']
+  T: The thin-interface analysis aims to recover the sharp-interface free-boundary problem of Eqs. (26)-(28) by choosing the interface width much smaller than any physically relevant length scale and matching inner/outer solutions.
+  C: Matched asymptotic expansion with outer (transport) and inner (interface-width) scales
+[c051] ok=True p23 ['Q2']
+  T: Karma and Rappel pointed out that the relevant outer length scales are the diffusion length D/V or local radius of curvature, not the capillary length; their expansion in p=WV/D (symmetric model) gives a finite-thickness correction to the kinetic coefficient and allows much larger W, including W/d0 much greater than 1.
+  C: Symmetric model of solidification (Ds=Dl or q=1), first order in p
+[c052] ok=True p24 ['Q1', 'Q2']
+  T: The authors follow the classic scheme with epsilon=W/d0 as expansion parameter, to second order, noting epsilon need not be small; second order yields all important corrections, whereas other schemes need some third-order terms.
+  C: Convergence conditions of the expansion in epsilon deferred to Sec. IV.D (not in these pages); Classic scheme epsilon=W/d0
+[c053] ok=True p24 ['Q1', 'Q2']
+  T: Dimensionless equations (72)-(73) use d0 as length and d0^2/D as time, with d0=a1 W/lambda (a1=I/J=5 sqrt2/8) and epsilon the only small parameter; nu=d0/l_T and alpha=D tau/W^2 are O(1).
+  C: epsilon is the only small parameter; all other parameters O(1); conclusions remain valid if alpha is of order epsilon or smaller; Time shifted so Vp t drops out
+[c054] ok=False p24 ['Q1', 'Q2']
+  T: Dimensionless phase-field equation (72), with epsilon=W/d0 entering through the Laplacian and coupling terms.
+  C: f=-phi^2/2+phi^4/4
+[c055] ok=True p25 ['Q1']
+  T: The sharp-interface problem to recover in dimensionless form: Stefan (75) and Gibbs-Thomson-type condition (76) with dimensionless kinetic coefficient beta~=beta D/d0.
+  C: kappa=d0 K, v_n=d0 V_n/D, beta~=beta D/d0
+[c056] ok=True p25 ['Q1']
+  T: In the outer region phi is a step function (since g'(+-1)=0) and U obeys the diffusion equation to all orders; local equilibrium holds to all orders to which U is continuous across the interface.
+  C: g'(+-1)=0; one-sided model q(1)=0, q(-1)=1
+[c057] ok=True p25 ['Q1']
+  T: The inner region requires rescaling the normal coordinate as eta=r/epsilon because phi varies on an O(epsilon) scale.
+  C: Curvilinear coordinates r (signed distance to level line phi=0) and s (arclength)
+[c058] ok=True p26 ['Q1', 'Q2']
+  T: The inner-region expansion neglects tangential velocity terms and d_t operators, i.e. assumes the interface follows adiabatically the changes in forcing; justified for phi by its stationary kink shape and for U by slow redistribution timescales.
+  C: Curvature and velocity variations occur on timescale R/V_n; kappa and v_n are small; Solute redistribution transients on slow time scale D/Vp^2
+[c059] ok=True p26 ['Q1']
+  T: Substituting the geometric operators gives the inner-region equation (80) for phi, expanded to O(epsilon^2).
+  C: Tangential velocity and d_t terms neglected
+[c060] ok=True p27 ['Q1']
+  T: The inner-region fields are matched to the outer fields; the matching of the inner U to the outer U supplies the boundary conditions on the interface for the outer concentration.
+  C: Matched asymptotics with inner variable eta and expansion in epsilon; outer phase-field is a step function; Expansion parameter epsilon = W/d0 is treated as small in the derivation
+[c061] ok=True p27 ['Q1']
+  T: At zeroth order the inner phase-field equation gives the tanh profile, with limits fixed by matching to the outer step function.
+  C: Boundary conditions phi0 -> -1 for eta -> +infinity (liquid) and phi0 -> 1 for eta -> -infinity (solid); Standard quartic double-well f
+[c062] ok=True p28 ['Q1']
+  T: The solvability condition of the first-order inner phase-field equation (the zero-eigenvalue function is the derivative of phi0) fixes the lowest-order interface value of U.
+  C: J and I are the same constants used to define a1 = I/J; Order epsilon of the phase-field equation (80); U0 is a function of s only (Eq. 87)
+[c063] ok=True p28 ['Q1']
+  T: The leading-order interface value of U reproduces the Gibbs–Thomson condition of the free-boundary problem with kinetic coefficient equal to alpha, the 'classic' sharp-interface result.
+  C: Since I and J are the same constants that define a1 = I/J; Matched asymptotics at lowest order in epsilon; Kinetic coefficient beta-tilde0 equals alpha (the phase-field kinetic parameter)
+[c064] ok=True p28 ['Q1']
+  T: The leading-order kinetic coefficient of the free-boundary problem is the 'classic' sharp-interface result, beta-tilde0 = alpha.
+  C: Lowest order in epsilon; thin-interface correction is obtained at next order
+[c065] ok=True p28 ['Q1', 'Q3']
+  T: At order epsilon^-1 the first-order inner concentration U1 follows from the diffusion current; the integration constant is fixed by requiring the diffusion current and the antitrapping current to vanish in the bulk solid with h(1)=1, giving U1 in terms of the function p(phi0).
+  C: The antitrapping current must also vanish in the bulk solid and h(1) = 1; U0 is constant across the interface (Eq. 87)
+[c066] ok=False p29 ['Q1', 'Q3']
+  T: The first-order profile depends on the interpolation functions q, h and a (antitrapping profile) only through p(phi0).
+  C: Definition of p in Eq. (94) on the previous page
+[c067] ok=True p29 ['Q1', 'Q3']
+  T: p must tend to zero on the solid side, otherwise U1 diverges and matching fails; without this a term of order p log p appears in the interface kinetics, as in the standard one-sided model, making convergence to the sharp-interface limit very slow.
+  C: Standard asymptotic expansion; p = W V/D is the interface Peclet number; Details of the p log p term in Appendix A (model without antitrapping, h = phi, q = (1-phi)/2)
+[c068] ok=True p29 ['Q1', 'Q3']
+  T: To avoid the anomalous term the paper requires p(phi) to vanish for phi -> 1, i.e. the numerator must vanish faster than the denominator.
+  C: Required in the following for phi -> 1 (solid side)
+[c069] ok=True p29 ['Q1']
+  T: The solvability condition at order epsilon^2 would bring (alpha v_n + kappa)^2 contributions to U1-bar via phi1; two ways to avoid this are choosing g so that phi1 vanishes (Eq. 97, which gives a cubic polynomial g for the quartic double well, not used here) or using symmetry: f symmetric, phi0 odd, g odd.
+  C: phi1 equals (alpha v_n + kappa) times a function of eta only (Eq. 96); Symmetric double-well f(-phi)=f(phi); g odd in phi
+[c070] ok=True p30 ['Q1']
+  T: With f symmetric and g odd, only the term containing U1 survives in the order-epsilon^2 solvability condition, which fixes U1-bar.
+  C: g odd in phi; odd terms integrate to zero against the even function derivative of phi0; U1 given by Eq. (93)
+[c071] ok=True p30 ['Q1']
+  T: The total kinetic coefficient of the outer problem is the classic value alpha plus an O(epsilon) thin-interface correction proportional to [1+(1-k)U0](K+J F)/(2J); U is continuous across the interface to O(epsilon) only if F+ = F-.
+  C: F+ = F- = F required for continuity of U to O(epsilon); p(phi) -> 0 on solid side so that no p log p term arises; Expansion in epsilon = W/d0
+[c072] ok=True p30 ['Q1', 'Q3']
+  T: Lowest-order mass conservation gives the Stefan condition, and corrections are evaluated at order epsilon by using the outer diffusion equation in a moving curvilinear frame.
+  C: Outer problem satisfies a simple diffusion equation in a moving curvilinear coordinate system
+[c073] ok=True p32 ['Q1', 'Q3']
+  T: Mass conservation (Stefan condition) for the outer fields up to first order contains three thin-interface corrections, proportional to H+ - H- (interface stretching), Q+ - Q- (surface diffusion) and F+ - F- (solute trapping).
+  C: Corrections vanish only if F+ = F-, H+ = H-, Q+ = Q- (Eq. 113); Expansion in epsilon valid for epsilon U-bar much less than one (Eq. 128)
+[c074] ok=True p32 ['Q1', 'Q3']
+  T: The first two correction terms in the first-order Stefan condition are the finite-interface-thickness effects of interface stretching and surface diffusion.
+  C: H and Q defined by Eqs. (110)-(111)
+[c075] ok=True p32 ['Q3']
+  T: The Q+ - Q- term describes the response of the interface to lateral concentration gradients (surface diffusion) and vanishes for Q+ = Q-.
+  C: Q+ = Q- needed to make the correction vanish; relation q(phi) = q-tilde(phi) c0(phi)/cl
+[c076] ok=True p33 ['Q3']
+  T: The F+ - F- term is the solute-trapping term: concentrations on both sides vary with velocity and violate the partition relation cs = k cl out of equilibrium, i.e. the solute rejection becomes velocity-dependent.
+  C: Macroscopic discontinuity in U proportional to v_n and F+ - F-; F+ - F- can have either sign depending on the interpolation functions
+[c077] ok=True p33 ['Q1', 'Q3']
+  T: To remove all three corrections the paper requires F+=F-, H+=H-, Q+=Q- simultaneously.
+  C: Fixed double-well f and tilting g; three interpolation functions q, h and the antitrapping profile a are available
+[c078] ok=True p33 ['Q3']
+  T: The antitrapping current supplies the third interpolation function; without it only two conditions can be satisfied, and all three could be met without it only for weak contrast in bulk diffusivities, excluding the one-sided case.
+  C: One-sided case of interest (zero diffusivity in the solid); Without antitrapping, non-monotonic or sign-changing interpolation functions would be needed, causing strong higher-order terms or singularities
+[c079] ok=True p33 ['Q3']
+  T: All three conditions can be satisfied without antitrapping only for a weak contrast in bulk diffusivities.
+  C: Interpolation functions need to be non-monotonous or change sign otherwise
+[c080] ok=True p34 ['Q3']
+  T: The antitrapping current solves the one-sided case by giving an extra degree of freedom that makes F+=F- and H+=H- identical, as in the symmetric model.
+  C: a(phi) enters the final results only through p(phi) in the first-order profile U1
+[c081] ok=True p34 ['Q3']
+  T: The antitrapping profile a(phi) appears in the matched-asymptotic results only through the first-order concentration profile U1 via p(phi).
+  C: p(phi) = [h - 1 - 2 a dphi0/deta]/q
+[c082] ok=True p34 ['Q1', 'Q3']
+  T: The chosen interpolation functions q=(1-phi)/2, h=phi and constant a=1/(2 sqrt 2) reproduce p(phi)=phi-1 of the symmetric model, so all solvability integrals equal those of the symmetric isothermal variational model of Ref. [13].
+  C: Uses dphi0/deta = -(1/sqrt2)(1 - phi0^2); Standard choices a=0 and h=phi give p = phi - 1 in the symmetric model
+[c083] ok=True p34 ['Q3']
+  T: For general h and q, the antitrapping profile that gives equivalence to the symmetric model (p = h - 1) is given by Eq. (117).
+  C: Requires p(phi) = h(phi) - 1
+[c084] ok=True p35 ['Q1']
+  T: The dimensional kinetic coefficient has two contributions of opposite sign, so it can be made to vanish; for k=1 it equals the symmetric-model expression and beta=0 is achieved by lambda = tau D/(a2 W^2).
+  C: Assume F+ = F- = F; k = 1 (constant concentration jump) for beta = 0 with this choice of lambda
+[c085] ok=True p35 ['Q1']
+  T: a2 is given by K, J, F, I as printed.
+  C: F+ = F- = F
+[c086] ok=True p35 ['Q1']
+  T: For k not equal to 1 the kinetic coefficient depends on U0, i.e. on local temperature, curvature and velocity, so it cannot be made to vanish completely with the same choice of lambda.
+  C: k different from 1; U0 = -z_i/l_T - d0 K - beta0 V_n with beta0 = a1 tau/(lambda W)
+[c087] ok=True p35 ['Q1']
+  T: A temperature-dependent relaxation time removes the temperature dependence of the residual kinetic coefficient, leaving only curvature and velocity corrections.
+  C: Usual choice lambda = tau0 D/(a2 W^2) and F+ = F-; Linearised temperature dependence z/l_T
+[c088] ok=True p36 ['Q1']
+  T: A U-dependent relaxation time makes the two terms of the kinetic coefficient share the prefactor [1+(1-k)U0] so that their compensation is independent of U0.
+  C: Solvability conditions for phi1 and phi2 are modified; K' = 0.1869 for the chosen interpolation functions
+[c089] ok=True p36 ['Q1']
+  T: With the U-dependent relaxation time, higher-order corrections are proportional to alpha v_n (1-k), and residual kinetics should be small as long as this quantity is much smaller than unity.
+  C: Quantity is alpha v_n(1-k) = beta0 V_n (1-k)
+[c090] ok=False p36 ['Q1']
+  T: The value of the solvability integral K' is 0.1869.
+  C: Interpolation functions of Eqs. (114)-(116)
+[c091] ok=True p37 ['Q2']
+  T: Converged results are obtained for epsilon = W/d0 much larger than one even though epsilon is the expansion parameter; dimensional arguments say epsilon need not be small and W only needs to be smaller than a characteristic length much larger than d0.
+  C: Dimensional (not rigorous) argument; a rigorous one needs an additional order, beyond the scope of the work; Characteristic length l_c much larger than d0 depends on growth conditions
+[c092] ok=True p37 ['Q2']
+  T: The thin-interface expansion is valid as long as epsilon times U-bar is much less than one; since U-bar is typically small, epsilon need not be small.
+  C: Variation of concentration along the interface due to capillarity and kinetics is small; kappa + beta-tilde v_n much less than 1
+[c093] ok=False p37 ['Q2']
+  T: Dimensionally, epsilon U-bar is of order W/R + beta V_n W/d0 + W^2 V_n/(d0 D), giving the validity condition W/R + p(beta-tilde + epsilon) much less than 1.
+  C: Up to coefficients of order unity; velocity positive; p = W V/D interface Peclet number; beta-tilde dimensionless kinetic coefficient
+[c094] ok=True p38 ['Q2']
+  T: Convergence is limited by two independent conditions; the first requires the interface thickness to be much smaller than the local radius of curvature.
+  C: W/R much less than 1
+[c095] ok=True p38 ['Q2', 'Q1']
+  T: For vanishing kinetics (beta-tilde=0, tau ~ lambda W^2/D) the limiting condition is p epsilon much less than 1, i.e. tau V_n/W much less than 1; numerically convergence started to break down for tau V_n/W ~ 0.2 or W/R ~ 0.2.
+  C: Zero kinetic coefficient set by tau ~ lambda W^2/D; Occasionally slightly larger tau V_n/W could be used
+[c096] ok=True p38 ['Q2']
+  T: With diffusion length l = D/V_n the condition becomes W/l_c much less than 1 with l_c = d0/(d0/R + beta V_n + W/l); the true small parameter is the ratio of W to a scale much larger than d0 that depends on growth conditions.
+  C: Diffusion length defined as l = D/V_n; l_c much larger than d0
+[c097] ok=True p38 ['Q2']
+  T: Using p as the expansion parameter is not optimal for asymmetric diffusion; the true validity condition (Eqs. 128-129, W/l_c much less than 1) requires considering the outer region.
+  C: Interface stretching and surface diffusion appear at second and third order in p but both at second order in epsilon
+[c098] ok=True p39 ['Q3']
+  T: With the antitrapping current, the interface thickness W also appears as a prefactor of the current; with anisotropic W only a small error is made if its mean value is used in this term.
+  C: Anisotropy of W is small (capillary length anisotropy 15 times larger for fourfold symmetry)
+[c099] ok=True p39 ['Q2']
+  T: The capillary length is orders of magnitude smaller than the thermal and diffusion lengths, so values of W much larger than d0 (W/d0 about 10 to 100) must be used; the paper reports well converged results at such W/d0.
+  C: SCN alloy parameters of Table I, pulling speed ten times the onset of Mullins-Sekerka instability; Cell width about 100 microns resolved with about 100 grid points
+[c100] ok=True p39 ['Q1']
+  T: Setting tau0 = a2 lambda W^2/D makes the interface kinetic coefficient vanish for all temperatures and orientations in the simulations.
+  C: Temperature- and orientation-dependent relaxation time tau; lambda = a1 epsilon; Sec. IV.C relations, F+=F-
+[c101] ok=True p40 ['Q2']
+  T: Table I lists the SCN alloy simulation parameters, including capillary length d0 = 1.3e-2 microns and diffusion length l_D = 60 microns.
+  C: Directional solidification of dilute SCN alloy
+[c102] ok=True p40 ['Q3']
+  T: The scaled phase-field and diffusion equations used in the tests include the antitrapping current with a = 1/(2 sqrt 2) in the U equation.
+  C: Lengths scaled by W and time by tau0; D-tilde = D tau0/W^2 = a1 a2 epsilon; Interpolation functions q=(1-phi)/2, h=phi, a=1/(2 sqrt2)
+[c103] ok=True p42 ['Q2']
+  T: Simulated stability spectrum agrees well with Mullins–Sekerka theory at W/d0 = 9.025 over almost the whole range of wave numbers, including the maximum; larger Delta x/W = 0.8 adds slight lattice-pinning corrections.
+  C: Zero kinetic coefficient setting; planar steady-state interface with small sinusoidal perturbation; Convergence is better at smaller wave numbers
+[c104] ok=True p42 ['Q2']
+  T: With Delta x/W = 0.4 the growth rate is fully converged to the Mullins–Sekerka value for W/d0 = 4.51, even for the high-wavenumber mode.
+  C: Delta x/W = 0.4; SCN parameters Table I
+[c105] ok=True p43 ['Q2']
+  T: Cell shapes converge faster than growth rates, and simulations with W/d0 about 50 are well converged.
+  C: Narrow cells of spacing 22.5 microns, small tip radii
+[c106] ok=True p43 ['Q2', 'Q3']
+  T: At W/d0 = 72.2 (rho/W about 4) the tip radius error is about 15% and the equilibrium solute concentration condition at the interface is satisfied within about 1%.
+  C: Antitrapping model with W/d0 = 72.2; Solute concentration compared with Gibbs-Thomson and partition relation at the interface
+[c107] ok=True p44 ['Q1', 'Q3']
+  T: Solute concentration inside the solid agrees self-consistently with the Gibbs–Thomson prediction, in contrast to earlier models with only qualitative microsegregation.
+  C: Directional solidification cells, dilute binary alloy, SCN parameters
+[c108] ok=True p45 ['Q1', 'Q3']
+  T: The advance relies on canceling all relevant thin-interface corrections to the original free boundary problem.
+  C: Dilute binary alloy, one-sided (zero solid diffusivity)
+[c109] ok=True p45 ['Q3']
+  T: The antitrapping current, used here to restore the equilibrium partition relation, can also be used to obtain a non-vanishing specified trapping.
+  C: Stated as an extension, not tested here
+[c110] ok=True p45 ['Q3']
+  T: Non-variational terms such as the antitrapping current provide additional freedom to map a diffuse-interface model onto a desired free-boundary problem.
+  C: Interface spatially diffuse and interpolation functions smooth
+[c111] ok=True p46 ['Q1', 'Q3']
+  T: Without antitrapping current and with h=phi, q=(1-phi)/2 the interface kinetics has logarithmic (p ln p) corrections, which occur when (h-1)/q does not vanish as phi -> 1; solute trapping then arises because the diffusivity vanishes faster than the source term.
+  C: Model without antitrapping, h(phi)=phi, q(phi)=(1-phi)/2
+[c112] ok=True p48 ['Q1', 'Q3']
+  T: Without antitrapping the anomalous kinetics arises because solute escapes only from a region of size eta* behind the interface, which scales logarithmically with V_n; arbitrary k gives p ln(kp) corrections.
+  C: Approximate matching solution; small p limit; Diffusivity zero in the solid; finite solid diffusivity stops anomalous dependence for v_n < q(+1)
+[c113] ok=True p48 ['Q1', 'Q3']
+  T: The condition that the source function decays faster than the diffusivity means all solute can escape the advancing interface.
+  C: Zero solid diffusivity limit
+[c114] ok=True p49 ['Q3']
+  T: The discretized antitrapping current is j_at = a(phi) W [1+(1-k)U] n-hat d(phi)/dt with n-hat the unit normal pointing into the liquid, evaluated link by link, and is described as the most delicate part of the discretization.
+  C: Square grid; n-hat = -grad(phi)/|grad(phi)|; Current in each link is the average of the product evaluated at the two end points
+[c115] ok=True p5 ['Q4']
+  T: The paper states that when solute diffusion is asymmetric (much slower in solid than liquid), using a mesoscopic interface thickness artificially magnifies several interface nonequilibrium effects that are absent for symmetric diffusion, so models with these effects are not suited to quantitative low-velocity simulation.
+  C: Solute diffusion much slower in solid than in liquid (asymmetric diffusion); Mesoscopic (computationally tractable) interface thickness W, much larger than physical; Low solidification velocity, dilute binary alloy
+[c116] ok=True p6 ['Q4']
+  T: The three thickness-dependent artifacts with asymmetric diffusion (following Almgren) are surface diffusion along the interface, interface stretching in mass conservation, and a chemical-potential jump across the interface (solute trapping).
+  C: Asymmetric diffusion; effects scale with interface thickness W; Thin-interface analysis of a phase-field model
+[c117] ok=True p6 ['Q4']
+  T: All three corrections to the Stefan/mass-conservation condition are proportional to interface thickness; they are negligible in a real material at low velocity but become comparable to the normal solute gradient for a mesoscopic thickness, so the model must be built to make them vanish.
+  C: Mesoscopic interface thickness; One-sided or asymmetric diffusion
+[c118] ok=True p6 ['Q4']
+  T: Diffusivity contrast is carried by a diffusivity function q-tilde(phi) multiplying D in the continuity equation, going from zero in the solid (one-sided model) to D in the liquid.
+  C: Dilute alloy continuity equation with chemical potential gradient; Zero diffusivity in solid applies for a one-sided model
+[c119] ok=True p7 ['Q4']
+  T: Three vanishing-excess conditions (Eqs. 4-6) for surface diffusion, interface stretching and chemical-potential jump are obtained from the thin-interface analysis of the variational model, with q-tilde(phi) entering Eq. (4) and Eq. (6).
+  C: Variational model with functions g-tilde, g-bar and q-tilde; c0 given by Eq. (3), assumed valid for a slowly moving interface
+[c120] ok=True p9 ['Q4']
+  T: In the variational model only two of the three excess quantities can be made to vanish with two functions g-tilde and q-tilde, not all three simultaneously, which leaves no freedom to cancel the chemical potential jump.
+  C: Variational model; standard quartic double-well (even in phi), so equilibrium phi profile is odd in r; Asymmetric diffusion
+[c121] ok=True p9 ['Q4']
+  T: For asymmetric diffusion, all three excess quantities generally cannot be made to vanish by redefining the interface position (Elder et al. only treated the chemical potential discontinuity).
+  C: Asymmetrical diffusion
+[c122] ok=True p10 ['Q4']
+  T: The fix is a non-variational model with a phenomenological antitrapping current in the solute equation, a net solid-to-liquid flux proportional to interface velocity that counters solute trapping, giving enough freedom to satisfy Eqs. (4)-(6) simultaneously.
+  C: Dilute binary alloy, asymmetric diffusion; the function h(phi) replaces g-tilde(phi) in the solute equation
+[c123] ok=True p10 ['Q4']
+  T: Summary solute equation of the model: diffusive flux with D q-tilde(phi) c grad u minus antitrapping current j_at (Eq. 8), with u the dimensionless chemical-potential deviation (Eq. 9).
+  C: Frozen temperature approximation T = T0 + G(z - Vp t); Dilute binary alloy, isotropic surface tension and kinetics
+[c124] ok=True p11 ['Q4']
+  T: With the stated choices of h, q-tilde, g-tilde and a, the model reduces in its thin-interface limit to the standard one-sided model of alloy solidification (q-tilde = (1-phi)/[1+k-(1-k)phi]).
+  C: h(phi)=phi, q-tilde(phi)=(1-phi)/[1+k-(1-k)phi], g-tilde(phi)=(15/8)(phi-2phi^3/3+phi^5/5), a=1/(2 sqrt 2); Thin-interface analysis (Sec. IV)
+[c125] ok=True p12 ['Q4']
+  T: The one-sided model assumes zero solute diffusivity in the solid, said to be often a good approximation since solid diffusivity may be several orders of magnitude lower than in liquid.
+  C: Dilute binary alloy; heat diffuses much faster than impurities so temperature is taken as fixed
+[c126] ok=True p15 ['Q4']
+  T: Solute mobility is chosen proportional to D q-tilde(phi) c (Eq. 34) so Fick's law is recovered in the liquid, with q-tilde interpolating from 0 in solid to 1 in liquid.
+  C: Variational form: mass conservation dc/dt = div(M grad(dF/dc)); Temperature field fixed by external constraints
+[c127] ok=True p21 ['Q5']
+  T: With h(phi)=phi the equilibrium concentration profile has the lowest possible gradients, so simulation convergence can be achieved for a coarser mesh.
+  C: Non-variational formulation where h(phi) replaces g-tilde(phi) in the definition of u; Only asserted here; no mesh-convergence data in pages 1-26
+[c128] ok=True p21 ['Q4']
+  T: Solute trapping becomes important at interface speeds V ~ D/W, so with diffuse interfaces orders of magnitude thicker than real ones it sets in at much lower speeds than in reality.
+  C: Estimate from comparing advance time W/V with diffusion time W^2/D
+[c129] ok=True p22 ['Q4']
+  T: The antitrapping current is proportional to dphi/dt, directed along the normal, proportional to W and the solid-liquid concentration difference, with a shape function a(phi) chosen to obtain the correct thin-interface limit; it makes the concentration equation non-variational (Eqs. 62-63).
+  C: Normal n-hat = -grad phi/|grad phi| up to higher-order corrections in interface thickness
+[c130] ok=True p22 ['Q4']
+  T: With q(phi)=q-tilde(phi)(1+k-(1-k)h(phi))/2, the dimensionless supersaturation equation has diffusivity function q(phi) multiplying grad U (Eq. 69).
+  C: g-tilde(phi) fixed by Eq. (65); U=(e^u-1)/(1-k); Temperature T(z)=T0+G(z-Vp t) and temperature-dependent relaxation time
+[c131] ok=True p23 ['Q4']
+  T: The k=1 case of Eqs. (68)-(69) recovers the constant concentration jump (Almgren) model without difficulty, unlike the u formulation.
+  C: Formulation in U with k=1
+[c132] ok=True p23 ['Q4', 'Q5']
+  T: Prior Karma-Rappel analysis for the symmetric model (equal diffusivities, q=1) uses expansion parameter p=WV/D and allows much larger W, including W much greater than the capillary length (epsilon >> 1).
+  C: Symmetric diffusion, Ds = Dl or q(phi)=1; Pure-substance context cited; first order in p
+[c133] ok=False p24 ['Q5']
+  T: The paper's asymptotic analysis is carried to second order in epsilon=W/d0; epsilon need not be small, and convergence conditions of the expansion are deferred to Sec. IV.D (not on pages 1-26).
+  C: Classic scheme with epsilon=W/d0 as expansion parameter; Convergence discussion deferred to Sec. IV.D
+[c134] ok=False p24 ['Q4', 'Q5']
+  T: Dimensionless equations (72)-(73) are analyzed assuming epsilon is the only small parameter; alpha and nu are O(1), and conclusions remain valid if alpha is of order epsilon or smaller.
+  C: Lengths scaled by d0 and time by d0^2/D; Frame shifted so Vp t drops out
+[c135] ok=True p25 ['Q4']
+  T: The thin-interface analysis aims to choose q(phi), h(phi) and a(phi) so the phase-field model recovers the one-sided free-boundary problem Eqs. (74)-(76).
+  C: One-sided free-boundary problem in dimensionless variables
+[c136] ok=False p25 ['Q4']
+  T: In the outer region, phi is a step function and the field U obeys a diffusion equation with q(+1)=0 in the solid and q(-1)=1 in the liquid for the one-sided model; local equilibrium holds if U is continuous across the interface.
+  C: One-sided model; g'(+-1)=0 so phi=+-1 are stable outer solutions to all orders in epsilon
+[c137] ok=True p26 ['Q4']
+  T: The inner analysis neglects the operator d_t and tangential velocity, i.e. assumes the interface follows changes in forcing adiabatically, with the neglected d_t U terms of order v_n kappa (kappa + beta v_n).
+  C: kappa and v_n small; Slow solute-redistribution transient time scale D/Vp^2
+[c138] ok=True p28 ['Q4']
+  T: The leading-order inner solution gives the Gibbs-Thomson condition for the outer field, identical to the free-boundary Gibbs-Thomson condition with kinetic coefficient equal to alpha (the classic sharp-interface result).
+  C: Matched asymptotics of the thin-interface (inner/outer) expansion in epsilon, at leading order; Solvability condition uses a1 = I/J
+[c139] ok=True p28 ['Q4']
+  T: At first order the inner diffusion-field profile U1 is set by the function p(phi0), which is built from the interpolation functions h, a (antitrapping profile) and q (diffusivity).
+  C: Diffusion current and antitrapping current vanish in the bulk solid, h(1)=1 (used to fix A1)
+[c140] ok=True p29 ['Q4', 'Q5']
+  T: The matched asymptotics shows that if p does not tend to zero on the solid side, U1 diverges and a term of order p log p (p the interface Peclet number) enters the interface kinetics, making convergence to the sharp-interface limit very slow; this occurs in the standard one-sided formulation. The paper therefore requires the numerator of p(phi) to vanish faster than the denominator q as phi goes to 1.
+  C: One-sided (strongly asymmetric) diffusivity in which q(phi) goes to zero in the solid; Detailed analysis is in Appendix A, which treats the case without antitrapping current
+[c141] ok=True p29 ['Q4']
+  T: To avoid second-order contributions of phi1 to the first-order concentration offset, the paper either chooses g so that g' is proportional to the derivative of phi0, or (used here) relies on symmetry properties (odd g, symmetric double well) so that odd terms drop out of the solvability condition.
+  C: Symmetric double-well f(-phi)=f(phi) and g odd in phi
+[c142] ok=True p32 ['Q4']
+  T: The outer-field mass conservation (Stefan) condition to first order in epsilon contains three thin-interface corrections: an interface-stretching term (H+ - H-), a surface-diffusion term (Q+ - Q-), and a solute-trapping term (F+ - F-).
+  C: Thin-interface expansion to first order in epsilon, outer fields evaluated at the interface; H, Q, F integrals defined by Eqs. (110), (111), (102)
+[c143] ok=True p32 ['Q4']
+  T: The surface-diffusion correction vanishes when Q+ = Q-; this is equivalent to the paper's introductory condition Eq. (4) with q(phi) = q~(phi) c0(phi)/cl.
+  C: q(phi) is the diffusivity interpolation function, related to the physical diffusivity by q = q~ c0/cl
+[c144] ok=True p33 ['Q4']
+  T: All three corrections vanish simultaneously only if F+=F-, H+=H-, Q+=Q-; with fixed f and g the free interpolation functions are the diffusivity q, the source function h and the antitrapping profile a.
+  C: Interpolation functions q, h, a chosen with f and g fixed
+[c145] ok=True p33 ['Q4']
+  T: Without antitrapping current only two interpolation functions are available, and satisfying all three conditions then works only for weak bulk-diffusivity contrast, excluding the one-sided case; satisfying them otherwise needs non-monotonic or sign-changing interpolation functions, giving strong higher-order corrections or singularities.
+  C: Antitrapping current absent (a(phi)=0)
+[c146] ok=False p34 ['Q4']
+  T: For the symmetric model (q=1, a=0) p reduces to h-1 so F+=F- and H+=H- coincide and surface diffusion does not arise, which is why the earlier symmetric choice of odd h also cancels stretching.
+  C: Symmetric model of solidification with constant q(phi)=1 and a=0
+[c147] ok=True p34 ['Q4']
+  T: For the one-sided case the paper chooses q(phi)=(1-phi)/2, h(phi)=phi and a constant antitrapping profile a=1/(2 sqrt 2), which gives the same p(phi) (and thus the same solvability integrals) as the isothermal symmetric variational model.
+  C: Uses dphi0/deta = -(1/sqrt2)(1-phi0^2) for the quartic double well; Standard symmetric-model reference choices a=0, h=phi give p=phi-1
+[c148] ok=True p34 ['Q4']
+  T: For any h and q, equivalence to the analogous symmetric model (p = h - 1) is obtained with a(phi) given by Eq. (117).
+  C: Requires p(phi) = h(phi) - 1; Quartic double well with dphi0/deta proportional to (1-phi0^2)
+[c149] ok=True p35 ['Q4']
+  T: The kinetic coefficient has two contributions of opposite sign and can be made to vanish for k=1 by choosing lambda = tau D/(a2 W^2); for k not equal 1 it depends on U0 so it cannot be removed completely by that choice.
+  C: Assumes F+ = F- = F; Dimensional form of Eq. (103)
+[c150] ok=True p35 ['Q4']
+  T: Coefficient a2 entering the kinetic coefficient is defined in terms of the solvability integrals K, J, I and F.
+  C: F+ = F- = F
+[c151] ok=True p35 ['Q4']
+  T: A temperature-dependent relaxation time tau = tau0[1-(1-k) z/lT] removes the temperature dependence of the residual kinetic coefficient but leaves curvature and velocity corrections.
+  C: Usual choice lambda = tau0 D/(a2 W^2)
+[c152] ok=True p36 ['Q4', 'Q5']
+  T: A U-dependent relaxation time tau = tau0[1+(1-k)U] makes both terms of the kinetic coefficient share the factor [1+(1-k)U0], so their compensation is independent of U0; higher-order corrections scale with alpha v_n (1-k), which must be much smaller than unity.
+  C: As long as alpha v_n (1-k) is much smaller than unity the residual kinetics should be small; K' = 0.1869 for the interpolation functions of Eqs. (114)-(116)
+[c153] ok=True p36 ['Q4']
+  T: The solvability integral K' takes the value 0.1869 for the chosen interpolation functions.
+  C: Interpolation functions q=(1-phi)/2, h=phi, a=1/(2 sqrt2)
+[c154] ok=True p37 ['Q5']
+  T: Converged numerical results are obtained for W/d0 much larger than unity although epsilon is the expansion parameter; the paper argues the expansion is valid as long as epsilon times the mean interfacial diffusion field is much smaller than 1, and epsilon itself need not be small.
+  C: Dimensional (order-of-magnitude) arguments, not a rigorous next-order expansion; Mean interfacial diffusion field U-bar is typically small
+[c155] ok=True p37 ['Q5']
+  T: Validity of the thin-interface expansion is expressed as W/R + p(beta~ + epsilon) much less than 1, where R is local radius of curvature and p the interface Peclet number.
+  C: Up to coefficients of order unity, velocity assumed positive
+[c156] ok=True p38 ['Q5']
+  T: Convergence is limited by two independent conditions, W/R much less than 1 and p(beta~+epsilon) much less than 1; for vanishing kinetics the limit is p epsilon << 1, and in practice convergence started to break down for tau V_n/W of about 0.2 or W/R of about 0.2.
+  C: Vanishing kinetic coefficient (beta~=0), tau ~ lambda W^2/D; Occasionally slightly larger tau V_n/W could be used
+[c157] ok=True p38 ['Q5']
+  T: The condition can be restated as W/l_c << 1, with l_c a characteristic scale much larger than d0 that depends on growth conditions.
+  C: l_c = d0/(d0/R + beta V_n + W/l) with l = D/V_n
+[c158] ok=True p38 ['Q4', 'Q5']
+  T: Using the Peclet number p as expansion parameter is not optimal for asymmetrical diffusion because stretching and surface-diffusion terms appear at second and third order in p but both at second order in epsilon.
+  C: Asymmetrical (one-sided) diffusion
+[c159] ok=True p39 ['Q5']
+  T: Phase-field simulations of directional solidification of a dilute binary alloy (SCN parameters) require W much larger than d0 (W/d0 about 10 to 100) for feasibility; the paper states well converged results are possible even at such large W/d0, and converged results should be independent of epsilon = W/d0.
+  C: Dilute binary alloy, one-sided model, impure succinonitrile parameters of Table I, pulling speed ten times the Mullins-Sekerka onset; Kinetic coefficient set to vanish via tau0 = a2 lambda W^2/D with temperature- and orientation-dependent tau
+[c160] ok=True p40 ['Q5']
+  T: Table I lists alloy parameters used (shift in melting temperature 2 K, D=1e-9 m^2/s, Gamma=6.48e-8 K m, Vp=32 um/s, G=140 K/cm, d0=1.3e-2 um, lT=3.33e2 um, lD=60 um, k=0.3, anisotropy 0.007).
+  C: Anisotropy of interfacial free energy epsilon4 = 0.007
+[c161] ok=True p40 ['Q4', 'Q5']
+  T: Scaled phase-field equation with temperature- and orientation-dependent relaxation time, anisotropic W(n), double-well and tilting terms used in the simulations.
+  C: Lengths scaled by W and time by tau0; D~ = D tau0/W^2 = a1 a2 epsilon, V~p = a1 a2 v_p epsilon^2, l~T = 1/(epsilon nu)
+[c162] ok=False p40 ['Q4']
+  T: The diffusion-field equation in the simulations uses the one-sided diffusivity (1-phi)/2 times D~, the antitrapping current with coefficient 1/(2 sqrt2), and source term with h=phi.
+  C: Dilute alloy, single concentration-like field U, zero diffusivity in the solid (q vanishes at phi=1)
+[c163] ok=True p40 ['Q5']
+  T: Discretization: square lattice, Delta x / W = 0.8 in most simulations and 0.4 to study discretization effects; explicit Euler time stepping with time step below the 2D diffusion stability threshold Delta t < (Delta x)^2/(4D).
+  C: Time step below the threshold of numerical instability for the diffusion equation in two dimensions
+[c164] ok=True p41 ['Q5']
+  T: Linear stability spectrum of a planar steady-state interface from the phase-field model agrees well with Mullins-Sekerka theory for W/d0 = 9.025 over almost the whole wave-number range including the maximum; convergence is better at smaller wave numbers (ratio of wavelength to interface thickness scales with Q).
+  C: Impure SCN parameters with Vp=32 um/s and G=140 K/cm, perturbation amplitude A much less than W; Interface thicknesses W/d0 = 9.025 and 18.05 shown in Fig. 2
+[c165] ok=True p42 ['Q5']
+  T: Growth rate of two modes (Ql=10.5 and 87.3) converges quickly with W/d0 toward Mullins-Sekerka values; with Delta x/W=0.4 results are fully converged at W/d0=4.51 even for the high wave number mode, while Delta x/W=0.8 introduces slight lattice-pinning corrections.
+  C: Delta x/W = 0.4 for the full-convergence statement; Delta x/W = 0.8 shows slight lattice-pinning corrections; SCN parameters of Table I, linear regime of planar interface
+[c166] ok=True p42 ['Q5']
+  T: Larger grid spacing Delta x/W = 0.8 gives slight deviations from the theory attributed to lattice pinning.
+  C: Fig. 3b mode Ql=87.3
+[c167] ok=True p43 ['Q5']
+  T: Steady-state cell shapes (Lambda = 22.5 um, narrow cells) converge faster in W/d0 than the growth rate; simulations with W/d0 about 50 are well converged.
+  C: Half-cell box with no-flux boundaries, cell spacing 1732.8 d0 = 22.5 um, Vp=32 um/s, G=140 K/cm; Interface thicknesses W/d0 from about 18 to 108.7
+[c168] ok=True p43 ['Q5']
+  T: At W/d0 = 72.2 (rho/W about 4) the tip radius error is about 15 percent while the equilibrium solute concentration condition at the interface is satisfied within about 1 percent; tip radius, tip undercooling and solid concentration are well converged for W/d0 about 50.
+  C: Compared with c_s^th from Gibbs-Thomson and partition relation using numerical Omega and rho; Fig. 5c inset shows relative error growing to roughly 2 percent at the largest W/d0 (about 108.7)
+[c169] ok=False p44 ['Q5']
+  T: The authors report very good quantitative agreement with the Mullins-Sekerka spectrum and self-consistent solid concentration with the Gibbs-Thomson prediction, in contrast to earlier models.
+  C: Dilute binary alloy directional solidification, typical experimental control parameters
+[c170] ok=True p45 ['Q4']
+  T: The authors state that non-variational terms such as the antitrapping current give the freedom to map the diffuse-interface model onto the desired free-boundary problem for non-symmetric dynamics.
+  C: Interface is spatially diffuse, interpolation functions smooth
+[c171] ok=True p45 ['Q4']
+  T: A small solute diffusivity in the solid can be introduced without appreciable modification of the analysis (asserted, not shown); the model is for an ideal dilute binary alloy with a single concentration field.
+  C: Model constructed for an ideal dilute binary alloy with a single concentration field
+[c172] ok=True p45 ['Q4']
+  T: The paper states the model should be applicable to Hele-Shaw flows when the viscosity of one fluid is much smaller than the other.
+  C: Strong contrast in dynamics of the two media (one-sided)
+[c173] ok=True p46 ['Q4', 'Q5']
+  T: Without antitrapping current and with h=phi, q=(1-phi)/2 the interface kinetics has logarithmic corrections; it occurs whenever (h-1)/q does not vanish as phi goes to 1.
+  C: No antitrapping current, h(phi)=phi, q(phi)=(1-phi)/2
+[c174] ok=True p48 ['Q4', 'Q5']
+  T: Approximate matching gives a solute-escape region of size eta* behind the interface (Eq. A6) and a kinetic coefficient with p ln p corrections (ln(kp) for general k), making convergence in p very slow.
+  C: Small velocity v_n limit; approximate (matching) calculation; Solid diffusivity zero
+[c175] ok=True p48 ['Q4']
+  T: With small but finite diffusivity in the solid the anomalous velocity dependence of the kinetics stops for v_n < q(+1) since then all solute can escape.
+  C: Realistic model with small but finite solid diffusivity
+[c176] ok=True p49 ['Q4', 'Q5']
+  T: Discretization uses a maximally isotropic Laplacian for phi and link-based current evaluation for U, with phi averaged on links and the antitrapping current evaluated from averaged end-point values times the normal vector component.
+  C: Square grid of spacing Delta x, standard finite differences

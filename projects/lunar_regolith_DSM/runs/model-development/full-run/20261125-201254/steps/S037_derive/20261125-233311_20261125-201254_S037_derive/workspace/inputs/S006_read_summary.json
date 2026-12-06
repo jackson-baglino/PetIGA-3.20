@@ -1,0 +1,35 @@
+{
+ "paper_id": "bouvet_2024_3aa7",
+ "copy": "f00d0849170b3016",
+ "pages": 29,
+ "questions": 6,
+ "claims": 94,
+ "claims_by_question": {
+  "Q1": 37,
+  "Q2": 4,
+  "Q3": 3,
+  "Q4": 29,
+  "Q5": 21,
+  "Q6": 17
+ },
+ "quote_ok": 90,
+ "quote_on_cited_page": 92,
+ "symbols": 37,
+ "flags": 15,
+ "equations_mineru": 114,
+ "equations_mineru_numbered": 95,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {
+  "0": 90
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 18,
+  "cache_creation_input_tokens": 237653,
+  "cache_read_input_tokens": 393903,
+  "output_tokens": 70830,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}

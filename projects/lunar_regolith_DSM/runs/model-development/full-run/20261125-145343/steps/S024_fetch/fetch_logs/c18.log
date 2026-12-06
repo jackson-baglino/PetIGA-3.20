@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "braun_2024_cdcd",
+  "doi": "10.5194/tc-18-1653-2024",
+  "title": "A rigorous approach to the specific surface area evolution in snow during temperature gradient metamorphism",
+  "year": 2024,
+  "copy_sha256": "6b045ffdcb14c34785fbcf2f0b061c1b2c065cd071d78fb5eaee71d99de27cc3",
+  "content": "library/papers/braun_2024_cdcd/content/6b045ffdcb14c347",
+  "exists": false
+ }
+}
+{
+ "paper_id": "braun_2024_cdcd",
+ "doi": "10.5194/tc-18-1653-2024",
+ "copy_sha256": "6b045ffdcb14c34785fbcf2f0b061c1b2c065cd071d78fb5eaee71d99de27cc3",
+ "pages": 16,
+ "equations": 28,
+ "numbered_equations": 28,
+ "headings": 25,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 1652,
+ "seconds": 242.3,
+ "event": {
+  "time": "2026-11-25T16:38:06",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "braun_2024_cdcd",
+  "doi": "10.5194/tc-18-1653-2024",
+  "copy_sha256": "6b045ffdcb14c34785fbcf2f0b061c1b2c065cd071d78fb5eaee71d99de27cc3",
+  "card_sha256": "4490c5fb88cc459094452a0aa6080e5926075a477c89811c854ef80d00a169c7",
+  "manifest_sha256": "b23dcc06fd92e73f15284339e61b037e1c43e91280f5b000965f217022522add",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

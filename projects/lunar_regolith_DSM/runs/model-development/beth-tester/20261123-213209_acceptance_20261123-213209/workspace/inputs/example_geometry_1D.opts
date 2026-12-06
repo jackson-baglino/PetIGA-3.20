@@ -1,0 +1,9 @@
+# Layered-composite checks of -residual_model generated (studies/codegen/README.md).
+# 1D bar, 100 um, 2000 quadratic elements (h = 0.05 um). Heat flows along x; psi
+# comes from -psi_file (studies/codegen/tests/data/). No ice: -eps is unused.
+-dim 1
+-Lx 1.0e-4
+-Nx 2000
+-periodic 0
+-eps 1.0e-6
+-delt_t 1.0e-4

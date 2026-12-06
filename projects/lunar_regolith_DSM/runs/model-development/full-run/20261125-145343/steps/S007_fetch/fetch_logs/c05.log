@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "fourteau_2021_70f7",
+  "doi": "10.5194/tc-15-389-2021",
+  "title": "Macroscopic water vapor diffusion is not enhanced in snow",
+  "year": 2021,
+  "copy_sha256": "bf63d9b62585cdc45ea798f7b90c646b0b31eaa04643a1508c71219354f19120",
+  "content": "library/papers/fourteau_2021_70f7/content/bf63d9b62585cdc4",
+  "exists": false
+ }
+}
+{
+ "paper_id": "fourteau_2021_70f7",
+ "doi": "10.5194/tc-15-389-2021",
+ "copy_sha256": "bf63d9b62585cdc45ea798f7b90c646b0b31eaa04643a1508c71219354f19120",
+ "pages": 18,
+ "equations": 32,
+ "numbered_equations": 32,
+ "headings": 18,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 388,
+ "seconds": 266.7,
+ "event": {
+  "time": "2026-11-25T15:33:46",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "fourteau_2021_70f7",
+  "doi": "10.5194/tc-15-389-2021",
+  "copy_sha256": "bf63d9b62585cdc45ea798f7b90c646b0b31eaa04643a1508c71219354f19120",
+  "card_sha256": "e536589c3c6e5ddaebdc10b1384c911a751049f4da111e06e39ad981fae4ddab",
+  "manifest_sha256": "81fbb80ba9a5a522f804f9e6b632696ad89856cad5b62bbeeb18225e71e41c1f",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

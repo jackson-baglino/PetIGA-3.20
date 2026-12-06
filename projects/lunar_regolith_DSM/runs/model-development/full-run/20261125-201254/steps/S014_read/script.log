@@ -1,0 +1,36 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_read.py --paper-id flatau_1992_de47 --questions runs/model-development/full-run/20261125-201254/steps/S014_read/questions.json --out runs/model-development/full-run/20261125-201254/steps/S014_read/untrusted
+--- stdout
+{
+ "paper_id": "flatau_1992_de47",
+ "copy": "06aa3bae77b129ce",
+ "pages": 7,
+ "questions": 4,
+ "claims": 24,
+ "claims_by_question": {
+  "Q1": 8,
+  "Q2": 8,
+  "Q3": 3,
+  "Q4": 10
+ },
+ "quote_ok": 0,
+ "quote_on_cited_page": 0,
+ "symbols": 15,
+ "flags": 10,
+ "equations_mineru": 12,
+ "equations_mineru_numbered": 8,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {},
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 54884,
+  "cache_read_input_tokens": 18682,
+  "output_tokens": 17603,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}
+
+--- stderr
+

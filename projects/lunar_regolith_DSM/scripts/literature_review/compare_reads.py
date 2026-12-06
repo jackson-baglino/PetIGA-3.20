@@ -6,7 +6,7 @@
 For each item blind_read.py read, the reads are:
 - reader:       the claim's equation LaTeX or parameter (the library's latest version);
 - checker:      the checker's blind transcription in E4 step 1 (<run>/untrusted/<paper>/blind.json), if it read it;
-- blind_reader: morty-blind-reader's read (<run>/untrusted/x1/<paper>.json);
+- blind_reader: shaggy-blind-reader's read (<run>/untrusted/x1/<paper>.json);
 - parser:       for a numbered equation, the PDF parser's LaTeX for that number on that page (P1 equations.jsonl),
                 a read made without Claude.
 Not compared yet: the authors' LaTeX source (Moure & Fu only); recorded as not compared.

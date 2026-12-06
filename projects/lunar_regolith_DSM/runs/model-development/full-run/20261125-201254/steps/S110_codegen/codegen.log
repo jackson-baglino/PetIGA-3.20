@@ -1,0 +1,5 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/codegen/codegen.py /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/models/candidate.json --out src/generated/ --strict-units
+{"model": "candidate", "fields": ["psi_s", "phi", "rho_v", "T_K"], "aux": ["pore_mask"], "params": 61, "written": ["src/generated/gen_candidate.c", "src/generated/gen_candidate_contract.py", "src/generated/gen_registry.c"], "unit_warnings": 0}
+
+--- stderr
+

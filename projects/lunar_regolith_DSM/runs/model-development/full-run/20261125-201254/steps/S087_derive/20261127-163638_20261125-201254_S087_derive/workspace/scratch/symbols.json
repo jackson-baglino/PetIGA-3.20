@@ -1,0 +1,5 @@
+["phi", "psi_s", "rho_v", "T", "pore_mask", "S_sh", "dS_sh", "gpsi_n", "F_wet", "w_wt", "a_g", "N_pr", "G_n", "J_x", "J_y", "J_z", "k_v", "C_v", "lam_c", "tau_S041", "s_bar", "Q_s", "tau_phi", "a_e", "m_t", "C_v_t", "e_t", "f_i", "f_g", "f_r", "p_w", "phi_0", "f_ice0", "ln_t", "c_t",
+"n_rho", "R_ref", "L_x", "L_y", "eps_rho", "gamma_iv", "m_w", "rho_i", "k_B", "T_0", "c_g", "delta_w", "delta_a", "a_k", "eps_v", "q_2", "q_4", "q_6", "q_8",
+"h_m", "W", "xi_g", "delta_g", "ell_s", "kappa_gmax", "m_sh", "cos_theta", "sin_theta", "D_v", "beta_sub", "rho_vs", "d_0", "k_i", "k_a", "k_r", "c_i", "C_g", "c_r", "rho_r", "s_cap", "L_sub",
+"e_sh", "e_wet", "e_pin", "chi_c", "r_leak", "ell_p", "ell_kmax", "da_e", "e_kW", "e_kxi", "J_k", "ell_T", "m_ra", "e_chi", "R_min", "e_Q", "e_loss", "b_i", "e_wall", "T_lo", "T_hi", "e_neg", "ell_kmin",
+"N_f", "N_u", "eps_mach", "eps_leak", "eps_chi", "U_imax", "eps_q", "G_g", "b_min", "x_leak", "eps_c", "ell_c", "eps_th", "C_Y", "eps_kg", "b_th"]

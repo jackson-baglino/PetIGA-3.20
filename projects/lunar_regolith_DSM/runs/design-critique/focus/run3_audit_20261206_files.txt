@@ -1,0 +1,11 @@
+# Files for the audit of model-line run 20261125-201254, 2026-12-06 (build_bundle.py). Order: the design,
+# the goal, the agents, the runner, the locked tests, then the script-made digest of the run.
+workflows/model-development/WORKFLOW.md
+workflows/model-development/goal/goal_v3r5.md
+workflows/model-development/goal/goal_v3r5.json
+workflows/model-development/agents/fred-foreman.md
+workflows/model-development/agents/velma-mathematician.md
+workflows/literature-review/agents/shaggy-reader.md
+scripts/agentkit/run_line.py
+studies/run3_tests/tests_repair.json
+runs/model-development/full-run/20261125-201254/audit/digest.md

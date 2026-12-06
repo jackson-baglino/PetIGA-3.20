@@ -1,0 +1,603 @@
+{
+ "candidates": [
+  {
+   "name": "A: thin-interface ice-vapor phase field with smoothed-boundary grains",
+   "description": "One non-conserved phase field phi for ice versus pore gas (Kaempfer-Plapp type), coupled to a temperature field and a vapor-density field. Grains enter only through the known field pore_mask (psi), used as a smoothed-boundary weight: vapor diffuses only where psi > 0, heat is conducted everywhere with psi- and phi-blended properties, ice is confined to the pore space, and the wetting condition at the grain surface enters through the psi-gradient boundary term. Phase-field coefficients are fixed by the thin-interface limit so that the Gibbs-Thomson and Hertz-Knudsen conditions of the brief are recovered with d_0 and beta_sub at the local temperature; an antitrapping flux corrects the one-sided vapor diffusion.",
+   "scores": {
+    "1": {
+     "score": 2,
+     "claims": [
+      "kaempfer_plapp_2009-c006",
+      "kaempfer_plapp_2009-c038",
+      "karma_1996_a842-c009",
+      "plapp_2011-c041",
+      "kaempfer_plapp_2009-c016"
+     ],
+     "why": "Gibbs-Thomson is recovered in the sharp/thin-interface limit, with the capillary length fixed by the phase-field coupling (d_0' = a_1 W/lambda). The local-temperature dependence of d_0 and rho_vs can be carried by a temperature-dependent coupling, but the full matched-asymptotic analysis for this specific (one-sided, nonisothermal) model was not done in the papers read, so the error must be derived here. Quotes: [kaempfer_plapp_2009-c006] \"The vapor density satisfies a generalized Gibbs-Thomson boundary condition\" [kaempfer_plapp_2009-c038] \"the basic microscopic parameters of the phase-field model relate to the capillary length and kinetic coefficient by\" [karma_1996_a842-c009] \"(6) reduce in the sharp-interface limit to Eqs.\" [plapp_2011-c041] \"this expression for the capillary length is, in fact, identical to the standard thermodynamic definition\" [kaempfer_plapp_2009-c016] \"A complete development of this expansion for the model given above is beyond\""
+    },
+    "2": {
+     "score": 2,
+     "claims": [
+      "kaempfer_plapp_2009-c019",
+      "karma_1996_a842-c012",
+      "karma_1996_a842-c027",
+      "kaempfer_plapp_2009-c036",
+      "kaempfer_plapp_2009-c023"
+     ],
+     "why": "The thin-interface analysis gives the corrected kinetic coefficient beta' = a_1(tau/(W lambda) - a_2 W/D); tau can be chosen to give any beta' >= 0, including the vanishing value (Karma), so the whole alpha_c range 1e-4 to 1 is reachable in principle. Kaempfer and Plapp warn that only a range of kinetics is affordable, and the antitrapping correction for one-sided diffusion was only tested, not derived, for ice. Quotes: [kaempfer_plapp_2009-c019] \"Taking into account these variations in the so-called\" [karma_1996_a842-c012] \"it can be made to vanish by choosing\" [karma_1996_a842-c027] \"it can be made to vanish by choosing\" [kaempfer_plapp_2009-c036] \"While a stronger kinetics makes it easier to satisfy the conditions for the applicability of the sharp-interface limit\" [kaempfer_plapp_2009-c023] \"we observed that the addition of the antitrapping\""
+    },
+    "3": {
+     "score": 3,
+     "claims": [
+      "kaempfer_plapp_2009-c012",
+      "kaempfer_plapp_2009-c015",
+      "strachota_2025_9226-c033",
+      "plapp_2011-c063"
+     ],
+     "why": "Latent heat enters the heat equation as a source matched by a sink in the vapor equation, so writing total water (ice plus vapor) and total enthalpy (sensible plus latent) per unit volume gives two equations in exact divergence form; the antitrapping current also sits inside the divergence. Exact conservation of the continuous equations follows by construction in the F_0 - div F_1 format. Quotes: [kaempfer_plapp_2009-c012] \"These equations represent phase change, heat transport, and mass transport, respectively.\" [kaempfer_plapp_2009-c015] \"interface limit can be performed, the time derivatives can be\" [strachota_2025_9226-c033] \"we propose the governing equations in the form\" [plapp_2011-c063] \"In the local supersaturation approximation, the composition difference in the expression for the antitrapping current\""
+    },
+    "4": {
+     "score": 3,
+     "claims": [
+      "strachota_2025_9226-c001",
+      "strachota_2025_9226-c029",
+      "chadwick_2018_c8fb-c001",
+      "chadwick_2018_c8fb-c006",
+      "chadwick_2018_c8fb-c003"
+     ],
+     "why": "A fixed smoothed indicator of the grains (Strachota) or the smoothed-boundary method (Chadwick) embeds arbitrary grain shapes in a regular grid, with boundary conditions built into the equations, and takes exactly the kind of gridded pore_mask the brief supplies. Quotes: [strachota_2025_9226-c001] \"For well-posedness of the model, smooth transitions between glass and water are employed.\" [strachota_2025_9226-c029] \"the ability to (implicitly) represent an arbitrary porous bed geometry is a significant advantage\" [chadwick_2018_c8fb-c001] \"reformulates a given equation such that it is solved in an arbitrarily shaped domain\" [chadwick_2018_c8fb-c006] \"automatically incorporate the boundary conditions at the metal/electrolyte interface\" [chadwick_2018_c8fb-c003] \"the transport in the electrolyte is coupled with the phase-field method via the SBM so that transport only occurs within the electrolyte\""
+    },
+    "5": {
+     "score": 2,
+     "claims": [
+      "strachota_2025_9226-c008",
+      "strachota_2025_9226-c009",
+      "strachota_2025_9226-c014",
+      "chadwick_2018_c8fb-c008"
+     ],
+     "why": "An indicator that vanishes in the grain keeps ice out of the grains (Strachota needed zeta = 2). Strachota's Dirichlet condition phi = liquid at the grain would create exactly the spurious layer the brief forbids, so the chosen variant must use the natural (flux/contact-angle) condition instead, under which ice touches the grain with no gas layer; this must be shown in the derivation. Quotes: [strachota_2025_9226-c008] \"This in turn imposes an approximate Dirichlet boundary condition for\" [strachota_2025_9226-c009] \"rise up to 1 if the supercooling is deep enough\" [strachota_2025_9226-c014] \"This is achieved by (theoretically) imposing the Dirichlet boundary condition\" [chadwick_2018_c8fb-c008] \"there is an implied no-flux boundary condition for supporting electrolyte species at the metal/electrolyte interface\""
+    },
+    "6": {
+     "score": 1,
+     "claims": [
+      "zhang_2016_4685-c002",
+      "zhang_2016_4685-c027",
+      "chadwick_2018_c8fb-c019"
+     ],
+     "why": "A geometric wetting condition that sets the normal gradient of the phase field from the prescribed angle is validated for a flat, grid-aligned wall (Zhang), but the smoothed-boundary papers read impose no contact angle. Extending the condition to the diffuse grain boundary is plausible but not covered by checked claims (literature gap). Quotes: [zhang_2016_4685-c002] \"This wetting condition can make sure that the interface intersects the substrate at an angle\" [zhang_2016_4685-c027] \"The wetting conditions at the solid substrate are enforced by using a layer of ghost cells beneath the solid substrate\" [chadwick_2018_c8fb-c019] \"automatically incorporate the boundary conditions at the metal/electrolyte interface.\""
+    },
+    "7": {
+     "score": 2,
+     "claims": [
+      "kaempfer_plapp_2009-c059",
+      "kaempfer_plapp_2009-c005",
+      "kaempfer_plapp_2009-c032"
+     ],
+     "why": "The model keeps the strong temperature dependence of rho_vs, the origin of the gradient-driven transport; Kaempfer and Plapp froze the other properties at one T_0, whereas here d_0, beta_sub and rho_vs are evaluated at the local T. The bounds on W vary with temperature and alpha_c and must be shown over -80 C to 0 C. Quotes: [kaempfer_plapp_2009-c059] \"Hence, we evaluate them at a fixed reference temperature\" [kaempfer_plapp_2009-c005] \"large and cannot be neglected; it is the physical origin of the\" [kaempfer_plapp_2009-c032] \"For the physical properties of ice and air, the most stringent condition arises from the heat conduction in the solid ice.\""
+    },
+    "8": {
+     "score": 2,
+     "claims": [
+      "strachota_2025_9226-c025",
+      "strachota_2025_9226-c040",
+      "strachota_2025_9226-c053"
+     ],
+     "why": "Phase-field variants can overshoot (phi > 1 in Strachota's GradP model); interpolations and limiters that confine phase change to the interface worked reliably. Fractions psi h(phi) and psi(1-h(phi)) lie in [0,1] if phi stays in its range, and vapor is consumed only where rho_v exceeds the saturation value; this positivity must be shown, not assumed. Quotes: [strachota_2025_9226-c025] \"which is not affected by the presence of glass or by the phase-field diffusion strength being too low\" [strachota_2025_9226-c040] \"to avoid phase transitions far from the interface during both freezing and thawing\" [strachota_2025_9226-c053] \"is unstable and cannot deal with larger values of\""
+    },
+    "9": {
+     "score": 2,
+     "claims": [
+      "kaempfer_plapp_2009-c030",
+      "kaempfer_plapp_2009-c033",
+      "kaempfer_plapp_2009-c034",
+      "chadwick_2018_c8fb-c014",
+      "strachota_2025_9226-c048"
+     ],
+     "why": "The model introduces the interface width W (and the grain-boundary smoothing width). The papers give the form of the bounds (W small against the kinetic lengths D beta', against curvature radii, and the relaxation condition W << d_0/(beta_0 v_n)) and mesh rules (4 to 6 grid points per interface; W proportional to cell size), so requirement 9 can be met by derivation. Quotes: [kaempfer_plapp_2009-c030] \"The requirement that the sharp-interface limit be a good approximation for the behavior of our model then yields the conditions\" [kaempfer_plapp_2009-c033] \"the conditions for the sharp-interface limit are stronger by one to three orders of magnitude.\" [kaempfer_plapp_2009-c034] \"This condition guarantees that the phase field remains sufficiently close to its equilibrium profile for the perturbative expansion to remain valid.\" [chadwick_2018_c8fb-c014] \"is chosen to ensure the diffuse interfaces remain 4\u20136 grid points wide throughout the simulation.\" [strachota_2025_9226-c048] \"is restricted by the resolution of the used numerical mesh\""
+    },
+    "10": {
+     "score": 2,
+     "claims": [
+      "kaempfer_plapp_2009-c048",
+      "kaempfer_plapp_2009-c045",
+      "bouvet_2022_d195-c055",
+      "strachota_2025_9226-c064"
+     ],
+     "why": "Kaempfer and Plapp used W = 1e-6 m with h = 5e-7 m. For 90 um x 48 um with W = 1 um and four nodes per W, there are about 7e4 nodes and 2.1e5 unknowns for three fields, within 8 x 1e5 (check_affordability). Diffusion times are about 1e-9 of the interface times, so implicit stepping with adaptive steps is essential; 3D cost was the limitation noted for this model, and the cost lies in the number of time steps. Quotes: [kaempfer_plapp_2009-c048] \"in the region of the bubble and coarsening gradually to\" [kaempfer_plapp_2009-c045] \"the water vapor diffusion time across the pore is given by\" [bouvet_2022_d195-c055] \"However, 3D evaluations are qualitative and limited only to one temperature gradient case mainly because of the numerical cost of the model.\" [strachota_2025_9226-c064] \"mainly in the large number of necessary time steps rather than in the spatial resolution\""
+    },
+    "11": {
+     "score": 3,
+     "claims": [
+      "kaempfer_plapp_2009-c068",
+      "strachota_2025_9226-c042",
+      "chadwick_2018_c8fb-c013"
+     ],
+     "why": "No-flux, Dirichlet temperature, Dirichlet vapor density and periodic boundaries are the natural and essential conditions of the diffusion-type equations; the initial ice volume fraction maps to phi on the mesh. Quotes: [kaempfer_plapp_2009-c068] \"Furthermore, we imposed no mass flow at all the boundaries, resulting in homogeneous Neumann boundary conditions\" [strachota_2025_9226-c042] \"represents the side walls and the bottom of the container\" [chadwick_2018_c8fb-c013] \"no-flux boundary conditions are enforced outside of the initial pit opening\""
+    },
+    "12": {
+     "score": 2,
+     "claims": [
+      "kaempfer_plapp_2009-c012",
+      "kaempfer_plapp_2009-c066",
+      "plapp_2011-c063"
+     ],
+     "why": "All three equations are first order in time and second order in space (Allen-Cahn plus two diffusion equations) and fit F_0 - div F_1 with pore_mask and its gradient. The antitrapping flux contains d phi/dt, which F_1 may not contain, so it needs an auxiliary field equal to d phi/dt (allowed: any number of fields). The papers solved it with finite differences, not FE/IGA, and the large coupling lambda makes the system stiff; it is still solvable implicitly on a fixed spline mesh. Quotes: [kaempfer_plapp_2009-c012] \"These equations represent phase change, heat transport, and mass transport, respectively.\" [kaempfer_plapp_2009-c066] \"We discretized the metamorphism model by finite differences in space and time.\" [plapp_2011-c063] \"In the local supersaturation approximation, the composition difference in the expression for the antitrapping current\""
+    }
+   }
+  },
+  {
+   "name": "B: grand-potential phase field with smoothed-boundary grains",
+   "description": "Plapp's grand-potential formulation: fields phi and the water chemical potential mu (plus temperature), the vapor density obtained from mu through the bulk grand potentials, interface properties decoupled from bulk thermodynamics. Grains through pore_mask as in A.",
+   "scores": {
+    "1": {
+     "score": 2,
+     "claims": [
+      "plapp_2011-c041",
+      "plapp_2011-c053",
+      "plapp_2011-c044"
+     ],
+     "why": "The capillary length from the phase-field parameters equals the thermodynamic definition, and the interface equation is independent of bulk thermodynamics. But the formulation is worked out only for isothermal solidification, so local-temperature Gibbs-Thomson is not shown. Quotes: [plapp_2011-c041] \"this expression for the capillary length is, in fact, identical to the standard thermodynamic definition\" [plapp_2011-c053] \"equilibrium interface equation obtained from the condition of vanishing variation with respect to\" [plapp_2011-c044] \"First, the model has been worked out here for isothermal solidification only, but it can be easily extended to nonisothermal situations\""
+    },
+    "2": {
+     "score": 2,
+     "claims": [
+      "plapp_2011-c040",
+      "plapp_2011-c066",
+      "plapp_2011-c069"
+     ],
+     "why": "The kinetic coefficient follows from tau, lambda, W and D, and can be adjusted (even eliminated) by choice of tau; ice-specific Hertz-Knudsen was not tested. Quotes: [plapp_2011-c040] \"these values are identical to those obtained by Karma and Rappel\" [plapp_2011-c066] \"this expression for the capillary length is, in fact, identical to the standard thermodynamic definition\" [plapp_2011-c069] \"the relaxation time of the phase-field equation is chosen such as to eliminate interface kinetics\""
+    },
+    "3": {
+     "score": 3,
+     "claims": [
+      "plapp_2011-c056",
+      "plapp_2011-c057",
+      "plapp_2011-c063"
+     ],
+     "why": "Number density obeys a continuity equation with the flux driven by grad mu, and the antitrapping current stays inside the divergence: exact water conservation. Energy is as in A. Quotes: [plapp_2011-c056] \"The number density is a conserved quantity, which implies\" [plapp_2011-c057] \"The combination of these definitions and Eq. (44) with the mass conservation law\" [plapp_2011-c063] \"In the local supersaturation approximation, the composition difference in the expression for the antitrapping current\""
+    },
+    "4": {
+     "score": 3,
+     "claims": [
+      "strachota_2025_9226-c001",
+      "chadwick_2018_c8fb-c001"
+     ],
+     "why": "Grain treatment is independent of the ice formulation; same smoothed-boundary embedding as A. Quotes: [strachota_2025_9226-c001] \"For well-posedness of the model, smooth transitions between glass and water are employed.\" [chadwick_2018_c8fb-c001] \"reformulates a given equation such that it is solved in an arbitrarily shaped domain\""
+    },
+    "5": {
+     "score": 2,
+     "claims": [
+      "strachota_2025_9226-c008",
+      "strachota_2025_9226-c009"
+     ],
+     "why": "Same mechanism and caveat as A. Quotes: [strachota_2025_9226-c008] \"This in turn imposes an approximate Dirichlet boundary condition for\" [strachota_2025_9226-c009] \"rise up to 1 if the supercooling is deep enough\""
+    },
+    "6": {
+     "score": 1,
+     "claims": [
+      "zhang_2016_4685-c002",
+      "chadwick_2018_c8fb-c019"
+     ],
+     "why": "Same gap as A: no checked claim for a contact angle at a diffuse grain boundary. Quotes: [zhang_2016_4685-c002] \"This wetting condition can make sure that the interface intersects the substrate at an angle\" [chadwick_2018_c8fb-c019] \"automatically incorporate the boundary conditions at the metal/electrolyte interface.\""
+    },
+    "7": {
+     "score": 1,
+     "claims": [
+      "plapp_2011-c044",
+      "plapp_2011-c060"
+     ],
+     "why": "Only isothermal; the nonisothermal extension is anticipated, not demonstrated, so the -80 C to 0 C range with gradients is unproven. Quotes: [plapp_2011-c044] \"First, the model has been worked out here for isothermal solidification only, but it can be easily extended to nonisothermal situations\" [plapp_2011-c060] \"this method should be applicable to situations in which the temperature field varies slowly with time and over large length scales\""
+    },
+    "8": {
+     "score": 2,
+     "claims": [
+      "plapp_2011-c005",
+      "plapp_2011-c016"
+     ],
+     "why": "Density follows from mu; with an exponential (dilute) relation the vapor density is positive by construction, but phase fractions have the same issue as A. Quotes: [plapp_2011-c005] \"the number density is not a fundamental free field any more, but is obtained as a local functional derivative\" [plapp_2011-c016] \"is the dimensionless deviation of the chemical potential from its equilibrium value.\""
+    },
+    "9": {
+     "score": 2,
+     "claims": [
+      "plapp_2011-c046",
+      "plapp_2011-c047",
+      "plapp_2011-c026"
+     ],
+     "why": "W is enlarged artificially; rescaling is simpler when bulk and interface are separated, but spurious trapping grows with W and must be bounded. Quotes: [plapp_2011-c046] \"Quantitative results can only be expected if both the equilibrium and kinetic properties of the interfaces remain unchanged under this procedure.\" [plapp_2011-c047] \"In particular, rescaling of the interface thickness is greatly simplified in models where bulk thermodynamics and interfacial properties can be controlled separately.\" [plapp_2011-c026] \"the upscaling of the interface thickness magnifies the solute trapping effect, whose magnitude is proportional to the interface thickness\""
+    },
+    "10": {
+     "score": 1,
+     "claims": [
+      "plapp_2011-c019"
+     ],
+     "why": "The mu equation carries nonlinear prefactors chi(phi, mu) even with constant diffusivity, a computational disadvantage over a composition (density) equation; the ice susceptibility is near zero, which makes the equation degenerate in ice. Quotes: [plapp_2011-c019] \"The computational disadvantage of the grand-potential formalism in the bulk can be alleviated by an additional step\""
+    },
+    "11": {
+     "score": 3,
+     "claims": [
+      "chadwick_2018_c8fb-c013",
+      "kaempfer_plapp_2009-c068"
+     ],
+     "why": "Same boundary types as A; the vapor-density Dirichlet condition becomes a condition on mu. Quotes: [chadwick_2018_c8fb-c013] \"no-flux boundary conditions are enforced outside of the initial pit opening\" [kaempfer_plapp_2009-c068] \"Furthermore, we imposed no mass flow at all the boundaries, resulting in homogeneous Neumann boundary conditions\""
+    },
+    "12": {
+     "score": 2,
+     "claims": [
+      "plapp_2011-c019",
+      "plapp_2011-c057"
+     ],
+     "why": "Second order in space, first in time, fits F_0 - div F_1, but the degenerate susceptibility in ice (and in grains) needs a regularization before it can be solved on a fixed mesh. Quotes: [plapp_2011-c019] \"The computational disadvantage of the grand-potential formalism in the bulk can be alleviated by an additional step\" [plapp_2011-c057] \"The combination of these definitions and Eq. (44) with the mass conservation law\""
+    }
+   }
+  },
+  {
+   "name": "C: sharp-interface front tracking or level set",
+   "description": "Heat conduction in ice, air and grains and vapor diffusion in the pores, with the ice surface a sharp moving boundary carrying the Stefan, energy-balance and Hertz-Knudsen/Gibbs-Thomson (Robin) conditions; the interface is tracked explicitly or as the zero level of a level-set function.",
+   "scores": {
+    "1": {
+     "score": 3,
+     "claims": [
+      "braun_2024_cdcd-c006",
+      "braun_2024_cdcd-c024",
+      "kaempfer_plapp_2009-c006"
+     ],
+     "why": "The generalized Gibbs-Thomson condition is imposed directly at the interface, with no approximation beyond the brief's. Quotes: [braun_2024_cdcd-c006] \"Knudsen law (Libbrecht, 2005; Kaempfer and Plapp, 2009; Fourteau et al., 2021a), which includes the impact of\" [braun_2024_cdcd-c024] \"In contrast to Calonne et al. (2014b) and Fourteau et al. (2021a),\" [kaempfer_plapp_2009-c006] \"The vapor density satisfies a generalized Gibbs-Thomson boundary condition\""
+    },
+    "2": {
+     "score": 3,
+     "claims": [
+      "bouvet_2024_3aa7-c004",
+      "bouvet_2024_3aa7-c005",
+      "braun_2024_cdcd-c030"
+     ],
+     "why": "Hertz-Knudsen enters as a Robin condition, exact over the whole alpha range; validated against an analytic shell solution for a range of alpha. Quotes: [bouvet_2024_3aa7-c004] \"At the interface, the heat and mass transfer are coupled through the normal interface growth velocity,\" [bouvet_2024_3aa7-c005] \"corresponds to a Robin boundary condition, i.e., a weighted combination of a Dirichlet boundary condition and a Neumann boundary condition.\" [braun_2024_cdcd-c030] \"the growth rate averaged over the surface is given by\""
+    },
+    "3": {
+     "score": 3,
+     "claims": [
+      "kaempfer_plapp_2009-c063",
+      "bouvet_2024_3aa7-c043",
+      "bouvet_2024_3aa7-c044"
+     ],
+     "why": "Two Stefan conditions enforce mass and energy balance at the interface exactly. Quotes: [kaempfer_plapp_2009-c063] \"At an ice-air interface, mass conservation implies that the motion of the interface is linked to the diffusion flux in the pore by the Stefan condition\" [bouvet_2024_3aa7-c043] \"At the interface, the heat and mass transfer are coupled through the normal interface growth velocity\" [bouvet_2024_3aa7-c044] \"is positive when the ice grain grows and negative when it sublimates.\""
+    },
+    "4": {
+     "score": 2,
+     "claims": [
+      "braun_2024_cdcd-c027",
+      "fourteau_2021_fe26-c018",
+      "pinzer_2012_6753-c008"
+     ],
+     "why": "FE meshes of tomography microstructures are routine, but every grain and the moving ice must be meshed body-fitted, and remeshed as the ice moves. Quotes: [braun_2024_cdcd-c027] \"using the vapor flux deduced from the FE simulation.\" [fourteau_2021_fe26-c018] \"performed finite element simulations of steady-state thermal conduction through several snow microstructures\" [pinzer_2012_6753-c008] \"all voxels (ice and air) to eight-node brick finite elements and solving numerically for the temperature distribution\""
+    },
+    "5": {
+     "score": 3,
+     "claims": [],
+     "why": "Phases are 0 or 1 by definition; no intermediate phase can appear."
+    },
+    "6": {
+     "score": 1,
+     "claims": [
+      "zhang_2016_4685-c032"
+     ],
+     "why": "Moving contact lines with a prescribed angle at a sharp ice-grain-gas junction are not treated in any paper read. Quotes: [zhang_2016_4685-c032] \"We do not attempt here to verify the contact line dynamics, because of the strong coupling of contact line motion\""
+    },
+    "7": {
+     "score": 3,
+     "claims": [
+      "bouvet_2024_3aa7-c023",
+      "braun_2024_cdcd-c032"
+     ],
+     "why": "Pore-scale sharp models were run for alpha from 1e-10 to 1 and for alpha from 1e-3 to 1; temperature dependence enters only through rho_vs(T). Quotes: [bouvet_2024_3aa7-c023] \"At the pore scale, the snow layer consists of 200 periodic cells\" [braun_2024_cdcd-c032] \"the simulated SSA rates are highly sensitive to the condensation coefficient\""
+    },
+    "8": {
+     "score": 3,
+     "claims": [],
+     "why": "Fractions are 0 or 1 by definition, and the vapor diffusion equation with a Robin condition keeps rho_v positive."
+    },
+    "9": {
+     "score": 3,
+     "claims": [
+      "braun_2024_cdcd-c029"
+     ],
+     "why": "No numerical length beyond the mesh; doubling the elements changed growth rates by about 10%. Quotes: [braun_2024_cdcd-c029] \"of elements in the mesh impacted the simulated growth rate\""
+    },
+    "10": {
+     "score": 2,
+     "claims": [
+      "braun_2024_cdcd-c028",
+      "braun_2024_cdcd-c029"
+     ],
+     "why": "Affordable as quasi-static solves per geometry, but transient coupled evolution needs remeshing at every step. Quotes: [braun_2024_cdcd-c028] \"solutions of the vapor field, the SSA is inferred from the\" [braun_2024_cdcd-c029] \"of elements in the mesh impacted the simulated growth rate\""
+    },
+    "11": {
+     "score": 2,
+     "claims": [
+      "braun_2024_cdcd-c022"
+     ],
+     "why": "Boundary types are standard; topology changes (necks forming between touching ice, particles vanishing) need level-set or surgery, and the initial state must be converted from a volume fraction to a surface. Quotes: [braun_2024_cdcd-c022] \"The correct temperature gradient across the domain is applied by setting\""
+    },
+    "12": {
+     "score": 0,
+     "claims": [
+      "braun_2024_cdcd-c027",
+      "braun_2024_cdcd-c028",
+      "bouvet_2022_d195-c053"
+     ],
+     "why": "Hard constraint fails. The sharp model needs a body-fitted, remeshed mesh, or interface conditions imposed on a surface cutting through a fixed mesh (cut cells, Nitsche). Neither is expressible as field equations F_0 - div F_1 on a fixed structured spline mesh, and level-set reinitialization is not a PDE of that form. Regularizing the interface to make it so turns it into a diffuse-interface model (candidate A). Quotes: [braun_2024_cdcd-c027] \"using the vapor flux deduced from the FE simulation.\" [braun_2024_cdcd-c028] \"solutions of the vapor field, the SSA is inferred from the\" [bouvet_2022_d195-c053] \"is solved with the phase-field method, which enables an implicit description of the interface\""
+    }
+   }
+  },
+  {
+   "name": "D: multi-phase-field with grain, ice and gas as separate phases",
+   "description": "Three phase fields (grain, ice, gas) with a sum constraint, ternary Cahn-Hilliard or Allen-Cahn dynamics, Young's law from the three pairwise surface energies; the grain field is pinned to pore_mask; vapor and heat equations as in A.",
+   "scores": {
+    "1": {
+     "score": 2,
+     "claims": [
+      "zhang_2016_4685-c020",
+      "yang_2023_0890-c012"
+     ],
+     "why": "Pairwise surface energies follow from the parameters and the sharp-interface limit is approached as the Cahn number vanishes, but no Gibbs-Thomson/vapor-diffusion thin-interface analysis exists for the three-phase case. Quotes: [zhang_2016_4685-c020] \"the diffuse interface model approaches the sharp interface limit with the vanishing of\" [yang_2023_0890-c012] \"Following the same procedure employed above, we have\""
+    },
+    "2": {
+     "score": 1,
+     "claims": [
+      "yang_2023_0890-c032"
+     ],
+     "why": "Mobilities in these models are tied to surface, volume and grain-boundary diffusion; no attachment-kinetics (Hertz-Knudsen) coupling is shown. Quotes: [yang_2023_0890-c032] \"may be related to the diffusion coefficient as follows to recover Fick's law\""
+    },
+    "3": {
+     "score": 3,
+     "claims": [
+      "yang_2023_0890-c040",
+      "chadwick_2018_c8fb-c023"
+     ],
+     "why": "Cahn-Hilliard dynamics in divergence form conserve each phase exactly. Quotes: [yang_2023_0890-c040] \"Note that the rigid body motion and Langevin noises are not included in Model II in this work for the same\" [chadwick_2018_c8fb-c023] \"The use of Cahn-Hilliard dynamics ensures conservation of mass in the bulk of each phase.\""
+    },
+    "4": {
+     "score": 2,
+     "claims": [
+      "chadwick_2018_c8fb-c002",
+      "strachota_2025_9226-c001"
+     ],
+     "why": "The grain phase must be held fixed to pore_mask, which removes the point of evolving it; arbitrary shapes are representable. Quotes: [chadwick_2018_c8fb-c002] \"These order parameters have a value of 1 within the region\" [strachota_2025_9226-c001] \"For well-posedness of the model, smooth transitions between glass and water are employed.\""
+    },
+    "5": {
+     "score": 1,
+     "claims": [
+      "yang_2023_0890-c003",
+      "yang_2023_0890-c004",
+      "yang_2023_0890-c017",
+      "yang_2023_0890-c023"
+     ],
+     "why": "Multi-phase free energies can create spurious phases at two-phase interfaces and junctions; suppressing them needs specially built interpolations or third-order terms whose coefficients need care. Quotes: [yang_2023_0890-c003] \"that the driving force for the phase-field C is not zero\" [yang_2023_0890-c004] \"As such, this spurious driving force may generate non-physical pores inside the fully solid powder compact.\" [yang_2023_0890-c017] \"voids have already been generated before the splitting process happens in Model I\" [yang_2023_0890-c023] \"to suppress artificial phase generation at grain boundaries\""
+    },
+    "6": {
+     "score": 2,
+     "claims": [
+      "zhang_2016_4685-c008",
+      "zhang_2016_4685-c009",
+      "zhang_2016_4685-c014",
+      "yang_2023_0890-c052"
+     ],
+     "why": "Young's law follows from the three surface tensions, and equilibrium angles were reproduced (errors below 1%, dihedral 120 and 83 degrees); the strength of this family. Quotes: [zhang_2016_4685-c008] \"of which the value is determined by Young's equation in terms of surface tensions at the three\" [zhang_2016_4685-c009] \"Therefore, in the computation we need to prescribe the three surface tension coefficients\" [zhang_2016_4685-c014] \"We see that the relative errors are less than 1%, suggesting a good agreement has been achieved.\" [yang_2023_0890-c052] \"The dihedral angles predicted from the respective phase-field analysis are shown in\""
+    },
+    "7": {
+     "score": 1,
+     "claims": [
+      "yang_2023_0890-c026"
+     ],
+     "why": "Only isothermal demonstrations; non-isothermal operation is future work. Quotes: [yang_2023_0890-c026] \"Note that the rigid body motion and Langevin noises are not included in Model II\""
+    },
+    "8": {
+     "score": 1,
+     "claims": [
+      "chadwick_2018_c8fb-c033",
+      "chadwick_2018_c8fb-c028"
+     ],
+     "why": "The sum of fields is only approximately unity, and an infiltration artifact into the solid phase was reported. Quotes: [chadwick_2018_c8fb-c033] \"which ensures that overlapping interfaces are appropriately penalized while maintaining the sum of the field variables to be approximately unity.\" [chadwick_2018_c8fb-c028] \"This artifact is likely due to a rapidly changing inward normal vector along the metal/electrolyte interface\""
+    },
+    "9": {
+     "score": 2,
+     "claims": [
+      "yang_2023_0890-c044",
+      "zhang_2016_4685-c020",
+      "zhang_2016_4685-c033"
+     ],
+     "why": "Several interface widths (one per pair) are numerical lengths; their mapping to material properties is known and convergence with Cn = h is reported. Quotes: [yang_2023_0890-c044] \"the map may fix the inconsistency between phase-field parameters and material properties in Mode I\" [zhang_2016_4685-c020] \"the diffuse interface model approaches the sharp interface limit with the vanishing of\" [zhang_2016_4685-c033] \"It appears that the numerical results roughly approach the analytical solutions at a convergence order of 1.5.\""
+    },
+    "10": {
+     "score": 1,
+     "claims": [
+      "yang_2023_0890-c015",
+      "chadwick_2018_c8fb-c016"
+     ],
+     "why": "Fourth-order Cahn-Hilliard must be split into extra fields; with three phases plus T and vapor, the unknown count is about twice A's, and sharp interfaces made convergence prohibitively expensive in one case. Quotes: [yang_2023_0890-c015] \"are solved by employing the central finite difference scheme in spatial discretization\" [chadwick_2018_c8fb-c016] \"can become sharp enough such that numerical convergence of the model is prohibitively expensive\""
+    },
+    "11": {
+     "score": 2,
+     "claims": [
+      "zhang_2016_4685-c022",
+      "chadwick_2018_c8fb-c013"
+     ],
+     "why": "Standard boundary types; the wetting condition acts at walls; initial ice volume fraction maps to the ice field. Quotes: [zhang_2016_4685-c022] \"the wetting conditions serve as boundary conditions for the volume fractions at the solid\" [chadwick_2018_c8fb-c013] \"no-flux boundary conditions are enforced outside of the initial pit opening\""
+    },
+    "12": {
+     "score": 2,
+     "claims": [
+      "yang_2023_0890-c015",
+      "yang_2023_0890-c047"
+     ],
+     "why": "After splitting by the chemical potential every equation is second order in space and fits F_0 - div F_1; papers used finite differences with explicit time stepping, not FE/IGA. Quotes: [yang_2023_0890-c015] \"are solved by employing the central finite difference scheme in spatial discretization\" [yang_2023_0890-c047] \"are solved by employing the central finite difference scheme in spatial discretization and a forward Euler method in the temporal domain\""
+    }
+   }
+  },
+  {
+   "name": "E: kinetic-limited Allen-Cahn mean-curvature flow (Snow3D type)",
+   "description": "Single Allen-Cahn phase field moving the ice surface by Hertz-Knudsen with curvature, vapor density far from the interface assumed uniform (no vapor transport), isothermal, volume kept by a Lagrange multiplier.",
+   "scores": {
+    "1": {
+     "score": 1,
+     "claims": [
+      "bouvet_2022_d195-c039",
+      "bouvet_2022_d195-c042"
+     ],
+     "why": "Gibbs-Thomson enters only through a velocity law linearized about the mean curvature, with no local vapor field. Quotes: [bouvet_2022_d195-c039] \"ETM is classically described by the set of equations that follows\" [bouvet_2022_d195-c042] \"Finally, let us remark that by injecting Equations 2a and 2b into Equation 1,\""
+    },
+    "2": {
+     "score": 1,
+     "claims": [
+      "bouvet_2022_d195-c041",
+      "bouvet_2022_d195-c043"
+     ],
+     "why": "Hertz-Knudsen is used, but vapor transport is not described, so the diffusion-limited regime (alpha_c >~ 1e-3) is missed. Quotes: [bouvet_2022_d195-c041] \"Equation 1 is the Hertz-Knudsen equation that describes the normal growth velocity\" [bouvet_2022_d195-c043] \"Such a model implies that we assume kinetic-limited metamorphism: vapor transport in the pore space is not described.\""
+    },
+    "3": {
+     "score": 1,
+     "claims": [
+      "bouvet_2022_d195-c050",
+      "bouvet_2022_d195-c070"
+     ],
+     "why": "Volume kept only to O(eps^2) by a Lagrange multiplier; density drifted by 1-3%; no energy equation. Quotes: [bouvet_2022_d195-c050] \"the canonical dimensionless form of Equation 3, based on the well-known Allen-Cahn equation, can be expressed as\" [bouvet_2022_d195-c070] \"Indeed, the higher the resolution, the thinner the layer of voxel of the ice surface, and the lower the error.\""
+    },
+    "4": {
+     "score": 0,
+     "claims": [
+      "bouvet_2022_d195-c061",
+      "bouvet_2022_d195-c052"
+     ],
+     "why": "No grain phase: dust voxels were converted to air; input is a binary ice/air image. Quotes: [bouvet_2022_d195-c061] \"artificially convert voxels of dust particles to voxels of air in the images so that we can use them as model inputs\" [bouvet_2022_d195-c052] \"takes as input a 3D binary image of snow microstructure, such as obtained from tomography, and provides as output a series of 3D binary images\""
+    },
+    "5": {
+     "score": 0,
+     "claims": [
+      "bouvet_2022_d195-c061"
+     ],
+     "why": "With no grain phase, nothing prevents ice from entering grains. Quotes: [bouvet_2022_d195-c061] \"artificially convert voxels of dust particles to voxels of air in the images so that we can use them as model inputs\""
+    },
+    "6": {
+     "score": 0,
+     "claims": [
+      "bouvet_2022_d195-c061"
+     ],
+     "why": "No grain surface, hence no contact angle. Quotes: [bouvet_2022_d195-c061] \"artificially convert voxels of dust particles to voxels of air in the images so that we can use them as model inputs\""
+    },
+    "7": {
+     "score": 0,
+     "claims": [
+      "bouvet_2022_d195-c064",
+      "bouvet_2022_d195-c065",
+      "bouvet_2022_d195-c069"
+     ],
+     "why": "Isothermal and calibrated at -2 C only; no temperature gradients. Quotes: [bouvet_2022_d195-c064] \"the calibrated model can only be used to simulate ETM at this temperature\" [bouvet_2022_d195-c065] \"Such simulations are only valid at that temperature and adequate condensation coefficient values should be used when simulating ETM with the model at different temperatures.\" [bouvet_2022_d195-c069] \"Finally, the model does not include any mechanics and the settling of the ice grains is thus not represented here.\""
+    },
+    "8": {
+     "score": 2,
+     "claims": [
+      "bouvet_2022_d195-c049"
+     ],
+     "why": "Phase function bounded by Allen-Cahn dynamics in practice; no vapor field to keep positive. Quotes: [bouvet_2022_d195-c049] \"the classical phase-field equation can be expressed as\""
+    },
+    "9": {
+     "score": 2,
+     "claims": [
+      "bouvet_2022_d195-c059"
+     ],
+     "why": "Introduces epsilon (3 voxels); bounds not derived in the paper. Quotes: [bouvet_2022_d195-c059] \"to obtain a simulated series composed of 10 images.\""
+    },
+    "10": {
+     "score": 3,
+     "claims": [
+      "bouvet_2022_d195-c053",
+      "bouvet_2022_d195-c054"
+     ],
+     "why": "Very efficient; large 3D images. Quotes: [bouvet_2022_d195-c053] \"is solved with the phase-field method, which enables an implicit description of the interface\" [bouvet_2022_d195-c054] \"This enables running simulations with large 3D images as input, which is necessary to reach representative volumes\""
+    },
+    "11": {
+     "score": 1,
+     "claims": [
+      "bouvet_2022_d195-c056"
+     ],
+     "why": "Periodic boundaries only; no temperature or vapor-density boundaries exist in the model. Quotes: [bouvet_2022_d195-c056] \"First, curvature estimates at the image boundaries can be erroneous due to the periodic boundary conditions applied on the images.\""
+    },
+    "12": {
+     "score": 3,
+     "claims": [
+      "bouvet_2022_d195-c049"
+     ],
+     "why": "One Allen-Cahn equation: first order in time, second in space, directly in F_0 - div F_1 form. Quotes: [bouvet_2022_d195-c049] \"the classical phase-field equation can be expressed as\""
+    }
+   }
+  }
+ ],
+ "chosen": "A: thin-interface ice-vapor phase field with smoothed-boundary grains",
+ "reason": "Candidate A is the only approach that meets every requirement in principle and is solvable under the hard constraint 12 (score 2). C (sharp interface) scores highest on requirements 1-11 but scores 0 on criterion 12: on a fixed structured spline mesh its interface conditions can only be imposed after diffuse regularization, which is candidate A. A recovers C's Gibbs-Thomson and Hertz-Knudsen conditions in the thin-interface limit (Kaempfer-Plapp, Karma), with errors derivable as functions of W. B is A with a grand-potential driving force, but is shown only for isothermal systems and is degenerate in ice. Its useful idea (interface properties independent of bulk thermodynamics; antitrapping inside the divergence) can be borrowed by A's derivation through the local-supersaturation equivalence (plapp_2011-c073). D gets wetting from three surface energies but risks spurious third phases, the failure requirement 5 forbids, and costs about twice the unknowns. E has no vapor transport, no grains and no temperature dependence. A's weak points are flagged for the derivation: the contact-angle condition at a smoothed grain boundary (no checked claim), the thin-interface/antitrapping analysis for one-sided vapor diffusion with temperature-dependent rho_vs, the auxiliary field for d phi/dt in the antitrapping flux, and the stiffness from the large coupling lambda = a_1 W/d_0' (d_0' = d_0 rho_vs/rho_i).",
+ "fields": [
+  {
+   "name": "phi",
+   "units": "1",
+   "meaning": "ice phase field: 1 in ice, 0 (or -1, per the derivation's convention) in pore gas; ice volume fraction = pore_mask * h(phi); inside grains it has no physical meaning and is held at its gas value by the indicator."
+  },
+  {
+   "name": "T",
+   "units": "K",
+   "meaning": "temperature, defined everywhere (ice, gas, grains)."
+  },
+  {
+   "name": "rho_v",
+   "units": "kg m^-3",
+   "meaning": "water vapor mass density in the pore gas; no physical meaning in ice and grains, where its value is set by continuity (smoothed-boundary method) and stated in the output contract."
+  },
+  {
+   "name": "phi_t (auxiliary, if the antitrapping flux is kept)",
+   "units": "s^-1",
+   "meaning": "auxiliary field equal to d phi/dt, so that the antitrapping flux in F_1 contains no time derivative."
+  }
+ ],
+ "equations": [
+  "Phase-field equation for phi: Allen-Cahn relaxation weighted by pore_mask, driven by the departure of rho_v from the curvature-free saturation density rho_vs(T), with W, tau(T) and the coupling lambda(T) fixed by the thin-interface limit so that rho_v = rho_vs(T)(1 + d_0 chi) + rho_i beta_sub v_n holds at the interface with d_0 and beta_sub at the local T.",
+  "Water mass balance: the time derivative of the total water density pore_mask[rho_i h(phi) + rho_v (1 - h(phi))] equals minus the divergence of the vapor flux -pore_mask (1 - h(phi)) D_v(T, p) grad rho_v plus the antitrapping flux, in exact conservation form.",
+  "Energy balance: the time derivative of the enthalpy density (sensible heat of ice, air and grain blended by pore_mask and h(phi), plus L_sub times the vapor mass per volume) equals minus the divergence of the conductive flux -k(pore_mask, phi) grad T, in exact conservation form.",
+  "Wetting condition at the grain surface: the pore_mask-gradient boundary term in the phi equation that imposes Young's angle theta between the ice-gas interface and the grain surface, with no gas layer at ice-grain contact.",
+  "Constitutive relations: the saturation density rho_vs(T) over flat ice (law from a cited source), the vapor diffusivity D_v(T, p) in air (cited law), the pore-air density from the ideal gas law with M_a, and d_0(T), beta_sub(T) from parameters.json.",
+  "Auxiliary equation phi_t - d phi/dt = 0, if the antitrapping flux is retained."
+ ],
+ "lengths": [
+  "W, the width of the diffuse ice-gas interface: bounded above by the thin-interface conditions (small against curvature radii of ice and pores, against the kinetic lengths D_v beta_sub and kappa beta-type thermal lengths, and the relaxation condition W << d_0/(beta_sub-scaled v_n)) over -80 C to 0 C and alpha_c from 1e-4 to 1; resolved by a fixed number of mesh spacings per W; bounds to be derived.",
+  "The width of the smoothed grain boundary in pore_mask (the transition from 1 to 0, set by the data resolution or by smoothing); bounded by the accuracy of the wetting angle and of the heat and vapor fluxes through grain-pore layers; resolved by the mesh; to be derived.",
+  "The regularization length that keeps the interface normals grad(phi)/|grad phi| and grad(psi)/|grad psi| defined where the gradients vanish (needed by the antitrapping flux and the wetting term); to be derived."
+ ],
+ "literature_gaps": [
+  {
+   "topic": "Saturation vapor density (pressure) over ice, -80 C to 0 C, with coefficients",
+   "why": "Checked claims give only a Wexler-type form whose coefficients are not in the claims (kaempfer_plapp_2009-c052), Clausius-Clapeyron fits with a single reference point and constant latent heat (fourteau_2021_70f7-c004/c005, bouvet_2024_3aa7-c020, braun_2024_cdcd-c025), and pointers to Murphy and Koop (2005), Goff-Gratch and Koop et al. (2000), which were not read. A constant-latent-heat fit may not hold to the accuracy the Gibbs-Thomson and gradient tests need down to 193 K.",
+   "what to add": "Murphy and Koop (2005) 'Review of the vapour pressures of ice and supercooled water for atmospheric applications' (QJRMS); optionally Wagner et al. (2011) IAPWS sublimation-pressure equation; search terms: saturation vapor pressure ice formulation, sublimation pressure ice IAPWS."
+  },
+  {
+   "topic": "Diffusivity of water vapor in air as a function of temperature and pressure",
+   "why": "Checked claims give a constant 2e-5 m^2/s (fourteau_2021_fe26-c004, fourteau_2021_70f7-c001), 22e-6 m^2/s (jafari_2020_51fe-c001), and a power law with exponent 1.81 whose reference value is not in the claim (kaempfer_plapp_2009-c055); Pinzer cites Massman (1998), which was not read.",
+   "what to add": "Massman (1998) 'A review of the molecular diffusivities of H2O, CO2, CH4, CO, O3, SO2, NH3, N2O, NO, and NO2 in air, O2 and N2 near STP' (Atmos. Environ.); search terms: binary diffusion coefficient water vapor air temperature dependence."
+  },
+  {
+   "topic": "Contact angle (wetting) boundary condition at a diffuse or smoothed solid boundary in a phase-field model",
+   "why": "Requirement 6 for the chosen approach. Checked claims cover a geometric wetting condition only at a flat grid-aligned wall with ghost cells (zhang_2016_4685-c002, c027), and the smoothed-boundary papers impose no contact angle (chadwick_2018_c8fb-c019).",
+   "what to add": "Smoothed-boundary method papers with wetting/contact angle (Yu, Chen, Thornton and coworkers, e.g. 'Extended smoothed boundary method for solving partial differential equations with general boundary conditions on complex boundaries', MSMSE 2012); Li, Lowengrub, Raetz, Voigt 'Solving PDEs in complex geometries: a diffuse domain approach' (2009); phase-field contact-angle conditions (Jacqmin 2000; Ding and Spelt 2007); search terms: diffuse domain contact angle, smoothed boundary method wetting, phase field wetting boundary condition complex geometry."
+  },
+  {
+   "topic": "Thin-interface asymptotics and antitrapping for one-sided diffusion with asymmetric heat conduction",
+   "why": "Requirements 1, 2 and 9 need the error of the chosen model as a function of W. Kaempfer and Plapp did not carry out the analysis for their model (kaempfer_plapp_2009-c016, c040); Karma (1996) treats the symmetric case; Plapp (2011) reuses earlier results without giving the antitrapping coefficient (plapp_2011-c028).",
+   "what to add": "Karma (2001) 'Phase-field formulation for quantitative modeling of alloy solidification' (PRL); Echebarria, Folch, Karma, Plapp (2004) 'Quantitative phase-field model of alloy solidification' (PRE); Ramirez, Beckermann, Karma, Diepers (2004) thermosolutal phase-field (PRE); Karma and Rappel (1998) (PRE)."
+  },
+  {
+   "topic": "Phase-field models solved with isogeometric analysis / PetIGA, implicit time stepping",
+   "why": "Criterion 12 and requirement 10: no checked claim shows a phase-field model solved with FE/IGA; all claims solve with finite differences or finite volumes (kaempfer_plapp_2009-c066, strachota_2025_9226-c045, yang_2023_0890-c047), so the cost and time-step estimates rest on scaling arguments only.",
+   "what to add": "Gomez, Calo, Bazilevs, Hughes (2008) 'Isogeometric analysis of the Cahn-Hilliard phase-field model' (CMAME); Dalcin, Collier, Vignal, Cortes, Calo (2016) 'PetIGA: a framework for high-performance isogeometric analysis' (CMAME); Vignal et al. on energy-stable time integration of phase-field models in PetIGA."
+  },
+  {
+   "topic": "Phase-field or diffuse-interface vapor deposition/sublimation of ice in a porous medium with fixed grains (frost, ice in regolith or soils)",
+   "why": "No paper read combines ice-vapor phase change with fixed impermeable grains; Strachota treats freezing of liquid water among glass beads (strachota_2025_9226-c006), not vapor deposition.",
+   "what to add": "Search terms: phase field frost growth porous, pore-scale ice sublimation regolith, vapor deposition phase field complex geometry, ice in lunar regolith pore scale."
+  }
+ ]
+}

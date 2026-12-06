@@ -1,0 +1,35 @@
+{
+ "made": "2026-11-23T22:41:51",
+ "tool": "lit_fetch.py",
+ "candidates": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224057/steps/S001_search/candidates.json",
+ "candidates_sha256": "2541cb71dfdec79f4181a48df006bafb96f3b22a8562ae06e4da48ce63ca3fc9",
+ "picks": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "dry_run": false,
+ "statuses": {
+  "not_in_candidates": 4
+ },
+ "papers": [
+  {
+   "pick": "1",
+   "status": "not_in_candidates"
+  },
+  {
+   "pick": "2",
+   "status": "not_in_candidates"
+  },
+  {
+   "pick": "3",
+   "status": "not_in_candidates"
+  },
+  {
+   "pick": "4",
+   "status": "not_in_candidates"
+  }
+ ],
+ "index": null
+}

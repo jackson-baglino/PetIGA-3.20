@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "karma_1996_a842",
+  "doi": "10.1103/physreve.53.r3017",
+  "title": "Phase-field method for computationally efficient modeling of solidification with arbitrary interface kinetics",
+  "year": 1996,
+  "copy_sha256": "05d664a7b8945582c7e1f1d5491070c6f6952902c00a2135bac4d3b0ee8dca1a",
+  "content": "library/papers/karma_1996_a842/content/05d664a7b8945582",
+  "exists": false
+ }
+}
+{
+ "paper_id": "karma_1996_a842",
+ "doi": "10.1103/physreve.53.r3017",
+ "copy_sha256": "05d664a7b8945582c7e1f1d5491070c6f6952902c00a2135bac4d3b0ee8dca1a",
+ "pages": 4,
+ "equations": 13,
+ "numbered_equations": 12,
+ "headings": 1,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 3016,
+ "seconds": 70.2,
+ "event": {
+  "time": "2026-11-25T16:19:56",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "karma_1996_a842",
+  "doi": "10.1103/physreve.53.r3017",
+  "copy_sha256": "05d664a7b8945582c7e1f1d5491070c6f6952902c00a2135bac4d3b0ee8dca1a",
+  "card_sha256": "3c0326740ea2e08dc768163a2ba6f589ba7a7eb7a382b6607b4edbf29a0433d9",
+  "manifest_sha256": "b053eee2d76683700b1c92027e673ba88e4f72e93284806f9e2609575df4a45e",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

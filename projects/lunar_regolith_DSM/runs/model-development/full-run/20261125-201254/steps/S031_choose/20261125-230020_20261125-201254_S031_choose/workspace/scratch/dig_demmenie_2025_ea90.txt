@@ -1,0 +1,30 @@
+### demmenie_2025_ea90
+Q Q1: Which mechanism does the paper identify for neck growth between touching ice particles (sublimation-condensation vs. other transport), and what evidence supports it?
+Q Q2: How do curvature differences (Gibbs-Thomson effect) and vapor diffusion set the neck growth rate, and what rate law or scaling with time, particle size and temperature is reported?
+Q Q3: What temperatures, particle sizes and time scales were studied, and what neck growth measurements or results were obtained?
+Q Q4: What values of the condensation coefficient, ice-vapor surface energy, or other surface-kinetic parameters are used or inferred, and from what sources?
+Q Q5: Which saturation vapor pressure/density law and water vapor diffusivity law or values are used, with their sources?
+Q Q6: Does the paper describe any numerical or phase-field model of sintering, and how does it treat the ice surface and conservation?
+FLAG: Only one temperature (-3 C) and one particle size (~1 mm) are used for the sphere experiments, so no temperature or size scaling is measured. Temperature dependence appears only through the Table 1 prefactor and a cited activation energy.
+FLAG: Table 1 prefactor symbols: the printed table shows P_0 and the text lists P_0 and gamma; the symbol m is reused for molecular mass and as the exponent, and I did not resolve this. The m for viscous flow is printed as an arrow form.
+FLAG: Fig. 5 caption says green data points, but the plot shows dark dots; not resolved.
+FLAG: Supporting Information (Figs. S1-S3) was not provided.
+FLAG: The paper gives no values for the condensation coefficient or surface energy, no vapor pressure law, and no diffusivity.
+FLAG: The m symbol in Table 1 is also used for molecular mass in the sublimation prefactor, and the table text for the viscous-flow m is partly garbled.
+c001 p1 | sintering of ice under equilibrium conditions proceeds primarily through sublimation and condensation
+c002 p2 | this mechanism is driven by surface curvature, which increases the vapor pressure of molecules
+c004 p2 | The most common mistake in the literature is exponent m for the viscous flow mechanism
+c005 p2 | we find the following relation between neck radius r and time t
+c007 p3 | Throughout the entire experiment, the total volume and mass of the system remain
+c009 p3 | the competition between neck growth and sublimation resulted in an exponent of
+c010 p3 | could be described by one differential equation for all previously mentioned mechanisms
+c011 p3 | The residual sum of squares yielded values of 0.67, 0.21, 1.93, and 4.55 for
+c012 p4 | An exception was identified for neck sizes that
+c013 p4 | our experiments took place in a humidity-controlled environment with spheres maintained at equal temperatures
+c014 p5 | we present strong evidence that sintering of ice spheres, while placed in vapor pressure equilibrium
+c015 p2 | where r(t) is the radius of the neck, R0 is the radius of the initial crystalline sphere
+c017 p3 | with the exponent n = 2 and with C2(T) as a free fitting parameter
+c018 p2 | We employed parameters provided by Murphy and Koop to calculate the relative humidity
+c020 p3 | The residual sum of squares yielded values of 0.67, 0.21, 1.93, and 4.55
+c021 p5 | In conclusion, we present strong evidence that sintering of ice spheres, while placed in vapor pressure equilibrium
+c022 p5 | the surface of an ice crystal might be better understood as a rapidly diffusing two-dimensional gas

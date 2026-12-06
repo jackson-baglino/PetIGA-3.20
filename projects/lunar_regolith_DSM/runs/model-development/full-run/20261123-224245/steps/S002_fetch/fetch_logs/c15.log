@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "zhang_2016_4685",
+  "doi": "10.1016/j.jcp.2015.12.054",
+  "title": "Diffuse interface simulation of ternary fluids in contact with solid",
+  "year": 2016,
+  "copy_sha256": "e13554ef06af1ad02629dec0ad294a39303a105cd0d630f494da0ed652812fae",
+  "content": "library/papers/zhang_2016_4685/content/e13554ef06af1ad0",
+  "exists": false
+ }
+}
+{
+ "paper_id": "zhang_2016_4685",
+ "doi": "10.1016/j.jcp.2015.12.054",
+ "copy_sha256": "e13554ef06af1ad02629dec0ad294a39303a105cd0d630f494da0ed652812fae",
+ "pages": 15,
+ "equations": 42,
+ "numbered_equations": 42,
+ "headings": 23,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 36,
+ "seconds": 184.4,
+ "event": {
+  "time": "2026-11-23T22:55:33",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "zhang_2016_4685",
+  "doi": "10.1016/j.jcp.2015.12.054",
+  "copy_sha256": "e13554ef06af1ad02629dec0ad294a39303a105cd0d630f494da0ed652812fae",
+  "card_sha256": "4d413fb6659ad53d6d0e7ed41cd32b635d0de667526201a81703cbe0c461a9ea",
+  "manifest_sha256": "06085216760fe9bbe04c1276aea5b91d5d4780ffd5af243360063d535fd10116",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

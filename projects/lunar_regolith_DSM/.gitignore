@@ -94,3 +94,20 @@ runs/**/transcript*.jsonl
 # Literature review: paper text and images never enter git (WORKFLOW.md §8, untrusted/)
 runs/literature-review/**/untrusted/
 runs/literature-review/p1-dev/
+
+# Search index over the paper library: holds paper text (built by library_search.py)
+/index/
+# Untrusted paper text inside model-development runs (claims with verbatim quotes, page images)
+/runs/model-development/**/untrusted/
+# Model-development runs (2026-11-30): simulation folders staged inside run records (each test's own run
+# folder, rerunnable from the locked test list), paper claims with verbatim quotes and read summaries, ingested
+# paper equations, agent prompts and transcripts (they quote claims), and the one-run-at-a-time lock
+/runs/model-development/**/runs/
+/runs/model-development/**/*claims.json
+/runs/model-development/**/*read_summary.json
+/runs/model-development/**/*_transcript.jsonl
+/runs/model-development/**/*_prompt.md
+/runs/model-development/ingest/
+/runs/model-development/.run_lock
+# agents' scratch text dumps (some print claims with their quotes); their check scripts (*.py) stay tracked
+/runs/model-development/**/workspace/scratch/*.txt

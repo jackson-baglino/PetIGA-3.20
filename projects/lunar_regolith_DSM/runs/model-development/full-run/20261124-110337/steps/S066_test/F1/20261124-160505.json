@@ -1,0 +1,104 @@
+{
+ "id": "F1",
+ "claim": "A flat ice front grows into vapor held at 1.001 rho_vs a distance l away at v = (rho_inf - rho_vs)/(rho_i (beta' + l/D)) to 8 % in every time window (the slope 1/D of resistance against l is reported). Run at supersaturation 1e-3 (relocked 2026-11-23): at 1e-2 the reference phase-field front moved 3 interface widths per relaxation time and its speed was 40 % below the sharp-interface value, while at 1e-3 and 1e-4 it is within 3 % and 1 % (calibration 20261123-221606). Gate: speed within 8 % in every window; the slope of resistance against gap length is reported only (slope tolerance 1.0), because at 1e-3 the front moves only a few um and the fit is fragile (round-2 blind review). The broken copies fail the speed gate at 4-5 times the tolerance. Kinetic gate (added 2026-11-24): in every window the kinetic resistance R - l/D, with the physical D, is within 12 % of beta' (reference A1: 1.059; the first full run's model: 0.518; calibration 20261124-101112).",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 20.0,
+  "grid": [
+   700,
+   1,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 2100,
+  "dofs_per_rank": 2100
+ },
+ "started": "20261124-160505",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S066_test/F1/20261124-160505_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S066_test/F1/runs/fr_F1_1D_L140um_N700/2026-11-24__16.05.05_fr_F1_front_6e4s_md_F1",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S066_test/F1/runs/fr_F1_1D_L140um_N700/2026-11-24__16.05.05_fr_F1_front_6e4s_md_F1",
+  "L": 0.00014,
+  "drho": 8.486852763373194e-07,
+  "s_start": 2.0000000000065765e-05,
+  "s_end": 2.3982864013513e-05,
+  "t_end": 60026.87247984238,
+  "window_t": [
+   12093.604378093629,
+   20082.482395051753,
+   28071.36041200988,
+   36060.238428968005,
+   44049.11644592613,
+   52037.99446288426,
+   60026.87247984238
+  ],
+  "l_mid_um": [
+   118.95193443011577,
+   118.42055892203267,
+   117.8880653456363,
+   117.35469550259737,
+   116.82037777765098,
+   116.28505418875686
+  ],
+  "v_measured": [
+   6.642720938791844e-11,
+   6.660161066794911e-11,
+   6.670711560525824e-11,
+   6.682098230955383e-11,
+   6.694441598847989e-11,
+   6.707279838324268e-11
+  ],
+  "v_predicted": [
+   6.790034323917717e-11,
+   6.804040626152723e-11,
+   6.818134485305804e-11,
+   6.832310190997908e-11,
+   6.846570315656446e-11,
+   6.860917104895645e-11
+  ],
+  "v_ratio": [
+   0.9783044712149738,
+   0.9788538065447785,
+   0.9783778209277478,
+   0.9780144700923502,
+   0.9777803031598791,
+   0.9776068907082774
+  ],
+  "max_abs_ratio_err": 0.022393109291722557,
+  "tol": 0.08,
+  "slope_times_D": 0.9207127495140941,
+  "slope_tol": 1.0,
+  "intercept_over_beta": 1.1082056627345938,
+  "kinetic_over_beta": [
+   1.041129967720139,
+   1.0399835734779823,
+   1.0408189129284504,
+   1.0414341294967817,
+   1.0417982317062369,
+   1.0420438144376947
+  ],
+  "max_abs_kinetic_err": 0.04204381443769467,
+  "kin_tol": 0.12,
+  "pass": true,
+  "exit": 0
+ },
+ "pass": true,
+ "wall_seconds": 2.6
+}

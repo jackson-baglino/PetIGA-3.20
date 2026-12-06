@@ -1,0 +1,36 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_read.py --paper-id kaempfer_plapp_2009 --questions /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S003_read/questions.json --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S003_read/untrusted
+--- stdout
+{
+ "paper_id": "kaempfer_plapp_2009",
+ "copy": "2141892c2e9cbf86",
+ "pages": 17,
+ "questions": 1,
+ "claims": 26,
+ "claims_by_question": {
+  "Q1": 26
+ },
+ "quote_ok": 25,
+ "quote_on_cited_page": 25,
+ "symbols": 19,
+ "flags": 5,
+ "equations_mineru": 58,
+ "equations_mineru_numbered": 58,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {
+  "0": 25
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 1,
+ "usage_total": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 73217,
+  "cache_read_input_tokens": 45911,
+  "output_tokens": 16967,
+  "calls": 1,
+  "calls_without_usage": 0
+ }
+}
+
+--- stderr
+warning: freetype could not find any cmaps
+

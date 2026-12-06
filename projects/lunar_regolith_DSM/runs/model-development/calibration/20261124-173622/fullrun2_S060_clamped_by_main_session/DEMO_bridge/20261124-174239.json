@@ -1,0 +1,61 @@
+{
+ "id": "DEMO_bridge",
+ "claim": "Demonstration, not a test: two grains (R = 20 um, gap 3 um) with an ice bridge, isothermal -20 C, alpha_c = 1e-3, one day; the run finishes and writes >= 20 contract snapshots without NaN.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 4,
+  "wall_minutes": 30.0,
+  "grid": [
+   300,
+   160,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 144000,
+  "dofs_per_rank": 36000
+ },
+ "started": "20261124-174239",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261124-173622/fullrun2_S060_clamped_by_main_session/DEMO_bridge/20261124-174239_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261124-173622/fullrun2_S060_clamped_by_main_session/DEMO_bridge/runs/fr_demo_2D_90x48um_N300x160/2026-11-24__17.42.39_fr_demo_bridge_1d_md_DEMO_bridge",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261124-173622/fullrun2_S060_clamped_by_main_session/DEMO_bridge/runs/fr_demo_2D_90x48um_N300x160/2026-11-24__17.42.39_fr_demo_bridge_1d_md_DEMO_bridge",
+  "t_final": 86400.0,
+  "t_end": 86555.78749959791,
+  "n_snapshots": 42,
+  "nan_files": [],
+  "min_snapshots": 20,
+  "ice_area_first_um2": 67.05241635601168,
+  "ice_area_last_um2": 67.06267442080704,
+  "max_node_change_ice_fraction": 0.06171440509314413,
+  "contact_edge_nodes_first": 588,
+  "film_gas_over_psi_max_first": 0.07255457647143915,
+  "film_gas_over_psi_mean_first": 0.01744574930947075,
+  "ice_inside_grain_max_first": 0.0445921898884887,
+  "ice_plus_gas_minus_psi_max_first": 1.1102230246251565e-16,
+  "contact_edge_nodes_last": 608,
+  "film_gas_over_psi_max_last": 0.08762611322664214,
+  "film_gas_over_psi_mean_last": 0.013395419302226158,
+  "ice_inside_grain_max_last": 0.045364038437443695,
+  "ice_plus_gas_minus_psi_max_last": 1.1102230246251565e-16,
+  "pass": true,
+  "exit": 0
+ },
+ "pass": true,
+ "wall_seconds": 194.9
+}

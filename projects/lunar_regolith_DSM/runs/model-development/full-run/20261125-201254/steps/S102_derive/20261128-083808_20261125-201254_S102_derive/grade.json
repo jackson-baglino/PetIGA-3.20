@@ -1,0 +1,25 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 0
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['psi_s', 'phi', 'rho_v', 'T', 'f_ice', 'f_gas', 'T_C', 'rho_out']"
+    },
+    {
+      "check": "parses",
+      "pass": false,
+      "details": "units 'delta_kelvin' do not parse: 'delta_kelvin' is not defined in the unit registry"
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "10 of 10 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: low branch (2psi)^m/2 True; high branch 1-(2-2psi)^m/2 True; S(0)=0.0, S(1/2)=0.5, S(1)=1.0; strictly increasing on [0,1]: True\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_units', 'rerun_ok': True, 'rerun_printed': 'UNITS: R_fi:ok R_fg:ok R_TC:ok R_rho:ok R_psi:ok R_phi:ok R_T:ok R_rhob:ok R_Toff:ok\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: f_i + f_g - S = 0 ; f_i/(f_i+f_g) - phi = 0\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: Sinv(S(psi)) - psi, low branch: 0; high branch: 0\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: f_i + f_g - S = 0 ; f_i/(f_i+f_g) - phi = 0\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: back(fwd(T)) - T = 0 ; fwd(back(T_C)) - T_C = 0 ; rho: identity\\n', 'rerun_error': None}, {'step': 'S7', 'function': 'check_roundtrip', 'rerun_ok': True, 'rerun_printed': \"ROUNDTRIP fields->outputs->fields worst rel err: {'psi_s': '6.21e-14', 'phi': '2.08e-16', 'T': '0.00e+00', 'rho_v': '0.00e+00'}\\nROUNDTRIP outputs->fields->outputs worst rel err: {'f_ice': '1.21e-13', 'f_gas': '1.21e-13', 'T_C': '4.63e-15', 'rho_out': '0.00e+00'} pore_mask range [5.3e-12, 3.3e-01]\\nROUNDTRIP all below 1e-10: True (max 1.21e-13)\\n\", 'rerun"
+    }
+  ],
+  "exit": 1
+}

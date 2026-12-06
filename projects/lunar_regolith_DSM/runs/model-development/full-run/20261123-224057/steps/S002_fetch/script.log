@@ -1,0 +1,50 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_fetch.py --candidates /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224057/steps/S001_search/candidates.json --pick 1,2,3,4 --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224057/steps/S002_fetch
+--- stdout
+1: not in candidates
+2: not in candidates
+3: not in candidates
+4: not in candidates
+{
+ "fetch": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224057/steps/S002_fetch/fetch.json",
+ "statuses": {
+  "not_in_candidates": 4
+ },
+ "papers": [
+  {
+   "pick": "1",
+   "paper_id": null,
+   "source": null,
+   "status": "not_in_candidates",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "2",
+   "paper_id": null,
+   "source": null,
+   "status": "not_in_candidates",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "3",
+   "paper_id": null,
+   "source": null,
+   "status": "not_in_candidates",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "4",
+   "paper_id": null,
+   "source": null,
+   "status": "not_in_candidates",
+   "pages": null,
+   "equations": null
+  }
+ ],
+ "index_papers": null
+}
+
+--- stderr
+

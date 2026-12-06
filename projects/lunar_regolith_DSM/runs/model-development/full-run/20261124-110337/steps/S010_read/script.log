@@ -1,0 +1,40 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_read.py --paper-id bouvet_2022_d195 --questions /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S010_read/questions.json --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S010_read/untrusted
+--- stdout
+{
+ "paper_id": "bouvet_2022_d195",
+ "copy": "d20e04297567336e",
+ "pages": 19,
+ "questions": 5,
+ "claims": 44,
+ "claims_by_question": {
+  "Q1": 12,
+  "Q2": 6,
+  "Q3": 12,
+  "Q4": 12,
+  "Q5": 10
+ },
+ "quote_ok": 40,
+ "quote_on_cited_page": 41,
+ "symbols": 30,
+ "flags": 11,
+ "equations_mineru": 13,
+ "equations_mineru_numbered": 13,
+ "quote_found_on_one_other_page": 1,
+ "page_offsets": {
+  "-1": 1,
+  "0": 41
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 24,
+  "cache_creation_input_tokens": 148790,
+  "cache_read_input_tokens": 456113,
+  "output_tokens": 26842,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}
+
+--- stderr
+

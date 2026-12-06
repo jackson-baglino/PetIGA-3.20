@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "bouvet_2024_3aa7",
+  "doi": "10.5194/tc-18-4285-2024",
+  "title": "Multiscale modeling of heat and mass transfer in dry snow: influence of the condensation coefficient and comparison with experiments",
+  "year": 2024,
+  "copy_sha256": "f00d0849170b3016773a30d9b6f15f929695b3bdf5d4fbc6a22a7d5f5c9abce6",
+  "content": "library/papers/bouvet_2024_3aa7/content/f00d0849170b3016",
+  "exists": false
+ }
+}
+{
+ "paper_id": "bouvet_2024_3aa7",
+ "doi": "10.5194/tc-18-4285-2024",
+ "copy_sha256": "f00d0849170b3016773a30d9b6f15f929695b3bdf5d4fbc6a22a7d5f5c9abce6",
+ "pages": 29,
+ "equations": 114,
+ "numbered_equations": 95,
+ "headings": 37,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 4284,
+ "seconds": 455.9,
+ "event": {
+  "time": "2026-11-25T15:01:33",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "bouvet_2024_3aa7",
+  "doi": "10.5194/tc-18-4285-2024",
+  "copy_sha256": "f00d0849170b3016773a30d9b6f15f929695b3bdf5d4fbc6a22a7d5f5c9abce6",
+  "card_sha256": "df8e5ccb016b4d4c32fe1ffed4e51b2fda811310183097b4017b5e3c046d8ee3",
+  "manifest_sha256": "1fb5a10fbcb17f5fcaaa8d0f00e0addcc9f769c70c858712dfce1c657f221111",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

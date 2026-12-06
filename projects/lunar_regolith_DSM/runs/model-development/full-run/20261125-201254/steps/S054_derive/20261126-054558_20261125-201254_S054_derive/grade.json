@@ -1,0 +1,25 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 0
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['gphi_mag', 'gpsis_mag', 'dpsi_w', 'gpsi_mag', 'J_at_c', 'G_lim', 'sigma_v', 'phi_0', 'f_ice0', 'S_sh', 'phi', 'psi_s', 'rho_v', 'T', 'phi_t', 'rho_vs']"
+    },
+    {
+      "check": "parses",
+      "pass": false,
+      "details": "names neither in the work order nor declared in symbols: ['Max', 'Min']"
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": false,
+      "details": "6 of 15 steps; [{'step': 'S1', 'function': 'claims.py (main)', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': \"AttributeError: module 'check' has no attribute 'claims.py (main)'\"}, {'step': 'S2', 'function': 'claims.py (main)', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': \"AttributeError: module 'check' has no attribute 'claims.py (main)'\"}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: e=1e-02: deficit=4.104e-04, 2m e^2/(m-2)=4.116e-04 ; e=1e-03: deficit=4.116e-06, 2m e^2/(m-2)=4.116e-06 ; e=1e-04: deficit=4.116e-08, 2m e^2/(m-2)=4.116e-08 ; d/dg[g^2/sqrt(g^2+eps^2)] = g*(2*eps**2 + g**2)/(eps**2 + g**2)**(3/2), max over g = 1.0887, value at g=0: 0\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: e=1.00e-02: deficit=1.455e-02, deficit/e=1.455 ; e=1.00e-03: deficit=1.421e-03, deficit/e=1.421 ; e=2.57e-04: deficit=3.640e-04, deficit/e=1.416\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'eff=1.00e-03 max(sigma_v,eps_fl)=1.00e-03 ; rv=1e-06: sigma_v=1.00e-03 sigma_eff=1.00e-03 max(sigma_v,eps_fl)=1.00e-03 ; rv=0.0005: sigma_v=5.00e-01 sigma_eff=5.00e-01 max(sigma_v,eps_fl)=5.00e-01 ; rv=0.001: sigma_v=1.00e+00 sigma_eff=1.00e+00 max(sigma_v,eps_fl)=1.00e+00 ; rv=0.5: sigma_v=1.00e+00 sigma_eff=1.00e+00 max(sigma_v,eps_fl)=1.00e+00 ; largest phi_t coefficient ratio 1/eps_fl = 1e+03\\n', 'rerun_error': None}, {'step': 'S6',"
+    }
+  ],
+  "exit": 1
+}

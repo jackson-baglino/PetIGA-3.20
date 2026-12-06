@@ -1,0 +1,12 @@
+model candidate
+sha256 06ca166f6803adbdcfc3c8e90128b32464546541f9b841674c1e9539327d6792
+fields T
+aux psi
+aux_from_file 1
+contract ice_fraction gas_fraction T rho_v
+param temp0 -20
+param k_pore 0.02
+param k_grain 1.7
+param C_pore 1400.0039999999999
+param C_grain 2436000
+files sol_NNNNN.dat (fields, dof 1), contract_NNNNN.dat (dof 4), aux.dat (dof 1), igasol.dat (mesh); PETSc binary, natural node order, x fastest, dof interleaved

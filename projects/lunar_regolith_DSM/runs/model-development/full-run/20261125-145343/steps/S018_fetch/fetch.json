@@ -1,0 +1,98 @@
+{
+ "made": "2026-11-25T16:19:57",
+ "tool": "lit_fetch.py",
+ "candidates": "runs/model-development/full-run/20261125-145343/steps/S017_search/candidates.json",
+ "candidates_sha256": "316382950095544a26c2c0af713bfe35758aa98523958089f20b29786125523e",
+ "picks": [
+  "c07",
+  "c05",
+  "c06",
+  "c18"
+ ],
+ "dry_run": false,
+ "zotero_only": true,
+ "statuses": {
+  "failed": 1,
+  "added": 1,
+  "already_in_library": 2
+ },
+ "papers": [
+  {
+   "pick": "c07",
+   "status": "failed",
+   "id": "c07",
+   "title": "Polynomial Fits to Saturation Vapor Pressure",
+   "doi": "10.1175/1520-0450(1992",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "J9SQMUZF",
+   "sha256": "06aa3bae77b129cedae053f6a19ddd47b59e659aad3312107e0179add620186c",
+   "size": 477072,
+   "doi_used": "10.1175/1520-0450(1992",
+   "paper_id": null,
+   "metadata_source": null,
+   "pages": null,
+   "equations": null,
+   "numbered_equations": null,
+   "failed_pages": 0,
+   "message": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "pick": "c05",
+   "status": "added",
+   "id": "c05",
+   "title": "Phase-field method for computationally efficient modeling of solidification with arbitrary interface kinetics",
+   "doi": "10.1103/physreve.53.r3017",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "TLG94CRV",
+   "sha256": "05d664a7b8945582c7e1f1d5491070c6f6952902c00a2135bac4d3b0ee8dca1a",
+   "size": 232350,
+   "doi_used": "10.1103/physreve.53.r3017",
+   "paper_id": "karma_1996_a842",
+   "metadata_source": "crossref",
+   "pages": 4,
+   "equations": 13,
+   "numbered_equations": 12,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c06",
+   "status": "already_in_library",
+   "id": "c06",
+   "title": "Numerical Modeling of Localized Corrosion Using Phase-Field and Smoothed Boundary Methods",
+   "doi": "10.1149/2.0701810jes",
+   "arxiv_id": null,
+   "paper_id": "chadwick_2018_c8fb"
+  },
+  {
+   "pick": "c18",
+   "status": "already_in_library",
+   "id": "c18",
+   "title": "Diffuse interface simulation of ternary fluids in contact with solid",
+   "doi": "10.1016/j.jcp.2015.12.054",
+   "arxiv_id": null,
+   "paper_id": "zhang_2016_4685"
+  }
+ ],
+ "index": {
+  "papers": 26,
+  "n_chunks": 11733,
+  "by_kind": {
+   "claim": {
+    "chunks": 230,
+    "papers": 9
+   },
+   "equation": {
+    "chunks": 1403,
+    "papers": 26
+   },
+   "page": {
+    "chunks": 10100,
+    "papers": 26
+   }
+  },
+  "built_at": "2026-11-25T16:19:57",
+  "files_sha256": "bc792e9d2906bcd39894208c06e537d70827a00c50b3c3ab0dca58cf9652cdfd"
+ }
+}

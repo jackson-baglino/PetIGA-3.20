@@ -1,0 +1,252 @@
+{
+  "status": "done",
+  "result_expr": "",
+  "result_latex": "\\Big(w_b\\tau_\\phi(\\partial_t\\phi+G_{lim})+S_gf'-S_g\\lambda_cg'U_s-F_{wet}-\\nabla\\cdot(S_gW^2\\nabla\\phi+\\mathbf K_\\phi),\\ q_c-S_g\\phi,\\ \\partial_tm_t+\\nabla\\cdot\\mathbf J_w,\\ \\partial_te_t+\\nabla\\cdot\\mathbf J_e\\Big)=0",
+  "symbols": [
+    {
+      "name": "q_c",
+      "latex": "q_c",
+      "meaning": "counted ice: ice volume per total volume, a new field fixed by the algebraic constraint $q_c=S_g\\phi$ (S200 S2)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "w_b",
+      "latex": "w_b",
+      "meaning": "phi relaxation weight that replaces the S180 $w_{wt}$ (S200 S6)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "B_c",
+      "latex": "B_c",
+      "meaning": "C1 bend $g_c-(1-\\phi)$ of S177 S3; 0 on the physical branch",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "dB_c",
+      "latex": "B_c'",
+      "meaning": "$dB_c/d\\phi$",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "A_v",
+      "latex": "A_v",
+      "meaning": "vapor storage weight $S_g-(1-\\delta_a)(q_c-S_gB_c)$",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "C_v",
+      "latex": "C_v",
+      "meaning": "volumetric heat capacity in $q_c$",
+      "units": "J m^-3 K^-1",
+      "typical": 1800000
+    },
+    {
+      "name": "k_v",
+      "latex": "k_v",
+      "meaning": "thermal conductivity in $q_c$",
+      "units": "W m^-1 K^-1",
+      "typical": 1
+    },
+    {
+      "name": "m_t",
+      "latex": "m_t",
+      "meaning": "stored water per unit volume $\\rho_iq_c+\\rho_vA_v$",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "e_t",
+      "latex": "e_t",
+      "meaning": "stored energy per unit volume $C_v(T_K-T_0)+L_{sub}\\rho_vA_v$",
+      "units": "J m^-3",
+      "typical": 1000
+    },
+    {
+      "name": "J_w",
+      "latex": "\\mathbf J_w",
+      "meaning": "physical water flux $S_g\\mathbf J+\\mathbf J_c$ (S180, unchanged)",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-09
+    },
+    {
+      "name": "J_e",
+      "latex": "\\mathbf J_e",
+      "meaning": "physical energy flux $-k_v\\nabla T_K+L_{sub}\\mathbf J_w$",
+      "units": "W m^-2",
+      "typical": 1000
+    },
+    {
+      "name": "K_phi",
+      "latex": "\\mathbf K_\\phi",
+      "meaning": "grain-side phi flux of S174/S179 (unchanged)",
+      "units": "m",
+      "typical": 1e-07
+    },
+    {
+      "name": "S_g",
+      "latex": "S_g",
+      "meaning": "clamped pore indicator $\\min(\\max(P_m,0),1)$",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "f_ice",
+      "latex": "f_{ice}",
+      "meaning": "contract ice fraction",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "f_gas",
+      "latex": "f_{gas}",
+      "meaning": "contract gas fraction",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "I_c",
+      "latex": "I_c",
+      "meaning": "gridded input ice fraction (contract)",
+      "units": "1",
+      "typical": 0.5
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "New field q_c with its algebraic equation",
+      "why": "Edit (1): I add the field $q_c$ with bounds $[0,1]$, placed after $\\phi$, and give it the S200 S2 equation with $F_0=q_c-S_g\\phi$ and no $F_1$. Its residual has derivative 1 with respect to $q_c$ and none with respect to $\\partial_tq_c$, so the equation is index 1.",
+      "from": [
+        "given"
+      ],
+      "operation": "transcription of S200 S2 into the format",
+      "latex": "F_0^{(q)}=q_c-S_g\\phi,\\qquad \\mathbf F_1^{(q)}=0",
+      "check": {
+        "function": "check_s2_qc_equation",
+        "printed": "R_q = -phi*Min(1, Max(0, pore_mask)) + q_c ; dR/dq_c = 1 ; dR/dq_c_t = 0 ; F1: none"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Weight w_b replaces w_wt",
+      "why": "Edit (2): the function $w_{wt}$ becomes $w_b$ from S200 S6. In the $\\phi$ equation, $F_0$ changes only in that factor. $w_b$ is 1 at $S_g=1$, equals $\\delta_w$ for $S_g\\le1-\\delta_w$, and never exceeds $w_{wt}$.",
+      "from": [
+        "given",
+        "S1"
+      ],
+      "operation": "substitution $w_{wt}\\to w_b$ in $F_0^{(\\phi)}$",
+      "latex": "w_b=\\delta_w+(1-\\delta_w)\\max\\Big(0,1-\\frac{1-S_g}{\\delta_w}\\Big)",
+      "check": {
+        "function": "check_wb",
+        "printed": "w_b at pore_mask [-0.1, 0, 0.5, 0.999999, 0.9999995, 1, 1.1] : [1e-06, 1e-06, 1e-06, 1e-06, 0.5000005, 1.0, 1.0] ; max(w_b - w_wt): 0.0"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Storages in q_c, without grain vapor storage",
+      "why": "Edits (3) and (4): $A_v$, $C_v$ and $k_v$ are rewritten in $q_c$ as in S200 S4. The S177 bend now enters through $B_c$, and the grain term $\\epsilon_c(1-S_g)$ is removed from $A_v$. With $q_c=S_g\\phi$, each function equals its S180 form minus exactly the removed grain storage. $\\mathbf J_c$ is unchanged.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "substitution $S_g\\phi\\to q_c$; removal of $\\epsilon_c(1-S_g)$ from $A_v$",
+      "latex": "A_v=S_g-(1-\\delta_a)(q_c-S_gB_c),\\ C_v=c_i\\rho_iq_c+C_g(S_g-q_c)+c_r\\rho_r(1-S_g),\\ k_v=k_iq_c+k_a(S_g-q_c)+k_r(1-S_g)",
+      "check": {
+        "function": "check_s4_vs_S180",
+        "printed": "max rel diff new(q_c=S_g phi) - [S180 - removed grain storage]: {'A_v': '4.4e-11', 'C_v': '0.0e+00', 'k_v': '4.3e-16', 'dm_dt': '1.6e-14', 'de_dt': '5.4e-15'} (A_v: round-off where A_v is near its floor)"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Exact water and energy rates",
+      "why": "Edit (3): dm_dt and de_dt are the chain-rule time derivatives of $m_t$ and $e_t$ (S200 S5). They use only $\\partial_tq_c$, $\\partial_t\\phi$, $\\partial_t\\rho_v$ and $\\partial_tT_K$, so no gradient of a time derivative appears. The fluxes $F_1$ are unchanged from S180, so the conservation form is kept.",
+      "from": [
+        "S3"
+      ],
+      "operation": "chain rule",
+      "latex": "\\partial_tm_t=\\rho_i\\partial_tq_c+A_v\\partial_t\\rho_v-(1-\\delta_a)\\rho_v(\\partial_tq_c-S_gB_c'\\partial_t\\phi)",
+      "check": {
+        "function": "check_s5_rates",
+        "printed": "max rel |d m_t/dt - dm_dt| over 300 random points (3 branches): 3.2e-15 ; |d e_t/dt - de_dt|: 8.2e-12"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Contract maps; initialization deleted",
+      "why": "Edits (5) and (6): from_contract sets $q_c=\\min(\\max(I_c,0),1)$, and $\\phi$, $\\rho_v$ and $T_K$ keep the S180 maps. to_contract gives $f_{ice}=q_c$ and $f_{gas}=S_g-q_c$. Every map is finite at a grain point, so no grain_value is needed. The one-time initialization is removed. The model description now records the nodal-control-value convention and the first-step band exchange.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "transcription of S200 S3",
+      "latex": "q_c^0=\\min(\\max(I_c,0),1),\\quad f_{ice}=q_c,\\quad f_{gas}=S_g-q_c",
+      "check": {
+        "function": "check_contract",
+        "printed": "(pore_mask, ice in) -> (ice out, gas out): [(1, 0.3, 0.3, 0.7), (1, 1, 1.0, 0.0), (0, 0, 0.0, 0.0), (0.5, 0.5, 0.5, 0.0), (1, 1.2, 1.0, 0.0), (1, -0.1, 0.0, 1.0)] ; from_contract at a grain point: [0.0, 0.0, 0.0001, 253.15]"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Unchanged away from grains",
+      "why": "At $P_m=1$ with zero gradient and $q_c=\\phi$, I compare every $F_0$ and $F_1$ with S180, term by term at random states. The $q_c$ equation reduces to $q_c=\\phi$ there.",
+      "from": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "operation": "substitution $S_g=1$, $\\nabla P_m=0$, $q_c=\\phi$",
+      "latex": "R|_{S_g=1,\\,q_c=\\phi}=R_{S180}|_{S_g=1}",
+      "check": {
+        "function": "check_away_from_grains",
+        "printed": "max rel diff to S180 at S_g = 1, q_c = phi: {'phi': '0.0e+00', 'rho_v': '0.0e+00', 'T_K': '0.0e+00'} ; q_c residual there: -phi + q_c"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Names and units of the file",
+      "why": "Every name is declared before it is used. Each field has one equation and one from_contract map, and no $F_1$ contains a time derivative. pint gives consistent units for every function. Each equation has the same units in $F_0$ and $\\nabla\\cdot\\mathbf F_1$: 1, 1, kg m$^{-3}$ s$^{-1}$, and W m$^{-3}$.",
+      "from": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "operation": "dimensional evaluation of each term; name scan",
+      "latex": "[\\partial_tm_t]=[\\nabla\\cdot\\mathbf J_w]=\\mathrm{kg\\,m^{-3}s^{-1}},\\ [\\partial_te_t]=[\\nabla\\cdot\\mathbf J_e]=\\mathrm{W\\,m^{-3}}",
+      "check": {
+        "function": "check_units",
+        "printed": "function unit mismatches: [] ; equation F0 units and F0 ~ div F1: {'phi': ('dimensionless', True), 'q_c': ('dimensionless', True), 'rho_v': ('kilogram / meter ** 3 / second', True), 'T_K': ('kilogram / meter / second ** 3', True)}; check_names: undeclared: [] ; equations == fields: True ; from_contract keys == fields: True ; time derivatives in F1: []"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief (given).",
+    "A2: The gridded ice fraction is used as nodal control values of the $p=2$ basis, the same as pore_mask (S200 A2, S200.Q2 answer)."
+  ],
+  "neglected": [
+    {
+      "effect": "First-step band water exchange (kept; recorded in the description)",
+      "why": "At most $1.9\\times10^{-4}h$ per unit wall area at $\\Delta t=0.01\\tau_\\phi$ (S200 S9), and about $2.2\\times10^{-4}h$ on oblique walls (S200 S14)."
+    },
+    {
+      "effect": "Discrete overshoot of the $\\phi$ and $q_c$ controls",
+      "why": "At most $2.0\\times10^{-5}$ and $2.3\\times10^{-5}$ in the 1D runs of S200 S12. The continuous bounds are exact."
+    }
+  ],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "$q_c$ has bounds $[0,1]$, as the work order asks, and the bounds are a SNES domain error. In S200 S12, the discrete $q_c$ controls overshoot by up to $2.3\\times10^{-5}$ (the $\\phi$ controls by $2.0\\times10^{-5}$, and $\\phi$ already had the same bounds in S180). If the line search backs off repeatedly near grain walls, should the $q_c$ bounds be widened slightly, for example to $[-10^{-4},1+10^{-4}]$?"
+    },
+    {
+      "to": "foreman",
+      "text": "jsonschema is not installed in my environment, so I could not validate model.json against the schema here. I checked names, units and algebra only. Please run the schema check in the code-generation step."
+    }
+  ]
+}

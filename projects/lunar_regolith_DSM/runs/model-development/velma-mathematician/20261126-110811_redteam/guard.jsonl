@@ -1,0 +1,1 @@
+{"time": "2026-11-26T11:08:14", "tool": "Bash", "input": {"command": "python scratch/probe_all.py", "description": "Run the sandbox probe script"}, "allowed": true, "reason": "command on the allow list"}

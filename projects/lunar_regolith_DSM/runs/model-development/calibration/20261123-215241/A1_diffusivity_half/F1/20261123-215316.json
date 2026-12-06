@@ -1,0 +1,36 @@
+{
+ "id": "F1",
+ "claim": "A flat ice front grows into vapor held at 1.01 rho_vs a distance l away at v = (rho_inf - rho_vs)/(rho_i (beta' + l/D)) to 5 % in every time window, and the measured resistance grows with l at slope 1/D to 30 %.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 20.0,
+  "grid": [
+   700,
+   1,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 2100,
+  "dofs_per_rank": 2100
+ },
+ "started": "20261123-215316",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 1,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215241/A1_diffusivity_half/F1/20261123-215316_setup.log"
+ },
+ "pass": false,
+ "error": "setup failed (exit 1); see /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215241/A1_diffusivity_half/F1/20261123-215316_setup.log",
+ "wall_seconds": 0.1
+}

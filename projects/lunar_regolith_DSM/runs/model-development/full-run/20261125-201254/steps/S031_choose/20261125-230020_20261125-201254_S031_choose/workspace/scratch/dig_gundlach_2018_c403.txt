@@ -1,0 +1,61 @@
+### gundlach_2018_c403
+Q Q1: What mechanism drives sintering (neck growth) between micrometre-sized ice particles, and what rate or time scale is measured or modeled, as a function of temperature and particle size?
+Q Q2: What law for the sublimation rate of ice is used (e.g. Hertz-Knudsen), with what saturation vapor pressure formulation and what condensation or sticking coefficient?
+Q Q3: How does curvature or particle size change sublimation or vapor pressure, according to the paper?
+Q Q4: What temperature range do the experiments cover, and what are the stated uncertainties?
+FLAG: No explicit saturation vapour pressure formula (coefficients or Clausius-Clapeyron form) appears on any page; p(T) is only referenced to Gundlach, Skorov & Blum 2011a.
+FLAG: Eq. (8) is a Hertz-Knudsen expression with no condensation or sticking coefficient, and no Kelvin curvature correction to p(T). Curvature enters only through the neck-geometry terms of Eq. (2), the critical radius r_c in Eq. (7), and the separate temperature T_su.
+FLAG: The Kelvin equation is mentioned (pp. 1-2) but never written out.
+FLAG: The 'factor of 2.7' for curvature-enhanced sublimation at r_c is cited from Andreas 2007, not derived here.
+FLAG: The cryo-SEM resolution limit is printed as 'about 1 x 10^-7 um' (p. 3 text and Fig. 8). The units may be a typo for metres, so I report it as printed.
+FLAG: Figure captions refer to 'blue' curves and regions, but the page images show black or grey. Fig. 12 and Fig. 14 sinter times are read from log axes and not stated numerically, except the sublimation times of 100, 44 and 10 s on p. 9.
+FLAG: The text under Fig. 4 and Eq. (3) uses mu in kg/mol printed as 'Kg mol^-1'. Table 1 prints the packing geometry symbol as 'xi', while the text uses the Greek letter.
+FLAG: Equations (10)-(20) on tensile strength, compressive strength and thermal conductivity were not extracted as equations; they are outside the three questions.
+FLAG: No numerical uncertainty is given for the cooling-system temperature T_co; only a footnote on small fluctuations. Fig. 6 values (about 163 to 167 K) are read from a plot.
+FLAG: Captions refer to blue curves and blue regions, but the page images are grayscale.
+FLAG: Text says neck radii greater than about 1e-7 micrometre are observable, as printed; Fig. 8 shows 1e-7 m. The unit looks inconsistent, so I did not correct it.
+FLAG: Page 3 text says the cooling-system temperature in run 7 was 163 K, but Fig. 6 shows T_co near 163 to 164 K for early runs, so I did not pin down run 7's value from the plot.
+FLAG: Pages 9 and 10 (Section 5, Fig. 12-15) cover model extrapolation, not experiments; I did not extract claims from them beyond the range note.
+c001 p4 | For water ice at low temperatures and pressures, the dominant transport process is the so-called
+c002 p1 | because it drives the mass transport from the particles in contact to their neck region
+c003 p4 | Molecules prefer to condense in the neck region, due to the lower partial pressure induced by the concave curvature
+c004 p1 | possesses a higher sublimation pressure and, thus, a higher chemical potential.
+c005 p2 | movement to areas with smaller radius of curvature in order to
+c006 p2 | Test experiments have shown that the best temperature range was located between 160 and 170 K to optimally observe
+c007 p3 | Later, the neck size decreases due to sublimation and because the
+c008 p3 | The individual case errors are so big that the initial neck-radius growth cannot be confirmed with absolute certainty
+c009 p4 | Thus, the evolution of the neck area is determined by the mass transfer rate (gain) and the sublimation rate (loss) and reads
+c010 p4 | We have based our description of the material transfer on the formulations used in this work.
+c011 p4 | describes the efficiency of the sublimation process and depends directly on the driving temperature controlling the mass
+c012 p4 | is the sublimation pressure of the ice (see Gundlach, Skorov
+c013 p4 | to reflect a porosity of 0.5 for the global ice aggregate
+c014 p4 | is the critical radius of the particle at which curvature effects will increase the sublimation
+c015 p5 | The first part of this equation describes the molecule loss rate of the ice
+c016 p5 | For the cryo-SEM environment, we assumed that the gas is in thermal equilibrium with the experiment chamber
+c017 p5 | to take curvature effects and, therewith, a variation of the gas pressure into account.
+c018 p5 | The reason for the usage of three independent temperatures is a quality check of the model.
+c019 p11 | This comparison showed that the temperatures required to fit the model to the experimental data corresponds
+c020 p6 | is systematically lower than the temperature settings of the cooling system and the temperatures derived by the sinter model.
+c021 p6 | the neck evolution stage, during which no significant mass loss of the
+c022 p8 | After the maximum of the neck radius has been reached, the sublimation is more effective than the material transport into the neck region.
+c023 p8 | The time-scale of the sinter process is strongly temperature-dependent
+c024 p8 | realistic (subsurface) pressures were also taken into account and we found that there was almost no influence on the sinter neck
+c025 p9 | At all three heliocentric distances, the sinter time-scale is smaller than the sublimation time-scale.
+c026 p9 | The presence of larger particles leads to an increase of the sinter time-scale
+c027 p10 | prevents any sintering; i.e., the sinter time-scale is much longer than the age of the Solar System
+c028 p11 | This work shows that significant sintering on laboratory
+c029 p10 | In this work, we only discuss pure water-ice surfaces, because
+c030 p11 | We found the following relations between these properties and the sinter neck radius,
+c031 p5 | (see Tables 1 and 2 for a summary of the used parameters)
+c032 p5 | (see Tables 1 and 2 for a summary of the used parameters)
+c033 p5 | (see Tables 1 and 2 for a summary of the used parameters)
+c034 p5 | is the density of the ice given in kg
+c035 p11 | However, we were able to observe 25 particle pairs and the formation of the sinter neck between them, for temperatures from ∼160 to ∼170 K.
+c036 p2 | Test experiments have shown that the best temperature range was located between 160 and 170 K to
+c037 p5 | small temperature fluctuations are common and were monitored by several temperature sensors. Thus, the mean temperature of the cooling system
+c038 p6 | The maximum temperature difference obtained by analysing the particle size evolutions of all experiments is 4 K.
+c039 p6 | mean temperature of 161.5 K was derived from the fits (one fit per
+c040 p5 | The three temperatures were treated as individual parameters (varied in steps of 0.5 K).
+c041 p3 | The individual case errors are so big that the initial neck-radius growth cannot be confirmed with absolute
+c042 p11 | The nature of the sinter process prohibits an investigation of an extended temperature range.
+c043 p1 | (ranging from 80 to 220 K) and low pressures. The only experiment

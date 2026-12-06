@@ -1,0 +1,74 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "psi_s",
+      "phi",
+      "rho_v",
+      "T_K"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": true,
+      "details": [
+        "largest demonstration mesh at the expected conditions: 7.68e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip",
+      "pass": false,
+      "details": "worst relative error 1.00e+00 over 20 random states"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "13 of 13 steps; [{'step': 'S1', 'function': 'check_roundtrip', 'rerun_ok': True, 'rerun_printed': \"ROUNDTRIP: 20 states, pore_mask fixed, T in deg C ; fields->contract->fields max rel err {'psi_s': '1.7e-15', 'phi': '1.7e-16', 'rho_v': '0.0e+00', 'T_K': '0.0e+00'} ; contract->fields->contract max err (fractions abs, T and rho_v rel) {'ice_fraction': '2.2e-16', 'gas_fraction': '1.7e-16', 'T': '1.4e-14', 'rho_v': '0.0e+00'} ; non-finite [] ; grain-edge non-finite [] ; pore_mask in any map: False\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_roundtrip', 'rerun_ok': True, 'rerun_printed': \"ROUNDTRIP: 20 states, pore_mask fixed, T in deg C ; fields->contract->fields max rel err {'psi_s': '1.7e-15', 'phi': '1.7e-16', 'rho_v': '0.0e+00', 'T_K': '0.0e+00'} ; contract->fields->contract max err (fractions abs, T and rho_v rel) {'ice_fraction': '2.2e-16', 'gas_fraction': '1.7e-16', 'T': '1.4e-14', 'rho_v': '0.0e+00'} ; non-finite [] ; grain-edge non-finite [] ; pore_mask in any map: False\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_roundtrip', 'rerun_ok': True, 'rerun_printed': \"ROUNDTRIP: 20 states, pore_mask fixed, T in deg C ; fields->contract->fields max rel "
+    }
+  ],
+  "exit": 1
+}

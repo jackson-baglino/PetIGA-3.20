@@ -7,7 +7,7 @@ weeks (LOG.md keeps the history), and never let it pass about 150 lines.
 Run-level detail lives in `studies/cryosuction/RUNS.md`; session history in
 `LOG.md`; the plan itself in the iCloud folder below.
 
-**Last updated:** 2026-11-17 (session 6475a664)
+**Last updated:** 2026-12-05 (session 78e1f097)
 
 ## Goal and deadline
 
@@ -150,6 +150,67 @@ Hypotheses: the user writes them; none recorded yet.
   pair in the shakedown. The enceladus 200k optimum is for 24 M DoF meshes.
 
 ## Done recently
+- 2026-12-05 (session 78e1f097): deck v10 (2026-AGU/BaglinoJackson_AGU2026_draft_v10.pptx, from v9; scratch/patch_deck_v10.py):
+  slide 2 Mars photo now Mellon et al. 2009 Fig. 2a (Dodo-Goldilocks trench), replacing Sizemore et al. 2015 Fig. 1.
+- 2026-12-04 (session 78e1f097): deck v9 (2026-AGU/BaglinoJackson_AGU2026_draft_v9.pptx, from the user's v8 with
+  the advisor's notes; scratch/patch_deck_v9.py): titles anchored at the top (slide master); zoom slide laid out;
+  w(t) on the validation photo and movie; grains and dogbones as two movies each, played in sequence, one color bar;
+  driving forces v7 (figures/driving_forces); word labels on the harvesting movie (movies/2026-12-04_v9).
+- 2026-12-04 (session 78e1f097): deck v8 (2026-AGU/BaglinoJackson_AGU2026_draft_v8.pptx, from the user's edited v7;
+  scratch/patch_deck_v8.py): every movie and figure built at its placed width, nothing below 14 pt as seen (registry
+  placed_width_in; movies/2026-12-04_v8; gibbs_thomson/v6; driving_forces_v6_bars); sentence-case titles; slide 9
+  two movies played in sequence. Not checked: the double-well and interface figures' sources (~14 pt by eye).
+- 2026-12-04 (session 78e1f097): deck v7 (2026-AGU/BaglinoJackson_AGU2026_draft_v7.pptx; scratch/patch_deck_v7.py):
+  v6 (two 60 deg dogbones on one slide, 90 deg dogbones out) plus a Backup section with every slide removed since the
+  version-2 draft and the type 5 ice bridge, straight pore vs 40 um throat at 0.84 K/m (no run shows a full stop in a
+  throat; resume commands given to the user). User now says 'ice bridge' for 'lens'.
+- 2026-12-04 (session 78e1f097): deck v5 (iCloud 2026-AGU/BaglinoJackson_AGU2026_draft_v5.pptx, 18 slides; v4
+  untouched) from the user's change list (docs/Prompts/Slides_v2_prompt.docx) and the v4 speaker-note feedback,
+  built by 2026-AGU/scratch/patch_deck_v5.py. New: side-by-side grains movie (slides kind domain_pair,
+  movies/2026-12-04/), driving forces v5, lens figures with labelled grains (figures/gibbs_thomson/v5),
+  Demmenie Fig. 2f (figures/demmenie_experiment), IguanaTex-tagged equations. Open: movies placed at 7.6-9 in
+  show fonts at 8-10 pt (rules assume 12.67 in); no type 7 run with all ice at 60 deg (C1 caps start at 40).
+- 2026-12-03 (session 78e1f097): slide movie system `slides/` (rules in slide_rules.toml, build with
+  `venv_cryosuction/bin/python slides/build_media.py --all`; commits e5de296e, a6524157). All ten deck v4
+  movies re-rendered under the rules into iCloud 2026-AGU/movies/2026-12-03/ (deck untouched; the user swaps
+  them in). The new droplet pair (isothermal closed box; 0.8 K/m, big droplet warm; batch type2v2) replaces
+  the old caps movies on slides 11-12. Type 7 peak-flux mismatch resolved: plot_collector_flux.py takes a
+  sample-weighted 1-day mean (counts the start-up transient once per step); the time-weighted 7186 ug/m/day
+  is right, the two agree to 0.1 % after day 2. plot_collector_flux.py itself not changed (user to decide).
+- 2026-11-30 (session a5ef046c): AGU v3 Gibbs-Thomson slide: ice-lens figures (flat / convex /
+  concave) from iCloud 2026-AGU/figures/gibbs_thomson/make_ice_lens_gt_figures.py; sharp vs diffuse
+  interface figures (figures/interface_models/). Zotero: 9 experiment papers added; user's manual
+  duplicate cleanup pending.
+- 2026-11-30: AGU movie of the saturated grain pair (tangent-start Demmenie run, a = 0.289 inside
+  0.26-0.33): iCloud 2026-AGU/movies/grain_pair_sintering_demmenie.mp4 (1080p H.264, 15 s, 0.4 MB);
+  script enceladus_DSM/studies/molaro_2019/demmenie/movie_demmenie_slide.py (d0b5f14e). The
+  pre-necked run (6 Oct) fits a = 0.212, outside the range: not for the validation slide.
+- 2026-11-30: AGU deck v4 (iCloud 2026-AGU/BaglinoJackson_AGU2026_draft_v4.pptx; v3 untouched): movie,
+  domain schematic (figures/demmenie_domain/) and Demmenie bullets on the validation slide; deck reordered
+  into Motivation / Phase-field model / Simulation results / Conclusions with a new Conclusions slide.
+  Later the same day: six movie filler slides (cap pair iso and G, wedge, dogbone low/high G, type 7
+  collector flux) and a driving-forces chart (figures/driving_forces/, values from supersat_compare.py)
+  added after the validation slide. Same day, replaced by the result slides: 9 movies from
+  postprocess/slide_movie.py (driver: iCloud 2026-AGU/movies/make_slide_movies.sh; type 2 caps iso and
+  G 3.2, wedges theta 90/60, four dogbones wc 80, type 7 C1 G20 with the collector flux), driving-force
+  cards (figures/driving_forces/make_driving_forces_versions.py, 3 versions), slides built by
+  2026-AGU/scratch/build_results_slides.py with LaTeX equations (checked by a PowerPoint PDF export).
+  Revised same day (user): slide 4 Gibbs-Thomson equation native with labelled terms; slide 6 figure
+  without the 5-95 % label, width bar along the normal; wedges 4 s; wedge theta 60 slide hidden; driving
+  forces back to a bar chart with sketches (v4); 'ice droplet' for caps; one dogbone movie per slide.
+  That rebuild erased the user's own edits (Conclusions, slides 3/6/9/13); restored 14:19 from the
+  user's 14:03 save with only the requested changes patched in (2026-AGU/scratch/patch_deck.py);
+  build_results_slides.py retired. Edit the deck only by patching the user's latest file.
+  2026-12-03: user starts the next deck version from talk feedback. Was open: type 7 peak-flux mismatch
+  (7186 vs 21558 ug/m/day; resolved 2026-12-03, see the slide movie entry above).
+- 2026-12-03: type 2 v2 (9 droplet reruns, R 150/50 um) finished, downloaded, postprocessed 9/9;
+  not yet analyzed. Next deck: slide figures via the enceladus_DSM figure system; rename droplet/lens
+  (group feedback: droplet implies water, lens implies a large body).
+- 2026-11-22: ME295 assignment 5 on Kachmar & Ehlmann 2026 (Hapke ice-regolith spectra): summary, writeup and
+  transcript in the course folder (Assignments/Assignment5). Hapke model reproduced from the paper (spectra within
+  4e-5 of the authors' CaltechDATA outputs) in lunar_regolith_DSM/studies/hapke_kachmar2026 on branch
+  agents-hapke-trial (worktree .claude/worktrees/hapke-agents), with new mathematician tasks T41/T42 and a D1
+  discovery prototype: awaiting the user's review before merge. Reading list on the retreating ice front (Q5).
 - 2026-11-17: type 7 v5 (13 runs) downloaded, postprocessed, low-res movies; results in RUNS.md (ice
   empties from the collector inward; G 20 changes harvest time by -7..+18 %; C1 warm dead end to resume).
   Type 7S built (21 runs, `type7sat_tests.txt`, preflight OK): saturated vapor, collector saturated at its

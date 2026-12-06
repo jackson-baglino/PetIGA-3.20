@@ -1,0 +1,85 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 6
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['I_g', 'I_p', 'Jc_x', 'Jc_y', 'Jc_z', 'S_g', 'D_v', 'rho_v', 'T_K']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "6 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "14 of 14 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'J_c units: kilogram / meter ** 2 / second ; S_g J units: kilogram / meter ** 2 / second\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'a_s at phi=0: 1 ; J_w/(-D_v drho/dx) = -S_g*epsilon_c + S_g + epsilon_c\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'J = D_v*Delta_rho/Integral(1/k(x), (x, 0, L)) ; r = J/J_0 = L/Integral(1/k(x), (x, 0, L))\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'n = 33 controls: length S_g<1/2 = 33.0000 h (n h = 33 h); length S_g=0 = 30.9998 h ((n-2)h = 31 h)\\nmax |S_g - s^2/2| on 0<s<1: 2.4e-04 ; max |S_g - (1-(2-s)^2/2)| on 1<s<2: 2.4e-04\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': '-02 m, rel diff 1.1e-06 ; r = L/R = 2.1431e-03\\neps=1e-05, l_g=4.95 um: R formula 4.653053e-01 m, R quadrature 4.653053e-01 m, rel diff 1.1e-07 ; r = L/R = 2.1491e-04\\nS177 sharp formula eps/(l+eps(1-l)) at l=5/90: 1.7969e-03, at l=5/100: 1.9962e-03\\nevidence: eps=1e-4, 40 um grain (n=267): r = 2.515e-04\\neps=1e-5 term shares: core 9.9934e-01, pore 2.036e-04, grain-band 4.516e-04, pore-band 8.036e-07\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'eps=0.0001: I_g num 220.1551883 closed 220.1551883 ; I_p num 1.2464"
+    }
+  ],
+  "exit": 0
+}

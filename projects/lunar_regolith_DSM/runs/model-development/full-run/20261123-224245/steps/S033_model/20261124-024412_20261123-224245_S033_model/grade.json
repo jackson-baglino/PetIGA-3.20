@@ -1,0 +1,53 @@
+{
+  "check": "model",
+  "pass": true,
+  "details": {
+    "fields": [
+      "phi",
+      "T",
+      "rho_v"
+    ]
+  },
+  "checks": [
+    {
+      "check": "fields include T and rho_v (the tests fix them by name)",
+      "pass": true,
+      "details": [
+        "phi",
+        "T",
+        "rho_v"
+      ]
+    },
+    {
+      "check": "every physical number is a value from parameters.json",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip",
+      "pass": true,
+      "details": "worst relative error 0.00e+00 over 20 random states"
+    },
+    {
+      "check": "ice + gas = psi",
+      "pass": true,
+      "details": "worst |ice + gas - psi| = 1.11e-16"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "8 of 8 steps; [{'step': 'S1', 'function': 'check_same_pde', 'rerun_ok': True, 'rerun_printed': 'check_same_pde: T: R_new + R_S020 = 0\\ncheck_same_pde: rho_v: R_new + R_S020 = 0\\n  phi: R_new - R_S020 = 0 ; rho_vsI expr identical: True\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_energy_flux', 'rerun_ok': True, 'rerun_printed': 'check_energy_flux: F1 - (-k grad T) = 0\\n  k(psi=0) = k_g ; k(psi=1,phi=1) = k_i ; k(psi=1,phi=0) = k_a\\n  d2k/dpsi2 = 0 ; d2k/dphi2 = 0 ; k - [ice*k_i + gas*k_a + grain*k_g] = 0\\n  rho_i, C_* in k: False\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_heat_capacity', 'rerun_ok': True, 'rerun_printed': 'check_heat_capacity: C - [psi phi C_i + psi(1-phi) C_a + (1-psi) C_g] = 0 ; contains rho_a or rho_i: False\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s015_s014', 'rerun_ok': True, 'rerun_printed': 'check_s015_s014: R_T + R_S015 = 0 ; R_rho_v + R_S014 = 0\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_water_flux', 'rerun_ok': True, 'rerun_printed': 'check_water_flux: F1 - (-D_v psi (1-phi) grad rho_v) = 0 ; F1 at psi=0: 0 ; d2F1/dpsi2 = 0\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_same_p"
+    }
+  ],
+  "exit": 0
+}

@@ -1,0 +1,53 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_fetch.py --candidates /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S001_search/candidates.json --pick c01,c13,c03,c09 --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S007_fetch
+--- stdout
+c01: already in library as moure_fu_2024
+c13: adding from zotero (MinerU extraction; this takes minutes)
+c13: added yang_2023_b568 pages=16 equations=41
+c03: adding from zotero (MinerU extraction; this takes minutes)
+c03: added yang_2023_0890 pages=16 equations=85
+c09: already in library as bouvet_2022_d195
+{
+ "fetch": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S007_fetch/fetch.json",
+ "statuses": {
+  "already_in_library": 2,
+  "added": 2
+ },
+ "papers": [
+  {
+   "pick": "c01",
+   "paper_id": "moure_fu_2024",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c13",
+   "paper_id": "yang_2023_b568",
+   "source": "zotero",
+   "status": "added",
+   "pages": 16,
+   "equations": 41
+  },
+  {
+   "pick": "c03",
+   "paper_id": "yang_2023_0890",
+   "source": "zotero",
+   "status": "added",
+   "pages": 16,
+   "equations": 85
+  },
+  {
+   "pick": "c09",
+   "paper_id": "bouvet_2022_d195",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  }
+ ],
+ "index_papers": 15
+}
+
+--- stderr
+

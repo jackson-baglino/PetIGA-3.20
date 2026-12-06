@@ -1,4 +1,4 @@
-# Work order: M9 student review (beth-writer, review mode)
+# Work order: M9 student review (daphne-writer, review mode)
 
 Read only `{doc}`. You are a graduate student who must learn this model from the document alone.
 1. Redo the reduction of the equations to the case without grains (or the toy's stated check) using only

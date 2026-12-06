@@ -1,0 +1,115 @@
+{
+ "id": "RP_W",
+ "claim": "Water is conserved: in a closed box with a flat grain wall, a 90 deg half-disk of ice (radius 5 um) resting on it with the ice field continued into the grain, and gas at 99 % of saturation, the ice sublimates until the gas reaches its equilibrium with the ice (within 10 % of the starting gap), and total water rho_i int(ice) + int(gas rho_v) changes by at most 2 % of the water that changed phase. Judged (2026-12-04) on the water the model itself stores (rho_i q_c + rho_v A_v at the Gauss points, stored_water.py): it changes by at most 2 % of the water that changed phase; and the output fractions follow it to 50 % of that water.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 4,
+  "wall_minutes": 30.0,
+  "grid": [
+   240,
+   140,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 100800,
+  "dofs_per_rank": 25200
+ },
+ "started": "20261205-101822",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S232_test/RP_W/20261205-101822_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S232_test/RP_W/runs/r3_CA_box24x14um_N240x140/2026-12-05__10.18.23_r3_closed_20s_md_RP_W",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S232_test/RP_W/runs/r3_CA_box24x14um_N240x140/2026-12-05__10.18.23_r3_closed_20s_md_RP_W",
+  "snap_first": "contract_00000.dat",
+  "snap_last": "contract_00051.dat",
+  "dV": 1.8163771606653958e-15,
+  "dW": -1.2810786515892687e-14,
+  "dW_over_dV": -7.052933054498271,
+  "tol": 0.02,
+  "u_start": -0.010000000000000009,
+  "u_end": 0.0002366566173350737,
+  "u_eq": 0.00020303,
+  "sat_frac": 0.1,
+  "saturated": true,
+  "dW_over_ice": -3.5445240312436925e-07,
+  "energy_balance": -0.0517392568194277,
+  "dT_mean_K": -1.6866388293363172e-05,
+  "stored_dM": 7.940933880509066e-23,
+  "dV_qp": 1.8163724970841606e-15,
+  "stored_dM_over_dV": 4.3718641926459026e-08,
+  "output_minus_stored_over_dV": 0.4018188686002815,
+  "out_tol": 0.5,
+  "stored_series": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1e-05,
+    -1.3234889800848443e-23
+   ],
+   [
+    2.2483838728697956,
+    0.0
+   ],
+   [
+    5.3317995143655725,
+    0.0
+   ],
+   [
+    7.110078924404494,
+    0.0
+   ],
+   [
+    8.888358334443415,
+    6.617444900424222e-24
+   ],
+   [
+    10.666637744482337,
+    -1.3234889800848443e-23
+   ],
+   [
+    12.444917154521258,
+    -2.6469779601696886e-23
+   ],
+   [
+    14.22319656456018,
+    3.970466940254533e-23
+   ],
+   [
+    16.0014759745991,
+    7.940933880509066e-23
+   ],
+   [
+    19.26012727425323,
+    7.279189390466644e-23
+   ],
+   [
+    20.246763411109644,
+    7.940933880509066e-23
+   ]
+  ],
+  "node_count_dW_over_dV": -7.052933054498271,
+  "conservation_ok": true,
+  "output_ok": true,
+  "pass": true,
+  "exit": 0
+ },
+ "pass": true,
+ "wall_seconds": 147.6
+}

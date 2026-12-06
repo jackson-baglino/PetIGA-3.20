@@ -1,0 +1,636 @@
+{
+  "status": "done",
+  "result_expr": "(2*(1 - 2*phi(x, y, z, t))*(1 - phi(x, y, z, t))*phi(x, y, z, t)*psi(x, y, z, t) - 30*(1 - phi(x, y, z, t))**2*(rho_v(x, y, z, t)/rho_vs(T(x, y, z, t)) - 1)*lam_c(T(x, y, z, t))*phi(x, y, z, t)**2*psi(x, y, z, t) + (delta_w + (1 - delta_w)*psi(x, y, z, t))*(G_lim(phi_t(x, y, z, t), rho_v(x, y, z, t), T(x, y, z, t)) + phi_t(x, y, z, t))*tau_phi(T(x, y, z, t)) - Derivative(W**2*psi(x, y, z, t)*Derivative(phi(x, y, z, t), x), x) - Derivative(W**2*psi(x, y, z, t)*Derivative(phi(x, y, z, t), y), y) - Derivative(W**2*psi(x, y, z, t)*Derivative(phi(x, y, z, t), z), z) - 2**(1/2)*W*cos_theta*phi(x, y, z, t)*(1 - phi(x, y, z, t))*(Derivative(psi(x, y, z, t), x)**2 + Derivative(psi(x, y, z, t), y)**2 + Derivative(psi(x, y, z, t), z)**2)**(1/2), cos_theta_rec - cos_theta + 0.2235172*cos_theta**2*W**2*chi_c/xi_g + xi_g**2*dchim_dy - K_pin)",
+  "result_latex": "\\begin{aligned}&R_2^{w}=w\\,\\tau_\\phi(T)\\big(\\phi_t+G_{lim}\\big)-\\nabla\\cdot(\\psi W^2\\nabla\\phi)+\\psi f'(\\phi)-\\psi\\lambda_c(T)g'(\\phi)\\Big(\\frac{\\rho_v}{\\rho_{vs}(T)}-1\\Big)-\\sqrt2\\,W\\cos\\theta\\,\\phi(1-\\phi)\\,|\\nabla\\psi|=0,\\\\&R_\\theta=\\cos\\theta_{rec}-\\cos\\theta+\\tfrac{\\ln2}{2}\\Big(\\tfrac{\\pi^2}{6}-1\\Big)\\cos^2\\theta\\,\\frac{W^2\\chi_c}{\\xi_g}+\\xi_g^2\\frac{d\\chi_m}{dy}-K_{pin}=0\\end{aligned}",
+  "symbols": [
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "ice phase field phi(x,y,z,t), 1 in ice, 0 in gas (S039, S043)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "phi_t",
+      "latex": "\\phi_t",
+      "meaning": "auxiliary field equal to d(phi)/dt (S043)",
+      "units": "s^-1",
+      "typical": 1e-05
+    },
+    {
+      "name": "psi",
+      "latex": "\\psi",
+      "meaning": "smoothed pore indicator of S043 R_psi, psi(x,y,z,t): 1 in pore, 0 in grain, 1/2 at a flat wall",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "vapor density field (S043)",
+      "units": "kg m^-3",
+      "typical": 6e-07
+    },
+    {
+      "name": "T",
+      "latex": "T",
+      "meaning": "temperature field (S043)",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}(T)",
+      "meaning": "saturation vapor density over flat ice, S038 (claim murphy_2005_322a-c001)",
+      "units": "kg m^-3",
+      "typical": 6e-07
+    },
+    {
+      "name": "tau_phi",
+      "latex": "\\tau_\\phi(T)",
+      "meaning": "phase-field relaxation time, S041 R2 / S043 R_6",
+      "units": "s",
+      "typical": 20000
+    },
+    {
+      "name": "lam_c",
+      "latex": "\\lambda_c(T)",
+      "meaning": "coupling constant sqrt(2) W/(6 d_0), S041 R1 / S043 R_5",
+      "units": "1",
+      "typical": 124
+    },
+    {
+      "name": "G_lim",
+      "latex": "G_{lim}(\\phi_t,\\rho_v,T)",
+      "meaning": "growth limiter of S039/S043",
+      "units": "s^-1",
+      "typical": 0
+    },
+    {
+      "name": "W",
+      "latex": "W",
+      "meaning": "ice-gas interface width (numerical length, S031/S039)",
+      "units": "m",
+      "typical": 7e-07
+    },
+    {
+      "name": "xi_g",
+      "latex": "\\xi_g",
+      "meaning": "smoothing length of the grain surface in psi (numerical length, S043)",
+      "units": "m",
+      "typical": 5e-07
+    },
+    {
+      "name": "delta_w",
+      "latex": "\\delta_w",
+      "meaning": "storage-weight regularization of S043 (w = delta_w + (1 - delta_w) psi)",
+      "units": "1",
+      "typical": 1e-06
+    },
+    {
+      "name": "w_wt",
+      "latex": "w",
+      "meaning": "storage weight delta_w + (1 - delta_w) psi (S043)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "theta",
+      "latex": "\\theta",
+      "meaning": "prescribed Young contact angle measured through the ice, run condition 20 to 160 degrees (parameters.json)",
+      "units": "1",
+      "typical": 1.571
+    },
+    {
+      "name": "cos_theta",
+      "latex": "\\cos\\theta",
+      "meaning": "cosine of the prescribed contact angle, a run condition supplied by the solver (written as one symbol because cos is not an allowed name in result_expr)",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "cos_theta_rec",
+      "latex": "\\cos\\theta_{rec}",
+      "meaning": "cosine of the recovered macroscopic contact angle: the angle at which the outer (sharp) ice surface, extrapolated to the nominal wall psi = 1/2, meets the wall",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "chi_c",
+      "latex": "\\chi_c",
+      "meaning": "meridional curvature of the ice surface at the contact line (in 2D, the curvature of the ice surface; for a cap, 1/R)",
+      "units": "m^-1",
+      "typical": 100000
+    },
+    {
+      "name": "dchim_dy",
+      "latex": "\\frac{d\\chi_m}{dy}",
+      "meaning": "wall-normal derivative of the meridional curvature of the ice surface at the contact line (zero for a circular or spherical cap)",
+      "units": "m^-2",
+      "typical": 0
+    },
+    {
+      "name": "K_pin",
+      "latex": "K_{pin}",
+      "meaning": "pinning offset in cos(theta) from the frozen phase-field tail inside the grain where psi is of order delta_w; |K_pin| <~ 2 delta_w",
+      "units": "1",
+      "typical": 1e-06
+    },
+    {
+      "name": "gamma_iv",
+      "latex": "\\gamma_{iv}",
+      "meaning": "ice-vapor surface energy (parameters.json)",
+      "units": "J m^-2",
+      "typical": 0.109
+    },
+    {
+      "name": "gamma_rv",
+      "latex": "\\gamma_{rv}",
+      "meaning": "regolith-vapor surface energy (brief 3.7), enters only through Young's law",
+      "units": "J m^-2",
+      "typical": 0.1
+    },
+    {
+      "name": "gamma_ri",
+      "latex": "\\gamma_{ri}",
+      "meaning": "regolith-ice surface energy (brief 3.7), enters only through Young's law",
+      "units": "J m^-2",
+      "typical": 0.1
+    },
+    {
+      "name": "f_dw",
+      "latex": "f(\\phi)",
+      "meaning": "double-well potential phi^2 (1 - phi)^2 of S039 (f' = 2 phi (1 - phi)(1 - 2 phi))",
+      "units": "1",
+      "typical": 0.06
+    },
+    {
+      "name": "g_p",
+      "latex": "g'(\\phi)",
+      "meaning": "tilting derivative 30 phi^2 (1 - phi)^2 of S039",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "sigma_d",
+      "latex": "\\sigma",
+      "meaning": "surface energy of the dimensionless functional, int W^2 |phi'|^2 dn = sqrt(2) W/6",
+      "units": "m",
+      "typical": 1.65e-07
+    },
+    {
+      "name": "H_e",
+      "latex": "H",
+      "meaning": "energy density scale converting the dimensionless functional to J m^-3, gamma_iv/sigma = 3 sqrt(2) gamma_iv/W",
+      "units": "J m^-3",
+      "typical": 660000
+    },
+    {
+      "name": "f_w",
+      "latex": "f_w(\\phi)",
+      "meaning": "dimensionless wall energy per unit diffuse wall area, -sqrt(2) W cos(theta)(phi^2/2 - phi^3/3)",
+      "units": "m",
+      "typical": 5e-08
+    },
+    {
+      "name": "F_tot",
+      "latex": "\\mathcal{F}",
+      "meaning": "total interfacial free energy including the wall energy",
+      "units": "J",
+      "typical": 1e-12
+    },
+    {
+      "name": "U",
+      "latex": "U",
+      "meaning": "supersaturation rho_v/rho_vs(T) - 1 (S039)",
+      "units": "1",
+      "typical": 0.001
+    },
+    {
+      "name": "d_0",
+      "latex": "d_0(T)",
+      "meaning": "capillary length gamma_iv m_w/(rho_i k_B T)",
+      "units": "m",
+      "typical": 1.3e-09
+    },
+    {
+      "name": "n_ice",
+      "latex": "\\mathbf{n}",
+      "meaning": "unit normal of the ice surface, from ice into gas, -grad phi/|grad phi|",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "n_w",
+      "latex": "\\mathbf{n}_w",
+      "meaning": "unit wall normal into the pore, grad psi/|grad psi|",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "c_n",
+      "latex": "c",
+      "meaning": "wall-normal component n . n_w of the ice-surface normal (cosine of the local angle with the wall)",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "y_w",
+      "latex": "y",
+      "meaning": "here: distance from a flat nominal wall (psi = 1/2), positive into the pore",
+      "units": "m",
+      "typical": 1e-07
+    },
+    {
+      "name": "Phi",
+      "latex": "\\Phi(s)",
+      "meaning": "1D equilibrium profile 1/(1 + exp(sqrt(2) s)) of the S039 well, s = rho/W",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "rho_n",
+      "latex": "\\rho",
+      "meaning": "signed distance along n from the ice surface (positive into gas)",
+      "units": "m",
+      "typical": 1e-07
+    },
+    {
+      "name": "s_n",
+      "latex": "s",
+      "meaning": "scaled normal coordinate rho/W",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "p_g",
+      "latex": "p(y)",
+      "meaning": "logarithmic wall gradient d(ln psi)/dy",
+      "units": "m^-1",
+      "typical": 2000000
+    },
+    {
+      "name": "p_bar",
+      "latex": "\\bar p(y)",
+      "meaning": "p averaged across the ice interface with kernel K(s): int p(y + s W c) K(s) ds",
+      "units": "m^-1",
+      "typical": 2000000
+    },
+    {
+      "name": "K_s",
+      "latex": "K(s)",
+      "meaning": "normalized interface kernel Phi'(s)^2 / int Phi'^2 ds",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "psi_tilde",
+      "latex": "\\tilde\\psi(y)",
+      "meaning": "exp of the kernel-averaged ln psi, exp(int K(s) ln psi(y + s W c) ds)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "Psi_int",
+      "latex": "\\tilde\\Psi(y)",
+      "meaning": "int_{-inf}^{y} psi_tilde dy'",
+      "units": "m",
+      "typical": 1e-06
+    },
+    {
+      "name": "chi",
+      "latex": "\\chi",
+      "meaning": "total curvature of the ice surface, positive where the ice is convex",
+      "units": "m^-1",
+      "typical": 200000
+    },
+    {
+      "name": "chi_m",
+      "latex": "\\chi_m(y)",
+      "meaning": "meridional curvature of the ice surface (in the plane spanned by n and n_w)",
+      "units": "m^-1",
+      "typical": 200000
+    },
+    {
+      "name": "kappa_p",
+      "latex": "\\kappa_p(y)",
+      "meaning": "second principal curvature of the ice surface in 3D (zero in 2D)",
+      "units": "m^-1",
+      "typical": 100000
+    },
+    {
+      "name": "chi_0",
+      "latex": "\\chi_0",
+      "meaning": "curvature set by the far-field supersaturation, U/d_0",
+      "units": "m^-1",
+      "typical": 200000
+    },
+    {
+      "name": "ell_ex",
+      "latex": "\\ell_{ex}",
+      "meaning": "excess length int (psi_tilde - H) dy of the kernel-averaged wall indicator",
+      "units": "m",
+      "typical": -2e-07
+    },
+    {
+      "name": "mu_2",
+      "latex": "\\mu_2",
+      "meaning": "second moment of K(s), pi^2/6 - 1 = 0.644934",
+      "units": "1",
+      "typical": 0.645
+    },
+    {
+      "name": "H_step",
+      "latex": "H(y)",
+      "meaning": "Heaviside step, 1 in the pore",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "chi_ph_w",
+      "latex": "\\chi_{ph}^{w}",
+      "meaning": "phantom curvature left after the wetting term: p_bar (c - cos(theta))",
+      "units": "m^-1",
+      "typical": 0
+    },
+    {
+      "name": "R_cap",
+      "latex": "R",
+      "meaning": "radius of an ice cap or bridge surface",
+      "units": "m",
+      "typical": 1e-05
+    },
+    {
+      "name": "delta_theta",
+      "latex": "\\delta\\theta",
+      "meaning": "angle error theta_rec - theta",
+      "units": "1",
+      "typical": 0.02
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Energy scale of the phase-field functional",
+      "why": "The wall energy must be measured in the same units as the ice-vapor energy. The S039 functional $\\int[\\tfrac{W^2}{2}|\\nabla\\phi|^2+f(\\phi)]$ has the 1D equilibrium $W\\Phi'=-\\sqrt{2f}$. Its surface energy is $\\sigma=\\sqrt2W/6$, which is the same calibration as $\\lambda_c=\\sqrt2W/(6d_0)$ of S041. Setting $H\\sigma=\\gamma_{iv}$ fixes the scale.",
+      "from": [
+        "given"
+      ],
+      "operation": "integrate $W\\sqrt{2f}$ over $\\phi\\in(0,1)$",
+      "latex": "\\sigma=\\int_0^1W\\sqrt{2f(\\phi)}\\,d\\phi=\\frac{\\sqrt2}{6}W,\\qquad H=\\frac{\\gamma_{iv}}{\\sigma}=\\frac{3\\sqrt2\\,\\gamma_{iv}}{W}",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1: int sqrt(2f) dphi = sqrt(2)/6 ; H = gamma_iv/(sigma W) = 6.6064e+05 ; 3 sqrt2 gamma_iv/W = 6.6064e+05"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Wall energy consistent with Young's law",
+      "why": "A wall free energy that depends only on the phase-field value at the solid enters as a surface integral (claims junseokkim_2012_2527-c003, -c004, -c026). In the diffuse-domain form, the surface delta is replaced by $|\\nabla\\psi|$ (claim yu_chen_thornton_2012-c021). I chose the cubic $f_w$ so that (i) its jump from gas to ice is $(\\gamma_{ri}-\\gamma_{rv})/H$, Young's law (brief 3.7; claims zhang_2016_4685-c004, junseokkim_2012_2527-c001), and (ii) $f_w'=-W\\cos\\theta\\sqrt{2f}$. The $[0,1]$ normalization is my own.",
+      "from": [
+        "S1",
+        "given",
+        "A2"
+      ],
+      "operation": "define $f_w$ and evaluate $H[f_w(1)-f_w(0)]$",
+      "latex": "\\mathcal{F}=H\\!\\int_\\Omega\\Big[\\psi\\Big(\\tfrac{W^2}{2}|\\nabla\\phi|^2+f\\Big)+|\\nabla\\psi|f_w(\\phi)\\Big]dV,\\quad f_w=-\\sqrt2W\\cos\\theta\\Big(\\tfrac{\\phi^2}{2}-\\tfrac{\\phi^3}{3}\\Big),\\quad H[f_w(1)-f_w(0)]=-\\gamma_{iv}\\cos\\theta=\\gamma_{ri}-\\gamma_{rv}",
+      "check": {
+        "function": "check_s2",
+        "printed": "S2: f_w'(phi) = sqrt(2)*W*c*p*(p - 1) ; f_w(1)-f_w(0) = -sqrt(2)*W*c/6 ; H*(f_w(1)-f_w(0)) / gamma_iv = -c ; f_w' + W c sqrt(2f) = 0"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Variation of the wall energy",
+      "why": "The wall term contains no gradient of $\\phi$, so its variational derivative is local. A finite-difference functional derivative on a 1D grid ($\\theta=20^\\circ$) confirms it.",
+      "from": [
+        "S2"
+      ],
+      "operation": "variational derivative $\\delta/\\delta\\phi$ of $\\int|\\nabla\\psi|f_w(\\phi)\\,dV$",
+      "latex": "\\frac{\\delta}{\\delta\\phi}\\int_\\Omega|\\nabla\\psi|f_w(\\phi)\\,dV=|\\nabla\\psi|f_w'(\\phi)=-\\sqrt2\\,W\\cos\\theta\\,\\phi(1-\\phi)\\,|\\nabla\\psi|",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: functional derivative FD = -0.2314031147, |grad psi| f_w' = -0.2314031146"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Wetted phase-field residual",
+      "why": "The S043 residual $R_2$ is the variational derivative of the $\\psi$-weighted functional plus relaxation and tilt. The contact-angle term is added to the Allen-Cahn driving force, as in the smoothed-boundary method (claims yu_chen_thornton_2012-c022, -c083). All terms are dimensionless. Where there are no grains, $|\\nabla\\psi|=0$ and $R_2$ of S043 is recovered exactly, so the S041/S042 thin-interface results are unchanged. The wetting term does not enter the mass or energy balances, so S043 conservation is untouched.",
+      "from": [
+        "S3",
+        "given"
+      ],
+      "operation": "add $|\\nabla\\psi|f_w'(\\phi)$ to $R_2$ of S043",
+      "latex": "R_2^{w}=w\\tau_\\phi(\\phi_t+G_{lim})-\\nabla\\cdot(\\psi W^2\\nabla\\phi)+\\psi f'(\\phi)-\\psi\\lambda_cg'(\\phi)U-\\sqrt2\\,W\\cos\\theta\\,\\phi(1-\\phi)|\\nabla\\psi|",
+      "check": {
+        "function": "check_s4",
+        "printed": "S4: units of R_2 terms: all 'dimensionless' (relaxation, gradient, f', tilt, wetting); grain-free limit |grad psi| = 0 removes the wetting term: 0.0. check_result: R_2(new) - R_2(S043) at psi=1: 0"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Exact equilibrium at the prescribed angle",
+      "why": "Take a flat wall ($\\psi=\\psi(y)$), a flat ice surface and $U=0$. The tilted profile whose normal satisfies $\\mathbf n\\cdot\\mathbf n_w=\\cos\\theta$ makes $R_2^w$ vanish identically, for any $\\psi(y)$ and any $W$, $\\xi_g$. The S043 phantom curvature $\\psi'\\partial_y\\phi$ is cancelled pointwise by the wall term. Tilting by $10^\\circ$ breaks it. This is my own result.",
+      "from": [
+        "S4",
+        "A3"
+      ],
+      "operation": "substitute $\\phi=\\Phi((x\\sin\\theta+y\\cos\\theta)/W)$ into $R_2^w$ with $\\phi_t=0$, $U=0$",
+      "latex": "R_2^{w}\\Big[\\phi=\\Phi\\Big(\\tfrac{x\\sin\\theta+y\\cos\\theta}{W}\\Big),\\psi=\\psi(y)\\Big]=0,\\qquad \\mathbf n\\cdot\\mathbf n_w=\\cos\\theta",
+      "check": {
+        "function": "check_s5",
+        "printed": "S5: max |R_2| of tilted profile at theta = 20, 90, 160 deg (pore, grain, arbitrary psi): 4.0e-16, 2.8e-17, 2.5e-16 | 4.4e-16, 5.6e-17, 1.7e-16 | 3.9e-16, 6.9e-18, 2.8e-17; wrong angle (theta+10 deg): 0.0119, 0.0288, 0.0072"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Interface balance with curvature: phantom curvature removed",
+      "why": "For a curved ice surface, divide by $\\psi$, use the inner profile $\\phi=\\Phi(\\rho/W)$, and project on $\\Phi'$ (S041 solvability). The two $p$-terms combine into $Wp\\Phi'(c-\\cos\\theta)$. The S043 phantom curvature $\\chi_{ph}=p\\,c$ (S043.Q4) is replaced by $\\bar p(c-\\cos\\theta)$, which vanishes where the surface meets the wall at $\\theta$. The calibration $\\int\\Phi'^2=\\sqrt2/6$, $\\int g'\\Phi'=-1$ gives $\\chi_0=U/d_0$.",
+      "from": [
+        "S4",
+        "S5",
+        "given",
+        "A3"
+      ],
+      "operation": "inner expansion of $R_2^w/\\psi$ and projection on $\\Phi'$",
+      "latex": "\\chi+\\bar p(y)\\,(c-\\cos\\theta)=\\chi_0\\equiv\\frac{U}{d_0},\\qquad \\bar p(y)=\\int K(s)\\,p(y+sWc)\\,ds,\\quad p=\\frac{d\\ln\\psi}{dy},\\quad K=\\frac{\\Phi'^2}{\\int\\Phi'^2ds}",
+      "check": {
+        "function": "check_s6",
+        "printed": "S6: p-terms minus W p Phi'(c - cos theta): 0 ; int Phi'^2 ds = 0.23570226 (sqrt2/6 = 0.23570226); int g'(Phi) Phi' ds = -1.00000000 ; chi from solvability lam U/(W I0) = 7.692308e+05 ; U/d0 = 7.692308e+05"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Geometry: normal component versus curvature",
+      "why": "To turn S6 into an equation for the angle along the surface, I need how $c=n_y$ changes with height. For any plane curve, with ice on the side opposite $\\mathbf n$, $dc/dy$ equals the curvature in that plane. Here this is the meridional curvature $\\chi_m$, which is $\\chi$ in 2D.",
+      "from": [
+        "A3"
+      ],
+      "operation": "differentiate $n_y=-X'/\\sqrt{1+X'^2}$ of a curve $x=X(y)$",
+      "latex": "\\frac{dc}{dy}=\\chi_m,\\qquad \\chi=\\chi_m+\\kappa_p",
+      "check": {
+        "function": "check_s7",
+        "printed": "S7: d(n_y)/dy - kappa on a sample curve: 1.4e-17, 0.0e+00, 6.4e-19 ; circle R=5: n_y at wall = 0.939693, 0, -0.939693 for theta = 20, 90, 160 and dn_y/dy = 0.2 = 1/R"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Angle along the surface: a linear ODE",
+      "why": "Substituting S7 into S6 gives a first-order linear ODE for $c(y)$. Its integrating factor is $\\tilde\\psi=\\exp\\int\\bar p$. The constant $K_{pin}$ is set deep in the grain (S12). The check uses $\\tilde\\psi=\\psi$ and $\\chi_m=\\chi_0$.",
+      "from": [
+        "S6",
+        "S7"
+      ],
+      "operation": "substitute S7 into S6 and integrate with integrating factor $\\tilde\\psi$",
+      "latex": "\\frac{dc}{dy}+\\bar p\\,(c-\\cos\\theta)=\\chi_0-\\kappa_p\\ \\Rightarrow\\ c(y)=\\cos\\theta+\\frac{1}{\\tilde\\psi(y)}\\Big[\\int_{-\\infty}^{y}\\tilde\\psi\\,\\chi_m\\,dy'+K_{pin}\\Big]",
+      "check": {
+        "function": "check_s8",
+        "printed": "S8: max |c' + p (c - cos) - chi0| over y in (-15 xi, 15 xi) at theta=20,90,160: 8.3e-08, 8.3e-08, 8.3e-08"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Sharp-interface limit: angle recovered exactly",
+      "why": "As $W\\to0$, $\\tilde\\psi=\\psi$. Far in the pore, $c\\to\\cos\\theta+\\chi_0(y+\\int(\\psi-H)dy)$, and the S043 Helmholtz profile has zero net excess (S043 S2). The outer circle therefore meets the nominal wall at exactly $\\theta$, at every angle from $20^\\circ$ to $160^\\circ$, and to all orders in $\\xi_g\\chi_0$ for constant $\\chi_m$.",
+      "from": [
+        "S8",
+        "given"
+      ],
+      "operation": "take $y\\gg\\xi_g$ in S8 with $\\tilde\\psi=\\psi$, $K_{pin}=0$, and compare with the sharp circle $c=\\cos\\theta_{rec}+\\chi_0y$",
+      "latex": "\\cos\\theta_{rec}-\\cos\\theta=\\chi_0\\int_{-\\infty}^{\\infty}(\\psi-H)\\,dy=0",
+      "check": {
+        "function": "check_s9",
+        "printed": "S9: int (psi - H) dy = 2.78e-17 (xi = 0.50); Psi(y)-y at y = 20 xi: 5.15e-10 ; cos(theta_rec) - cos(theta) from far-field extrapolation at theta=20,90,160: 2.164e-09 (all three)"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Finite interface width: leading error",
+      "why": "For $W\\ll\\xi_g$, expand the kernel average: $\\ln\\tilde\\psi=\\ln\\psi+\\tfrac12\\mu_2W^2c^2(\\ln\\psi)''$. Then $\\ell_{ex}=\\tfrac12\\mu_2W^2\\cos^2\\theta\\int\\psi(\\ln\\psi)''dy$, with $\\int\\psi(\\ln\\psi)''=-\\ln2/\\xi_g$ for the Helmholtz profile and $\\mu_2=\\pi^2/6-1$. Full kernel quadrature agrees at $W/\\xi_g=0.05$ to $0.2$. The error vanishes at $90^\\circ$, where the interface has no extent normal to the wall. Derivation mine.",
+      "from": [
+        "S8",
+        "S6"
+      ],
+      "operation": "Taylor expansion of the kernel average to $O(W^2)$; quadrature of $\\int\\psi(\\ln\\psi)''$",
+      "latex": "\\cos\\theta_{rec}-\\cos\\theta=\\chi_c\\,\\ell_{ex},\\qquad \\ell_{ex}=-\\frac{\\ln2}{2}\\Big(\\frac{\\pi^2}{6}-1\\Big)\\cos^2\\theta\\,\\frac{W^2}{\\xi_g}+O\\Big(\\frac{W^4}{\\xi_g^3}\\Big)",
+      "check": {
+        "function": "check_s10",
+        "printed": "S10: int psi (ln psi)'' dy = -0.693147 ; -ln2/xi = -0.693147 ; mu2 = 0.644934 ; pi^2/6 - 1 = 0.644934 ; (ln2/2) mu2 = 0.2235171 ; full vs asym ell_ex/xi: W/xi=0.05: -4.932e-04 vs -4.934e-04 (20,160 deg), 2.5e-14 vs 0 (90); W/xi=0.10: -1.971e-03 vs -1.974e-03; W/xi=0.20: -7.850e-03 vs -7.895e-03"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "Varying meridional curvature: second-order term",
+      "why": "If $\\chi_m$ varies across the wall layer (3D caps that are not spheres, or bridges), expand $\\chi_m=\\chi_c+y\\,d\\chi_m/dy$ in S8. The first moment of the excess is $-\\xi_g^2$ (S043 S2), and the second moment is zero because $\\psi-H$ is odd. For a circular or spherical cap this term is zero.",
+      "from": [
+        "S8",
+        "given"
+      ],
+      "operation": "substitute linear $\\chi_m(y)$ into S8 and take moments of $\\psi-H$",
+      "latex": "\\cos\\theta_{rec}-\\cos\\theta=\\int(\\psi-H)\\chi_m\\,dy=-\\xi_g^2\\frac{d\\chi_m}{dy}+O\\Big(\\xi_g^4\\frac{d^3\\chi_m}{dy^3}\\Big)",
+      "check": {
+        "function": "check_s11",
+        "printed": "S11: int (psi-H) y dy = -0.250000 (-xi^2 = -0.250000); int (psi-H) y^2 dy = 6.5e-15 ; offset for chi_m = a + b y: -7.500000e-03 (-b xi^2 = -7.500000e-03)"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "Pinning by the frozen tail in the grain",
+      "why": "S043 S12: where $\\psi\\lesssim\\delta_w$ the rate factor $\\psi/w$ freezes $\\phi$. So $K_{pin}$ in S8 is set where $\\psi_f\\approx\\delta_w$ rather than at $-\\infty$. Since $|c|\\le1$ there, $|K_{pin}|\\lesssim(2+\\chi_0\\xi_g)\\delta_w$. This is an estimate, not a proof; it also bounds the contact-angle hysteresis.",
+      "from": [
+        "S8",
+        "given",
+        "A4"
+      ],
+      "operation": "evaluate S8 at the freezing depth $\\psi(y_f)=\\delta_w$",
+      "latex": "|K_{pin}|\\lesssim\\big(2+\\chi_0\\xi_g\\big)\\,\\delta_w,\\qquad y_f=\\xi_g\\ln(2\\delta_w)",
+      "check": {
+        "function": "check_s12",
+        "printed": "S12: delta_w=1e-06: psi=delta_w at y=-13.12 xi; |K| <= 2.10e-06 ; delta_w=1e-05: y=-10.82 xi; |K| <= 2.10e-05"
+      }
+    },
+    {
+      "id": "S13",
+      "title": "Size of the leading angle error",
+      "why": "From S10, $\\delta\\theta=-\\delta(\\cos\\theta)/\\sin\\theta$ grows as $\\cos^2\\theta/\\sin\\theta$ toward $20^\\circ$ and $160^\\circ$. At $W=0.7$, $\\xi_g=0.5\\,\\mu$m we have $W/\\xi_g=1.4$, outside the asymptotic range, so I also give the kernel-averaged value. It is still only an estimate there.",
+      "from": [
+        "S10"
+      ],
+      "operation": "evaluate S10 and the full kernel average at sample $\\theta$ and $R$",
+      "latex": "\\delta\\theta\\approx0.2235\\,\\frac{\\cos^2\\theta}{\\sin\\theta}\\,\\frac{W^2\\chi_c}{\\xi_g}:\\ 5.7^\\circ\\ (R=5\\,\\mu\\mathrm m),\\ 1.4^\\circ\\ (R=20\\,\\mu\\mathrm m)\\ \\text{at }\\theta=20^\\circ,160^\\circ;\\ 0\\ \\text{at }90^\\circ",
+      "check": {
+        "function": "check_s13",
+        "printed": "S13: R=5um th=20: dcos asym -3.868e-02, kernel-avg -3.409e-02, dtheta 5.71 deg; th=90: 0; th=160: same as 20; R=20um th=20: dcos asym -9.671e-03, kernel-avg -8.522e-03, dtheta 1.43 deg; th=90: 0"
+      }
+    },
+    {
+      "id": "S14",
+      "title": "Collected result",
+      "why": "The model change is the single wetted residual $R_2^w$; the other S043 residuals are unchanged. The recovered-angle statement collects S9 to S12 as a residual in $\\cos\\theta_{rec}$. The check parses the string, finds no undeclared or reserved names, and shows that it differs from S043 $R_2$ only by the wetting term.",
+      "from": [
+        "S4",
+        "S9",
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "operation": "collect the equations",
+      "latex": "\\big(R_2^{w},\\ R_\\theta\\big)=0,\\quad R_\\theta=\\cos\\theta_{rec}-\\cos\\theta+0.2235\\cos^2\\theta\\frac{W^2\\chi_c}{\\xi_g}+\\xi_g^2\\frac{d\\chi_m}{dy}-K_{pin}",
+      "check": {
+        "function": "check_result",
+        "printed": "RESULT: len 2 ; unknown names [] ; reserved [] ; R_2(new) - R_2(S043) at psi=1: 0 ; R_2(new) - R_2(S043) = -sqrt(2)*W*cos_theta*(1 - phi)*sqrt(|grad psi|^2)*phi"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; $T$ from $-80$ to $0\\,^\\circ$C with differences of order 1 K; $\\theta$ from $20^\\circ$ to $160^\\circ$ (task.json, parameters.json).",
+    "A2: The S043 equations (with S041 coefficients $\\lambda_c=\\sqrt2W/(6d_0)$, $\\tau_\\phi$ and the S039 well $f=\\phi^2(1-\\phi)^2$) are given; the wetting term is a wall free energy on the diffuse wall (my reading of S045.Q1, which is not in my inputs).",
+    "A3: Thin-interface regime of S041: $W\\chi\\ll1$; locally flat wall ($\\psi=\\psi(y)$, wall curvature $\\kappa_g\\xi_g\\ll1$); static or quasi-static ice surface; the asymptotic form of S10 further needs $W\\ll\\xi_g$.",
+    "A4: $\\delta_w\\ll1$ (S043: $10^{-6}$ to $10^{-5}$); $\\phi$ is frozen where $\\psi\\lesssim\\delta_w$ (S043 S12)."
+  ],
+  "neglected": [
+    {
+      "effect": "Wall (grain-surface) curvature $\\kappa_g$",
+      "why": "Not derived. By the structure of S8, it enters through the S043 surface shift $\\xi_g^2\\kappa_g/2$ and the rotation of $\\mathbf n_w$, giving an estimated $\\delta\\cos\\theta=O(\\xi_g^2\\kappa_g(\\chi+\\kappa_g))$: about $2.5\\times10^{-3}\\cdot(1+\\chi/\\kappa_g)$ for $\\xi_g=0.5\\,\\mu$m and a $10\\,\\mu$m grain radius."
+    },
+    {
+      "effect": "Higher orders in $W/\\xi_g$ beyond S10",
+      "why": "$O(W^4\\chi/\\xi_g^3)$. At $W/\\xi_g=0.2$ the kernel average differs from the asymptotic form by 0.6%. At $W/\\xi_g=1.4$ the difference is 12%, and the kernel average itself is unproven there."
+    },
+    {
+      "effect": "Moving contact line (dynamic angle)",
+      "why": "In the bulk, the relaxation term only adds a uniform kinetic shift to $\\chi_0$ (S041). The wall layer adds the $w/\\psi$ factor, which differs from 1 by $O(\\delta_w/\\psi)$, below $10^{-4}$ where $\\psi>10^{-2}$. Not derived for fast motion, which is not expected (hours to months)."
+    },
+    {
+      "effect": "Residual phantom curvature on ice surfaces near but not touching a grain",
+      "why": "Kept in the model: $\\chi_{ph}^w=\\bar p(c-\\cos\\theta)$, decaying as $e^{-d/\\xi_g}/\\xi_g$. For a film parallel to the wall, $d_0\\chi_{ph}^w\\le(1-\\cos\\theta)\\,d_0/\\xi_g\\le5.3\\times10^{-3}$ at the wall (193 K, $\\xi_g=0.5\\,\\mu$m). It is the physical driving force for dewetting or spreading of a film thinner than a few $\\xi_g$."
+    },
+    {
+      "effect": "Wall energy in the energy balance",
+      "why": "Wetting energy changes are of order $\\gamma_{iv}$ per unit area, against $\\rho_iL_{sub}$ per unit volume. Their ratio is $\\gamma_{iv}/(\\rho_iL_{sub}\\cdot1\\,\\mu\\mathrm m)\\approx4\\times10^{-5}$, the same order already neglected in S039."
+    },
+    {
+      "effect": "Non-smoothness of $|\\nabla\\psi|$ where $\\nabla\\psi=0$",
+      "why": "$\\psi$ from S043 has $|\\nabla\\psi|>0$ almost everywhere. Where it vanishes (pore centers, symmetry lines), the term is multiplied by $|\\nabla\\psi|\\approx0$, so the kink affects only the Jacobian. A floor such as $\\sqrt{|\\nabla\\psi|^2+\\epsilon^2}$ may be needed numerically; that is not part of this derivation."
+    }
+  ],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "S045's answer and the foreman's decisions S045.Q1 and S045.Q2 are not in my inputs. I took S045.Q1 to mean a wall free energy on the diffuse wall, H int |grad psi| f_w(phi), with f_w' = -W cos(theta) sqrt(2 f), as in Yu 2012 c021/c022 and Kim 2012 c003/c004. I did not have the conditions recorded in S045.Q2; the conditions I used are A3 and A4. Please confirm that this matches S045.Q1, or pass me S045.Q2."
+    },
+    {
+      "to": "foreman",
+      "text": "Leading angle error: delta(cos theta) = -0.2235 cos^2(theta) W^2 chi/xi_g. It is zero at 90 deg, and at 20 and 160 deg it is about 5.7 deg for a 5 um cap and 1.4 deg for a 20 um cap at W = 0.7 um, xi_g = 0.5 um. It falls as xi_g grows, which pulls against the S043 bounds that want xi_g small (heat-flux error 3.75 xi_g/ell_T, leaks through thin grains). The bounds step must weigh both. The formula is asymptotic for W << xi_g; at W/xi_g = 1.4 it is only an estimate."
+    },
+    {
+      "to": "foreman",
+      "text": "Yu 2012 (claims c071, c118, c119) reports the cos(theta) error growing with the domain-interface thickness and insensitive to the phase-interface width. My analysis predicts the opposite trend for the leading term (it scales as W^2/xi_g). Their substrate profile (tanh with a 1e-5 floor) and their angle measurement differ from mine, and their error may come from discretization. A numerical cap test at two values of xi_g and W should decide this before the bounds are fixed."
+    },
+    {
+      "to": "foreman",
+      "text": "Which parts are my own: the [0,1] cubic f_w and its Young normalization (S2), the exact tilted-profile solution (S5), the ODE for the angle and its integrating factor (S6 to S8), the zero-excess result (S9), the W^2/xi_g correction (S10), the xi_g^2 dchi_m/dy term (S11) and the pinning estimate (S12). From checked claims: the wall-energy surface integral (junseokkim_2012_2527-c003, -c004, -c026), the |grad psi| diffuse form and its Allen-Cahn use (yu_chen_thornton_2012-c021, -c022, -c083), and Young's law (zhang_2016_4685-c004, junseokkim_2012_2527-c001)."
+    }
+  ]
+}

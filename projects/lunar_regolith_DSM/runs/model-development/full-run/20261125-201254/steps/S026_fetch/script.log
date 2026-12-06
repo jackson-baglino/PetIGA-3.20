@@ -1,0 +1,50 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_fetch.py --candidates runs/model-development/full-run/20261125-201254/steps/S012_search/candidates.json --pick c06,c16,c18,c04 --zotero-only --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S026_fetch
+--- stdout
+c06: already in library as karma_1996_a842
+c16: already in library as fourteau_2021_fe26
+c18: already in library as fourteau_2021_70f7
+c04: already in library as yang_2023_b568
+{
+ "fetch": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S026_fetch/fetch.json",
+ "statuses": {
+  "already_in_library": 4
+ },
+ "papers": [
+  {
+   "pick": "c06",
+   "paper_id": "karma_1996_a842",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c16",
+   "paper_id": "fourteau_2021_fe26",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c18",
+   "paper_id": "fourteau_2021_70f7",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c04",
+   "paper_id": "yang_2023_b568",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  }
+ ],
+ "index_papers": null
+}
+
+--- stderr
+

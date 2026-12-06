@@ -38,7 +38,7 @@ import agentlib  # noqa: E402
 PROJECT = Path(__file__).resolve().parents[2]
 CAL = PROJECT / "workflows" / "literature-review" / "calibration"
 DOCS = Path.home() / "Library" / "Mobile Documents" / "com~apple~CloudDocs" / "Documents"
-MODEL = "claude-sonnet-5-5"                 # the reader's model (morty-reader)
+MODEL = "claude-sonnet-5-5"                 # the reader's model (shaggy-reader)
 SCHEMA = {"type": "object", "required": ["equations"], "additionalProperties": False,
           "properties": {"equations": {"type": "array", "items": {
               "type": "object", "required": ["label", "latex"], "additionalProperties": False,

@@ -1,0 +1,104 @@
+{
+ "id": "K1_series",
+ "claim": "Steady conduction across grain|pore|grain layers (edge widths 1, 0.5, 0.25 um in one 1D run): pore/grain temperature slopes equal k_g/k_a = 85 to 1 %, and k_eff converges to the sharp series value as the width shrinks (finest error <= 8 %, extrapolated error <= 2 %).",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 10.0,
+  "grid": [
+   6000,
+   1,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 18000,
+  "dofs_per_rank": 18000
+ },
+ "started": "20261123-215421",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215241/heat_no_psi/K1_series/20261123-215421_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215241/heat_no_psi/K1_series/runs/fr_K1_series_1D_L300um_N6000/2026-11-23__21.54.21_fr_steady_heat_100s_md_K1_series",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215241/heat_no_psi/K1_series/runs/fr_K1_series_1D_L300um_N6000/2026-11-23__21.54.21_fr_steady_heat_100s_md_K1_series",
+  "grain_slopes_K_per_m": [
+   3333.3333333356486,
+   3333.333333333155,
+   3333.333333332925,
+   3333.3333333330033
+  ],
+  "pore_slopes_K_per_m": [
+   3333.3333333331516,
+   3333.3333333348746,
+   3333.333333334502
+  ],
+  "pore_over_grain_slope": [
+   0.9999999999998407,
+   1.0000000000003575,
+   1.0000000000002458
+  ],
+  "expected_ratio_kg_over_ka": 85.0,
+  "ratio_err": [
+   -0.9882352941176489,
+   -0.9882352941176429,
+   -0.9882352941176442
+  ],
+  "ratio_tol": 0.01,
+  "one_flux_dev": 5.897504706808832e-13,
+  "T_at_section_bounds": [
+   -20.500000000000004,
+   -20.166666666666668,
+   -19.833333333333346,
+   -19.49999999999999
+  ],
+  "widths_um": [
+   1.0,
+   0.5,
+   0.25
+  ],
+  "keff_over_kg": [
+   1.0000000000000977,
+   1.0000000000001403,
+   1.0000000000000338
+  ],
+  "keff_W_per_mK": [
+   1.700000000000166,
+   1.7000000000002384,
+   1.7000000000000572
+  ],
+  "sharp_over_kg": 0.023255813953488372,
+  "err_vs_sharp": [
+   42.0000000000042,
+   42.00000000000603,
+   42.00000000000145
+  ],
+  "observed_order": NaN,
+  "extrapolated_err": 41.99999999999687,
+  "fine_tol": 0.08,
+  "extrap_tol": 0.02,
+  "floor": 0.005,
+  "shrinks": true,
+  "steady": true,
+  "max_change_last_snapshots_K": 6.750155989720952e-14,
+  "q_flux_col_W_per_m2": 66.66666666666522,
+  "q_flux_over_kg_ggrain": 0.011764705882351453,
+  "pass": false,
+  "exit": 1
+ },
+ "pass": false,
+ "wall_seconds": 3.4
+}

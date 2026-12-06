@@ -1,0 +1,73 @@
+{
+  "check": "model",
+  "pass": true,
+  "details": {
+    "fields": [
+      "phi",
+      "rho_v",
+      "T_K"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": true,
+      "details": [
+        "largest demonstration mesh at the expected conditions: 5.76e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip of the fields with a time derivative",
+      "pass": true,
+      "details": "worst relative error 2.52e-11 over 20 random states: fields ['T_K', 'phi', 'rho_v'] where pore_mask = 1; the output quantities after a second forward conversion where 0 < pore_mask < 1 (fields without a time derivative are solved each step and need only a finite starting value)"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "5 of 5 steps; [{'step': 'S1', 'function': 'check_diff', 'rerun_ok': True, 'rerun_printed': \"DIFF: top-level keys differing (besides params, description): [] ; params differing: ['eps_g'] ; param order same: True\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_eps_g', 'rerun_ok': True, 'rerun_printed': \"EPS_G: kinds ['value'] ; value 0.0017 ; source S152 ; units 1 ; resolution params ['W'] ; '1.7e-3' in S152: True ; '1.02' in S152: True\\n   W choice h_m elements_per_length 1 -> mesh spacing h = h_m = 1.5e-7 m\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_bounds', 'rerun_ok': True, 'rerun_printed': 'BOUNDS: eps_lo = 1.020e-03 <= eps_g = 1.70e-03 <= eps_hi = 2.7778e-03: True ; geometric mean 1.6833e-03 -> 1.7e-03 ; margins 1.67, 1.63 ; eps_g == eps_gc: True\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_nograin', 'rerun_ok': True, 'rerun_printed': 'NOGRAIN: J_g at pore_mask=1: 0 ; equations identical to S154: True ; functions identical to S154: True ; F1 minus S142 with J_g=0: [0, 0, 0, 0, 0, 0]\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_units', 'rerun_ok': True, 'rerun_printed': 'UNITS: J_g kilogram / meter ** 2 / second ; same "
+    }
+  ],
+  "exit": 0
+}

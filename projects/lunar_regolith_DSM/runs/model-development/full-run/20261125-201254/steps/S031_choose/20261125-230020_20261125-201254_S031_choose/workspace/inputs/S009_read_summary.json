@@ -1,0 +1,35 @@
+{
+ "paper_id": "molaro_2019_079b",
+ "copy": "38ef943a879ba5f6",
+ "pages": 34,
+ "questions": 6,
+ "claims": 74,
+ "claims_by_question": {
+  "Q1": 29,
+  "Q2": 8,
+  "Q3": 7,
+  "Q4": 11,
+  "Q5": 17,
+  "Q6": 16
+ },
+ "quote_ok": 73,
+ "quote_on_cited_page": 73,
+ "symbols": 47,
+ "flags": 19,
+ "equations_mineru": 41,
+ "equations_mineru_numbered": 41,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {
+  "0": 73
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 281511,
+  "cache_read_input_tokens": 214514,
+  "output_tokens": 60509,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}

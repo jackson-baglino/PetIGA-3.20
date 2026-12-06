@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/T8Dbt7EARGOiTK9NOasS5F8ZCmc</id>
+  <title>arXiv Query: search_query=(ti:"smoothed" OR abs:"smoothed") AND (ti:"boundary" OR abs:"boundary") AND (ti:"method" OR abs:"method")&amp;id_list=&amp;start=0&amp;max_results=3</title>
+  <updated>2026-11-24T00:56:11Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(ti:%22smoothed%22+OR+abs:%22smoothed%22)+AND+((ti:%22boundary%22+OR+abs:%22boundary%22)+AND+(ti:%22method%22+OR+abs:%22method%22))&amp;start=0&amp;max_results=3&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>3</opensearch:itemsPerPage>
+  <opensearch:totalResults>2554</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1710.06868v1</id>
+    <title>Smoothed Projections and Mixed Boundary Conditions</title>
+    <updated>2017-10-18T18:00:51Z</updated>
+    <link href="https://arxiv.org/abs/1710.06868v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1710.06868v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Mixed boundary conditions are introduced to finite element exterior calculus. We construct smoothed projections from Sobolev de Rham complexes onto finite element de Rham complexes which commute with the exterior derivative, preserve homogeneous boundary conditions along a fixed boundary part, and satisfy uniform bounds for shape-regular families of triangulations and bounded polynomial degree. The existence of such projections implies stability and quasi-optimal convergence of mixed finite element methods for the Hodge Laplace equation with mixed boundary conditions. In addition, we prove the density of smooth differential forms in Sobolev spaces of differential forms over weakly Lipschitz domains with partial boundary conditions.</summary>
+    <category term="math.NA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-10-18T18:00:51Z</published>
+    <arxiv:primary_category term="math.NA"/>
+    <author>
+      <name>Martin W. Licht</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1202.5893v1</id>
+    <title>Simple absorbing boundary conditions for wave simulations with Smoothed Particle Hydrodynamics</title>
+    <updated>2012-02-27T11:23:14Z</updated>
+    <link href="https://arxiv.org/abs/1202.5893v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1202.5893v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study and implement a simple method, based on the Perfectly Matched Layer approach, to treat non reflecting boundary conditions with the Smoothed Particles Hydrodynamics numerical algorithm. The method is based on the concept of physical damping. We illustrate how it works in the case of 1D and 2D time dependent waves propagating in a finite domain.</summary>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-02-27T11:23:14Z</published>
+    <arxiv:comment>18 pages, 20 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.comp-ph"/>
+    <author>
+      <name>Molteni Diego</name>
+    </author>
+    <author>
+      <name>Rosario Grammauta</name>
+    </author>
+    <author>
+      <name>Enrico Vitanza</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2402.06231v3</id>
+    <title>Robust Solid Boundary Treatment for Compressible Smoothed Particle Hydrodynamics</title>
+    <updated>2024-08-26T06:05:55Z</updated>
+    <link href="https://arxiv.org/abs/2402.06231v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2402.06231v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The unavailability of accurate boundary treatment methods for compressible Smoothed Particle Hydrodynamics (SPH) severely limits its ability to simulate flows in and around bodies. To this end, challenges specific to compressible flows with SPH are carefully considered. Based on these, robust and widely applicable boundary treatment methods for compressible SPH are proposed. These are accompanied by a novel technique to prevent particle penetration at boundaries. The proposed methods are shown to be significantly better than other recent approaches. A wide variety of test problems, many of which are not shown to be simulated with SPH thus far, are employed to highlight the strengths and weaknesses of the proposed methods. The implementation is open source and the results are automated in the interest of reproducibility. Overall, this research contributes to the advancement of SPH as a viable alternative to mesh-based methods for compressible flow simulations.</summary>
+    <category term="physics.flu-dyn" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-02-09T07:45:11Z</published>
+    <arxiv:comment>47 pages, 22 figures, 2 tables</arxiv:comment>
+    <arxiv:primary_category term="physics.flu-dyn"/>
+    <arxiv:journal_ref>Physics of Fluids 1 August 2024; 36 (8): 086130</arxiv:journal_ref>
+    <author>
+      <name>Navaneet Villodi</name>
+    </author>
+    <author>
+      <name>Prabhu Ramachandran</name>
+    </author>
+    <arxiv:doi>10.1063/5.0220606</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/5.0220606" title="doi"/>
+  </entry>
+</feed>

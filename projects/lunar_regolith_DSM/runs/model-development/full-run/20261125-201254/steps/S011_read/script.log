@@ -1,0 +1,39 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_read.py --paper-id karma_2001_01ba --questions runs/model-development/full-run/20261125-201254/steps/S011_read/questions.json --out runs/model-development/full-run/20261125-201254/steps/S011_read/untrusted
+--- stdout
+{
+ "paper_id": "karma_2001_01ba",
+ "copy": "cb3dd2319592f480",
+ "pages": 4,
+ "questions": 5,
+ "claims": 39,
+ "claims_by_question": {
+  "Q1": 18,
+  "Q2": 5,
+  "Q3": 7,
+  "Q4": 9,
+  "Q5": 6
+ },
+ "quote_ok": 34,
+ "quote_on_cited_page": 34,
+ "symbols": 20,
+ "flags": 5,
+ "equations_mineru": 22,
+ "equations_mineru_numbered": 22,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {
+  "0": 34
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 34884,
+  "cache_read_input_tokens": 18686,
+  "output_tokens": 15800,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}
+
+--- stderr
+

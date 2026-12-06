@@ -1,0 +1,34 @@
+{
+  "family": "boundary_condition_pf",
+  "objective": "Classify every candidate paper by its PRIMARY method family and, for papers whose primary family is 'boundary_condition_pf', fill the screening row from the abstract only (spec: ROW_SCHEMA.md).",
+  "definition": "A diffuse-interface or phase-field model of a moving interface on a mesh that follows the solid (body-fitted), with the solid as the domain boundary and wetting, contact-angle or no-flux conditions imposed there. Includes phase-field models of snow and ice metamorphism in which the ice-air interface is the only interface (no fixed solid).",
+  "include_terms": [
+    "phase field",
+    "phase-field",
+    "wetting boundary condition",
+    "contact angle boundary condition",
+    "cahn-hilliard wetting",
+    "snow metamorphism",
+    "sublimation phase field",
+    "ice phase field",
+    "allen-cahn",
+    "diffuse interface"
+  ],
+  "neighbour_families": [
+    "embedded_boundary: if the solid is inside the domain as a field, it is embedded_boundary.",
+    "solid_as_phase: if the solid has its own order parameter, it is solid_as_phase."
+  ],
+  "boundaries": [
+    "PRIMARY-FAMILY RULE: a paper's family is the method the abstract names as the paper's OWN way of representing the fixed solid (or the interface, when there is no fixed solid). A method the paper only compares against or cites does not count.",
+    "Other families the paper also fits go in also_fits; the paper is classified once, under its primary family.",
+    "Application and physics are TAGS, not families: a snow or ice paper is classified by its method.",
+    "Out of scope (decision out_of_scope): no continuum or particle model and no measurement relevant to ice, vapor or interfaces; pure mathematics with no PDE model; papers outside physics, chemistry, materials science or engineering.",
+    "Reviews: classify by the methods they review, decision shortlist_candidate only if the review is specifically about this family."
+  ],
+  "budget": {
+    "abstracts_per_call": 20,
+    "max_repair_rounds": 2
+  },
+  "stop_condition": "Every paper in the batch has exactly one row.",
+  "report_format": "The rows only, as JSON in the required schema."
+}

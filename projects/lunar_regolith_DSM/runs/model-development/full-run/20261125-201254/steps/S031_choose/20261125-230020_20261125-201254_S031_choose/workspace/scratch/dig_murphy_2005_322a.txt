@@ -1,0 +1,59 @@
+### murphy_2005_322a
+Q Q1: What formulation does the paper recommend for the saturation vapor pressure over hexagonal ice as a function of temperature, and what are its coefficients?
+Q Q2: Over what temperature range is the recommended ice vapor pressure formulation valid, and does it cover -80 C to 0 C?
+Q Q3: What accuracy or uncertainty does the paper state for the ice vapor pressure formulation in this range?
+Q Q4: How does the recommended formulation compare with other formulations (for example Wexler or Goff-Gratch) over ice?
+FLAG: The paper gives no single numeric uncertainty percentage for Eq. (7) over -80 C to 0 C. Uncertainty appears as the Fig. 3 caption perturbations (±20 J/mol, ±0.5%, ±0.3%), the dashed sample bounds drawn in Figs. 3-4, a 0.025% fit error, and qualitative statements.
+FLAG: The paper gives no explicit upper temperature limit for Eq. (7); it states only T > 110 K, and the fit and comparison data run up to the triple point (273.16 K). Coverage of -80 C (193.15 K) to 0 C (273.15 K) is my inference from T > 110 K, not a statement by the paper.
+FLAG: The paper also recommends other formulas (Eq. 10 for supercooled liquid water, 123 < T < 332 K; Eq. 8 for the frost point). The ice formulation relevant to Q1 is Eq. (7).
+FLAG: Eq. (7) is meant for hexagonal ice. The paper cautions that cubic or amorphous ice may affect measured values below about 200 K, which includes part of the -80 C (193 K) end.
+FLAG: Fig. 4 shows the sample bounds on the Clapeyron solution only graphically, and I did not read numeric percentages off the plot.
+FLAG: The paper does not print a direct ratio of Goff and Gratch (1946) ice to Eq. (7); Fig. 4 shows Goff (1965) instead, and Appendix A gives Goff and Gratch only as a formula.
+FLAG: No Wexler ice formula appears in Appendix A; only a Wexler (1976) liquid-water equation and Hyland and Wexler (1983) for ice are given.
+FLAG: The Fig. 4 curve readings (Hyland and Wexler near 1.00; Goff 1965 slightly below 1) are visual and not printed numbers.
+FLAG: The Appendix A Wexler (1976) coefficient list was not transcribed since it covers liquid water only.
+FLAG: Page 13 and page 14 (liquid comparisons, Eq. 10, Fig. 8) were read but only referenced indirectly because Q1 concerns ice.
+c001 p4 | With temperature in K and pressure in Pa the result is:
+c002 p4 | This functional form was known long ago (Weber 1915), but modern formulae have been more complicated.
+c003 p4 | was solved numerically using a fourth order Runge–Kutta solver
+c004 p5 | This fits the numerical solution to within 0.025% from 111 K to the triple point
+c005 p5 | This expression fits the vapour pressure of ice over a wider temperature range with fewer terms than other expressions available in the literature.
+c006 p6 | is also applicable over a very wide temperature range
+c007 p5 | Although the experimental data confirm the thermodynamic predictions, it is apparent that they
+c008 p6 | The sample bounds consist of changing the latent heat of sublimation of ice at
+c009 p3 | but the true uncertainty may be larger because the values are not independent of each other.
+c010 p6 | gives essentially identical results to those of Hyland and Wexler (1983) but with fewer terms
+c011 p6 | The fit used by Marti and Mauersberger (1993) is outside such bounds for much of the temperature range.
+c012 p2 | Inserting numerical values for the vapour pressure and latent heat at the triple point
+c013 p4 | Including the second integral and other non-ideal gas effects gives slightly modified coefficients:
+c014 p5 | A convenient fit for this, with temperature in K and pressure in Pa, is:
+c015 p2 | The high accuracy of this measured value will be used as a boundary condition.
+c016 p19 | are within 1% of each other for temperatures between 170 and 273 K
+c017 p1 | are both greater than 0.1% except very close to the triple point
+c018 p19 | For many atmospheric applications, the uncertainty in the vapour pressure of ice is small compared to other uncertainties.
+c019 p8 | Metastable forms of ice may have affected some of the experimental vapour pressure data below about 200 K.
+c020 p5 | The Bryson et al. (1974) data below 140 K are probably affected by amorphous ice.
+c021 p16 | At one atmosphere the effect is less than 1%, with a slight temperature dependence
+c022 p17 | have vapour pressures that are larger than those of bulk phases by a fraction of a percent
+c023 p23 | give acceptable results using single precision, although the last digits may vary
+c024 p20 | log is the logarithm to base 10, and ln is the natural logarithm
+c025 p4 | With temperature in K and pressure in Pa the result is:
+c026 p5 | so the errors in the fitting process are much less than the uncertainties in the
+c027 p5 | This expression fits the vapour pressure of ice over a wider temperature range
+c028 p6 | gives essentially identical results to those of Hyland and Wexler (1983) but with fewer terms
+c029 p6 | The fit used by Marti and Mauersberger (1993) is outside such bounds for much of the temperature range.
+c030 p7 | Ratios of various parametrizations of the vapour pressure of ice to the nominal thermodynamic solution
+c031 p19 | All of the commonly used expressions for the vapour pressure of ice, except that of
+c032 p6 | The experimental vapour pressure data do not imply that any one parametrization
+c033 p19 | give the vapour pressure of ice and the frost point with fewer terms than other expressions in the modern literature
+c034 p2 | is another widely used derivation from much of the same thermodynamic data
+c036 p21 | This 1965 publication, taken from the proceedings of a conference in
+c037 p21 | Hyland and Wexler (1983), also in Wexler and Hyland (1983): Stated ranges
+c038 p6 | The sample bounds consist of changing the latent heat of sublimation of ice at
+c039 p7 | The Smithsonian Meteorological Tables, 6th edition (Smithsonian 1951) are within
+c040 p6 | Therefore one cannot simply substitute different temperature scales into the equations.
+c041 p8 | The vapour pressure of cubic ice does not appear to have been explicitly measured.
+c042 p7 | Therefore, the cause for the change in slope observed by
+c043 p20 | are being applied outside the ranges of data used by the original authors
+c044 p19 | Hyland and Wexler (1983) and the uncorrected expression from WMO (2000), while the
+c045 p23 | give acceptable results using single precision, although the last digits may vary

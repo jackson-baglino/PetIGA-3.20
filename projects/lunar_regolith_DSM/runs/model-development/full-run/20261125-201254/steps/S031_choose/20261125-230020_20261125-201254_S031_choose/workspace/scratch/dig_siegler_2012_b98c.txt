@@ -1,0 +1,103 @@
+### siegler_2012_b98c
+Q Q1: What thermal conductivity values or temperature dependence are reported or used for the solid mineral grains (basalt or regolith analog material), as opposed to the bulk granular sample?
+Q Q2: What specific heat capacity or volumetric heat capacity is reported for the grains, and how does it depend on temperature in the range -80 C to 0 C?
+Q Q3: What values or laws are given for the thermal conductivity of ice and of the pore gas, and at what pressures?
+Q Q4: How does ice filling the pores change the bulk thermal conductivity, and what is said about the role of grain contacts or ice necks between grains?
+Q Q5: What grain sizes, porosities and temperatures were measured, and what is the stated uncertainty of the measurements?
+FLAG: Fig. 3 (p4) and Figs. 8-9 give heat-capacity curves graphically; the only numbers printed for grain heat capacity are the polynomial Eq. (3) and the basalt Eq. (4). No tabulated value is printed at 193-273 K.
+FLAG: Paper never gives a separate value or law for CO2 pore-gas conductivity; only bulk dry conductivity vs pressure (Fig. 6, Presley and Christensen law) and lambda_dry. It says the gas term is not separated (p9).
+FLAG: Grain (solid) conductivity is reported only as the Sciglass fit for glass beads (p4, p22) and an assumed 2 W/m/K for JSC Mars-1; no measured grain conductivity, and no basalt temperature law.
+FLAG: Pure-ice volumetric heat capacity is printed with unit J kg^-1 K^-1 (p11) although it is called volumetric; reported as printed.
+FLAG: Dry bulk conductivity is quoted as 0.068 +/- 0.011 (p9) and 0.0675 (p14), and the fit constants are 0.876/0.0752 (p14) versus 0.88/7.5e-2 (p21); noted as printed.
+FLAG: The Presley and Christensen model exponent is printed as log p/K with lowercase p while P is used elsewhere in the same sentence (p10); equation copied as printed.
+FLAG: Experiments used glass beads (and JSC Mars-1) in CO2 at 6 mbar with a large vertical gradient, not basalt grains with sublimation.
+FLAG: The paper quotes the dry conductivity as 0.068 ± 0.011 W m-1K-1 on page 9 and as about 0.0675 on page 14, and the anisotropy gradient as 900-1100 K m-1 on page 12 but nominal 900 K m-1 on page 17. I kept each as printed.
+FLAG: The page 7-8 thermocouple error (roughly 0.02 K) is split across pages: the phrase is on page 7 and the number is on page 8.
+FLAG: Equation 36 and the Figure 11 fit coefficients differ in rounding from Eq. 35 (0.876 ± 0.058 versus 0.88 ± 0.06); I did not reconcile them.
+FLAG: Values read off figures, such as the thermal inertia in Fig. 5, are not extracted as numbers except where printed in text.
+c001 p4 | This glass mixture has a solid density of about
+c002 p22 | The temperature dependence of the glass bead thermal conductivity is assumed
+c003 p22 | sample should vary by about 10%, due to the temperature dependence of the ice
+c004 p4 | The solid conductivity of this basalt is expected to be approximately
+c005 p15 | As there is a large uncertainty in porosity, we plot thermal diffusivity
+c006 p8 | may have a strong temperature dependence as phonon heat transfer within the solid grains is inhibited
+c007 p8 | Therefore the thermal conductivity of solid rock (or ice)
+c008 p9 | but a discernable trend in thermal conductivity was not found within error
+c009 p14 | The intercept roughly matches the dry regolith conductivity
+c010 p10 | matches our data within the same margins as the
+c012 p8 | gases are confined in a fine grained porous medium
+c013 p8 | conductivity drops with decreasing pressure as the mean free path cannot increase beyond the diameter of a pore
+c014 p10 | Therefore, the conductivity of a dry medium is dominated by the pore-filling gas
+c015 p9 | but is not done so in this study due to lack of precision
+c016 p8 | radiation does not become a considerable factor in heat transport until a temperature of
+c017 p1 | can also have extremely low thermal conductivities ranging from roughly
+c018 p1 | This is demonstrated on the lunar surface where vacuum conditions cause thermal conductivities
+c019 p4 | have been derived by nonlinear regression of our calorimeter data resulted in
+c020 p4 | were conducted on a 12.1 g sample of glass beads heated at
+c021 p4 | is based on past work applicable to basalt minerals and used in this paper
+c022 p12 | Our calorimeter measurements were only performed on the dry soil samples and extrapolated
+c023 p12 | theoretical value is easily calculated from component heat capacities
+c024 p11 | respectively. Volumetric heat capacity of ice also agree
+c025 p9 | The thermal conductivity of ice, which varies strongly with temperature
+c026 p22 | The temperature changes across the top and bottom of the sample from
+c027 p11 | both dual and single needle measurements of thermal conductivity are found to
+c028 p9 | Adding this contribution in parallel, the bulk conductivity behaves as
+c029 p9 | adopted a weighted geometric mean model for ice with entirely filled pores
+c030 p9 | which is called the volumetric mixing model throughout this paper
+c031 p14 | The data exhibit a highly linear trend in thermal conductivity as a function of volumetric pore-filling fraction
+c032 p21 | except the thermal conductivity of ice is reduced to 80%
+c033 p21 | At different ambient pressures, or under different thermal gradients, the prefactor
+c034 p15 | implying that the soil-independent, volumetric mixing model breaks down at high ice content
+c035 p20 | assuming the atmospheric humidity and location of the Phoenix landing site
+c036 p2 | To define the properties measured here, the heat flux in one dimension is given by
+c038 p1 | has a thermal conductivity that increases approximately linearly with ice content
+c039 p1 | the small physical contacts between grains limit heat conduction through the medium and lead
+c040 p2 | deposition of even small amounts of ice or cement placed at grain contacts can potentially increase the conductivity dramatically
+c041 p8 | grain contact points create a bottleneck for heat flow
+c042 p8 | such sintered ice necks may rapidly increase thermal conductivity with relatively little ice cement
+c043 p9 | one can directly relate the diameter of the conductive neck to its volume
+c044 p9 | approximately represented by the square root of the fractional volume of the pore space taken up by ice
+c045 p9 | adopted a weighted geometric mean model for ice with entirely filled pores
+c046 p9 | which is called the volumetric mixing model throughout this paper
+c047 p10 | of ice-filled porous media with thermal properties of dry 500 micron glass spheres
+c048 p10 | is expected decrease, but is not explicitly accounted for in the models presented in section 4.2
+c049 p8 | The ice content can be expressed as the pore filling fraction
+c050 p14 | The data exhibit a highly linear trend in thermal conductivity as a function of volumetric pore-filling fraction
+c051 p14 | The intercept roughly matches the dry regolith conductivity
+c052 p21 | for pore filling fractions between 0 and 0.75. This is essentially identical to volumetric mixing model
+c053 p21 | At different ambient pressures, or under different thermal gradients, the prefactor may differ from 0.80
+c054 p16 | the non-ice soil matrix has little to no effect on the bulk thermal conductivity at lower ice contents
+c055 p15 | laboratory data shows little resemblance to the expected conductivity of the ice neck model
+c056 p15 | Both the glass bead and JSC Mars-1 data fall within the volumetric mixing model for the vapor deposition experiments
+c057 p15 | the best fit model might be one resembling the volumetric mixing model at low to moderate ice contents
+c058 p13 | the highest ice content soils near the ice table in any given sample systematically showed dramatic upturn in thermal conductivity
+c059 p16 | Rather than form a neck to an abutting grain, the ice instead grows filaments stretching outward, connecting distant grains.
+c060 p16 | we find these neighboring grain connections are rare and do not dominate the ice distribution
+c061 p16 | these beads are expected to favor nucleation at contact points
+c062 p17 | the temperature effect exceeds the curvature effect by more than four orders of magnitude
+c063 p17 | ice forming at a grain contact will decrease the curvature driving forces and inhibit further growth at the contact
+c064 p17 | Therefore, sintered ice necks are not expected to form in our experiment.
+c065 p17 | it is unlikely that surface conditions on Mars, the Moon or other potentially icy bodies cross this boundary
+c066 p21 | These tendrils differ from ice necks in that ice generally links a grain to a semi-distant neighbor.
+c067 p21 | the ratio of vertical to horizontal thermal diffusivity reaches a factor of roughly four
+c068 p19 | The voids and bubbles may be partially responsible for the lower than volumetric mixing trend found throughout the data
+c069 p19 | which would cause an effective contact resistance between the grains and ice
+c070 p20 | with only 10% pore filling in the form of isotropic ice necks would have a thermal inertia of about
+c071 p20 | the ice neck model, in which thermal conductivity increases most rapidly, builds less ice, but the ice extends to greater depths
+c072 p4 | The ice filling experiment described here uses a bed of loosely packed
+c073 p4 | The relatively large grain size was chosen to allow for fast vapor diffusion
+c074 p4 | as we may have removed either a lighter or denser component
+c075 p2 | of the bottom of the soil sample is typically 212 K with up to a 5 K variation between experiments
+c076 p3 | typically forms a sharp ice table in this region with decreasing ice content below
+c077 p22 | The temperature changes across the top and bottom of the sample from 268 to 193 K
+c078 p5 | Table 1 presents a list of the experimental runs between 0 and 570 h in length and the pore filling fractions achieved
+c079 p5 | is determined within 5.5% from this input voltage and the heater specification
+c080 p7 | so a sensitive thermocouple is necessary for a good fit
+c081 p21 | added in quadrature with the relative error in
+c082 p22 | resistance and anisotropy are not accounted for in single needle measurement error bars
+c083 p22 | Errors in filling fraction are obtained by propagating errors in
+c084 p22 | and assigned to the thermal properties measurement of the nearest neighboring needle
+c085 p22 | Therefore we add 5% about the value adjusted to 237 K to all our errors
+c086 p9 | Measurements were also taken at lower temperatures, but a discernable trend in thermal conductivity was not found within error.
+c087 p11 | These agreements imply contact resistance is not a factor when good thermal contact between the needles and the medium
+c088 p21 | the arguments presented here for anisotropic ice growth and void formation should hold under natural conditions

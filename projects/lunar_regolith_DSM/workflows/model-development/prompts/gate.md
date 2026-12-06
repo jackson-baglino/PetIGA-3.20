@@ -1,4 +1,4 @@
-# Work order: gate summary for {gate} (beth-model-foreman)
+# Work order: gate summary for {gate} (fred-foreman)
 
 Run folder: {run}
 The stage {stage} is done. Read its outputs ({outputs}), the check results in `{run}/checks/results_{stage}.json`

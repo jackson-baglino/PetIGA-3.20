@@ -1,0 +1,33 @@
+{
+  "status": "blocked",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [],
+  "steps": [],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief (task.json)."
+  ],
+  "neglected": [],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "The S064 answer is not in inputs/. The work order says this is a retry of S064 with one change, and that everything else is 'as in S064'. I searched every file in inputs/ (S038 to S050 answers, the S055/S060/S061 claims and read summaries, goal.md, parameters.json). None of them has the S064 equation set, its equation 9 (the output map for the vapor density), or the Max(0, rho_v) clamp to rewrite. I cannot rewrite one equation of a set I cannot see. Please pass inputs/S064_answer.json (or the latest derive answer that holds that set)."
+    },
+    {
+      "to": "foreman",
+      "text": "The answers to S064.Q1 to Q5 are not in inputs/. Part (A) needs Q2 (the worst-case chain-rule time discretization) and Q3 (the route: raise delta_a within its derived bounds, or relax eps_rho only at bulk-ice nodes). Part (B) needs Q5 (the list of passing claims I may cite). Without them I would be guessing. Please pass the S064 questions with their recorded answers."
+    },
+    {
+      "to": "foreman",
+      "text": "The symbols delta_a (the regularization of the vapor row) and eps_rho, and the derived bounds on delta_a, appear nowhere in my inputs. The latest equation set I have is S050, and it has neither. Please pass the steps that define them and derive their bounds, probably S051 to S064, so I can keep delta_a at all times and derive the R_phi tolerance from it."
+    },
+    {
+      "to": "foreman",
+      "text": "The work order mentions 'the chosen approach (a *choice.json)' in inputs/, but there is no such file. Please include it, or confirm that the phase-field approach recorded in S039 to S050 is the chosen one."
+    },
+    {
+      "to": "foreman",
+      "text": "For when the inputs arrive, a note on the units fix itself: the plan is to write each clamp as rho_vout = rho_sc*Max(0, rho_v/rho_sc). Here rho_sc is a declared density scale in kg m^-3, for example rho_vs(T_0); it is a derived choice that does not change the value. Every other Max, Min or Abs with a bare-number argument would be rewritten the same way: G_lim = Max(0, eps_v*rho_vs/rho_v - 1)*Max(phi_t, 0) becomes a dimensionless Max times phi_sc*Max(0, phi_t/phi_sc), with phi_sc in s^-1, and sigma_v and the S_m clamps are already dimensionless. Please confirm this pattern is acceptable to the units grader."
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+### echebarria_2004_5e35
+Q Q1: How does the thin-interface asymptotic analysis recover the Gibbs–Thomson condition and a chosen interface kinetic coefficient (including zero kinetics)?
+Q Q2: What bounds or conditions on the interface thickness relative to the capillary length and the diffusion length does the paper state for quantitative accuracy?
+Q Q3: What is the anti-trapping current, which spurious interface effects does it remove, and how does it affect solute conservation?
+Q Q4: How does the model treat a diffusivity that differs strongly between the two phases (one-sided or nonsymmetric diffusion)?
+Q Q5: What convergence results versus interface thickness and mesh spacing are reported?
+FLAG: Pages 1-26 only: the derivation of the zero-kinetics choice via tau(T) (Sec. IV.C), the convergence conditions of the epsilon expansion (Sec. IV.D), and the inner-solution results that fix a(phi), h(phi), q(phi) are outside this section; Eq. (13) is recorded as printed but the condition for beta=0 is not derived on these pages.
+FLAG: Eqs. (12)-(13) on p.11 print lambda (not lambda~); the paper defines lambda=15 lambda~/8 (also Eq. 70). Transcribed as printed.
+FLAG: No explicit statement of exact solute conservation under the antitrapping current appears on pages 1-26; only that j_at sits inside the divergence of the concentration equation (Eqs. 8, 63, 69). Not asserted as a conservation claim beyond that.
+FLAG: Quotes containing curly quotation marks or apostrophes were avoided; the p.13 Stefan-condition quote contains parenthesized equation numbers.
+FLAG: Page 14 PDF has the Eq. (29) integral measure printed as dV subscript; transcribed as d V.
+FLAG: Pages 1-26 were not in this call, so the model equations (68)-(81), the definitions of alpha, a1, I, J, nu, z_i, kappa and f, g, h, q, a, and Eqs. (4)-(6), (71) and (72) were not seen. The conditions I give point to the pages I read.
+FLAG: Eq. (99) prints g'(phi^0) with a superscript zero; I did not correct it in the claims.
+FLAG: Page 36 has the typo 'yields a the new expression' and page 38 has 'characteristic scale scale'. I left both as printed.
+FLAG: The validity bounds on p. 37-38 are dimensional arguments, not a rigorous derivation, as the paper says on p. 36. The thresholds of about 0.2 (tau V_n/W or W/R) come from the authors' numerical experience.
+FLAG: The paper does not state a bound on W relative to the diffusion length other than through l_c = d0/(d0/R + beta V_n + W/l), which includes W/l with l = D/V_n.
+FLAG: The figure panels (Figs. 2-5) carry numerical values but I took only quantities stated in the text.
+FLAG: Pages 1-26 contain no numerical convergence study versus W or mesh spacing; Q2 content here is only assertions (coarser mesh with h=phi, epsilon>>1 allowed) and a deferral of convergence of the expansion to Sec. IV.D, which is outside this range.
+FLAG: The thin-interface results for the asymmetric (one-sided) case, antitrapping function choices and kinetic coefficient are in Sec. IV.B onward, beyond page 26; only the setup is covered here.
+FLAG: Eq. (8) quote and symbol units: D unit not printed; kept as not stated.
+FLAG: I read only pages 27-51 (this section). Definitions of Eqs. (68)-(78), Eqs. (4)-(6) and the setup of the one-sided model are on pages 1-26, so I did not extract or define them.
+FLAG: Eq. (B1) as printed has the term phi_{i+1,j+1} twice in the diagonal sum. I did not transcribe it.
+FLAG: Appendix B states the diffusion part as j_u = -phi grad U. This is the text as printed. It does not obviously match the (1-phi)/2 diffusivity of Eq. (133), but I did not correct it.
+FLAG: Fig. 3 and Fig. 5 give values only as plotted points. The numbers in my claims come from the text, not read off the plots.
+FLAG: Typo in the page-38 text, which says 'characteristic scale scale l_c'. I left it as printed.
+c001 p2 | This antitrapping current counterbalances the physical, albeit artificially large, solute trapping effect generated when a mesoscopic interface thickness is used
+c002 p2 | which include surface diffusion and a curvature correction to the Stefan condition
+c003 p2 | This freedom can also be exploited to make the kinetic undercooling of the interface arbitrarily small
+c004 p4 | Optimally, this thickness should be chosen just small enough to resolve accurately the interface curvature.
+c005 p4 | we show how this extra contribution can generally be made to vanish by using two different functions
+c006 p5 | Heat diffusion in the mesoscale interface region only modifies the expression for the interface kinetic coefficient
+c007 p5 | and hence to simulate the limit of local equilibrium at the interface dominated by capillarity.
+c008 p6 | These nonequilibrium effects were first characterized in detail by Almgren
+c009 p6 | governed by the standard continuity equation for a dilute alloy
+c010 p6 | All three corrections, which are proportional to the interface thickness, are negligible in a real material at low velocity.
+c011 p6 | Thus, the phase-field model must be formulated to make all three effects vanish.
+c012 p6 | The best known of these effects is solute trapping
+c013 p7 | The thin-interface analysis of section IV applied to this variational model shows that these three conditions are given, respectively, by
+c014 p9 | it is possible to make two of the three excess quantities vanish for different choices of
+c015 p9 | proposed to make the discontinuity of chemical potential vanish by an appropriate choice of interface position
+c016 p9 | While we cannot rule out that it may be possible to formulate variational models that remove all constraints
+c017 p10 | This current produces a net solute flux from solid to liquid
+c018 p10 | turns out to be critically important to obtain the same renormalization of the interface
+c019 p10 | The model uses the standard low velocity frozen temperature approximation
+c020 p10 | is a dimensionless measure of the deviation of the chemical potential from its equilibrium
+c024 p11 | this model reduces in its thin-interface limit to the standard one-sided model of alloy solidification.
+c027 p11 | are the same numerical constants as in Ref.
+c028 p11 | this new feature makes it possible to achieve vanishing interface kinetics
+c029 p12 | The interface temperature satisfies the generalized Gibbs-Thomson relation,
+c030 p13 | Equation (18), the Stefan condition, expresses mass conservation; Eq. (19) can be directly obtained from Eq. (15).
+c031 p13 | we use the frozen temperature approximation, in which the
+c032 p14 | in terms of the local supersaturation with respect to the
+c033 p14 | The two-phase system is usually described by a
+c034 p15 | and hence dictates how the solute diffusivity varies through the diffuse interface.
+c035 p16 | The phase diagram is determined by the standard common tangent construction, which
+c036 p17 | it is advantageous to use two different interpolation functions for the entropy and the internal energy terms,
+c037 p17 | from which we obtain the expression for the equilibrium concentration profile using the
+c038 p18 | the right-hand side of Eq. (50) vanishes, and the solution for the equilibrium profile of
+c039 p19 | Moreover, the fact that the equilibrium profile remains a hyperbolic tangent for arbitrary values of the concentration
+c040 p19 | This, in turn, avoids spurious kinetic corrections that are present otherwise.
+c042 p20 | is the dimensionless ratio of interface thickness times freezing range and the Gibbs-Thomson
+c043 p20 | Thus, the equilibrium properties derived in the last section are preserved;
+c044 p21 | The extra interpolation function contained in this new term provides the necessary third degree of freedom to make all three effects vanish.
+c045 p21 | This occurs when solute atoms or molecules cannot escape the advancing solidification front fast enough to maintain local equilibrium at the interface.
+c046 p21 | Additional freedom may be gained by allowing for a shape function
+c047 p22 | Note that the latter no longer derives from a functional
+c048 p22 | and transform the equation for c into one for
+c050 p23 | The principle is to choose the interface width much smaller than any physically relevant length scale.
+c051 p23 | the physically relevant length scales for the outer problem are not the capillary length, but rather the diffusion length
+c052 p24 | this method yields all important correction terms at second order, while other schemes need to include some third order terms.
+c053 p24 | We will use as unit length the capillary length
+c055 p25 | In the following, we will show how to recover this model as closely as possible
+c056 p25 | Therefore, the outer solution for the phase field is simply a step function, and the field
+c057 p25 | To compute the inner solution, we therefore must rescale the coordinate normal to the interface.
+c058 p26 | This amounts to the assumption that the interface follows adiabatically the changes in the forcing.
+c059 p26 | We substitute the above expressions into Eqs. (72) and (73) to obtain
+c060 p27 | This matching will provide the boundary conditions on the interface for the outer concentration.
+c061 p27 | set by the matching to the outer solution, the zeroth order solution
+c062 p28 | Therefore, the solvability condition for the existence of a nontrivial solution
+c063 p28 | which is identical to the Gibbs-Thomson condition of the free boundary problem
+c064 p28 | result for the kinetic coefficient in the sharp-interface limit
+c065 p28 | In fact, the left-hand side represents the diffusion current, which vanishes inside the bulk solid.
+c067 p29 | which makes the convergence of the model to the sharp-interface limit very slow.
+c068 p29 | the numerator must vanish more rapidly than the denominator.
+c069 p29 | The second way out is to use the symmetry properties of the involved
+c070 p30 | The only remaining is the one that contains
+c071 p30 | will be continuous across the interface up to
+c072 p30 | In order to evaluate eventual corrections, we proceed
+c073 p32 | In total, the mass conservation condition for the outer fields up to first order reads
+c074 p32 | The first two terms on the right-hand side of Eq. (109) are the announced finite interface
+c075 p32 | describes the response of the interface to lateral concentration gradients, caused by variations of the curvature
+c076 p33 | This is the solute trapping term: since the concentrations on both sides of the interface
+c077 p33 | In order to make all three corrections cited above vanish, we need
+c078 p33 | The new element here is the antitrapping current. If it is absent, only two
+c079 p33 | all three of them can be satisfied only for a weak contrast in the bulk diffusivities
+c080 p34 | The more involved one-sided case is cured with the help of the antitrapping current,
+c081 p34 | in the final results of the matched asymptotics is in the first-order concentration profile
+c082 p34 | can be recovered in the one-sided case if we choose
+c083 p34 | the equivalence to the analogous symmetric model can be obtained by
+c084 p35 | this is identical to the expression for the symmetric model
+c085 p35 | For low-speed solidification, kinetic effects are usually negligibly small, and therefore we want to make the kinetic coefficient vanish.
+c086 p35 | completely vanish by the same choice as before.
+c087 p35 | The temperature-dependence is eliminated, but curvature and velocity
+c088 p36 | The idea is to make both terms of Eq. (103) contain the same prefactor
+c089 p36 | As long as this quantity is much smaller than unity, the resulting residual kinetics should be
+c091 p37 | W only needs to be smaller than a characteristic length
+c092 p37 | It is clear from the above arguments, however, that this expansion is valid as long as
+c094 p38 | states that the interface thickness must be much smaller than the local radius of curvature
+c095 p38 | In practice, we found that the convergence starts to break down for
+c096 p38 | can always be expressed as the ratio of W and some characteristic scale
+c097 p38 | it is necessary to consider the outer region to obtain the true condition of validity of this expansion
+c098 p39 | Finally, note that the interface thickness also appears as a prefactor in
+c099 p39 | the capillary length is several orders of magnitude smaller than the thermal length or the diffusion length
+c100 p39 | which makes the interface kinetic coefficient vanish for all temperatures and
+c101 p40 | Parameters for the impure succinonitrile (SCN) alloy system of Ref. [27] used in the
+c102 p40 | Writing out explicitly all the interpolation functions, and taking into account the contributions of the
+c103 p42 | introduces slight corrections that are due to the lattice pinning
+c104 p42 | the results are fully converged to the theoretical value for
+c105 p43 | For the cell shapes the convergence is faster than for the growth rate, and
+c106 p43 | while the equilibrium solute concentration condition at the interface is satisfied
+c107 p44 | we found that the solute concentration inside the solid agrees
+c108 p45 | This advance relies on a solution of the complete problem of canceling all relevant
+c109 p45 | can also be used to obtain a non-vanishing, specified trapping
+c110 p45 | the use of non-variational terms which provide additional freedom to obtain the correct
+c111 p46 | If the latter vanishes faster than the former, the redistribution
+c112 p48 | the anomalous kinetics occurs because solute can escape only from a region of size
+c113 p48 | faster than the diffusivity: under this condition, all solute can escape the advancing interface
+c114 p49 | The most delicate part is the antitrapping current
+c115 p5 | several nonequilibrium effects at the interface that are absent when diffusion is symmetrical.
+c116 p6 | a modification of mass conservation associated with the local increase of arclength of a moving curved interface (interface stretching)
+c117 p6 | All three corrections, which are proportional to the interface thickness, are negligible in a real material at low velocity.
+c118 p6 | governs how the solute diffusivity varies through the diffuse interface
+c119 p7 | The thin-interface analysis of section IV applied to this variational model shows that these three conditions are given, respectively, by
+c120 p9 | it is possible to make two of the three excess quantities vanish for different choices of
+c121 p9 | all three excess quantities can generally not be made to vanish by a redefinition of the interface position.
+c122 p10 | This current produces a net solute flux from solid to liquid proportional to the interface velocity that counteracts solute trapping
+c123 p10 | is a dimensionless measure of the deviation of the chemical potential from its equilibrium
+c124 p11 | this model reduces in its thin-interface limit to the standard one-sided model of alloy solidification.
+c125 p12 | model of solidification that assumes zero diffusivity in the solid.
+c126 p15 | interpolates between 0 in the solid and 1 in the liquid, and hence dictates how the solute diffusivity varies through the diffuse interface
+c127 p21 | for which the equilibrium concentration profile has the lowest possible gradients, and convergence of the simulations can hence be achieved for a coarser mesh
+c128 p21 | Since we ultimately want to simulate solidification with diffuse interfaces that are orders of
+c129 p22 | Note that the latter no longer derives from a functional F, even if such a functional is allowed
+c130 p22 | and transform the equation for c into one for U. Taking into account that
+c131 p23 | special case of a constant concentration jump can be recovered without any difficulty
+c132 p23 | yield, to first order in p, a new expression for the interface kinetic coefficient
+c135 p25 | show how to recover this model as closely as possible by choosing specific forms for the
+c137 p26 | This amounts to the assumption that the interface follows adiabatically the changes in the forcing.
+c138 p28 | which is identical to the Gibbs-Thomson condition of the free boundary problem
+c139 p28 | In fact, the left-hand side represents the diffusion current, which vanishes inside
+c140 p29 | which makes the convergence of the model to the sharp-interface limit very slow.
+c141 p29 | The second way out is to use the symmetry properties of the involved
+c142 p32 | In total, the mass conservation condition for the outer fields up to first order reads
+c143 p32 | interface to lateral concentration gradients, caused by variations of the curvature or the
+c144 p33 | In order to make all three corrections cited above vanish, we need
+c145 p33 | three of them can be satisfied only for a weak contrast in the bulk diffusivities, which of
+c147 p34 | The more involved one-sided case is cured with the help of the antitrapping current,
+c148 p34 | the equivalence to the analogous symmetric model can be obtained by
+c149 p35 | For low-speed solidification, kinetic effects are usually negligibly small, and therefore we want to make the kinetic coefficient vanish.
+c150 p35 | For k = 1 (constant concentration jump), this is identical to the expression for the symmetric
+c151 p35 | The first is to choose a temperature-dependent phase-field relaxation time,
+c152 p36 | The second strategy is to introduce a U-dependent phase-field relaxation time,
+c153 p36 | for the choice of interpolation functions given above. A straightforward
+c154 p37 | It is clear from the above arguments, however, that this expansion is valid as long as
+c155 p37 | To make Eq. (128) more transparent, it is useful to re-express this constraint in terms of
+c156 p38 | In practice, we found that the convergence starts to break down for
+c157 p38 | Convergence is hence limited by two independent conditions, linked to the local
+c158 p38 | However, this choice is not optimal for the case of asymmetrical
+c159 p39 | it is possible to obtain well converged results even with such large
+c160 p40 | Parameters for the impure succinonitrile (SCN) alloy system of Ref.
+c161 p40 | Writing out explicitly all the interpolation functions, and taking into account the contributions of the
+c163 p40 | in most of the simulations, but also used a finer resolution
+c164 p41 | The convergence is better for smaller wave numbers, which is perfectly reasonable since the
+c165 p42 | the results are fully converged to the theoretical value for
+c166 p42 | introduces slight corrections that are due to the lattice pinning
+c167 p43 | For the cell shapes the convergence is faster than for the growth rate, and already
+c168 p43 | the error in the tip radius for the phase field model is only
+c170 p45 | is the use of non-variational terms which provide additional freedom to obtain the correct
+c171 p45 | A small solute diffusivity in the solid can also be introduced without appreciable modifications of
+c172 p45 | the present model should be applicable to model Hele-Shaw flows when the viscosity of one fluid
+c173 p46 | We will see that in this model, the interface kinetics has logarithmic
+c174 p48 | we find that the kinetic coefficient contains, in addition to the usual terms linear in p,
+c175 p48 | Note also that for a more realistic model in which the diffusivity becomes small but finite in the solid,
+c176 p49 | we proceed by first calculating the current in each link, and then

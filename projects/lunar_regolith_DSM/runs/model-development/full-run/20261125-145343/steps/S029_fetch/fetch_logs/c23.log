@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "pinzer_2012_6753",
+  "doi": "10.5194/tc-6-1141-2012",
+  "title": "Vapor flux and recrystallization during dry snow metamorphism under a steady temperature gradient as observed by time-lapse micro-tomography",
+  "year": 2012,
+  "copy_sha256": "f167ba16c29ec0a24f98167d6fafd1f0693ce117c0ac766f9e053e993e6e9689",
+  "content": "library/papers/pinzer_2012_6753/content/f167ba16c29ec0a2",
+  "exists": false
+ }
+}
+{
+ "paper_id": "pinzer_2012_6753",
+ "doi": "10.5194/tc-6-1141-2012",
+ "copy_sha256": "f167ba16c29ec0a24f98167d6fafd1f0693ce117c0ac766f9e053e993e6e9689",
+ "pages": 15,
+ "equations": 8,
+ "numbered_equations": 8,
+ "headings": 19,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 1140,
+ "seconds": 214.3,
+ "event": {
+  "time": "2026-11-25T16:54:13",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "pinzer_2012_6753",
+  "doi": "10.5194/tc-6-1141-2012",
+  "copy_sha256": "f167ba16c29ec0a24f98167d6fafd1f0693ce117c0ac766f9e053e993e6e9689",
+  "card_sha256": "237278ab418d6c150d6dc82798d57f69f8a30cedc54e197bb858c4944b9a330a",
+  "manifest_sha256": "c0ffc0c87911e74a1cb372897b33f299043647e730f22c04b2e7cdec875d3c0d",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

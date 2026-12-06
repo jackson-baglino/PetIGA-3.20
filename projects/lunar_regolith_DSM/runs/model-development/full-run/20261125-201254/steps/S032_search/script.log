@@ -1,0 +1,23 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_search.py --query molecular diffusivity of water vapor in air temperature pressure Massman --query thin-interface analysis phase-field unequal diffusivities conductivities --query quantitative phase-field one-sided model Ohno Matsuura Plapp --query phase-field wetting boundary condition contact angle Ding Spelt --query contact angle smoothed boundary phase field solid wall Warren --zotero-only --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S032_search/candidates.json --max 25
+--- stdout
+query 1/5: arxiv 0, zotero 25
+query 2/5: arxiv 0, zotero 25
+query 3/5: arxiv 0, zotero 25
+query 4/5: arxiv 0, zotero 25
+query 5/5: arxiv 0, zotero 25
+{
+ "out": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S032_search/candidates.json",
+ "queries": 5,
+ "records": 191,
+ "unique": 60,
+ "kept": 25,
+ "in_zotero": 25,
+ "arxiv_only": 0,
+ "zotero_only": 25,
+ "both": 0,
+ "has_pdf": 23,
+ "in_library": 14
+}
+
+--- stderr
+

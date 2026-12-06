@@ -1,0 +1,15 @@
+# Run-3 closed-box energy test: 20 um square box, no grain; start from setup_W.py.
+# 200 x 200 quadratic elements, h = 0.1 um; W = 0.15 um gives 6.2 elements across
+# the ice band (user's rule: 5 to 10; preflight band_elements). 40804 nodes x 4 fields = 163216 unknowns.
+# 2026-12-06: the earlier mesh (W = h) had 4.2 elements across the band, which the preflight rejects.
+-ic_type ice_slab
+-dim 2
+-Lx 2.0e-5
+-Ly 2.0e-5
+-Lz 0
+-Nx 200
+-Ny 200
+-Nz 1
+-periodic 0
+-eps 8.584e-7
+-delt_t 1.0e-6

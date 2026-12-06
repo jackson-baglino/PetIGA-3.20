@@ -1,0 +1,43 @@
+{
+ "id": "RP_D_series",
+ "claim": "Grains are impermeable to vapor: across a 40 um grain between two pores (1D, the pore ends held at 1.1 and 0.9 times saturation, no ice, -20 C), the steady vapor flux through the grain is below 1e-3 of the free-gas flux, so the vapor density flattens in each pore.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 10.0,
+  "grid": [
+   2000,
+   1,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 6000,
+  "dofs_per_rank": 6000
+ },
+ "started": "20261201-123657",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S175_test/RP_D_series/20261201-123657_setup.log"
+ },
+ "exit": 91,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S175_test/RP_D_series/runs/fr_D1_series_1D_L100um_N2000/2026-12-01__12.36.57_fr_steady_vapor_1s_md_RP_D_series",
+ "check": {
+  "pass": false,
+  "error": "run stopped at t = 0 s before t_final = 1 s",
+  "exit": 1
+ },
+ "pass": false,
+ "wall_seconds": 19.0
+}

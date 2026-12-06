@@ -1,0 +1,47 @@
+{
+  "task_id": "20261124-110337_S016_derive",
+  "goal": "derive",
+  "statement": "Derive the energy equation of chosen candidate C, with the fixed grain field psi, per unit volume (J m^-3 s^-1), in section 6 conservation form, with F1 the heat flux (W m^-2) and T in degrees C. Show in small graded steps: (1) the heat capacity per unit volume as the volume-fraction sum of the rho c of ice, gas and grain (section 4), using the S013 fractions. State the difference from the current model's blended density times blended specific heat; (2) the effective conductivity across ice, gas and grain, with grain conduction; (3) the latent-heat term, tied to the same ice production rate as the S013/S014 water equation and the S015 phi equation, so that energy is conserved exactly through phase change; (4) that T is determined at every point, including inside the grain; (5) any parameter that depends on eps, named and derived from eps and constants in parameters.json, combining only same-form constants; (6) the reduction at psi=1 to the current Kaempfer & Plapp / Moure & Fu heat equation, with the differences stated. Cite claim IDs and equation numbers and pages, marked 'equation, not quote-checked'. Invent no values. If a grain property is missing from parameters.json, record it as a question. Record every doubt as a question.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen model (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...). Declare every symbol and function you use in symbols, with units and a typical SI value at -20 C; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example phi(x, y, z, t).",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm, around -20 C, as in the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

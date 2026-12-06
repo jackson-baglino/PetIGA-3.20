@@ -1,0 +1,23 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_search.py --query Kaempfer Plapp phase-field snow metamorphism vapor diffusion --query smoothed boundary method phase field contact angle fixed solid --query diffuse domain method phase field moving interface stationary obstacle --query phase field wetting contact angle wall energy diffuse interface --query Moure Fu phase field ice sublimation porous media --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S001_search/candidates.json --max 25
+--- stdout
+query 1/5: arxiv 25, zotero 25
+query 2/5: arxiv 25, zotero 25
+query 3/5: arxiv 25, zotero 25
+query 4/5: arxiv 25, zotero 25
+query 5/5: arxiv 25, zotero 25
+{
+ "out": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S001_search/candidates.json",
+ "queries": 5,
+ "records": 312,
+ "unique": 179,
+ "kept": 25,
+ "in_zotero": 22,
+ "arxiv_only": 3,
+ "zotero_only": 20,
+ "both": 2,
+ "has_pdf": 20,
+ "in_library": 6
+}
+
+--- stderr
+

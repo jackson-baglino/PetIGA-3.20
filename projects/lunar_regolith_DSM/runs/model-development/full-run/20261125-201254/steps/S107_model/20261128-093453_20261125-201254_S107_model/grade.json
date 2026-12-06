@@ -1,0 +1,74 @@
+{
+  "check": "model",
+  "pass": true,
+  "details": {
+    "fields": [
+      "psi_s",
+      "phi",
+      "rho_v",
+      "T_K"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": true,
+      "details": [
+        "largest demonstration mesh at the expected conditions: 7.68e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip of the fields with a time derivative",
+      "pass": true,
+      "details": "worst relative error 1.60e-16 over 20 random states, fields ['T_K', 'phi', 'rho_v'] (fields without a time derivative are solved each step and need only a finite starting value)"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "9 of 9 steps; [{'step': 'S1', 'function': 'check_names', 'rerun_ok': True, 'rerun_printed': \"NAMES: undeclared/illegal [] ; reserved [] ; fields ['psi_s', 'phi', 'rho_v', 'T_K']\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_values', 'rerun_ok': True, 'rerun_printed': '635e-05 meter ** 2 / second ; d_0=1.102e-09 meter ; C_g=1581 pascal / kelvin ; eps_rho=4.593e-07 dimensionless ; lam_c=32.08 dimensionless ; tau_S041=1201 joule ** 0.5 * kilogram ** 0.5 / meter ** 2 / pascal ; tau_phi=948.4 joule ** 0.5 * kilogram ** 0.5 / meter ** 2 / pascal ; S_sh=0.9881 dimensionless ; w_wt=0.9881 dimensionless ; k_v=0.9372 watt / kelvin / meter ; C_v=7.418e+05 pascal / kelvin\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_bounds', 'rerun_ok': True, 'rerun_printed': 'BOUNDS: W choice 1.5e-07 in [1.5e-07, 1.859e-07] at 20 deg: all conditions ok=True ; xi_g choice 1.5e-07 in [1.5e-07, 1.665e-07] at 20 deg: all conditions ok=True ; ell_s choice 6.124e-07 in [1.5e-07, 6.124e-07] at 20 deg: all conditions ok=True ; mesh h = min choice/epl = 1.5e-07 m -> 600 x 320 elements\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_equations', 'rerun_ok': True, 'rerun_printed':"
+    }
+  ],
+  "exit": 0
+}

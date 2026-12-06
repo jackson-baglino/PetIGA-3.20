@@ -1,0 +1,25 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 0
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'psi', 'rho_v', 'T_K', 'pore_mask', 'S_g', 'w_wt', 'tau_phi', 'G_lim', 'f_dw', 'g_tl', 'lam_c', 'U_s', 'G_s', 'dG_s', 'a_s', 'D_v']"
+    },
+    {
+      "check": "parses",
+      "pass": false,
+      "details": "result_expr longer than 6000 characters"
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "16 of 16 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'd/dt(S_g phi_w) contains d2 phi/dx dt: True ; d/dt(S_g phi) contains it: False\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_units', 'rerun_ok': True, 'rerun_printed': \"oat64(0.0), 'K': np.float64(0.0)} same: True\\nwater : all terms {'m': np.float64(-3.0), 'kg': np.float64(1.0), 's': np.float64(-1.0), 'K': np.float64(0.0)} same: True\\nenergy : all terms {'m': np.float64(-1.0), 'kg': np.float64(1.0), 's': np.float64(-3.0), 'K': np.float64(0.0)} same: True\\nc_i rho_i vs C_g: True ; J = D_v grad(rho_v T_K)/T_K has the units of J: True ; K_phi = W^2 grad phi in m: True\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'fill-0 : phi_w - expected = 0\\nuniform d : phi_w - expected = 0\\nextended : phi_w - expected = 0\\n1D wall, W = h: max S(1-S)(da/W)^2/N_g = 5.000e-11 ; integral = 8.333e-11 h\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'max |G_s - (S_g - psi)| on psi <= S_g + da/4: 0.0e+00\\nmin G_s over S_g in [0,1], psi in [-0.5,1.5]: -5.000000e-06 (-da/2 = -5.0e-06)\\nmax |G_s(psi=phi, S_g=1) - g_c^S180(phi)|: 0.0e+00\\nslope jump at v = 0.0e+00: 1.00e-06\\nslope jump at v = 5.0e-06: 1.00e-06\\nmin A_v = S_g da + (1-da) G_s + eps_c (1-S_g): 5.0000e-06 (linear floor at S_g=0: 9.5000e-05, at S_g=1: 5.0001e-06)\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rer"
+    }
+  ],
+  "exit": 1
+}

@@ -1,0 +1,540 @@
+{
+  "status": "done",
+  "result_expr": "",
+  "result_latex": "\\text{model.json: } F_0-\\nabla\\cdot F_1=0\\ \\text{for}\\ (\\psi_s,\\phi,\\rho_v,T),\\quad \\rho_{vs}=\\frac{m_w P_{vs}(T_K)}{k_BT_K},\\ P_{vs}=P_u\\exp\\!\\Big(\\tfrac{k_{p0}}{T_K}+k_{p1}+k_{p2}T_K+k_{p3}T_K^2+k_{p4}T_K^3+k_{p5}\\ln\\tfrac{T_K}{T_u}\\Big)",
+  "symbols": [
+    {
+      "name": "T_K",
+      "latex": "T_K",
+      "meaning": "temperature in kelvin, T + T_C0 (the field T is in degrees C)",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "T_C0",
+      "latex": "T_{C0}",
+      "meaning": "offset between degrees C and kelvin, 273.15 K",
+      "units": "K",
+      "typical": 273.15
+    },
+    {
+      "name": "temp0",
+      "latex": "T_{run}",
+      "meaning": "run temperature in degrees C, supplied by the solver",
+      "units": "K",
+      "typical": -73
+    },
+    {
+      "name": "T_0",
+      "latex": "T_0",
+      "meaning": "run temperature in kelvin, temp0 + T_C0; energy reference",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "P_unit",
+      "latex": "P_u",
+      "meaning": "the 1 Pa factor of the vapor-pressure fit",
+      "units": "Pa",
+      "typical": 1
+    },
+    {
+      "name": "T_unit",
+      "latex": "T_u",
+      "meaning": "the 1 K inside the logarithm of the fit",
+      "units": "K",
+      "typical": 1
+    },
+    {
+      "name": "P_vs",
+      "latex": "P_{vs}(T_K)",
+      "meaning": "saturation vapor pressure over flat ice (parameters.json law)",
+      "units": "Pa",
+      "typical": 0.055
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}(T_K)",
+      "meaning": "saturation vapor density m_w P_vs/(k_B T_K)",
+      "units": "kg m^-3",
+      "typical": 6.15e-07
+    },
+    {
+      "name": "psi_s",
+      "latex": "\\psi_s",
+      "meaning": "field: smoothed pore indicator",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "field: ice phase field",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "field: vapor density per unit gas volume",
+      "units": "kg m^-3",
+      "typical": 6e-07
+    },
+    {
+      "name": "T",
+      "latex": "T",
+      "meaning": "field: temperature in degrees C",
+      "units": "K",
+      "typical": -73
+    },
+    {
+      "name": "pore_mask",
+      "latex": "P_m",
+      "meaning": "aux field: 1 in pore, 0 in grain",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "S_sh",
+      "latex": "S_m(\\psi_s)",
+      "meaning": "sharpened wall indicator psi",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "dS_sh",
+      "latex": "S_m'",
+      "meaning": "derivative of S_m",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "w_wt",
+      "latex": "w",
+      "meaning": "pore weight delta_w + (1 - delta_w) S_m",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "w_dt",
+      "latex": "\\dot w",
+      "meaning": "time derivative of w",
+      "units": "s^-1",
+      "typical": 0
+    },
+    {
+      "name": "a_g",
+      "latex": "a_g",
+      "meaning": "floored clamped gas factor",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "N_pr",
+      "latex": "N",
+      "meaning": "regularized |grad phi|^2",
+      "units": "m^-2",
+      "typical": 30000000000000
+    },
+    {
+      "name": "G_n",
+      "latex": "G_n",
+      "meaning": "projected gradient grad phi . grad(rho_v T_K)/N",
+      "units": "K kg m^-3",
+      "typical": 2e-09
+    },
+    {
+      "name": "J",
+      "latex": "\\mathbf J",
+      "meaning": "water flux per gas-weighted area (components J_x, J_y, J_z)",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-07
+    },
+    {
+      "name": "k_v",
+      "latex": "k",
+      "meaning": "mixture conductivity",
+      "units": "W m^-1 K^-1",
+      "typical": 1.2
+    },
+    {
+      "name": "C_v",
+      "latex": "C",
+      "meaning": "volumetric heat capacity",
+      "units": "J m^-3 K^-1",
+      "typical": 1000000
+    },
+    {
+      "name": "C_g",
+      "latex": "C_g",
+      "meaning": "volumetric heat capacity of pore air at T_0",
+      "units": "J m^-3 K^-1",
+      "typical": 1842
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v(T_K)",
+      "meaning": "vapor diffusivity in air",
+      "units": "m^2 s^-1",
+      "typical": 1.16e-05
+    },
+    {
+      "name": "beta_sub",
+      "latex": "\\beta_{sub}",
+      "meaning": "Hertz-Knudsen coefficient",
+      "units": "s m^-1",
+      "typical": 8.4
+    },
+    {
+      "name": "d_0",
+      "latex": "d_0(T_K)",
+      "meaning": "capillary length",
+      "units": "m",
+      "typical": 1.33e-09
+    },
+    {
+      "name": "lam_c",
+      "latex": "\\lambda_c",
+      "meaning": "coupling constant sqrt2 W/(6 d_0)",
+      "units": "1",
+      "typical": 26
+    },
+    {
+      "name": "tau_S041",
+      "latex": "\\tau^{S041}_\\phi",
+      "meaning": "relaxation time of S041 with a_e",
+      "units": "s",
+      "typical": 210000
+    },
+    {
+      "name": "tau_phi",
+      "latex": "\\tau_\\phi",
+      "meaning": "tau_S041/Q_s",
+      "units": "s",
+      "typical": 200000
+    },
+    {
+      "name": "U_s",
+      "latex": "U",
+      "meaning": "supersaturation rho_v/rho_vs - 1",
+      "units": "1",
+      "typical": 0.005
+    },
+    {
+      "name": "s_bar",
+      "latex": "\\bar s",
+      "meaning": "clipped tilt",
+      "units": "1",
+      "typical": 0.2
+    },
+    {
+      "name": "Q_s",
+      "latex": "Q(\\bar s)",
+      "meaning": "fitted travelling-wave ratio",
+      "units": "1",
+      "typical": 1.05
+    },
+    {
+      "name": "eps_rho",
+      "latex": "\\epsilon_\\rho",
+      "meaning": "vapor accuracy target d_0(T_0)/(n_rho R_ref)",
+      "units": "1",
+      "typical": 5.5e-07
+    },
+    {
+      "name": "rho_fl",
+      "latex": "\\rho_{fl}",
+      "meaning": "limiter floor eps_rho rho_vs",
+      "units": "kg m^-3",
+      "typical": 3.4e-13
+    },
+    {
+      "name": "G_lim",
+      "latex": "G_{lim}",
+      "meaning": "growth limiter",
+      "units": "s^-1",
+      "typical": 0
+    },
+    {
+      "name": "gpsi_n",
+      "latex": "|\\nabla\\psi|_n",
+      "meaning": "floored norm of grad psi",
+      "units": "m^-1",
+      "typical": 1000000
+    },
+    {
+      "name": "F_wet",
+      "latex": "F_{wet}",
+      "meaning": "wetting term of R_phi",
+      "units": "1",
+      "typical": 0.01
+    },
+    {
+      "name": "dm_dt",
+      "latex": "\\dot m",
+      "meaning": "rate of stored water per volume",
+      "units": "kg m^-3 s^-1",
+      "typical": 0.001
+    },
+    {
+      "name": "dC_dt",
+      "latex": "\\dot C_t",
+      "meaning": "rate of sensible heat per volume",
+      "units": "W m^-3",
+      "typical": 1000
+    },
+    {
+      "name": "de_dt",
+      "latex": "\\dot e",
+      "meaning": "rate of stored energy per volume",
+      "units": "W m^-3",
+      "typical": 1000
+    },
+    {
+      "name": "p_w",
+      "latex": "p_w",
+      "meaning": "recovered sharpened indicator (f_i + f_g - delta_w)/(1 - delta_w), clamped to [0,1]",
+      "units": "1",
+      "typical": 0.99
+    },
+    {
+      "name": "f_i",
+      "latex": "f_i",
+      "meaning": "contract ice_fraction",
+      "units": "1",
+      "typical": 0.4
+    },
+    {
+      "name": "f_g",
+      "latex": "f_g",
+      "meaning": "contract gas_fraction",
+      "units": "1",
+      "typical": 0.4
+    },
+    {
+      "name": "m_sh",
+      "latex": "m",
+      "meaning": "sharpening exponent ell_s/xi_g",
+      "units": "1",
+      "typical": 4.0825
+    },
+    {
+      "name": "h_m",
+      "latex": "h",
+      "meaning": "mesh spacing L_x/600",
+      "units": "m",
+      "typical": 1.5e-07
+    },
+    {
+      "name": "dT_s",
+      "latex": "\\Delta T_s",
+      "meaning": "largest temperature difference in one simulation, 1 K",
+      "units": "K",
+      "typical": 1
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Fields, geometry input and mesh",
+      "why": "The model's unknowns are those of S078 S12: $\\psi_s,\\phi,\\rho_v,T$. The grains enter only through the aux field $P_m$ (pore_mask), which is the source of $\\psi_s$. The mesh is S087 S8's: $h=L_x/600=0.15\\,\\mu$m, 600 by 320 elements, 775,376 unknowns.",
+      "from": [
+        "given",
+        "A1"
+      ],
+      "operation": "select the S078/S087 field set and the S087 S8 mesh",
+      "latex": "u=(\\psi_s,\\phi,\\rho_v,T),\\quad h=\\frac{L_x}{600}=0.15\\,\\mu\\mathrm m",
+      "check": {
+        "function": "check_lint",
+        "printed": "LINT: bare decimals in expressions: [] ; undeclared/out-of-order: [] ; reserved names: [] ; bare e/E/I/N/O/Q/S: [] ; one equation and one back map per field: True ; sources used: ['S085', 'S087', 'S091'] (jsonschema not installed, so the schema was not validated by tool)"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Saturation vapor density with consistent units",
+      "why": "Fix (1) of the work order. $P_{vs}$ follows the parameters.json form, with $P_u=1$ Pa outside and $T_K/T_u$ inside the logarithm, so every exp and log argument is dimensionless. $\\rho_{vs}$ is then defined once as a vapor density by the ideal-gas relation, and it alone is used wherever $\\rho_v$ is compared or combined with the saturation state ($U$, $\\tau^{S041}_\\phi$, $G_{lim}$, $\\bar s$, $\\rho_{fl}$).",
+      "from": [
+        "given"
+      ],
+      "operation": "substitute $T_K=T+T_{C0}$ into the parameters.json law; ideal gas $\\rho=m_wP/(k_BT)$",
+      "latex": "\\rho_{vs}=\\frac{m_w}{k_BT_K}P_u\\exp\\Big(\\frac{k_{p0}}{T_K}+k_{p1}+k_{p2}T_K+k_{p3}T_K^2+k_{p4}T_K^3+k_{p5}\\ln\\frac{T_K}{T_u}\\Big)",
+      "check": {
+        "function": "check_laws",
+        "printed": "LAWS: T=193.15 K: P_vs=5.4851e-02 Pa rho_vs=6.1531e-07 kg/m3 ; T=273.15 K: P_vs=6.1140e+02 Pa rho_vs=4.8498e-03 kg/m3 ; S085 reference rho_vs(193.15)=6.1531e-07, rho_vs(273.15)=4.8498e-03"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Material laws and derived constants",
+      "why": "These are the S078/S087/S091 closures written as functions of the parameters: $D_v$ and $\\beta_{sub}$ from parameters.json, $d_0$ at the local $T_K$, $C_g$ from the ideal gas at $T_0$ (S091 S11), $\\epsilon_\\rho$ with $R_{ref}=L_y/2$ (S087 S4), and $a_e=\\hat F-\\hat K-\\tfrac{\\pi}{4}\\delta_a$ with the closed form $\\hat F=\\ln2/\\sqrt2$.",
+      "from": [
+        "S2",
+        "given"
+      ],
+      "operation": "transcribe the closures as model functions",
+      "latex": "D_v=D_{wa0}\\Big(\\frac{T_K}{T_{wa0}}\\Big)^{n_{wa}},\\ d_0=\\frac{\\gamma_{iv}m_w}{\\rho_ik_BT_K},\\ C_g=\\frac{p\\,M_ac_a}{k_BN_AT_0},\\ \\epsilon_\\rho=\\frac{d_0(T_0)}{n_\\rho L_y/2},\\ a_e=\\frac{\\ln2}{\\sqrt2}-\\hat K-\\frac{\\pi}{4}\\delta_a",
+      "check": {
+        "function": "check_laws",
+        "printed": "LAWS: C_g=1907.9 (193.15 K), 1349.1 (273.15 K) as S091 S11; eps_rho=5.5438e-07 (193.15 K), 3.9202e-07 (273.15 K) as S087 S4; D_v=1.1632e-05 at 193.15 K as S085"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Equation of the smoothed indicator",
+      "why": "S049 S7 / S078 give $\\psi_s-P_m-\\nabla\\cdot(\\ell_s^2\\nabla\\psi_s)=0$. In the format this is $F_0=\\psi_s-P_m$ and $F_1=\\ell_s^2\\nabla\\psi_s$.",
+      "from": [
+        "given",
+        "S1"
+      ],
+      "operation": "match $F_0-\\nabla\\cdot F_1$",
+      "latex": "F_0^{\\psi_s}=\\psi_s-P_m,\\qquad F_1^{\\psi_s}=\\ell_s^2\\nabla\\psi_s",
+      "check": {
+        "function": "check_equivalence",
+        "printed": "EQUIV: max relative |model - derivation|: psi_s 0.0e+00"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Phase-field equation",
+      "why": "This is S078 S12's $R_\\phi$ with S087's wetting term, $g'=30\\phi^2(1-\\phi)^2$ and $\\tau_\\phi=\\tau^{S041}_\\phi/Q(\\bar s)$. The divergence term goes to $F_1$, and everything else, including $\\partial_t\\phi$ inside $G_{lim}$, stays in $F_0$.",
+      "from": [
+        "given",
+        "S2",
+        "S3"
+      ],
+      "operation": "split S078 $R_\\phi$ into $F_0$ and $F_1$",
+      "latex": "F_0^{\\phi}=w\\tau_\\phi(\\partial_t\\phi+G_{lim})+\\psi f'(\\phi)-\\psi\\lambda_cg'(\\phi)U-F_{wet},\\quad F_1^{\\phi}=\\psi W^2\\nabla\\phi",
+      "check": {
+        "function": "check_equivalence",
+        "printed": "EQUIV: phi 3.2e-08 (from the rounded constants 0.7853982 and 0.4901291 in the reference against pi/4 and ln2/sqrt2 in the model)"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Water balance in conservation form",
+      "why": "S078 S3 gives $R_m=-\\partial_tm_t-\\nabla\\cdot(\\psi\\mathbf J)$, and S091 S4 writes $\\partial_tm_t$ with the fields' time derivatives, with $H_g=1$ (S091 S3). So $F_0=-\\dot m$ is per unit volume and $F_1=\\psi\\mathbf J$ is the physical water flux.",
+      "from": [
+        "given",
+        "S3"
+      ],
+      "operation": "substitute S091 S4 into S078 $R_m$",
+      "latex": "F_0^{\\rho_v}=-\\Big[\\dot w(\\rho_i\\phi+a_g\\rho_v)+w\\big(\\rho_i\\partial_t\\phi-(1-\\delta_a)H_g\\rho_v\\partial_t\\phi+a_g\\partial_t\\rho_v\\big)\\Big],\\quad F_1^{\\rho_v}=\\psi\\mathbf J",
+      "check": {
+        "function": "check_equivalence",
+        "printed": "EQUIV: rho_v 2.8e-12 (reference storage rate = exact central difference of m_t along a time path)"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Energy balance in conservation form",
+      "why": "S078 S3 gives $R_e=-\\partial_te_t-\\nabla\\cdot(-k\\nabla T+L_{sub}\\psi\\mathbf J)$, with $\\dot e$ from S091 S6. Because both $T$ and $T_{run}$ are in degrees C, $T-T_{run}$ equals $T_K-T_0$. S091 S8's identity $\\dot e-L_{sub}\\dot m=\\dot C_t-L_{sub}\\rho_i\\partial_t(w\\phi)$ holds pointwise.",
+      "from": [
+        "given",
+        "S3",
+        "S6"
+      ],
+      "operation": "substitute S091 S5-S6 into S078 $R_e$",
+      "latex": "F_0^{T}=-\\Big[\\dot C_t+L_{sub}\\big(\\dot wa_g\\rho_v-w(1-\\delta_a)H_g\\rho_v\\partial_t\\phi+wa_g\\partial_t\\rho_v\\big)\\Big],\\quad F_1^{T}=-k\\nabla T+L_{sub}\\psi\\mathbf J",
+      "check": {
+        "function": "check_storage_identity",
+        "printed": "STORAGE: max |(de_dt - L dm_dt) - (dC_dt - L rho_i d_t(w phi))| / |L dm_dt| = 3.0e-16 ; EQUIV: T 9.3e-11"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Units of every term",
+      "why": "I evaluate each function, equation, bound, test range and contract map with pint, and I require every exp, log and power argument to be dimensionless and every Max/Min argument to have matching units. Each $F_0$ must have the units of $F_1/\\mathrm m$.",
+      "from": [
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "operation": "pint evaluation of every node",
+      "latex": "[F_0^{\\rho_v}]=\\mathrm{kg\\,m^{-3}s^{-1}},\\ [F_0^{T}]=\\mathrm{W\\,m^{-3}},\\ [F_0^{\\phi}]=[F_0^{\\psi_s}]=1,\\ [\\rho_{fl}]=[\\rho_v]=[\\rho_{vs}]=\\mathrm{kg\\,m^{-3}}",
+      "check": {
+        "function": "check_units",
+        "printed": "UNITS: psi_s div F1 ok=True ; phi ok=True ; rho_v: kg/m^3/s ok=True ; T: kg/m/s^3 ok=True ; failures: [] ; P_vs: pascal ; rho_vs: kg/m^3 ; U_s: dimensionless ; tau_S041: second ; G_lim: 1/second ; s_bar: dimensionless ; rho_fl: kg/m^3"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Output contract and its exact inverse",
+      "why": "Fix (2) of the work order. Forward: $f_i=w\\phi$, $f_g=w(1-\\phi)$, $T$, $\\rho_v$. Back: $p_w=(f_i+f_g-\\delta_w)/(1-\\delta_w)=S_m(\\psi_s)$, then the branch inverse of $S_m$, and $\\phi=f_i/(f_i+f_g)$. On the test ranges $p_w\\in[0.799,0.9993]$, so the safety clamp of $p_w$ to $[0,1]$ is inactive. The $\\min(\\cdot,\\tfrac12)$ and $\\max(\\cdot,\\tfrac12)$ select the upper branch exactly, as in $S_m$ itself. Only $\\phi$ needs a grain_value (0), because $f_i/(f_i+f_g)$ is $0/0$ in grain data.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "evaluate the fractions; invert pointwise",
+      "latex": "\\psi_s=\\tfrac12\\big(2\\min(p_w,\\tfrac12)\\big)^{1/m}+\\tfrac12-\\tfrac12\\big(2-2\\max(p_w,\\tfrac12)\\big)^{1/m},\\quad\\phi=\\frac{f_i}{f_i+f_g}",
+      "check": {
+        "function": "check_roundtrip",
+        "printed": "ROUNDTRIP: 207 pore states ; max relative error: psi_s 5.1e-15, phi 1.9e-16, rho_v 0, T 0 ; floors inactive: True ; upper branch: True ; 50-digit: 9.4e-51 ; GRAINS: all maps finite where pore_mask = 0: True"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Resolution lengths, bounds and value rules",
+      "why": "$W$, $\\xi_g$ and $\\ell_s$ are the model's numerical lengths. Each value rule and bound comes from S085/S087/S091: $W=\\xi_g=h$, and $\\ell_s=\\sqrt{2\\delta_g/\\kappa_{g,max}}$ with $\\delta_g=h/2$ and $\\kappa_{g,max}=1/R_{g,min}$. The closed forms $G_g$, $m_{ra}$, $c_{ex}$ and $\\hat F$ are written inline. The two failing $\\xi_g$ bounds (grain radius 3.0 $\\mu$m, contact length 7.35 $\\mu$m) are noted as test-geometry minimums.",
+      "from": [
+        "given",
+        "A1"
+      ],
+      "operation": "evaluate the bounds over $T$, $\\alpha_c$ and $\\theta$",
+      "latex": "h\\le W\\le\\min\\Big(\\sqrt{\\epsilon_\\chi}R_{min},\\tfrac{6s_{cap}d_0(T_{hi})}{\\sqrt2U_{i,max}},\\tfrac{\\epsilon_q\\ell_T}{2J_k(1-k_a/k_i)},\\tfrac{\\epsilon_q\\ell_T}{2G_g}\\Big),\\ \\ h\\le\\ell_s=\\sqrt{hR_{g,min}}\\le\\min(\\cdot,\\ell_{st},\\ell_{sl})",
+      "check": {
+        "function": "check_resolution",
+        "printed": "RESOLUTION: W [0.1500, 0.1859] um choice 0.1500 ; xi_g [0.1500, 0.1665] um choice 0.1500 ; ell_s [0.1500, 0.6124] um choice 0.6124 ; m_sh = 4.0825 ; choice inside bounds for T0 in {-80, 0} C, alpha_c in {1e-4, 1}, theta 20-160 deg: True"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "Test ranges away from every kink",
+      "why": "The test ranges are those of the work order. In them, the $\\bar s$ clip, both Max functions of $G_{lim}$, the $\\rho_{fl}$ floor and the $a_g$ clamp are all inactive, and $S_m$ stays on one branch, so the generated Jacobian is tested on smooth expressions.",
+      "from": [
+        "S5",
+        "S9"
+      ],
+      "operation": "evaluate each kink argument at random states",
+      "latex": "|\\lambda_cU|<s_{cap},\\ \\frac{\\epsilon_v\\rho_{vs}}{\\max(\\rho_v,\\rho_{fl})}-1<0,\\ \\rho_v>\\rho_{fl},\\ 0<1-\\phi<1",
+      "check": {
+        "function": "check_kinks",
+        "printed": "KINKS inactive over the test ranges: {'sbar': True, 'glim': True, 'rfl': True, 'ag': True}"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; $T$ from $-80$ to $0\\,^\\circ$C with differences up to $\\Delta T_s=1$ K; $\\alpha_c\\in[10^{-4},1]$; $\\theta\\in[20^\\circ,160^\\circ]$ (task.json, parameters.json).",
+    "A2: The solver's temperature field and $T_{run}$ are in degrees C, declared with units K like the format example; $T_K=T+273.15$ K."
+  ],
+  "neglected": [
+    {
+      "effect": "Rounding of $a_k$ in the reference (0.4901291, 0.7853982) against the model's closed forms $\\ln2/\\sqrt2$ and $\\pi/4$",
+      "why": "This gives a relative difference of $3\\times10^{-8}$ in $F_0^\\phi$; the model uses the exact closed forms."
+    },
+    {
+      "effect": "The $|\\cos\\theta|$ floor of 1/1000 in the $\\xi_g$ foot bound",
+      "why": "It is active only within $0.06^\\circ$ of $90^\\circ$. There the bound exceeds 0.1 mm, so it never binds; the floor only avoids division by zero."
+    },
+    {
+      "effect": "The $0.747h$ area-fraction tilt lower bound on $\\ell_s$",
+      "why": "It is not binding, because the mesh rule $\\ell_s\\ge h$ is stronger (S087 S15). It is left out to avoid a bare decimal."
+    }
+  ],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "S092, S093 and the answer to S093.Q2 were not in my inputs, so I rebuilt the model from S078, S085, S087 and S091. The xi_g note states the two failing S049 bounds (grain radius >= 3.0 um; contact length >= 7.35 um at 20 and 160 deg) as test-geometry minimums and leaves them out of the xi_g bounds. Please confirm that this matches the S093.Q2 answer."
+    },
+    {
+      "to": "foreman",
+      "text": "Field bounds I chose: phi [0, 1], which also makes H_g = 1 exact on every accepted state; rho_v [0, m_w p_a/(k_B (T_min - dT_s))]; T [T_min_C - dT_s, T_m + dT_s] in degrees C; no bounds on psi_s, a numerical field that S_sh clamps. S078 S11 estimates a rho_v undershoot of up to 9.6e-6 rho_vs, so the lower bound 0 may make the line search back off. Keep these, or restore S092's bounds if they differ?"
+    },
+    {
+      "to": "foreman",
+      "text": "The psi_s back map keeps Min(p_w, 1/2) and Max(p_w, 1/2). They select the branch of the piecewise S_m and are not floors: on the test ranges the upper branch is selected and the inverse is exact (50-digit error 9e-51). The added clamp of p_w to [0, 1] is inactive there and keeps the map finite in grains. Please confirm that the round-trip grader treats branch selectors this way."
+    }
+  ]
+}

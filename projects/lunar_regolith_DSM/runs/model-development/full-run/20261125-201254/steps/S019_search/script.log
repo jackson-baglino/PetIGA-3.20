@@ -1,0 +1,23 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_search.py --query vapor pressure of ice and supercooled water --query diffusivity of water vapor in air temperature pressure --query condensation coefficient deposition coefficient ice --query thermal conductivity heat capacity basalt regolith --query Gibbs-Thomson curvature sublimation ice coarsening --zotero-only --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S019_search/candidates.json --max 25
+--- stdout
+query 1/5: arxiv 0, zotero 25
+query 2/5: arxiv 0, zotero 25
+query 3/5: arxiv 0, zotero 25
+query 4/5: arxiv 0, zotero 25
+query 5/5: arxiv 0, zotero 25
+{
+ "out": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S019_search/candidates.json",
+ "queries": 5,
+ "records": 201,
+ "unique": 75,
+ "kept": 25,
+ "in_zotero": 25,
+ "arxiv_only": 0,
+ "zotero_only": 25,
+ "both": 0,
+ "has_pdf": 22,
+ "in_library": 10
+}
+
+--- stderr
+

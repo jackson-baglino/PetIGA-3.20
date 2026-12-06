@@ -1,0 +1,78 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "psi_s",
+      "phi",
+      "rho_v",
+      "T"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": false,
+      "details": [
+        "functions.g_tl: 30 (give it a named param whose 'source' is the derivation step that fixes it, e.g. \"S087\", or a checked claim)",
+        "params.ell_st: 1.59784e-06 does not appear in derivation S091's answer",
+        "params.ell_sl: 2.50819e-06 does not appear in derivation S091's answer"
+      ]
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": true,
+      "details": [
+        "largest demonstration mesh at the expected conditions: 7.68e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip",
+      "pass": false,
+      "details": "worst relative error 1.00e+00 over 20 random states"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "11 of 11 steps; [{'step': 'S1', 'function': 'check_lint', 'rerun_ok': True, 'rerun_printed': \"LINT: schema jsonschema not installed ; bare decimals in expressions: [] ; undeclared/out-of-order: [] ; reserved names: [] ; bare e/E/I/N/O/Q/S: [] ; function names ending _t: [] ; one equation and one back map per field: True ; sources used: ['S085', 'S087', 'S091']\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_laws', 'rerun_ok': True, 'rerun_printed': '=1907.9 eps_rho=5.5438e-07 lam_c=26.57 tau_S041=2.122e+05 s ; T=233.15 K: P_vs=1.2856e+01 Pa rho_vs=1.1947e-04 kg/m3 D_v=1.6353e-05 C_g=1580.6 eps_rho=4.5927e-07 lam_c=32.08 tau_S041=1.201e+03 s ; T=273.15 K: P_vs=6.1140e+02 Pa rho_vs=4.8498e-03 kg/m3 D_v=2.1780e-05 C_g=1349.1 eps_rho=3.9202e-07 lam_c=37.58 tau_S041=3.201e+01 s ; S085 reference rho_vs(193.15)=6.1531e-07, rho_vs(273.15)=4.8498e-03\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_laws', 'rerun_ok': True, 'rerun_printed': '=1907.9 eps_rho=5.5438e-07 lam_c=26.57 tau_S041=2.122e+05 s ; T=233.15 K: P_vs=1.2856e+01 Pa rho_vs=1.1947e-04 kg/m3 D_v=1.6353e-05 C_g=1580.6 eps_rho=4.5927e-07 lam_c=32.08 tau_S041=1.201e+03 s ; T=273.15 K: P_vs=6.1140e+02 Pa rho"
+    }
+  ],
+  "exit": 1
+}

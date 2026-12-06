@@ -1,0 +1,9 @@
+Main points
+- SSA is a state variable for k_eff across temperature; one packing at five temperatures.
+- (b) k_eff against time fans out with temperature; at 30 d it reaches {end[-40][k_end_over_ref]} (-40 C) to {end[-5][k_end_over_ref]} (-5 C) times its initial value.
+- (c) k_eff against SSA is one curve at every temperature (within {collapse[dk_max_pct_full_range]}% over all {collapse[n_pairs]} packing-temperature pairs, full record).
+- (d) SSA against theta = t/tau_sub collapses.
+- Normalized at the opening frame (t = 0).
+
+Caption
+Effective thermal conductivity of one packing (porosity 0.325) at five temperatures. (a) The microstructure at the numbered instants of the -20 C run, with ice in solid color and the pore colored by vapor supersaturation. (b) Conductivity relative to its initial value against time. (c) The same against relative specific surface area. (d) Relative specific surface area against sintering age theta, time divided by the sublimation time scale tau_sub. At every temperature the conductivity follows the same function of surface area, so surface area predicts conductivity whatever the rate of sintering. The cells are two-dimensional, so absolute conductivities are not claimed.

@@ -1,4 +1,4 @@
-# Work order: M2:Selection (beth-modeler)
+# Work order: M2:Selection (velma-modeler)
 
 Run folder: {run}
 Read `{run}/derivation/spec_problem.md` (approved by the user at G:Scope) and `{run}/decisions.json`.

@@ -1,0 +1,14 @@
+# Full-run acceptance test GT1_R10 (Gibbs-Thomson, ice disk R = 10 um). Closed 32 x 32 um box,
+# 128 x 128 quadratic elements (h = 0.25 um = eps/3.4); 130^2 nodes x 3 = 50,700 unknowns on 1 rank.
+# The disk edge stays >= 6 um (7 eps) from every wall. psi = 1 (no grains).
+-ic_type ice_slab
+-dim 2
+-Lx 3.2e-5
+-Ly 3.2e-5
+-Lz 0
+-Nx 128
+-Ny 128
+-Nz 1
+-periodic 0
+-eps 8.584e-7
+-delt_t 1.0e-5

@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "fourteau_2021_fe26",
+  "doi": "10.5194/tc-15-2739-2021",
+  "title": "Impact of water vapor diffusion and latent heat on the effective thermal conductivity of snow",
+  "year": 2021,
+  "copy_sha256": "05d0f1629095e29f1dfba132c26796aac7511405f4c0a92041b5c9ce25706776",
+  "content": "library/papers/fourteau_2021_fe26/content/05d0f1629095e29f",
+  "exists": false
+ }
+}
+{
+ "paper_id": "fourteau_2021_fe26",
+ "doi": "10.5194/tc-15-2739-2021",
+ "copy_sha256": "05d0f1629095e29f1dfba132c26796aac7511405f4c0a92041b5c9ce25706776",
+ "pages": 17,
+ "equations": 19,
+ "numbered_equations": 18,
+ "headings": 15,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 2738,
+ "seconds": 230.4,
+ "event": {
+  "time": "2026-11-25T15:29:19",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "fourteau_2021_fe26",
+  "doi": "10.5194/tc-15-2739-2021",
+  "copy_sha256": "05d0f1629095e29f1dfba132c26796aac7511405f4c0a92041b5c9ce25706776",
+  "card_sha256": "ef7195ee62939f0d91d8c9cd1afff0e2e3145f3e560aea8b56e6de5ad1be1f79",
+  "manifest_sha256": "1fb415d8e99ed0e373e05e2265229d8a3e9f790350b923261d42962b9cdc7043",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

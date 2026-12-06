@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S224_derive",
+  "goal": "derive",
+  "statement": "One operation, from S202 plus the S221 and S223 changes: find the term that holds the 90 deg undercut wedge stationary, and remove it. Evidence (ledger, user decision 2026-12-05): the stalled state is a converged discrete stationary state with no change over about 12 closure times. U_s is about -1.65e-4 at the cap's free surface and -2e-4 in the wedge, while Gibbs-Thomson needs +2.03e-4, which RP_CA_90 reaches. The wedge stays open. So the under-saturated cap does not sublimate: its contact line is pinned where gas lies against the wall. This refutes S223's slow-closure prediction. Suspects, each to be confirmed or ruled out: (a) the ice field carried into the grain, undriven, forms a second ice-gas interface under the wedge that anchors the line; (b) the stiffness floor or mobility in the grain-edge sliver (S223 S17) degenerates; (c) the wetting term with gas against the wall; (d) the vapor storage or flux weights in the band decouple the wedge's vapor from phi. Derive one change. Show: the no-gas contact is the only stable state from 20 to 160 deg (keep S223); a lifted line re-wets under the kinetic law with Gibbs-Thomson; stored water is exactly conserved; the S221 bound holds; the contact angle is recovered; fields stay in bounds; passing tests are undisturbed; the 0.8M unknown cap holds. Declare diagnostics as model outputs. If none works, name the term at fault.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

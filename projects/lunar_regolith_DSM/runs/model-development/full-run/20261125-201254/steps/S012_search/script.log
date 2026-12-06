@@ -1,0 +1,23 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_search.py --query saturation vapor pressure over ice --query diffusion coefficient of water vapor in air --query phase-field contact angle wetting boundary condition --query smoothed boundary method diffuse domain --query phase-field solidification in porous media with fixed solid particles --zotero-only --out runs/model-development/full-run/20261125-201254/steps/S012_search/candidates.json --max 25
+--- stdout
+query 1/5: arxiv 0, zotero 25
+query 2/5: arxiv 0, zotero 25
+query 3/5: arxiv 0, zotero 25
+query 4/5: arxiv 0, zotero 25
+query 5/5: arxiv 0, zotero 25
+{
+ "out": "runs/model-development/full-run/20261125-201254/steps/S012_search/candidates.json",
+ "queries": 5,
+ "records": 218,
+ "unique": 84,
+ "kept": 25,
+ "in_zotero": 25,
+ "arxiv_only": 0,
+ "zotero_only": 25,
+ "both": 0,
+ "has_pdf": 22,
+ "in_library": 16
+}
+
+--- stderr
+

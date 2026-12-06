@@ -1,0 +1,34 @@
+{
+ "paper_id": "fourteau_2021_fe26",
+ "copy": "05d0f1629095e29f",
+ "pages": 17,
+ "questions": 5,
+ "claims": 64,
+ "claims_by_question": {
+  "Q1": 22,
+  "Q2": 1,
+  "Q3": 3,
+  "Q4": 34,
+  "Q5": 13
+ },
+ "quote_ok": 60,
+ "quote_on_cited_page": 63,
+ "symbols": 32,
+ "flags": 11,
+ "equations_mineru": 19,
+ "equations_mineru_numbered": 18,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {
+  "0": 63
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 140789,
+  "cache_read_input_tokens": 165165,
+  "output_tokens": 40764,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}

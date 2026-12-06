@@ -1,0 +1,115 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 9
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'phi_t', 'rho_v', 'T', 'psi', 'pore_mask', 'tau_phi', 'lam_c', 'G_lim', 'sigma_v', 'rho_vs', 'D_v']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "9 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": "1 / s"
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": "kg / m ** 3 / s"
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": "W / m ** 3"
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": "s"
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 8",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 8 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 9",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 9 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "15 of 15 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': \"S1: grain side psi - xi^2 psi'' - 0 = 0 ; pore side psi - xi^2 psi'' - 1 = 0 ; [psi] at wall = 0 ; [psi'] at wall = 0 ; psi(0) = 1/2 ; pore_mask=1 => psi=1: R_psi = 0\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: flat-wall net excess int(psi - H) = 0 ; first moment int(psi - H) d = -xi_g**2 ; 2D periodic FD solve (96^2, h=0.164 um, xi=0.5 um): min psi = 1.177e-02, max psi = 0.970786, sum(psi)-sum(mask) = -4.09e-12 (of 4041)\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: f_i + f_g + f_r = 1 ; all three in [0,1] on the grid psi,phi in [0,1], delta in {1e-6,1e-3}: True ; w(psi=0) = dl ; w(psi=1) = 1\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: d_t[w m] - [w(1-phi) d_t rho_v + w(rho_i-rho_v) d_t phi] = 0 ; b/xi=10: G_slab/G_gap=2.16e-02 (b/(pi xi) e^{-b/2xi}=2.14e-02); b/xi=20: G_slab/G_gap=2.89e-04 (b/(pi xi) e^{-b/2xi}=2.89e-04); b/xi=40: G_slab/G_gap=2.62e-08 (b/(pi xi) e^{-b/2xi}=2.62e-08)\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: (R_e - L_sub R_m) - [d_t(C(T-T_0)) - L_sub rho_i d_t(w phi) - div(k grad T)] = 0 ; C at psi=0: c_r*rho_r ; k at psi=0: k_r ; k at psi=1: -k_a*phi(x, y, z, t) + k_a + k_i*phi(x, y, z, t)\\n', 'rerun_error': None}, {'step': 'S"
+    }
+  ],
+  "exit": 0
+}

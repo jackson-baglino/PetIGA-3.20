@@ -1,0 +1,25 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 1
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['g_a', 'Pi_c', 'psi_s', 'phi', 'phi_t', 'rho_v', 'T', 'S_sh', 'S_inv', 'w_wt', 'psi_r', 'f_i', 'f_g', 'f_r', 'G_lim', 'sigma_v', 'D_v', 'rho_vs', 'Max', 'Min']"
+    },
+    {
+      "check": "units",
+      "pass": false,
+      "details": "TypeError: dict() got multiple values for keyword argument 'Max'"
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": false,
+      "details": "16 of 17 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: g_a at phi=-0.3,0,0.5,1,1.4 (delta_a=1e-6): [1.0, 1.0, 0.5000005000000001, 1e-06, 1e-06] ; min = 1e-06 ; max = 1.0 ; g_a(delta_a=0) - (1-phi) = 0\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: d_t[w(rho_i phi + g_a rho_v)] - [w(rho_i-(1-delta_a)rho_v) phi_t + w g_a rho_v_t] = 0 ; storage jump ice-gas per w = delta_a*rho_v(t) + rho_i - rho_v(t)\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: (R_e - L_sub R_m) - [-d_t(C(T-T_0)) + L_sub rho_i d_t(w phi) + d_x(k d_x T)] = 0\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: periodic: int d_x(psi J_a) dx = 0.00e+00 (scale 9.1e-08) ; int d_x F_E dx = -3.81e-11 (scale 2.9e+05)\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: m_a - m - w delta_a phi rho_v = 0 ; bound delta_a rho_v,max/rho_i at delta_a=1e-6, 273.15 K, U=0.02: 5.38e-12\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': ' dX/X0 per delta_a = -(2*R*ell_k + R*ell_p + ell_k*ell_p)/(R*(2*ell_k + ell_p)) ; minus claim = 0 ; dJ/J0 per delta_a = 2*ell_k*(2*R*ell_k + R*ell_p + ell_k*ell_p)/(R*ell_p*(2*ell_k + ell_p)) ; minus claim = 0\\n    limit ell_k->oo of dX/X0 per delta_a: (-2*R - ell_p)/(2*R)\\n    exact at 273"
+    }
+  ],
+  "exit": 1
+}

@@ -1,4 +1,4 @@
-# Work order: M8:Performance (beth-modeler)
+# Work order: M8:Performance (velma-modeler)
 
 Run folder: {run}
 Feature worktree: {worktree}

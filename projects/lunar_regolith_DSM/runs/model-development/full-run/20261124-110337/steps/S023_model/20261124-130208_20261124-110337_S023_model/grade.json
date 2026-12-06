@@ -1,0 +1,53 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "phi",
+      "T",
+      "rho_v"
+    ]
+  },
+  "checks": [
+    {
+      "check": "fields include T and rho_v (the tests fix them by name)",
+      "pass": true,
+      "details": [
+        "phi",
+        "T",
+        "rho_v"
+      ]
+    },
+    {
+      "check": "every physical number is a value from parameters.json",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "every quantity that depends on eps is named in a derivation step given as input",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "the interface width eps is read from the solver; 'from' names only eps, temp0, phase_lo, phase_hi",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip",
+      "pass": false,
+      "details": "ValueError: test_range entry 'rho_a*b_vs*rho_vs0*((T_abs0/T0)**K5*exp(K0*(1/T_abs0 - 1/T0) + K2*(T_abs0 - T0) + K3*(T_abs0**2 - T0**2) + K4*(T_abs0**3 - T0**3)))/(rho_a*b_vs + rho_vs0*(1 - (T_abs0/T0)**K5*exp(K0*(1/T_abs0 - 1/T0) + K2*(T_abs0 - T0) + K3*(T_abs0**2 - T0**2) + K4*(T_abs0**3 - T0**3))))' is not a number or a simple expression in the solver params"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "10 of 10 steps; [{'step': 'S1', 'function': 'check_params', 'rerun_ok': True, 'rerun_printed': \"PARAMS: mismatches with parameters.json: [] ; bare numbers in expressions: ['1', '2', '3'] ; cos(theta=90 deg) = 6.123233995736766e-17\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_units', 'rerun_ok': True, 'rerun_printed': \" second'] all kg/m^2/s: True; div F1 ~ F0: True\\nUNITS test_range of T: 2*(T0 - T_abs0)... -> -40.0 kelvin\\nUNITS test_range of rho_v: rho_a*b_vs*rho_vs0*((T_abs0/T0)**K5*exp(... -> 0.005047249117166227 kilogram / meter ** 3\\nUNITS original law rejected as in S021: log of a dimensional argument T + T_abs0 [kelvin]\\nPINT degC + K raises OffsetUnitCalculusError (so T is unit-checked here as delta_degC)\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_rho_vs', 'rerun_ok': True, 'rerun_printed': 'RHO_VS: T in [-40.00, 0.00] degC, 4001 samples: max rel diff new vs original = 4.03e-15; at T0: 8.486852771237e-04 vs parameters.json 8.486852771237e-04; rho_v test_range hi = 5.047249117e-03 vs original rho_vs(0 C) = 5.047249117e-03\\n       T test_range = [-40.000000, 0] degC\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_equations', 'rerun"
+    }
+  ],
+  "exit": 1
+}

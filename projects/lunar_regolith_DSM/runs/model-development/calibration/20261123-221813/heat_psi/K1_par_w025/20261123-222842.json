@@ -1,0 +1,53 @@
+{
+ "id": "K1_par_w025",
+ "claim": "As K1_par_w05 with edge width 0.25 um: k_eff = 0.692 W/(m K) within 0.07; with K1_par_w05 the error must not grow as the width halves.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 15.0,
+  "grid": [
+   4,
+   4000,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 48000,
+  "dofs_per_rank": 48000
+ },
+ "started": "20261123-222842",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/heat_psi/K1_par_w025/20261123-222842_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/heat_psi/K1_par_w025/runs/fr_strip_2D_10x100um_N4x4000/2026-11-23__22.28.42_fr_steady_heat_100s_md_K1_par_w025",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/heat_psi/K1_par_w025/runs/fr_strip_2D_10x100um_N4x4000/2026-11-23__22.28.42_fr_steady_heat_100s_md_K1_par_w025",
+  "quantity": "heat",
+  "flux_col": "int_F1_T_x",
+  "flux": 6.92000000000838e-05,
+  "measured": 0.692000000000838,
+  "sharp": 0.6920000000000001,
+  "err": 1.2108092306561957e-12,
+  "tol": 0.07,
+  "steady": true,
+  "width_um": 0.25,
+  "max_dev_from_linear_over_drop": 3.197442310920451e-14,
+  "pass": true,
+  "exit": 0
+ },
+ "pass": true,
+ "wall_seconds": 29.5
+}

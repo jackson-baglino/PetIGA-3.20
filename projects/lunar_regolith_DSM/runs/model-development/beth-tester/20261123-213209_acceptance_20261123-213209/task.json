@@ -1,0 +1,39 @@
+{
+  "task_id": "acceptance_20261123-213209",
+  "goal": "acceptance_tests",
+  "statement": "Write the acceptance tests for the full run's model, which does not exist yet. Read inputs/goal.md (the goal brief), inputs/parameters.json, inputs/harness.md (how a test is set up, run and read; read it first), and the examples in inputs/. Write every file under tests/ in your working folder: tests/tests.json, one setup script and one check script per test (tests may share helpers in tests/common.py), and any geometry and experiment files under tests/opts/geometry/ and tests/opts/experiment/. Each check must compare a measured number with an answer that physics gives independently of the model's equations, and must be able to fail: for each test say which plausible modeling error it catches and by how much the number would move. Propose each tolerance and give its reason (numerics, interface width, run length); pass tolerances as check_args. Test the arithmetic of every expected value and your check scripts on synthetic data in scratch/ (scratch/check.py may hold those checks). Return each test in the answer with what it checks, the expected value or relation and its source, what it catches, the proposed tolerance and its reason, and its files.",
+  "tests_wanted": [
+    {
+      "id": "W1",
+      "physics": "Water conservation with grains present: in a closed box (no flux through any wall), with grains (psi < 1), ice and gas, starting UNDERSATURATED so that ice sublimates until the gas saturates, total water (ice plus vapor, from the contract fractions) must stay constant.",
+      "notes": "Judge the change of total water against the mass that changed phase, not against the total (ice is about a million times denser than saturated vapor at -20 C)."
+    },
+    {
+      "id": "GT1",
+      "physics": "Gibbs-Thomson: at a curved ice surface the vapor in equilibrium with it satisfies rho_v / rho_vs - 1 = d0 * kappa (kappa the curvature, d0 the capillary length in parameters.json). Compare simulations with this law.",
+      "notes": "One idea: an ice disk of radius R (2D, no grains, psi = 1) in a closed box: the vapor equilibrates with the disk long before the disk changes size, so the vapor density in the gas after equilibration measures rho_vs (1 + d0/R); use at least two radii and check the dependence on 1/R. The current model recovers Gibbs-Thomson well at alpha_c = 1e-3 (the user). Avoid a test of an unstable balance that only measures run length."
+    },
+    {
+      "id": "F1",
+      "physics": "Speed of a flat ice front growing into supersaturated vapor (1D), against the analytic speed from vapor diffusion to the front and the kinetic (Hertz-Knudsen) resistance at the front, with a fixed vapor density far away (-gen_dirichlet).",
+      "notes": "Derive the expected speed yourself and state the conditions under which it holds (quasi-steady vapor profile)."
+    },
+    {
+      "id": "K1",
+      "physics": "Steady heat conduction through alternating grain and pore layers (no ice): effective conductivity against the exact series (harmonic) and parallel (arithmetic) results, with the grain conductivity in parameters.json.",
+      "notes": "A diffuse grain edge makes the series result depend on the edge width: run at two widths and judge convergence toward the sharp result, not only the error at one width."
+    },
+    {
+      "id": "D1",
+      "physics": "Steady vapor diffusion with grains that are impermeable to vapor (no ice): through pore channels parallel to the flow, the flux equals the pore fraction times the free-gas flux; across a grain layer, the flux must be (near) zero.",
+      "notes": "Same two-width convergence idea as K1."
+    },
+    {
+      "id": "DEMO_bridge",
+      "physics": "Not a test but the demonstration: two fixed circular grains in 2D, nearly touching, with an ice bridge partly filling the gap; the rest of the pore space gas at the vapor density in equilibrium with flat ice; isothermal, -20 C, alpha_c = 1e-3; run long enough for the bridge to change visibly, with snapshots for a movie.",
+      "notes": "Its check only confirms that the run finished and wrote at least 20 contract snapshots without NaN. Size it to finish within the caps."
+    }
+  ],
+  "caps": "One run at a time, at most 8 ranks, 20,000 to 100,000 unknowns per rank counting 3 fields per node (a 1D test on one rank may be smaller), at most 30 minutes wall time per test. Prefer 1D and small 2D cases.",
+  "feedback": []
+}

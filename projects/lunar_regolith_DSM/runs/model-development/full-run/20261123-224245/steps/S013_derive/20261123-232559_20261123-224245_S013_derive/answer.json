@@ -1,0 +1,393 @@
+{
+  "status": "done",
+  "result_expr": "Derivative(psi(x, y, z)*(rho_i*phi(x, y, z, t) + (1 - phi(x, y, z, t))*rho_v(x, y, z, t)), t) - Derivative(psi(x, y, z)*(1 - phi(x, y, z, t))*D_v0*((T(x, y, z, t) + T_abs0)/T_abs0)**n_D*Derivative(rho_v(x, y, z, t), x), x) - Derivative(psi(x, y, z)*(1 - phi(x, y, z, t))*D_v0*((T(x, y, z, t) + T_abs0)/T_abs0)**n_D*Derivative(rho_v(x, y, z, t), y), y) - Derivative(psi(x, y, z)*(1 - phi(x, y, z, t))*D_v0*((T(x, y, z, t) + T_abs0)/T_abs0)**n_D*Derivative(rho_v(x, y, z, t), z), z)",
+  "result_latex": "R=\\partial_t\\Big\\{\\psi\\big[\\rho_i\\phi+(1-\\phi)\\rho_v\\big]\\Big\\}-\\nabla\\cdot\\Big[\\psi(1-\\phi)\\,D_{v0}\\Big(\\frac{T+T_{abs0}}{T_{abs0}}\\Big)^{n_D}\\nabla\\rho_v\\Big]=0",
+  "symbols": [
+    {
+      "name": "phi",
+      "latex": "\\phi(x,y,z,t)",
+      "meaning": "ice fraction of the pore space (1 ice, 0 gas); ice volume fraction is $\\psi\\phi$ (choice.json)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v(x,y,z,t)",
+      "meaning": "water vapor density in the gas (unknown field)",
+      "units": "kg m^-3",
+      "typical": 0.00085
+    },
+    {
+      "name": "T",
+      "latex": "T(x,y,z,t)",
+      "meaning": "temperature in degrees C, as in the solver",
+      "units": "degC",
+      "typical": -20
+    },
+    {
+      "name": "psi",
+      "latex": "\\psi(x,y,z)",
+      "meaning": "given fixed grain field, 1 in pore space and 0 in grain; independent of time, so it is written without t",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "ice density (parameters.json rho_i)",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "D_v0",
+      "latex": "D_{v0}",
+      "meaning": "vapor diffusivity in air at 273.15 K and 1 atm (parameters.json D_v0)",
+      "units": "m^2 s^-1",
+      "typical": 2.178e-05
+    },
+    {
+      "name": "T_abs0",
+      "latex": "T_{abs0}",
+      "meaning": "0 degrees C in kelvin (parameters.json T_abs0)",
+      "units": "K",
+      "typical": 273.15
+    },
+    {
+      "name": "n_D",
+      "latex": "n_D",
+      "meaning": "exponent of the diffusivity temperature law (parameters.json D_exp)",
+      "units": "1",
+      "typical": 1.81
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v(T)",
+      "meaning": "vapor diffusivity in air, $D_{v0}((T+T_{abs0})/T_{abs0})^{n_D}$ with $T$ in degrees C",
+      "units": "m^2 s^-1",
+      "typical": 1.898e-05
+    },
+    {
+      "name": "w",
+      "latex": "w",
+      "meaning": "total water (ice plus vapor) per unit total volume",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "w_p",
+      "latex": "w_p",
+      "meaning": "total water per unit pore volume, $\\rho_i\\phi+(1-\\phi)\\rho_v$",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "j",
+      "latex": "\\mathbf{j}",
+      "meaning": "vapor mass flux per unit pore area, $-(1-\\phi)D_v\\nabla\\rho_v$",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-06
+    },
+    {
+      "name": "q",
+      "latex": "\\mathbf{q}",
+      "meaning": "vapor mass flux per unit total area, $\\psi\\mathbf{j}$",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-06
+    },
+    {
+      "name": "F0",
+      "latex": "F_0",
+      "meaning": "time part of the water equation in solver form",
+      "units": "kg m^-3 s^-1",
+      "typical": 1e-06
+    },
+    {
+      "name": "F1",
+      "latex": "\\mathbf{F}_1",
+      "meaning": "flux part of the water equation in solver form, $\\mathbf{F}_1=-\\mathbf{q}$",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-06
+    },
+    {
+      "name": "R",
+      "latex": "R",
+      "meaning": "residual of the water equation, $F_0-\\nabla\\cdot\\mathbf{F}_1$",
+      "units": "kg m^-3 s^-1",
+      "typical": 0
+    },
+    {
+      "name": "chi",
+      "latex": "\\chi",
+      "meaning": "sharp indicator of the pore space (1 pore, 0 grain), replaced by $\\psi$",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "V",
+      "latex": "V",
+      "meaning": "arbitrary fixed control volume with outward normal $\\mathbf{n}$",
+      "units": "m^3",
+      "typical": 1e-15
+    },
+    {
+      "name": "n",
+      "latex": "\\mathbf{n}",
+      "meaning": "outward unit normal of $\\partial V$",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "phi_a",
+      "latex": "\\phi_a",
+      "meaning": "air phase fraction of Moure & Fu; $1-\\phi$ in the dry two-phase case",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "rho_SE",
+      "latex": "\\rho_{SE}",
+      "meaning": "Moure & Fu source density (Eq. 17); equals $\\rho_i$ when no liquid water is present",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "xi_v",
+      "latex": "\\xi_v",
+      "meaning": "Moure & Fu vapor time-scaling factor (Eq. 26); not in the result, and missing from parameters.json",
+      "units": "1",
+      "typical": 0.001
+    },
+    {
+      "name": "x0",
+      "latex": "x_0",
+      "meaning": "position of a slab face inside the pore (1D no-flux argument)",
+      "units": "m",
+      "typical": 1e-06
+    },
+    {
+      "name": "L_s",
+      "latex": "L_s",
+      "meaning": "depth of the slab face inside the grain (1D no-flux argument)",
+      "units": "m",
+      "typical": 1e-05
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Total water per unit volume",
+      "why": "The water equation balances ice plus vapor. In the chosen model the ice volume fraction is $\\psi\\phi$ and the gas volume fraction is $\\psi(1-\\phi)$ (S012 choice.json, fields). Ice has density $\\rho_i$ and the gas holds vapor at density $\\rho_v$.",
+      "from": [
+        "given",
+        "A2"
+      ],
+      "operation": "weight each phase density by its volume fraction and add",
+      "latex": "w=\\rho_i\\,\\psi\\phi+\\rho_v\\,\\psi(1-\\phi)=\\psi\\,w_p,\\qquad w_p=\\rho_i\\phi+(1-\\phi)\\rho_v",
+      "check": {
+        "function": "check_units",
+        "printed": "d_t(psi rho_i phi) and d_t(psi (1-phi) rho_v) both -> kilogram / meter ** 3 / second, so $w$ is in kg m^-3"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Pore-space vapor balance of the current model",
+      "why": "The current model's vapor equation is Moure & Fu Eq. 14 (p. 4; claim moure_fu_2024-c006; equation, not quote-checked). In the dry case it is unchanged (moure_fu_2024-c024, Eqs. 30-32, p. 8). With no liquid ($\\phi_w=0$), $\\phi_a=1-\\phi$, and Eq. 17 (p. 4, moure_fu_2024-c007; equation, not quote-checked) gives $\\rho_{SE}=\\rho_i$.",
+      "from": [
+        "given",
+        "A5",
+        "A6"
+      ],
+      "operation": "substitute $\\phi_a=1-\\phi$ and $\\rho_{SE}=\\rho_i$ into Moure & Fu Eq. 14",
+      "latex": "\\partial_t\\big[(1-\\phi)\\rho_v\\big]=\\nabla\\cdot\\big[(1-\\phi)D_v(T)\\nabla\\rho_v\\big]-\\rho_i\\,\\partial_t\\phi",
+      "check": {
+        "function": "check_s2",
+        "printed": "rho_SE on phi_w = 0: rho_i_ ; equals rho_i: True; Eq.14 dry residual: True"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Pore water balance in conservation form",
+      "why": "Move the phase-change source to the left side. Because $\\rho_i$ is constant (A4), $\\rho_i\\partial_t\\phi=\\partial_t(\\rho_i\\phi)$. The ice term and the vapor storage term then join into $\\partial_t w_p$, and no source is left.",
+      "from": [
+        "S2",
+        "A4"
+      ],
+      "operation": "add $\\rho_i\\partial_t\\phi$ to both sides and define $\\mathbf{j}=-(1-\\phi)D_v\\nabla\\rho_v$",
+      "latex": "\\partial_t w_p+\\nabla\\cdot\\mathbf{j}=0,\\qquad \\mathbf{j}=-(1-\\phi)D_v(T)\\nabla\\rho_v",
+      "check": {
+        "function": "check_s3",
+        "printed": "Eq.14(dry) - [d_t w_p + div j] = 0"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Integral balance with an impermeable sharp grain",
+      "why": "Take a fixed control volume $V$, with $\\chi$ the sharp pore indicator. Water in the pore part of $V$ changes only by vapor flux through the pore part of $\\partial V$. The grain surface inside $V$ carries no flux, because the grains are impermeable (A3) and ice does not move (A4).",
+      "from": [
+        "S3",
+        "A3",
+        "A4"
+      ],
+      "operation": "integrate S3 over $V\\cap\\{\\chi=1\\}$ and set the normal flux on the grain surface to zero",
+      "latex": "\\frac{d}{dt}\\int_V\\chi\\,w_p\\,dV=-\\oint_{\\partial V}\\chi\\,\\mathbf{j}\\cdot\\mathbf{n}\\,dA",
+      "check": {
+        "function": "",
+        "printed": "No tool check: this restates the balance law of S3 with the no-flux condition at the grain. The no-flux content is checked in S8."
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Smoothed-boundary replacement",
+      "why": "The smoothed-boundary method replaces the sharp indicator by the diffuse field $\\psi$, so that the equation can be solved on the whole domain (chadwick_2018_c8fb-c003, c013, c014). The flux through a face is weighted by its pore fraction $\\psi$.",
+      "from": [
+        "S4",
+        "A7"
+      ],
+      "operation": "replace $\\chi$ by $\\psi$",
+      "latex": "\\frac{d}{dt}\\int_V\\psi\\,w_p\\,dV=-\\oint_{\\partial V}\\psi\\,\\mathbf{j}\\cdot\\mathbf{n}\\,dA",
+      "check": {
+        "function": "",
+        "printed": "No tool check: this is the modeling step of the method (assumption A7). Its consequences are checked in S6-S8."
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Local psi-weighted balance",
+      "why": "Apply the divergence theorem to the right side of S5. Since $V$ is fixed and arbitrary, the integrand vanishes pointwise. Because $\\partial_t\\psi=0$ (A2), $\\psi$ may go inside the time derivative. The check shows that a time-dependent $\\psi$ would leave an extra term $-w_p\\partial_t\\psi$.",
+      "from": [
+        "S5",
+        "A2"
+      ],
+      "operation": "divergence theorem, then arbitrariness of $V$, then $\\partial_t\\psi=0$",
+      "latex": "\\partial_t(\\psi\\,w_p)+\\nabla\\cdot(\\psi\\,\\mathbf{j})=0",
+      "check": {
+        "function": "check_s6",
+        "printed": "psi*d_t w_p - d_t(psi w_p) = 0 (uses d_t psi = 0); if psi depended on t, difference would be: -(rho_i*phi - (phi - 1)*rho_v)*Derivative(psi, t)"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Agreement with the SBM transport form",
+      "why": "Dividing S6 by $\\psi$ gives Chadwick et al. Eq. 16 (p. 5, chadwick_2018_c8fb-c010; equation, not quote-checked), with no migration term and a zero interface reaction $i_{rxn}=0$. For that case the paper states the implied no-flux condition (chadwick_2018_c8fb-c012). Expanded, the extra term $\\nabla\\psi\\cdot\\mathbf{j}/\\psi$ is what enforces it.",
+      "from": [
+        "S6"
+      ],
+      "operation": "divide by $\\psi$ where $\\psi>0$, and expand $\\nabla\\cdot(\\psi\\mathbf{j})$",
+      "latex": "\\partial_t w_p+\\frac{1}{\\psi}\\nabla\\cdot(\\psi\\mathbf{j})=\\partial_t w_p+\\nabla\\cdot\\mathbf{j}+\\frac{\\nabla\\psi\\cdot\\mathbf{j}}{\\psi}=0",
+      "check": {
+        "function": "check_s7",
+        "printed": "psi*(SBM form) - conservative form = 0; (1/psi)div(psi j) - [div j + grad psi . j / psi] = 0"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "No vapor flux into the grain",
+      "why": "Integrate S6 in 1D across the grain edge over a slab from $-L_s$ (deep in the grain) to $x_0$ (in the pore). The face in the grain carries $\\psi j\\to0$ for any bounded $j$, so the slab gains or loses water only through its pore face, and no vapor crosses into the grain. In steady state $\\psi j$ is constant, equal to its grain-side value 0, so $j=0$ wherever $\\psi>0$.",
+      "from": [
+        "S6",
+        "A3"
+      ],
+      "operation": "integrate S6 over $(-L_s,x_0)$ and take $L_s\\to\\infty$",
+      "latex": "\\frac{d}{dt}\\int_{-L_s}^{x_0}\\psi\\,w_p\\,dx=(\\psi j)\\big|_{-L_s}-(\\psi j)\\big|_{x_0},\\qquad (\\psi j)\\big|_{-L_s}\\xrightarrow{L_s\\to\\infty}0",
+      "check": {
+        "function": "check_s8",
+        "printed": "psi(-oo) = 0 ; psi(+oo) = 1; psi*j at the grain-side face, L->oo: 0; steady: psi*j = const = C; C fixed by grain side -> [0] ; so j = 0/psi = 0 in pore"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Diffusivity in solver units",
+      "why": "The solver carries $T$ in degrees C. parameters.json gives $D_v=D_{v0}(T/273.15)^{n_D}$ with $T$ in K, so the absolute temperature is $T+T_{abs0}$. The check reproduces the parameters.json value of $D_v$ at $-20$ C.",
+      "from": [
+        "given"
+      ],
+      "operation": "substitute $T_K=T+T_{abs0}$ into the parameters.json law",
+      "latex": "D_v(T)=D_{v0}\\left(\\frac{T+T_{abs0}}{T_{abs0}}\\right)^{n_D}",
+      "check": {
+        "function": "check_units",
+        "printed": "(T+T_abs0)/T_abs0 at T=-20 C: 0.92678 ; D_v0*ratio^n_D = 1.89795430011201e-05 vs parameters.json D_v 1.89795430011201e-05"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Solver form F0 - div F1 = 0",
+      "why": "Match S6 to the required form. Since the required form subtracts $\\nabla\\cdot\\mathbf{F}_1$, $\\mathbf{F}_1$ is minus the physical vapor flux $\\mathbf{q}=\\psi\\mathbf{j}$. It has the units of a vapor mass flux, kg m$^{-2}$ s$^{-1}$. Expanding $F_0$ shows the phase-change exchange as the coefficient $\\psi(\\rho_i-\\rho_v)$ of $\\partial_t\\phi$, inside the time derivative, so no source term remains.",
+      "from": [
+        "S6",
+        "S9"
+      ],
+      "operation": "identify $F_0=\\partial_t(\\psi w_p)$ and $\\mathbf{F}_1=-\\psi\\mathbf{j}$, then substitute S9",
+      "latex": "R=\\underbrace{\\partial_t\\{\\psi[\\rho_i\\phi+(1-\\phi)\\rho_v]\\}}_{F_0}-\\nabla\\cdot\\underbrace{\\big[\\psi(1-\\phi)D_v(T)\\nabla\\rho_v\\big]}_{\\mathbf{F}_1=-\\mathbf{q}}=0",
+      "check": {
+        "function": "check_s9",
+        "printed": "R - [d_t(psi w_p) + div(psi j)] = 0; F1 + psi*j = [0, 0, 0]; coefficient of d_t phi in F0: (rho_i - rho_v)*psi; coefficient of d_t rho_v in F0: -(phi - 1)*psi; units: all terms kg m^-3 s^-1: True; F1 units kg m^-2 s^-1"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "Exact conservation",
+      "why": "Integrate $R$ over the domain $\\Omega$. For any fields, $\\int R$ equals the rate of change of total water minus the boundary flux. So for solutions, the water $\\int\\psi w_p$ changes only by flux through the outer boundary, and is constant for periodic or zero-flux boundaries. The check tests this identity with arbitrary 1D fields. A first version of the check compared both sides using fields that do not solve $R=0$. It was set up wrong and printed False; it was corrected to test the identity itself.",
+      "from": [
+        "S10"
+      ],
+      "operation": "integrate $R$ over $\\Omega$ and apply the divergence theorem",
+      "latex": "\\int_\\Omega R\\,dV=\\frac{d}{dt}\\int_\\Omega\\psi\\,w_p\\,dV-\\oint_{\\partial\\Omega}\\mathbf{F}_1\\cdot\\mathbf{n}\\,dA",
+      "check": {
+        "function": "check_s9",
+        "printed": "1D periodic, arbitrary fields: int R = 1/160 ; d/dt int(psi w) - [F1] = 1/160 ; identity holds: True; so for solutions (R = 0) with periodic or zero-flux ends, d/dt int(psi w) = [F1] = 0"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "Reduction at psi = 1",
+      "why": "Set $\\psi\\equiv1$. $R$ then equals the current model's dry water equation, Moure & Fu Eq. 14/32 with $\\rho_{SE}=\\rho_i$, exactly. The one difference is the time-scaling factor $\\xi_v$ of Moure & Fu Eq. 26 (p. 5, moure_fu_2024-c034; equation, not quote-checked). It divides the vapor storage term, and it is not in the result. With $\\xi_v\\neq1$ the conserved quantity would be $\\rho_i\\phi+(1-\\phi)\\rho_v/\\xi_v$, not the water mass.",
+      "from": [
+        "S10",
+        "S2"
+      ],
+      "operation": "substitute $\\psi=1$, $\\nabla\\psi=0$ and subtract Moure & Fu Eq. 14 (and Eq. 26)",
+      "latex": "R\\big|_{\\psi=1}=\\partial_t[\\rho_i\\phi+(1-\\phi)\\rho_v]-\\nabla\\cdot[(1-\\phi)D_v\\nabla\\rho_v],\\quad R\\big|_{\\psi=1}-R_{\\mathrm{MF26}}=\\frac{\\xi_v-1}{\\xi_v}\\,\\partial_t[(1-\\phi)\\rho_v]",
+      "check": {
+        "function": "check_reduction",
+        "printed": "R(psi=1) - MF Eq.14/32 (dry, xi_v = 1) = 0; R(psi=1) - MF Eq.26 (with xi_v) = -(xi_v - 1)*(phi*d_t rho_v + rho_v*d_t phi - d_t rho_v)/xi_v"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm, around $-20\\,^\\circ$C, as in the brief (work order).",
+    "A2: The grain field $\\psi$ is fixed in time, $\\partial_t\\psi=0$ (brief section 4).",
+    "A3: Grains are rigid and impermeable to vapor (brief section 4).",
+    "A4: Ice does not move (no flow) and $\\rho_i$ is constant (moure_fu_2024-c004, c006; parameters.json gives one value).",
+    "A5: Vapor moves only by Fickian diffusion in the gas fraction, with flux $-(1-\\phi)D_v(T)\\nabla\\rho_v$, as in Moure & Fu Eq. 14 (moure_fu_2024-c006).",
+    "A6: No liquid water at $-20\\,^\\circ$C ($\\phi_w=0$), so Moure & Fu reduces to the dry two-phase model (moure_fu_2024-c024).",
+    "A7: Smoothed-boundary method: the sharp pore indicator $\\chi$ is replaced by the diffuse field $\\psi$ in the integral balance (chadwick_2018_c8fb-c003, c013)."
+  ],
+  "neglected": [
+    {
+      "effect": "Moure & Fu vapor time scaling $\\xi_v$ (Eq. 26)",
+      "why": "Not a small term. It is a numerical acceleration that breaks the conservation of water mass when $\\xi_v\\neq1$ (S12). It is left out of the result because parameters.json gives no $\\xi_v$; see questions."
+    },
+    {
+      "effect": "Stefan flow (bulk gas motion driven by sublimation) in the vapor flux",
+      "why": "The relative correction is of order $p_{vs}/p_{atm}$. From parameters.json, $p_{vs}=\\rho_{vs}R_vT_0=99.2$ Pa, so $p_{vs}/p_{atm}=9.8\\times10^{-4}$ (check_neglected). It is not part of the chosen model, so there is no term to keep."
+    },
+    {
+      "effect": "Vapor storage compared with ice storage in $F_0$",
+      "why": "Kept in the result. Its relative size is $\\rho_{vs}/\\rho_i=9.2\\times10^{-7}$ (check_neglected), but it is needed for exact conservation and for the $\\rho_v$ equation to be non-degenerate in the gas."
+    },
+    {
+      "effect": "Water adsorbed on grain surfaces, and Soret (thermal) diffusion of vapor",
+      "why": "Neither is in the chosen model or in the current model, and the inputs give no parameter to estimate them. They are listed, not estimated."
+    },
+    {
+      "effect": "Temperature dependence of $\\rho_i$",
+      "why": "parameters.json gives a single constant $\\rho_i$. A varying $\\rho_i$ would need flow of ice, which the model excludes (A4)."
+    }
+  ],
+  "questions": [
+    "Degeneracy: where $\\psi=0$ (grain) and where $\\phi=1$ (ice), both $F_0$ and $\\mathbf{F}_1$ lose their $\\rho_v$ terms, so $\\rho_v$ is undetermined there. The second case is already in the current model's form. Which regularization should model.json use? My suggestion is to add $(1-\\psi)\\partial_t\\rho_v$ to $F_0$: it keeps conservation form and adds no parameter, but it stores a vapor amount of relative size about $\\rho_v/\\rho_i\\sim10^{-6}$ that a contract-based water total would not count.",
+    "Time scaling: the current model uses Moure & Fu time scaling (brief section 3), but parameters.json has no $\\xi_v$. Should the water equation stay exact ($\\xi_v=1$, as derived here), or should $\\xi_v$ be supplied in parameters.json and put on the vapor storage term?",
+    "Sign convention: the required form $F_0-\\nabla\\cdot\\mathbf{F}_1=0$ makes $\\mathbf{F}_1=\\psi(1-\\phi)D_v\\nabla\\rho_v$ the negative of the physical vapor mass flux $\\mathbf{q}$. Please confirm that the tests read $-\\mathbf{F}_1$ as the flux, or tell me which sign they expect.",
+    "I could not read the current C code, so the reduction at $\\psi=1$ is checked against Moure & Fu Eqs. 14, 26 and 32 as the claims describe them, not against src/."
+  ]
+}

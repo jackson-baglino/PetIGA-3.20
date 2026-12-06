@@ -1,0 +1,112 @@
+### bouvet_2024_3aa7
+Q Q1: How does the condensation coefficient enter the pore-scale model's surface kinetics, and what values or ranges are used or inferred, with what evidence?
+Q Q2: Which law for the saturation vapor density over ice is used, with its coefficients and cited source?
+Q Q3: Which law for the diffusivity of water vapor in air (temperature and pressure dependence) is used, with its coefficients and cited source?
+Q Q4: How does the pore-scale model conserve water mass and thermal energy, including latent heat at the ice surface?
+Q Q5: What interface thickness or numerical resolution length is used, and what bounds or conditions on it are stated, including across the range of condensation coefficient?
+Q Q6: How do the model results compare with experiments, and over which temperatures and time scales?
+FLAG: The paper cites no source for the Clausius-Clapeyron saturation law (Eq. 9) or its reference value; only Table 1 values are attributed to Massman (1998) and Kaempfer and Plapp (2009).
+FLAG: No temperature or pressure law for Dv is given: Dv is a constant 2.036e-5 m2/s at -10 C (Table 1), and Dv is stated temperature-independent.
+FLAG: Eq. (24) is printed with k in the exponent where Eq. (9) has kB; read as printed.
+FLAG: Quotes taken from lines that run onto the next line were chosen to avoid hyphen breaks, but some span line breaks.
+FLAG: The model C alpha range differs between Sect. 2.6.3 (3e-5 to 4e-3) and the Conclusion (1e-5 to 1); both are reported.
+FLAG: The claim on Fig. 2 case definitions uses a quote from the figure caption area; the support is the figure itself.
+FLAG: The Table 1 attribution is joint for all properties, not specific to Dv.
+FLAG: Supplement equations (S.A.*) are referenced but not available in these pages.
+FLAG: This is not a phase-field paper. It is a sharp-interface pore-scale model (Eqs. 1-12) plus homogenization, so no interface thickness appears. The only length scales are the REV length l (about 5e-4 m), the layer length L (0.1 m) and epsilon = 5e-3. The numerical mesh or element size for the COMSOL pore-scale runs is not stated.
+FLAG: The supplement (Eqs. S.A.x to S.D2.x) was not provided, so the asymptotic derivations were read only through the main-text summaries.
+FLAG: Stated validity ranges in alpha are not fully consistent across pages. Model B is given as about 2e-7 to 2e-5 (p. 8), 1e-6 to alpha_T (p. 21) and 1e-7 to 1e-5 (pp. 16, 26). Model D is given as about 5e-3 to 1 (p. 9), 1e-2 to 1 (p. 16) and 1e-3 to 1 (p. 26). Model C is given as 3e-5 to 4e-3 (p. 9) and as the range 1e-5 to 1 (p. 26). The Fig. 3 label for model D starts near 1e-2.
+FLAG: Several quotes use text that continues past a line break or symbol. A few claims (model C validity range, percentages in the model A temperature result) rest on text that cannot be quoted without symbols. They are stated in the claim text and tied to the nearest symbol-free quote on the same page.
+FLAG: Figure captions mention colors (orange, magenta, blue, green) that appear grayscale in the page images, so which line is which could not be checked visually.
+FLAG: Figs. 12, 13, 16 and 17 values were read from text. No numbers were read off the plots.
+FLAG: Notation differs between pages: w_k is written w_kin in Fig. 3, and Eq. (53) uses alpha w_k gamma d.
+c001 p2 | describes the probability that a water vapor molecule striking the ice surface will be incorporated into it
+c002 p2 | Estimates of the condensation coefficient can be found in the literature.
+c003 p2 | Indirect estimates from snow modeling at the pore scale range from
+c004 p2 | Hansen and Foslien (2015) developed a heat and mass transfer model using a mixture theory.
+c005 p2 | By performing numerical simulations on 3D images, they showed that this apparent diffusion coefficient
+c006 p2 | have shown that this model is valid for interface growth
+c007 p3 | Air convection and snow densification are not taken into account
+c008 p3 | initially derived to describe the condensation–evaporation processes at a
+c009 p4 | is positive when the ice grain grows and negative when it sublimates
+c010 p4 | characterizes the probability of a water molecule hitting the surface of the solid
+c011 p4 | we assume that this parameter is constant over the REV at the first order
+c012 p4 | the effect of curvature on the ice interface growth is considered insignificant
+c013 p4 | is defined as a kinetic velocity which depends on the temperature at the ice–air interface
+c014 p4 | The formal dimensionless set of equations that describes the physics at the pore scale can thus
+c015 p4 | is given by the Clausius–Clapeyron law as follows
+c016 p4 | In the current work, we chose the reference values
+c017 p4 | For simplicity, we assume that none of the material properties
+c018 p5 | corresponds to a Robin boundary condition, i.e., a weighted combination of a Dirichlet boundary condition
+c019 p5 | is the characteristic time associated with water vapor diffusion at the pore scale
+c020 p5 | this ratio is equal to 1 for a particular value of
+c021 p5 | and come from the literature (Massman, 1998; Kaempfer and Plapp, 2009)
+c024 p7 | through a source term proportional to the Hertz–Knudsen equation
+c025 p7 | but expressed with respect to the two macroscopic variables
+c026 p8 | Our results show that this is valid if
+c028 p9 | In that case, we show that this model is valid for
+c029 p10 | which is often made, appears to be a good
+c030 p10 | depending on the grain size and, to a lesser extent, on temperature
+c031 p10 | The transition between a diffusion-limited and sublimation–deposition-limited vapor transport
+c032 p14 | solved using the material parameter values presented in Table 1
+c033 p15 | All of these results are consistent with our theoretical analysis
+c034 p16 | model A reproduces precisely all the features shown at the pore scale
+c035 p16 | Moreover, models B, C, and D predict only the deposition in snow
+c036 p16 | is found in the middle and bottom cell, respectively.
+c037 p21 | Looking at the models, the main observation is that they all underestimate
+c038 p26 | model A allows us to reproduce the upward vapor transport and the formation of a
+c039 p25 | this coefficient was taken to be constant and uniform over the snow layer and considered equal for both condensation and sublimation
+c040 p25 | They conclude that most errors come from assuming the evaporation and condensation
+c041 p25 | could add non-linearity in the source terms of model
+c042 p24 | These two models can be seen as particular cases of models A and C.
+c043 p4 | these physical processes at the pore scale are described by the following set of equations:
+c044 p4 | these physical processes at the pore scale are described by the following set of equations:
+c045 p4 | are coupled through the normal interface growth velocity,
+c046 p4 | are coupled through the normal interface growth velocity,
+c047 p4 | are coupled through the normal interface growth velocity,
+c048 p4 | probability of a water molecule hitting the surface of the solid to be incorporated to the crystal, or vice versa
+c049 p4 | are coupled through the normal interface growth velocity,
+c050 p4 | In the current work, we chose the reference values
+c051 p25 | this coefficient was taken to be constant and uniform over the snow layer and considered equal for both condensation and sublimation.
+c052 p3 | Following the methodology presented by Auriault (1991), the macroscopic equivalent model is obtained from the description of the physics at the pore
+c053 p5 | correspond to the order of magnitude of the typical snow grain size and the
+c054 p5 | corresponds to a Robin boundary condition, i.e., a weighted combination of a Dirichlet boundary condition and a
+c055 p5 | the ratio between the heat flux induced by deposition and sublimation and the heat flux induced by conduction in the air phase.
+c056 p5 | the transition between two mechanisms which drive the water vapor transfer at the pore scale.
+c057 p10 | depending on the grain size and, to a lesser extent, on temperature.
+c058 p7 | transfer are described by two equations which are coupled through a source term proportional to the
+c059 p7 | transfer are described by two equations which are coupled through a source term proportional to the
+c060 p7 | transfer are described by two equations which are coupled through a source term proportional to the
+c061 p8 | the heat and vapor transfer are only driven by the temperature field, since the water vapor density
+c062 p8 | which appears as an apparent thermal conductivity of the snow which depends non-linearly on the temperature through
+c063 p10 | Model C is of the same form as models B and D, but the apparent
+c064 p9 | This model D corresponds to the one derived by Moyne et al.
+c065 p11 | Consequently, in practice, models A and C are sufficient to describe the heat and vapor transfer in the whole range of
+c066 p10 | This result implies that models B, C, and D can be written in the same form and be reduced to a simple
+c067 p10 | In models A and B, the water vapor transfer is mainly limited by the sublimation–deposition at the ice–air interfaces.
+c068 p2 | have shown that this model is valid for interface growth
+c069 p14 | each periodic cell (REV) is composed of an ice grain with a diameter of 0.3 mm surrounded by air,
+c070 p13 | For the water vapor conditions at the top and bottom, a null vapor flux is applied.
+c071 p15 | When fitting the numerical estimates, such a transition can be described by a simple function as follows:
+c072 p15 | value is reached in the center of the snow layer and is around
+c073 p15 | which reflects the presence of a heat source by non-conductive processes such as latent heat from deposition.
+c074 p16 | is found in the middle and bottom cell, respectively.
+c075 p16 | model A reproduces precisely all the features shown at the pore scale.
+c076 p16 | the Dirichlet boundary condition imposed on the temperature field at the bottom and the top of the snow
+c077 p24 | In our case, both models do not satisfy mass conservation and predict only the deposition over
+c078 p17 | Bouvet A is a TGM experiment on a 13.5 cm high snow layer for which a
+c079 p18 | the Kamata experiment is a TGM experiment on a snow layer of 10 cm
+c080 p20 | solving the homogenized equations on a 1D geometry that corresponds to the snow layer of the experiments.
+c081 p19 | The SC model largely underestimates the values, which are about 2 to 4 times smaller than the image-based computations.
+c082 p21 | Still, values are largely underestimated and reach at most
+c083 p21 | so that the shape of the simulated curve becomes closer to the experimental one.
+c084 p24 | differences of around 1 and 5 K for the Bouvet A and Kamata experiments, respectively.
+c085 p24 | these uncertainties are smaller than the discrepancies between the measured and modeled
+c086 p22 | which corresponds fairly well to the measured air gap, yet is slightly
+c088 p21 | all the mass gained in the snow layer over the whole experiment
+c089 p23 | processes so that they are reduced in the very cold upper part
+c090 p25 | These values are much smaller than the threshold value presented by Jafari et al.
+c091 p25 | To conclude, the uncertainties linked to the estimation of the effective parameters cannot be responsible for the reported differences between experiments and simulations.
+c092 p26 | A negative Soret coefficient seems thus suitable to improve the temperature simulations and better describe the experimental data.
+c093 p26 | model A consists of two equations of temperature and water vapor density coupled through the source terms,
+c094 p26 | model C consists of one temperature equation which involves

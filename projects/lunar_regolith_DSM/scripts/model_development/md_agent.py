@@ -36,7 +36,7 @@ class UsageLimit(RuntimeError):
 
 def load(name):
     """A workflow agent (workflows/model-development/agents/) or a general helper reused by the line
-    (.claude/agents/, e.g. beth-writer)."""
+    (.claude/agents/, e.g. daphne-writer)."""
     path = AGENTS / f"{name}.md"
     if not path.is_file():
         path = ROOT / ".claude" / "agents" / f"{name}.md"

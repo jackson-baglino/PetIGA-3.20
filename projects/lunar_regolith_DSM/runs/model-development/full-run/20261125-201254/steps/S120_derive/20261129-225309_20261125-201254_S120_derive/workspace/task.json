@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S120_derive",
+  "goal": "derive",
+  "statement": "Retry of S119 with one main change: consistent units. S119 failed only the units checks of equations 1 and 2. The normal-gradient terms (grad d_g dotted with grad phi_0, and with grad rho_v0) carry an extra 1/length relative to the relaxation terms they are added to (the chi_p terms). Give each such term a declared length or rate factor, with its derived bound or value rule. Per the answer to S119.Q1: use no precomputed signed distance d_g. The extension into grains comes from the model itself: local contract maps, plus field equations inside grains driven by pore_mask and its gradient. Any extra field is a declared unknown with its own equation. Tasks as in S119, in small checked steps. (1) The map from ice fraction and pore_mask to the fields, including values inside grains and across the diffuse grain surface: no gas layer at ice-grain contact, no ice in grains (4.5). (2) That the extended field stays in place inside grains over long times, keeping 4.3, 4.6, 4.8 and Gibbs-Thomson in the pores. (3) Contract ice and gas fractions whose water equals the stored water. Keep the earlier decisions: S119.Q2 option (a), with the excess stated, and the a_g floor unchanged; S119.Q4, the unclamped phi in f_ice; the Q3 cause marked as a hypothesis. Name each changed term and why. Change nothing the passing energy and Gibbs-Thomson tests depend on unless you show it is required.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

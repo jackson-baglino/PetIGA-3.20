@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S049_derive",
+  "goal": "derive",
+  "statement": "Ninth derivation step: revise the bounds of S048 on three points. (1) S048.Q3: at alpha_c = 1e-3 the interface supersaturation times lambda_c (0.17-0.23) exceeds the about 0.05 needed for a 5% thin-interface error at the affordable W = 0.165 um. Before accepting a conflict, examine routes inside the model. The suspects: the choice of lambda_c and tau_phi in the kinetics-limited regime; whether the anti-trapping or grand-potential forms in the checked claims (S008, S011, S028, S035) reduce the error that scales with supersaturation times lambda_c; whether a higher-order thin-interface estimate shows the S041 limit is too conservative. For each route, give the error at T = 193, 233, 273 K and alpha_c = 1e-3 and 1, and say whether the 90 x 48 um sample then fits 4.10. If no route works, state the remaining error and its size. (2) S048.Q2: the binary pore_mask staircase. Revise the grain-smoothing attenuation (S043's is too optimistic). Find a way the model can smooth the mask itself, for example in one of its own fields, and give the wall-tilt error and the conditions on xi_g and h. (3) S048.Q1: add the S045.Q2 conditions (i)-(iii) where missing. For every condition, name the binding bound and check it against 4.10. Cite only claims whose quote checks passed; say which parts are your own. Checks must be fast and self-contained, use sample points only, and each step must name its own check function. Fit the derive_v3 schema. Use no reserved SymPy names.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

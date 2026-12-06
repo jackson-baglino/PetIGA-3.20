@@ -1,0 +1,85 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 6
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'rho_v', 'T_K', 'S_g', 'g_c', 'a_s', 'J_x', 'J_y', 'J_z', 'D_v']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "6 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": "kg / m ** 3 / s"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": "W / m ** 3"
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "16 of 18 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'phi_e at S_g=0: 0 ; d phi_e/d phi at S_g=0: 0 ; at S_g=1: phi ; d2/dphi2: 0\\nS164 phi_e(1, S_g=0) = 1.0000000000398164e-06 -> new 0\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'phi_e at S_g=0: 0 ; d phi_e/d phi at S_g=0: 0 ; at S_g=1: phi ; d2/dphi2: 0\\nS164 phi_e(1, S_g=0) = 1.0000000000398164e-06 -> new 0\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'ax |g_c - (1-phi)| on [\u22120.3, 1+da/4]: 0.0\\n  dg_c left/right at 1.0000025 : -1.0 -1.0\\n  dg_c left/right at 1.0000075 : -0.0 0.0\\nmax |FD - dg_c| near ramp: 5.000335227571193e-07\\nmin a_s over phi in [1, 1+4 da]: 5.0000500000000005e-06 ; da(1+da)/2 = 5.0000500000000005e-06\\nmax |a_s new - a_s S164| on [0,1]: 0.0\\nphi=-0.01: new 1.0099999000000002 old 1.0 ; phi=1.001: new 5.000049999999988e-06 old 1e-05\\n', 'rerun_error': None}, {'step': 'S4', 'function': None, 'rerun': 'no check named'}, {'step': 'S5', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'dm/dt - claimed F0: 0\\ndm/dphi at S_g=0: 0\\nde/dt - claimed F0: 0\\nde/dphi at S_g=0: 0\\nm_t(S_g=1) - S164 m_t: 0\\nk_v(S_g=1) - S164: 0 ; C_v(S_g=1) - S164: 0\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'dm/dt - claimed F0: 0\\ndm/dphi at S_g=0: 0\\nde/dt - claimed F0: 0\\nde/dphi at S_g=0: 0\\nm_t(S_g=1) - S164 m_t: 0\\nk"
+    }
+  ],
+  "exit": 0
+}

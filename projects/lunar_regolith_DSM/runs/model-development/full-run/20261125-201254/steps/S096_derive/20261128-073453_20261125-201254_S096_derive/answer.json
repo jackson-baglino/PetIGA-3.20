@@ -1,0 +1,474 @@
+{
+  "status": "done",
+  "result_expr": "(f_i(x, y, z, t) - (delta_w + (1 - delta_w)*(2*Min(Max(psi_s(x, y, z, t), 0), 1/2))**m_sh*(1 - (2 - 2*Max(Min(psi_s(x, y, z, t), 1), 1/2))**m_sh/2))*phi(x, y, z, t), f_g(x, y, z, t) - (delta_w + (1 - delta_w)*(2*Min(Max(psi_s(x, y, z, t), 0), 1/2))**m_sh*(1 - (2 - 2*Max(Min(psi_s(x, y, z, t), 1), 1/2))**m_sh/2))*(1 - phi(x, y, z, t)), f_r(x, y, z, t) - (1 - (delta_w + (1 - delta_w)*(2*Min(Max(psi_s(x, y, z, t), 0), 1/2))**m_sh*(1 - (2 - 2*Max(Min(psi_s(x, y, z, t), 1), 1/2))**m_sh/2))), T_out(x, y, z, t) - T(x, y, z, t), rho_out(x, y, z, t) - rho_v(x, y, z, t), psi_s(x, y, z, t) - ((2*Min(Max(((f_i(x, y, z, t) + f_g(x, y, z, t) - delta_w)/(1 - delta_w)), 0), 1/2))**(1/m_sh)/2 + 1/2 - (2 - 2*Max(Min(((f_i(x, y, z, t) + f_g(x, y, z, t) - delta_w)/(1 - delta_w)), 1), 1/2))**(1/m_sh)/2), phi(x, y, z, t) - f_i(x, y, z, t)/(f_i(x, y, z, t) + f_g(x, y, z, t)), T(x, y, z, t) - T_out(x, y, z, t), rho_v(x, y, z, t) - rho_out(x, y, z, t), m_sh - ell_s/xi_g, ell_s - (2*delta_g/kappa_gmax)**(1/2), kappa_gmax - 400000, delta_w - 1/10**6, c_g*(1/3 - 2/4 + 1/5) - 1, c_g - 30, b_min/2 - ell_st*log(exp(b_min/(2*ell_st))/2 + sqrt(exp(b_min/ell_st)/4 - 1)) - delta_g, ell_st - 0.00000159784, b_min*2**(m_l - 1)*exp(-b_min/(2*xi_g))/(xi_g*m_l*B_ml) - eps_leak, B_ml - 0.6222207, ell_sl - m_l*xi_g, ell_sl - 0.00000250819, b_min - 5/10**6, delta_g - 75/10**9, xi_g - 15/10**8, eps_leak - 1/100)",
+  "result_latex": "\\begin{aligned}&(A)\\ f_i=w\\phi,\\ f_g=w(1-\\phi),\\ f_r=1-w,\\ w=\\delta_w+(1-\\delta_w)S_m(\\psi_s),\\ T_{out}=T,\\ \\rho_{out}=\\rho_v;\\\\&\\psi_s=\\tfrac12\\big(2\\min(\\max(p_w,0),\\tfrac12)\\big)^{1/m}+\\tfrac12-\\tfrac12\\big(2-2\\max(\\min(p_w,1),\\tfrac12)\\big)^{1/m},\\ p_w=\\tfrac{f_i+f_g-\\delta_w}{1-\\delta_w},\\ \\phi=\\tfrac{f_i}{f_i+f_g},\\ T=T_{out},\\ \\rho_v=\\rho_{out};\\\\&(B)\\ c_g=\\Big(\\int_0^1p^2(1-p)^2dp\\Big)^{-1}=30,\\ \\tfrac{b_{min}}2-\\ell_{st}\\,\\mathrm{arccosh}\\big(\\tfrac12e^{b_{min}/2\\ell_{st}}\\big)=\\delta_g\\Rightarrow\\ell_{st}=1.59784\\,\\mu\\mathrm m,\\ \\tfrac{b_{min}2^{m_l-1}e^{-b_{min}/2\\xi_g}}{\\xi_gm_lB_{m_l}}=\\epsilon_{leak},\\ \\ell_{sl}=m_l\\xi_g=2.50819\\,\\mu\\mathrm m\\end{aligned}",
+  "symbols": [
+    {
+      "name": "psi_s",
+      "latex": "\\psi_s",
+      "meaning": "field psi_s(x,y,z,t): smoothed pore indicator, solution of psi_s - div(ell_s^2 grad psi_s) = pore_mask (S078/S091)",
+      "units": "1",
+      "typical": 0.7
+    },
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "field phi(x,y,z,t): ice phase field, 1 in ice, 0 in gas (S078/S087)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "field rho_v(x,y,z,t): vapor density per unit gas volume (S078)",
+      "units": "kg m^-3",
+      "typical": 6e-07
+    },
+    {
+      "name": "T",
+      "latex": "T",
+      "meaning": "field T(x,y,z,t): temperature in kelvin",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "f_i",
+      "latex": "f_i",
+      "meaning": "output f_i(x,y,z,t): local ice volume fraction",
+      "units": "1",
+      "typical": 0.4
+    },
+    {
+      "name": "f_g",
+      "latex": "f_g",
+      "meaning": "output f_g(x,y,z,t): local gas volume fraction",
+      "units": "1",
+      "typical": 0.3
+    },
+    {
+      "name": "f_r",
+      "latex": "f_r",
+      "meaning": "output f_r(x,y,z,t): local grain volume fraction, 1 - f_i - f_g",
+      "units": "1",
+      "typical": 0.3
+    },
+    {
+      "name": "T_out",
+      "latex": "T_{out}",
+      "meaning": "output T_out(x,y,z,t): temperature, in kelvin",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "rho_out",
+      "latex": "\\rho_{out}",
+      "meaning": "output rho_out(x,y,z,t): vapor density per unit gas volume",
+      "units": "kg m^-3",
+      "typical": 6e-07
+    },
+    {
+      "name": "w_wt",
+      "latex": "w",
+      "meaning": "storage weight delta_w + (1-delta_w) S_m(psi_s) (S087); written out in result_expr, not used as a name",
+      "units": "1",
+      "typical": 0.9
+    },
+    {
+      "name": "S_sh",
+      "latex": "S_m",
+      "meaning": "sharpened wall indicator S_m(psi_s), product form of S078/S087; written out in result_expr",
+      "units": "1",
+      "typical": 0.9
+    },
+    {
+      "name": "p_w",
+      "latex": "p_w",
+      "meaning": "recovered sharpened indicator (f_i + f_g - delta_w)/(1 - delta_w) = S_m(psi_s); written out in result_expr",
+      "units": "1",
+      "typical": 0.9
+    },
+    {
+      "name": "m_sh",
+      "latex": "m",
+      "meaning": "sharpening exponent ell_s/xi_g = 4.0824829 (S087)",
+      "units": "1",
+      "typical": 4.0825
+    },
+    {
+      "name": "delta_w",
+      "latex": "\\delta_w",
+      "meaning": "storage-weight floor, 1e-6 (S087 S6)",
+      "units": "1",
+      "typical": 1e-06
+    },
+    {
+      "name": "ell_s",
+      "latex": "\\ell_s",
+      "meaning": "smoothing length of psi_s, sqrt(2 delta_g/kappa_gmax) = 0.6124 um (S087 S8)",
+      "units": "m",
+      "typical": 6.124e-07
+    },
+    {
+      "name": "xi_g",
+      "latex": "\\xi_g",
+      "meaning": "width of the sharpened wall indicator, = h = 0.15 um (S087 S8)",
+      "units": "m",
+      "typical": 1.5e-07
+    },
+    {
+      "name": "delta_g",
+      "latex": "\\delta_g",
+      "meaning": "allowed wall shift from smoothing, h/2 = 75 nm (S087/S049 A5)",
+      "units": "m",
+      "typical": 7.5e-08
+    },
+    {
+      "name": "kappa_gmax",
+      "latex": "\\kappa_{g,max}",
+      "meaning": "largest grain-surface curvature 1/(2.5 um) (S091 S10)",
+      "units": "m^-1",
+      "typical": 400000
+    },
+    {
+      "name": "c_g",
+      "latex": "c_g",
+      "meaning": "coefficient of the tilt function g'(phi) = c_g phi^2 (1-phi)^2 (g_tl): the 30 (S087 S2)",
+      "units": "1",
+      "typical": 30
+    },
+    {
+      "name": "b_min",
+      "latex": "b_{min}",
+      "meaning": "thinnest grain, neck or pore throat, 5 um (S091 A5 test length)",
+      "units": "m",
+      "typical": 5e-06
+    },
+    {
+      "name": "ell_st",
+      "latex": "\\ell_{st}",
+      "meaning": "thin-feature upper bound on ell_s: the ell_s at which a slab of thickness b_min has its 1/2-contour shifted by delta_g",
+      "units": "m",
+      "typical": 1.59784e-06
+    },
+    {
+      "name": "m_l",
+      "latex": "m_l",
+      "meaning": "largest sharpening exponent at which a grain of thickness b_min leaks eps_leak, 16.7213",
+      "units": "1",
+      "typical": 16.7213
+    },
+    {
+      "name": "B_ml",
+      "latex": "B_{m_l}",
+      "meaning": "integral of sech^m over the real line at m = m_l, sqrt(pi) Gamma(m_l/2)/Gamma((m_l+1)/2) = 0.6222207",
+      "units": "1",
+      "typical": 0.6222207
+    },
+    {
+      "name": "B_m",
+      "latex": "B_m",
+      "meaning": "integral of sech^m over the real line, sqrt(pi) Gamma(m/2)/Gamma((m+1)/2); 1.3181756 at m = 4.0825",
+      "units": "1",
+      "typical": 1.3181756
+    },
+    {
+      "name": "eps_leak",
+      "latex": "\\epsilon_{leak}",
+      "meaning": "allowed leak conductance ratio of a grain, 0.01 (S048/S091)",
+      "units": "1",
+      "typical": 0.01
+    },
+    {
+      "name": "ell_sl",
+      "latex": "\\ell_{sl}",
+      "meaning": "leak upper bound on ell_s, m_l xi_g",
+      "units": "m",
+      "typical": 2.50819e-06
+    },
+    {
+      "name": "b_th",
+      "latex": "b",
+      "meaning": "thickness of a thin grain or pore slab in the S9/S11 model problems",
+      "units": "m",
+      "typical": 5e-06
+    },
+    {
+      "name": "y_s",
+      "latex": "y",
+      "meaning": "coordinate normal to a slab, origin at its mid-plane",
+      "units": "m",
+      "typical": 1e-06
+    },
+    {
+      "name": "y_star",
+      "latex": "y^*",
+      "meaning": "position of the psi_s = 1/2 contour in a slab",
+      "units": "m",
+      "typical": 2.4e-06
+    },
+    {
+      "name": "x_b",
+      "latex": "x_b",
+      "meaning": "slab thickness in units of xi_g, b/xi_g",
+      "units": "1",
+      "typical": 33.3
+    },
+    {
+      "name": "r_lk",
+      "latex": "r_{lk}(x_b,m)",
+      "meaning": "leak conductance of a grain slab relative to a gas layer of the same thickness",
+      "units": "1",
+      "typical": 0.01
+    },
+    {
+      "name": "p_d",
+      "latex": "p",
+      "meaning": "dummy integration variable for phi in [0,1]",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "P_m",
+      "latex": "P_m",
+      "meaning": "pore_mask geometry input, 1 in pore, 0 in grain",
+      "units": "1",
+      "typical": 1
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Forward maps of the fields",
+      "why": "The contract of S078 S13 gives the fractions in terms of the storage weight $w=\\delta_w+(1-\\delta_w)S_m(\\psi_s)$. I write $S_m$ and $w$ out in full in each entry, so no map depends on an intermediate name that a grader might not resolve. $T$ and $\\rho_v$ map to themselves, with $T$ in kelvin.",
+      "from": [
+        "given"
+      ],
+      "operation": "substitute $w(\\psi_s)$ and $S_m$ (S087 product form) into the S078 S13 contract",
+      "latex": "f_i=w\\phi,\\ f_g=w(1-\\phi),\\ f_r=1-w,\\ w=\\delta_w+(1-\\delta_w)(2c)^m\\big(1-\\tfrac12(2-2d)^m\\big),\\ c=\\min(\\max(\\psi_s,0),\\tfrac12),\\ d=\\max(\\min(\\psi_s,1),\\tfrac12),\\ T_{out}=T,\\ \\rho_{out}=\\rho_v",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1: f_i+f_g+f_r-1 = 0 ; f_i+f_g-w = 0 ; S_lo(1/2) = 1/2 ; S_hi(1/2) = 1/2 ; max |product form - branch| on [0,1] = 0.0 ; m = 4.0824829"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "psi_s is recoverable: S_m is strictly increasing",
+      "why": "The sum $f_i+f_g=w$ does not depend on $\\phi$, so $p_w=(f_i+f_g-\\delta_w)/(1-\\delta_w)=S_m(\\psi_s)$. On $(0,1)$, $S_m'>0$ on both branches, so $S_m$ can be inverted there. Each branch inverts in closed form. This answers the first suspect: $\\psi_s$ can be recovered from the fractions on $[0,1]$.",
+      "from": [
+        "S1"
+      ],
+      "operation": "differentiate each branch; invert each branch",
+      "latex": "S_m'=m(2\\psi_s)^{m-1}\\ (\\psi_s<\\tfrac12),\\quad S_m'=m(2-2\\psi_s)^{m-1}\\ (\\psi_s>\\tfrac12),\\quad S_m^{-1}(p)=\\tfrac12(2p)^{1/m}\\ (p\\le\\tfrac12),\\ 1-\\tfrac12(2-2p)^{1/m}\\ (p\\ge\\tfrac12)",
+      "check": {
+        "function": "check_s2",
+        "printed": "S2: S(S^-1(q)) - q: lower 0 , upper 0 ; dS lower = m*(2*p)**m/(2*p) ; dS upper = m*(2 - 2*p)**(m - 1) ; float grid step 1e-5: non-increasing steps 7 all at psi_s >= 0.99993"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Back map of psi_s, with clamps on p_w",
+      "why": "I join the two branch inverses into one Min/Max expression, the way $S_m$ itself is written. I clamp $p_w$ to $[0,1]$ before the $1/m$ powers. Without the clamp, rounding in a grain ($f_i+f_g$ just below $\\delta_w$) gives $p_w<0$, and a negative base raised to $1/m$ is not a real number (NaN in C). This is the floor/branch suspect.",
+      "from": [
+        "S2"
+      ],
+      "operation": "combine the branch inverses with clamped arguments",
+      "latex": "\\psi_s=\\tfrac12\\big(2\\min(\\max(p_w,0),\\tfrac12)\\big)^{1/m}+\\tfrac12-\\tfrac12\\big(2-2\\max(\\min(p_w,1),\\tfrac12)\\big)^{1/m},\\quad p_w=\\frac{f_i+f_g-\\delta_w}{1-\\delta_w}",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: lower: p_w - S = 0 ; psi back - psi = 0 ; upper: p_w - S = 0 ; psi back - psi = 0 ; GRAIN (check_grain): p_w = -1.00e-18 < 0: clamped back psi_s = 0.0, unclamped value = complex"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Back maps of phi, T and rho_v",
+      "why": "$\\phi=f_i/(f_i+f_g)=w\\phi/w$ is exact for any $\\phi$. It stays finite because $w\\ge\\delta_w>0$, inside grains too. $T$ and $\\rho_v$ are their own outputs, both in SI units ($T$ in K). So the round trip cannot see any C-versus-K offset as long as the harness uses K on both sides.",
+      "from": [
+        "S1"
+      ],
+      "operation": "divide $f_i$ by $f_i+f_g=w$; identity maps",
+      "latex": "\\phi=\\frac{f_i}{f_i+f_g},\\qquad T=T_{out}\\ [\\mathrm K],\\qquad \\rho_v=\\rho_{out}",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: phi back - phi = 0"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Round trip on the test ranges",
+      "why": "I parse the result string, lambdify the forward and back entries, and run random states forward and then back. The ranges are $\\psi_s\\in[3/5,9/10]$, $\\phi\\in[1/5,4/5]$, $T=T_0\\pm\\Delta T_s/20$, and $\\rho_v=\\rho_{vs}(T_0)(1\\pm10^{-3})$, with $T_0=193.15,233.15,273.15$ K and $\\Delta T_s=1$ K. The worst error is $5\\times10^{-15}$, far below $10^{-10}$. In floating point, $\\psi_s$ round-trips to $10^{-10}$ only for $3.5\\times10^{-4}\\lesssim\\psi_s\\lesssim0.9955$, because $S_m$ saturates near 1.",
+      "from": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "operation": "numerical composition back(forward(state))",
+      "latex": "\\max\\frac{|\\psi_s^{back}-\\psi_s|}{\\psi_s}=5.2\\times10^{-15},\\ \\max\\frac{|\\phi^{back}-\\phi|}{\\phi}=2.1\\times10^{-16},\\ T,\\rho_v:\\ 0",
+      "check": {
+        "function": "check_roundtrip",
+        "printed": "ROUNDTRIP: worst rel error per field (60 states, 20 per temp0): {'psi_s': '5.21e-15', 'phi': '2.10e-16', 'T': '0.00e+00', 'rho_v': '0.00e+00'} ; all < 1e-10: True ; RANGE: rel err < 1e-10 for sampled psi_s in [3.49e-04, 0.995594]"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Grain values; maps finite at pore_mask = 0",
+      "why": "Deep in a grain ($P_m=0$), $\\psi_s\\to0$ and $w\\to\\delta_w$. All maps stay finite there: $f_g=\\delta_w(1-\\phi)$, and the back maps return $\\psi_s$ and $\\phi$. Grain values: $\\psi_s$ is physical everywhere, the screened-Poisson solution, small but not fixed. $\\phi=0$ is a fixed point of $R_\\phi$ in the grain interior: $f'(0)=g'(0)=0$, the wetting term vanishes, and the initial map gives 0. $\\rho_v$ has no meaning there and keeps its initial value, because storage $\\propto\\delta_w$ and flux $\\propto\\psi\\to0$. $T$ is physical.",
+      "from": [
+        "S3",
+        "S4",
+        "given"
+      ],
+      "operation": "evaluate the maps at $\\psi_s\\in\\{0,10^{-300},10^{-12},10^{-3}\\}$",
+      "latex": "P_m=0:\\ \\psi_s\\to0,\\ w=\\delta_w,\\ f_i=\\delta_w\\phi=0,\\ f_g=\\delta_w,\\ f_r=1-\\delta_w;\\ \\phi=0,\\ \\rho_v=\\rho_v(t=0),\\ T\\ \\text{physical}",
+      "check": {
+        "function": "check_grain",
+        "printed": "GRAIN: psi_s=0, phi=0.0: f_i=0.000e+00 f_g=1.000e-06 f_r=0.999999000 -> back psi_s=0.000e+00 phi=0.000e+00 finite=True ; ... psi_s=0.001, phi=0.3: back psi_s=1.000e-03 phi=3.000e-01 finite=True"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Units of the contract",
+      "why": "The fractions and $p_w$ are dimensionless. $T_{out}$ is in K, and $\\rho_{out}$ is in kg m$^{-3}$, the same as the fields they copy.",
+      "from": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "operation": "pint evaluation of every term",
+      "latex": "[f_i]=[f_g]=[f_r]=[p_w]=1,\\ [T_{out}]=\\mathrm K,\\ [\\rho_{out}]=\\mathrm{kg\\,m^{-3}}",
+      "check": {
+        "function": "check_units",
+        "printed": "UNITS: f_i dimensionless ; f_g dimensionless ; p_w dimensionless ; T_out kelvin ; rho_out kilogram / meter ** 3"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "The 30 in g_tl",
+      "why": "The coupling constant $\\lambda_c=\\sqrt2W/(6d_0)$ (S087 S2) assumes that $g$ rises by exactly 1 from gas to ice. With $g'=c_gp^2(1-p)^2$, this fixes $c_g$ as the inverse of a Beta integral, $B(3,3)=1/30$.",
+      "from": [
+        "given"
+      ],
+      "operation": "normalize $g(1)-g(0)=\\int_0^1g'\\,dp=1$",
+      "latex": "c_g\\int_0^1p^2(1-p)^2dp=c_g\\Big(\\tfrac13-\\tfrac24+\\tfrac15\\Big)=1\\ \\Rightarrow\\ c_g=30,\\quad g=10p^3-15p^4+6p^5",
+      "check": {
+        "function": "check_g30",
+        "printed": "G30: int_0^1 p^2(1-p)^2 dp = 1/30 ; Beta(3,3) = 1/30 ; c_g = 1/I = 30 ; g =  6*p**5 - 15*p**4 + 10*p**3 ; g(1)-g(0) = 1"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Smoothed indicator across a thin grain slab",
+      "why": "For a grain slab of thickness $b$ ($P_m=0$ for $|y|<b/2$, 1 outside), I solve $\\psi_s-\\ell_s^2\\psi_s''=P_m$ with continuous value and slope. The wall is the $\\tfrac12$ contour, because $S_m(\\tfrac12)=\\tfrac12$. Solving $\\psi_s(y^*)=\\tfrac12$ gives the contour shift $b/2-y^*$. A pore slab gives the same equation by symmetry, $\\psi_s\\to1-\\psi_s$.",
+      "from": [
+        "given"
+      ],
+      "operation": "solve the 1D screened Poisson problem piecewise and match at $y=b/2$",
+      "latex": "\\psi_s=e^{-b/2\\ell_s}\\cosh\\frac{y}{\\ell_s}\\ (|y|<\\tfrac b2),\\quad y^*=\\ell_s\\ln\\Big(\\tfrac12e^{b/2\\ell_s}+\\sqrt{\\tfrac14e^{b/\\ell_s}-1}\\Big),\\quad\\text{shift}=\\frac b2-y^*",
+      "check": {
+        "function": "check_thin",
+        "printed": "THIN: ODE residual inside 0 , outside 0 ; jumps at y=b/2: value 0 , slope 0 ; psi_s(y*) - 1/2 = 0 ; (z^2-1) form: 0"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "ell_st reproduced",
+      "why": "The shift grows with $\\ell_s$ and falls with $b$. So the requirement that shift $\\le\\delta_g$ for every slab with $b\\ge b_{min}$ is $\\ell_s\\le\\ell_{st}$, where $\\ell_{st}$ makes shift$(b_{min})=\\delta_g$. Bisection with $b_{min}=5\\,\\mu$m and $\\delta_g=75$ nm gives 1.5978356 $\\mu$m, which matches 1.59784e-06 m to $2.8\\times10^{-6}$ relative (the rounding of the stated value).",
+      "from": [
+        "S9",
+        "A2"
+      ],
+      "operation": "set shift$(b_{min},\\ell_{st})=\\delta_g$; bisection in $\\ell_{st}$",
+      "latex": "\\frac{b_{min}}{2}-\\ell_{st}\\ln\\Big(\\tfrac12e^{b_{min}/2\\ell_{st}}+\\sqrt{\\tfrac14e^{b_{min}/\\ell_{st}}-1}\\Big)=\\delta_g\\ \\Rightarrow\\ \\ell_{st}=1.59784\\times10^{-6}\\,\\mathrm m",
+      "check": {
+        "function": "check_ellst",
+        "printed": "ELLST: ell_st = 1.597835599e-6 m ; stated 1.59784e-06 ; rel diff 2.8e-06 ; shift(b_min, ell) increasing in ell: True ; shift(b, ell_st) decreasing in b: True"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "Leak law of a thin grain",
+      "why": "Inside a grain slab $\\psi_s\\le\\tfrac12$, so $\\psi=S_m=\\tfrac12(2\\psi_s)^m$. Vapor crosses with conductance $D\\psi$ in series, so the resistance is $\\int dy/\\psi$. Divided into the gas-layer resistance $b$, and with $\\ell_s=m\\xi_g$ and the sech integral extended to infinity, this gives the S049 S9 law. Direct quadrature agrees to $2.4\\times10^{-3}$ at $b=2.34\\,\\mu$m and to $4\\times10^{-7}$ at 5 $\\mu$m.",
+      "from": [
+        "S9",
+        "given"
+      ],
+      "operation": "series resistance $\\int_{-b/2}^{b/2}dy/\\psi$; substitute $\\ell_s=m\\xi_g$, $x_b=b/\\xi_g$; extend $\\int\\mathrm{sech}^m$ to $\\pm\\infty$",
+      "latex": "r_{lk}=\\frac{b}{\\int_{-b/2}^{b/2}dy/\\psi}\\approx\\frac{x_b}{m}\\frac{2^{m-1}e^{-x_b/2}}{B_m},\\qquad B_m=\\int_{-\\infty}^{\\infty}\\mathrm{sech}^m s\\,ds=\\frac{\\sqrt\\pi\\,\\Gamma(m/2)}{\\Gamma((m+1)/2)}",
+      "check": {
+        "function": "check_leaklaw",
+        "printed": "LEAKLAW: B_m quad = 1.31817557 ; Gamma form = 1.31817557 ; b = 2.342 um: direct 0.010027112, law 0.010002892 ; b = 5.000 um: direct 3.031515e-6, law 3.0315139e-6"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "ell_sl reproduced",
+      "why": "With $\\xi_g$ fixed and $b=b_{min}$ ($x_b=33.33$), the leak grows with $m$. So $r_{lk}\\le\\epsilon_{leak}$ means $m\\le m_l$, that is $\\ell_s\\le m_l\\xi_g$. Bisection gives $m_l=16.72128$ and $B_{m_l}=0.6222207$, so $\\ell_{sl}=2.5081919\\,\\mu$m, which matches 2.50819e-06 m to $7.5\\times10^{-7}$.",
+      "from": [
+        "S11",
+        "A2"
+      ],
+      "operation": "set $r_{lk}(b_{min}/\\xi_g,m_l)=\\epsilon_{leak}$; bisection in $m_l$; multiply by $\\xi_g$",
+      "latex": "\\frac{b_{min}2^{m_l-1}e^{-b_{min}/2\\xi_g}}{\\xi_gm_lB_{m_l}}=\\epsilon_{leak}\\Rightarrow m_l=16.7213,\\quad\\ell_{sl}=m_l\\xi_g=2.50819\\times10^{-6}\\,\\mathrm m",
+      "check": {
+        "function": "check_ellsl",
+        "printed": "ELLSL: x = b_min/xi_g = 33.333333 ; m_l = 16.7212791 ; B_ml = 0.622220725 ; ell_sl = m_l xi_g = 2.50819187e-6 m ; rel diff 7.5e-07 ; leak increasing in m: True"
+      }
+    },
+    {
+      "id": "S13",
+      "title": "Collected result",
+      "why": "Entries 1-5 are the forward maps and 6-9 are the back maps, each under its field's own name. Entries 10-13 give the parameters the maps use ($m$, $\\ell_s$, $\\kappa_{g,max}$, $\\delta_w$), so the maps evaluate on their own. Entries 14-25 are part B: the 30, $\\ell_{st}$ and $\\ell_{sl}$, each with its defining equation and explicit value, plus the inputs $b_{min}$, $\\delta_g$, $\\xi_g$, $\\epsilon_{leak}$. All entries are $=0$; no law, bound or mesh rule is changed.",
+      "from": [
+        "S1",
+        "S3",
+        "S4",
+        "S8",
+        "S10",
+        "S12"
+      ],
+      "operation": "collect the relations",
+      "latex": "(R_1,\\dots,R_{25})=0",
+      "check": {
+        "function": "check_result",
+        "printed": "RESULT: entries 25 ; chars 1390 ; undeclared [] ; reserved [] ; exponent-notation floats: False ; entries 10-25 at stated values: all 0 except 16: 9.0e-13 m and 18: -7.9e-08 (rounding of the 6-digit values)"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; $T$ from 193.15 to 273.15 K, differences of order 1 K (task.json, parameters.json). Temperature is in kelvin in the fields and in the outputs.",
+    "A2: The S087/S091 values are unchanged: $h=\\xi_g=0.15\\,\\mu$m, $\\delta_g=h/2$, $\\kappa_{g,max}=1/(2.5\\,\\mu$m$)$, $\\ell_s=\\sqrt{2\\delta_g/\\kappa_{g,max}}$, $m=\\ell_s/\\xi_g=4.0825$, $\\delta_w=10^{-6}$, $b_{min}=5\\,\\mu$m, $\\epsilon_{leak}=0.01$.",
+    "A3: The contract is the S078 S13 one ($f_i=w\\phi$, $f_g=w(1-\\phi)$, $f_r=1-w$) with the S087 product form of $S_m$; $\\psi_s\\in[0,1]$ by the maximum principle of its equation.",
+    "A4: In the round-trip check, $\\Delta T_s=1$ K (the brief's in-sample temperature difference) and $T_0\\in\\{193.15,233.15,273.15\\}$ K, because the work order does not give numbers for temp0 and dT_s."
+  ],
+  "neglected": [
+    {
+      "effect": "Float saturation of $S_m$ near $\\psi_s=1$ (and near 0)",
+      "why": "Not neglected in the maps, which are exact; this is a floating-point limit. For $m=4.08$, $\\psi_s$ round-trips to $10^{-10}$ only for $3.5\\times10^{-4}\\lesssim\\psi_s\\lesssim0.9955$. Deep in a pore ($\\psi_s\\to1$), the back map returns $\\psi_s$ with an absolute error up to about $10^{-4}$ ($S_m=1$ in double precision for $1-\\psi_s<7\\times10^{-5}$). The test range [0.6, 0.9] is inside, with an error of $5\\times10^{-15}$."
+    },
+    {
+      "effect": "Discrete over- and undershoot of $\\psi_s$ outside [0,1]",
+      "why": "Quadratic splines can overshoot a 0/1 mask by a few percent of the jump. Outside [0,1] the clamp in $S_m$ makes the forward map constant, so the back map returns 0 or 1 there; $\\phi$, $T$ and $\\rho_v$ are not affected."
+    },
+    {
+      "effect": "Truncation of the sech integral in the leak law (S11)",
+      "why": "This is the S049 law itself, kept. Against direct quadrature it understates the leak by 0.24% at $b=2.34\\,\\mu$m and by $4\\times10^{-7}$ at $b=b_{min}$, so $\\ell_{sl}$ changes by much less than its stated 6 digits."
+    },
+    {
+      "effect": "Rounding of the stated $\\ell_{st}$ and $\\ell_{sl}$ to 6 digits",
+      "why": "The relative differences are $2.8\\times10^{-6}$ and $7.5\\times10^{-7}$; entry residuals are $9\\times10^{-13}$ m and $8\\times10^{-8}$ (relative to $\\epsilon_{leak}=0.01$)."
+    },
+    {
+      "effect": "Round trip at larger exponents",
+      "why": "Not used, since $m=4.08$. At the bound $m=m_l=16.7$, the $\\psi_s$ round-trip error rises to $1.1\\times10^{-8}$ on [0.6, 0.9], so a $10^{-10}$ test would fail there."
+    }
+  ],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "I have not seen S093-S095, so I cannot say which suspect caused their relative error of 1.0. An error of exactly 1.0 means a back map returned 0, not a C/K offset (that would give about 1.37). The likely causes are an unresolved intermediate name (S_sh, w_wt, p_w) evaluated as 0, or the unclamped power of a negative p_w. This contract writes every map in full in the fields and outputs, clamps p_w, and passes the 1e-10 test (worst 5e-15). Please make sure the grader's names for the outputs match f_i, f_g, f_r, T_out, rho_out."
+    },
+    {
+      "to": "foreman",
+      "text": "T_out is in kelvin, the same as the field T. If the tests or movies expect degrees Celsius, the harness must convert (T_C = T_out - 273.15) outside the contract; otherwise rho_vs(temp0) and the round trip mix units. Please confirm that temp0 is in K."
+    }
+  ]
+}

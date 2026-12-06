@@ -1,0 +1,16 @@
+{
+  "task_id": "20261124-110337_S018_model",
+  "goal": "model",
+  "statement": "Redo model.json for chosen candidate C from the passing derivations S013 (water), S014 (vapor-storage regularization), S015 (phi) and S016 (energy). Keep everything that passed in S017: fields, parameters, eps from the solver, eps-dependent names, schema and units, the contract round trip, and ice + gas = psi. The one change: S017's grader message breaks off at 'fractions in [0, 1]; every field has a test_range', so give every unknown field (phi, T, rho_v) an explicit test_range in the schema's format. Choose physically meaningful ranges for 253 K laboratory conditions, with T in degrees C and rho_v in kg m^-3, and give phi the range it takes in your derivation. Check that the contract's ice and gas fractions from the S013 step 1 relations stay within [0, 1] for every psi in [0, 1] and every field value in these ranges. If they do not, record the term responsible as a question; do not clip or change any equation. Take the test_range format from model_format.schema.json and model_example.json. Invent no values. Record every doubt as a question.\n\nYour inputs are in inputs/: goal.md (the goal brief; sections 6 and 7 define the required format and the output contract), parameters.json, model_format.schema.json (the exact JSON schema the code generator reads) and model_example.json (a small valid example: heat conduction through grains), the chosen model (*choice.json) and the passing derivation answers. Write model.json in your working folder: every equation of the chosen model in the form F0 - div(F1) = 0, with its fields (each with units, bounds where the field is physically bounded, and a test_range of typical values), the fixed grain field psi as an aux field, the parameters (numbers from parameters.json with their units, or solver values through 'from'), helper functions, to_contract for ice_fraction, gas_fraction, T and rho_v, and from_contract for every field. The grain fraction is 1 - psi, so ice_fraction + gas_fraction must equal psi everywhere. Temperatures in the solver are in degrees C (temp0 = -20). The unknowns must include T (degrees C) and rho_v (kg m^-3) under exactly those names. Every physical number must be a value from parameters.json (as a param whose value equals it, or a solver value through 'from'); only integers and simple fractions may appear bare. Write the energy equation per unit volume so its F1 is the heat flux, and the water equation per unit volume so its F1 is the vapor mass flux. Keep every term the derivation kept. In scratch/check.py check what you can (units with pint, that the equations equal your derivation's results with SymPy) and name those checks in your steps. Return status done with result_expr \"\".",
+  "symbols": [],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm, around -20 C, as in the brief"
+  ],
+  "deliverable": {
+    "kind": "file",
+    "allowed_names": [],
+    "notes": "model.json in the working folder; result_expr is empty"
+  },
+  "hand_estimate": null
+}

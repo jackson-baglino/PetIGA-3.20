@@ -1,0 +1,3 @@
+wrote /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/studies/full_run/data/RP_CORE_150/pore_mask.dat: pore_mask range [0, 1], aux names ['pore_mask']
+wrote /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/studies/full_run/data/RP_CORE_150/state.dat: model candidate, fields ('phi', 'q_c', 'rho_v', 'T_K'), nodes (212, 212, 1)
+cores: 2828 grain nodes, phi set to 1 inside them; rho_v = 8.845004426e-04; h = 1e-07 m

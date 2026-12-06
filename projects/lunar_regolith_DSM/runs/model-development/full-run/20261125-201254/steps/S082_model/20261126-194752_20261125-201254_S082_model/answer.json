@@ -1,0 +1,129 @@
+{
+  "status": "blocked",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [
+    {
+      "name": "b_0",
+      "latex": "b_0",
+      "meaning": "constant term of Murphy and Koop Eq. (7), ln p_ice = b0 + b1/T + b2 ln T + b3 T (printed 9.550426)",
+      "units": "1",
+      "typical": 9.550426
+    },
+    {
+      "name": "b_1",
+      "latex": "b_1",
+      "meaning": "coefficient of 1/T in Murphy and Koop Eq. (7) (printed -5723.265)",
+      "units": "K",
+      "typical": -5723.265
+    },
+    {
+      "name": "b_2",
+      "latex": "b_2",
+      "meaning": "coefficient of ln T in Murphy and Koop Eq. (7) (printed 3.53068)",
+      "units": "1",
+      "typical": 3.53068
+    },
+    {
+      "name": "b_3",
+      "latex": "b_3",
+      "meaning": "coefficient of T in Murphy and Koop Eq. (7) (printed -0.00728332)",
+      "units": "K^-1",
+      "typical": -0.00728332
+    },
+    {
+      "name": "D01",
+      "latex": "D(0,1)",
+      "meaning": "Massman diffusivity of water vapor in air at 0 degC and 1 atm (0.2178 cm^2 s^-1 = 2.178e-5 m^2 s^-1)",
+      "units": "m^2 s^-1",
+      "typical": 2.178e-05
+    },
+    {
+      "name": "n_D",
+      "latex": "n_D",
+      "meaning": "Massman temperature exponent of the diffusivity (1.81)",
+      "units": "1",
+      "typical": 1.81
+    },
+    {
+      "name": "T_abs",
+      "latex": "T_{abs}",
+      "meaning": "offset between degrees Celsius and kelvin, 273.15 K, used to convert the solver temperature to kelvin and as T_0 in the Massman law",
+      "units": "K",
+      "typical": 273.15
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "parameters.json does not hold the literature numbers or 273.15",
+      "why": "The work order says to take 273.15 K from parameters.json if it is there, and otherwise from a passing claim. parameters.json gives $T_m=0$ in degrees C and nothing else in kelvin. None of $b_0$ to $b_3$, $D(0,1)$ or $n_D$ appears there either, so every one of them needs a quote-checked claim.",
+      "from": [
+        "given"
+      ],
+      "operation": "text search of parameters.json for each required number",
+      "latex": "\\{b_0,b_1,b_2,b_3,D(0,1),n_D,T_{abs}\\}\\cap\\mathrm{parameters.json}=\\varnothing",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1: numbers found in parameters.json: {'b0': [], 'b1': [], 'b2': [], 'b3': [], 'D01': [], 'n_D': [], 'T_abs': []}"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Audit of the claims each number may cite",
+      "why": "For each number I list the claims in the allowed read steps whose quote contains the number, and keep only those whose quote check passed. $n_D=1.81$ has S060:massman_1998_f7c2-c005, and $T_{abs}=273.15$ has S080:murphy_2005_322a-c007 (Table C1 row). $b_0$ to $b_3$ appear only in the quote of S080:murphy_2005_322a-c002, and $D(0,1)=0.2178$ appears only in S053:massman_1998_f7c2-c001. Both of those failed the quote check.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "filter claims by step, by quote_check.ok and by whether the quote contains the number",
+      "latex": "\\#\\{\\text{passing claims whose quote contains }x\\}=\\begin{cases}0,&x\\in\\{b_0,b_1,b_2,b_3,D(0,1)\\}\\\\1,&x\\in\\{n_D,T_{abs}\\}\\end{cases}",
+      "check": {
+        "function": "check_s2",
+        "printed": "S2: b0..b3: passing [] ; check failed ['S080:murphy_2005_322a-c002'] ; D01: passing [] ; check failed ['S053:massman_1998_f7c2-c001'] ; n_D: passing ['S060:massman_1998_f7c2-c005'] ; T_abs: passing ['S080:murphy_2005_322a-c007'] (S053/S076 c004 failed)"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Rule (1) stops the model file",
+      "why": "The work order says to cite only quotes that contain the number, and to return blocked and name any number that has none. $\\rho_{vs}(T)$ needs $b_0$ to $b_3$, and $D_v(T)$ needs $D(0,1)$. Every equation uses both, so I cannot write a valid model.json without them. I wrote no model.json; the rest of the inputs (S078 equations, S048/S049/S050/S071 bounds and value rules) are read and ready to use.",
+      "from": [
+        "S2"
+      ],
+      "operation": "apply rule (1) of the work order",
+      "latex": "\\rho_{vs}=\\frac{m_w}{k_BT}\\exp\\Big(b_0+\\frac{b_1}{T}+b_2\\ln T+b_3T\\Big),\\quad D_v=D(0,1)\\Big(\\frac{T}{T_{abs}}\\Big)^{n_D}:\\ b_0,b_1,b_2,b_3,D(0,1)\\ \\text{uncited}",
+      "check": {
+        "function": "",
+        "printed": "A decision step that applies the work order's rule to the S2 result; no algebra to check."
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm, with the temperature range and conditions of the brief (task.json).",
+    "A2: A citation is valid only if the claim's quote_check.ok is true and its quote contains the number, allowing a power-of-ten unit conversion (task.json rule (1) and the parameter rules)."
+  ],
+  "neglected": [],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "Blocked by rule (1): no passing claim has a quote that contains the Murphy-Koop Eq. (7) coefficients b0 = 9.550426, b1 = -5723.265, b2 = 3.53068, b3 = -0.00728332. The only quote with them is S080:murphy_2005_322a-c002, and its quote check failed (likely the Unicode minus signs and the equation line). c001 passes, but its quote ('With temperature in K and pressure in Pa the result is:') holds no number. How should this be settled?",
+      "options": [
+        "Re-read Murphy 2005 p.4 with a quote of 8+ words of text-layer prose or digits that contains the coefficients",
+        "Accept the c001 citation for the coefficients printed in its equation field (this relaxes rule (1))",
+        "Derive b0-b3 by fitting the four passing Table C1 values (c006: 180, 210 K; c007: 273.15, 273.16 K) and cite those"
+      ]
+    },
+    {
+      "to": "foreman",
+      "text": "Blocked by rule (1): no passing claim in S055, S053, S034 or S076 has a quote that contains D(0,1) = 0.2178 cm^2/s. The only one is S053:massman_1998_f7c2-c001 ('are the same ( = 0.2178 cm2 s\u22121) primarily because the difference'), and its check failed. S060:massman_1998_f7c2-c009 is also failing and holds no number. Please schedule a re-read of Massman 1998 (the Table 2 water-vapor row, or the sentence with 0.2178) that gets a passing quote, or name another passing source."
+    },
+    {
+      "to": "foreman",
+      "text": "These numbers are covered and ready: 1.81 cites S060:massman_1998_f7c2-c005. 273.15 cites S080:murphy_2005_322a-c007 (a Table C1 row whose quote begins '273.15'; parameters.json has only T_m = 0 degC). Please confirm that a table-row quote is an acceptable source for the C-to-K offset, since it is the row label and not a stated conversion."
+    },
+    {
+      "to": "foreman",
+      "text": "For the rerun, please confirm what 'h_b' means. I read it as the 4.10 budget mesh spacing h = 0.16518 um (S048 S12, h_bud). It would be a value param, with W = c_W h_b (1 element per W), xi_g = 0.7129 h_b (0.7129 elements) and ell_s = sqrt(2 (h_b/2) kappa_gmax) = 0.643 um (3.89 elements). Note: S048's budget assumed N_f = 5 fields, and the S078 model has 4 (psi_s, phi, rho_v, T). Keep h_b = 0.16518 um as instructed, or recompute it for N_f = 4?"
+    }
+  ]
+}

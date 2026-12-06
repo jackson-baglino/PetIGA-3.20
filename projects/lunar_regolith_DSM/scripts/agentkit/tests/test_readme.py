@@ -22,7 +22,7 @@ def agentkit_agents():
 class Readmes(unittest.TestCase):
     def test_every_agentkit_agent_has_a_current_readme(self):
         agents = agentkit_agents()
-        self.assertIn("beth-mathematician", agents)
+        self.assertIn("velma-mathematician", agents)
         for name in agents:
             path = agent_readme.readme_path(name)
             self.assertTrue(path.is_file(), f"{name}: no README.md; run agent_readme.py {name} --write")
@@ -30,7 +30,7 @@ class Readmes(unittest.TestCase):
                              f"{name}: README.md is out of date; run agent_readme.py {name} --write")
 
     def test_hand_written_part_is_kept_and_a_change_is_caught(self):
-        name = "beth-mathematician"
+        name = "velma-mathematician"
         text = agent_readme.compose(name)
         hand, gen = agent_readme.split(text)
         self.assertIn("Its place in the line", hand)
@@ -41,8 +41,8 @@ class Readmes(unittest.TestCase):
             self.assertEqual(agent_readme.split(agent_readme.compose(name))[0], hand)
 
     def test_every_task_is_listed_with_its_key_check(self):
-        text = agent_readme.generated("beth-mathematician")
-        _, folder, _ = agent_readme.launch.find_agent("beth-mathematician")
+        text = agent_readme.generated("velma-mathematician")
+        _, folder, _ = agent_readme.launch.find_agent("velma-mathematician")
         for d in (folder / "tasks").iterdir():
             if (d / "task.json").is_file():
                 self.assertIn(f"`{d.name}`", text)

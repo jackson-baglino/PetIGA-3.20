@@ -1,0 +1,43 @@
+{
+ "id": "RP_CA_90_undercut",
+ "claim": "Stability of the no-gas contact: the 90 deg cap of RP_CA_90 with gas pushed 2.5 um under each edge (pore rows within 0.3 um of the wall; open to the gas outside, so water can reach it) re-wets the grain: at the last snapshot (2e5 s) the gas share at the ice-grain contact more than 1 um inside the contact line is at most 0.05, the angle is 90 deg to 5 deg, and the stored water is conserved. Replaces the closed seeded patch, which had no water to close with (2026-12-04 critic review). 2026-12-05: 2.5 um, since the check measures the film more than 1 um inside the contact line, where a 1 um undercut never reaches.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 4,
+  "wall_minutes": 30.0,
+  "grid": [
+   240,
+   140,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 100800,
+  "dofs_per_rank": 25200
+ },
+ "started": "20261205-114411",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S245_test/RP_CA_90_undercut/20261205-114411_setup.log"
+ },
+ "exit": 91,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S245_test/RP_CA_90_undercut/runs/r3_CA_box24x14um_N240x140/2026-12-05__11.44.11_r3_CA_isothermal_2e5s_md_RP_CA_90_undercut",
+ "check": {
+  "pass": false,
+  "error": "run stopped at t = 0.00123439 s before t_final = 200000 s",
+  "exit": 1
+ },
+ "pass": false,
+ "wall_seconds": 79.8
+}

@@ -1,0 +1,1787 @@
+{
+ "schema": 1,
+ "about": "Which simulations feed which manuscript figure. runs: local + HPC directory of each run (HPC read from the run's outp.txt). figures: one entry per figure, each variant naming its module:function, arguments, caption template and runs. Regenerate runs/run_sets with make_registry.py; edit figures/inputs by hand.",
+ "data_roots": {
+  "keff_campaign": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign"
+ },
+ "runs": {
+  "keff_phi0.275_T-10_s1601": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1601_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1601_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -10,
+   "seed": 1601,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-10_s1602": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1602_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1602_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -10,
+   "seed": 1602,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-10_s1603": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1603_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1603_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -10,
+   "seed": 1603,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-10_s1604": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1604_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1604_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -10,
+   "seed": 1604,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-10_s1605": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1605_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1605_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -10,
+   "seed": 1605,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-20_s1601": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1601_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1601_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -20,
+   "seed": 1601,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-20_s1602": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1602_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1602_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -20,
+   "seed": 1602,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-20_s1603": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1603_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1603_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -20,
+   "seed": 1603,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-20_s1604": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1604_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1604_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -20,
+   "seed": 1604,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-20_s1605": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1605_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1605_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -20,
+   "seed": 1605,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-30_s1601": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1601_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1601_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -30,
+   "seed": 1601,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-30_s1602": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1602_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1602_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -30,
+   "seed": 1602,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-30_s1603": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1603_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1603_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -30,
+   "seed": 1603,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-30_s1604": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1604_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1604_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -30,
+   "seed": 1604,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-30_s1605": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1605_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1605_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -30,
+   "seed": 1605,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-40_s1601": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1601_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1601_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -40,
+   "seed": 1601,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-40_s1602": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1602_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1602_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -40,
+   "seed": 1602,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-40_s1603": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1603_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1603_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -40,
+   "seed": 1603,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-40_s1604": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1604_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1604_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -40,
+   "seed": 1604,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-40_s1605": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1605_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1605_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -40,
+   "seed": 1605,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-5_s1601": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1601_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1601_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -5,
+   "seed": 1601,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-5_s1602": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1602_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1602_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -5,
+   "seed": 1602,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-5_s1603": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1603_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1603_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -5,
+   "seed": 1603,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-5_s1604": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1604_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1604_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -5,
+   "seed": 1604,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.275_T-5_s1605": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1605_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.275_Rave50um_LR40_seed1605_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.275,
+   "T": -5,
+   "seed": 1605,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-10_s1701": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1701_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1701_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -10,
+   "seed": 1701,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-10_s1702": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1702_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1702_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -10,
+   "seed": 1702,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-10_s1703": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1703_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1703_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -10,
+   "seed": 1703,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-10_s1704": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1704_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1704_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -10,
+   "seed": 1704,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-10_s1705": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1705_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1705_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -10,
+   "seed": 1705,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-20_s1701": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1701_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1701_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -20,
+   "seed": 1701,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-20_s1702": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1702_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1702_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -20,
+   "seed": 1702,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-20_s1703": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1703_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1703_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -20,
+   "seed": 1703,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-20_s1704": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1704_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1704_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -20,
+   "seed": 1704,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-20_s1705": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1705_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1705_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -20,
+   "seed": 1705,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-30_s1701": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1701_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1701_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -30,
+   "seed": 1701,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-30_s1702": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1702_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1702_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -30,
+   "seed": 1702,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-30_s1703": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1703_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1703_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -30,
+   "seed": 1703,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-30_s1704": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1704_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1704_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -30,
+   "seed": 1704,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-30_s1705": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1705_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1705_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -30,
+   "seed": 1705,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-40_s1701": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1701_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1701_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -40,
+   "seed": 1701,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-40_s1702": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1702_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1702_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -40,
+   "seed": 1702,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-40_s1703": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1703_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1703_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -40,
+   "seed": 1703,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-40_s1704": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1704_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1704_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -40,
+   "seed": 1704,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-40_s1705": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1705_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1705_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -40,
+   "seed": 1705,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-5_s1701": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1701_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1701_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -5,
+   "seed": 1701,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-5_s1702": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1702_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1702_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -5,
+   "seed": 1702,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-5_s1703": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1703_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1703_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -5,
+   "seed": 1703,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-5_s1704": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1704_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1704_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -5,
+   "seed": 1704,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.325_T-5_s1705": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1705_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.325_Rave50um_LR40_seed1705_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.325,
+   "T": -5,
+   "seed": 1705,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-10_s1801": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1801_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1801_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -10,
+   "seed": 1801,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-10_s1802": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1802_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1802_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -10,
+   "seed": 1802,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-10_s1803": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1803_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1803_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -10,
+   "seed": 1803,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-10_s1804": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1804_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1804_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -10,
+   "seed": 1804,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-10_s1805": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1805_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1805_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -10,
+   "seed": 1805,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-20_s1801": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1801_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1801_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -20,
+   "seed": 1801,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-20_s1802": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1802_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1802_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -20,
+   "seed": 1802,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-20_s1803": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1803_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1803_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -20,
+   "seed": 1803,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-20_s1804": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1804_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1804_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -20,
+   "seed": 1804,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-20_s1805": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1805_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1805_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -20,
+   "seed": 1805,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-30_s1801": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1801_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1801_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -30,
+   "seed": 1801,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-30_s1802": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1802_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1802_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -30,
+   "seed": 1802,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-30_s1803": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1803_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1803_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -30,
+   "seed": 1803,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-30_s1804": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1804_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1804_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -30,
+   "seed": 1804,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-30_s1805": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1805_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1805_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -30,
+   "seed": 1805,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-40_s1801": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1801_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1801_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -40,
+   "seed": 1801,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-40_s1802": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1802_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1802_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -40,
+   "seed": 1802,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-40_s1803": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1803_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1803_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -40,
+   "seed": 1803,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-40_s1804": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1804_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1804_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -40,
+   "seed": 1804,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-40_s1805": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1805_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1805_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -40,
+   "seed": 1805,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-5_s1801": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1801_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1801_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -5,
+   "seed": 1801,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-5_s1802": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1802_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1802_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -5,
+   "seed": 1802,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-5_s1803": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1803_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1803_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -5,
+   "seed": 1803,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-5_s1804": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1804_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1804_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -5,
+   "seed": 1804,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.375_T-5_s1805": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1805_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.375_Rave50um_LR40_seed1805_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.375,
+   "T": -5,
+   "seed": 1805,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-10_s1901": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1901_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1901_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -10,
+   "seed": 1901,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-10_s1902": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1902_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1902_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -10,
+   "seed": 1902,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-10_s1903": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1903_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1903_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -10,
+   "seed": 1903,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-10_s1904": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1904_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1904_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -10,
+   "seed": 1904,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-10_s1905": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1905_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1905_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -10,
+   "seed": 1905,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-20_s1901": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1901_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1901_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -20,
+   "seed": 1901,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-20_s1902": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1902_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1902_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -20,
+   "seed": 1902,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-20_s1903": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1903_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1903_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -20,
+   "seed": 1903,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-20_s1904": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1904_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1904_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -20,
+   "seed": 1904,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-20_s1905": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1905_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1905_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -20,
+   "seed": 1905,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-30_s1901": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1901_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1901_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -30,
+   "seed": 1901,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-30_s1902": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1902_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1902_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -30,
+   "seed": 1902,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-30_s1903": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1903_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1903_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -30,
+   "seed": 1903,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-30_s1904": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1904_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1904_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -30,
+   "seed": 1904,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-30_s1905": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1905_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1905_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -30,
+   "seed": 1905,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-40_s1901": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1901_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1901_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -40,
+   "seed": 1901,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-40_s1902": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1902_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1902_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -40,
+   "seed": 1902,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-40_s1903": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1903_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1903_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -40,
+   "seed": 1903,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-40_s1904": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1904_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1904_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -40,
+   "seed": 1904,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-40_s1905": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1905_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1905_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -40,
+   "seed": 1905,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-5_s1901": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1901_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1901_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -5,
+   "seed": 1901,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-5_s1902": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1902_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1902_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -5,
+   "seed": 1902,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-5_s1903": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1903_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1903_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -5,
+   "seed": 1903,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-5_s1904": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1904_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1904_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -5,
+   "seed": 1904,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.425_T-5_s1905": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1905_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.425_Rave50um_LR40_seed1905_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.425,
+   "T": -5,
+   "seed": 1905,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-10_s2001": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2001_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2001_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -10,
+   "seed": 2001,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-10_s2002": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2002_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2002_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -10,
+   "seed": 2002,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-10_s2003": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2003_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2003_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -10,
+   "seed": 2003,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-10_s2004": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2004_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2004_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -10,
+   "seed": 2004,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-10_s2005": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2005_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2005_L2mm_eps1000nm_perxy_T-10__snow_T-10_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -10,
+   "seed": 2005,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-20_s2001": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2001_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2001_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -20,
+   "seed": 2001,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-20_s2002": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2002_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2002_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -20,
+   "seed": 2002,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-20_s2003": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2003_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2003_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -20,
+   "seed": 2003,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-20_s2004": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2004_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2004_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -20,
+   "seed": 2004,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-20_s2005": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2005_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2005_L2mm_eps1000nm_perxy_T-20__snow_T-20_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -20,
+   "seed": 2005,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-30_s2001": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2001_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2001_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -30,
+   "seed": 2001,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-30_s2002": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2002_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2002_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -30,
+   "seed": 2002,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-30_s2003": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2003_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2003_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -30,
+   "seed": 2003,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-30_s2004": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2004_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2004_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -30,
+   "seed": 2004,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-30_s2005": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2005_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2005_L2mm_eps1000nm_perxy_T-30__snow_T-30_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -30,
+   "seed": 2005,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-40_s2001": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2001_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2001_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -40,
+   "seed": 2001,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-40_s2002": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2002_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2002_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -40,
+   "seed": 2002,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-40_s2003": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2003_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2003_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -40,
+   "seed": 2003,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-40_s2004": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2004_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2004_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -40,
+   "seed": 2004,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-40_s2005": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2005_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2005_L2mm_eps1000nm_perxy_T-40__snow_T-40_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -40,
+   "seed": 2005,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-5_s2001": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2001_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2001_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -5,
+   "seed": 2001,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-5_s2002": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2002_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2002_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -5,
+   "seed": 2002,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-5_s2003": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2003_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2003_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -5,
+   "seed": 2003,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-5_s2004": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2004_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2004_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -5,
+   "seed": 2004,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  },
+  "keff_phi0.475_T-5_s2005": {
+   "local": "/Volumes/Seagate/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2005_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc": "/resnick/groups/rubyfu/jbaglino/simulation_outputs/enceladus_DSM/keff_sintering_campaign/packing_2D_phi0.475_Rave50um_LR40_seed2005_L2mm_eps1000nm_perxy_T-5__snow_T-5_h1.00_30d",
+   "hpc_source": "outp.txt output line",
+   "phi": 0.475,
+   "T": -5,
+   "seed": 2005,
+   "eps_nm": 1000,
+   "L_over_R": 40,
+   "campaign": "keff_sintering"
+  }
+ },
+ "run_sets": {
+  "keff_campaign": [
+   "keff_phi0.275_T-40_s1601",
+   "keff_phi0.275_T-40_s1602",
+   "keff_phi0.275_T-40_s1603",
+   "keff_phi0.275_T-40_s1604",
+   "keff_phi0.275_T-40_s1605",
+   "keff_phi0.275_T-30_s1601",
+   "keff_phi0.275_T-30_s1602",
+   "keff_phi0.275_T-30_s1603",
+   "keff_phi0.275_T-30_s1604",
+   "keff_phi0.275_T-30_s1605",
+   "keff_phi0.275_T-20_s1601",
+   "keff_phi0.275_T-20_s1602",
+   "keff_phi0.275_T-20_s1603",
+   "keff_phi0.275_T-20_s1604",
+   "keff_phi0.275_T-20_s1605",
+   "keff_phi0.275_T-10_s1601",
+   "keff_phi0.275_T-10_s1602",
+   "keff_phi0.275_T-10_s1603",
+   "keff_phi0.275_T-10_s1604",
+   "keff_phi0.275_T-10_s1605",
+   "keff_phi0.275_T-5_s1601",
+   "keff_phi0.275_T-5_s1602",
+   "keff_phi0.275_T-5_s1603",
+   "keff_phi0.275_T-5_s1604",
+   "keff_phi0.275_T-5_s1605",
+   "keff_phi0.325_T-40_s1701",
+   "keff_phi0.325_T-40_s1702",
+   "keff_phi0.325_T-40_s1703",
+   "keff_phi0.325_T-40_s1704",
+   "keff_phi0.325_T-40_s1705",
+   "keff_phi0.325_T-30_s1701",
+   "keff_phi0.325_T-30_s1702",
+   "keff_phi0.325_T-30_s1703",
+   "keff_phi0.325_T-30_s1704",
+   "keff_phi0.325_T-30_s1705",
+   "keff_phi0.325_T-20_s1701",
+   "keff_phi0.325_T-20_s1702",
+   "keff_phi0.325_T-20_s1703",
+   "keff_phi0.325_T-20_s1704",
+   "keff_phi0.325_T-20_s1705",
+   "keff_phi0.325_T-10_s1701",
+   "keff_phi0.325_T-10_s1702",
+   "keff_phi0.325_T-10_s1703",
+   "keff_phi0.325_T-10_s1704",
+   "keff_phi0.325_T-10_s1705",
+   "keff_phi0.325_T-5_s1701",
+   "keff_phi0.325_T-5_s1702",
+   "keff_phi0.325_T-5_s1703",
+   "keff_phi0.325_T-5_s1704",
+   "keff_phi0.325_T-5_s1705",
+   "keff_phi0.375_T-40_s1801",
+   "keff_phi0.375_T-40_s1802",
+   "keff_phi0.375_T-40_s1803",
+   "keff_phi0.375_T-40_s1804",
+   "keff_phi0.375_T-40_s1805",
+   "keff_phi0.375_T-30_s1801",
+   "keff_phi0.375_T-30_s1802",
+   "keff_phi0.375_T-30_s1803",
+   "keff_phi0.375_T-30_s1804",
+   "keff_phi0.375_T-30_s1805",
+   "keff_phi0.375_T-20_s1801",
+   "keff_phi0.375_T-20_s1802",
+   "keff_phi0.375_T-20_s1803",
+   "keff_phi0.375_T-20_s1804",
+   "keff_phi0.375_T-20_s1805",
+   "keff_phi0.375_T-10_s1801",
+   "keff_phi0.375_T-10_s1802",
+   "keff_phi0.375_T-10_s1803",
+   "keff_phi0.375_T-10_s1804",
+   "keff_phi0.375_T-10_s1805",
+   "keff_phi0.375_T-5_s1801",
+   "keff_phi0.375_T-5_s1802",
+   "keff_phi0.375_T-5_s1803",
+   "keff_phi0.375_T-5_s1804",
+   "keff_phi0.375_T-5_s1805",
+   "keff_phi0.425_T-40_s1901",
+   "keff_phi0.425_T-40_s1902",
+   "keff_phi0.425_T-40_s1903",
+   "keff_phi0.425_T-40_s1904",
+   "keff_phi0.425_T-40_s1905",
+   "keff_phi0.425_T-30_s1901",
+   "keff_phi0.425_T-30_s1902",
+   "keff_phi0.425_T-30_s1903",
+   "keff_phi0.425_T-30_s1904",
+   "keff_phi0.425_T-30_s1905",
+   "keff_phi0.425_T-20_s1901",
+   "keff_phi0.425_T-20_s1902",
+   "keff_phi0.425_T-20_s1903",
+   "keff_phi0.425_T-20_s1904",
+   "keff_phi0.425_T-20_s1905",
+   "keff_phi0.425_T-10_s1901",
+   "keff_phi0.425_T-10_s1902",
+   "keff_phi0.425_T-10_s1903",
+   "keff_phi0.425_T-10_s1904",
+   "keff_phi0.425_T-10_s1905",
+   "keff_phi0.425_T-5_s1901",
+   "keff_phi0.425_T-5_s1902",
+   "keff_phi0.425_T-5_s1903",
+   "keff_phi0.425_T-5_s1904",
+   "keff_phi0.425_T-5_s1905",
+   "keff_phi0.475_T-40_s2001",
+   "keff_phi0.475_T-40_s2002",
+   "keff_phi0.475_T-40_s2003",
+   "keff_phi0.475_T-40_s2004",
+   "keff_phi0.475_T-40_s2005",
+   "keff_phi0.475_T-30_s2001",
+   "keff_phi0.475_T-30_s2002",
+   "keff_phi0.475_T-30_s2003",
+   "keff_phi0.475_T-30_s2004",
+   "keff_phi0.475_T-30_s2005",
+   "keff_phi0.475_T-20_s2001",
+   "keff_phi0.475_T-20_s2002",
+   "keff_phi0.475_T-20_s2003",
+   "keff_phi0.475_T-20_s2004",
+   "keff_phi0.475_T-20_s2005",
+   "keff_phi0.475_T-10_s2001",
+   "keff_phi0.475_T-10_s2002",
+   "keff_phi0.475_T-10_s2003",
+   "keff_phi0.475_T-10_s2004",
+   "keff_phi0.475_T-10_s2005",
+   "keff_phi0.475_T-5_s2001",
+   "keff_phi0.475_T-5_s2002",
+   "keff_phi0.475_T-5_s2003",
+   "keff_phi0.475_T-5_s2004",
+   "keff_phi0.475_T-5_s2005"
+  ]
+ },
+ "inputs": {},
+ "figures": {
+  "Figure5": {
+   "about": "One packing of each porosity at the four stored instants, -20 C.",
+   "manuscript": "gallery",
+   "frozen": false,
+   "variants": {
+    "gallery": {
+     "module": "figs.fig5:gallery",
+     "args": {
+      "runs_by_phi": {
+       "0.275": "keff_phi0.275_T-20_s1602",
+       "0.325": "keff_phi0.325_T-20_s1702",
+       "0.375": "keff_phi0.375_T-20_s1802",
+       "0.425": "keff_phi0.425_T-20_s1902",
+       "0.475": "keff_phi0.475_T-20_s2002"
+      }
+     },
+     "runs": [
+      "keff_phi0.275_T-20_s1602",
+      "keff_phi0.325_T-20_s1702",
+      "keff_phi0.375_T-20_s1802",
+      "keff_phi0.425_T-20_s1902",
+      "keff_phi0.475_T-20_s2002"
+     ],
+     "caption": "captions/Figure5_gallery.txt"
+    }
+   }
+  },
+  "Figure6": {
+   "about": "One packing (phi 0.325, seed 1702) at five temperatures; snapshots of the -20 C run.",
+   "manuscript": null,
+   "frozen": false,
+   "variants": {
+    "baseline": {
+     "module": "figs.fig6:baseline",
+     "args": {
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "temperatures": [
+       -40,
+       -30,
+       -20,
+       -10,
+       -5
+      ],
+      "campaign": [
+       "keff_campaign"
+      ]
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure6_baseline.txt"
+    },
+    "6A": {
+     "module": "figs.fig6:v6A",
+     "args": {
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "temperatures": [
+       -40,
+       -30,
+       -20,
+       -10,
+       -5
+      ],
+      "campaign": [
+       "keff_campaign"
+      ]
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure6_6A.txt"
+    },
+    "6B": {
+     "module": "figs.fig6:v6B",
+     "args": {
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "temperatures": [
+       -40,
+       -30,
+       -20,
+       -10,
+       -5
+      ],
+      "campaign": [
+       "keff_campaign"
+      ]
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure6_6B.txt"
+    },
+    "6C": {
+     "module": "figs.fig6:v6C",
+     "args": {
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "temperatures": [
+       -40,
+       -30,
+       -20,
+       -10,
+       -5
+      ],
+      "campaign": [
+       "keff_campaign"
+      ]
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure6_6C.txt"
+    },
+    "6D": {
+     "module": "figs.fig6:v6D",
+     "args": {
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "temperatures": [
+       -40,
+       -30,
+       -20,
+       -10,
+       -5
+      ],
+      "campaign": [
+       "keff_campaign"
+      ]
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure6_6D.txt"
+    }
+   }
+  },
+  "Figure7": {
+   "about": "SSA as a state variable for k_eff across porosity and temperature.",
+   "manuscript": "7B_t30",
+   "frozen": false,
+   "variants": {
+    "baseline": {
+     "module": "figs.fig7:baseline",
+     "args": {
+      "campaign": [
+       "keff_campaign"
+      ]
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure7_baseline.txt"
+    },
+    "7A_t0": {
+     "module": "figs.fig7:v7A",
+     "args": {
+      "campaign": [
+       "keff_campaign"
+      ],
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "temperatures": [
+       -40,
+       -30,
+       -20,
+       -10,
+       -5
+      ],
+      "theta_r": 0.0
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure7_7A.txt"
+    },
+    "7B_t0": {
+     "module": "figs.fig7:v7B",
+     "args": {
+      "campaign": [
+       "keff_campaign"
+      ],
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "theta_r": 0.0
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure7_7B.txt"
+    },
+    "7A_t2.8": {
+     "module": "figs.fig7:v7A",
+     "args": {
+      "campaign": [
+       "keff_campaign"
+      ],
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "temperatures": [
+       -40,
+       -30,
+       -20,
+       -10,
+       -5
+      ],
+      "theta_r": 2.8
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure7_7A.txt"
+    },
+    "7B_t2.8": {
+     "module": "figs.fig7:v7B",
+     "args": {
+      "campaign": [
+       "keff_campaign"
+      ],
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "theta_r": 2.8
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure7_7B.txt"
+    },
+    "7A_t30": {
+     "module": "figs.fig7:v7A",
+     "args": {
+      "campaign": [
+       "keff_campaign"
+      ],
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "temperatures": [
+       -40,
+       -30,
+       -20,
+       -10,
+       -5
+      ],
+      "theta_r": 30.0
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure7_7A.txt"
+    },
+    "7B_t30": {
+     "module": "figs.fig7:v7B",
+     "args": {
+      "campaign": [
+       "keff_campaign"
+      ],
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "theta_r": 30.0,
+      "number_instants": false
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure7_7B.txt"
+    },
+    "diagnostic": {
+     "module": "figs.fig7:diagnostic",
+     "args": {
+      "campaign": [
+       "keff_campaign"
+      ]
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure7_diagnostic.txt"
+    }
+   }
+  }
+ }
+}

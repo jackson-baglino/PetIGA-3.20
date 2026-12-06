@@ -1,0 +1,40 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_read.py --paper-id braun_2024_cdcd --questions runs/model-development/full-run/20261125-145343/steps/S027_read/questions.json --out runs/model-development/full-run/20261125-145343/steps/S027_read/untrusted
+--- stdout
+{
+ "paper_id": "braun_2024_cdcd",
+ "copy": "6b045ffdcb14c347",
+ "pages": 16,
+ "questions": 5,
+ "claims": 54,
+ "claims_by_question": {
+  "Q1": 25,
+  "Q2": 30,
+  "Q3": 1,
+  "Q4": 4,
+  "Q5": 6
+ },
+ "quote_ok": 54,
+ "quote_on_cited_page": 54,
+ "symbols": 33,
+ "flags": 8,
+ "equations_mineru": 28,
+ "equations_mineru_numbered": 28,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {
+  "0": 54
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 132619,
+  "cache_read_input_tokens": 195006,
+  "output_tokens": 37583,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}
+
+--- stderr
+warning: invalid marked content and clip nesting
+

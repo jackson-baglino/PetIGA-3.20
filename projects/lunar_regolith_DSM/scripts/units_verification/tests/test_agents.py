@@ -17,14 +17,15 @@ import uvlib  # noqa: E402
 class AgentDefinitions(unittest.TestCase):
 
     def test_pinned_models_and_names(self):
-        """CLAUDE.md: full model ID in the frontmatter; the name prefix matches the model family."""
-        prefix = {"claude-sonnet-": "morty-", "claude-opus-": "beth-", "claude-haiku-": "jerry-", "claude-fable-": "rick-"}
-        for name in ("morty-unit-reader", "beth-unit-checker"):
+        """CLAUDE.md "Agent names": full model ID in the frontmatter; the name starts with a gang character.
+        The pinned models are those the agents had before the 2026-11-25 rename (reader Sonnet, checker Opus)."""
+        pinned = {"shaggy-unit-reader": "claude-sonnet-5-5", "velma-unit-checker": "claude-opus-5-5"}
+        for name in ("shaggy-unit-reader", "velma-unit-checker"):
             a = agents.load_agent(name)
             with self.subTest(name=name):
                 self.assertRegex(a["model"], r"^claude-[a-z]+-\d+-\d+$")
-                fam = next(k for k in prefix if a["model"].startswith(k))
-                self.assertTrue(name.startswith(prefix[fam]))
+                self.assertEqual(a["model"], pinned[name])
+                self.assertTrue(name.startswith(("fred-", "velma-", "shaggy-", "daphne-", "scrappy-")))
                 self.assertEqual(a["tools"], ["Read"])
 
 

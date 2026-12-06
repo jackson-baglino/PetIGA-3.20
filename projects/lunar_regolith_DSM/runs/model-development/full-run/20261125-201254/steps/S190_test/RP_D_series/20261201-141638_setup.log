@@ -1,0 +1,3 @@
+wrote /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/studies/full_run/data/RP_D_series/pore_mask.dat: pore_mask range [0, 1], aux names ['pore_mask']
+wrote /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/studies/full_run/data/RP_D_series/state.dat: model candidate, fields ('phi', 'rho_v', 'T_K'), nodes (2002, 1, 1)
+Dirichlet values for the test flags: rho_v(x=0) = 8.887785830e-04, rho_v(x=L) = 8.799350150e-04

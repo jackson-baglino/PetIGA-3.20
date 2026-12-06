@@ -1,0 +1,62 @@
+{
+ "tests": [
+  {
+   "id": "L1",
+   "claim": "Series layers (1D), w = 1.0 um, started from a write_state.py state: k_eff from the flux equals the diffuse-psi harmonic mean to 1e-3; its error against the sharp series value is below 0.25 (independent quadrature predicts 0.220).",
+   "runner": "solver",
+   "geometry": "layers_1D_L100um_N2000",
+   "experiment": "steady_T-20_100s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "heat_psi",
+    "-psi_file",
+    "studies/codegen/tests/data/series_w1.0.dat",
+    "-gen_dirichlet",
+    "T:x0=-20.5,T:x1=-19.5",
+    "-initial_cond",
+    "studies/codegen/tests/data/state_series_linear.dat",
+    "-t_start",
+    "0",
+    "-dt_start",
+    "1e-4"
+   ],
+   "ranks": 1,
+   "wall_minutes": 10,
+   "check": "check_layered.py",
+   "check_args": [
+    "--case",
+    "series",
+    "--max-sharp-error",
+    "0.25"
+   ]
+  },
+  {
+   "id": "L2",
+   "claim": "Series layers (1D), w = 0.5 um: as L1; sharp error below 0.12 (quadrature predicts 0.099).",
+   "runner": "solver",
+   "geometry": "layers_1D_L100um_N2000",
+   "experiment": "steady_T-20_100s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "heat_psi",
+    "-psi_file",
+    "studies/codegen/tests/data/series_w0.5.dat",
+    "-gen_dirichlet",
+    "T:x0=-20.5,T:x1=-19.5"
+   ],
+   "ranks": 1,
+   "wall_minutes": 10,
+   "check": "check_layered.py",
+   "check_args": [
+    "--case",
+    "series",
+    "--max-sharp-error",
+    "0.12"
+   ]
+  }
+ ]
+}

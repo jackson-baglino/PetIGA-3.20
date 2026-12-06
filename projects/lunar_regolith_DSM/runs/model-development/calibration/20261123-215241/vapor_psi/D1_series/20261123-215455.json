@@ -1,0 +1,57 @@
+{
+ "id": "D1_series",
+ "claim": "Across a 40 um impermeable grain layer (edge width 1 um) the steady vapor flux is below 1 % of the free-gas flux: rho_v flattens in both pores from the free-gas linear start.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 10.0,
+  "grid": [
+   2000,
+   1,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 6000,
+  "dofs_per_rank": 6000
+ },
+ "started": "20261123-215455",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215241/vapor_psi/D1_series/20261123-215455_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215241/vapor_psi/D1_series/runs/fr_D1_series_1D_L100um_N2000/2026-11-23__21.54.55_fr_steady_vapor_1s_md_D1_series",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215241/vapor_psi/D1_series/runs/fr_D1_series_1D_L100um_N2000/2026-11-23__21.54.55_fr_steady_vapor_1s_md_D1_series",
+  "rho0": 0.000933553805,
+  "rho1": 0.0007638167489999999,
+  "free_slope": -1.6973705600000009,
+  "pore_slopes": [
+   -1.1813225130553714e-05,
+   -1.1813225125869148e-05
+  ],
+  "leak": 6.959720763952515e-06,
+  "tol": 0.01,
+  "last_change_over_drho": 1.3413833230497164e-14,
+  "steady_tol": 0.001,
+  "rho_left_pore_mean": 0.0009335536576263726,
+  "rho_right_pore_mean": 0.0007638168963736276,
+  "leak_from_flux_col": 6.959714956260834e-06,
+  "pass": true,
+  "exit": 0
+ },
+ "pass": true,
+ "wall_seconds": 1.9
+}

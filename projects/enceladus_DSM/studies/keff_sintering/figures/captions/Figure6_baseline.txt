@@ -1,0 +1,6 @@
+Main points
+- The v6 Figure 6 rebuilt by the new system, normalized at theta_r = {theta_r} as before. Kept only as the reference for the port.
+- k_eff at matched SSA agrees across temperature within {collapse[dk_max_pct_after_11tau_linear]}% after 11 tau_sub (as collapse_check.py measured it).
+
+Caption
+Baseline reproduction of the earlier Figure 6. Not for the manuscript.

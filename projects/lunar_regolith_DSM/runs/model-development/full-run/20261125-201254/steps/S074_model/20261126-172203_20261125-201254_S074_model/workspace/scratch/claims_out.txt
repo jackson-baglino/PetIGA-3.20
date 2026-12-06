@@ -1,0 +1,324 @@
+##### S052 ['made', 'tool', 'paper_id', 'copy', 'pdf_sha256', 'pages', 'questions', 'questions_sha256', 'reader', 'claims', 'symbols', 'section_map', 'nothing_relevant_pages', 'flags', 'equations', 'untrusted']
+{"paper_id": "murphy_2005_322a", "copy": "1e2bcfd2afbbc75c", "pages": 27, "questions": 3, "claims": 15, "claims_by_question": {"Q1": 10, "Q2": 8, "Q3": 4}, "quote_ok": 14, "quote_on_cited_page": 14, "symbols": 7, "flags": 4, "equations_mineru": 36, "equations_mineru_numbered": 12, "quote_found_on_one_other_page": 0, "page_offsets": {"0": 14}, "uniform_offset_applied": 0, "reader_calls": 1, "usage_total": {"input_tokens": 16, "cache_creation_input_tokens": 107334, "cache_read_input_tokens": 353921, "output_tokens": 17103, "calls": 1, "calls_without_usage": 0}}
+-- murphy_2005_322a-c001 ok= False
+   QUOTE: p_ice = exp(9.550426 − 5723.265/T + 3.53068 ln(T) − 0.00728332T); T > 110 K.
+    text : "The paper's recommended expression for the vapour pressure of ice (Eq. 7) is p_ice = exp(9.550426 - 5723.265/T + 3.53068 ln T - 0.00728332 T), stated for T > 110 K, with T in K and p in Pa."
+    kind : "equation"
+    equation : {"latex": "p_{\\mathrm{ice}} = \\exp(9.550426 - 5723.265/T + 3.53068\\,\\ln(T) - 0.00728332\\,T); \\qquad T > 110\\ \\mathrm{K}.", "number": "7"}
+    parameter : {"quantity": "coefficients of Eq. (7): b0, b1, b2, b3", "value": "9.550426, -5723.265, 3.53068, -0.00728332", "unit_printed": "T in K, p in Pa"}
+-- murphy_2005_322a-c002 ok= True
+   QUOTE: With temperature in K and pressure in Pa the result is:
+    text : "The units of Eq. (7) are temperature in K and pressure in Pa."
+    kind : "parameter"
+    parameter : {"quantity": "units of Eq. (7)", "value": "temperature in K; pressure in Pa", "unit_printed": "K; Pa"}
+-- murphy_2005_322a-c003 ok= True
+   QUOTE: This fits the numerical solution to within 0.025% from 111 K to the triple point,
+    text : "Eq. (7) is stated for T > 110 K; the text says the fit matches the numerical solution to within 0.025% from 111 K to the triple point."
+    kind : "result"
+    parameter : {"quantity": "fit accuracy to numerical solution", "value": "0.025% from 111 K to the triple point", "unit_printed": "%, K"}
+-- murphy_2005_322a-c004 ok= True
+   QUOTE: is also applicable over a very wide temperature range.
+    text : "Eq. (7) is also said to be applicable over a very wide temperature range, and to give essentially identical results to Hyland and Wexler (1983) with fewer terms."
+    kind : "result"
+-- murphy_2005_322a-c005 ok= True
+   QUOTE: In a separate calculation, Eq. (1a) was solved numerically using a fourth order Runge–Kutta solver.
+    text : "Eq. (7) was derived by numerically integrating the Clapeyron equation (Eq. 1a) with a fourth-order Runge\u2013Kutta solver, including the full heat-capacity difference and non-ideal terms."
+    kind : "method"
+-- murphy_2005_322a-c006 ok= True
+   QUOTE: This functional form was known long ago (Weber 1915), but modern formulae have been more complicated.
+    text : "The functional form of Eq. (7) is ln p = b0 + b1/T + b2 ln T + b3 T (Eq. 6), obtained by ignoring the last term of the L_ice fit of Eq. (5)."
+    kind : "equation"
+    equation : {"latex": "\\ln(p) = b_0 + b_1/T + b_2 \\ln(T) + b_3 T,", "number": "6"}
+-- murphy_2005_322a-c007 ok= True
+   QUOTE: The high accuracy of this measured value will be used as a boundary condition.
+    text : "The triple-point vapour pressure used as the boundary condition is p_t = 611.657 \u00b1 0.01 Pa at T_t = 273.16 K."
+    kind : "parameter"
+    cited_work : "Guildner et al. 1976"
+    parameter : {"quantity": "triple-point vapour pressure", "value": "611.657 \u00b1 0.01", "unit_printed": "Pa"}
+-- murphy_2005_322a-c008 ok= True
+   QUOTE: one should remember that only one vapour pressure value, that at the triple point, went into Eq. (7).
+    text : "Only one vapour-pressure value, the triple-point one, entered Eq. (7), so the experimental data comparison is independent."
+    kind : "result"
+-- murphy_2005_322a-c009 ok= True
+   QUOTE: do little to narrow the uncertainty compared to integrating the Clapeyron equation.
+    text : "Experimental data confirm the thermodynamic predictions but do little to narrow the uncertainty compared with integrating the Clapeyron equation."
+    kind : "limitation"
+-- murphy_2005_322a-c010 ok= True
+   QUOTE: A convenient fit for this, with temperature in K and pressure in Pa, is:
+    text : "A frost-point fit (Eq. 8) is given because Eq. (7) cannot be inverted for T_frost; it is for T > 115 K with T in K and p in Pa."
+    kind : "equation"
+    equation : {"latex": "T_{\\mathrm{frost}} \\approx (1.814625\\ \\ln(p_{\\mathrm{w}}) + 6190.134)/(29.120 - \\ln(p_{\\mathrm{w}})); \\qquad T > 115\\ \\mathrm{K}.", "number": "8"}
+-- murphy_2005_322a-c011 ok= True
+   QUOTE: Metastable forms necessarily have a higher vapour pressure than the most stable form, which is hexagonal ice.
+    text : "Metastable forms of ice (cubic, amorphous) may affect experimental vapour-pressure data below about 200 K and necessarily have higher vapour pressure than hexagonal ice."
+    kind : "limitation"
+-- murphy_2005_322a-c012 ok= True
+   QUOTE: Below about 200 K cubic ice nucleates first, then transforms to hexagonal ice over a period of minutes to days.
+    text : "Below about 200 K cubic ice nucleates first from vapour deposition and then transforms to hexagonal ice over minutes to days."
+    kind : "limitation"
+    cited_work : "Hobbs 1974; Murphy 2003"
+-- murphy_2005_322a-c013 ok= True
+   QUOTE: Equations (7) and (8), derived above, give the vapour pressure of ice and the frost point
+    text : "The conclusions state that Eqs. (7) and (8) give the vapour pressure of ice and the frost point with fewer terms than other modern expressions and over a wider temperature range."
+    kind : "result"
+-- murphy_2005_322a-c014 ok= True
+   QUOTE: These values are calculated using double precision; Eqs. (7) and (10) give acceptable results using single precision, although the last digits may vary.
+    text : "Table C1 gives reference values of Eq. (7) for checking codes, e.g. 6.106e-6 Pa at 150 K, 0.0053975 Pa at 180 K, 0.70202 Pa at 210 K, 27.272 Pa at 240 K and 611.657 Pa at 273.16 K."
+    kind : "result"
+    table_cell : {"table": "Table C1", "row": "150 K", "column": "Ice vapour pressure (Pa)"}
+-- murphy_2005_322a-c015 ok= True
+   QUOTE: So far, this discussion has focused on the vapour pressure of bulk samples of pure
+    text : "Eq. (7) is the vapour pressure of bulk pure ice under its own vapour; air pressure, solutes and surface energy of small crystals are separate effects."
+    kind : "limitation"
+##### S053 ['made', 'tool', 'paper_id', 'copy', 'pdf_sha256', 'pages', 'questions', 'questions_sha256', 'reader', 'claims', 'symbols', 'section_map', 'nothing_relevant_pages', 'flags', 'equations', 'untrusted']
+{"paper_id": "massman_1998_f7c2", "copy": "06fe40fee02bd014", "pages": 17, "questions": 4, "claims": 17, "claims_by_question": {"Q1": 2, "Q2": 2, "Q3": 5, "Q4": 9}, "quote_ok": 6, "quote_on_cited_page": 7, "symbols": 15, "flags": 9, "equations_mineru": 6, "equations_mineru_numbered": 5, "quote_found_on_one_other_page": 0, "page_offsets": {"0": 7}, "uniform_offset_applied": 0, "reader_calls": 2, "usage_total": {"input_tokens": 10, "cache_creation_input_tokens": 116453, "cache_read_input_tokens": 54233, "output_tokens": 13848, "calls": 2, "calls_without_usage": 0}}
+-- massman_1998_f7c2-c001 ok= False
+   QUOTE: are the same ( = 0.2178 cm2 s−1) primarily because the difference
+    text : "The paper's recommended D(0,1) for water vapor in air is 0.2178 cm^2 s^-1, the same value it recommends for H2O in N2 and O2."
+    kind : "parameter"
+    parameter : {"quantity": "D(0,1) of H2O in air (recommended)", "value": "0.2178", "unit_printed": "cm2 s\u22121", "uncertainty": "\u00b17% absolute uncertainty; standard error \u00b10.001"}
+    table_cell : {"table": "Table 8", "row": "H2O", "column": "Air"}
+-- massman_1998_f7c2-c002 ok= False
+   QUOTE: The final recommended value for Dw(T, 1) shown in this figure is
+    text : "The final H2O-in-air result is D_w(T,1)=0.2178(T/T0)^1.81 with absolute uncertainty \u00b17% and R^2=0.972, with a standard error of \u00b10.001 on D_w(0,1)."
+    kind : "result"
+    parameter : {"quantity": "D_w(0,1) of water vapor in air", "value": "0.2178", "unit_printed": "cm2 s\u22121", "uncertainty": "\u00b17%"}
+-- massman_1998_f7c2-c003 ok= False
+   QUOTE: because STP is defined as T = 0°C and p = 1 atmosphere or 101.325 kPa.
+    text : "The paper defines STP as T = 0 \u00b0C and p = 1 atmosphere (101.325 kPa), and denotes D at STP as D(0,1)."
+    kind : "definition"
+    parameter : {"quantity": "reference pressure p0 (STP)", "value": "1 atmosphere or 101.325", "unit_printed": "atmosphere / kPa"}
+-- massman_1998_f7c2-c004 ok= False
+   QUOTE: where T0 = 273.15 K (= 0°C), T is temperature expressed in K
+    text : "The reference temperature T0 in the temperature scaling is 273.15 K (= 0 \u00b0C), and T must be in K."
+    kind : "parameter"
+    parameter : {"quantity": "T0", "value": "273.15", "unit_printed": "K"}
+-- massman_1998_f7c2-c005 ok= True
+   QUOTE: Near STP the binary diffusivity as a function of temperature and pressure can be expressed as
+    text : "Near STP the binary diffusivity is modeled as D(T,p)=D(0,1)(p0/p)(T/T0)^alpha, so D is inversely proportional to pressure and follows a power law in temperature."
+    kind : "equation"
+    equation : {"latex": "D(T, p) = D(0, 1)(p_0/p)(T/T_0)^{\\alpha}", "number": "1"}
+-- massman_1998_f7c2-c006 ok= True
+   QUOTE: Consequently, all data used herein for analysis, but not originally obtained at
+    text : "In the one-parameter mode used for the recommended values, the temperature exponent alpha is fixed at 1.81 and only D(0,1) is fitted."
+    kind : "method"
+    parameter : {"quantity": "temperature exponent alpha (one-parameter fit)", "value": "1.81", "unit_printed": "dimensionless"}
+-- massman_1998_f7c2-c007 ok= False
+   QUOTE: application resulted in D(T, 1) = 0.2188(T/T0)1.7768
+    text : "The H2O-in-air one-parameter fit is D(T,1)=0.2178(T/T0)^1.81; a two-parameter fit after three loess applications gave an exponent of 1.7768, so the fixed 1.81 is a constrained choice."
+    kind : "result"
+    parameter : {"quantity": "two-parameter exponent for H2O in air after final loess", "value": "1.7768", "unit_printed": "dimensionless"}
+-- massman_1998_f7c2-c008 ok= False
+   QUOTE: Recommended coefficients of diffusivity (cm2 s−1) of selected gases in air, N2 and O2
+    text : "Table 8 states that only D(0,1) is given and that D(T,p) = D(0,1)(p0/p)(T/T0)^1.81 is assumed for all recommended values, including H2O."
+    kind : "equation"
+    equation : {"latex": "D(T, p) = D(0, 1) (p_0/p) (T/T_0)^{1.81}", "number": "Table 8 note"}
+-- massman_1998_f7c2-c009 ok= True
+   QUOTE: the present study focuses only on temperatures between about
+    text : "The paper states the study is restricted to diffusivity data between about -20 C and 100 C; this is the range over which its regression of the temperature law (eq. 1) was fitted. The quote carries the wording but not the numbers, because quotes may not contain symbols; the numbers are -20 degrees and 100 degrees C."
+    kind : "limitation"
+-- massman_1998_f7c2-c010 ok= True
+   QUOTE: to avoid this potential bias this study limits the diffusivity data to temperatures below
+    text : "The paper gives its reason for the upper limit of 100 C: MM72's analysis shows possible bias or more variability in water-vapour diffusivity data above 100 C, so this study uses data below 100 C. No reason is given for the lower limit."
+    kind : "limitation"
+-- massman_1998_f7c2-c011 ok= True
+   QUOTE: Near STP the binary diffusivity as a function of temperature and pressure can be expressed as
+    text : "Eq. 1 is the temperature and pressure law the study uses near STP. D(0,1) is the diffusivity at 0 C and 1 atm, and alpha is limited by theory to between 1.5 and 2.0."
+    kind : "equation"
+    cited_work : "Dunlop and Bignell (1997) for the 1.5 to 2.0 limit on alpha; Reid et al. (1987)"
+    equation : {"latex": "D(T,p) = D(0,1)(p_0/p)(T/T_0)^{\\alpha}", "number": "1"}
+-- massman_1998_f7c2-c012 ok= True
+   QUOTE: equation (1), in general, is an extremely good approximation to the more exact formulation based on the
+    text : "The paper calls eq. 1 an extremely good approximation to the more exact kinetic-theory (Chapman-Enskog) formulation 'in general', provided the pressure is not too near the critical pressure. It gives no separate statement about use below 0 C."
+    kind : "result"
+-- massman_1998_f7c2-c013 ok= False
+   QUOTE: earth's surface (i.e. temperatures approximately be-
+    text : "The introduction says the first purpose is to review D(T,p) for conditions typical near the earth's surface, approximately -50 C to 100 C and pressure near 1 atm or less. This is a wider stated scope than the -20 C lower limit used for the analysis."
+    kind : "limitation"
+-- massman_1998_f7c2-c014 ok= False
+   QUOTE: The final recommended value for Dw(T, 1) shown in this figure is
+    text : "The recommended water-vapour-in-air law is D = 0.2178 (T/T0)^1.81 cm2/s, with an absolute uncertainty of +/-7% and R2 = 0.972. It is fitted to data whose temperatures run from about 0 C to 100 C in Fig. 1."
+    kind : "result"
+    parameter : {"quantity": "D_w(0,1) water vapour in air", "value": "0.2178", "unit_printed": "cm2 s-1", "uncertainty": "absolute uncertainty +/-7%"}
+-- massman_1998_f7c2-c015 ok= False
+   QUOTE: The diffusivity datum for SO2 in air is from Andrew (1955)
+    text : "The only sub-zero data point in the paper is the SO2 in N2 datum from Schafer (1959) at -10 C, used in a combined fit. This is the only place a negative-temperature measurement enters, and it is for SO2, not water vapour."
+    kind : "result"
+    cited_work : "Andrew (1955); Schafer (1959)"
+-- massman_1998_f7c2-c016 ok= False
+   QUOTE: Only D(0, 1) is given, D(T, p) = D(0, 1) (p0/p)
+    text : "The table notes say only D(0,1) is given and D(T,1) = D(0,1)(T/T0)^1.81 is assumed for the recommended values, and Table 8 assumes D(T,p) = D(0,1)(p0/p)(T/T0)^1.81. Neither note states a temperature range."
+    kind : "parameter"
+-- massman_1998_f7c2-c017 ok= False
+   QUOTE: in good agreement with Vasilevskaya (1973), who
+    text : "For water vapour the paper cites Vasilevskaya (1973) for temperatures above 100 C, D_w(T,1) = 0.2106 (T/T0)^1.82, as agreeing well with its own results. This is outside the stated range and is a cited result."
+    kind : "attribution"
+    cited_work : "Vasilevskaya (1973)"
+##### S055 ['made', 'tool', 'paper_id', 'copy', 'pdf_sha256', 'pages', 'questions', 'questions_sha256', 'reader', 'claims', 'symbols', 'section_map', 'nothing_relevant_pages', 'flags', 'equations', 'untrusted']
+{"paper_id": "fourteau_2021_70f7", "copy": "bf63d9b62585cdc4", "pages": 18, "questions": 4, "claims": 9, "claims_by_question": {"Q1": 2, "Q2": 1, "Q3": 1, "Q4": 5}, "quote_ok": 8, "quote_on_cited_page": 8, "symbols": 8, "flags": 7, "equations_mineru": 32, "equations_mineru_numbered": 32, "quote_found_on_one_other_page": 1, "page_offsets": {"0": 8, "1": 1}, "uniform_offset_applied": 0, "reader_calls": 2, "usage_total": {"input_tokens": 12, "cache_creation_input_tokens": 148939, "cache_read_input_tokens": 102698, "output_tokens": 10496, "calls": 2, "calls_without_usage": 0}}
+-- fourteau_2021_70f7-c001 ok= True
+   QUOTE: and the diffusion coefficient of vapor in air
+    text : "The simulations set the diffusion coefficient of water vapor in air to 2e-5 m^2 s^-1, citing Calonne et al. (2014); no reference temperature or pressure is stated for this value in the text."
+    kind : "parameter"
+    cited_work : "Calonne et al. (2014)"
+    parameter : {"quantity": "diffusion coefficient of vapor in air D_0", "value": "2 \\times 10^{-5}", "unit_printed": "m^2 s^{-1}"}
+-- fourteau_2021_70f7-c002 ok= True
+   QUOTE: Diffusion coefficient of water vapor in the air
+    text : "Table D1 lists the diffusion coefficient of water vapor in air as 2e-5 m^2 s^-1 with reference Calonne et al. (2014); the table gives no temperature or pressure for this entry."
+    kind : "parameter"
+    cited_work : "Calonne et al. (2014)"
+    parameter : {"quantity": "D_0 diffusion coefficient of water vapor in the air", "value": "2 \\times 10^{-5}", "unit_printed": "m^2 s^{-1}"}
+    table_cell : {"table": "Table D1", "row": "D_0", "column": "Value"}
+-- fourteau_2021_70f7-c003 ok= True
+   QUOTE: All simulations are performed with an average temperature
+    text : "All simulations are run at a mean temperature of 258 K while D0 is held fixed at one value, so the paper treats D0 as temperature-independent and gives no temperature law (exponent or formula) for it."
+    kind : "limitation"
+-- fourteau_2021_70f7-c004 ok= True
+   QUOTE: The different physical constants used in this article are tabulated
+    text : "The paper does not state any dependence of the vapor diffusion coefficient on air pressure; D0 is given only as a constant, and the constants table lists no pressure for it."
+    kind : "limitation"
+-- fourteau_2021_70f7-c005 ok= False
+   QUOTE: and the diffusion coefficient of vapor in air
+    text : "The free-air vapor diffusion coefficient D0 used in the simulations is set to 2e-5 m2 s-1, with Calonne et al. (2014) given as the source."
+    kind : "parameter"
+    cited_work : "Calonne et al. (2014)"
+    parameter : {"quantity": "D0, diffusion coefficient of vapor in air", "value": "2 \u00d7 10^-5", "unit_printed": "m2 s-1"}
+-- fourteau_2021_70f7-c006 ok= True
+   QUOTE: Diffusion coefficient of water vapor in the air
+    text : "Table D1 lists D0, the diffusion coefficient of water vapor in the air, as 2e-5 m2 s-1 with reference Calonne et al. (2014)."
+    kind : "parameter"
+    cited_work : "Calonne et al. (2014)"
+    parameter : {"quantity": "D0, diffusion coefficient of water vapor in the air", "value": "2 \u00d7 10^-5", "unit_printed": "m^2 s^-1"}
+    table_cell : {"table": "Table D1", "row": "D0", "column": "Reference"}
+-- fourteau_2021_70f7-c007 ok= True
+   QUOTE: The diffusion of water vapor at the microscopic scale is governed by the following system of equations
+    text : "The microscopic vapor transport equations, including Fick-type diffusion with D0 in the pore space and the Hertz\u2013Knudsen interface condition, are attributed to Calonne et al. (2014)."
+    kind : "attribution"
+    cited_work : "Calonne et al. (2014)"
+    equation : {"latex": "\\left\\{ \\begin{array}{ll} \\mathrm{div}(-D_0 \\nabla c) = 0 & (\\Omega_a) \\\\ -D_0 \\nabla c \\cdot \\boldsymbol{n} = \\alpha v_{kin}(c - c_{sat}) & (\\Gamma) \\end{array} \\right.", "number": "3"}
+-- fourteau_2021_70f7-c008 ok= True
+   QUOTE: This problem has been extensively studied (e.g., Torquato and Haslach, 2002; Auriault et al., 2010), and in
+    text : "For the slow-kinetics (inert) limit, the effective diffusion coefficient D_eff = phi tau D0 is presented as a problem studied extensively, citing Torquato and Haslach (2002) and Auriault et al. (2010). The paper gives no source for a value of tau."
+    kind : "attribution"
+    cited_work : "Torquato and Haslach (2002); Auriault et al. (2010)"
+    equation : {"latex": "D_{\\mathrm{eff}} = \\phi \\tau D_0,", "number": "9"}
+-- fourteau_2021_70f7-c009 ok= True
+   QUOTE: The resulting microscopic vapor fluxes f are governed by Fick's law
+    text : "The paper describes microscopic fluxes as Fick's law with D0 the diffusion coefficient of vapor in air, and gives no citation at that statement."
+    kind : "definition"
+##### S060 ['made', 'tool', 'paper_id', 'copy', 'pdf_sha256', 'pages', 'questions', 'questions_sha256', 'reader', 'claims', 'symbols', 'section_map', 'nothing_relevant_pages', 'flags', 'equations', 'untrusted']
+{"paper_id": "massman_1998_f7c2", "copy": "06fe40fee02bd014", "pages": 17, "questions": 2, "claims": 10, "claims_by_question": {"Q1": 8, "Q2": 5}, "quote_ok": 9, "quote_on_cited_page": 9, "symbols": 6, "flags": 2, "equations_mineru": 6, "equations_mineru_numbered": 5, "quote_found_on_one_other_page": 0, "page_offsets": {"0": 9}, "uniform_offset_applied": 0, "reader_calls": 1, "usage_total": {"input_tokens": 4, "cache_creation_input_tokens": 61565, "cache_read_input_tokens": 5129, "output_tokens": 5994, "calls": 1, "calls_without_usage": 0}}
+-- massman_1998_f7c2-c001 ok= True
+   QUOTE: Near STP the binary diffusivity as a function of temperature and pressure can be expressed as
+    text : "The paper expresses the binary diffusivity near STP as D(0,1) times (p0/p) times (T/T0) raised to the exponent alpha, so D varies inversely with pressure and as a power of temperature (Q2 pressure law)."
+    kind : "equation"
+    equation : {"latex": "D(T,p)=D(0,1)(p_0/p)(T/T_0)^{\\alpha}", "number": "1"}
+-- massman_1998_f7c2-c002 ok= True
+   QUOTE: This formulation is valid providing that the pressure (p) is not too near the critical pressure for the gas mixture.
+    text : "The pressure dependence in the law is an inverse proportionality to p (factor p0/p), valid only well below the critical pressure."
+    kind : "result"
+    cited_work : "Reid et al., 1987"
+-- massman_1998_f7c2-c003 ok= True
+   QUOTE: all data used in this study are limited to pressures less than 25 atm which is well below the critical pressure for any gas discussed herein.
+    text : "The data used were limited to pressures below 25 atm, well below the critical pressure of any gas studied."
+    kind : "limitation"
+-- massman_1998_f7c2-c004 ok= True
+   QUOTE: limited by theory to a value between 1.5 and 2.0
+    text : "The temperature exponent is limited by theory to between 1.5 and 2.0."
+    kind : "parameter"
+    cited_work : "Dunlop and Bignell, 1997"
+    parameter : {"quantity": "range of theoretical temperature exponent alpha", "value": "1.5 to 2.0", "unit_printed": "dimensionless"}
+-- massman_1998_f7c2-c005 ok= True
+   QUOTE: Furthermore, the value of 1.81 represents a reasonable compromise for both observational and modeling purposes.
+    text : "The study uses one common temperature exponent of 1.81 for all gases, including H2O in air, in its one-parameter fits."
+    kind : "parameter"
+    parameter : {"quantity": "fixed temperature exponent alpha", "value": "1.81", "unit_printed": "dimensionless"}
+-- massman_1998_f7c2-c006 ok= True
+   QUOTE: the present analysis uses the same exponent to describe the temperature dependency.
+    text : "The present analysis uses the same exponent to describe the temperature dependency of all gases."
+    kind : "method"
+-- massman_1998_f7c2-c007 ok= True
+   QUOTE: Figure 1 summarizes the results of this study for the diffusivity of water vapor in air.
+    text : "For water vapor in air the final recommended law is D_w(T,1)=0.2178(T/T0)^1.81 with a +/-7% absolute uncertainty (exponent printed 1.81; the equation is in-line and printed on this page in the cited passage)."
+    kind : "result"
+    equation : {"latex": "0.2178(T/T_0)^{1.81}", "number": ""}
+-- massman_1998_f7c2-c008 ok= True
+   QUOTE: and the third and final application resulted in
+    text : "Before fixing the exponent, the unconstrained two-parameter regression for H2O in air after the third loess application gave an exponent of 1.7768 (D(0,1)=0.2188)."
+    kind : "result"
+-- massman_1998_f7c2-c009 ok= False
+   QUOTE: The recommended values of D(0, 1) for water vapor in air, N2 and O2 are the same
+    text : "Table 8 recommends D(T,p)=D(0,1)(p0/p)(T/T0)^1.81 for all gases; H2O in air has D(0,1)=0.2178 cm^2 s^-1."
+    kind : "result"
+    equation : {"latex": "D(T,p)=D(0,1)(p_0/p)(T/T_0)^{1.81}", "number": ""}
+    parameter : {"quantity": "D_H2O,air(0,1)", "value": "0.2178", "unit_printed": "cm^2 s^-1"}
+-- massman_1998_f7c2-c010 ok= True
+   QUOTE: This study uses Blanc's law for combining coefficients of binary diffusion to estimate
+    text : "Blanc's law (Eq. 5) is used to get diffusivity in air from values in N2 and O2 with mole fractions 0.79 and 0.21."
+    kind : "equation"
+    cited_work : "Reid et al., 1987; MM72"
+    equation : {"latex": "D_{i,\\mathrm{air}}(T,p)=[\\chi_{\\mathrm{N}_2}/D_{i,\\mathrm{N}_2}(T,p)+\\chi_{\\mathrm{O}_2}/D_{i,\\mathrm{O}_2}(T,p)]^{-1}", "number": "5"}
+##### S061 ['made', 'tool', 'paper_id', 'copy', 'pdf_sha256', 'pages', 'questions', 'questions_sha256', 'reader', 'claims', 'symbols', 'section_map', 'nothing_relevant_pages', 'flags', 'equations', 'untrusted']
+{"paper_id": "murphy_2005_322a", "copy": "1e2bcfd2afbbc75c", "pages": 27, "questions": 3, "claims": 13, "claims_by_question": {"Q1": 10, "Q2": 6, "Q3": 4}, "quote_ok": 10, "quote_on_cited_page": 10, "symbols": 6, "flags": 4, "equations_mineru": 36, "equations_mineru_numbered": 12, "quote_found_on_one_other_page": 2, "page_offsets": {"0": 10, "1": 2}, "uniform_offset_applied": 0, "reader_calls": 1, "usage_total": {"input_tokens": 6, "cache_creation_input_tokens": 93854, "cache_read_input_tokens": 62805, "output_tokens": 10324, "calls": 1, "calls_without_usage": 0}}
+-- murphy_2005_322a-c001 ok= True
+   QUOTE: With temperature in K and pressure in Pa the result is:
+    text : "Eq. (7), the paper's vapour pressure over ice, is p_ice = exp(9.550426 - 5723.265/T + 3.53068 ln(T) - 0.00728332T), with the four coefficients 9.550426, -5723.265, 3.53068 and -0.00728332, and is printed with the restriction T > 110 K."
+    kind : "equation"
+    equation : {"latex": "p_{\\mathrm{ice}} = \\exp(9.550426 - 5723.265/T + 3.53068\\,\\ln(T) - 0.00728332\\,T); \\qquad T > 110\\,\\mathrm{K}.", "number": "7"}
+    parameter : {"quantity": "coefficients b0, b1, b2, b3 of Eq. (7) (constant, 1/T, ln(T) and T terms)", "value": "9.550426; -5723.265; 3.53068; -0.00728332", "unit_printed": "b1 in K (T in K, p in Pa); b0 and b2 dimensionless; b3 in 1/K"}
+-- murphy_2005_322a-c002 ok= True
+   QUOTE: With temperature in K and pressure in Pa the result is:
+    text : "Eq. (7) is stated in K and Pa: temperature is in K and pressure is in Pa."
+    kind : "parameter"
+    parameter : {"quantity": "units of T and p_ice in Eq. (7)", "value": "T in K; p in Pa", "unit_printed": "temperature in K and pressure in Pa"}
+-- murphy_2005_322a-c003 ok= True
+   QUOTE: This fits the numerical solution to within 0.025% from 111 K to the triple point,
+    text : "The validity range is printed on the Eq. (7) line as T > 110 K, with no upper bound printed there. The only upper limit the text gives is a fit quality check from 111 K 'to the triple point'."
+    kind : "parameter"
+    parameter : {"quantity": "temperature range of agreement with numerical solution", "value": "within 0.025% from 111 K to the triple point", "unit_printed": "K"}
+-- murphy_2005_322a-c004 ok= True
+   QUOTE: This functional form was known long ago (Weber 1915),
+    text : "Eq. (7) has the form of Eq. (6), ln(p) = b0 + b1/T + b2 ln(T) + b3 T, which the paper obtains by dropping the last term of Eq. (5)."
+    kind : "equation"
+    equation : {"latex": "\\ln(p) = b_0 + b_1/T + b_2\\,\\ln(T) + b_3\\,T,", "number": "6"}
+-- murphy_2005_322a-c005 ok= True
+   QUOTE: The second virial coefficient was taken from Harvey and Lemmon (2004).
+    text : "The numerical solution behind Eq. (7) integrates the Clapeyron equation down from the triple point using the full heat-capacity difference, and includes the finite ice volume and non-ideal vapour behaviour. The second virial coefficient is from Harvey and Lemmon (2004)."
+    kind : "method"
+    cited_work : "Harvey and Lemmon (2004), second virial coefficient"
+-- murphy_2005_322a-c006 ok= True
+   QUOTE: The high accuracy of this measured value will be used as a boundary condition.
+    text : "The triple-point vapour pressure of ice and liquid water, 611.657 +/- 0.01 Pa at 273.16 K, is used as the boundary condition for integrating the Clapeyron equation."
+    kind : "parameter"
+    cited_work : "Guildner et al. 1976"
+    parameter : {"quantity": "triple-point vapour pressure p_t", "value": "611.657 \u00b1 0.01", "unit_printed": "Pa"}
+-- murphy_2005_322a-c007 ok= True
+   QUOTE: vapour pressure value, that at the triple point, went into
+    text : "Only the triple-point vapour pressure enters Eq. (7). The comparison with experimental ice vapour-pressure data is therefore independent of the data."
+    kind : "result"
+-- murphy_2005_322a-c008 ok= False
+   QUOTE: derived above, give the vapour pressure of ice and the frost point
+    text : "The authors state that Eq. (7) fits ice vapour pressure over a wider temperature range with fewer terms than other published expressions."
+    kind : "result"
+-- murphy_2005_322a-c009 ok= True
+   QUOTE: is also applicable over a very wide temperature range.
+    text : "Eq. (7) gives essentially identical results to Hyland and Wexler (1983) with fewer terms, and is applicable over a very wide temperature range."
+    kind : "result"
+-- murphy_2005_322a-c010 ok= True
+   QUOTE: The residuals for this expression compared to the numerical solution are less than
+    text : "The frost-point fit, Eq. (8), is given for T > 115 K with temperature in K and pressure in Pa. Eq. (7) cannot be inverted for T_frost, and the residuals of Eq. (8) are under 0.04 K above 115 K."
+    kind : "equation"
+    equation : {"latex": "T_{\\mathrm{frost}} \\approx (1.814625\\,\\ln(p_{\\mathrm{w}}) + 6190.134)/(29.120 - \\ln(p_{\\mathrm{w}})); \\qquad T > 115\\,\\mathrm{K}.", "number": "8"}
+-- murphy_2005_322a-c011 ok= True
+   QUOTE: So far, this discussion has focused on the vapour pressure of bulk samples of pure
+    text : "Eq. (7) describes bulk pure hexagonal ice under its own vapour. Metastable cubic ice below about 200 K, air pressure, surface energy and solutes are outside the equation."
+    kind : "limitation"
+-- murphy_2005_322a-c012 ok= False
+   QUOTE: Below 200 K cubic ice may affect the vapour pressure of ice both in the atmos-
+    text : "The Summary says that below 200 K cubic ice may affect the vapour pressure of ice in the atmosphere and in the laboratory."
+    kind : "limitation"
+-- murphy_2005_322a-c013 ok= False
+   QUOTE: VALUES RECOMMENDED FOR CHECKING COMPUTER CODES
+    text : "Appendix C lists values recommended for checking computer codes. The ice vapour pressure is 611.657 Pa at 273.16 K and 6.106e-6 Pa at 150 K, in Pa and K."
+    kind : "result"
+    table_cell : {"table": "Table C1", "row": "273.16 K", "column": "Ice vapour pressure (Pa)"}

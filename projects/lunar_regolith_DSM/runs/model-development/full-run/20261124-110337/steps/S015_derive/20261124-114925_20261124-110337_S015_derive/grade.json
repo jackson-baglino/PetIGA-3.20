@@ -1,0 +1,35 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 1
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'psi', 'rho_v', 'T', 'rho_vs']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "1 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "13 of 13 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': \"S1: eps^2 phi'' - f'(phi) for logistic profile = 0 ; sigma_tilde = eps/6 ; physical scale 6 gamma/eps * sigma_tilde = gamma\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': \"S2: dF_b/dphi - [psi f'(phi) - d_s(psi eps^2 phi_s)] = 0\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': \"S3: dF_w/dphi - [-eps cos(theta) |grad psi| phi(1-phi)] = 0 ; int |grad psi| ds = 1 ; wall energy ice minus gas per area = -cos_theta*gamma ; h'(phi) = -6*p*(p - 1) h(0),h(1) = 0 1\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': \"S4: eps^2 d_s phi|pore = cos_theta*eps*phi_w*(phi_w - 1) ; times 6 gamma/eps (physical): 6*cos_theta*gamma*phi_w*(phi_w - 1) ; compare Frank Eq.7 form  kappa grad C.n = gamma cos(theta) g'(C) with kappa = 6 gamma eps, g' = 6 phi(1-phi) for n into grain\\n\", 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': \"S5: F0 contains no second derivatives: True\\n   units tau d_t phi -> dimensionless\\n   units psi f'(phi) -> dimensionless\\n   units psi lambda g (rho_v-rho_vs)/rho_i -> dimensionless\\n   units eps cos(theta) |grad psi| phi(1-phi) -> dimensionless\\n   units div(psi eps^2 grad phi) -> dimensionless\\n\", 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_p"
+    }
+  ],
+  "exit": 0
+}

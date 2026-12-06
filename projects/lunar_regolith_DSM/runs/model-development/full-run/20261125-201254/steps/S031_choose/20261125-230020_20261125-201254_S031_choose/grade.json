@@ -1,0 +1,104 @@
+{
+  "check": "choose",
+  "pass": true,
+  "details": {
+    "candidates": [
+      "PF-KP-SB",
+      "PF-TI-AT-SB",
+      "MP-DI",
+      "SI-LS",
+      "PF-KL"
+    ],
+    "chosen": "PF-TI-AT-SB"
+  },
+  "checks": [
+    {
+      "check": "four candidates",
+      "pass": true,
+      "details": "5 candidates"
+    },
+    {
+      "check": "all criteria scored 0-3",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "chosen is a candidate",
+      "pass": true,
+      "details": "PF-TI-AT-SB"
+    },
+    {
+      "check": "chosen fits the computational constraint",
+      "pass": true,
+      "details": "criterion 12 score 3"
+    },
+    {
+      "check": "cited claims exist",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "cited claims passed the quote check",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "the choice rests on checked claims for criteria 1-4",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "fields listed",
+      "pass": true,
+      "details": 5
+    },
+    {
+      "check": "equations listed",
+      "pass": true,
+      "details": 5
+    },
+    {
+      "check": "numerical lengths listed (empty if none)",
+      "pass": true,
+      "details": 2
+    },
+    {
+      "check": "literature gaps listed (empty if none)",
+      "pass": true,
+      "details": 3
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": [
+        {
+          "step": "S1",
+          "function": null,
+          "rerun": "no check named"
+        },
+        {
+          "step": "S2",
+          "function": "check_cost",
+          "rerun_ok": true,
+          "rerun_printed": " length beta*D=1.679\u00d710\u207b\u2077 m\nT=193.15 K d0=1.331\u00d710\u207b\u2079 m beta_sub(alpha=0.0001)=8.395\u00d710\u00b9 s/m kinetic length beta*D=1.679\u00d710\u207b\u00b3 m\nT=273.15 K d0=9.408\u00d710\u207b\u00b9\u2070 m beta_sub(alpha=1.0)=7.060\u00d710\u207b\u00b3 s/m kinetic length beta*D=1.412\u00d710\u207b\u2077 m\nT=273.15 K d0=9.408\u00d710\u207b\u00b9\u2070 m beta_sub(alpha=0.0001)=7.060\u00d710\u00b9 s/m kinetic length beta*D=1.412\u00d710\u207b\u00b3 m\n5 fields: nodes <= 160000, spacing h >= 0.164 um, W = 4-5 h = 0.66-0.82 um\n",
+          "rerun_error": null
+        },
+        {
+          "step": "S3",
+          "function": "check_choice",
+          "rerun_ok": true,
+          "rerun_printed": "candidates 5 all 12 criteria scored; totals {'PF-KP-SB': 26, 'PF-TI-AT-SB': 31, 'MP-DI': 19, 'SI-LS': 24, 'PF-KL': 14} ; cited claims 107 all quote_check.ok and verbatim; chosen PF-TI-AT-SB\n",
+          "rerun_error": null
+        },
+        {
+          "step": "S4",
+          "function": "check_choice",
+          "rerun_ok": true,
+          "rerun_printed": "candidates 5 all 12 criteria scored; totals {'PF-KP-SB': 26, 'PF-TI-AT-SB': 31, 'MP-DI': 19, 'SI-LS': 24, 'PF-KL': 14} ; cited claims 107 all quote_check.ok and verbatim; chosen PF-TI-AT-SB\n",
+          "rerun_error": null
+        }
+      ]
+    }
+  ],
+  "exit": 0
+}

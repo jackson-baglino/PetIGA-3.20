@@ -1,0 +1,75 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "phi",
+      "rho_v",
+      "T_K"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": true,
+      "details": [
+        "largest demonstration mesh at the expected conditions: 5.76e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": false,
+      "details": [
+        "functions.gP_n: depends on a resolution length but is not named in any input derivation"
+      ]
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip of the fields with a time derivative",
+      "pass": true,
+      "details": "worst relative error 2.52e-11 over 20 random states: fields ['T_K', 'phi', 'rho_v'] where pore_mask = 1; the output quantities after a second forward conversion where 0 < pore_mask < 1 (fields without a time derivative are solved each step and need only a finite starting value)"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "10 of 10 steps; [{'step': 'S1', 'function': 'check_schema', 'rerun_ok': True, 'rerun_printed': \"SCHEMA: jsonschema not installed; manual check of the schema rules: errors [] ; fields ['phi', 'rho_v', 'T_K'] ; equations ['phi', 'rho_v', 'T_K'] ; from_contract keys ['T_K', 'phi', 'rho_v'] ; initialize entry: False ; max contract expr length 1763\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_s139', 'rerun_ok': True, 'rerun_printed': \"S139: 400 states (pore_mask in [0,1], ramp, grain-side phi, S_g < delta_w): max relative |model - S139 transcription|: {'phi': '0.0e+00', 'rho_v': '0.0e+00', 'T_K': '0.0e+00', 'm_t': '0.0e+00', 'e_t': '0.0e+00'} ; to_contract fractions max abs diff 0.0e+00\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_s139', 'rerun_ok': True, 'rerun_printed': \"S139: 400 states (pore_mask in [0,1], ramp, grain-side phi, S_g < delta_w): max relative |model - S139 transcription|: {'phi': '0.0e+00', 'rho_v': '0.0e+00', 'T_K': '0.0e+00', 'm_t': '0.0e+00', 'e_t': '0.0e+00'} ; to_contract fractions max abs diff 0.0e+00\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_s139', 'rerun_ok': True, 'rerun_printed': \"S139: 400 states (pore_mask in "
+    }
+  ],
+  "exit": 1
+}

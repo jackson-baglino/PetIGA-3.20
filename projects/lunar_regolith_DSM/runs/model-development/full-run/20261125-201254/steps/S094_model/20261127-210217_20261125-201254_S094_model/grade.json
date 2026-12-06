@@ -1,0 +1,54 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "psi_s",
+      "phi",
+      "rho_v",
+      "T"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": true,
+      "details": [
+        "largest demonstration mesh at the expected conditions: 7.68e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": false,
+      "details": "units warning: function P_vs: log of a dimensional argument __f0\nunits warning: function U_s: terms with different units in -1 + __u2/__f4: ['[mass] / [length] / [time] ** 2', 'dimensionless']\nunits warning: function tau_S041: terms with different units in -__f4 + __p3: ['[mass] / [length] ** 3', '[time] ** 2 / [length] ** 2']\nunits warning: function s_bar: terms with different units in Max(-__p42, __f24*__f25): ['[mass] / [length] / [time] ** 2', 'dimensionless']\nunits warning: function G_lim: terms with different units in Max(__f31, __u2): ['[mass] / [length] ** 3', '[time] ** 2 / [length] ** 2']\nunits warning: phi.F0: terms with different units in -__f12*__f24*__f25*__p43*__u1**2*(1 - __u1)**2 + 2*__f12*__u1*(1 - 2*__u1)*(1 - __u1) + __f14*__f30*: ['[mass] / [length] / [time] ** 2', 'dimensionless']"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "10 of 10 steps; [{'step': 'S1', 'function': 'check_names', 'rerun_ok': True, 'rerun_printed': 'S1: schema jsonschema not installed ; equations for every field: True ; from_contract for every field: True ; undeclared names: [] ; reserved names: []\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_phase', 'rerun_ok': True, 'rerun_printed': 'S5: R_phi residual 0 ; F1 residual 0 ; lam_c - S078 form 0 ; psi_s eq F1 = ell_s^2 grad psi_s: True\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_fluxes', 'rerun_ok': True, 'rerun_printed': 'S3: F1 residuals vs S078 (x,y,z; water, energy, energy - L_sub water - k grad T): [0, 0, 0, 0, 0, 0, 0, 0, 0]\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_storage', 'rerun_ok': True, 'rerun_printed': 'S4: F0(rho_v) - d_t[w(rho_i phi + a_g rho_v)] = 0 ; F0(T) - d_t[C(T-T_0) + L_sub w a_g rho_v] = max |residual|/|d_t e_t| over 50 random states = 1.3e-16 (branch 1/2 < psi_s < 1, 0 < phi < 1, H_g = 1)\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_phase', 'rerun_ok': True, 'rerun_printed': 'S5: R_phi residual 0 ; F1 residual 0 ; lam_c - S078 form 0 ; psi_s eq F1 = ell_s^2 grad psi_s: True\\n', 'rerun_error': None}"
+    }
+  ],
+  "exit": 1
+}

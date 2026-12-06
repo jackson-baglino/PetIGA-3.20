@@ -1,0 +1,36 @@
+{
+ "id": "GT1_R10",
+ "claim": "As GT1_R5 with R = 10 um: u = d0/R = 1.02e-4 to 15 %; with GT1_R5 this checks the 1/R dependence (an R-independent excess fails one of the two).",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 30.0,
+  "grid": [
+   128,
+   128,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 49152,
+  "dofs_per_rank": 49152
+ },
+ "started": "20261123-215308",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 1,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215241/A1/GT1_R10/20261123-215308_setup.log"
+ },
+ "pass": false,
+ "error": "setup failed (exit 1); see /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215241/A1/GT1_R10/20261123-215308_setup.log",
+ "wall_seconds": 0.1
+}

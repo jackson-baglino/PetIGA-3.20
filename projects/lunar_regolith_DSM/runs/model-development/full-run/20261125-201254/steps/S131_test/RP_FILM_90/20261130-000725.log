@@ -1,0 +1,246 @@
+
+=========================================================================
+  Lunar regolith DSM simulation workflow
+  Project root : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM
+  Geometry     : r3_CA_box24x14um_N240x140  (/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/geometry/full_run/r3_CA_box24x14um_N240x140.opts)
+  Experiment   : r3_CA_isothermal_200s  (/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/experiment/full_run/r3_CA_isothermal_200s.opts)
+  Title        : md_RP_FILM_90
+=========================================================================
+------------------------------------------------------------
+Grid from -Nx/-Ny/-Nz; ranks set by LUNAR_NPROCS: Nx=240, Ny=140, Nz=1
+Total DoFs:     3 × Nx × Ny × Nz = 100800
+Target/core:    200000 DoFs
+Chosen NPROCS:  2  (cap: 12 logical cores)
+------------------------------------------------------------
+
+--- Compiling ---
+Project root: /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM
+make: Nothing to be done for `all'.
+✅ Compilation successful.
+
+--- Creating output folder ---
+Output folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S131_test/RP_FILM_90/runs/r3_CA_box24x14um_N240x140/2026-11-30__00.07.26_r3_CA_isothermal_200s_md_RP_FILM_90
+
+--- Staging output folder ---
+  Copied postprocess/ → /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S131_test/RP_FILM_90/runs/r3_CA_box24x14um_N240x140/2026-11-30__00.07.26_r3_CA_isothermal_200s_md_RP_FILM_90/postprocess/ (scratch/ excluded)
+✅ Staging complete.
+
+--- Running simulation ---
+Executable   : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/lunar_regolith_dsm
+Solver       : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/solver.opts
+Geometry     : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/geometry/full_run/r3_CA_box24x14um_N240x140.opts
+Experiment   : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/experiment/full_run/r3_CA_isothermal_200s.opts
+Output path  : /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S131_test/RP_FILM_90/runs/r3_CA_box24x14um_N240x140/2026-11-30__00.07.26_r3_CA_isothermal_200s_md_RP_FILM_90
+Processes    : 2
+
+Extra opts   : -residual_model generated -generated_model candidate -t_start 0 -dt_start 1e-5 -psi_file studies/full_run/data/RP_FILM_90/pore_mask.dat -initial_cond studies/full_run/data/RP_FILM_90/state.dat -gen_alpha_c 1.0 -gen_theta 1.5707963267948966 -gen_h_m 1e-07 -gen_W 1.5e-07 -gen_xi_g 1.5e-07 -gen_ell_s 5e-07 -gen_bounds_margin 0.05
+Running on 2 processes.
+
+
+OUTPUT DATA ERROR: Reduce maximum time step, or increase t_interval 
+
+ Newton tolerances: psi_s atol 1.0e-24 phi atol 1.0e-16 rho_v atol 1.0e-16 T_K atol 1.0e-11 (model default)
+
+================================================================================
+ GENERATED MODEL candidate  (model.json sha256 2ca9cf3ac9a8f53aef54d8017243f28f9f66925d6469255d086590f3d5fb5c50)
+   fields: psi_s [1] phi [1] rho_v [kg/m**3] T_K [K]
+   param temp0          = -2.0000000000e+01
+   param alpha_c        = 1.0000000000e+00
+   param theta          = 1.5707963268e+00
+   param rho_i          = 9.1900000000e+02
+   param k_i            = 2.2900000000e+00
+   param c_i            = 1.9600000000e+03
+   param M_a            = 2.8964400000e-02
+   param k_a            = 2.0000000000e-02
+   param c_a            = 1.0440000000e+03
+   param p_a            = 1.0132500000e+05
+   param rho_r          = 2.9000000000e+03
+   param k_r            = 1.7000000000e+00
+   param c_r            = 8.4000000000e+02
+   param L_sub          = 2.8300000000e+06
+   param gamma_iv       = 1.0900000000e-01
+   param m_w            = 2.9915000000e-26
+   param k_B            = 1.3806490000e-23
+   param N_A            = 6.0221407600e+23
+   param P_1            = 1.0000000000e+00
+   param T_1            = 1.0000000000e+00
+   param k_p0           = -5.8650000000e+03
+   param k_p1           = 2.2240000000e+01
+   param k_p2           = 1.3750000000e-02
+   param k_p3           = -3.4030000000e-05
+   param k_p4           = 2.6970000000e-08
+   param k_p5           = 6.9180000000e-01
+   param D_wa0          = 2.1780000000e-05
+   param T_wa0          = 2.7315000000e+02
+   param n_wa           = 1.8100000000e+00
+   param T_off          = 2.7315000000e+02
+   param delta_w        = 1.0000000000e-06
+   param delta_a        = 1.0000000000e-05
+   param a_k            = 5.5390030000e-01
+   param eps_v          = 1.0000000000e-03
+   param c_g            = 3.0000000000e+01
+   param q_2            = 1.9582000000e+00
+   param q_4            = -7.5986000000e+00
+   param q_6            = 2.4796500000e+01
+   param q_8            = -3.4847700000e+01
+   param s_cap          = 5.0000000000e-01
+   param n_rho          = 1.0000000000e+02
+   param R_ref          = 2.4000000000e-05
+   param h_m            = 1.0000000000e-07
+   param R_gmin         = 2.5000000000e-06
+   param eps_chi        = 4.0000000000e-02
+   param R_min          = 2.5000000000e-06
+   param eps_q          = 5.0000000000e-02
+   param ell_T          = 2.5000000000e-05
+   param J_k            = 3.3520000000e+00
+   param G_g            = 3.3612080200e+00
+   param U_imax         = 8.0000000000e-03
+   param m_ra           = 3.7531830400e+00
+   param b_min          = 5.0000000000e-06
+   param x_leak         = 1.5614000000e+01
+   param chi_c          = 2.0000000000e+05
+   param ell_st         = 1.5980000000e-06
+   param ell_sl         = 2.5080000000e-06
+   param c_ext          = 2.0000000000e+00
+   param W              = 1.5000000000e-07
+   param xi_g           = 1.5000000000e-07
+   param ell_s          = 5.0000000000e-07
+   aux pore_mask from studies/full_run/data/RP_FILM_90/pore_mask.dat: range [0, 1]
+   dim 2, planar
+   initial state from studies/full_run/data/RP_FILM_90/state.dat; t = 0.000000e+00 s, dt = 1.000000e-05 s
+GEN step     0  t 0.000000e+00  dt 1.0000e-05  int(ice) 1.181258e-10  int(T) -6.720000e-09
+    Linear solve did not converge due to DIVERGED_ITS iterations 1000
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 2
+Reduce time step: 1.000e-05 -> 7.499e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_ITS iterations 1000
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 1
+Reduce time step: 7.499e-06 -> 5.623e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_ITS iterations 1000
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 1
+Reduce time step: 5.623e-06 -> 4.217e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_ITS iterations 1000
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 2
+Reduce time step: 4.217e-06 -> 3.162e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_ITS iterations 1000
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 2
+Reduce time step: 3.162e-06 -> 2.371e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_ITS iterations 1000
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 1
+Reduce time step: 2.371e-06 -> 1.778e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_ITS iterations 1000
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 1
+Reduce time step: 1.778e-06 -> 1.334e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_ITS iterations 1000
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 1
+Reduce time step: 1.334e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_ITS iterations 1000
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 1
+Reduce time step: 1.000e-06 -> 7.499e-07 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_ITS iterations 1000
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 4
+Reduce time step: 7.499e-07 -> 5.623e-07 (rtol*=10 next TS-iteration)
+GEN step     1  t 5.623413e-07  dt 5.6234e-07  int(ice) 1.181258e-10  int(T) -6.720005e-09
+Increase time step: 5.623e-07 -> 7.499e-07 
+GEN step     2  t 1.124683e-06  dt 7.4989e-07  int(ice) 1.181258e-10  int(T) -6.720007e-09
+Increase time step: 7.499e-07 -> 1.000e-06 
+GEN step     3  t 1.874577e-06  dt 1.0000e-06  int(ice) 1.181258e-10  int(T) -6.720011e-09
+GEN step     4  t 2.874577e-06  dt 1.0000e-06  int(ice) 1.181258e-10  int(T) -6.720019e-09
+    Linear solve did not converge due to DIVERGED_ITS iterations 1000
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 1
+Reduce time step: 1.000e-06 --> 7.499e-07 (rtol*=10 next time iteration)
+    Linear solve did not converge due to DIVERGED_ITS iterations 1000
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 1
+Reduce time step: 7.499e-07 --> 5.623e-07 (rtol*=10 next time iteration)
+    Linear solve did not converge due to DIVERGED_ITS iterations 1000
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 1
+Reduce time step: 5.623e-07 --> 4.217e-07 (rtol*=10 next time iteration)
+    Linear solve did not converge due to DIVERGED_ITS iterations 1000
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 1
+Reduce time step: 4.217e-07 --> 3.162e-07 (rtol*=10 next time iteration)
+    Linear solve did not converge due to DIVERGED_ITS iterations 1000
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 1
+Reduce time step: 3.162e-07 --> 2.371e-07 (rtol*=10 next time iteration)
+    Linear solve did not converge due to DIVERGED_ITS iterations 1000
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 1
+Reduce time step: 2.371e-07 --> 1.778e-07 (rtol*=10 next time iteration)
+    Linear solve did not converge due to DIVERGED_ITS iterations 1000
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 1
+Reduce time step: 1.778e-07 --> 1.334e-07 (rtol*=10 next time iteration)
+    Linear solve did not converge due to DIVERGED_ITS iterations 1000
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 1
+Reduce time step: 1.334e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-07 --> 1.000e-07 (rtol*=10 next time iteration)
+[0]PETSC ERROR: ------------------------------------------------------------------------
+[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
+[0]PETSC ERROR: ---------------------  Stack Frames ------------------------------------
+[0]PETSC ERROR: The line numbers in the error traceback are not always exact.
+[0]PETSC ERROR: #1 PetscMemzero() at /Users/jacksonbaglino/Petsc-3.20/include/petscstring.h:737
+[0]PETSC ERROR: #2 MatLUFactorNumeric_SeqBAIJ_4_NaturalOrdering() at /Users/jacksonbaglino/Petsc-3.20/src/mat/impls/baij/seq/baijfact11.c:571
+[0]PETSC ERROR: #3 MatLUFactorNumeric() at /Users/jacksonbaglino/Petsc-3.20/src/mat/interface/matrix.c:3252
+[0]PETSC ERROR: #4 PCSetUp_ILU() at /Users/jacksonbaglino/Petsc-3.20/src/ksp/pc/impls/factor/ilu/ilu.c:165
+[0]PETSC ERROR: #5 PCSetUp() at /Users/jacksonbaglino/Petsc-3.20/src/ksp/pc/interface/precon.c:1068
+[0]PETSC ERROR: #6 KSPSetUp() at /Users/jacksonbaglino/Petsc-3.20/src/ksp/ksp/interface/itfunc.c:415
+[0]PETSC ERROR: #7 PCSetUpOnBlocks_ASM() at /Users/jacksonbaglino/Petsc-3.20/src/ksp/pc/impls/asm/asm.c:418
+[0]PETSC ERROR: #8 PCSetUpOnBlocks() at /Users/jacksonbaglino/Petsc-3.20/src/ksp/pc/interface/precon.c:1101
+[0]PETSC ERROR: #9 KSPSetUpOnBlocks() at /Users/jacksonbaglino/Petsc-3.20/src/ksp/ksp/interface/itfunc.c:220
+[0]PETSC ERROR: #10 KSPSolve_Private() at /Users/jacksonbaglino/Petsc-3.20/src/ksp/ksp/interface/itfunc.c:837
+[0]PETSC ERROR: #11 KSPSolve() at /Users/jacksonbaglino/Petsc-3.20/src/ksp/ksp/interface/itfunc.c:1082
+[0]PETSC ERROR: #12 SNESSolve_NEWTONLS() at /Users/jacksonbaglino/Petsc-3.20/src/snes/impls/ls/ls.c:215
+[0]PETSC ERROR: #13 SNESSolve() at /Users/jacksonbaglino/Petsc-3.20/src/snes/interface/snes.c:4635
+[0]PETSC ERROR: #14 TSAlpha_SNESSolve() at /Users/jacksonbaglino/Petsc-3.20/src/ts/impls/implicit/alpha/alpha1.c:99
+[0]PETSC ERROR: #15 TSStep_Alpha() at /Users/jacksonbaglino/Petsc-3.20/src/ts/impls/implicit/alpha/alpha1.c:225
+[0]PETSC ERROR: #16 TSStep() at /Users/jacksonbaglino/Petsc-3.20/src/ts/interface/ts.c:3379
+[0]PETSC ERROR: #17 TSSolve() at /Users/jacksonbaglino/Petsc-3.20/src/ts/interface/ts.c:4015
+[0]PETSC ERROR: #18 GenRun() at src/generated_driver.c:654
+application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0

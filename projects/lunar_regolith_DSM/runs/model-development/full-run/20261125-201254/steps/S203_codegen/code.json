@@ -1,0 +1,47 @@
+{
+ "model": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S202_model/20261201-190106_20261125-201254_S202_model/workspace/model.json",
+ "model_sha256": "833c1440f744e7a165fcffed1016cde45136f798f4688a5004ce4f6effc15fd0",
+ "checkout": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "steps": {
+  "codegen": {
+   "exit": 0,
+   "seconds": 0.6
+  },
+  "build": {
+   "exit": 0,
+   "seconds": 1.6
+  },
+  "jacobian": {
+   "exit": 0,
+   "seconds": 24.6
+  }
+ },
+ "pass": true,
+ "generated_sha256": "0db431b613fc9f663667bb37b4ee82a65fad8868a1ebbcdac7832bbb6f1b7a17",
+ "petsc_options": "-gen_alpha_c 0.01 -gen_theta 1.2 -gen_W 1.5e-07",
+ "jacobian": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S203_codegen/tests/JAC/runs/fr_JAC_sinterpair/2026-12-01__19.29.11_dtlad60_T-20_sealed_ac1e-3_dt2tau_md_JAC",
+  "residual": {},
+  "jacobian": {
+   "U/phi": 1.490674e-07,
+   "U/q_c": 2.260163e-10,
+   "U/rho_v": 4.573272e-07,
+   "U/T_K": 1.429106e-07,
+   "U_t/phi": 2.623935e-16,
+   "U_t/q_c": 0.0,
+   "U_t/rho_v": 2.7278e-16,
+   "U_t/T_K": 2.408772e-10,
+   "both/phi": 1.78669e-09,
+   "both/q_c": 2.274449e-10,
+   "both/rho_v": 3.429146e-08,
+   "both/T_K": 1.447621e-07
+  },
+  "residual_tol": 1e+300,
+  "jacobian_tol": 1e-06,
+  "residual_pass": true,
+  "jacobian_pass": true,
+  "pass": true,
+  "exit": 0
+ },
+ "details": "Jacobian test passed; worst U/rho_v = 4.573272e-07"
+}

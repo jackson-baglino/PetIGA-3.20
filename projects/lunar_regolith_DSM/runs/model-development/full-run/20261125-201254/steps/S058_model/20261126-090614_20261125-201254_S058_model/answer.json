@@ -1,0 +1,894 @@
+{
+  "status": "done",
+  "result_expr": "",
+  "result_latex": "\\text{model.json: }(\\psi_s,r_\\phi,\\phi,\\rho_v,T):\\ \\big(\\psi_s-P_m-\\nabla\\cdot(\\ell_s^2\\nabla\\psi_s),\\ r_\\phi-\\partial_t\\phi,\\ w\\tau_\\phi(r_\\phi+G_{lim})+\\psi f'-\\psi\\lambda_cg'U-\\sqrt2W\\cos\\theta\\,\\phi(1-\\phi)A_\\psi-\\nabla\\cdot(\\psi W^2\\nabla\\phi),\\ -\\partial_t[w(\\rho_i\\phi+(1-\\phi)\\rho_v)]-\\nabla\\cdot(\\psi\\mathbf J),\\ -\\partial_t[C(T-T_0)+L_{sub}w(1-\\phi)\\rho_v]-\\nabla\\cdot(-k\\nabla T+L_{sub}\\psi\\mathbf J)\\big)=0",
+  "symbols": [
+    {
+      "name": "psi_s",
+      "latex": "\\psi_s",
+      "meaning": "field: smoothed pore indicator, solution of the Helmholtz filter of pore_mask; 0 in grains",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "r_phi",
+      "latex": "r_\\phi",
+      "meaning": "field: ice growth rate, equal to the time derivative of phi (renamed from phi_t, which is the codegen name of d(phi)/dt)",
+      "units": "s^-1",
+      "typical": 1e-06
+    },
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "field: ice phase field within the pore (1 ice, 0 gas)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "field: vapor density per unit gas volume",
+      "units": "kg m^-3",
+      "typical": 6e-07
+    },
+    {
+      "name": "T",
+      "latex": "T",
+      "meaning": "field: temperature in degrees C (solver convention)",
+      "units": "K",
+      "typical": -73
+    },
+    {
+      "name": "pore_mask",
+      "latex": "P_m",
+      "meaning": "aux field: grain geometry, 1 pore, 0 grain, at mesh nodes",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "T_K",
+      "latex": "T_K",
+      "meaning": "absolute temperature T + T_abs",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "T_abs",
+      "latex": "T_{abs}",
+      "meaning": "kelvin offset 273.15 K (Massman T0)",
+      "units": "K",
+      "typical": 273.15
+    },
+    {
+      "name": "T_0",
+      "latex": "T_0",
+      "meaning": "energy reference temperature, the run temperature temp0 (degrees C)",
+      "units": "K",
+      "typical": -73
+    },
+    {
+      "name": "psi",
+      "latex": "\\psi",
+      "meaning": "sharpened wall indicator S_m(psi_s)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "S_m",
+      "latex": "S_m(\\psi_s)",
+      "meaning": "clamped pointwise sharpening with exponent m = ell_s/xi_g",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "S_m_prime",
+      "latex": "S_m'(\\psi_s)",
+      "meaning": "derivative of S_m, m (2 max(min(psi_s,1-psi_s),0))^(m-1)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "m_sh",
+      "latex": "m",
+      "meaning": "sharpening exponent ell_s/xi_g",
+      "units": "1",
+      "typical": 5.457
+    },
+    {
+      "name": "w",
+      "latex": "w",
+      "meaning": "storage weight and pore fraction delta_w + (1-delta_w) psi",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "delta_w",
+      "latex": "\\delta_w",
+      "meaning": "storage-weight regularization 1e-6",
+      "units": "1",
+      "typical": 1e-06
+    },
+    {
+      "name": "T_ck",
+      "latex": "T_{c,k}",
+      "meaning": "Murphy-Koop Table C1 temperatures 180, 210, 240, 273.16 K (k = 1..4)",
+      "units": "K",
+      "typical": 210
+    },
+    {
+      "name": "p_ck",
+      "latex": "p_{c,k}",
+      "meaning": "Murphy-Koop Table C1 ice vapour pressures at T_ck",
+      "units": "Pa",
+      "typical": 0.7
+    },
+    {
+      "name": "c_j",
+      "latex": "c_j",
+      "meaning": "coefficients (j = 1..3) of the normalized Eq. (6) fit through the four Table C1 rows",
+      "units": "1",
+      "typical": -20.96
+    },
+    {
+      "name": "p_ice",
+      "latex": "p_{ice}(T_K)",
+      "meaning": "vapour pressure over flat hexagonal ice",
+      "units": "Pa",
+      "typical": 0.05
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}(T_K)",
+      "meaning": "saturation vapor density m_w p_ice/(k_B T_K)",
+      "units": "kg m^-3",
+      "typical": 6.1e-07
+    },
+    {
+      "name": "D_0F",
+      "latex": "D_{0F}",
+      "meaning": "vapor diffusivity in air 2e-5 m^2/s (Fourteau Table D1), taken at 258 K, 1 atm",
+      "units": "m^2 s^-1",
+      "typical": 2e-05
+    },
+    {
+      "name": "T_D",
+      "latex": "T_D",
+      "meaning": "anchor temperature 258 K of D_0F",
+      "units": "K",
+      "typical": 258
+    },
+    {
+      "name": "alpha_D",
+      "latex": "\\alpha_D",
+      "meaning": "Massman temperature exponent 1.81",
+      "units": "1",
+      "typical": 1.81
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v(T_K)",
+      "meaning": "vapor diffusivity D_0F (T_K/T_D)^alpha_D",
+      "units": "m^2 s^-1",
+      "typical": 1.18e-05
+    },
+    {
+      "name": "beta_sub",
+      "latex": "\\beta_{sub}(T_K)",
+      "meaning": "Hertz-Knudsen coefficient sqrt(2 pi m_w/(k_B T_K))/alpha_c",
+      "units": "s m^-1",
+      "typical": 8.4
+    },
+    {
+      "name": "d_0",
+      "latex": "d_0(T_K)",
+      "meaning": "capillary length gamma_iv m_w/(rho_i k_B T_K)",
+      "units": "m",
+      "typical": 1.33e-09
+    },
+    {
+      "name": "lam_c",
+      "latex": "\\lambda_c",
+      "meaning": "coupling constant sqrt2 W/(6 d_0)",
+      "units": "1",
+      "typical": 29
+    },
+    {
+      "name": "U",
+      "latex": "U",
+      "meaning": "supersaturation rho_v/rho_vs - 1",
+      "units": "1",
+      "typical": 0.005
+    },
+    {
+      "name": "tau_41",
+      "latex": "\\tau_\\phi^{S041}",
+      "meaning": "S041 relaxation time",
+      "units": "s",
+      "typical": 260000
+    },
+    {
+      "name": "tau_phi",
+      "latex": "\\tau_\\phi",
+      "meaning": "relaxation time tau_41/Q(s_bar)",
+      "units": "s",
+      "typical": 240000
+    },
+    {
+      "name": "s_bar",
+      "latex": "\\bar s",
+      "meaning": "tilt lam_c U clipped to [-1/2, 1/2]",
+      "units": "1",
+      "typical": 0.2
+    },
+    {
+      "name": "Q_fit",
+      "latex": "Q(\\bar s)",
+      "meaning": "fitted I(s)/I_W (S049 S5)",
+      "units": "1",
+      "typical": 1.1
+    },
+    {
+      "name": "G_lim",
+      "latex": "G_{lim}",
+      "meaning": "growth limiter max(0, eps_v rho_vs/rho_v - 1) max(r_phi, 0)",
+      "units": "s^-1",
+      "typical": 0
+    },
+    {
+      "name": "sigma_v",
+      "latex": "\\sigma_v",
+      "meaning": "vapor-availability factor min(1, rho_v/(eps_v rho_vs))",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "fp",
+      "latex": "f'(\\phi)",
+      "meaning": "double-well derivative 2 phi(1-phi)(1-2phi)",
+      "units": "1",
+      "typical": 0.1
+    },
+    {
+      "name": "gp",
+      "latex": "g'(\\phi)",
+      "meaning": "tilt derivative 30 phi^2 (1-phi)^2",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "eps_grad",
+      "latex": "\\epsilon_{\\nabla}",
+      "meaning": "gradient regularization 1/(10^4 W)",
+      "units": "m^-1",
+      "typical": 605
+    },
+    {
+      "name": "q_phi",
+      "latex": "\\mathbf q_\\phi",
+      "meaning": "regularized ice-surface normal grad phi / sqrt(|grad phi|^2 + eps_grad^2)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "A_psi",
+      "latex": "A_\\psi",
+      "meaning": "regularized |grad psi| = sqrt(S_m'^2 |grad psi_s|^2 + eps_grad^2) - eps_grad",
+      "units": "m^-1",
+      "typical": 4000000
+    },
+    {
+      "name": "J",
+      "latex": "\\mathbf J",
+      "meaning": "water flux per unit gas-weighted area; the physical flux is psi J",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-07
+    },
+    {
+      "name": "C_g",
+      "latex": "C_g",
+      "meaning": "volumetric heat capacity of pore air p M_a c_a/(N_A k_B (T_0 + T_abs))",
+      "units": "J m^-3 K^-1",
+      "typical": 1908
+    },
+    {
+      "name": "C_vol",
+      "latex": "C",
+      "meaning": "volumetric heat capacity w phi rho_i c_i + w(1-phi) C_g + (1-w) rho_r c_r",
+      "units": "J m^-3 K^-1",
+      "typical": 1000000
+    },
+    {
+      "name": "k_vol",
+      "latex": "k",
+      "meaning": "conductivity w phi k_i + w(1-phi) k_a + (1-w) k_r",
+      "units": "W m^-1 K^-1",
+      "typical": 1.2
+    },
+    {
+      "name": "F_E",
+      "latex": "\\mathbf F_E",
+      "meaning": "physical energy flux -k grad T + L_sub psi J",
+      "units": "W m^-2",
+      "typical": 1
+    },
+    {
+      "name": "p_gas",
+      "latex": "p",
+      "meaning": "pore gas pressure 101325 Pa",
+      "units": "Pa",
+      "typical": 101325
+    },
+    {
+      "name": "W",
+      "latex": "W",
+      "meaning": "ice-gas interface width (resolution length)",
+      "units": "m",
+      "typical": 1.652e-07
+    },
+    {
+      "name": "xi_g",
+      "latex": "\\xi_g",
+      "meaning": "width of the sharpened wall indicator (resolution length)",
+      "units": "m",
+      "typical": 1.178e-07
+    },
+    {
+      "name": "ell_s",
+      "latex": "\\ell_s",
+      "meaning": "smoothing length of psi_s (resolution length)",
+      "units": "m",
+      "typical": 6.43e-07
+    },
+    {
+      "name": "h",
+      "latex": "h",
+      "meaning": "mesh spacing",
+      "units": "m",
+      "typical": 1.652e-07
+    },
+    {
+      "name": "h_vox",
+      "latex": "h_{vox}",
+      "meaning": "step height of the pore_mask staircase (h for a 0/1 nodal mask, 0 for area fractions)",
+      "units": "m",
+      "typical": 1.652e-07
+    },
+    {
+      "name": "A_st",
+      "latex": "A_{st}",
+      "meaning": "wall-tilt constant 0.5054 rad of theta_st = A_st (h_vox/ell_s)^b_st (S049 S6)",
+      "units": "1",
+      "typical": 0.5054
+    },
+    {
+      "name": "b_st",
+      "latex": "b_{st}",
+      "meaning": "wall-tilt exponent 0.6801 (S049 S6)",
+      "units": "1",
+      "typical": 0.6801
+    },
+    {
+      "name": "theta_st",
+      "latex": "\\theta_{st}",
+      "meaning": "tilt of the grain wall caused by the mask staircase",
+      "units": "1",
+      "typical": 0.2
+    },
+    {
+      "name": "delta_g",
+      "latex": "\\delta_g",
+      "meaning": "allowed wall shift from smoothing, h/2 = W/2",
+      "units": "m",
+      "typical": 8.26e-08
+    },
+    {
+      "name": "kappa_gmax",
+      "latex": "\\kappa_{g,max}",
+      "meaning": "largest grain-surface curvature, 1/(2.5 um)",
+      "units": "m^-1",
+      "typical": 400000
+    },
+    {
+      "name": "c_xi",
+      "latex": "c_\\xi",
+      "meaning": "mesh-rule factor 0.7129 (S048 S2)",
+      "units": "1",
+      "typical": 0.7129
+    },
+    {
+      "name": "N_f",
+      "latex": "N_f",
+      "meaning": "number of unknown fields, 5",
+      "units": "1",
+      "typical": 5
+    },
+    {
+      "name": "N_u",
+      "latex": "N_u",
+      "meaning": "unknown budget 800000",
+      "units": "1",
+      "typical": 800000
+    },
+    {
+      "name": "L_x",
+      "latex": "L_x",
+      "meaning": "4.10 sample length in x, 90 um",
+      "units": "m",
+      "typical": 9e-05
+    },
+    {
+      "name": "L_y",
+      "latex": "L_y",
+      "meaning": "4.10 sample length in y, 48 um",
+      "units": "m",
+      "typical": 4.8e-05
+    },
+    {
+      "name": "f_ice0",
+      "latex": "f_{ice,0}",
+      "meaning": "gridded initial ice volume fraction (contract ice_fraction)",
+      "units": "1",
+      "typical": 0.4
+    },
+    {
+      "name": "f_gas0",
+      "latex": "f_{gas,0}",
+      "meaning": "initial gas volume fraction (contract gas_fraction)",
+      "units": "1",
+      "typical": 0.3
+    },
+    {
+      "name": "phi_0",
+      "latex": "\\phi_0",
+      "meaning": "initial phase field",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "Delta_M",
+      "latex": "\\Delta M",
+      "meaning": "initial ice volume deficit per unit ice-grain contact area",
+      "units": "m",
+      "typical": 5.9e-08
+    },
+    {
+      "name": "A_c",
+      "latex": "A_c",
+      "meaning": "ice-grain contact area of the initial state",
+      "units": "m^2",
+      "typical": 1e-10
+    },
+    {
+      "name": "V_ice",
+      "latex": "V_{ice}",
+      "meaning": "initial ice volume",
+      "units": "m^3",
+      "typical": 5e-16
+    },
+    {
+      "name": "eps_M",
+      "latex": "\\epsilon_M",
+      "meaning": "tolerance on the relative initial ice-mass deficit, 0.02",
+      "units": "1",
+      "typical": 0.02
+    },
+    {
+      "name": "ell_i",
+      "latex": "\\ell_i",
+      "meaning": "smallest V_ice/A_c, 5 um (design)",
+      "units": "m",
+      "typical": 5e-06
+    },
+    {
+      "name": "L_at",
+      "latex": "\\mathcal L_{at}",
+      "meaning": "relative loss of the anti-trapping flux from the regularization",
+      "units": "1",
+      "typical": 0.00014
+    },
+    {
+      "name": "L_w",
+      "latex": "\\mathcal L_{w}",
+      "meaning": "relative loss of the wall integral of |grad psi| from the regularization",
+      "units": "1",
+      "typical": 0.0013
+    },
+    {
+      "name": "c_prof",
+      "latex": "c",
+      "meaning": "profile slope constant sqrt2/W of |dphi/dx| = c phi(1-phi)",
+      "units": "m^-1",
+      "typical": 8600000
+    },
+    {
+      "name": "d_dist",
+      "latex": "d",
+      "meaning": "signed distance from a flat grain wall, positive into the pore",
+      "units": "m",
+      "typical": 1e-07
+    },
+    {
+      "name": "R_min",
+      "latex": "R_{min}",
+      "meaning": "smallest ice radius to represent, 1 um (design)",
+      "units": "m",
+      "typical": 1e-06
+    },
+    {
+      "name": "U_imax",
+      "latex": "U_{i,max}",
+      "meaning": "largest interface supersaturation, 0.009 (design)",
+      "units": "1",
+      "typical": 0.009
+    },
+    {
+      "name": "ell_T",
+      "latex": "\\ell_T",
+      "meaning": "thinnest gas layer carrying flux, 25 um (design)",
+      "units": "m",
+      "typical": 2.5e-05
+    },
+    {
+      "name": "eps_chi",
+      "latex": "\\epsilon_\\chi",
+      "meaning": "tolerance on (W chi)^2, 0.04",
+      "units": "1",
+      "typical": 0.04
+    },
+    {
+      "name": "eps_q",
+      "latex": "\\epsilon_q",
+      "meaning": "tolerance on flux across a gas layer, 0.05",
+      "units": "1",
+      "typical": 0.05
+    },
+    {
+      "name": "J_k",
+      "latex": "J_k",
+      "meaning": "ice-air jump coefficient ln(k_i/k_a)/sqrt2",
+      "units": "1",
+      "typical": 3.352
+    },
+    {
+      "name": "G_g",
+      "latex": "G_g",
+      "meaning": "Gibbs-Thomson offset coefficient 3.361208 (S042)",
+      "units": "1",
+      "typical": 3.361
+    },
+    {
+      "name": "m_ra",
+      "latex": "m_{ra}",
+      "meaning": "grain-air resistance coefficient 3.7532 (S043)",
+      "units": "1",
+      "typical": 3.7532
+    },
+    {
+      "name": "x_leak",
+      "latex": "x_{leak}",
+      "meaning": "leak root 17.486 (S049 S9)",
+      "units": "1",
+      "typical": 17.486
+    },
+    {
+      "name": "b_min",
+      "latex": "b_{min}",
+      "meaning": "thinnest grain or throat, 5 um (design)",
+      "units": "m",
+      "typical": 5e-06
+    },
+    {
+      "name": "eps_c",
+      "latex": "\\epsilon_c",
+      "meaning": "tolerance on contact length, 0.1",
+      "units": "1",
+      "typical": 0.1
+    },
+    {
+      "name": "ell_c",
+      "latex": "\\ell_c",
+      "meaning": "smallest contact length, 7 um (design)",
+      "units": "m",
+      "typical": 7e-06
+    },
+    {
+      "name": "chi_c",
+      "latex": "\\chi_c",
+      "meaning": "contact-line curvature 1/(5 um) (design)",
+      "units": "m^-1",
+      "typical": 200000
+    },
+    {
+      "name": "C_Y",
+      "latex": "C_Y",
+      "meaning": "Yu-trend angle coefficient 0.5848 (S048 S8)",
+      "units": "1",
+      "typical": 0.5848
+    },
+    {
+      "name": "eps_kg",
+      "latex": "\\epsilon_\\kappa",
+      "meaning": "tolerance on xi_g kappa_g, 0.05",
+      "units": "1",
+      "typical": 0.05
+    },
+    {
+      "name": "eps_th",
+      "latex": "\\epsilon_\\theta",
+      "meaning": "contact-angle tolerance pi/90 (2 degrees)",
+      "units": "1",
+      "typical": 0.0349
+    },
+    {
+      "name": "T_b",
+      "latex": "T_b",
+      "meaning": "held boundary temperature",
+      "units": "K",
+      "typical": -73
+    },
+    {
+      "name": "rho_vb",
+      "latex": "\\rho_{v,b}",
+      "meaning": "held boundary vapor density",
+      "units": "kg m^-3",
+      "typical": 6e-07
+    },
+    {
+      "name": "nu",
+      "latex": "\\boldsymbol\\nu",
+      "meaning": "outward unit normal of the domain boundary",
+      "units": "1",
+      "typical": 1
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Fields and the growth-rate field",
+      "why": "The format names the time derivative of field $\\phi$ as phi_t, so the S050 auxiliary field $\\phi_t$ is renamed $r_\\phi$, the ice growth rate. Its equation has no flux, and both of its terms are in s$^{-1}$. The DOF order is $(\\psi_s,r_\\phi,\\phi,\\rho_v,T)$, with $T$ in degrees C, so every law uses $T_K=T+T_{abs}$.",
+      "from": [
+        "given",
+        "A2"
+      ],
+      "operation": "rename the S050 auxiliary field; shift the temperature scale",
+      "latex": "R_{r_\\phi}=r_\\phi-\\partial_t\\phi=0,\\qquad T_K=T+T_{abs},\\ T_{abs}=273.15\\,\\mathrm K",
+      "check": {
+        "function": "check_s3",
+        "printed": "r_phi [1 / [time]] vs phi_t [1 / [time]] ; r_phi: F0 terms 2 dims ['1 / [time]'] ok=True"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Saturation density from Murphy-Koop Table C1",
+      "why": "Eq. (7)'s coefficients sit in a claim whose quote check failed (c001). Claim c014, which passed, gives the Table C1 values of Eq. (7), and claim c006 gives its functional form, Eq. (6). Normalizing Eq. (6) at the 273.16 K row leaves three unknowns. I solve for them by Cramer's rule from the 180, 210 and 240 K rows, so they are functions of the cited parameters.",
+      "from": [
+        "given",
+        "A3"
+      ],
+      "operation": "solve Eq. (6) through four Table C1 rows (Cramer's rule); ideal gas",
+      "latex": "\\rho_{vs}=\\frac{m_wp_{c,4}}{k_BT_K}\\exp\\Big[c_1\\Big(\\frac{T_{c,4}}{T_K}-1\\Big)+c_2\\ln\\frac{T_K}{T_{c,4}}+c_3\\Big(\\frac{T_K}{T_{c,4}}-1\\Big)\\Big],\\ \\ln\\frac{p_{c,k}}{p_{c,4}}=\\sum_jc_jB_j(T_{c,k})",
+      "check": {
+        "function": "check_s1",
+        "printed": "Cramer vs lstsq max diff 4.3e-12 ; c = -20.9562 3.51998 -1.9827 (Eq7: -20.9521 3.53068 -1.9895) ; rows reproduced 7.8e-16 ; 150 K extrapolation -3.58e-05 ; vs Eq.(7) on 193-273 K max rel 1.34e-05 ; rho_vs(-80 C) 6.1483e-07"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Vapor diffusivity anchored on Fourteau",
+      "why": "Fourteau gives $2\\times10^{-5}$ m$^2$/s from simulations at 258 K. Massman gives the exponent 1.81. With A4 (that value holds at 258 K and 1 atm), the law is fixed. It lies 1.82% above Massman at every temperature: a known limit.",
+      "from": [
+        "given",
+        "A4"
+      ],
+      "operation": "substitute the anchor into the power law",
+      "latex": "D_v=D_{0F}\\Big(\\frac{T_K}{T_D}\\Big)^{\\alpha_D},\\quad D_{0F}=2\\times10^{-5}\\,\\mathrm{m^2s^{-1}},\\ T_D=258\\,\\mathrm K,\\ \\alpha_D=1.81",
+      "check": {
+        "function": "check_s2",
+        "printed": "D_v(258 K) = 2.0000e-05 ; Massman(258 K) = 1.9643e-05 ; gap 0.0182 (same at every T) ; D_v(193.15) = 1.1843e-05, D_v(273.15) = 2.2176e-05"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Coefficient functions in absolute temperature",
+      "why": "These are the S041/S049 coefficients written with $T_K$. Every one has the units it declares, including $\\beta_{sub}$ in s m$^{-1}$ and $\\tau_\\phi$ in s.",
+      "from": [
+        "S1",
+        "S2",
+        "S3",
+        "given"
+      ],
+      "operation": "substitute $T\\to T_K$ in S041 R1/R2 and S049 S5",
+      "latex": "\\beta_{sub}=\\frac{\\sqrt{2\\pi m_w/(k_BT_K)}}{\\alpha_c},\\ d_0=\\frac{\\gamma_{iv}m_w}{\\rho_ik_BT_K},\\ \\lambda_c=\\frac{\\sqrt2W}{6d_0},\\ \\tau_\\phi=\\frac{W^2[\\rho_i\\beta_{sub}+a_k(\\rho_i-\\rho_{vs})W/D_v]}{\\rho_{vs}d_0\\,Q(\\bar s)}",
+      "check": {
+        "function": "check_s3",
+        "printed": "function units mismatched: [] ; beta_sub [[time] / [length]]"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Gradient regularization and its losses",
+      "why": "$\\nabla\\phi/|\\nabla\\phi|$ and $|\\nabla\\psi|$ have no derivative where the gradient is zero. Both use $\\epsilon_\\nabla$ in m$^{-1}$. On the profile $|\\phi_x|=c\\phi(1-\\phi)$, $c=\\sqrt2/W$, the anti-trapping loss is at most $\\int\\epsilon^2/(g^2+\\epsilon^2)d\\phi$, and each end is bounded by $(2\\epsilon/c)\\,\\pi/2$. The wall loss is $\\int\\min(|\\psi'|,\\epsilon)$. Value rule $\\epsilon_\\nabla=1/(10^4W)$; no lower bound is derived (known limit).",
+      "from": [
+        "S4",
+        "A5"
+      ],
+      "operation": "bound the integrals with $1-g/\\sqrt{g^2+\\epsilon^2}\\le\\epsilon^2/(g^2+\\epsilon^2)$ and $\\int_0^\\infty dx/(1+x^2)=\\pi/2$",
+      "latex": "\\mathbf q_\\phi=\\frac{\\nabla\\phi}{\\sqrt{|\\nabla\\phi|^2+\\epsilon_\\nabla^2}},\\ A_\\psi=\\sqrt{S_m'^2|\\nabla\\psi_s|^2+\\epsilon_\\nabla^2}-\\epsilon_\\nabla;\\ \\mathcal L_{at}\\le4\\frac{\\pi}{2}\\frac{\\epsilon_\\nabla}{c}=\\sqrt2\\pi W\\epsilon_\\nabla,\\ \\mathcal L_w\\le2\\xi_g\\epsilon_\\nabla\\Big(1+\\ln\\frac{1}{2\\xi_g\\epsilon_\\nabla}\\Big)",
+      "check": {
+        "function": "check_s5",
+        "printed": "eps_grad = 6.054e+02 1/m ; anti-trapping loss 1.415e-04 <= 4.443e-04 : True ; wetting loss 1.306e-03 <= 1.405e-03 : True ; int |grad psi| = 1.000000"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Initial ice map and its mass deficit",
+      "why": "$\\phi_0=\\min(1,f_{ice,0}/w)$, with $w$ the contract pore fraction $f_{ice,0}+f_{gas,0}$. Where $f_{ice,0}\\le w$ the ice is exact. Ice touching a grain loses $1-w$ on the pore side of the wall, which integrates to $(1-\\delta_w)\\xi_g/2$ per unit contact area. This gives a rule for tightening $\\xi_g$.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "integrate $f_{ice,0}-w\\phi_0$ across the flat-wall profile",
+      "latex": "\\phi_0=\\min\\Big(1,\\frac{f_{ice,0}}{f_{ice,0}+f_{gas,0}}\\Big),\\ \\Delta M=\\int_0^\\infty(1-w)\\,dd=(1-\\delta_w)\\frac{\\xi_g}{2},\\ \\frac{\\Delta M A_c}{V_{ice}}\\le\\epsilon_M\\Leftarrow\\xi_g\\le2\\epsilon_M\\ell_i",
+      "check": {
+        "function": "check_s6",
+        "printed": "deficit 5.887669e-08 m ; (1-delta_w) xi_g/2 = 5.887964e-08 m ; ratio 0.999950 ; partial-fill deficit 0.0e+00 ; 2 eps_M ell_i = 2.000e-07 m vs xi_g = 1.178e-07 m"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Derivative of the sharpening for the wetting term",
+      "why": "The wetting term needs $|\\nabla\\psi|=S_m'(\\psi_s)|\\nabla\\psi_s|$. The two branches of $S_m$ give one symmetric, clamped expression, which is 0 outside $[0,1]$.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "differentiate $S_m$ branch by branch",
+      "latex": "S_m'(\\psi_s)=m\\big(2\\max(\\min(\\psi_s,1-\\psi_s),0)\\big)^{m-1}",
+      "check": {
+        "function": "check_s7",
+        "printed": "branches minus formula: 0, 0 ; max |numeric - dpsi| = 8.9e-16 ; dpsi(-0.1) = 0.0, dpsi(1.2) = 0.0"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Equations in F0 - div F1 form",
+      "why": "I write the S050 residuals in the format, with $\\partial_t\\psi_s=0$ (S050 S4). Water and energy have F1 equal to the physical fluxes $\\psi\\mathbf J$ and $\\mathbf F_E$. At random smooth states with $\\epsilon_\\nabla=0$, the model's strong residuals equal the S050 residuals to roundoff.",
+      "from": [
+        "S1",
+        "S4",
+        "S5",
+        "S7",
+        "given"
+      ],
+      "operation": "expand the time derivatives by the product rule; collect F0 and F1",
+      "latex": "\\mathbf J=-D_v(1-\\phi)\\Big(\\nabla\\rho_v+\\frac{\\rho_v\\nabla T}{T_K}\\Big)+\\sigma_v\\frac{W}{\\sqrt2}(\\rho_i-\\rho_v)r_\\phi\\mathbf q_\\phi,\\ F_0^{T}=-\\big[CT_t+w(\\rho_ic_i-C_g)(T-T_0)\\phi_t+L_{sub}w((1-\\phi)\\rho_{v,t}-\\rho_v\\phi_t)\\big]",
+      "check": {
+        "function": "check_s4",
+        "printed": "psi_s 5.6e-17 (scale 3.4e-01) ; r_phi 0.0e+00 ; phi 7.1e-15 (scale 5.5e+01) ; rho_v 7.1e-15 (scale 3.0e+01) ; T 3.8e-06 (scale 1.0e+10)"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Units of every term",
+      "why": "pint evaluates every additive term of each F0 and each F1 component from the parsed file. Each equation has one unit, and $\\nabla\\cdot F_1$ matches $F_0$.",
+      "from": [
+        "S8"
+      ],
+      "operation": "pint evaluation of each term",
+      "latex": "[R_{\\psi_s}]=[R_\\phi]=1,\\ [R_{r_\\phi}]=\\mathrm s^{-1},\\ [R_m]=\\mathrm{kg\\,m^{-3}s^{-1}},\\ [R_e]=\\mathrm{W\\,m^{-3}},\\ [\\epsilon_\\nabla]=[A_\\psi]=\\mathrm m^{-1}",
+      "check": {
+        "function": "check_s3",
+        "printed": "psi_s ok ; r_phi ok ; phi ok ; rho_v [mass]/[length]**3/[time] ok ; T [mass]/[length]/[time]**3 ok ; eps_grad, n_phi, A_psi [1/[length]] ; grad_phi/n_phi dimensionless"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Boundary conditions and the held-vapor energy condition",
+      "why": "A natural condition sets $F_1\\cdot\\boldsymbol\\nu=0$. Where $\\rho_v$ is held and $T$ is not, that condition is zero total energy flux: conduction supplies the latent heat carried out by the vapor. To make that boundary isothermal, hold $T$ as well. $\\psi_s$ is always natural or periodic.",
+      "from": [
+        "S8",
+        "given"
+      ],
+      "operation": "weak-form boundary term of each equation",
+      "latex": "\\rho_v=\\rho_{v,b}\\ \\text{held}:\\ \\mathbf F_E\\cdot\\boldsymbol\\nu=-k\\partial_\\nu T+L_{sub}\\psi\\mathbf J\\cdot\\boldsymbol\\nu=0\\ \\text{unless}\\ T=T_b\\ \\text{is also held}",
+      "check": {
+        "function": "",
+        "printed": "A statement of the natural condition of the weak form (S050 S11), with no new algebra to check."
+      }
+    },
+    {
+      "id": "S11",
+      "title": "Resolution lengths: bounds, value and mesh rules",
+      "why": "These carry over the bounds of S048/S049, with the S6 rule added to $\\xi_g$. The bound on $\\ell_s$ is $\\sqrt{2\\delta_g/\\kappa_{g,max}}$ with $\\delta_g=W/2$, in m. The 0/1 staircase is smoothed over $\\ell_s$. Its leftover tilt, $A_{st}(h_{vox}/\\ell_s)^{b_{st}}=11.5^\\circ$, is a known limit (area-fraction masks give $0.36^\\circ$). Every choice lies inside its bounds over the grid of $T$, $\\alpha_c$ and $\\theta$.",
+      "from": [
+        "S6",
+        "given",
+        "A5"
+      ],
+      "operation": "substitute the value rule into each bound",
+      "latex": "W=h,\\ \\xi_g=c_\\xi W,\\ \\ell_s=\\sqrt{2\\delta_g/\\kappa_{g,max}},\\ \\xi_g\\le\\ell_s;\\ N_f\\Big(\\frac{L_x}{h}+2\\Big)\\Big(\\frac{L_y}{h}+2\\Big)=N_u;\\ \\theta_{st}=A_{st}\\Big(\\frac{h_{vox}}{\\ell_s}\\Big)^{b_{st}}",
+      "check": {
+        "function": "check_s9",
+        "printed": "W: 0 <= 1.6518e-07 <= 1.859e-07 ; xi_g: 9.022e-08 <= 1.1776e-07 <= 1.250e-07 ; ell_s: 1.178e-07 <= 6.4262e-07 <= 6.426e-07 ; all inside: True ; ell_s/h = 3.890 ; tilt 11.5 deg ; 2 deg needs 50.9 h"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "Output contract, inverse and values in grains",
+      "why": "The fractions are the S043 ones. The inverse is: $w$ from the ice and gas fractions, $\\psi_s$ by inverting $S_m$, and $\\phi$ from S6. $r_\\phi$ starts at 0. In grains: $\\psi_s=r_\\phi=\\phi=0$, and $\\rho_v$ and $T$ are taken from the contract.",
+      "from": [
+        "S1",
+        "S6"
+      ],
+      "operation": "evaluate the fractions; invert pointwise",
+      "latex": "f_i=w\\phi,\\ f_g=w(1-\\phi);\\ \\psi_s=S_{1/m}\\Big(\\frac{f_i+f_g-\\delta_w}{1-\\delta_w}\\Big),\\ \\phi=\\min\\Big(1,\\frac{f_i}{\\max(f_i+f_g,\\delta_w)}\\Big),\\ r_\\phi=0",
+      "check": {
+        "function": "check_s8",
+        "printed": "round trip max rel error = 3.6e-09 ; ice in grain 0.0e+00 ; ice+gas in [1.00e-06, 1.000000] ; phi map at ice=gas=0 = 0.0"
+      }
+    },
+    {
+      "id": "S13",
+      "title": "File format, names and sources",
+      "why": "I checked the schema rules by hand (jsonschema is missing). No names are undeclared or reserved, no bare decimals appear in expressions, and the longest expression is 1725 characters. The parameters.json values match. Each literature parameter cites a claim whose quote check passed; its number is in that claim's text, not its quote (see the questions).",
+      "from": [
+        "S8",
+        "S11",
+        "S12"
+      ],
+      "operation": "parse and validate model.json",
+      "latex": "\\text{reserved}=\\varnothing,\\ \\text{undeclared}=\\varnothing,\\ \\max|\\text{expr}|=1725<6000",
+      "check": {
+        "function": "check_s10",
+        "printed": "manual schema issues: [] ; reserved [] ; undeclared [] ; bare decimals [] ; longest expr 1725 chars ; parameters.json values equal: True ; sources quote_ok=True for all 12"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; $T$ from $-80$ to $0\\,^\\circ$C with differences of order 1 K; $\\alpha_c\\in[10^{-4},1]$; $\\theta\\in[20^\\circ,160^\\circ]$ (task.json, parameters.json).",
+    "A2: The S050 consolidation (S043 with the S046 wetting term, S041/S042 coefficients, S049 changes and bounds) is given, as are the decisions on S056.Q3-Q5 and S057.Q1-Q5 stated in the work order.",
+    "A3: Bulk hexagonal ice: the Murphy-Koop Eq. (6) form reproduces Eq. (7) through its Table C1 values (claims murphy_2005_322a-c014, -c006).",
+    "A4: Fourteau's $D_0=2\\times10^{-5}$ m$^2$/s applies at the 258 K mean simulation temperature and 1 atm. The temperature dependence is Massman's $T^{1.81}$, and the 1.8% gap to Massman at 258 K is a known limit.",
+    "A5: Design sizes and tolerances of the value rule (S048 A5, S049 A5): $\\ell_T=25\\,\\mu$m, $R_{min}=1\\,\\mu$m, $U_{i,max}=0.009$, $\\ell_c=7\\,\\mu$m, $\\chi_c=1/5\\,\\mu$m, $\\kappa_{g,max}=1/2.5\\,\\mu$m, $b_{min}=5\\,\\mu$m, $\\epsilon_M=0.02$, $\\ell_i=5\\,\\mu$m; tests with smaller features override them."
+  ],
+  "neglected": [
+    {
+      "effect": "Time derivative of $\\psi_s$ in the storage terms",
+      "why": "$P_m$ is time independent, so the exact $\\psi_s$ is too (S050 S4). Keeping $\\partial_t\\psi_s$ would turn the first-step relaxation of $\\psi_s$ from its contract value into a spurious vapor source."
+    },
+    {
+      "effect": "Difference between the Table C1 fit and Eq. (7)",
+      "why": "At most $1.3\\times10^{-5}$ relative on 193-273 K (S2), below the 0.025% accuracy of Eq. (7) itself."
+    },
+    {
+      "effect": "Gradient regularization $\\epsilon_\\nabla$",
+      "why": "It changes the anti-trapping flux by $\\le4.4\\times10^{-4}$ and $\\cos\\theta$ by $\\le1.4\\times10^{-3}$ of itself (S5)."
+    },
+    {
+      "effect": "Initial ice deficit at ice-grain contacts",
+      "why": "$(1-\\delta_w)\\xi_g/2$ per unit contact area: 1.2% for $V_{ice}/A_c=5\\,\\mu$m at the value rule (S6). Tighten $\\xi_g$ if a test needs less."
+    },
+    {
+      "effect": "Massman-Fourteau diffusivity gap",
+      "why": "1.8% at every temperature (S3), inside Massman's $\\pm7\\%$."
+    }
+  ],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "Solver risk: where phi = 1 exactly, the rho_v equation loses its storage (w(1-phi)), its diffusion (D_v(1-phi)) and, with phi_t = 0, its source. The initial map phi_0 = Min(1, f_ice0/w) sets phi = 1 throughout bulk ice, so the Jacobian rows of rho_v will likely be singular there (S039.Q3 raised this). Options: (a) a gas-fraction floor in the rho_v storage and diffusion; (b) map phi_0 strictly inside (0,1) with a W-wide profile; (c) keep the model as it is and accept the risk. I kept it as derived."
+    },
+    {
+      "to": "foreman",
+      "text": "Literature numbers versus quotes: Table C1 values (murphy_2005_322a-c014), 2e-5 m^2/s (fourteau_2021_70f7-c002), 258 K (-c003), 273.15 K (massman_1998_f7c2-c011) and 1.81 (-c006) are in each claim's text or conditions, but none is inside its quote; the quote checks themselves pass. I used the claims the work order named. Is this acceptable, or are re-reads needed for quotes that contain the numbers?"
+    },
+    {
+      "to": "foreman",
+      "text": "Derived and design numbers are value params without a source, each naming its derivation step in the description: a_k, the Q-fit coefficients, G_g, m_ra, x_leak, C_Y, c_xi, A_st, b_st, and the design tolerances and sizes (R_min, U_imax, ell_T, b_min, ell_c, chi_c, kappa_gmax, eps_M, ell_i, L_x, L_y, N_u, N_f). Please confirm that this satisfies the evidence rule."
+    },
+    {
+      "to": "foreman",
+      "text": "S056 and S057 are not in my inputs. I took 'the wall-tilt constant' to mean the staircase fit A_st, b_st of S049 S6, declared as two value params with its range, value rule and mesh rule (h_vox = h) in the description, not as a resolution length. With a 0/1 mask the 2-degree tilt cannot be met (it needs ell_s of about 51h), so contact-angle tests should use area-fraction masks. Is that the intended reading?"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+rho_v = 0.99 rho_vs = 8.755132310e-04 kg/m^3 (the value for -gen_dirichlet rho_v:y1=...)
+cap: R0 = 5e-06 m at 90 deg; equilibrium at 90.0 deg: R_eq = 5e-06 m, base 1e-05 m
+wrote /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/studies/full_run/data/RP_W/pore_mask.dat: pore_mask range [0, 1], aux names ['pore_mask']
+wrote /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/studies/full_run/data/RP_W/state.dat: model candidate, fields ('phi', 'q_c', 'rho_v', 'T_K'), nodes (242, 142, 1)
+model candidate has no field psi_s; initial state left as its from_contract wrote it
+phi extended into the grain from node row 41 (y = 4.05e-06 m): phi in the grain now [0, 1]

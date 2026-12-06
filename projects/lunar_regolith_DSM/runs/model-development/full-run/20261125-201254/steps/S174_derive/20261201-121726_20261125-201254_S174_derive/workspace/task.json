@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S174_derive",
+  "goal": "derive",
+  "statement": "First redesign step (user, 2026-12-01), from the S164 model. Do one operation: derive how the ice field phi behaves inside the grains.\n\nEvidence (critic review): from_contract sets phi to 0 in grains and C1 freezes it there. This leaves a false ice-gas interface in the wall band under each ice-grain contact, which the phi equation opens into a gas layer where the grain indicator is above about 0.7. The S139 argument holds only at t = 0. In the main session, phi extended into the grain along the normal (each grain point takes the pore-side edge value) gave no gas layer and stayed in bounds (brief 12.2).\n\nDerive: (1) a from_contract that extends phi into the grains; (2) a grain-side phi equation that keeps the extension in place over long times and is smooth where ice touches a grain. Show requirements 4.5, 4.6 and 4.8 hold, and that the extension does not change the water or energy counted through the output fractions (4.3).\n\nA one-time initialization computation is allowed (user, 2026-12-01). If you use one, state exactly what it computes, but prefer none. from_contract uses only local quantities, pore_mask and its gradient. Away from grains, keep the equations identical to S107. Do not change phi_e, eps_g or the vapor terms in this step. State any doubt as a question.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

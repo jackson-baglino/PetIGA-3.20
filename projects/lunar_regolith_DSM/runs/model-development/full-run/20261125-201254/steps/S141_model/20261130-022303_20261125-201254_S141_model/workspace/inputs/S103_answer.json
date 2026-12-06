@@ -1,0 +1,554 @@
+{
+  "status": "done",
+  "result_expr": "(T_off - T_hi, S_sh(x, y, z, t) - (2*Min(Max(psi_s(x, y, z, t), 0), 1/2))**m_sh*(1 - (2 - 2*Max(Min(psi_s(x, y, z, t), 1), 1/2))**m_sh/2), phi_c(x, y, z, t) - Min(Max(phi(x, y, z, t), 0), 1), f_ice(x, y, z, t) - S_sh(x, y, z, t)*phi_c(x, y, z, t), f_gas(x, y, z, t) - S_sh(x, y, z, t)*(1 - phi_c(x, y, z, t)), temp_C(x, y, z, t) - (T(x, y, z, t) - T_off), rho_vc(x, y, z, t) - rho_v(x, y, z, t), p_c(x, y, z, t) - Min(Max(f_ice(x, y, z, t) + f_gas(x, y, z, t), 0), 1), psi_b(x, y, z, t) - ((2*Min(p_c(x, y, z, t), 1/2))**(1/m_sh)/2 + 1/2 - (2 - 2*Max(p_c(x, y, z, t), 1/2))**(1/m_sh)/2), phi_b(x, y, z, t) - Min(Max(f_ice(x, y, z, t)/Max(f_ice(x, y, z, t) + f_gas(x, y, z, t), p_fl), 0), 1), T_b(x, y, z, t) - (temp_C(x, y, z, t) + T_off), rho_vb(x, y, z, t) - rho_vc(x, y, z, t), psi_gr, phi_gr, w_wt(x, y, z, t) - (delta_w + (1 - delta_w)*S_sh(x, y, z, t)), a_g(x, y, z, t) - (delta_a + (1 - delta_a)*Min(Max(1 - phi(x, y, z, t), 0), 1)), m_t(x, y, z, t) - w_wt(x, y, z, t)*(rho_i*phi(x, y, z, t) + a_g(x, y, z, t)*rho_v(x, y, z, t)), dm_c(x, y, z, t) - (m_t(x, y, z, t) - (rho_i*f_ice(x, y, z, t) + rho_vc(x, y, z, t)*f_gas(x, y, z, t))), dm_c(x, y, z, t) - (delta_w*rho_i + delta_a*rho_v(x, y, z, t)))",
+  "result_latex": "\\begin{aligned}&\\text{forward: } f_i=S_m(\\psi_s)\\,\\phi_c,\\ f_g=S_m(\\psi_s)(1-\\phi_c),\\ \\phi_c=\\min(\\max(\\phi,0),1),\\ T_C=T-T_{off},\\ \\rho_{v,c}=\\rho_v,\\ T_{off}=T_{hi}=273.15\\,\\mathrm K;\\\\&\\text{back: } p_c=\\min(\\max(f_i+f_g,0),1),\\ \\psi_b=\\tfrac12(2\\min(p_c,\\tfrac12))^{1/m}+\\tfrac12-\\tfrac12(2-2\\max(p_c,\\tfrac12))^{1/m},\\ \\phi_b=\\min\\!\\Big(\\max\\!\\Big(\\frac{f_i}{\\max(f_i+f_g,p_{fl})},0\\Big),1\\Big),\\ T_b=T_C+T_{off},\\ \\rho_{vb}=\\rho_{v,c};\\\\&\\text{grain values } \\psi_{gr}=\\phi_{gr}=0;\\quad \\Delta m_c=m_t-(\\rho_if_i+\\rho_{v,c}f_g)\\le\\delta_w\\rho_i+\\delta_a\\rho_v\\ (\\text{last entry}\\le0)\\end{aligned}",
+  "symbols": [
+    {
+      "name": "psi_s",
+      "latex": "\\psi_s",
+      "meaning": "field psi_s(x,y,z,t): smoothed pore indicator, solution of psi_s - div(ell_s^2 grad psi_s) = pore_mask (S078, S091); in [0,1]",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "field phi(x,y,z,t): ice phase field, 1 in ice, 0 in gas, 0 in grains (S078)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "field rho_v(x,y,z,t): vapor density per unit gas volume (S078)",
+      "units": "kg m^-3",
+      "typical": 1e-06
+    },
+    {
+      "name": "T",
+      "latex": "T",
+      "meaning": "field T(x,y,z,t): temperature in kelvin (S078)",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "pore_mask",
+      "latex": "P_m",
+      "meaning": "geometry input pore_mask(x,y,z): 1 in pore, 0 in grain; the harness sets ice = share*pore_mask, gas = (1-share)*pore_mask",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "S_sh",
+      "latex": "S_m(\\psi_s)",
+      "meaning": "function S_sh(x,y,z,t): sharpened wall indicator (S078/S087), used here as the contract pore fraction (S102.Q1)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "m_sh",
+      "latex": "m",
+      "meaning": "sharpening exponent ell_s/xi_g = 4.0825 (S087 S8)",
+      "units": "1",
+      "typical": 4.0825
+    },
+    {
+      "name": "phi_c",
+      "latex": "\\phi_c",
+      "meaning": "function phi_c(x,y,z,t): phi clamped to [0,1] (guard; inactive for physical states)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "f_ice",
+      "latex": "f_i",
+      "meaning": "function f_ice(x,y,z,t): contract ice volume fraction",
+      "units": "1",
+      "typical": 0.4
+    },
+    {
+      "name": "f_gas",
+      "latex": "f_g",
+      "meaning": "function f_gas(x,y,z,t): contract gas volume fraction",
+      "units": "1",
+      "typical": 0.3
+    },
+    {
+      "name": "temp_C",
+      "latex": "T_C",
+      "meaning": "function temp_C(x,y,z,t): contract temperature, T - T_off; its value in K equals the Celsius temperature",
+      "units": "K",
+      "typical": -73
+    },
+    {
+      "name": "rho_vc",
+      "latex": "\\rho_{v,c}",
+      "meaning": "function rho_vc(x,y,z,t): contract vapor density per unit gas volume",
+      "units": "kg m^-3",
+      "typical": 1e-06
+    },
+    {
+      "name": "T_off",
+      "latex": "T_{off}",
+      "meaning": "Celsius offset 273.15 K, equal to T_hi of S087 (highest brief temperature, 0 deg C)",
+      "units": "K",
+      "typical": 273.15
+    },
+    {
+      "name": "T_hi",
+      "latex": "T_{hi}",
+      "meaning": "highest temperature of the brief, 273.15 K (S087)",
+      "units": "K",
+      "typical": 273.15
+    },
+    {
+      "name": "p_c",
+      "latex": "p_c",
+      "meaning": "function p_c(x,y,z,t): pore fraction recovered from the contract, f_ice + f_gas clamped to [0,1]",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "psi_b",
+      "latex": "\\psi_b",
+      "meaning": "function psi_b(x,y,z,t): back map of psi_s, S_m^{-1}(p_c)",
+      "units": "1",
+      "typical": 0.8
+    },
+    {
+      "name": "phi_b",
+      "latex": "\\phi_b",
+      "meaning": "function phi_b(x,y,z,t): back map of phi, the ice share f_ice/(f_ice+f_gas) with floor p_fl",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "T_b",
+      "latex": "T_b",
+      "meaning": "function T_b(x,y,z,t): back map of T",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "rho_vb",
+      "latex": "\\rho_{vb}",
+      "meaning": "function rho_vb(x,y,z,t): back map of rho_v",
+      "units": "kg m^-3",
+      "typical": 1e-06
+    },
+    {
+      "name": "p_fl",
+      "latex": "p_{fl}",
+      "meaning": "denominator floor of the phi back map, 1e-30: below the smallest tested pore fraction 1e-12, far above double underflow",
+      "units": "1",
+      "typical": 1e-30
+    },
+    {
+      "name": "psi_gr",
+      "latex": "\\psi_{gr}",
+      "meaning": "grain_value of psi_s: 0 (back-map value at pore fraction 0; deep-grain limit of the elliptic psi_s)",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "phi_gr",
+      "latex": "\\phi_{gr}",
+      "meaning": "grain_value of phi: 0 (S078 S13: phi frozen at 0 in grains)",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "w_wt",
+      "latex": "w",
+      "meaning": "function w_wt(x,y,z,t): storage weight delta_w + (1-delta_w) S_m (S087)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "a_g",
+      "latex": "a_g",
+      "meaning": "function a_g(x,y,z,t): floored gas factor delta_a + (1-delta_a) clamp(1-phi) (S087)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "m_t",
+      "latex": "m_t",
+      "meaning": "function m_t(x,y,z,t): stored water mass per unit volume w(rho_i phi + a_g rho_v) (S087)",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "dm_c",
+      "latex": "\\Delta m_c",
+      "meaning": "function dm_c(x,y,z,t): stored water mass minus contract water mass per unit volume",
+      "units": "kg m^-3",
+      "typical": 0.0005
+    },
+    {
+      "name": "delta_w",
+      "latex": "\\delta_w",
+      "meaning": "storage-weight floor 1e-6 (S087)",
+      "units": "1",
+      "typical": 1e-06
+    },
+    {
+      "name": "delta_a",
+      "latex": "\\delta_a",
+      "meaning": "gas-factor floor 1e-5 (S087)",
+      "units": "1",
+      "typical": 1e-05
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "ice density (parameters.json)",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "temp0",
+      "latex": "T_{C,0}",
+      "meaning": "run temperature as a Celsius value (T_0 - T_off); used only for the guard ranges and checks",
+      "units": "K",
+      "typical": -40
+    },
+    {
+      "name": "dT_s",
+      "latex": "\\Delta T_s",
+      "meaning": "temperature difference across a sample, 1 K (brief section 2); used only for the guard ranges and checks",
+      "units": "K",
+      "typical": 1
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}(T)",
+      "meaning": "saturation vapor density m_w P_vs(T)/(k_B T), parameters.json law (S087); used only for the guard ranges and checks",
+      "units": "kg m^-3",
+      "typical": 1e-06
+    },
+    {
+      "name": "share",
+      "latex": "s_h",
+      "meaning": "ice share of the pore space set by the harness, in [0,1]",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "psi_star",
+      "latex": "\\psi_s^*",
+      "meaning": "solution of psi_s - div(ell_s^2 grad psi_s) = pore_mask (S091 S1), the psi_s the solver holds after its first solve",
+      "units": "1",
+      "typical": 0.9
+    },
+    {
+      "name": "ell_s",
+      "latex": "\\ell_s",
+      "meaning": "smoothing length of psi_s, 0.6124 um (S087)",
+      "units": "m",
+      "typical": 6.124e-07
+    },
+    {
+      "name": "xi_g",
+      "latex": "\\xi_g",
+      "meaning": "width of the sharpened wall indicator, 0.15 um (S087)",
+      "units": "m",
+      "typical": 1.5e-07
+    },
+    {
+      "name": "delta_g",
+      "latex": "\\delta_g",
+      "meaning": "allowed wall shift from smoothing, h/2 (S087)",
+      "units": "m",
+      "typical": 7.5e-08
+    },
+    {
+      "name": "d_w",
+      "latex": "d",
+      "meaning": "distance from a flat grain wall",
+      "units": "m",
+      "typical": 1e-07
+    },
+    {
+      "name": "q_b",
+      "latex": "q",
+      "meaning": "2 - 2 p_c on the upper branch of the inverse (positive for p_c < 1)",
+      "units": "1",
+      "typical": 0.2
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Celsius offset",
+      "why": "The contract temperature is the Celsius temperature. The offset is $T_{hi}=273.15$ K of S087, which is $0\\,^\\circ$C, the top of the brief's range. Writing $T_C=T-T_{off}$ keeps $T_C$ in K (a temperature difference), so no offset unit is needed.",
+      "from": [
+        "given"
+      ],
+      "operation": "definition, sourced to S087's $T_{hi}$",
+      "latex": "T_{off}-T_{hi}=0,\\qquad T_{hi}=273.15\\,\\mathrm K",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1: T_off - T_hi = 0.0 ; T_hi (S087) = 273.15 K = T_m(0 degC) + 273.15 K"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "S_m as pore fraction; branches",
+      "why": "S102.Q1 lets $S_m(\\psi_s)$ serve as the pore fraction. I use the S087 product form. On $[0,\\tfrac12]$ it is $\\tfrac12(2\\psi_s)^m$, and on $[\\tfrac12,1]$ it is $1-\\tfrac12(2-2\\psi_s)^m$. Both branches equal $\\tfrac12$ at $\\psi_s=\\tfrac12$ and are strictly increasing on $(0,1)$, so $S_m$ is a bijection of $[0,1]$.",
+      "from": [
+        "given",
+        "A3"
+      ],
+      "operation": "evaluate the product form on each branch; differentiate",
+      "latex": "S_m(\\psi_s)=(2c)^m\\Big(1-\\tfrac12(2-2d)^m\\Big),\\ c=\\min(\\max(\\psi_s,0),\\tfrac12),\\ d=\\max(\\min(\\psi_s,1),\\tfrac12),\\ S_m'>0\\ \\text{on }(0,1)",
+      "check": {
+        "function": "check_s2",
+        "printed": "S2: S_m branch values at 1/2: 1/2 1/2 ; dS/ds lo = m*(2*s)**m/(2*s) ; hi = m*(2 - 2*s)**(m - 1) ; parsed S_sh at s=0.3 minus lo: 0 ; at s=0.8 minus hi: 0"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Forward maps of the fractions",
+      "why": "The ice fraction is the pore fraction times the clamped phase field, and the gas fraction is the rest of the pore. Their sum is $S_m$, and the ice share is $\\phi_c$. Both are therefore recoverable. The clamp keeps both fractions non-negative (requirement 4.8).",
+      "from": [
+        "S2",
+        "A2"
+      ],
+      "operation": "multiply $S_m$ by $\\phi_c$ and by $1-\\phi_c$",
+      "latex": "f_i=S_m(\\psi_s)\\,\\phi_c,\\quad f_g=S_m(\\psi_s)(1-\\phi_c),\\quad \\phi_c=\\min(\\max(\\phi,0),1),\\quad f_i+f_g=S_m",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: f_ice + f_gas = S ; f_ice/(f_ice+f_gas) = phi"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Forward maps of temperature and vapor",
+      "why": "The contract temperature is $T$ shifted by $T_{off}$. The contract vapor density is the field itself, per unit gas volume. No guard is applied, so a negative undershoot stays visible to the tests.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "definition",
+      "latex": "T_C=T-T_{off},\\qquad \\rho_{v,c}=\\rho_v",
+      "check": {
+        "function": "check_s14",
+        "printed": "S14: temp_C - (T - T_off) -> {'kelvin'} OK ; rho_vb - rho_vc -> {'kilogram / meter ** 3'} OK"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Pore fraction from the contract",
+      "why": "By S3, $f_i+f_g=S_m(\\psi_s)$. So the sum of the contract fractions, clamped to $[0,1]$ as a guard, is the argument of the inverse. In the harness it equals pore_mask up to round-off.",
+      "from": [
+        "S3"
+      ],
+      "operation": "add the two fraction maps",
+      "latex": "p_c=\\min(\\max(f_i+f_g,0),1)=S_m(\\psi_s)\\ \\ (\\text{and }=P_m\\text{ for the harness states})",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: f_ice + f_gas = S"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Back map of psi_s",
+      "why": "I invert each branch of $S_m$: $p=\\tfrac12(2\\psi)^m$ gives $\\psi=\\tfrac12(2p)^{1/m}$, and $p=1-\\tfrac12(2-2\\psi)^m$ gives $\\psi=1-\\tfrac12(2-2p)^{1/m}$. I join the two branches with Min/Max, as in S2. The inverse is exact both ways on $[0,1]$, and it is finite at $p_c=0$ and $p_c=1$, where the roots are of 0.",
+      "from": [
+        "S2",
+        "S5"
+      ],
+      "operation": "solve each branch for $\\psi_s$; combine with Min/Max",
+      "latex": "\\psi_b=\\tfrac12\\big(2\\min(p_c,\\tfrac12)\\big)^{1/m}+\\tfrac12-\\tfrac12\\big(2-2\\max(p_c,\\tfrac12)\\big)^{1/m}",
+      "check": {
+        "function": "check_s6",
+        "printed": "S6: S_m(inv(p)) - p: 0 0 ; inv(S_m(s)) - s: 0 0 ; parsed psi_b minus branch: 0 0"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Back map of phi",
+      "why": "By S3 the ice share $f_i/(f_i+f_g)$ equals $\\phi_c$. The denominator is floored at $p_{fl}=10^{-30}$ so that the map is finite at pore fraction 0. The floor is inactive for every pore fraction $\\ge10^{-30}$, which includes all the tested ones. The outer clamp is a guard and is inactive for shares in $[0,1]$.",
+      "from": [
+        "S3"
+      ],
+      "operation": "divide $f_i$ by $f_i+f_g$",
+      "latex": "\\phi_b=\\min\\Big(\\max\\Big(\\frac{f_i}{\\max(f_i+f_g,p_{fl})},0\\Big),1\\Big)",
+      "check": {
+        "function": "check_s7",
+        "printed": "S7: phi_b(f_i=S phi, f_g=S(1-phi)) - phi = 0"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Back maps of T and rho_v",
+      "why": "I invert the two affine maps of S4 directly.",
+      "from": [
+        "S4"
+      ],
+      "operation": "solve S4 for $T$ and $\\rho_v$",
+      "latex": "T_b=T_C+T_{off},\\qquad \\rho_{vb}=\\rho_{v,c}",
+      "check": {
+        "function": "check_s8",
+        "printed": "S8: T_b(temp_C(T)) - T = 0 ; rho_vb(rho_vc(rho_v)) - rho_v = 0"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Grain values",
+      "why": "At pore fraction 0 the back maps give $\\psi_b=0$ and $\\phi_b=0$. These are the grain values: $\\phi=0$ in grains (S078 S13), and $\\psi_s\\to0$ deep in a grain. $T$ is physical in grains. $\\rho_v$ has no meaning there and keeps its value, as in S078 S13.",
+      "from": [
+        "S6",
+        "S7",
+        "A4"
+      ],
+      "operation": "evaluate S6 and S7 at $f_i=f_g=0$",
+      "latex": "\\psi_{gr}=\\psi_b|_{p_c=0}=0,\\qquad \\phi_{gr}=\\phi_b|_{p_c=0}=0",
+      "check": {
+        "function": "check_s9",
+        "printed": "S9: at pore fraction 0: psi_b = 0.0 , phi_b = 0.0 ; grain values psi_gr = 0.0 , phi_gr = 0.0"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Guards inactive over the stated ranges",
+      "why": "I evaluate every guard (the $\\phi$ clamp, the $p_c$ clamp, the floor $p_{fl}$, the $\\phi_b$ clamp) over $\\psi_s\\in[\\tfrac35,\\tfrac9{10}]$, $\\phi\\in[\\tfrac15,\\tfrac45]$, $T=T_{C,0}+T_{off}\\pm\\Delta T_s/20$ with $\\Delta T_s=1$ K, and $\\rho_v=\\rho_{vs}(1\\pm10^{-3})$ for $T_{C,0}$ across $[-80,0]$ K. None is active. The Min/Max in $S_m$ and in $\\psi_b$ are branch selectors, not guards.",
+      "from": [
+        "S3",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "operation": "numerical evaluation on the corners and random interior points",
+      "latex": "\\text{all guards inactive for }\\psi_s\\in[\\tfrac35,\\tfrac9{10}],\\ \\phi\\in[\\tfrac15,\\tfrac45],\\ |T-(T_{C,0}+T_{off})|\\le\\tfrac{\\Delta T_s}{20},\\ |\\rho_v/\\rho_{vs}-1|\\le10^{-3}",
+      "check": {
+        "function": "check_s10",
+        "printed": "S10: states tested 72000 ; guards active: none"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "Round trips and grain-edge finiteness",
+      "why": "I run 20 random states in both directions, with pore_mask spread over 12 decades and including 0, $10^{-12}$, 0.5 and 1. The errors are at round-off, far below $10^{-10}$. For pore_mask $0,10^{-12},10^{-6},10^{-3}$ and shares $0,\\tfrac12,1$, every map value is finite.",
+      "from": [
+        "S3",
+        "S4",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "operation": "numerical composition of the parsed result entries",
+      "latex": "\\max|\\mathrm{back}\\circ\\mathrm{fwd}-\\mathrm{id}|=4.8\\times10^{-15},\\quad \\max\\frac{|\\mathrm{fwd}\\circ\\mathrm{back}-\\mathrm{id}|}{P_m}=6.3\\times10^{-14}",
+      "check": {
+        "function": "check_s11",
+        "printed": "S11: 20 states; max error fields->contract->fields = 4.77e-15 ; contract->fields->contract (relative to pore_mask) = 6.28e-14 ; grain edge ...: non-finite [] ; max abs fraction error 6.51e-19"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "Gap between contract mass and stored mass",
+      "why": "The stored water is $m_t=w(\\rho_i\\phi+a_g\\rho_v)$, and the contract total is $\\rho_if_i+\\rho_{v,c}f_g$. For $\\phi\\in[0,1]$ the difference is an identity in the two floors. With $\\delta_w\\le\\delta_a$ it is bounded by $\\delta_w\\rho_i+\\delta_a\\rho_v$ per unit volume, about $10^{-6}$ of the ice mass.",
+      "from": [
+        "S3",
+        "S4",
+        "A2",
+        "A5"
+      ],
+      "operation": "subtract; expand $w-S_m=\\delta_w(1-S_m)$ and $a_g-(1-\\phi)=\\delta_a\\phi$",
+      "latex": "\\Delta m_c=m_t-(\\rho_if_i+\\rho_{v,c}f_g)=\\delta_w(1-S_m)(\\rho_i\\phi+a_g\\rho_v)+S_m\\delta_a\\phi\\rho_v\\le\\delta_w\\rho_i+\\delta_a\\rho_v",
+      "check": {
+        "function": "check_s12",
+        "printed": "S12: identity residual 0 ; max over 20000 states of gap - (delta_w rho_i + delta_a rho_v) = -5.092e-06 (<= 0 expected)"
+      }
+    },
+    {
+      "id": "S13",
+      "title": "t = 0 mismatch of the back-mapped psi_s",
+      "why": "For a 0/1 mask the back map gives $\\psi_b=S_m^{-1}(P_m)\\in\\{0,1\\}$. The solver's $\\psi_s^*$ solves $\\psi_s-\\nabla\\cdot(\\ell_s^2\\nabla\\psi_s)=P_m$ and has no time derivative (S091 S1), so the first solve replaces $\\psi_b$ by $\\psi_s^*$. They differ by up to $\\tfrac12$ at a wall, decaying as $\\tfrac12e^{-d/\\ell_s}$. In the pore fraction, $S_m(\\psi_s^*)-P_m=\\mp\\tfrac12e^{-d/\\xi_g}$, which integrates to zero across a flat wall. The net pore volume per wall area changes only by the curvature shift $\\le\\delta_g$ (S087 S12), and pore space moves locally within $\\xi_g$.",
+      "from": [
+        "S6",
+        "given"
+      ],
+      "operation": "evaluate $S_m$ on the flat-wall profile $\\psi_s^*=1-\\tfrac12e^{-d/\\ell_s}$ (pore), $\\tfrac12e^{-d/\\ell_s}$ (grain); integrate over $d$",
+      "latex": "\\int_{-\\infty}^{\\infty}\\big(S_m(\\psi_s^*)-P_m\\big)\\,dd=-\\frac{\\xi_g}{2}+\\frac{\\xi_g}{2}=0\\ (\\text{flat wall}),\\qquad |\\psi_b-\\psi_s^*|_{d=0}=\\tfrac12",
+      "check": {
+        "function": "check_s13",
+        "printed": "S13: S_m(psi_s*) on pore side = 1 - exp(-d/xi_g)/2 ; integral of S_m - P_m across a flat wall = 0 ; one side alone = +- xi_g/2 ; back-map psi_s - psi_s* at the wall = +-1/2"
+      }
+    },
+    {
+      "id": "S14",
+      "title": "Units",
+      "why": "I check every entry with pint. The fractions are dimensionless. $T_C$, $T_b$, $T_{off}$, $\\Delta T_s$ and $T_{C,0}$ are all in K, and the densities and the mass gap are in kg m$^{-3}$.",
+      "from": [
+        "S1",
+        "S4",
+        "S8",
+        "S12"
+      ],
+      "operation": "pint evaluation of each term",
+      "latex": "[T_C]=[T_{off}]=[\\Delta T_s]=\\mathrm K,\\quad[f_i]=[f_g]=[\\psi_b]=[\\phi_b]=1,\\quad[\\Delta m_c]=[\\rho_{v,c}]=\\mathrm{kg\\,m^{-3}}",
+      "check": {
+        "function": "check_s14",
+        "printed": "S14: all 8 relations OK (kelvin; kilogram / meter ** 3; dimensionless)"
+      }
+    },
+    {
+      "id": "S15",
+      "title": "Collected result",
+      "why": "Entries 1-7 are the offset and the forward maps. Entries 8-12 are the back maps, and 13-14 the grain values. Entries 15-18 define the mass gap, all $=0$. Entry 19 is the bound $\\Delta m_c-(\\delta_w\\rho_i+\\delta_a\\rho_v)\\le0$.",
+      "from": [
+        "S1",
+        "S3",
+        "S4",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S12"
+      ],
+      "operation": "collect the relations",
+      "latex": "(R_1,\\dots,R_{18})=0,\\qquad R_{19}\\le0",
+      "check": {
+        "function": "check_s15",
+        "printed": "S15: entries 19 ; chars 1205 ; names outside the declared set: [] ; bare 'e' or E: False"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; $T$ from 193.15 to 273.15 K with differences of order 1 K (given).",
+    "A2: Physical states have $\\phi\\in[0,1]$, and $\\psi_s\\in[0,1]$ by the maximum principle of its elliptic equation (S078 S13, S091 S1).",
+    "A3: $S_m(\\psi_s)$ serves as the contract pore fraction (S102.Q1), not the storage weight $w$.",
+    "A4: Grain values: $\\phi=0$ (S078 S13) and $\\psi_s=0$, the back-map value at pore fraction 0.",
+    "A5: $\\delta_w\\le\\delta_a$ ($10^{-6}\\le10^{-5}$, S087), used for the mass-gap bound."
+  ],
+  "neglected": [
+    {
+      "effect": "Gap between contract water and stored water",
+      "why": "Kept as entries 18-19: $\\Delta m_c\\le\\delta_w\\rho_i+\\delta_a\\rho_v$, a relative size of about $10^{-6}$ of the ice mass."
+    },
+    {
+      "effect": "t = 0 mismatch of the back-mapped $\\psi_s$",
+      "why": "Not in the maps. The first solve replaces $S_m^{-1}(P_m)$ by the elliptic $\\psi_s^*$. Locally $\\psi_s$ changes by up to 1/2 within about $\\ell_s=0.61\\,\\mu$m of a wall, and pore space moves within $\\xi_g$. Net pore volume per wall area changes by $\\le\\delta_g=0.075\\,\\mu$m (curvature only), so the stored initial ice changes by about $\\rho_i s_h\\delta_g$ per unit wall area."
+    },
+    {
+      "effect": "Round-off in the root and power of the $S_m$ inverse",
+      "why": "Measured below $10^{-13}$ relative to pore_mask (S11); the limit is $10^{-10}$."
+    }
+  ],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "S102's answer and the *choice.json were not in inputs/ (only S078, S085, S087, S091, the brief and parameters.json). I rebuilt the contract from S078 S13 and S087 with S_m(psi_s) as the pore fraction (S102.Q1). Please confirm that this matches S102's intended layout and names (f_ice, f_gas, temp_C, rho_vc; back maps psi_b, phi_b, T_b, rho_vb)."
+    },
+    {
+      "to": "foreman",
+      "text": "I did not clip rho_v at 0 in either map, so negative undershoots (S078 Q on the G_lim floor) stay visible to the tests. Should the contract instead clip rho_v with Max(rho_v, 0)? A clip is exactly invertible for rho_v >= 0 and inactive over the stated range."
+    },
+    {
+      "to": "foreman",
+      "text": "t = 0 mismatch: the back map gives psi_s = S_m^{-1}(pore_mask), which is 0 or 1 for a binary mask. psi_s has no time derivative, so the first implicit solve snaps it to the elliptic solution. That shifts pore space within xi_g of walls, with zero net volume at flat walls and at most delta_g per wall area at curved ones. Should the harness instead initialize psi_s by solving its elliptic equation and set phi = Min(1, f_ice0/w) (S087 phi_0), so that t = 0 is consistent?"
+    }
+  ]
+}

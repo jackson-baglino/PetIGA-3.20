@@ -1,0 +1,34 @@
+{
+  "family": "embedded_boundary",
+  "objective": "Classify every candidate paper by its PRIMARY method family and, for papers whose primary family is 'embedded_boundary', fill the screening row from the abstract only (spec: ROW_SCHEMA.md).",
+  "definition": "Fixed (stationary) geometry represented by a smooth indicator or domain field inside the governing equations, so the equations are solved on a simple domain: diffuse-domain method, smoothed-boundary method, diffuse-solid method, phase-field description of a FIXED domain, diffuse-interface treatment of boundary conditions on a stationary boundary.",
+  "include_terms": [
+    "diffuse domain",
+    "diffuse-domain",
+    "smoothed boundary",
+    "smoothed-boundary",
+    "diffuse solid",
+    "domain parameter",
+    "complex geometry phase field",
+    "diffuse interface boundary condition",
+    "embedded boundary phase field",
+    "indicator function boundary"
+  ],
+  "neighbour_families": [
+    "immersed_penalized: Brinkman or volume penalization also uses an indicator function, but adds a forcing or drag term that pushes the solution toward the boundary value; embedded_boundary rescales the equations by the domain field (psi times the equation, fluxes weighted by psi).",
+    "solid_as_phase: if the solid is a phase-field variable that evolves or obeys a phase equation (even if frozen in practice), it is solid_as_phase; if it is a given, fixed field, it is embedded_boundary."
+  ],
+  "boundaries": [
+    "PRIMARY-FAMILY RULE: a paper's family is the method the abstract names as the paper's OWN way of representing the fixed solid (or the interface, when there is no fixed solid). A method the paper only compares against or cites does not count.",
+    "Other families the paper also fits go in also_fits; the paper is classified once, under its primary family.",
+    "Application and physics are TAGS, not families: a snow or ice paper is classified by its method.",
+    "Out of scope (decision out_of_scope): no continuum or particle model and no measurement relevant to ice, vapor or interfaces; pure mathematics with no PDE model; papers outside physics, chemistry, materials science or engineering.",
+    "Reviews: classify by the methods they review, decision shortlist_candidate only if the review is specifically about this family."
+  ],
+  "budget": {
+    "abstracts_per_call": 20,
+    "max_repair_rounds": 2
+  },
+  "stop_condition": "Every paper in the batch has exactly one row.",
+  "report_format": "The rows only, as JSON in the required schema."
+}

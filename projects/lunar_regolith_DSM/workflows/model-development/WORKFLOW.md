@@ -52,15 +52,15 @@ other than its producer checks.
 
 | # | Stage | Agent or script | Input | Output | Check | Stop / escalate |
 |---|---|---|---|---|---|---|
-| M1 | Scope | beth-modeler | work order; `src/`, `include/`; library | `derivation/spec_problem.md` | verifier: `checks/m1_*.py` (Pint units, scaling numbers recomputed); `library_search.py quote` for each citation | gate G:Scope |
-| M2 | Selection | beth-modeler | `spec_problem.md` | `derivation/selection.md`, `derivation/citations.json` | quote check on every citation | gate G:Selection |
-| M3 | Derivation | beth-modeler | M1 and M2 outputs | `derivation/ledger.json`, `derivation/derivation.md` | verifier: `checks/m3_*.py` (reduction to `Residual_A1`, conservation, energy, units, each named operation, unlisted assumptions); `compare_doc18.py` (evaluation only) | gate G:Derivation |
-| M4 | Discretization | beth-modeler | ledger | `derivation/spec.md`, `derivation/code_map.json`, `derivation/mms/` | verifier: `checks/m4_*.py` (weak ↔ strong, symbolic Jacobian vs differentiated residual, dimensionless groups) | gate G:Discretization (spec frozen by hash) |
-| M5 | Test lock | beth-verifier | `spec.md`, `code_map.json`, `main` | `studies/<model>/tests/`, `tests.json` | every test runs; regressions pass on `main`; each test inside the run caps | gate G:Test lock (tests frozen by hash) |
-| M6 | Implementation | beth-modeler ⇄ tests; beth-model-foreman on failure | spec, test list | C code on `feat/<model>` | build; full Jacobian test; locked tests | loop limits (§3.3); dispute → user |
+| M1 | Scope | velma-modeler | work order; `src/`, `include/`; library | `derivation/spec_problem.md` | verifier: `checks/m1_*.py` (Pint units, scaling numbers recomputed); `library_search.py quote` for each citation | gate G:Scope |
+| M2 | Selection | velma-modeler | `spec_problem.md` | `derivation/selection.md`, `derivation/citations.json` | quote check on every citation | gate G:Selection |
+| M3 | Derivation | velma-modeler | M1 and M2 outputs | `derivation/ledger.json`, `derivation/derivation.md` | verifier: `checks/m3_*.py` (reduction to `Residual_A1`, conservation, energy, units, each named operation, unlisted assumptions); `compare_doc18.py` (evaluation only) | gate G:Derivation |
+| M4 | Discretization | velma-modeler | ledger | `derivation/spec.md`, `derivation/code_map.json`, `derivation/mms/` | verifier: `checks/m4_*.py` (weak ↔ strong, symbolic Jacobian vs differentiated residual, dimensionless groups) | gate G:Discretization (spec frozen by hash) |
+| M5 | Test lock | velma-verifier | `spec.md`, `code_map.json`, `main` | `studies/<model>/tests/`, `tests.json` | every test runs; regressions pass on `main`; each test inside the run caps | gate G:Test lock (tests frozen by hash) |
+| M6 | Implementation | velma-modeler ⇄ tests; fred-foreman on failure | spec, test list | C code on `feat/<model>` | build; full Jacobian test; locked tests | loop limits (§3.3); dispute → user |
 | M7 | Mutation | script `mutate.py` | branch, test list | `mutation.json` | each planted bug caught by at least one test | missed bug → verifier adds a test → user re-locks |
-| M8 | Performance | beth-modeler, measured by `perf.py` | branch | `perf.csv`, settings | all tests still pass after each change | review gate |
-| M9 | Write-up | beth-writer (+ student review) | ledger, spec, check and test results, `perf.csv` | `docs/model/<model>.md` | `check_doc.py`: every symbol defined before first use, every number traced to a file; citation check | gate G:Write-up |
+| M8 | Performance | velma-modeler, measured by `perf.py` | branch | `perf.csv`, settings | all tests still pass after each change | review gate |
+| M9 | Write-up | daphne-writer (+ student review) | ledger, spec, check and test results, `perf.csv` | `docs/model/<model>.md` | `check_doc.py`: every symbol defined before first use, every number traced to a file; citation check | gate G:Write-up |
 
 Each stage is described in full (what, why, how, done when, then) in the
 approved plan; the essentials are below.
@@ -274,7 +274,7 @@ approved plan; the essentials are below.
   12. performance choices;
   13. limitations.
 - **How:**
-  - beth-writer writes it from the files, not from memory;
+  - daphne-writer writes it from the files, not from memory;
   - `check_doc.py` checks that each symbol is defined before its first use and
     traces every number to a file;
   - a fresh-context "student" review reads only the document. It must redo the
@@ -286,7 +286,7 @@ approved plan; the essentials are below.
 ## 3. Agents
 
 All three new agents are defined in `workflows/model-development/agents/`.
-`beth-writer` is reused from `.claude/agents/`.
+`daphne-writer` is reused from `.claude/agents/`.
 - **Model:** all four run on `claude-opus-5-5`; Fable is not available
   (doc 25 §1.3).
 - **How they run:** headless (`claude -p`) through `scripts/agentlib.py`, with
@@ -298,7 +298,7 @@ All three new agents are defined in `workflows/model-development/agents/`.
   output paths, the evidence, and the open questions for the user.
 
 ```
-name:         beth-modeler
+name:         velma-modeler
 model:        claude-opus-5-5
 tools:        Read, Grep, Glob, Write, Edit, Bash
 skills:       library-search
@@ -316,7 +316,7 @@ context:      fresh per task; state passes through the run folder
 ```
 
 ```
-name:         beth-verifier
+name:         velma-verifier
 model:        claude-opus-5-5
 tools:        Read, Grep, Glob, Write, Edit, Bash
 skills:       none
@@ -331,7 +331,7 @@ context:      fresh per task
 ```
 
 ```
-name:         beth-model-foreman
+name:         fred-foreman
 model:        claude-opus-5-5
 tools:        Read, Grep, Glob, Write
 reads:        the run folder: test logs, the failing test, the spec section, the diff the
@@ -341,7 +341,7 @@ may not:      run anything; edit code, tests, specs or definitions
 context:      fresh per call; one decision per call
 ```
 
-`beth-writer` (existing general helper, `.claude/agents/beth-writer.md`, tools Read,
+`daphne-writer` (existing general helper, `.claude/agents/daphne-writer.md`, tools Read,
 Grep, Glob, Write) is called twice in M9, each time fresh: once to write the
 document, and once in review mode as the "student", given only the finished
 document.
@@ -358,11 +358,11 @@ user (owner)            approves the design, every gate, the test tolerances, th
     station scripts     one per stage: write the work order from a fixed template, call the
                         agent through agentlib.py, audit the transcript, run the checks,
                         retry once on a malformed result, write report.json
-      agents            beth-modeler, beth-verifier, beth-model-foreman, beth-writer
+      agents            velma-modeler, velma-verifier, fred-foreman, daphne-writer
 ```
 
 **Gates** (all blocking): G:Scope, G:Selection, G:Derivation, G:Discretization,
-G:Test lock, G:Write-up. At each gate the station calls `beth-model-foreman`
+G:Test lock, G:Write-up. At each gate the station calls `fred-foreman`
 once, with fresh context, to write `gates/<gate>.md`: what was produced, what the
 checks found, and the decisions the user must make, each as a direct question.
 A test added after an M7 mutation miss reopens G:Test lock, which blocks M8

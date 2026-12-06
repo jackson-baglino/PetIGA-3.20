@@ -1,0 +1,1 @@
+Self-test figure B caption, mean {mean_x2}.

@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S226_derive",
+  "goal": "derive",
+  "statement": "One operation, from S202 plus the S221, S223, S224 and S225 changes. RP_CA_90_undercut still fails. Main session correction (2026-12-05): the run is at -20 C. Over 1.4e5 s every node's wall gas share, phase-field profile and U_s are unchanged to every printed digit, and 1e4 times tighter tolerances give the same state. Creep would predict about 7 um of motion, so S225's creep conclusion does not apply: this is a stationary discrete solution. In it U_s is about -2e-4 in the wedge and -1.65e-4 at the free surface. By S225 S4 that is impossible with a positive-definite vapor mobility. Derive which term of the vapor flux J allows zero net flux despite this gradient. Prime suspect: the projected term weighted by (1 - a_s) along grad(phi) with G_n, in the wedge's interface band where a_s nears delta_a. Also rule the delta_w floor band and the h_m = W resolution (S222) in or out. Name the term. Derive one change that makes the vapor mobility positive definite on every path. Show: the lifted line re-wets under the kinetic law with Gibbs-Thomson; the no-gas contact is exact and the only stable state from 20 to 160 deg (keep S223); stored water is exactly conserved; the S221 leak bound holds at the coarsest mesh; the contact angle is recovered; fields stay in bounds; the passing tests are undisturbed; the 0.8M cap holds. Declare diagnostics as model outputs. If nothing works, name the term at fault.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

@@ -15,8 +15,8 @@ import agent_call as ac  # noqa: E402
 import agentlib  # noqa: E402
 
 USAGE = {"input_tokens": 10, "cache_creation_input_tokens": 200, "cache_read_input_tokens": 3000, "output_tokens": 40}
-B1_AGENTS = ("morty-reader", "beth-checker", "morty-blind-reader", "beth-synthesizer", "beth-skeptic",
-             "beth-recall-judge")
+B1_AGENTS = ("shaggy-reader", "velma-checker", "shaggy-blind-reader", "daphne-synthesizer", "scrappy-skeptic",
+             "scrappy-recall-judge")
 
 
 def stream(model, result):
@@ -46,19 +46,19 @@ class Definitions(unittest.TestCase):
         for name in B1_AGENTS:
             with self.subTest(name=name):
                 a = ac.load(name)
-                self.assertEqual(a["model"], ac.MODELS[name.split("-")[0]])
+                self.assertEqual(a["model"], ac.MODELS[name])
                 self.assertIn("## Your place in the line", a["system_prompt"])
                 self.assertTrue((ac.AGENTS / f"{name}.settings.json").exists(), "no permission file")
 
     def test_foreman_is_a_session_agent_with_its_guard(self):
-        a = ac.load("beth-foreman")
+        a = ac.load("fred-lit-foreman")
         self.assertTrue(a["session"])
         self.assertIn("foreman_bash_guard.py", json.dumps(a["hooks"]))
         self.assertTrue({"Edit", "Write", "Agent"} <= set(a["disallowed"]))
         sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         import foreman
-        d = foreman.definition()["beth-foreman"]
-        self.assertEqual(d["model"], ac.MODELS["beth"])
+        d = foreman.definition()["fred-lit-foreman"]
+        self.assertEqual(d["model"], ac.MODELS["fred-lit-foreman"])
         self.assertIn("hooks", d)
         self.assertEqual(d["skills"], ["lr-status"])
 
@@ -84,16 +84,16 @@ class Ledger(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_success_retry_and_failure(self):
-        m = ac.MODELS["morty"]
+        m = ac.MODELS["shaggy-reader"]
         with fake(ok(m, {"items": []})):
-            r, meta = ac.call(self.folder, "x", "blind", "morty-blind-reader", ledger=self.ledger, step="X1")
+            r, meta = ac.call(self.folder, "x", "blind", "shaggy-blind-reader", ledger=self.ledger, step="X1")
         self.assertEqual(r, {"items": []})
         self.assertEqual((meta["usage"], meta["attempts"]), (USAGE, 1))
         with fake(bad(m), ok(m, {"items": []})):
-            r, meta = ac.call(self.folder, "x", "blind", "morty-blind-reader", ledger=self.ledger, step="X1")
+            r, meta = ac.call(self.folder, "x", "blind", "shaggy-blind-reader", ledger=self.ledger, step="X1")
         self.assertEqual((r, meta["attempts"]), ({"items": []}, 2))
         with fake(bad(m), "not json"):
-            r, meta = ac.call(self.folder, "x", "blind", "morty-blind-reader", ledger=self.ledger, step="X1")
+            r, meta = ac.call(self.folder, "x", "blind", "shaggy-blind-reader", ledger=self.ledger, step="X1")
         self.assertIsNone(r)
         self.assertEqual(meta["exit"], 1)
         self.assertTrue(meta["error"])
@@ -107,31 +107,31 @@ class Ledger(unittest.TestCase):
         self.assertEqual(len(list((self.run / "transcripts" / "X1").glob("*.jsonl"))), 5)
 
     def test_worker_runs_with_auto_memory_off(self):
-        m = ac.MODELS["morty"]
+        m = ac.MODELS["shaggy-reader"]
         with fake(ok(m, {"items": []})) as run:
-            ac.call(self.folder, "x", "blind", "morty-blind-reader", ledger=self.ledger, step="X1")
+            ac.call(self.folder, "x", "blind", "shaggy-blind-reader", ledger=self.ledger, step="X1")
         self.assertEqual(run.call_args.kwargs["env"]["CLAUDE_CODE_DISABLE_AUTO_MEMORY"], "1")
 
     def test_wrong_model_or_schema_fails(self):
         with fake(ok("claude-opus-5-5", {"items": []}), ok("claude-opus-5-5", {"items": []})):
-            r, meta = ac.call(self.folder, "x", "blind", "morty-blind-reader", ledger=self.ledger, step="X1")
+            r, meta = ac.call(self.folder, "x", "blind", "shaggy-blind-reader", ledger=self.ledger, step="X1")
         self.assertIsNone(r)
         self.assertIn("session model", meta["error"])
-        m = ac.MODELS["morty"]
+        m = ac.MODELS["shaggy-reader"]
         with fake(ok(m, {"wrong": 1}), ok(m, {"wrong": 1})):
-            r, meta = ac.call(self.folder, "x", "blind", "morty-blind-reader", ledger=self.ledger, step="X1")
+            r, meta = ac.call(self.folder, "x", "blind", "shaggy-blind-reader", ledger=self.ledger, step="X1")
         self.assertIsNone(r)
 
     def test_command_has_system_prompt_tools_and_settings(self):
-        cmd = agentlib.command(ac.load("beth-skeptic"), "task", {}, settings="s.json")
+        cmd = agentlib.command(ac.load("scrappy-skeptic"), "task", {}, settings="s.json")
         self.assertEqual(cmd[cmd.index("--tools") + 1], "")
         self.assertIn("--system-prompt", cmd)
         self.assertEqual(cmd[cmd.index("--settings") + 1], "s.json")
         self.assertEqual(cmd[cmd.index("--setting-sources") + 1], "")
 
     def test_no_ledger_writes_nothing(self):
-        with fake(ok(ac.MODELS["morty"], {"items": []})):
-            ac.call(self.folder, "x", "blind", "morty-blind-reader")
+        with fake(ok(ac.MODELS["shaggy-reader"], {"items": []})):
+            ac.call(self.folder, "x", "blind", "shaggy-blind-reader")
         self.assertFalse(self.ledger.exists())
         self.assertEqual(ac.ledger_calls(self.ledger), [])
 

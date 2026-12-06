@@ -1,0 +1,23 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_search.py --query phase-field model ice sublimation deposition vapor diffusion --query snow metamorphism pore-scale simulation --query ice sintering coarsening curvature Gibbs-Thomson --query phase field regolith ice pore --query level set interface vapor deposition ice crystal growth --zotero-only --out runs/model-development/full-run/20261125-201254/steps/S001_search/candidates.json --max 25
+--- stdout
+query 1/5: arxiv 0, zotero 25
+query 2/5: arxiv 0, zotero 25
+query 3/5: arxiv 0, zotero 25
+query 4/5: arxiv 0, zotero 25
+query 5/5: arxiv 0, zotero 25
+{
+ "out": "runs/model-development/full-run/20261125-201254/steps/S001_search/candidates.json",
+ "queries": 5,
+ "records": 217,
+ "unique": 86,
+ "kept": 25,
+ "in_zotero": 25,
+ "arxiv_only": 0,
+ "zotero_only": 25,
+ "both": 0,
+ "has_pdf": 23,
+ "in_library": 14
+}
+
+--- stderr
+

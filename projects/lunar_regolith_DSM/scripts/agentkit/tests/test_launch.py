@@ -1,4 +1,4 @@
-"""Tests of the launcher with the fake `claude` (no model is called), on beth-mathematician and task T01.
+"""Tests of the launcher with the fake `claude` (no model is called), on velma-mathematician and task T01.
 
 Each scenario checks the verdict and the run record: PASS, FAIL, ABSTAIN, ERROR; the hooks really run through
 the composed settings; the audit catches a barrier that failed; PROVENANCE.md verifies against manifest.json;
@@ -19,7 +19,7 @@ import launch  # noqa: E402
 import provenance  # noqa: E402
 
 FAKE = KIT / "tests" / "fake_claude.py"
-AGENT, TASK = "beth-mathematician", "T01_heat_weak_form"
+AGENT, TASK = "velma-mathematician", "T01_heat_weak_form"
 
 
 class Scenarios(unittest.TestCase):
@@ -56,6 +56,11 @@ class Scenarios(unittest.TestCase):
         self.assertEqual(manifest["guard_blocks"], 0)
         schema = json.loads(argv[argv.index("--json-schema") + 1])
         self.assertNotIn("$schema", schema)      # found in the first real call: Claude Code rejects it
+        derivation = (run_dir / "workspace" / "derivation.md").read_text()     # written by the launcher
+        for part in ("## Symbols", "### S1. Weighted integral", "$$", "`check_s1` in `scratch/check.py`"):
+            self.assertIn(part, derivation)
+        self.assertEqual(manifest["format_problems"], [])
+        self.assertIn("format: no problems", (run_dir / "PROVENANCE.md").read_text())
 
     def test_wrong_answer_fails(self):
         verdict, run_dir, manifest, _ = self.run_scenario("wrong")
@@ -108,6 +113,19 @@ class Scenarios(unittest.TestCase):
         _, _, _, notes = self.run_scenario("pass")
         argv = notes[0]["argv"]
         self.assertIn("Bash(python scratch/*)", argv[argv.index("--allowedTools") + 1])
+
+    def test_no_tools_baseline(self):
+        with mock.patch.dict(os.environ, {"AGENTKIT_FAKE_SCENARIO": "answer_only",
+                                          "AGENTKIT_FAKE_LOG": str(self.log)}):
+            verdict, run_dir = launch.run_agent(AGENT, TASK, runs_root=self.tmp.name, fake=str(FAKE), no_tools=True)
+        manifest = json.loads((run_dir / "manifest.json").read_text())
+        argv = json.loads(self.log.read_text().splitlines()[0])["argv"]
+        self.assertEqual(verdict, "PASS", manifest["problems"])
+        self.assertEqual(argv[argv.index("--tools") + 1], "")
+        self.assertIn('"task_id"', argv[argv.index("-p") + 1])           # the work order is in the prompt
+        self.assertIn("single-prompt baseline", argv[argv.index("--system-prompt") + 1])
+        self.assertEqual(manifest["mode"], "baseline-no-tools")
+        self.assertTrue(run_dir.name.endswith("_baseline"))
 
     def test_stop_hook_sends_the_agent_back(self):
         verdict, _, manifest, notes = self.run_scenario("forgets")
@@ -343,6 +361,22 @@ class Settings(unittest.TestCase):
         s = launch.compose_settings(folder, Path(self.tmp.name) / "out.json")
         self.assertIn("Bash(python scratch/*)", s["permissions"]["allow"])
         self.assertIn("WebFetch", s["permissions"]["deny"])
+
+
+
+
+class GraderTimeoutTest(unittest.TestCase):
+    def test_a_grader_timeout_is_a_failed_check_not_a_crash(self):
+        """2026-11-26: a model grader that ran past the limit crashed the line runner with a traceback."""
+        with tempfile.TemporaryDirectory() as tmp:
+            grader = Path(tmp) / "grade.py"
+            grader.write_text("import time\ntime.sleep(5)\n")
+            answer = Path(tmp) / "answer.json"
+            answer.write_text("{}")
+            with mock.patch.object(launch, "GRADER_TIMEOUT_S", 1):
+                g = launch.run_grader(grader, answer)
+        self.assertFalse(g["pass"])
+        self.assertEqual(g["checks"][0]["check"], "grader finished in time")
 
 
 if __name__ == "__main__":

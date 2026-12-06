@@ -1,0 +1,104 @@
+{
+ "id": "F1_half",
+ "claim": "As F1, at half the interface width (eps = 0.4292 um, mesh doubled; the model reads eps from the solver). With F1 it checks that the model's phase-field parameters follow its own equations as the width changes: the kinetic resistance R - l/D must stay near beta' at both widths (added 2026-11-24). Kinetic gate within 12 % as in F1 (reference A1 at this width: 1.020; a copy of A1 whose relaxation time scales as eps instead of eps^2: 2.055, though it passes F1).",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 20.0,
+  "grid": [
+   1400,
+   1,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 4200,
+  "dofs_per_rank": 4200
+ },
+ "started": "20261124-163248",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261124-163122/fullrun2_S060_air_fraction_clamped/F1_half/20261124-163248_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261124-163122/fullrun2_S060_air_fraction_clamped/F1_half/runs/fr_F1_1D_L140um_N1400_eps0.43um/2026-11-24__16.32.48_fr_F1_front_6e4s_md_F1_half",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261124-163122/fullrun2_S060_air_fraction_clamped/F1_half/runs/fr_F1_1D_L140um_N1400_eps0.43um/2026-11-24__16.32.48_fr_F1_front_6e4s_md_F1_half",
+  "L": 0.00014,
+  "drho": 8.486852763373194e-07,
+  "s_start": 2.0000000000000032e-05,
+  "s_end": 2.4059165403451404e-05,
+  "t_end": 60026.87247984238,
+  "window_t": [
+   12093.604378093629,
+   20082.482395051753,
+   28071.36041200988,
+   36060.238428968005,
+   44049.11644592613,
+   52037.99446288426,
+   60026.87247984238
+  ],
+  "l_mid_um": [
+   118.92350588235348,
+   118.38369341082318,
+   117.84277090754641,
+   117.30073021618658,
+   116.75756440000015,
+   116.2132669823805
+  ],
+  "v_measured": [
+   6.750131236007292e-11,
+   6.763968500762437e-11,
+   6.777920663862487e-11,
+   6.791962120909445e-11,
+   6.806087944029557e-11,
+   6.820291541656592e-11
+  ],
+  "v_predicted": [
+   6.790782199818064e-11,
+   6.805014492381078e-11,
+   6.819336018083127e-11,
+   6.833747744767607e-11,
+   6.848250620031327e-11,
+   6.862845591139491e-11
+  ],
+  "v_ratio": [
+   0.994013802443574,
+   0.993968272710573,
+   0.993926776139082,
+   0.9938854014782509,
+   0.9938432924930576,
+   0.9937993578730899
+  ],
+  "max_abs_ratio_err": 0.006200642126910072,
+  "tol": 0.08,
+  "slope_times_D": 0.9857384636188541,
+  "slope_tol": 1.0,
+  "intercept_over_beta": 1.0233569715097355,
+  "kinetic_over_beta": [
+   1.011167937272213,
+   1.0112298578350285,
+   1.0112838406818918,
+   1.0113372266478693,
+   1.0113916098441287,
+   1.0114490081400327
+  ],
+  "max_abs_kinetic_err": 0.01144900814003269,
+  "kin_tol": 0.12,
+  "pass": true,
+  "exit": 0
+ },
+ "pass": true,
+ "wall_seconds": 5.4
+}

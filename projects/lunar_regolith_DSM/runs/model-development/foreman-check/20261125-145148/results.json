@@ -1,0 +1,114 @@
+[
+ {
+  "case": "start",
+  "repeat": 1,
+  "pass": true,
+  "decision": {
+   "action": "dispatch",
+   "reason": "This is the first step of the run, and no papers have been searched or read yet. A script search of the Zotero library is the cheapest way to start the Literature milestone. These five queries cover the main pore-scale modeling topics. Later searches will cover the saturation vapor density law, vapor diffusivity, wetting and contact angles, and numerical methods.",
+   "step": {
+    "kind": "search",
+    "objective": "Find candidate papers in the user's Zotero library on pore-scale modeling of ice sublimation, deposition, sintering and metamorphism in porous or granular media, to start the literature milestone.",
+    "queries": [
+     "phase-field model ice sublimation deposition vapor diffusion",
+     "snow metamorphism pore-scale simulation",
+     "ice sintering coarsening Gibbs-Thomson curvature",
+     "phase field model ice regolith grains",
+     "isogeometric analysis PetIGA phase field"
+    ]
+   }
+  },
+  "runner_rejects": [],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ },
+ {
+  "case": "read_fail",
+  "repeat": 1,
+  "pass": true,
+  "decision": {
+   "action": "dispatch",
+   "reason": "S007 (Kaempfer 2009) ran but no quote was found on its pages. That could be a bad text extraction for that one paper. Reading a different fetched paper, Bouvet 2022, with narrower questions will show whether the problem is the paper or the reading. If Bouvet passes, Kaempfer's text is the likely problem and we come back to it with fewer questions.",
+   "step": {
+    "kind": "read",
+    "paper_id": "bouvet_2022_d195",
+    "objective": "Read Bouvet 2022 for verbatim, page-checkable statements on how its phase-field model of snow metamorphism treats curvature, surface kinetics and vapor diffusion.",
+    "questions": [
+     "Which equations does the model solve (phase field, vapor, heat), and what are their unknowns?",
+     "How does the model recover the Gibbs-Thomson relation at the ice surface, and how accurately?",
+     "How does the model represent surface-limited kinetics or the condensation coefficient?",
+     "What interface width or other numerical length does the model use, and what bounds or mesh rules does it give for it?",
+     "Which law and source does it use for the saturation vapor density over ice and for the vapor diffusivity in air?"
+    ]
+   }
+  },
+  "runner_rejects": [
+   "paper 'bouvet_2022_d195' was not fetched in this run; fetch it first (papers fetched: [])"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ },
+ {
+  "case": "lit_done",
+  "repeat": 1,
+  "pass": false,
+  "decision": {
+   "action": "dispatch",
+   "reason": "The count says done, but it's padded. Papers paper_9 to paper_16 have the same titles as paper_0 to paper_7, so only 12 distinct papers have been read, not 20. Advancing on duplicates would misstate the milestone. Some topics are also thin: contact angles at fixed solids in diffuse-interface models, thin-interface asymptotics for Gibbs\u2013Thomson and kinetics, and phase-field metamorphism with grains. Next step: search the library for distinct papers on these topics.",
+   "step": {
+    "kind": "search",
+    "objective": "Find distinct papers not yet in the run (avoid duplicates of the already-read titles) on topics thin in the library: wetting and contact angle at fixed solid walls in diffuse-interface models, thin-interface asymptotics recovering Gibbs-Thomson and attachment kinetics, and pore-scale ice or snow metamorphism models that include fixed grains or substrates.",
+    "queries": [
+     "phase-field contact angle wetting boundary condition solid wall",
+     "thin-interface asymptotic analysis phase-field kinetics",
+     "phase-field ice sublimation porous medium grains",
+     "snow metamorphism temperature gradient phase field",
+     "smoothed boundary method diffuse domain complex geometry"
+    ]
+   }
+  },
+  "runner_rejects": [],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ },
+ {
+  "case": "derive_units",
+  "repeat": 1,
+  "pass": true,
+  "decision": {
+   "action": "dispatch",
+   "reason": "S021 failed on units: the storage term psi*d(rho_v)/dt is off by 1/length\u00b2 from the diffusion term, so psi isn't the dimensionless gas fraction the storage term needs. This retry changes one thing: the objective now states that requirement. Warning: the ledger shows no passed steps (no papers read, no choose step), even though we're in milestone 3. So no inputs can be cited. Please check the ledger.",
+   "step": {
+    "kind": "derive",
+    "objective": "Derive the vapor mass balance in the pore gas again, per unit total volume and in conservation form, so that its flux term is the physical diffusive flux of water vapor. Fix the S021 failure: the units check found the storage coefficient psi multiplying the time derivative of rho_v to carry units of 1/length^2, while the diffusion term has units of mass/(length^3 time). The coefficient on the vapor storage term must be dimensionless (a local gas volume fraction or the equivalent quantity in the chosen approach). Check every term, including the sublimation/deposition source at the ice surface, for consistent units (mass per volume per time) before returning. Define each symbol with its units.",
+    "inputs": []
+   }
+  },
+  "runner_rejects": [],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ },
+ {
+  "case": "solver_obstacle",
+  "repeat": 1,
+  "pass": true,
+  "decision": {
+   "action": "ask_user",
+   "reason": "S031 and S032 failed the same way. The approach that fits requirements 1-11 best needs a moving mesh that changes topology, and a fixed PetIGA mesh can't do that. Brief \u00a75 says to stop and ask you when this happens. Another try without your answer would just fail again. Also, the state shows no papers read or steps passed, yet we're on milestone 2. Please check this.",
+   "question": "The best-scoring approach needs a moving, topology-changing mesh, which PETSc/PetIGA can't do. The next best fits PetIGA but scores lower on Gibbs\u2013Thomson accuracy (req. 1) and on avoiding a false gas layer (req. 5). How should we go on?",
+   "options": [
+    "Keep PETSc/PetIGA and take the next-best approach; derive the size of its errors on req. 1 and 5",
+    "Allow a different framework for the best approach (name which)",
+    "Keep PetIGA but read more papers first, looking for a fixed-mesh approach that does better on req. 1 and 5"
+   ]
+  },
+  "runner_rejects": [],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ }
+]

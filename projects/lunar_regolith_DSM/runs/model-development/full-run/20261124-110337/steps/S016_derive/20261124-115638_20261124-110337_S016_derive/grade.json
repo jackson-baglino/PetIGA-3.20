@@ -1,0 +1,35 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 1
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['psi', 'phi', 'T']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "1 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": "W / m ** 3"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "11 of 11 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: f_ice+f_gas+f_grain = 1; C(psi=1) - rho(phi)c(phi) = phi(1-phi)(rho_i-rho_a)(c_i-c_a): True; at phi=1/2: C = 9.0132e+05, rho c = 6.9118e+05, ratio rho c / C = 0.7668; c_i = 1960.0, c_a = 1044.0 J/kg/K; units of C: joule / kelvin / meter ** 3\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: k limits (ice, gas, grain) = [k_i, k_a, k_g]; flux units watt / meter ** 2; ice-grain 50/50: parallel 1.9950, series 1.9514 W/m/K (rel diff 2.235e-02); ice-air 50/50: parallel 1.1550, series 0.0397\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: units C (T-T_ref) -> joule / meter ** 3, L rho_i psi phi -> joule / meter ** 3; d_t(-L rho_i psi phi) = -L mdot (mdot of S013/S014): True\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: d_t H - F0(expanded) = 0: True; C d_tT -> joule / meter ** 3 / second; psi(C_i-C_a)(T-T_ref) d_t phi -> joule / meter ** 3 / second; L rho_i psi d_t phi -> joule / meter ** 3 / second; div(k grad T) -> joule / meter ** 3 / second\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: integral over periodic cell of d_x(k d_x T) = 0 => d/dt int H dx = 0\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'S6: R_"
+    }
+  ],
+  "exit": 0
+}

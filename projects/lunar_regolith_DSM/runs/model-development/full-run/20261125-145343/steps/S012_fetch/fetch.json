@@ -1,0 +1,115 @@
+{
+ "made": "2026-11-25T16:05:14",
+ "tool": "lit_fetch.py",
+ "candidates": "runs/model-development/full-run/20261125-145343/steps/S001_search/candidates.json",
+ "candidates_sha256": "8c537455862af89d75332723f714ce37b1bf7344a9719494726aa6127ca1129f",
+ "picks": [
+  "c15",
+  "c06",
+  "c09",
+  "c21"
+ ],
+ "dry_run": false,
+ "zotero_only": true,
+ "statuses": {
+  "added": 4
+ },
+ "papers": [
+  {
+   "pick": "c15",
+   "status": "added",
+   "id": "c15",
+   "title": "Growth kinetics and morphology of snowflakes in supersaturated atmosphere using a three-dimensional phase-field model",
+   "doi": "10.1103/physreve.96.022803",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "HZZ2I3YT",
+   "sha256": "978c6319ba119c6f0fd0998006529e0cb1fe0ceccd4a0a70d6867b70839f2b5f",
+   "size": 2439656,
+   "doi_used": "10.1103/physreve.96.022803",
+   "paper_id": "demange_2017_0dfe",
+   "metadata_source": "crossref",
+   "pages": 13,
+   "equations": 13,
+   "numbered_equations": 10,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c06",
+   "status": "added",
+   "id": "c06",
+   "title": "Toward a Comprehensive Model of Snow Crystal Growth: 3. The Correspondence Between Ice Growth from Water Vapor and Ice Growth from Liquid Water",
+   "doi": "10.48550/arxiv.1407.0740",
+   "arxiv_id": "1407.0740",
+   "source": "zotero",
+   "zotero_attachment_key": "YXYX67I7",
+   "sha256": "cb033268aca70d360f86655de499a3504a54948c4fb07ec1d7692d5dacf96663",
+   "size": 349642,
+   "doi_used": "10.48550/arxiv.1407.0740",
+   "paper_id": "libbrecht_2014_e4b4",
+   "metadata_source": "arxiv-api",
+   "pages": 8,
+   "equations": 9,
+   "numbered_equations": 6,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c09",
+   "status": "added",
+   "id": "c09",
+   "title": "The Microstructural Evolution of Water Ice in the Solar System Through Sintering",
+   "doi": "10.1029/2018je005773",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "ADDVCRTV",
+   "sha256": "38ef943a879ba5f6192144c9ff0e4e8378e6ff3bf2cefcc842c715b959116272",
+   "size": 2218637,
+   "doi_used": "10.1029/2018je005773",
+   "paper_id": "molaro_2019_079b",
+   "metadata_source": "crossref",
+   "pages": 34,
+   "equations": 41,
+   "numbered_equations": 41,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c21",
+   "status": "added",
+   "id": "c21",
+   "title": "Sintering and sublimation of micrometre-sized water-ice particles: the formation of surface crusts on icy Solar System bodies",
+   "doi": "10.1093/mnras/sty1839",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "GJZAYPDG",
+   "sha256": "4c91347683bd6c8f5d3c890278c10f2a5fa612fafc2318dd187f79bc08385c69",
+   "size": 7119478,
+   "doi_used": "10.1093/mnras/sty1839",
+   "paper_id": "gundlach_2018_c403",
+   "metadata_source": "crossref",
+   "pages": 16,
+   "equations": 20,
+   "numbered_equations": 20,
+   "failed_pages": 0
+  }
+ ],
+ "index": {
+  "papers": 25,
+  "n_chunks": 11635,
+  "by_kind": {
+   "claim": {
+    "chunks": 230,
+    "papers": 9
+   },
+   "equation": {
+    "chunks": 1390,
+    "papers": 25
+   },
+   "page": {
+    "chunks": 10015,
+    "papers": 25
+   }
+  },
+  "built_at": "2026-11-25T16:05:14",
+  "files_sha256": "96a02608bebf4d236b97f5ceb11da65691a2621cb6cf69c4ab51312bdadd9c24"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "made": "2026-11-24T11:04:18",
+ "tool": "lit_fetch.py",
+ "candidates": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S001_search/candidates.json",
+ "candidates_sha256": "bc0ed98a36941eefaf58c5ee371cc1fdbb7cbaf94b54ee44ddf0fa068ced7bf8",
+ "picks": [
+  "c02",
+  "c01",
+  "c03",
+  "c05"
+ ],
+ "dry_run": false,
+ "statuses": {
+  "already_in_library": 4
+ },
+ "papers": [
+  {
+   "pick": "c02",
+   "status": "already_in_library",
+   "id": "c02",
+   "title": "Phase-field modeling of dry snow metamorphism",
+   "doi": "10.1103/physreve.79.031502",
+   "arxiv_id": null,
+   "paper_id": "kaempfer_plapp_2009"
+  },
+  {
+   "pick": "c01",
+   "status": "already_in_library",
+   "id": "c01",
+   "title": "A Phase-Field Model for Wet Snow Metamorphism",
+   "doi": "10.1021/acs.cgd.4c00539",
+   "arxiv_id": "2407.21213",
+   "paper_id": "moure_fu_2024"
+  },
+  {
+   "pick": "c03",
+   "status": "already_in_library",
+   "id": "c03",
+   "title": "The diffuse solid method for wetting and multiphase fluid simulations in complex geometries",
+   "doi": "10.1063/5.0267171",
+   "arxiv_id": "2504.19941",
+   "paper_id": "oktasendra_2025_acc8"
+  },
+  {
+   "pick": "c05",
+   "status": "already_in_library",
+   "id": "c05",
+   "title": "Numerical Modeling of Localized Corrosion Using Phase-Field and Smoothed Boundary Methods",
+   "doi": "10.1149/2.0701810jes",
+   "arxiv_id": null,
+   "paper_id": "chadwick_2018_c8fb"
+  }
+ ],
+ "index": null
+}

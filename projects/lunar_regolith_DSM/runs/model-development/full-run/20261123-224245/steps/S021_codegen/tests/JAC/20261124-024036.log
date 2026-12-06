@@ -1,0 +1,121 @@
+
+=========================================================================
+  Lunar regolith DSM simulation workflow
+  Project root : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM
+  Geometry     : fr_JAC_sinterpair  (/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/geometry/full_run/fr_JAC_sinterpair.opts)
+  Experiment   : dtlad60_T-20_sealed_ac1e-3_dt2tau  (/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/experiment/dtmax/dtlad60_T-20_sealed_ac1e-3_dt2tau.opts)
+  Title        : md_JAC
+=========================================================================
+------------------------------------------------------------
+Grid from -Nx/-Ny/-Nz; ranks set by LUNAR_NPROCS: Nx=198, Ny=149, Nz=1
+Total DoFs:     3 × Nx × Ny × Nz = 88506
+Target/core:    200000 DoFs
+Chosen NPROCS:  1  (cap: 12 logical cores)
+------------------------------------------------------------
+
+--- Compiling ---
+Project root: /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM
+make: Nothing to be done for `all'.
+✅ Compilation successful.
+
+--- Creating output folder ---
+Output folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S021_codegen/tests/JAC/runs/fr_JAC_sinterpair/2026-11-24__02.40.36_dtlad60_T-20_sealed_ac1e-3_dt2tau_md_JAC
+
+--- Staging output folder ---
+  Copied postprocess/ → /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S021_codegen/tests/JAC/runs/fr_JAC_sinterpair/2026-11-24__02.40.36_dtlad60_T-20_sealed_ac1e-3_dt2tau_md_JAC/postprocess/ (scratch/ excluded)
+✅ Staging complete.
+
+--- Running simulation ---
+Executable   : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/lunar_regolith_dsm
+Solver       : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/solver.opts
+Geometry     : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/geometry/full_run/fr_JAC_sinterpair.opts
+Experiment   : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/experiment/dtmax/dtlad60_T-20_sealed_ac1e-3_dt2tau.opts
+Output path  : /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S021_codegen/tests/JAC/runs/fr_JAC_sinterpair/2026-11-24__02.40.36_dtlad60_T-20_sealed_ac1e-3_dt2tau_md_JAC
+Processes    : 1
+
+Extra opts   : -residual_model generated -generated_model candidate -test_generated 1 -psi_file studies/full_run/data/JAC/psi.dat
+Running on 1 processes.
+
+
+  -beta_sub0 override: 9.9000e+05 -> 7.9408e+06 (factor 0.12)
+
+================================================================================
+ GENERATED MODEL candidate  (model.json sha256 fe823770c7eaecb540a2a059884cd4bb45b2b77cbbc74f8b7173343f0d73f538)
+   fields: phi [1] T [K] rho_v [kg/m^3]
+   param temp0          = -2.0000000000e+01
+   param phase_lo       = -5.0000000000e-02
+   param phase_hi       = 1.0500000000e+00
+   param T_abs0         = 2.7315000000e+02
+   param T0             = 2.5315000000e+02
+   param rho_i          = 9.1900000000e+02
+   param rho_a          = 1.3410000000e+00
+   param C_i            = 1.8012400000e+06
+   param C_a            = 1.4000040000e+03
+   param C_g            = 2.4360000000e+06
+   param k_i            = 2.2900000000e+00
+   param k_a            = 2.0000000000e-02
+   param k_g            = 1.7000000000e+00
+   param L_sub          = 2.8300000000e+06
+   param D_v            = 1.8979543001e-05
+   param rho_vs         = 8.4868527712e-04
+   param b_vs           = 6.2000000000e-01
+   param ashrae_K0      = -5.8650000000e+03
+   param ashrae_K2      = 1.3750000000e-02
+   param ashrae_K3      = -3.4030000000e-05
+   param ashrae_K4      = 2.6970000000e-08
+   param ashrae_K5      = 6.9180000000e-01
+   param eps            = 8.5840000000e-07
+   param tau_sub        = 5.8580105434e+03
+   param alpha_src      = 7.8151915710e+05
+   param cos_theta      = 0.0000000000e+00
+   aux psi from studies/full_run/data/JAC/psi.dat: range [2.06115e-09, 1]
+   dim 2, planar
+
+ TEST_GENERATED model candidate sha256 fe823770c7eaecb540a2a059884cd4bb45b2b77cbbc74f8b7173343f0d73f538 fields 3 aux_file 1
+ TEST_GENERATED range phi      [2.500000e-01, 7.500000e-01]  rate 5.000e-04
+ TEST_GENERATED range T        [-2.100000e+01, -1.900000e+01]  rate 1.000e-03
+ TEST_GENERATED range rho_v    [7.638167e-04, 9.335538e-04]  rate 1.697e-07
+ TEST_GENERATED jacobian U    phi      worst ||Jv-FD||/||Jv|| = 3.765152e-08
+ TEST_GENERATED jacobian U    T        worst ||Jv-FD||/||Jv|| = 9.225747e-09
+ TEST_GENERATED jacobian U    rho_v    worst ||Jv-FD||/||Jv|| = 3.458924e-09
+ TEST_GENERATED jacobian U_t  phi      worst ||Jv-FD||/||Jv|| = 2.566202e-16
+ TEST_GENERATED jacobian U_t  T        worst ||Jv-FD||/||Jv|| = 7.182299e-13
+ TEST_GENERATED jacobian U_t  rho_v    worst ||Jv-FD||/||Jv|| = 1.120086e-15
+ TEST_GENERATED jacobian both phi      worst ||Jv-FD||/||Jv|| = 1.830581e-10
+ TEST_GENERATED jacobian both T        worst ||Jv-FD||/||Jv|| = 9.258446e-09
+ TEST_GENERATED jacobian both rho_v    worst ||Jv-FD||/||Jv|| = 3.265956e-09
+WARNING! There are options you set that were not used!
+WARNING! could be spelling mistake, etc!
+There are 21 unused database options. They are:
+Option left: name:-ksp_atol value: 1e-30 source: file
+Option left: name:-ksp_converged_reason value: ::failed source: file
+Option left: name:-ksp_gmres_restart value: 200 source: file
+Option left: name:-ksp_max_it value: 1000 source: file
+Option left: name:-ksp_rtol value: 1e-08 source: file
+Option left: name:-ksp_type value: bcgs source: file
+Option left: name:-Lz value: 0 source: file
+Option left: name:-Nz value: 1 source: file
+Option left: name:-pc_asm_overlap value: 1 source: file
+Option left: name:-pc_type value: asm source: file
+Option left: name:-snes_atol value: 1e-06 source: file
+Option left: name:-snes_converged_reason value: ::failed source: file
+Option left: name:-snes_linesearch_type value: basic source: file
+Option left: name:-snes_max_it value: 50 source: file
+Option left: name:-snes_rtol value: 1e-06 source: file
+Option left: name:-snes_stol value: 1e-06 source: file
+Option left: name:-snes_type value: newtonls source: file
+Option left: name:-sub_pc_factor_levels value: 3 source: file
+Option left: name:-sub_pc_type value: ilu source: file
+Option left: name:-ts_alpha_radius value: 0.5 source: file
+Option left: name:-vi_bounds value: 0 source: file
+✅ Simulation completed successfully.
+
+--- Copying source code ---
+✅ Source code copied to /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S021_codegen/tests/JAC/runs/fr_JAC_sinterpair/2026-11-24__02.40.36_dtlad60_T-20_sealed_ac1e-3_dt2tau_md_JAC/src
+
+=========================================================================
+  ✅ Workflow completed successfully
+  Results: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S021_codegen/tests/JAC/runs/fr_JAC_sinterpair/2026-11-24__02.40.36_dtlad60_T-20_sealed_ac1e-3_dt2tau_md_JAC
+  Figures: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261123-224245/steps/S021_codegen/tests/JAC/runs/fr_JAC_sinterpair/2026-11-24__02.40.36_dtlad60_T-20_sealed_ac1e-3_dt2tau_md_JAC/plots
+=========================================================================
+

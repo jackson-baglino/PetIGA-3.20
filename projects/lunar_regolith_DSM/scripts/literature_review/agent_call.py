@@ -21,7 +21,11 @@ DEFS = PROJECT / "workflows" / "literature-review" / "agents"
 AGENTS = PROJECT / ".claude" / "permissions" / "literature-review" / "agents"
 SCHEMAS = PROJECT / "workflows" / "literature-review" / "schemas"
 PROMPTS = PROJECT / "workflows" / "literature-review" / "prompts"
-MODELS = {"morty": "claude-sonnet-5-5", "beth": "claude-opus-5-5", "jerry": "claude-haiku-5-5"}
+# Each agent's pinned model, by full name (the names no longer carry the model family; 2026-11-25).
+MODELS = {"shaggy-reader": "claude-sonnet-5-5", "shaggy-blind-reader": "claude-sonnet-5-5",
+          "velma-checker": "claude-opus-5-5", "fred-lit-foreman": "claude-opus-5-5",
+          "scrappy-recall-judge": "claude-opus-5-5", "scrappy-skeptic": "claude-opus-5-5",
+          "daphne-synthesizer": "claude-opus-5-5"}
 
 
 def prompt(name, **fields):
@@ -32,9 +36,9 @@ def prompt(name, **fields):
 
 
 def load(agent):
-    """The agent's definition; its model must be the one MODELS pins for its name prefix."""
+    """The agent's definition; its model must be the one MODELS pins for it."""
     a = agentlib.load_agent(DEFS / f"{agent}.md", agent)
-    if a["model"] != MODELS[agent.split("-")[0]]:
+    if a["model"] != MODELS[agent]:
         raise agentlib.AgentError(f"{agent}: model {a['model']} differs from MODELS")
     return a
 

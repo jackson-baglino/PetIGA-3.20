@@ -1,0 +1,9 @@
+# Full-run acceptance test D1_series. 1D bar, 100 um, 2000 quadratic elements (h = 0.05 um);
+# 2002 nodes x 3 = 6,006 unknowns (1D on one rank may be smaller). Pore | grain | pore from
+# tests/setup_layers.py. No ice: -eps is unused.
+-dim 1
+-Lx 1.0e-4
+-Nx 2000
+-periodic 0
+-eps 8.584e-7
+-delt_t 1.0e-7

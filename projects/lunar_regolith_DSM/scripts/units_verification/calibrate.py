@@ -167,7 +167,7 @@ def main(argv=None):
     result.update({"read_failures": failed + failed2})
     uvlib.write_json(rdir / f"calibration{suffix}.json", result)
     uvlib.update_manifest(rdir, f"C0{suffix}", {
-        "agents": {n: agents.load_agent(n)["sha256"] for n in ("morty-unit-reader", "beth-unit-checker")},
+        "agents": {n: agents.load_agent(n)["sha256"] for n in ("shaggy-unit-reader", "velma-unit-checker")},
         "table_sha256": uvlib.sha256(a.table), "planted_table_sha256": uvlib.sha256(cdir / "units_planted.md"),
         "criteria": result["criteria"], "control_false_alarms": result["control_false_alarms"],
         "verdict": "pass" if result["pass"] else "below threshold"}, a.allow_dirty)

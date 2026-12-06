@@ -1,0 +1,335 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 31
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'rho_v', 'T_K', 'pore_mask', 'S_g', 'w_wt', 'sig_g', 'a_r', 'lam_s', 'kap', 'phi_e', 'dphi_e', 'a_s', 'f_ice', 'f_gas', 'm_t', 'C_v', 'e_t', 'k_v', 'G_n', 'J_x', 'J_y', 'J_z', 'D_v', 'dm_dt', 'de_dt', 'F_wet', 'tau_phi', 'G_lim', 'f_dw', 'g_tl', 'U_s', 'lam_c', 'I_c', 'g_b', 'u_c', 'phi_b', 'rho_vc', 'T_c']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "31 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 8",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 8 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 9",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 9 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 10",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 10 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 11",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 11 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 12",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 12 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 13",
+      "pass": true,
+      "details": "J / K / m ** 3"
+    },
+    {
+      "check": "equation 13 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 14",
+      "pass": true,
+      "details": "J / m ** 3"
+    },
+    {
+      "check": "equation 14 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 15",
+      "pass": true,
+      "details": "W / K / m"
+    },
+    {
+      "check": "equation 15 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 16",
+      "pass": true,
+      "details": "K * kg / m ** 3"
+    },
+    {
+      "check": "equation 16 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 17",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 17 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 18",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 18 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 19",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 19 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 20",
+      "pass": true,
+      "details": "kg / m ** 3 / s"
+    },
+    {
+      "check": "equation 20 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 21",
+      "pass": true,
+      "details": "J / m ** 3 / s"
+    },
+    {
+      "check": "equation 21 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 22",
+      "pass": true,
+      "details": "kg / m ** 3 / s"
+    },
+    {
+      "check": "equation 22 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 23",
+      "pass": true,
+      "details": "W / m ** 3"
+    },
+    {
+      "check": "equation 23 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 24",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 24 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 25",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 25 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 26",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 26 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 27",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 27 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 28",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 28 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 29",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 29 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 30",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 30 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 31",
+      "pass": true,
+      "details": "K"
+    },
+    {
+      "check": "equation 31 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "12 of 14 steps; [{'step': 'S1', 'function': None, 'rerun': 'no check named'}, {'step': 'S2', 'function': None, 'rerun': 'no check named'}, {'step': 'S3', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: kappa in [0.000000, 0.999999] (< 1) ; min(1 - kappa) = 1.500e-06 ; lambda in [0.500000, 1.000000] ; lambda = 1 for S >= delta_w: True ; a >= 0: True ; a <= 1 - delta_w: True\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': '1,S) - w| = 2.2e-16 ; min(phi_e) = 0.0e+00 ; max(phi_e - w) = 2.2e-16\\nS2: S=1 identity, max|phi_e - phi| over phi in [-0.3,1.3] = 0.0e+00 ; dphi_e = 1: True\\nS2: min dphi_e/dphi over grid = 7.500e-07 (> 0, strictly increasing) ; min / delta_w = 0.750\\nS2: max |dphi_e - central difference| = 2.50e-04 (kinks of r_delta and round-off of the 1e-9 step)\\nS2: phi <= S - delta_w: max|phi_e - phi| = 0.0e+00\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: 4200260 states, round trip max |phi_b - phi| = 1.08e-10 ; max |phi_b - phi| * min slope = 1.81e-16 ; max |f_ice(phi_b) - f_ice| = 1.11e-16 ; volume f_ice + f_gas - w: max 0.0e+00 ; phi_b in [0,1]: True ; time 0.53 s\\nS4: harness pore nodes (S=1): max|phi_b - I| = 0.0e+00 ; grain nodes (S=0, I=0): phi_b = 0.0e+00\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': \"r wall area = 4.999e-06 h ; max |f_ice - I_h| = 5.000e-07 = 0.500 delta_w\\nS3: 200 "
+    }
+  ],
+  "exit": 0
+}

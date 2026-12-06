@@ -1,0 +1,62 @@
+{
+ "id": "JAC",
+ "claim": "The generated Jacobian of the candidate model matches central finite differences in U, U_t and both (worst relative difference below 1e-6) on a random state. A grain field (two disks) is read, so the terms in psi and grad psi are differentiated too. Only the Jacobian is graded: the self-test also prints the residual's difference from the current model when the field count matches, which a new model is expected to differ from (found when the locked JAC ran on a calibration copy, 2026-11-23).",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 10.0,
+  "grid": [
+   198,
+   149,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 88506,
+  "dofs_per_rank": 88506
+ },
+ "started": "20261128-122213",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S108_codegen/tests/JAC/20261128-122213_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S108_codegen/tests/JAC/runs/fr_JAC_sinterpair/2026-11-28__12.22.13_dtlad60_T-20_sealed_ac1e-3_dt2tau_md_JAC",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S108_codegen/tests/JAC/runs/fr_JAC_sinterpair/2026-11-28__12.22.13_dtlad60_T-20_sealed_ac1e-3_dt2tau_md_JAC",
+  "residual": {},
+  "jacobian": {
+   "U/psi_s": 2.15429e-09,
+   "U/phi": 1.484614e-06,
+   "U/rho_v": 4.131416e-07,
+   "U/T_K": 1.42647e-06,
+   "U_t/psi_s": 0.0,
+   "U_t/phi": 2.67762e-16,
+   "U_t/rho_v": 2.65104e-16,
+   "U_t/T_K": 3.695537e-10,
+   "both/psi_s": 2.153651e-09,
+   "both/phi": 1.154182e-08,
+   "both/rho_v": 1.744708e-08,
+   "both/T_K": 1.429019e-06
+  },
+  "residual_tol": 1e+300,
+  "jacobian_tol": 1e-06,
+  "residual_pass": true,
+  "jacobian_pass": false,
+  "pass": false,
+  "exit": 1
+ },
+ "pass": false,
+ "wall_seconds": 24.6
+}

@@ -1,0 +1,2 @@
+run folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337
+Scooby-Doo, where are you? stuck: Can model.json use the constant π (SymPy 'pi') to convert the ice–grain contact angle from degrees? If not, should parameters.json give the angle in radians or as its cosine? Separately: S026 and S027 failed with an empty grader message ('grade: '), so please check that grader.

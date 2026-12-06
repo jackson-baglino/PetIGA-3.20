@@ -1,0 +1,3 @@
+{"id": "RP_FILM_90", "pass": false, "wall_seconds": 984.1, "caps": {"ranks": 2, "wall_minutes": 30.0, "grid": [240, 140, 1], "dof": 3, "total_dofs": 100800, "dofs_per_rank": 50400}, "result": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S188_test/RP_FILM_90/20261201-135054.json"}
+
+--- stderr

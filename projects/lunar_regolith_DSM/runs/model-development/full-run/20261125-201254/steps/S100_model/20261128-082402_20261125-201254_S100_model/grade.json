@@ -1,0 +1,74 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "psi_s",
+      "phi",
+      "rho_v",
+      "T"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": true,
+      "details": [
+        "largest demonstration mesh at the expected conditions: 7.68e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip",
+      "pass": false,
+      "details": "worst relative error 1.00e+00 over 20 random states"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "8 of 8 steps; [{'step': 'S1', 'function': 'check_finite', 'rerun_ok': True, 'rerun_printed': 'FINITE: residual evaluations 1620 ; non-finite 0\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_names', 'rerun_ok': True, 'rerun_printed': \"NAMES: expressions 76 ; undeclared [] ; reserved [] ; duplicates [] ; non-integer bare numbers [] ; unused params ['u_len'] ; unused functions ['kappa_gmax']\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_resolution', 'rerun_ok': True, 'rerun_printed': 'RESOLUTION: W choice 1.5000e-07 m inside bounds at all 27 conditions: True (min margin lo 0.000e+00, hi 3.595e-08) ; xi_g choice 1.5000e-07 m inside bounds at all 27 conditions: True (min margin lo 0.000e+00, hi 1.653e-08) ; ell_s choice 6.1237e-07 m inside bounds at all 27 conditions: True (min margin lo 4.624e-07, hi 0.000e+00)\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_units', 'rerun_ok': True, 'rerun_printed': 'UNITS: functions 38 checked ; psi_s: F0 [dimensionless], div F1 same: True ; phi: F0 [dimensionless], div F1 same: True ; rho_v: F0 [kilogram / meter ** 3 / second], div F1 same: True ; T: F0 [kilogram / meter / second ** 3], div F1 same: True ; prob"
+    }
+  ],
+  "exit": 1
+}

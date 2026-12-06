@@ -1,0 +1,43 @@
+{
+ "id": "E1",
+ "claim": "Energy is conserved through phase change: in the W1 box without the grain (psi = 1), the change of sensible heat plus latent heat of the water that changed phase is zero to 5 % of the latent part, while water is conserved as in W1. Added 2026-11-23 by the main session after the blind review: no other test gates latent heat.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 20.0,
+  "grid": [
+   80,
+   80,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 19200,
+  "dofs_per_rank": 19200
+ },
+ "started": "20261123-222436",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/A1_exchange_sign/E1/20261123-222436_setup.log"
+ },
+ "exit": 91,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/A1_exchange_sign/E1/runs/fr_W1_box20um_N80/2026-11-23__22.24.36_fr_W1_closed_20s_md_E1",
+ "check": {
+  "pass": false,
+  "error": "run stopped at t = 0.00140685 s before t_final = 20 s",
+  "exit": 1
+ },
+ "pass": false,
+ "wall_seconds": 29.5
+}

@@ -1,0 +1,35 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 1
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['psi', 'phi', 'rho_v', 'T', 'D_v']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "1 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": "kg / m ** 3 / s"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "12 of 12 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: f_ice+f_gas+f_grain = 1; round trip psi = f_ice+f_gas, phi = f_ice/(f_ice+f_gas) exact (psi>0)\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: W limits gas->rho_v, ice->rho_i, grain->0; units kilogram / meter ** 3\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: J = -psi(1-phi) D_v grad rho_v has units kilogram / meter ** 2 / second\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: psi div j = div(psi j) - j.grad psi (identity); with j.grad psi = 0, psi div j = div(psi j)\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: |F1| at x = -20 um (pore) = 6.706e-05, at x = +20 um (grain) = 5.102e-15 kg m^-2 s^-1\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'S6: R_vapor + R_ice - R_total = 0 exactly; mdot units kilogram / meter ** 3 / second\\n', 'rerun_error': None}, {'step': 'S7', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'S6: R_vapor + R_ice - R_total = 0 exactly; mdot units kilogram / meter ** 3 / second\\n', 'rerun_error': None}, {'step': 'S8', 'function': 'check_s8', 'rerun_ok': True, 'rerun_printed': 'S8: product rule (dpsi/dt = 0) gives expanded R; all 4 terms in kilogram / meter ** 3 / second\\"
+    }
+  ],
+  "exit": 0
+}

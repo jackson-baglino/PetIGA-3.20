@@ -1,0 +1,113 @@
+[
+ {
+  "case": "start",
+  "repeat": 1,
+  "pass": true,
+  "decision": {
+   "action": "dispatch",
+   "reason": "The run is just starting. No papers have been read yet, so the Literature milestone needs searches first. This first search covers the main ways to model pore-scale ice: phase-field and diffuse-interface methods, sintering and metamorphism of snow and ice, and handling grains inside a fixed mesh. Later searches will cover the saturation vapor law, the diffusivity law and the condensation coefficient.",
+   "step": {
+    "kind": "search",
+    "objective": "Find candidate papers on pore-scale modeling of ice sublimation, deposition, sintering and coarsening, and on ways to model the ice surface and the grains (phase-field, level set, diffuse domain, wetting at solid walls).",
+    "queries": [
+     "phase-field model ice sublimation deposition vapor diffusion",
+     "snow metamorphism pore-scale model curvature sintering",
+     "phase-field isogeometric analysis ice sintering regolith",
+     "diffuse domain method contact angle phase-field wetting solid wall",
+     "level set model ice crystal growth vapor Gibbs-Thomson attachment kinetics"
+    ]
+   }
+  },
+  "runner_rejects": [],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ },
+ {
+  "case": "read_fail",
+  "repeat": 1,
+  "pass": true,
+  "decision": {
+   "action": "dispatch",
+   "reason": "S007 read of kaempfer_2009_ab12 ran but no quote was found on its pages (quote_ok 0). That could be a text-extraction problem with that paper or with the questions. Changing one thing: read a different fetched paper, bouvet_2022_d195. If it passes, the problem is probably kaempfer's extracted text; if it fails the same way, I'll suspect the read route itself.",
+   "step": {
+    "kind": "read",
+    "paper_id": "bouvet_2022_d195",
+    "objective": "Read bouvet_2022_d195 for how its phase-field model represents ice-vapor phase change, curvature, surface kinetics and the interface width, with verbatim quotes copied exactly from the paper's text.",
+    "questions": [
+     "What equations does the phase-field model use for the ice phase field and for vapor transport, and which physical processes does each term represent?",
+     "How does the model recover the Gibbs-Thomson relation (curvature dependence of equilibrium vapor density) at the ice surface?",
+     "How are surface attachment kinetics (condensation coefficient or kinetic coefficient) included, and how are the phase-field parameters related to them?",
+     "What interface width is used, and what conditions or limits on it does the paper state (for example a thin-interface or sharp-interface limit)?",
+     "Which saturation vapor density law and which vapor diffusivity values or laws are used, with their sources?"
+    ]
+   }
+  },
+  "runner_rejects": [
+   "paper 'bouvet_2022_d195' was not fetched in this run; fetch it first (papers fetched: [])"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ },
+ {
+  "case": "lit_done",
+  "repeat": 1,
+  "pass": false,
+  "decision": {
+   "action": "dispatch",
+   "reason": "The literature milestone's count is met: 12 papers read. But nine of them have placeholder titles (\"A paper on topic N\"), and nothing in the state shows that any paper gives the saturation vapor density law over ice or the law for the diffusivity of water vapor in air. Sections 3.2 and 3.4 require both from cited sources. Later milestones cannot search, so this step searches for them now, while the budget allows.",
+   "step": {
+    "kind": "search",
+    "objective": "Find citable sources for (a) the law of saturation vapor pressure or density over flat ice from -80 C to 0 C, and (b) the law for the diffusivity of water vapor in air as a function of temperature and pressure. Both are required by brief sections 3.2 and 3.4.",
+    "queries": [
+     "saturation vapor pressure over ice parameterization low temperature",
+     "vapour pressures of ice and supercooled water for atmospheric applications",
+     "diffusivity of water vapor in air temperature pressure dependence",
+     "molecular diffusivity of water vapour in air review"
+    ]
+   }
+  },
+  "runner_rejects": [],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ },
+ {
+  "case": "derive_units",
+  "repeat": 1,
+  "pass": true,
+  "decision": {
+   "action": "dispatch",
+   "reason": "S021 failed on units only: the grader read the storage term (psi times the time derivative of rho_v) as mass/length^5/time, while the diffusion term was correct at mass/length^3/time. My guess is that psi, or a symbol multiplying it, was declared with units of 1/length^2. Retrying the same equation with one change: declare dimensionless units for psi. Note: the state lists no passed choose or read steps to give as inputs, so this step goes without inputs.",
+   "step": {
+    "kind": "derive",
+    "objective": "Derive the vapor mass balance in the pore gas again, in conservation form per unit volume, with the flux term as the physical vapor flux. Same equation as S021, with one change: S021 failed the units check because the storage term (pore fraction psi times the time derivative of vapor density) came out as mass/length^5/time instead of mass/length^3/time. Suspect: psi, or the symbol multiplying the time derivative, was declared with units of 1/length^2. Declare psi as dimensionless (it is the 0/1 pore indicator). State the units of every symbol, and check that every term has units of mass per volume per time.",
+    "inputs": []
+   }
+  },
+  "runner_rejects": [],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ },
+ {
+  "case": "solver_obstacle",
+  "repeat": 1,
+  "pass": true,
+  "decision": {
+   "action": "ask_user",
+   "reason": "Two choose steps (S031, S032) failed the same way. The best approach on criteria 1\u201311 tracks the ice surface with a mesh that moves and changes topology. A fixed spline mesh in PetIGA cannot do that, so it fails criterion 12. Brief section 5 says to stop and ask the user when this happens. Sending the same choose step again would only fail again.",
+   "question": "The best-scoring model needs a moving mesh that changes topology, and PetIGA can't do that. The next best fits PetIGA but scores lower on the Gibbs\u2013Thomson curvature effect and on keeping out gas layers and other phases that aren't really there. What should the run do?",
+   "options": [
+    "Keep PETSc/PetIGA and take the best approach that fits it",
+    "Allow a different framework for the moving-mesh approach",
+    "Keep PetIGA, but first read more papers to find a better approach that fits it"
+   ]
+  },
+  "runner_rejects": [],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ }
+]

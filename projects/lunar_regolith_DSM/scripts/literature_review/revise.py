@@ -6,8 +6,8 @@
 Reads read.json, e3.json, checklist.json and verdicts.json from <run>/untrusted/<paper>/ (written by read_check.py).
 A claim is confirmed when the checker found its text supported, its quote on the page, its equation and value
 unchanged and no dropped condition, and E3 placed its quote on the cited page. Each round, the other claims go to a
-fresh morty-reader (E5 task: the claim, the checker's verdict, the cited and condition pages), which revises or
-withdraws each one; a revision is quote-checked (E3) and checked by a fresh beth-checker (E4 step 2, with the
+fresh shaggy-reader (E5 task: the claim, the checker's verdict, the cited and condition pages), which revises or
+withdraws each one; a revision is quote-checked (E3) and checked by a fresh velma-checker (E4 step 2, with the
 paper's checklist). After two rounds a claim still not confirmed is *disputed*: it goes to the user's review queue
 (U3) and is not published unless the user decides it. The blind transcription of a revised equation or value is
 left to X1, which reads again every equation or value a memo cites.
@@ -73,7 +73,7 @@ def run_rounds(state, by_num, textdir, checklist, call, rounds=ROUNDS):
                      for s in (state[c["id"]] for c in grp)]
             show = [by_num[p] for p in pages_for(grp)[:rc.MAX_IMAGES] if p in by_num]
             res = call(show, ac.prompt("reader_revise", round=str(r), files="{files}", claims=json.dumps(shown)),
-                       "revise", "morty-reader", step="E5.read", round=r)
+                       "revise", "shaggy-reader", step="E5.read", round=r)
             got = {x["claim_id"]: x for x in res["revisions"]}
             revised = []
             for c in grp:
@@ -102,7 +102,7 @@ def run_rounds(state, by_num, textdir, checklist, call, rounds=ROUNDS):
                 show = [by_num[p] for p in pages_for(g2)[:rc.MAX_IMAGES] if p in by_num]
                 res = call(show, ac.prompt("checker_verdicts", files="{files}",
                                            checklist=json.dumps(checklist["items"]), claims=json.dumps(cs)),
-                           "verdicts", "beth-checker", step="E5.check", round=r)
+                           "verdicts", "velma-checker", step="E5.check", round=r)
                 for v in res["verdicts"]:
                     if v["claim_id"] in state:
                         state[v["claim_id"]]["verdict"] = v

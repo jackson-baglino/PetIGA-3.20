@@ -1,0 +1,229 @@
+{
+  "status": "done",
+  "result_expr": "",
+  "result_latex": "I_k=\\frac{3s\\,(s^2-4s-4)+2r^2\\,(s^2-3s+6)\\ln r}{2s^5},\\quad r=\\frac{k_i}{k_a},\\ s=r-1;\\qquad \\tau_\\phi=\\epsilon\\lambda_\\phi\\Big(\\frac{\\beta}{a_1}+\\frac{\\rho_{vs}'(T_0)\\,L\\,\\epsilon\\,I_k}{a_1k_a}\\Big)",
+  "symbols": [
+    {
+      "name": "k_r",
+      "latex": "r",
+      "meaning": "conductivity ratio k_i/k_a, a model.json function built from the parameter names k_i and k_a",
+      "units": "1",
+      "typical": 114.5
+    },
+    {
+      "name": "s",
+      "latex": "s",
+      "meaning": "shifted ratio r - 1 (written inline as (k_r - 1) in model.json)",
+      "units": "1",
+      "typical": 113.5
+    },
+    {
+      "name": "I_k",
+      "latex": "I_k",
+      "meaning": "dimensionless heat integral of S058 S7, int_0^1 (1-p)^2(6p^2+3p+1)/(1+(r-1)p) dp",
+      "units": "1",
+      "typical": 0.0415
+    },
+    {
+      "name": "p",
+      "latex": "p",
+      "meaning": "integration variable of I_k (phase-field value across the layer)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "drho_vs0",
+      "latex": "\\rho_{vs}'(T_0)",
+      "meaning": "slope of the saturation vapor density at T_0 (S058 S9)",
+      "units": "kg m^-3 K^-1",
+      "typical": 8.15e-05
+    },
+    {
+      "name": "tau_phi",
+      "latex": "\\tau_\\phi",
+      "meaning": "phase-field relaxation time (S058 name)",
+      "units": "s",
+      "typical": 5764
+    },
+    {
+      "name": "lambda_phi",
+      "latex": "\\lambda_\\phi",
+      "meaning": "phase-field coupling constant (S015/S058 name, unchanged)",
+      "units": "1",
+      "typical": 4578000000
+    },
+    {
+      "name": "beta_hk",
+      "latex": "\\beta",
+      "meaning": "Hertz-Knudsen coefficient, density form (parameters.json beta; model.json name beta_hk)",
+      "units": "s m^-1",
+      "typical": 7.333
+    },
+    {
+      "name": "L_sub",
+      "latex": "L",
+      "meaning": "latent heat of sublimation",
+      "units": "J kg^-1",
+      "typical": 2830000
+    },
+    {
+      "name": "eps",
+      "latex": "\\epsilon",
+      "meaning": "interface width, read from the solver",
+      "units": "m",
+      "typical": 8.584e-07
+    },
+    {
+      "name": "a1",
+      "latex": "a_1",
+      "meaning": "thin-interface constant (parameters.json a1 = 5)",
+      "units": "1",
+      "typical": 5
+    },
+    {
+      "name": "k_i",
+      "latex": "k_i",
+      "meaning": "thermal conductivity of ice",
+      "units": "W m^-1 K^-1",
+      "typical": 2.29
+    },
+    {
+      "name": "k_a",
+      "latex": "k_a",
+      "meaning": "thermal conductivity of air",
+      "units": "W m^-1 K^-1",
+      "typical": 0.02
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Factor the S058 numerator",
+      "why": "The S058 closed form of $I_k$ has the integers 21 and 10, which the format check rejected. The cubic factors as $3(r-1)(r^2-6r+1)$. Shifting to $s=r-1$ turns both quadratics into polynomials whose coefficients are at most 6.",
+      "from": [
+        "given"
+      ],
+      "operation": "factor the cubic; substitute $r=s+1$ into the quadratics",
+      "latex": "3r^3-21r^2+21r-3=3s\\,(s^2-4s-4),\\qquad r^2-5r+10=s^2-3s+6,\\qquad s=r-1",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1: cubic - 3(r-1)(r^2-6r+1) = 0 ; r^2-6r+1 - (s^2-4s-4) at r=s+1 = 0 ; r^2-5r+10 - (s^2-3s+6) at r=s+1 = 0"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "I_k with only small integers",
+      "why": "Substitute S1 into the S058 closed form. In model.json, $r$ is the function k_r = k_i/k_a and $s$ is written as (k_r - 1), so the conductivities come in only by name. log is one of the functions the schema allows. The new form is identical to S058's form and agrees with direct quadrature.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "substitution of S1 into the S058 closed form of $I_k$",
+      "latex": "I_k=\\frac{3s(s^2-4s-4)+2r^2(s^2-3s+6)\\ln r}{2s^5}=0.0415149867\\ \\text{at } r=k_i/k_a=114.5",
+      "check": {
+        "function": "check_s2",
+        "printed": "S2: simplify(I_k(model) - I_k(S058)) = 0; r = 114.5; I_k(model) = 0.0415149867; quadrature = 0.0415149867; rel diff = 0.0e+00; r = 2, 0.5, 10 also match quadrature to 1e-10; bare numbers in I_k: ['1', '2', '3', '4', '5', '6']"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "tau_phi, lambda_phi and drho_vs0 as in S058",
+      "why": "In tau_phi, the term $a_2\\epsilon(1/D_{heat}+1/D_v)$ is dropped and S058's heat term is added. lambda_phi is kept from S044 unchanged, and drho_vs0 is the S058 S9 formula in parameter names. SymPy confirms each one equals the S058 result. The convention behind tau_phi is the one from S058 A5: the sharp-interface kinetic law uses the gas-side outer fields $\\rho_v$ and $T$, extrapolated to the $\\phi=1/2$ level.",
+      "from": [
+        "S2",
+        "given",
+        "A1"
+      ],
+      "operation": "substitution into the S058 result; compare with SymPy",
+      "latex": "\\tau_\\phi=\\epsilon\\lambda_\\phi\\Big(\\frac{\\beta}{a_1}+\\frac{\\rho_{vs}'(T_0)L\\epsilon I_k}{a_1k_a}\\Big),\\quad \\lambda_\\phi=\\frac{a_1\\epsilon\\rho_i}{d_0\\rho_{vs}(T_0)}",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: tau_phi(model) - tau_phi(S058) = 0 ; lambda_phi unchanged from S044: True ; drho_vs0(model) - S058 S9 = 0"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Values and units",
+      "why": "Evaluate the helper functions at the parameters.json values and check their units with pint. The values reproduce S058 (tau_phi = 5764.091 s), and the heat term is $5.6\\times10^{-5}$ of the leading term.",
+      "from": [
+        "S3"
+      ],
+      "operation": "numerical evaluation; pint unit check of every term",
+      "latex": "\\rho_{vs}'(T_0)=8.1521\\times10^{-5}\\,\\mathrm{kg\\,m^{-3}K^{-1}},\\ \\tau_\\phi=5.764091\\times10^{3}\\,\\mathrm s,\\ [\\beta/a_1]=[\\rho_{vs}'L\\epsilon/(a_1k_a)]=\\mathrm{s\\,m^{-1}}",
+      "check": {
+        "function": "check_s4",
+        "printed": "S4: drho_vs0 = 8.152100e-05, I_k = 4.15149867e-02, lambda_phi = 4.578147e+09, tau_phi = 5.764091e+03 s; heat part / leading = 5.6056e-05; bracket terms of drho_vs0 all 1/kelvin; drho_vs0 -> kg/(K m^3); k_i/k_a dimensionless; tau bracket terms s/m, s/m; tau_phi -> second"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Everything else unchanged from S044",
+      "why": "The phi, energy and water equations, the fields, the aux field and both contract maps are identical to S044. The only things removed are those the new tau_phi no longer uses: the param a2 and the function D_heat. D_v0T is removed too, because $D_v(T)$ uses $D_{v0}$, $T_{abs0}$ and $n_D$, not D_v0T.",
+      "from": [
+        "S3"
+      ],
+      "operation": "compare model.json with inputs/S044_model.json",
+      "latex": "F_0,F_1\\ (\\phi,T,\\rho_v),\\ \\text{to/from contract}=\\text{S044};\\quad \\text{removed: }a_2,\\ D_{heat},\\ D_{v0T}",
+      "check": {
+        "function": "check_s5",
+        "printed": "S5: equations identical to S044: phi, T, rho_v True; to_contract/from_contract identical: True; fields, aux identical: True; functions changed/added: drho_vs0, k_r, I_k, tau_phi; removed: D_heat; params removed: D_v0T, a2"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Names, values and bare numbers",
+      "why": "Every param value equals its parameters.json entry. Every name is declared before it is used, and every param is used. Across all functions and equations, the only bare numbers are the integers 1 to 6. Schema validation could not run because jsonschema is not installed.",
+      "from": [
+        "S5"
+      ],
+      "operation": "scan model.json",
+      "latex": "\\text{bare numbers}\\subset\\{1,2,3,4,5,6\\}",
+      "check": {
+        "function": "check_s6",
+        "printed": "S6: params whose value differs from parameters.json: []; undeclared names: []; unused params: []; bare numbers in all functions and equations: ['1', '2', '3', '4', '5', '6']; jsonschema not installed"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "eps scaling and grain finiteness",
+      "why": "tau_phi must scale as $\\epsilon^2$ at leading order, and every helper must stay finite in a grain ($\\psi=0$).",
+      "from": [
+        "S4"
+      ],
+      "operation": "evaluate at $\\epsilon/2$ and at $\\psi=0$",
+      "latex": "\\tau_\\phi(\\epsilon/2)/\\tau_\\phi(\\epsilon)=0.249993",
+      "check": {
+        "function": "check_s7",
+        "printed": "S7: tau_phi(eps/2)/tau_phi(eps) = 0.249993 (leading 0.25); functions at psi=0 finite: True"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm, around $-20\\,^\\circ$C, as in the brief.",
+    "A2: Reference convention (S058 A5): the sharp-interface kinetic law refers to the gas-side outer fields $\\rho_v$ and $T$ extrapolated to the $\\phi=1/2$ level set. The heat term of $\\tau_\\phi$ depends on this convention, at the $5.6\\times10^{-5}$ level."
+  ],
+  "neglected": [
+    {
+      "effect": "Gas-gradient offset $-\\rho_{vs}'(T_0)\\epsilon I_k(r-1)G_a$ found in S058 S11",
+      "why": "Not representable in $\\tau_\\phi$, because it scales with $G_a$, not with $v$. It is left out of model.json, as in S058; that step reported it as an open finding."
+    },
+    {
+      "effect": "Round-off in $I_k$ for $r$ near 1",
+      "why": "Cancellation in the $s^5$ denominator occurs only when $k_i\\approx k_a$. At $r=114.5$ the closed form matches quadrature to $10^{-10}$."
+    }
+  ],
+  "questions": [
+    {
+      "text": "Removed from model.json because the new tau_phi no longer uses them: the param a2, the param D_v0T and the function D_heat. Please confirm that this matches S059. I did not have S059's model.json, so I rebuilt it from S044 plus S058 as the work order describes.",
+      "to": "foreman"
+    },
+    {
+      "text": "The schema could not be validated with jsonschema, because it is not installed in the sandbox. The script check of the model should confirm it.",
+      "to": "foreman"
+    },
+    {
+      "text": "No instructions were found in the input files.",
+      "to": "foreman"
+    }
+  ]
+}

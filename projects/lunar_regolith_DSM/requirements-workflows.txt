@@ -41,3 +41,10 @@ ruff==0.17.3                # linter for scripts/ (ruff.toml); static, imports n
 # Model line (workflows/model-development): the verifier's check scripts, 2026-11-16.
 sympy==1.14.0
 pint==0.25.3
+
+# Literature fetch through the user's Caltech Library session (scripts/model_development/lit/browser_session.py),
+# 2026-11-24. After installing: venv_workflows/bin/python -m playwright install chromium (browser in ~/Library/Caches).
+playwright==1.64.1
+
+# Slides by the writer agent (daphne-writer), 2026-11-25.
+python-pptx==1.0.2

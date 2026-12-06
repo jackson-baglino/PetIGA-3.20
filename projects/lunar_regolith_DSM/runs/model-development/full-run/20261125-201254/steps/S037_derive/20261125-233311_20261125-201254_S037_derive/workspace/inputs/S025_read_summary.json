@@ -1,0 +1,35 @@
+{
+ "paper_id": "flatau_1992_de47",
+ "copy": "06ffedcdee192723",
+ "pages": 8,
+ "questions": 4,
+ "claims": 25,
+ "claims_by_question": {
+  "Q1": 7,
+  "Q2": 4,
+  "Q3": 3,
+  "Q4": 13
+ },
+ "quote_ok": 17,
+ "quote_on_cited_page": 17,
+ "symbols": 15,
+ "flags": 11,
+ "equations_mineru": 13,
+ "equations_mineru_numbered": 9,
+ "quote_found_on_one_other_page": 6,
+ "page_offsets": {
+  "-1": 1,
+  "0": 17,
+  "1": 5
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 57657,
+  "cache_read_input_tokens": 18643,
+  "output_tokens": 15261,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}

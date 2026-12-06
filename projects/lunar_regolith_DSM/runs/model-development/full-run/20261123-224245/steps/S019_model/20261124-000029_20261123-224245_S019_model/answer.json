@@ -1,0 +1,514 @@
+{
+  "status": "done",
+  "result_expr": "",
+  "result_latex": "\\begin{aligned}&\\psi\\partial_t\\phi-\\tfrac{2}{\\tau}\\psi\\phi(1-\\phi)(2\\phi-1)-2\\alpha_{src}\\psi\\tfrac{\\rho_{vs}^0}{\\rho_i}\\tfrac{\\rho_v-\\rho_{vsI}(T)}{\\rho_{vsI}(T)}\\phi^2(1-\\phi)^2-\\tfrac{2\\epsilon}{\\tau}|\\nabla\\psi|\\cos\\theta\\,\\phi(1-\\phi)-\\nabla\\cdot\\big(\\tfrac{2\\epsilon^2}{\\tau}\\psi\\nabla\\phi\\big)=0,\\\\&C\\,\\partial_tT+(T+T_{abs0}-T_0)\\psi(C_i-C_a)\\partial_t\\phi-\\rho_iL\\psi\\partial_t\\phi-\\nabla\\cdot(k\\nabla T)=0,\\\\&\\psi[(\\rho_i-\\rho_v)\\partial_t\\phi+(1-\\phi)\\partial_t\\rho_v]-\\nabla\\cdot[\\psi(1-\\phi)D_v\\nabla\\rho_v]=0\\end{aligned}",
+  "symbols": [
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "ice fraction of the pore space (1 ice, 0 gas); unknown field",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "psi",
+      "latex": "\\psi",
+      "meaning": "fixed grain field (1 pore, 0 grain); aux field",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "T",
+      "latex": "T",
+      "meaning": "temperature in degrees C (solver convention); unknown field",
+      "units": "degC",
+      "typical": -20
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "water vapor density in the gas; unknown field",
+      "units": "kg m^-3",
+      "typical": 0.00085
+    },
+    {
+      "name": "f_ice",
+      "latex": "f_{ice}",
+      "meaning": "contract ice volume fraction (ice_fraction)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "f_gas",
+      "latex": "f_{gas}",
+      "meaning": "contract gas volume fraction (gas_fraction)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "rho_vsI",
+      "latex": "\\rho_{vsI}(T)",
+      "meaning": "saturation vapor density over flat ice at T (helper function, S018)",
+      "units": "kg m^-3",
+      "typical": 0.00085
+    },
+    {
+      "name": "E_sat",
+      "latex": "\\mathcal{E}(T)",
+      "meaning": "ratio p_vs(T)/p_vs(T_0) of the ASHRAE law (helper function)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "T_K",
+      "latex": "T_K",
+      "meaning": "absolute temperature T + T_abs0 (helper function)",
+      "units": "K",
+      "typical": 253.15
+    },
+    {
+      "name": "C_vol",
+      "latex": "C(\\phi,\\psi)",
+      "meaning": "heat capacity per unit volume, volume-fraction sum (helper function)",
+      "units": "J m^-3 K^-1",
+      "typical": 901320
+    },
+    {
+      "name": "k_th",
+      "latex": "k(\\phi,\\psi)",
+      "meaning": "thermal conductivity, volume-fraction blend (helper function)",
+      "units": "W m^-1 K^-1",
+      "typical": 1.15
+    },
+    {
+      "name": "grad_psi_norm",
+      "latex": "|\\nabla\\psi|",
+      "meaning": "magnitude of the grain-field gradient (helper function)",
+      "units": "m^-1",
+      "typical": 1000000
+    },
+    {
+      "name": "cos_theta",
+      "latex": "\\cos\\theta",
+      "meaning": "cosine of the Young contact angle, a scalar parameter = cos(90 deg) = 0; not itself in parameters.json",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "psi_min",
+      "latex": "\\psi_{min}",
+      "meaning": "numerical floor of psi in the inverse contract map (not a physical value)",
+      "units": "1",
+      "typical": 1e-12
+    },
+    {
+      "name": "phase_lo",
+      "latex": "\\phi_{lo}",
+      "meaning": "solver lower bound of the phase field (from the solver AppCtx), used as the lower bound of phi",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "phase_hi",
+      "latex": "\\phi_{hi}",
+      "meaning": "solver upper bound of the phase field (from the solver AppCtx), used as the upper bound of phi",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "temp0",
+      "latex": "T_{\\mathrm{ref}}",
+      "meaning": "solver reference temperature (from the solver), used only for test_range",
+      "units": "degC",
+      "typical": -20
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "density of ice (parameters.json)",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "rho_a",
+      "latex": "\\rho_a",
+      "meaning": "density of air (parameters.json)",
+      "units": "kg m^-3",
+      "typical": 1.341
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}^0",
+      "meaning": "saturation vapor density over ice at T_0 (parameters.json)",
+      "units": "kg m^-3",
+      "typical": 0.00084869
+    },
+    {
+      "name": "b_vs",
+      "latex": "b",
+      "meaning": "ASHRAE humidity-ratio factor (parameters.json)",
+      "units": "1",
+      "typical": 0.62
+    },
+    {
+      "name": "ashrae_K0",
+      "latex": "K_0",
+      "meaning": "ASHRAE coefficient 0",
+      "units": "K",
+      "typical": -5865
+    },
+    {
+      "name": "ashrae_K2",
+      "latex": "K_2",
+      "meaning": "ASHRAE coefficient 2",
+      "units": "K^-1",
+      "typical": 0.01375
+    },
+    {
+      "name": "ashrae_K3",
+      "latex": "K_3",
+      "meaning": "ASHRAE coefficient 3",
+      "units": "K^-2",
+      "typical": -3.403e-05
+    },
+    {
+      "name": "ashrae_K4",
+      "latex": "K_4",
+      "meaning": "ASHRAE coefficient 4",
+      "units": "K^-3",
+      "typical": 2.697e-08
+    },
+    {
+      "name": "ashrae_K5",
+      "latex": "K_5",
+      "meaning": "ASHRAE coefficient 5",
+      "units": "1",
+      "typical": 0.6918
+    },
+    {
+      "name": "C_i",
+      "latex": "C_i",
+      "meaning": "volumetric heat capacity of ice",
+      "units": "J m^-3 K^-1",
+      "typical": 1801240
+    },
+    {
+      "name": "C_a",
+      "latex": "C_a",
+      "meaning": "volumetric heat capacity of air",
+      "units": "J m^-3 K^-1",
+      "typical": 1400
+    },
+    {
+      "name": "C_g",
+      "latex": "C_g",
+      "meaning": "volumetric heat capacity of grain",
+      "units": "J m^-3 K^-1",
+      "typical": 2436000
+    },
+    {
+      "name": "k_i",
+      "latex": "k_i",
+      "meaning": "conductivity of ice",
+      "units": "W m^-1 K^-1",
+      "typical": 2.29
+    },
+    {
+      "name": "k_a",
+      "latex": "k_a",
+      "meaning": "conductivity of air",
+      "units": "W m^-1 K^-1",
+      "typical": 0.02
+    },
+    {
+      "name": "k_g",
+      "latex": "k_g",
+      "meaning": "conductivity of grain",
+      "units": "W m^-1 K^-1",
+      "typical": 1.7
+    },
+    {
+      "name": "L_sub",
+      "latex": "L",
+      "meaning": "latent heat of sublimation",
+      "units": "J kg^-1",
+      "typical": 2830000
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v",
+      "meaning": "vapor diffusivity in air at T_0",
+      "units": "m^2 s^-1",
+      "typical": 1.9e-05
+    },
+    {
+      "name": "T0",
+      "latex": "T_0",
+      "meaning": "reference temperature",
+      "units": "K",
+      "typical": 253.15
+    },
+    {
+      "name": "T_abs0",
+      "latex": "T_{abs0}",
+      "meaning": "0 C in kelvin",
+      "units": "K",
+      "typical": 273.15
+    },
+    {
+      "name": "eps",
+      "latex": "\\epsilon",
+      "meaning": "interface parameter",
+      "units": "m",
+      "typical": 8.584e-07
+    },
+    {
+      "name": "tau_sub",
+      "latex": "\\tau",
+      "meaning": "phase-field relaxation time",
+      "units": "s",
+      "typical": 5858
+    },
+    {
+      "name": "alpha_src",
+      "latex": "\\alpha_{src}",
+      "meaning": "coupling rate",
+      "units": "s^-1",
+      "typical": 781519
+    },
+    {
+      "name": "F0",
+      "latex": "F_0",
+      "meaning": "non-flux part of an equation in the solver form",
+      "units": "(per equation: s^-1, J m^-3 s^-1, kg m^-3 s^-1)",
+      "typical": 0
+    },
+    {
+      "name": "F1",
+      "latex": "\\mathbf{F}_1",
+      "meaning": "flux part of an equation in the solver form; the physical flux is -F1",
+      "units": "(per equation: m s^-1, W m^-2, kg m^-2 s^-1)",
+      "typical": 0
+    },
+    {
+      "name": "R_MF",
+      "latex": "R_{MF}",
+      "meaning": "current model's energy residual (Moure & Fu Eq. 31, xi_T = 1), as in S015",
+      "units": "J m^-3 s^-1",
+      "typical": 0
+    },
+    {
+      "name": "rho_bar",
+      "latex": "\\bar\\rho",
+      "meaning": "blended density phi rho_i + (1-phi) rho_a of the current model",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "c_bar",
+      "latex": "\\bar c_p",
+      "meaning": "blended specific heat phi c_i + (1-phi) c_a of the current model",
+      "units": "J kg^-1 K^-1",
+      "typical": 1500
+    },
+    {
+      "name": "c_i",
+      "latex": "c_i",
+      "meaning": "specific heat of ice, C_i/rho_i",
+      "units": "J kg^-1 K^-1",
+      "typical": 1960
+    },
+    {
+      "name": "c_a",
+      "latex": "c_a",
+      "meaning": "specific heat of air, C_a/rho_a",
+      "units": "J kg^-1 K^-1",
+      "typical": 1044
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Fields, aux field and contract translation",
+      "why": "The S012 choice fixes the unknowns $\\phi$, $T$, $\\rho_v$ (in that order) and the aux field $\\psi$. The ice volume fraction is $\\psi\\phi$ and the gas fraction is $\\psi(1-\\phi)$, so their sum is $\\psi$ and the grain fraction is $1-\\psi$. The inverse divides by $\\psi$. The guard $\\max(\\psi,\\psi_{min})$ gives $\\phi=0$ inside the grain.",
+      "from": [
+        "given"
+      ],
+      "operation": "write the to_contract and from_contract maps of the S012 choice",
+      "latex": "f_{ice}=\\psi\\phi,\\quad f_{gas}=\\psi(1-\\phi),\\quad f_{ice}+f_{gas}=\\psi,\\quad \\phi=\\frac{f_{ice}}{\\max(\\psi,\\psi_{min})}",
+      "check": {
+        "function": "check_round_trip",
+        "printed": "check_round_trip: max |phi_back - phi| = 1.11e-16 (psi >= 1e-9) ; ice+gas = psi ; phi at psi = 0 -> 0.0"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Saturation density as helper functions",
+      "why": "S018 gives $\\rho_{vsI}(T)$ in closed form, normalized at $T_0$. It needs no symbolic exponent. It is written as the helper functions $T_K$, $\\mathcal{E}$ and $\\rho_{vsI}$, and at $-20\\,^\\circ$C it returns parameters.json rho_vs.",
+      "from": [
+        "given"
+      ],
+      "operation": "transcribe the S018 result into helper functions; compare with SymPy",
+      "latex": "\\rho_{vsI}(T)=\\frac{\\rho_a b\\rho_{vs}^0\\mathcal{E}}{\\rho_a b+\\rho_{vs}^0(1-\\mathcal{E})},\\ \\mathcal{E}=\\exp\\Big[K_0\\big(\\tfrac{1}{T_K}-\\tfrac{1}{T_0}\\big)+K_2(T_K-T_0)+K_3(T_K^2-T_0^2)+K_4(T_K^3-T_0^3)+K_5\\ln\\tfrac{T_K}{T_0}\\Big],\\ T_K=T+T_{abs0}",
+      "check": {
+        "function": "check_rho_vsI",
+        "printed": "check_rho_vsI: model - S018 = 0 ; rho_vsI(-20 C) = 0.0008486852771236633 ; parameters.json rho_vs = 0.0008486852771236627"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "phi equation",
+      "why": "This is the S017 result, with S018's renaming of $\\mathrm{cosd}(\\theta)$ to the scalar parameter $\\cos\\theta$. Its value is $\\cos 90^\\circ=0$, from parameters.json theta. $|\\nabla\\psi|$ is the helper grad_psi_norm. The residual built from model.json, $F_0-\\nabla\\cdot\\mathbf{F}_1$, equals the S017 result.",
+      "from": [
+        "given",
+        "S2"
+      ],
+      "operation": "transcribe S017 into F0 and F1; substitute cosd(theta) -> cos_theta",
+      "latex": "F_0=\\psi\\partial_t\\phi-\\tfrac{2}{\\tau}\\psi\\phi(1-\\phi)(2\\phi-1)-2\\alpha_{src}\\psi\\tfrac{\\rho_{vs}^0}{\\rho_i}\\tfrac{\\rho_v-\\rho_{vsI}}{\\rho_{vsI}}\\phi^2(1-\\phi)^2-\\tfrac{2\\epsilon}{\\tau}|\\nabla\\psi|\\cos\\theta\\,\\phi(1-\\phi),\\quad \\mathbf{F}_1=\\tfrac{2\\epsilon^2}{\\tau}\\psi\\nabla\\phi",
+      "check": {
+        "function": "check_phi",
+        "printed": "check_phi: R_model - S017 result (cosd(theta) -> cos_theta) = 0"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Water equation",
+      "why": "This is the S014 result, with the time term expanded as in S014 step S10 so that only the field rates appear. $F_0$ is still exactly $\\partial_t\\{\\psi[\\rho_i\\phi+(1-\\phi)\\rho_v]\\}$, and $\\mathbf{F}_1$ is the vapor mass flux, up to its sign.",
+      "from": [
+        "given"
+      ],
+      "operation": "product rule with $\\partial_t\\psi=0$ (S014 S10); compare with S014",
+      "latex": "F_0=\\psi[(\\rho_i-\\rho_v)\\partial_t\\phi+(1-\\phi)\\partial_t\\rho_v],\\quad \\mathbf{F}_1=\\psi(1-\\phi)D_v\\nabla\\rho_v",
+      "check": {
+        "function": "check_water",
+        "printed": "check_water: R_model - S014 result = 0 ; F0 - d_t{psi[rho_i phi + (1-phi) rho_v]} = 0"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Energy equation",
+      "why": "This is the S015 result, with the time term expanded as in S015 step S7. $F_0$ is still exactly $\\partial_t[C(T+T_{abs0}-T_0)-\\rho_iL\\psi\\phi]$, and $\\mathbf{F}_1=k\\nabla T$ is in W m$^{-2}$. $C$ and $k$ are the helpers C_vol and k_th, with the grain values $C_g$ and $k_g$ from parameters.json.",
+      "from": [
+        "given"
+      ],
+      "operation": "product rule with $\\partial_t\\psi=0$ (S015 S7); compare with S015",
+      "latex": "F_0=C\\,\\partial_tT+(T+T_{abs0}-T_0)\\psi(C_i-C_a)\\partial_t\\phi-\\rho_iL\\psi\\partial_t\\phi,\\quad \\mathbf{F}_1=k(\\phi,\\psi)\\nabla T",
+      "check": {
+        "function": "check_energy",
+        "printed": "check_energy: R_model - S015 result = 0 ; F0 - d_t E = 0"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "One phase-change rate in all three equations",
+      "why": "In the three $F_0$, the coefficient of $\\partial_t\\phi$ is $\\psi$ (phi), $\\rho_i\\psi$ for the ice part (water) and $-\\rho_iL\\psi$ for the latent part (energy). So the single rate $\\psi\\partial_t\\phi$ drives all three, as S017 step S13 requires.",
+      "from": [
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "operation": "collect the coefficient of $\\partial_t\\phi$ in each $F_0$",
+      "latex": "\\frac{\\partial F_0^{\\phi}}{\\partial(\\partial_t\\phi)}=\\psi,\\quad \\frac{\\partial F_0^{w}}{\\partial(\\partial_t\\phi)}=\\rho_i\\psi-\\psi\\rho_v,\\quad \\frac{\\partial F_0^{E}}{\\partial(\\partial_t\\phi)}=-\\rho_iL\\psi+\\psi(C_i-C_a)(T+T_{abs0}-T_0)",
+      "check": {
+        "function": "check_same_rate",
+        "printed": "water ice part - rho_i*(psi) = 0 ; energy latent part + rho_i*L_sub*(psi) = 0 ; phi eq coefficient / psi = 1"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Units of every term",
+      "why": "With pint, every additive term of each $F_0$ and of $\\nabla\\cdot\\mathbf{F}_1$ has the units of the equation: s$^{-1}$ for phi, J m$^{-3}$ s$^{-1}$ for energy, kg m$^{-3}$ s$^{-1}$ for water. The arguments of exp and log are dimensionless. $T$ in degC is treated as a temperature difference (K).",
+      "from": [
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "operation": "dimensional analysis with pint",
+      "latex": "[F_0^{E}]=[\\nabla\\cdot(k\\nabla T)]=\\mathrm{J\\,m^{-3}\\,s^{-1}},\\ [\\mathbf{F}_1^{E}]=\\mathrm{W\\,m^{-2}};\\quad [F_0^{w}]=\\mathrm{kg\\,m^{-3}\\,s^{-1}},\\ [\\mathbf{F}_1^{w}]=\\mathrm{kg\\,m^{-2}\\,s^{-1}};\\quad [F_0^{\\phi}]=\\mathrm{s^{-1}}",
+      "check": {
+        "function": "check_units",
+        "printed": "phi: all = 1/s: True ; T: all = J/(m^3*s): True ; rho_v: all = kg/(m^3*s): True ; problems: none ; energy F1 in watt / meter ** 2 ; water F1 in kilogram / meter ** 2 / second"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Reduction at psi = 1",
+      "why": "With $\\psi=1$ and $\\nabla\\psi=0$, the wetting term vanishes and every $\\psi$ weight is 1. The phi residual is then S017 step S7, the water residual is S014 step S11, and the energy residual is the current $R_{MF}$ plus the differences S015 states.",
+      "from": [
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "operation": "substitute $\\psi=1$, $\\nabla\\psi=0$; subtract the reference residuals",
+      "latex": "R^{E}\\big|_{\\psi=1}-R_{MF}=\\big[\\phi C_i+(1-\\phi)C_a-\\bar\\rho\\bar c_p\\big]\\partial_tT+(T+T_{abs0}-T_0)(C_i-C_a)\\partial_t\\phi+(\\bar\\rho-\\rho_i)L\\partial_t\\phi",
+      "check": {
+        "function": "check_reduction",
+        "printed": "phi: R(psi=1) - reference = 0 ; T: R(psi=1) - reference = 0 ; rho_v: R(psi=1) - reference = 0"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Known heat-capacity difference",
+      "why": "Brief criterion 5 asks for this difference to be stated, not reproduced. The current blended product $\\bar\\rho\\bar c_p$ is lower than the volume-fraction sum by the factor below. At $\\phi=1/2$ the product is 23 % lower. The difference is zero in bulk ice and bulk gas.",
+      "from": [
+        "S8"
+      ],
+      "operation": "factor the difference; evaluate with parameters.json values",
+      "latex": "\\bar\\rho\\bar c_p-[\\phi C_i+(1-\\phi)C_a]=-\\phi(1-\\phi)(\\rho_i-\\rho_a)(c_i-c_a)",
+      "check": {
+        "function": "check_reduction",
+        "printed": "heat-capacity difference blended - volume sum = (rho_a - rho_i)*(C_a*rho_i - C_i*rho_a)*(phi - 1)*phi/(rho_a*rho_i) ; at phi=1/2: 691176 vs 901320, ratio 0.767"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Parameter provenance and solver form",
+      "why": "Each parameter with a value equals the parameters.json entry of the same name. The exceptions are cos_theta (0, from theta = 90 deg) and the numerical guard psi_min, which are flagged. Only declared names appear, with no keywords and no symbolic exponents, and the only bare numbers are 1, 2 and 3. No time derivative appears in any $\\mathbf{F}_1$.",
+      "from": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "operation": "compare param values with parameters.json; scan the expressions",
+      "latex": "F_0(u,\\partial_tu,\\nabla u,\\psi,\\nabla\\psi)-\\nabla\\cdot\\mathbf{F}_1(u,\\nabla u,\\psi)=0\\ \\text{for}\\ u\\in\\{\\phi,T,\\rho_v\\}",
+      "check": {
+        "function": "check_params",
+        "printed": "all valued params = parameters.json except cos_theta=NOT_IN_PARAMETERS_JSON(value 0); psi_min=NOT_IN_PARAMETERS_JSON(value 1e-12); cos(theta) from parameters.json theta = 6.12e-17 ; check_form: undeclared/keyword names: none ; bare numbers: ['1','2','3'] ; time derivative in F1: none ; symbolic exponents: none"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm, around $-20\\,^\\circ$C, as in the brief (work order).",
+    "A2: $\\psi$ is fixed in time, so $\\partial_t(\\psi f)=\\psi\\partial_t f$. This is used to expand the S014 and S015 time terms into field rates.",
+    "A3: The solver's AppCtx members phase_lo and phase_hi are the bounds of the phase field, so they are used as the bounds of $\\phi$. Their values were not visible to me.",
+    "A4: For the unit check, $T$ in degC enters only as a temperature difference ($T+T_{abs0}$, $\\nabla T$, $\\partial_tT$), so it is treated as K."
+  ],
+  "neglected": [
+    {
+      "effect": "Regularizing storage terms for $\\phi$ and $\\rho_v$ inside the grain ($\\psi=0$) and for $\\rho_v$ in pure ice",
+      "why": "None of the derivations includes such a term, so none is added (no term may be invented). Where $\\psi$ is strictly positive, the equations are only ill-conditioned, not singular. Left as an open question."
+    },
+    {
+      "effect": "Free energy",
+      "why": "S017 does not define one; it only cites that KP Eq. 33 follows from one. So none is given, and the schema has no field for one."
+    },
+    {
+      "effect": "Temperature dependence of $D_v$ and of $L$",
+      "why": "S014 and S015 use the constants at $T_0$; these are exact at $-20\\,^\\circ$C. $\\delta D_v/D_v\\approx0.7\\,\\%$ per K."
+    },
+    {
+      "effect": "Moure & Fu time scalings $\\xi_v$, $\\xi_T$",
+      "why": "Excluded in S014 and S015 because they break the physical water and energy balances. Stated as a difference from the current model."
+    }
+  ],
+  "questions": [
+    "Missing from parameters.json: cos_theta. It is written as a parameter with value 0, which is cos(theta) for parameters.json theta = 90 deg. Please add cos_theta (or confirm 0).",
+    "Not a physical value: psi_min = 1e-12 guards the inverse phi = ice_fraction/max(psi, psi_min), giving phi = 0 in the grain. The round trip is exact for psi >= psi_min. Is a numerical guard parameter acceptable, or should it come from a solver value?",
+    "Bounds: phi uses the solver's phase_lo and phase_hi (values not seen). T uses [-T_abs0, 0] degC, since the ice-sublimation law is valid only below the melting point. rho_v uses [0, rho_i]. Please confirm, especially the T upper bound of 0 C.",
+    "Open from S012, S014 and S017: inside the grain (psi = 0), the phi and rho_v equations have no storage term, and in pure ice (phi = 1) rho_v has none either, as in the current model. If the generated solver is singular there, should a regularizing term such as (1 - psi)*phi_t and (1 - psi)*rho_v_t be derived? It is not included here.",
+    "Carried over from S017: the factor-2 convention on alpha_src (2*alpha_src is used) and the mismatch of tau_sub with the KP kinetic mapping are unresolved; model.json uses the S017 result as derived."
+  ]
+}

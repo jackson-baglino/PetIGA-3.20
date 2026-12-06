@@ -1,0 +1,125 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 10
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'phi_t', 'psi', 'pore_mask', 'rho_v', 'T', 'rho_vs', 'lam_c', 'tau_phi', 'G_lim', 'sigma_v', 'D_v']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "10 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": "1 / s"
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": "kg / m ** 3 / s"
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": "W / m ** 3"
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": "s"
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 8",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 8 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 9",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 9 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 10",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 10 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": false,
+      "details": "0 of 12 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}, {'step': 'S3', 'function': 'check_s4', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}, {'step': 'S4', 'function': 'check_s3', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}, {'step': 'S7', 'function': 'check_s7', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}, {'step': 'S8', 'function': 'check_s8', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}, {'step': 'S9', 'function': 'check_s9', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}, {'step': 'S10', 'function': 'check_s9b', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}, {'step': 'S11', 'function': 'check_s10', 'rerun_ok': False, 'rerun_printed': '', 'rerun_error': 'rerun timed out after 240 s'}, {'step': 'S12', 'function': 'check_result', 'rerun_ok': False, 'rerun_printed': '', 'rerun_err"
+    }
+  ],
+  "exit": 1
+}

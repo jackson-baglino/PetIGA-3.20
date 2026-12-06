@@ -1,0 +1,514 @@
+{
+ "id": "RP_CL_shrink",
+ "claim": "Moving contact line (user, 2026-12-01; literature review recommendation 2): the 90 deg ice cap of RP_CA_90 (radius 5 um, phi set inside the grain at t = 0) shrinks for 2e4 s in air held at 0.999 rho_vs on the top boundary. Its contact line moves along the grain at least 1 um; the angle stays 90 deg to 5 deg; no gas is left between ice and grain behind an advancing line and no ice on the grain behind a receding one (shares at most 0.05); and the radius change agrees with the kinetic law with Gibbs-Thomson, bracketed with and without a 1D diffusion resistance, to 10 % of the predicted change.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 4,
+  "wall_minutes": 30.0,
+  "grid": [
+   240,
+   140,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 100800,
+  "dofs_per_rank": 25200
+ },
+ "started": "20261205-065009",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S214_test/RP_CL_shrink/20261205-065009_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S214_test/RP_CL_shrink/runs/r3_CA_box24x14um_N240x140/2026-12-05__06.50.09_r3_CA_isothermal_2e4s_md_RP_CL_shrink",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S214_test/RP_CL_shrink/runs/r3_CA_box24x14um_N240x140/2026-12-05__06.50.09_r3_CA_isothermal_2e4s_md_RP_CL_shrink",
+  "n_snapshots": 22,
+  "snapshots": [
+   {
+    "snapshot": "contract_00000.dat",
+    "contact_nodes": 80,
+    "bare_wall_nodes": 123,
+    "residue_ice_max": 0.00012860110409484982,
+    "film_gas_share_max": 5.0347487942303815e-05,
+    "film_gas_share_mean": 2.061974778103104e-06,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 90.0,
+     "xc": 1.2e-05,
+     "yc": 4e-06,
+     "R": 4.9999999999999996e-06,
+     "profile_scale": 2.1213204060221522e-07,
+     "band_nodes": 850,
+     "rms_residual": 2.4877209559957013e-08
+    }
+   },
+   {
+    "snapshot": "contract_00001.dat",
+    "contact_nodes": 80,
+    "bare_wall_nodes": 123,
+    "residue_ice_max": 0.00012862921423441813,
+    "film_gas_share_max": 5.0332532210206615e-05,
+    "film_gas_share_mean": 2.061355452878666e-06,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 89.99999999512008,
+     "xc": 1.1999999999999987e-05,
+     "yc": 3.9999999995741455e-06,
+     "R": 4.999999998887595e-06,
+     "profile_scale": 2.121320399101892e-07,
+     "band_nodes": 850,
+     "rms_residual": 2.514450308063429e-08
+    }
+   },
+   {
+    "snapshot": "contract_00061.dat",
+    "contact_nodes": 75,
+    "bare_wall_nodes": 130,
+    "residue_ice_max": 0.0002582314148133153,
+    "film_gas_share_max": 5.389758988073016e-05,
+    "film_gas_share_mean": 3.4660521935717894e-06,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 89.97587919688371,
+     "xc": 1.2000000049352238e-05,
+     "yc": 3.997975315515123e-06,
+     "R": 4.809370512932085e-06,
+     "profile_scale": 2.016228802452087e-07,
+     "band_nodes": 780,
+     "rms_residual": 0.0157410005492824
+    }
+   },
+   {
+    "snapshot": "contract_00064.dat",
+    "contact_nodes": 73,
+    "bare_wall_nodes": 130,
+    "residue_ice_max": 6.479668276829203e-05,
+    "film_gas_share_max": 9.399576960781465e-05,
+    "film_gas_share_mean": 4.8303931638060825e-06,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 89.9855722329933,
+     "xc": 1.2000000183013878e-05,
+     "yc": 3.998825652274874e-06,
+     "R": 4.663588551876034e-06,
+     "profile_scale": 2.0166033718801246e-07,
+     "band_nodes": 764,
+     "rms_residual": 0.017555767736418253
+    }
+   },
+   {
+    "snapshot": "contract_00067.dat",
+    "contact_nodes": 69,
+    "bare_wall_nodes": 136,
+    "residue_ice_max": 0.00021744050339757732,
+    "film_gas_share_max": 6.403793236190011e-05,
+    "film_gas_share_mean": 4.088948550848237e-06,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 90.01631692302499,
+     "xc": 1.2000000365878594e-05,
+     "yc": 4.001285998401281e-06,
+     "R": 4.515697091730992e-06,
+     "profile_scale": 2.0165954327576018e-07,
+     "band_nodes": 742,
+     "rms_residual": 0.020209262663737074
+    }
+   },
+   {
+    "snapshot": "contract_00070.dat",
+    "contact_nodes": 67,
+    "bare_wall_nodes": 136,
+    "residue_ice_max": 5.6837721277033086e-05,
+    "film_gas_share_max": 0.00010907309871796522,
+    "film_gas_share_mean": 5.749388444029876e-06,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 90.07099263872838,
+     "xc": 1.2000000545966094e-05,
+     "yc": 4.005409158805819e-06,
+     "R": 4.365551909923319e-06,
+     "profile_scale": 2.0164579720660172e-07,
+     "band_nodes": 702,
+     "rms_residual": 0.023090688656790856
+    }
+   },
+   {
+    "snapshot": "contract_00073.dat",
+    "contact_nodes": 63,
+    "bare_wall_nodes": 140,
+    "residue_ice_max": 8.139195456824272e-05,
+    "film_gas_share_max": 7.303881575660003e-05,
+    "film_gas_share_mean": 4.775831477026008e-06,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 90.14151378794912,
+     "xc": 1.2000000741272475e-05,
+     "yc": 4.010407534421737e-06,
+     "R": 4.21378306964001e-06,
+     "profile_scale": 2.014850068205894e-07,
+     "band_nodes": 664,
+     "rms_residual": 0.02609259839412963
+    }
+   },
+   {
+    "snapshot": "contract_00076.dat",
+    "contact_nodes": 62,
+    "bare_wall_nodes": 143,
+    "residue_ice_max": 0.00011740678998226868,
+    "film_gas_share_max": 0.0001243254506938194,
+    "film_gas_share_mean": 8.737979506302426e-06,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 90.22279772987729,
+     "xc": 1.2000000907085939e-05,
+     "yc": 4.015791504327615e-06,
+     "R": 4.061032537574934e-06,
+     "profile_scale": 2.014940731588731e-07,
+     "band_nodes": 644,
+     "rms_residual": 0.02949671333342342
+    }
+   },
+   {
+    "snapshot": "contract_00080.dat",
+    "contact_nodes": 56,
+    "bare_wall_nodes": 149,
+    "residue_ice_max": 0.00025708200410894783,
+    "film_gas_share_max": 5.399059626622419e-05,
+    "film_gas_share_mean": 5.470178748306955e-06,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 90.36563756311422,
+     "xc": 1.2000001159596475e-05,
+     "yc": 4.024596326101195e-06,
+     "R": 3.854295577441587e-06,
+     "profile_scale": 2.0166589816060684e-07,
+     "band_nodes": 606,
+     "rms_residual": 0.03367217800787358
+    }
+   },
+   {
+    "snapshot": "contract_00083.dat",
+    "contact_nodes": 54,
+    "bare_wall_nodes": 151,
+    "residue_ice_max": 0.00015489663656173983,
+    "film_gas_share_max": 9.19444321143325e-05,
+    "film_gas_share_mean": 7.983838222674308e-06,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 90.48605516805446,
+     "xc": 1.2000001252870363e-05,
+     "yc": 4.031366707992689e-06,
+     "R": 3.6975258353418095e-06,
+     "profile_scale": 2.0161225238433234e-07,
+     "band_nodes": 574,
+     "rms_residual": 0.03499306781612422
+    }
+   },
+   {
+    "snapshot": "contract_00086.dat",
+    "contact_nodes": 50,
+    "bare_wall_nodes": 155,
+    "residue_ice_max": 0.00022152504127186803,
+    "film_gas_share_max": 6.300458544720887e-05,
+    "film_gas_share_mean": 6.649806355108667e-06,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 90.65036138174463,
+     "xc": 1.2000001416284884e-05,
+     "yc": 4.0401593764833965e-06,
+     "R": 3.5380516995388848e-06,
+     "profile_scale": 2.0155498934492573e-07,
+     "band_nodes": 550,
+     "rms_residual": 0.03658637228617016
+    }
+   },
+   {
+    "snapshot": "contract_00089.dat",
+    "contact_nodes": 47,
+    "bare_wall_nodes": 158,
+    "residue_ice_max": 0.00013149396001001834,
+    "film_gas_share_max": 0.00010974024055732363,
+    "film_gas_share_mean": 7.987084540805715e-06,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 90.80658399276385,
+     "xc": 1.2000001482340724e-05,
+     "yc": 4.04755367026933e-06,
+     "R": 3.378091589275883e-06,
+     "profile_scale": 2.0154555171708966e-07,
+     "band_nodes": 518,
+     "rms_residual": 0.03762429482009638
+    }
+   },
+   {
+    "snapshot": "contract_00092.dat",
+    "contact_nodes": 43,
+    "bare_wall_nodes": 162,
+    "residue_ice_max": 0.00018391358077288477,
+    "film_gas_share_max": 7.660871789049393e-05,
+    "film_gas_share_mean": 6.880694046381739e-06,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 91.02668472132557,
+     "xc": 1.2000001607833987e-05,
+     "yc": 4.057599364177079e-06,
+     "R": 3.214596476552661e-06,
+     "profile_scale": 2.0146516187669097e-07,
+     "band_nodes": 498,
+     "rms_residual": 0.0383821976596132
+    }
+   },
+   {
+    "snapshot": "contract_00095.dat",
+    "contact_nodes": 40,
+    "bare_wall_nodes": 164,
+    "residue_ice_max": 0.00010678912928701666,
+    "film_gas_share_max": 5.474851142648329e-05,
+    "film_gas_share_mean": 7.387288692175002e-06,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 91.2491480143234,
+     "xc": 1.200000164462725e-05,
+     "yc": 4.066483438633223e-06,
+     "R": 3.0496964156613197e-06,
+     "profile_scale": 2.0153380321336936e-07,
+     "band_nodes": 460,
+     "rms_residual": 0.037890716171192225
+    }
+   },
+   {
+    "snapshot": "contract_00099.dat",
+    "contact_nodes": 35,
+    "bare_wall_nodes": 170,
+    "residue_ice_max": 0.0002129363460727616,
+    "film_gas_share_max": 6.58381425265148e-05,
+    "film_gas_share_mean": 7.474544628211314e-06,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 91.62556271978158,
+     "xc": 1.2000001579651446e-05,
+     "yc": 4.080136825573872e-06,
+     "R": 2.824940477321899e-06,
+     "profile_scale": 2.0156806242545018e-07,
+     "band_nodes": 426,
+     "rms_residual": 0.036010403659399524
+    }
+   },
+   {
+    "snapshot": "contract_00102.dat",
+    "contact_nodes": 33,
+    "bare_wall_nodes": 171,
+    "residue_ice_max": 0.00011805197845080603,
+    "film_gas_share_max": 0.000123449555989409,
+    "film_gas_share_mean": 1.1833525274106199e-05,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 91.96638025014967,
+     "xc": 1.2000001525113098e-05,
+     "yc": 4.091015689910749e-06,
+     "R": 2.652507699209727e-06,
+     "profile_scale": 2.0158186826149247e-07,
+     "band_nodes": 384,
+     "rms_residual": 0.03351888611008505
+    }
+   },
+   {
+    "snapshot": "contract_00105.dat",
+    "contact_nodes": 29,
+    "bare_wall_nodes": 175,
+    "residue_ice_max": 0.00015194122517700768,
+    "film_gas_share_max": 9.412463125775722e-05,
+    "film_gas_share_mean": 1.093905876883827e-05,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 92.36598059271144,
+     "xc": 1.200000144533989e-05,
+     "yc": 4.1022555506800425e-06,
+     "R": 2.476975895794554e-06,
+     "profile_scale": 2.0101363801949487e-07,
+     "band_nodes": 354,
+     "rms_residual": 0.031183250368277748
+    }
+   },
+   {
+    "snapshot": "contract_00108.dat",
+    "contact_nodes": 26,
+    "bare_wall_nodes": 179,
+    "residue_ice_max": 0.00019040375705324568,
+    "film_gas_share_max": 7.441259521158169e-05,
+    "film_gas_share_mean": 1.302453933177923e-05,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 92.856653319751,
+     "xc": 1.2000001270039502e-05,
+     "yc": 4.1144537806603865e-06,
+     "R": 2.296546175007142e-06,
+     "profile_scale": 2.0108597747073936e-07,
+     "band_nodes": 318,
+     "rms_residual": 0.027529159437274492
+    }
+   },
+   {
+    "snapshot": "contract_00111.dat",
+    "contact_nodes": 21,
+    "bare_wall_nodes": 184,
+    "residue_ice_max": 0.00023089943734962967,
+    "film_gas_share_max": 6.135310700762808e-05,
+    "film_gas_share_mean": 1.0701626773443078e-05,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 93.43927732203561,
+     "xc": 1.2000001064256593e-05,
+     "yc": 4.1266995235190574e-06,
+     "R": 2.111987084838393e-06,
+     "profile_scale": 2.0135383897106045e-07,
+     "band_nodes": 290,
+     "rms_residual": 0.025059131640781128
+    }
+   },
+   {
+    "snapshot": "contract_00114.dat",
+    "contact_nodes": 19,
+    "bare_wall_nodes": 186,
+    "residue_ice_max": 0.00011246326701745086,
+    "film_gas_share_max": 0.00013130045338668146,
+    "film_gas_share_mean": 1.9952106044470796e-05,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 94.19690108109423,
+     "xc": 1.2000000796703192e-05,
+     "yc": 4.140544653119757e-06,
+     "R": 1.920421972308415e-06,
+     "profile_scale": 2.01040985463323e-07,
+     "band_nodes": 252,
+     "rms_residual": 0.02097461036958979
+    }
+   },
+   {
+    "snapshot": "contract_00118.dat",
+    "contact_nodes": 14,
+    "bare_wall_nodes": 191,
+    "residue_ice_max": 0.0001683265454170259,
+    "film_gas_share_max": 8.685894340987535e-05,
+    "film_gas_share_mean": 2.4693147707812346e-05,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 95.46849611492568,
+     "xc": 1.2000000322111353e-05,
+     "yc": 4.1577417731686754e-06,
+     "R": 1.6552401218442204e-06,
+     "profile_scale": 2.013180276195468e-07,
+     "band_nodes": 208,
+     "rms_residual": 0.018477174757145505
+    }
+   },
+   {
+    "snapshot": "contract_00121.dat",
+    "contact_nodes": 10,
+    "bare_wall_nodes": 196,
+    "residue_ice_max": 0.0002484324511251775,
+    "film_gas_share_max": 6.149172996277406e-05,
+    "film_gas_share_mean": 2.4529266385948044e-05,
+    "grain_ice_max": 0.0,
+    "angle": {
+     "theta_deg": 96.52319190112765,
+     "xc": 1.1999999819207758e-05,
+     "yc": 4.169061181657944e-06,
+     "R": 1.4881441819141076e-06,
+     "profile_scale": 2.03552420478807e-07,
+     "band_nodes": 176,
+     "rms_residual": 0.01720215291149215
+    }
+   }
+  ],
+  "film_tol": 0.05,
+  "grain_ice_tol": 0.01,
+  "r_min": 2.5e-06,
+  "angle_gated_snapshots": 15,
+  "theta_set": 90.0,
+  "theta_last": 96.52319190112765,
+  "theta_err_deg": 6.523191901127646,
+  "theta_change_last_deg": 1.054695786201961,
+  "angle_tol": 5.0,
+  "settle_tol": -1.0,
+  "theta_series": [
+   90.0,
+   89.99999999512008,
+   89.97587919688371,
+   89.9855722329933,
+   90.01631692302499,
+   90.07099263872838,
+   90.14151378794912,
+   90.22279772987729,
+   90.36563756311422,
+   90.48605516805446,
+   90.65036138174463,
+   90.80658399276385,
+   91.02668472132557,
+   91.2491480143234,
+   91.62556271978158,
+   91.96638025014967,
+   92.36598059271144,
+   92.856653319751,
+   93.43927732203561,
+   94.19690108109423,
+   95.46849611492568,
+   96.52319190112765
+  ],
+  "residue_tol": 0.05,
+  "motion": {
+   "R0": 4.9999999999999996e-06,
+   "R_end": 1.4881441819141076e-06,
+   "t_end": 20043.836088219552,
+   "moved": -3.511855818085892e-06,
+   "predicted_with_diffusion": -3.330040696509879e-06,
+   "predicted_kinetics_only": -3.5258679685344615e-06,
+   "bracket": [
+    -3.8784547653879076e-06,
+    -2.9774538996564328e-06
+   ],
+   "R_series": [
+    4.9999999999999996e-06,
+    4.999999998887595e-06,
+    4.809370512932085e-06,
+    4.663588551876034e-06,
+    4.515697091730992e-06,
+    4.365551909923319e-06,
+    4.21378306964001e-06,
+    4.061032537574934e-06,
+    3.854295577441587e-06,
+    3.6975258353418095e-06,
+    3.5380516995388848e-06,
+    3.378091589275883e-06,
+    3.214596476552661e-06,
+    3.0496964156613197e-06,
+    2.824940477321899e-06,
+    2.652507699209727e-06,
+    2.476975895794554e-06,
+    2.296546175007142e-06,
+    2.111987084838393e-06,
+    1.920421972308415e-06,
+    1.6552401218442204e-06,
+    1.4881441819141076e-06
+   ]
+  },
+  "failures": [],
+  "pass": true,
+  "exit": 0
+ },
+ "pass": true,
+ "wall_seconds": 350.2
+}

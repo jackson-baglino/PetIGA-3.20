@@ -1,0 +1,11 @@
+# Full-run acceptance test F1_half (flat front speed at half the interface width). As fr_F1_1D_L140um_N700,
+# with eps halved (0.4292 um = 8.584e-7/2) and the mesh doubled (1400 quadratic elements, h = 0.1 um = eps/4.3);
+# 1402 nodes x 3 = 4,206 unknowns (1D on one rank may be smaller). Added 2026-11-24: with F1 it checks that the
+# model's phase-field parameters follow its equations as eps changes. eps is set here on purpose, not by
+# comp_eps.py: the test varies it.
+-dim 1
+-Lx 1.4e-4
+-Nx 1400
+-periodic 0
+-eps 4.292e-7
+-delt_t 1.0e-4

@@ -1,0 +1,25 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 0
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['g_a', 'phi', 'phi_t', 'rho_v', 'T', 'psi_s', 'S_sh', 'D_v', 'sigma_v', 'f_i', 'f_g', 'f_r', 'rho_vo', 'T_o', 'phi_0', 'f_ice0']"
+    },
+    {
+      "check": "parses",
+      "pass": false,
+      "details": "names neither in the work order nor declared in symbols: ['Max', 'Min']"
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "16 of 16 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: min g = 0.0001 (delta_a = 0.0001 ) ; max g = 1.0 ; g(0) = 1.0 ; g(1) = 0.0001 ; all g >= delta_a: True\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: d_t[w(rho_i phi + g rho_v)] - [w g d_t rho_v + w(rho_i - (1-delta_a) rho_v) d_t phi] = 0\\nS2: clamped branch difference = 0\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: (R_e - L_sub R_m) - [-d_t(C(T-T_0)) + L_sub rho_i d_t(w phi) + d_x(k d_x T)] = 0\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': \"S4: periodic int d_x(psi J) dx = 6.51e-24 (scale 3.70e-07)\\nS4: div(psi J_d) at rho_v = 0, d_x rho_v = 0: D_v*rpp*(-delta_a*phi(x) + phi(x) - 1)*psi(x) ; equals -psi g D_v rho_v'': True\\n\", 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: (flux coefficient)/(storage coefficient) of rho_v = D_v*psi/w ; depends on g: False\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'e-03 gamma_T=0.0787 ell_k=1.538e-03 factor=1.3531 ; T=273.15 a=0.001: rho_vs=4.8479e-03 gamma_T=0.0787 ell_k=1.538e-04 factor=0.1432 ; T=273.15 a=1: rho_vs=4.8479e-03 gamma_T=0.0787 ell_k=1.538e-07 factor=0.0089\\nS6: largest factor 1.7454 at T=193.15 K, alpha_c=0.0001 ; at delta_a=1e-4 the vapor error <= 1.7"
+    }
+  ],
+  "exit": 1
+}

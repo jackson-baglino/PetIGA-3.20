@@ -1,0 +1,143 @@
+{
+  "status": "done",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [
+    {
+      "name": "psi",
+      "latex": "\\psi",
+      "meaning": "given fixed grain field, 1 in pore space and 0 in grain (the brief's field; listed because the work order defines no symbols)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "ice fraction of the pore space in the chosen model (1 ice, 0 gas); ice volume fraction is \\psi\\phi",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "theta",
+      "latex": "\\theta",
+      "meaning": "Young contact angle of ice on grain, measured through the ice (parameters.json)",
+      "units": "degree",
+      "typical": 90
+    },
+    {
+      "name": "S_c",
+      "latex": "S_c^{(k)}",
+      "meaning": "score of candidate c on criterion k of brief section 5",
+      "units": "1",
+      "typical": 2
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Candidate model types",
+      "why": "Group the model types found in the eight claims files into six distinct candidates. Together they cover the four types the work order requires, plus two more: the compound-droplet Cahn-Hilliard type and Bouvet's nonlocal Allen-Cahn type.",
+      "from": [
+        "given"
+      ],
+      "operation": "classification of the read papers by model type",
+      "latex": "\\{A, B, C, D, E, F\\}: A = \\text{two-phase } \\phi \\text{ (walls only at the domain edge)},\\; B = \\text{three-phase (grain as phase)},\\; C = \\psi\\text{-smoothed two-phase},\\; D = \\text{sintering Model II},\\; E = \\text{compound droplet},\\; F = \\text{nonlocal Allen-Cahn}",
+      "check": {
+        "function": "",
+        "printed": "A classification of the papers; a tool cannot check it. The candidate list is in choice.json."
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Scores on the seven criteria",
+      "why": "Score each candidate from 0 to 3 on each criterion of brief section 5. Every score that rests on the literature cites claims with quote_check.ok true, and the reason gives each quote word for word. A script inserts the quotes by claim id, so none is retyped.",
+      "from": [
+        "S1",
+        "given",
+        "A1"
+      ],
+      "operation": "scoring against brief section 5, with quotes inserted from the claims files",
+      "latex": "S^{(1..7)}_A=(1,2,3,1,3,3,3),\\; S_B=(1,1,1,2,2,2,1),\\; S_C=(3,3,3,3,3,3,2),\\; S_D=(2,1,1,2,1,2,0),\\; S_E=(1,1,0,3,1,2,1),\\; S_F=(1,1,2,0,1,0,0)",
+      "check": {
+        "function": "check_choice",
+        "printed": "OK: 6 candidates x 7 criteria scored; 65 claim citations, all quote_check.ok and verbatim in why; chosen = C: scores {'A:': [1, 2, 3, 1, 3, 3, 3], 'B:': [1, 1, 1, 2, 2, 2, 1], 'C:': [3, 3, 3, 3, 3, 3, 2], 'D:': [2, 1, 1, 2, 1, 2, 0], 'E:': [1, 1, 0, 3, 1, 2, 1], 'F:': [1, 1, 2, 0, 1, 0, 0]}"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Hard constraint: solver form",
+      "why": "Apply criterion 6. Candidate F's Lagrange multiplier is a ratio of integrals over the whole domain, so its equation is not local and cannot be written as $F_0 - \\nabla\\cdot F_1$. F scores 0 and cannot be chosen. All other candidates fit the form, D and E only after splitting Cahn-Hilliard into two second-order equations.",
+      "from": [
+        "S2"
+      ],
+      "operation": "apply criterion 6 as a filter",
+      "latex": "S_F^{(6)} = 0 \\Rightarrow F \\notin \\text{choosable}",
+      "check": {
+        "function": "check_choice",
+        "printed": "The function asserts that the chosen candidate has criterion 6 > 0 and that no candidate with criterion 6 = 0 is chosen; it passed."
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Choice of type C",
+      "why": "Choose C. Its smallest score is 2, it keeps the calibrated Kaempfer-Plapp equations exactly where $\\psi = 1$, it adds no phase that could form a gas film, and it fits the solver form with the same three unknowns. A cannot place grains inside the domain, which the demonstration case needs.",
+      "from": [
+        "S2",
+        "S3"
+      ],
+      "operation": "select the candidate with the best scores among those that pass the hard constraint",
+      "latex": "\\text{chosen} = C:\\; \\text{fields } (\\phi, T, \\rho_v),\\; \\text{ice} = \\psi\\phi,\\; \\text{gas} = \\psi(1-\\phi),\\; \\text{grain} = 1-\\psi",
+      "check": {
+        "function": "check_choice",
+        "printed": "chosen = C, and it is in the candidate list; T and rho_v are among the fields."
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm, around $-20\\,^\\circ$C, as in the brief (work order assumption)."
+  ],
+  "neglected": [
+    {
+      "effect": "Liquid water phase (Moure & Fu ternary model)",
+      "why": "At $-20\\,^\\circ$C there is no melt; the brief's scope is ice, vapor and heat only."
+    },
+    {
+      "effect": "Fluid flow and hydrodynamic coupling (Oktasendra, Yang compound droplets, Frank)",
+      "why": "The brief has vapor moving by diffusion in still air; those papers serve only as sources for how the solid is represented and how the contact angle is set."
+    }
+  ],
+  "questions": [
+    {
+      "text": "Inside the grain ($\\psi = 0$) the $\\phi$ and $\\rho_v$ equations of type C degenerate: their storage and flux terms are multiplied by $\\psi$, so the Jacobian is singular there. Should the derivation add a small floor $\\psi_{min}$ (a numerical parameter not in parameters.json), keep a non-degenerate relaxation of $\\phi$ to 0 inside the grain, or use another regularization?",
+      "to": "foreman"
+    },
+    {
+      "text": "In the contract round trip, $\\phi = \\text{ice}/(\\text{ice}+\\text{gas})$ is undefined where $\\psi = 0$. Which value should $\\phi$ take inside the grain (for example 0), and should the round-trip check be applied only where $\\psi > 0$?",
+      "to": "foreman"
+    },
+    {
+      "text": "No paper read gives a thin-interface analysis of the $\\psi$-weighted $\\phi$ equation within a few $\\epsilon$ of the contact line. Criterion 3 for C rests on the $\\psi = 1$ reduction to Kaempfer & Plapp. Is it acceptable to label the near-contact-line Gibbs-Thomson behavior 'consistent, not validated' (brief section 13)?",
+      "to": "foreman"
+    },
+    {
+      "text": "The score of 3 for C on criterion 2 (exact water and energy conservation) rests on writing $\\psi$ into the stored quantities and fluxes. It still has to be shown in derivation steps, including the choice of enthalpy density with latent heat $L$ and the volume-fraction heat capacity. Is it agreed that this is the first derivation objective?",
+      "to": "foreman"
+    },
+    {
+      "text": "With $\\theta = 90^\\circ$ (parameters.json), the wetting term vanishes, so no test or demonstration exercises the contact-angle term. Should it still be derived and included in model.json, labeled 'consistent, not validated'?",
+      "to": "foreman"
+    },
+    {
+      "text": "The score of 3 for C on criterion 1 (no spurious films) rests on the fact that no third phase is among the unknowns. Oktasendra reports a small, localized distortion at the three-phase contact line. Do you accept 3, or should it be 2 until the demonstration shows no film?",
+      "to": "foreman"
+    },
+    {
+      "text": "Candidate B's poor score on criterion 1 rests mainly on brief section 3, the earlier failed attempt. The Moure & Fu claim on the spurious third phase and the $\\Lambda$ term (moure_fu_2024-c008, c018) failed the quote check and is not cited. Is the brief enough evidence here?",
+      "to": "foreman"
+    },
+    {
+      "text": "No instructions were found inside the claims files. The Chadwick flags mention an advertisement banner on page 1, which contains no instructions.",
+      "to": "foreman"
+    }
+  ]
+}

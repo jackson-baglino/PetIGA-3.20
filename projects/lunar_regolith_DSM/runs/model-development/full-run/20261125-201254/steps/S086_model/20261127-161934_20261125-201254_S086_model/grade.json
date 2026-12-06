@@ -1,0 +1,96 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "psi_s",
+      "phi",
+      "rho_v",
+      "T"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": false,
+      "details": [
+        "functions.eps_rho: 100 (give it a named param with its source)",
+        "equations.phi.F0: 30 (give it a named param with its source)",
+        "params.delta_w: 1e-06 is not in parameters.json and cites no source",
+        "params.delta_a: 1e-05 is not in parameters.json and cites no source",
+        "params.a_k: 0.5539 is not in parameters.json and cites no source",
+        "params.eps_v: 0.001 is not in parameters.json and cites no source",
+        "params.R_ref: 2.4e-05 is not in parameters.json and cites no source",
+        "params.q_2: 1.9582 is not in parameters.json and cites no source",
+        "params.q_4: -7.5986 is not in parameters.json and cites no source",
+        "params.q_6: 24.7965 is not in parameters.json and cites no source",
+        "params.q_8: -34.8477 is not in parameters.json and cites no source",
+        "params.h_vox: 1.5e-07 is not in parameters.json and cites no source"
+      ]
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": false,
+      "details": [
+        "xi_g: elements_per_length must be at least 1",
+        "ell_s at T=-80.0 C, alpha_c=0.0001, theta=20 deg: empty range: lower bound 7.63e-06 m >= upper bound 6.12e-07 m",
+        "largest demonstration mesh at the expected conditions: 7.68e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": false,
+      "details": [
+        "functions.C_v_t: depends on a resolution length but is not named in any input derivation",
+        "functions.Q_s: depends on a resolution length but is not named in any input derivation",
+        "functions.dS_sh: depends on a resolution length but is not named in any input derivation",
+        "functions.e_t: depends on a resolution length but is not named in any input derivation",
+        "functions.gpsi_n: depends on a resolution length but is not named in any input derivation",
+        "functions.m_t: depends on a resolution length but is not named in any input derivation"
+      ]
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip",
+      "pass": false,
+      "details": "worst relative error 1.00e+00 over 20 random states"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "13 of 13 steps; [{'step': 'S1', 'function': 'check_value_rule', 'rerun_ok': True, 'rerun_printed': \"VALUE: W = 0.1500 um, xi_g = 0.1069 um, ell_s = 0.6124 um, m_sh = 5.7262, delta_g = 0.075 um ; mesh 600 x 320, unknowns 775376 (<= 800000: True) ; spacing choice/epl: {'W': '0.1500 um', 'xi_g': '0.1500 um', 'ell_s': '0.1500 um'}\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_laws', 'rerun_ok': True, 'rerun_printed': 'LAWS: T=193.15 rho_vs=6.1531e-07 D_v=1.1632e-05 ; T=233.15 rho_vs=1.1947e-04 D_v=1.6353e-05 ; T=273.15 rho_vs=4.8498e-03 D_v=2.1780e-05 ; S085 reference rho_vs(193.15)=6.1531e-07, rho_vs(273.15)=4.8498e-03, D_v(193.15)=1.1632e-05\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_vs_s078', 'rerun_ok': True, 'rerun_printed': \"S078: max relative difference model vs S078 transcription over (F0, F1x, F1y, F1z), 18 random states (193/233/272.65 K, alpha_c 1e-3/1/1e-4, 20/90/160 deg): {'psi_s': '0.0e+00', 'phi': '2.5e-10', 'rho_v': '4.3e-16', 'T': '2.1e-16'} ; a_e used in model = 0.5538924\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_vs_s078', 'rerun_ok': True, 'rerun_printed': \"S078: max relative difference model vs S078 transcription over"
+    }
+  ],
+  "exit": 1
+}

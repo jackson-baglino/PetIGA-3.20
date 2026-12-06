@@ -1,0 +1,65 @@
+{
+ "id": "E1",
+ "claim": "Energy is conserved through phase change: in the W1 box without the grain (psi = 1), the change of sensible heat plus latent heat of the water that changed phase is zero to 5 % of the latent part, while water is conserved as in W1. Added 2026-11-23 by the main session after the blind review: no other test gates latent heat.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 20.0,
+  "grid": [
+   80,
+   80,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 19200,
+  "dofs_per_rank": 19200
+ },
+ "started": "20261124-153352",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S047_test/E1/20261124-153352_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S047_test/E1/runs/fr_W1_box20um_N80/2026-11-24__15.33.52_fr_W1_closed_20s_md_E1",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S047_test/E1/runs/fr_W1_box20um_N80/2026-11-24__15.33.52_fr_W1_closed_20s_md_E1",
+  "snap_first": "contract_00000.dat",
+  "snap_last": "contract_00059.dat",
+  "dV_snap": 2.472938209161745e-13,
+  "dW_snap": 1.550683965160501e-19,
+  "ratio_snap": 6.270613472732658e-07,
+  "dV_evo": 2.472938210695205e-13,
+  "dW_evo": 1.5532864266269383e-19,
+  "ratio_evo": 6.281137231448539e-07,
+  "evo_print_resolution_W": 9.190055e-25,
+  "evo_t_first": 0.0,
+  "evo_t_last": 20.246760411956092,
+  "energy_balance": 0.013844356324185294,
+  "dT_mean_K": -0.010869206182221655,
+  "energy_tol": 0.05,
+  "source": "gen_evo",
+  "dW_over_dV": 6.281137231448539e-07,
+  "tol": 0.02,
+  "u_start": -0.7999999999999999,
+  "u_end": 0.0003714428535466219,
+  "sat_tol": 0.05,
+  "dV_expected_from_saturation": 2.472937945408776e-13,
+  "dV_over_expected": 1.0000001072758131,
+  "pass": true,
+  "exit": 0
+ },
+ "pass": true,
+ "wall_seconds": 23.1
+}

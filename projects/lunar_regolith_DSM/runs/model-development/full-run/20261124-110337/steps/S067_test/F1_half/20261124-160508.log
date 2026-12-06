@@ -1,0 +1,1634 @@
+
+=========================================================================
+  Lunar regolith DSM simulation workflow
+  Project root : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM
+  Geometry     : fr_F1_1D_L140um_N1400_eps0.43um  (/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/geometry/full_run/fr_F1_1D_L140um_N1400_eps0.43um.opts)
+  Experiment   : fr_F1_front_6e4s  (/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/experiment/full_run/fr_F1_front_6e4s.opts)
+  Title        : md_F1_half
+=========================================================================
+------------------------------------------------------------
+Grid from -Nx/-Ny/-Nz; ranks set by LUNAR_NPROCS: Nx=1400, Ny=1, Nz=1
+Total DoFs:     3 × Nx × Ny × Nz = 4200
+Target/core:    200000 DoFs
+Chosen NPROCS:  1  (cap: 12 logical cores)
+------------------------------------------------------------
+
+--- Compiling ---
+Project root: /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM
+make: Nothing to be done for `all'.
+✅ Compilation successful.
+
+--- Creating output folder ---
+Output folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S067_test/F1_half/runs/fr_F1_1D_L140um_N1400_eps0.43um/2026-11-24__16.05.08_fr_F1_front_6e4s_md_F1_half
+
+--- Staging output folder ---
+  Copied postprocess/ → /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S067_test/F1_half/runs/fr_F1_1D_L140um_N1400_eps0.43um/2026-11-24__16.05.08_fr_F1_front_6e4s_md_F1_half/postprocess/ (scratch/ excluded)
+✅ Staging complete.
+
+--- Running simulation ---
+Executable   : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/lunar_regolith_dsm
+Solver       : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/solver.opts
+Geometry     : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/geometry/full_run/fr_F1_1D_L140um_N1400_eps0.43um.opts
+Experiment   : /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/inputs/experiment/full_run/fr_F1_front_6e4s.opts
+Output path  : /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S067_test/F1_half/runs/fr_F1_1D_L140um_N1400_eps0.43um/2026-11-24__16.05.08_fr_F1_front_6e4s_md_F1_half
+Processes    : 1
+
+Extra opts   : -residual_model generated -generated_model candidate -xi_T 1 -xi_v 1 -psi_file studies/full_run/data/F1_half/psi.dat -initial_cond studies/full_run/data/F1_half/state.dat -t_start 0 -dt_start 1e-4 -gen_dirichlet rho_v:x1=8.4953396240e-04,T:x0=-20,T:x1=-20
+Running on 1 processes.
+
+
+  -beta_sub0 override: 9.9000e+05 -> 7.9408e+06 (factor 0.12)
+
+================================================================================
+ GENERATED MODEL candidate  (model.json sha256 8b9ea728d40c96e2041737a2a7cda61c01b24244859b8aa32e522bb93ff9389e)
+   fields: phi [1] T [degC] rho_v [kg/m^3]
+   param eps            = 4.2920000000e-07
+   param rho_i          = 9.1900000000e+02
+   param rho_a          = 1.3410000000e+00
+   param b_vs           = 6.2000000000e-01
+   param rho_vs0        = 8.4868527712e-04
+   param T0             = 2.5315000000e+02
+   param T_abs0         = 2.7315000000e+02
+   param K0             = -5.8650000000e+03
+   param K2             = 1.3750000000e-02
+   param K3             = -3.4030000000e-05
+   param K4             = 2.6970000000e-08
+   param K5             = 6.9180000000e-01
+   param D_v0           = 2.1780000000e-05
+   param n_D            = 1.8100000000e+00
+   param k_i            = 2.2900000000e+00
+   param k_a            = 2.0000000000e-02
+   param k_g            = 1.7000000000e+00
+   param C_i            = 1.8012400000e+06
+   param C_a            = 1.4000040000e+03
+   param C_g            = 2.4360000000e+06
+   param L_sub          = 2.8300000000e+06
+   param d0             = 1.0151700098e-09
+   param beta_hk        = 7.3332589217e+00
+   param a1             = 5.0000000000e+00
+   param cos_theta      = 0.0000000000e+00
+   param phase_lo       = -5.0000000000e-02
+   param phase_hi       = 1.0500000000e+00
+   aux psi from studies/full_run/data/F1_half/psi.dat: range [1, 1]
+   dim 1, planar
+   Dirichlet rho_v = 0.0008495339624 on x1
+   Dirichlet T = -20 on x0
+   Dirichlet T = -20 on x1
+   initial state from studies/full_run/data/F1_half/state.dat; t = 0.000000e+00 s, dt = 1.000000e-04 s
+GEN step     0  t 0.000000e+00  dt 1.0000e-04  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 1.000e-04 -> 1.334e-04 
+GEN step     1  t 1.000000e-04  dt 1.3335e-04  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 1.334e-04 -> 1.778e-04 
+GEN step     2  t 2.333521e-04  dt 1.7783e-04  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 1.778e-04 -> 2.371e-04 
+GEN step     3  t 4.111801e-04  dt 2.3714e-04  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-04 -> 3.162e-04 
+GEN step     4  t 6.483175e-04  dt 3.1623e-04  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-04 -> 4.217e-04 
+GEN step     5  t 9.645452e-04  dt 4.2170e-04  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-04 -> 5.623e-04 
+GEN step     6  t 1.386242e-03  dt 5.6234e-04  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-04 -> 7.499e-04 
+GEN step     7  t 1.948583e-03  dt 7.4989e-04  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-04 -> 1.000e-03 
+GEN step     8  t 2.698477e-03  dt 1.0000e-03  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 1.000e-03 -> 1.334e-03 
+GEN step     9  t 3.698477e-03  dt 1.3335e-03  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 1.334e-03 -> 1.778e-03 
+GEN step    10  t 5.031999e-03  dt 1.7783e-03  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 1.778e-03 -> 2.371e-03 
+GEN step    11  t 6.810278e-03  dt 2.3714e-03  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step    12  t 9.181652e-03  dt 3.1623e-03  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step    13  t 1.234393e-02  dt 4.2170e-03  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step    14  t 1.656089e-02  dt 5.6234e-03  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step    15  t 2.218431e-02  dt 7.4989e-03  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-03 -> 1.000e-02 
+GEN step    16  t 2.968325e-02  dt 1.0000e-02  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 1.000e-02 -> 1.334e-02 
+GEN step    17  t 3.968325e-02  dt 1.3335e-02  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 1.334e-02 -> 1.778e-02 
+GEN step    18  t 5.301846e-02  dt 1.7783e-02  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 1.778e-02 -> 2.371e-02 
+GEN step    19  t 7.080126e-02  dt 2.3714e-02  int(ice) 2.000000e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-02 -> 3.162e-02 
+GEN step    20  t 9.451500e-02  dt 3.1623e-02  int(ice) 2.000001e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-02 -> 4.217e-02 
+GEN step    21  t 1.261378e-01  dt 4.2170e-02  int(ice) 2.000001e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-02 -> 5.623e-02 
+GEN step    22  t 1.683074e-01  dt 5.6234e-02  int(ice) 2.000001e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-02 -> 7.499e-02 
+GEN step    23  t 2.245416e-01  dt 7.4989e-02  int(ice) 2.000001e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-02 -> 1.000e-01 
+GEN step    24  t 2.995310e-01  dt 1.0000e-01  int(ice) 2.000002e-05  int(T) -2.800000e-03
+Increase time step: 1.000e-01 -> 1.334e-01 
+GEN step    25  t 3.995310e-01  dt 1.3335e-01  int(ice) 2.000002e-05  int(T) -2.800000e-03
+Increase time step: 1.334e-01 -> 1.778e-01 
+GEN step    26  t 5.328831e-01  dt 1.7783e-01  int(ice) 2.000003e-05  int(T) -2.800000e-03
+Increase time step: 1.778e-01 -> 2.371e-01 
+GEN step    27  t 7.107111e-01  dt 2.3714e-01  int(ice) 2.000004e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-01 -> 3.162e-01 
+GEN step    28  t 9.478484e-01  dt 3.1623e-01  int(ice) 2.000006e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-01 -> 4.217e-01 
+GEN step    29  t 1.264076e+00  dt 4.2170e-01  int(ice) 2.000008e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-01 -> 5.623e-01 
+GEN step    30  t 1.685773e+00  dt 5.6234e-01  int(ice) 2.000010e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-01 -> 7.499e-01 
+GEN step    31  t 2.248114e+00  dt 7.4989e-01  int(ice) 2.000014e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-01 -> 1.000e+00 
+GEN step    32  t 2.998008e+00  dt 1.0000e+00  int(ice) 2.000018e-05  int(T) -2.800000e-03
+Increase time step: 1.000e+00 -> 1.334e+00 
+GEN step    33  t 3.998008e+00  dt 1.3335e+00  int(ice) 2.000024e-05  int(T) -2.800000e-03
+Increase time step: 1.334e+00 -> 1.778e+00 
+GEN step    34  t 5.331530e+00  dt 1.7783e+00  int(ice) 2.000033e-05  int(T) -2.800000e-03
+Increase time step: 1.778e+00 -> 2.371e+00 
+GEN step    35  t 7.109809e+00  dt 2.3714e+00  int(ice) 2.000043e-05  int(T) -2.800000e-03
+Increase time step: 2.371e+00 -> 3.162e+00 
+GEN step    36  t 9.481183e+00  dt 3.1623e+00  int(ice) 2.000058e-05  int(T) -2.800000e-03
+Increase time step: 3.162e+00 -> 4.217e+00 
+GEN step    37  t 1.264346e+01  dt 4.2170e+00  int(ice) 2.000077e-05  int(T) -2.800000e-03
+Increase time step: 4.217e+00 -> 5.623e+00 
+GEN step    38  t 1.686043e+01  dt 5.6234e+00  int(ice) 2.000103e-05  int(T) -2.800000e-03
+Increase time step: 5.623e+00 -> 7.499e+00 
+GEN step    39  t 2.248384e+01  dt 7.4989e+00  int(ice) 2.000138e-05  int(T) -2.800000e-03
+Increase time step: 7.499e+00 -> 1.000e+01 
+GEN step    40  t 2.998278e+01  dt 1.0000e+01  int(ice) 2.000184e-05  int(T) -2.800000e-03
+Increase time step: 1.000e+01 -> 1.334e+01 
+GEN step    41  t 3.998278e+01  dt 1.3335e+01  int(ice) 2.000245e-05  int(T) -2.800000e-03
+Increase time step: 1.334e+01 -> 1.778e+01 
+GEN step    42  t 5.331800e+01  dt 1.7783e+01  int(ice) 2.000327e-05  int(T) -2.800000e-03
+Increase time step: 1.778e+01 -> 2.371e+01 
+GEN step    43  t 7.110079e+01  dt 2.3714e+01  int(ice) 2.000436e-05  int(T) -2.800000e-03
+Increase time step: 2.371e+01 -> 3.162e+01 
+GEN step    44  t 9.481453e+01  dt 3.1623e+01  int(ice) 2.000582e-05  int(T) -2.800000e-03
+Increase time step: 3.162e+01 -> 4.217e+01 
+GEN step    45  t 1.264373e+02  dt 4.2170e+01  int(ice) 2.000777e-05  int(T) -2.800000e-03
+Increase time step: 4.217e+01 -> 5.623e+01 
+GEN step    46  t 1.686070e+02  dt 5.6234e+01  int(ice) 2.001038e-05  int(T) -2.800000e-03
+Increase time step: 5.623e+01 -> 7.499e+01 
+GEN step    47  t 2.248411e+02  dt 7.4989e+01  int(ice) 2.001386e-05  int(T) -2.800000e-03
+Increase time step: 7.499e+01 -> 1.000e+02 
+GEN step    48  t 2.998305e+02  dt 1.0000e+02  int(ice) 2.001854e-05  int(T) -2.800000e-03
+Increase time step: 1.000e+02 -> 1.334e+02 
+GEN step    49  t 3.998305e+02  dt 1.3335e+02  int(ice) 2.002480e-05  int(T) -2.800000e-03
+Increase time step: 1.334e+02 -> 1.778e+02 
+GEN step    50  t 5.331826e+02  dt 1.7783e+02  int(ice) 2.003321e-05  int(T) -2.800000e-03
+Increase time step: 1.778e+02 -> 2.371e+02 
+GEN step    51  t 7.110106e+02  dt 2.3714e+02  int(ice) 2.004451e-05  int(T) -2.800000e-03
+Max dt! can not Increase time step: 2.371e+02 -> 2.371e+02 
+GEN step    52  t 9.481480e+02  dt 2.3714e+02  int(ice) 2.005971e-05  int(T) -2.800000e-03
+Max dt! can not Increase time step: 2.371e+02 -> 2.371e+02 
+GEN step    53  t 1.185285e+03  dt 2.3714e+02  int(ice) 2.007505e-05  int(T) -2.800000e-03
+Max dt! can not Increase time step: 2.371e+02 -> 2.371e+02 
+GEN step    54  t 1.422423e+03  dt 2.3714e+02  int(ice) 2.009049e-05  int(T) -2.800000e-03
+Max dt! can not Increase time step: 2.371e+02 -> 2.371e+02 
+GEN step    55  t 1.659560e+03  dt 2.3714e+02  int(ice) 2.010602e-05  int(T) -2.800000e-03
+Max dt! can not Increase time step: 2.371e+02 -> 2.371e+02 
+GEN step    56  t 1.896697e+03  dt 2.3714e+02  int(ice) 2.012163e-05  int(T) -2.800000e-03
+Max dt! can not Increase time step: 2.371e+02 -> 2.371e+02 
+GEN step    57  t 2.133835e+03  dt 2.3714e+02  int(ice) 2.013730e-05  int(T) -2.800000e-03
+Max dt! can not Increase time step: 2.371e+02 -> 2.371e+02 
+GEN step    58  t 2.370972e+03  dt 2.3714e+02  int(ice) 2.015302e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_LINE_SEARCH iterations 14
+Reduce time step: 2.371e+02 --> 1.778e+02 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_LINE_SEARCH iterations 22
+Reduce time step: 1.778e+02 --> 1.334e+02 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_LINE_SEARCH iterations 23
+Reduce time step: 1.334e+02 --> 1.000e+02 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e+02 --> 7.499e+01 (rtol*=10 next time iteration)
+Reduce time step: 7.499e+01 ---> 5.623e+01 (rtol*=10 next time iteration)
+GEN step    59  t 2.445962e+03  dt 5.6234e+01  int(ice) 2.015801e-05  int(T) -2.800000e-03
+GEN step    60  t 2.502196e+03  dt 5.6234e+01  int(ice) 2.016174e-05  int(T) -2.800000e-03
+GEN step    61  t 2.558430e+03  dt 5.6234e+01  int(ice) 2.016548e-05  int(T) -2.800000e-03
+GEN step    62  t 2.614664e+03  dt 5.6234e+01  int(ice) 2.016922e-05  int(T) -2.800000e-03
+GEN step    63  t 2.670898e+03  dt 5.6234e+01  int(ice) 2.017297e-05  int(T) -2.800000e-03
+GEN step    64  t 2.727132e+03  dt 5.6234e+01  int(ice) 2.017671e-05  int(T) -2.800000e-03
+GEN step    65  t 2.783366e+03  dt 5.6234e+01  int(ice) 2.018046e-05  int(T) -2.800000e-03
+GEN step    66  t 2.839601e+03  dt 5.6234e+01  int(ice) 2.018421e-05  int(T) -2.800000e-03
+GEN step    67  t 2.895835e+03  dt 5.6234e+01  int(ice) 2.018796e-05  int(T) -2.800000e-03
+GEN step    68  t 2.952069e+03  dt 5.6234e+01  int(ice) 2.019171e-05  int(T) -2.800000e-03
+GEN step    69  t 3.008303e+03  dt 5.6234e+01  int(ice) 2.019547e-05  int(T) -2.800000e-03
+GEN step    70  t 3.064537e+03  dt 5.6234e+01  int(ice) 2.019922e-05  int(T) -2.800000e-03
+GEN step    71  t 3.120771e+03  dt 5.6234e+01  int(ice) 2.020298e-05  int(T) -2.800000e-03
+GEN step    72  t 3.177005e+03  dt 5.6234e+01  int(ice) 2.020674e-05  int(T) -2.800000e-03
+GEN step    73  t 3.233239e+03  dt 5.6234e+01  int(ice) 2.021050e-05  int(T) -2.800000e-03
+GEN step    74  t 3.289474e+03  dt 5.6234e+01  int(ice) 2.021426e-05  int(T) -2.800000e-03
+GEN step    75  t 3.345708e+03  dt 5.6234e+01  int(ice) 2.021802e-05  int(T) -2.800000e-03
+Reduce time step: 5.623e+01 ---> 4.217e+01 (rtol*=10 next time iteration)
+GEN step    76  t 3.401942e+03  dt 4.2170e+01  int(ice) 2.022178e-05  int(T) -2.800000e-03
+GEN step    77  t 3.444112e+03  dt 4.2170e+01  int(ice) 2.022460e-05  int(T) -2.800000e-03
+GEN step    78  t 3.486281e+03  dt 4.2170e+01  int(ice) 2.022743e-05  int(T) -2.800000e-03
+Reduce time step: 4.217e+01 ---> 3.162e+01 (rtol*=10 next time iteration)
+GEN step    79  t 3.528451e+03  dt 3.1623e+01  int(ice) 2.023025e-05  int(T) -2.800000e-03
+Reduce time step: 3.162e+01 ---> 2.371e+01 (rtol*=10 next time iteration)
+GEN step    80  t 3.560074e+03  dt 2.3714e+01  int(ice) 2.023237e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_LINE_SEARCH iterations 49
+Reduce time step: 2.371e+01 --> 1.778e+01 (rtol*=10 next time iteration)
+GEN step    81  t 3.577856e+03  dt 1.7783e+01  int(ice) 2.023356e-05  int(T) -2.800000e-03
+Reduce time step: 1.778e+01 ---> 1.334e+01 (rtol*=10 next time iteration)
+GEN step    82  t 3.595639e+03  dt 1.3335e+01  int(ice) 2.023475e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e+01 --> 1.000e+01 (rtol*=10 next time iteration)
+GEN step    83  t 3.605639e+03  dt 1.0000e+01  int(ice) 2.023542e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e+01 --> 7.499e+00 (rtol*=10 next time iteration)
+GEN step    84  t 3.613138e+03  dt 7.4989e+00  int(ice) 2.023592e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e+00 --> 5.623e+00 (rtol*=10 next time iteration)
+Reduce time step: 5.623e+00 ---> 4.217e+00 (rtol*=10 next time iteration)
+GEN step    85  t 3.618762e+03  dt 4.2170e+00  int(ice) 2.023630e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e+00 --> 3.162e+00 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e+00 --> 2.371e+00 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 2.371e+00 --> 1.778e+00 (rtol*=10 next time iteration)
+GEN step    86  t 3.620540e+03  dt 1.7783e+00  int(ice) 2.023642e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e+00 --> 1.334e+00 (rtol*=10 next time iteration)
+GEN step    87  t 3.621873e+03  dt 1.3335e+00  int(ice) 2.023651e-05  int(T) -2.800000e-03
+GEN step    88  t 3.623207e+03  dt 1.3335e+00  int(ice) 2.023660e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e+00 --> 1.000e+00 (rtol*=10 next time iteration)
+GEN step    89  t 3.624207e+03  dt 1.0000e+00  int(ice) 2.023666e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e+00 --> 7.499e-01 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-01 --> 5.623e-01 (rtol*=10 next time iteration)
+GEN step    90  t 3.624769e+03  dt 5.6234e-01  int(ice) 2.023670e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-01 --> 4.217e-01 (rtol*=10 next time iteration)
+GEN step    91  t 3.625191e+03  dt 4.2170e-01  int(ice) 2.023673e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-01 --> 3.162e-01 (rtol*=10 next time iteration)
+GEN step    92  t 3.625507e+03  dt 3.1623e-01  int(ice) 2.023675e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-01 --> 2.371e-01 (rtol*=10 next time iteration)
+GEN step    93  t 3.625744e+03  dt 2.3714e-01  int(ice) 2.023677e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 2.371e-01 --> 1.778e-01 (rtol*=10 next time iteration)
+GEN step    94  t 3.625922e+03  dt 1.7783e-01  int(ice) 2.023678e-05  int(T) -2.800000e-03
+Increase time step: 1.778e-01 -> 2.371e-01 
+GEN step    95  t 3.626100e+03  dt 2.3714e-01  int(ice) 2.023679e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 2.371e-01 --> 1.778e-01 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-01 --> 1.334e-01 (rtol*=10 next time iteration)
+GEN step    96  t 3.626233e+03  dt 1.3335e-01  int(ice) 2.023680e-05  int(T) -2.800000e-03
+Increase time step: 1.334e-01 -> 1.778e-01 
+GEN step    97  t 3.626367e+03  dt 1.7783e-01  int(ice) 2.023681e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-01 --> 1.334e-01 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-01 --> 1.000e-01 (rtol*=10 next time iteration)
+GEN step    98  t 3.626467e+03  dt 1.0000e-01  int(ice) 2.023682e-05  int(T) -2.800000e-03
+Increase time step: 1.000e-01 -> 1.334e-01 
+GEN step    99  t 3.626567e+03  dt 1.3335e-01  int(ice) 2.023682e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-01 --> 1.000e-01 (rtol*=10 next time iteration)
+GEN step   100  t 3.626667e+03  dt 1.0000e-01  int(ice) 2.023683e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-01 --> 7.499e-02 (rtol*=10 next time iteration)
+GEN step   101  t 3.626742e+03  dt 7.4989e-02  int(ice) 2.023683e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-02 -> 1.000e-01 
+GEN step   102  t 3.626817e+03  dt 1.0000e-01  int(ice) 2.023684e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-01 --> 7.499e-02 (rtol*=10 next time iteration)
+GEN step   103  t 3.626892e+03  dt 7.4989e-02  int(ice) 2.023684e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-02 -> 1.000e-01 
+GEN step   104  t 3.626967e+03  dt 1.0000e-01  int(ice) 2.023685e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-01 --> 7.499e-02 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-02 --> 5.623e-02 (rtol*=10 next time iteration)
+GEN step   105  t 3.627023e+03  dt 5.6234e-02  int(ice) 2.023685e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-02 -> 7.499e-02 
+GEN step   106  t 3.627079e+03  dt 7.4989e-02  int(ice) 2.023686e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-02 --> 5.623e-02 (rtol*=10 next time iteration)
+GEN step   107  t 3.627135e+03  dt 5.6234e-02  int(ice) 2.023686e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-02 -> 7.499e-02 
+GEN step   108  t 3.627192e+03  dt 7.4989e-02  int(ice) 2.023686e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-02 --> 5.623e-02 (rtol*=10 next time iteration)
+GEN step   109  t 3.627248e+03  dt 5.6234e-02  int(ice) 2.023687e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-02 --> 4.217e-02 (rtol*=10 next time iteration)
+GEN step   110  t 3.627290e+03  dt 4.2170e-02  int(ice) 2.023687e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-02 -> 5.623e-02 
+GEN step   111  t 3.627332e+03  dt 5.6234e-02  int(ice) 2.023687e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-02 --> 4.217e-02 (rtol*=10 next time iteration)
+GEN step   112  t 3.627374e+03  dt 4.2170e-02  int(ice) 2.023688e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-02 -> 5.623e-02 
+GEN step   113  t 3.627416e+03  dt 5.6234e-02  int(ice) 2.023688e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-02 --> 4.217e-02 (rtol*=10 next time iteration)
+GEN step   114  t 3.627459e+03  dt 4.2170e-02  int(ice) 2.023688e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-02 -> 5.623e-02 
+GEN step   115  t 3.627501e+03  dt 5.6234e-02  int(ice) 2.023689e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-02 --> 4.217e-02 (rtol*=10 next time iteration)
+GEN step   116  t 3.627543e+03  dt 4.2170e-02  int(ice) 2.023689e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-02 --> 3.162e-02 (rtol*=10 next time iteration)
+GEN step   117  t 3.627575e+03  dt 3.1623e-02  int(ice) 2.023689e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-02 -> 4.217e-02 
+GEN step   118  t 3.627606e+03  dt 4.2170e-02  int(ice) 2.023689e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-02 --> 3.162e-02 (rtol*=10 next time iteration)
+GEN step   119  t 3.627638e+03  dt 3.1623e-02  int(ice) 2.023689e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-02 -> 4.217e-02 
+GEN step   120  t 3.627669e+03  dt 4.2170e-02  int(ice) 2.023690e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-02 --> 3.162e-02 (rtol*=10 next time iteration)
+GEN step   121  t 3.627701e+03  dt 3.1623e-02  int(ice) 2.023690e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-02 -> 4.217e-02 
+GEN step   122  t 3.627733e+03  dt 4.2170e-02  int(ice) 2.023690e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-02 --> 3.162e-02 (rtol*=10 next time iteration)
+GEN step   123  t 3.627764e+03  dt 3.1623e-02  int(ice) 2.023690e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-02 -> 4.217e-02 
+GEN step   124  t 3.627796e+03  dt 4.2170e-02  int(ice) 2.023690e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-02 --> 3.162e-02 (rtol*=10 next time iteration)
+GEN step   125  t 3.627828e+03  dt 3.1623e-02  int(ice) 2.023691e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-02 --> 2.371e-02 (rtol*=10 next time iteration)
+GEN step   126  t 3.627851e+03  dt 2.3714e-02  int(ice) 2.023691e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-02 -> 3.162e-02 
+GEN step   127  t 3.627875e+03  dt 3.1623e-02  int(ice) 2.023691e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-02 --> 2.371e-02 (rtol*=10 next time iteration)
+GEN step   128  t 3.627899e+03  dt 2.3714e-02  int(ice) 2.023691e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-02 -> 3.162e-02 
+GEN step   129  t 3.627922e+03  dt 3.1623e-02  int(ice) 2.023691e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-02 --> 2.371e-02 (rtol*=10 next time iteration)
+GEN step   130  t 3.627946e+03  dt 2.3714e-02  int(ice) 2.023691e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-02 -> 3.162e-02 
+GEN step   131  t 3.627970e+03  dt 3.1623e-02  int(ice) 2.023692e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-02 --> 2.371e-02 (rtol*=10 next time iteration)
+GEN step   132  t 3.627994e+03  dt 2.3714e-02  int(ice) 2.023692e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-02 -> 3.162e-02 
+GEN step   133  t 3.628017e+03  dt 3.1623e-02  int(ice) 2.023692e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-02 --> 2.371e-02 (rtol*=10 next time iteration)
+GEN step   134  t 3.628041e+03  dt 2.3714e-02  int(ice) 2.023692e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-02 -> 3.162e-02 
+GEN step   135  t 3.628065e+03  dt 3.1623e-02  int(ice) 2.023692e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-02 --> 2.371e-02 (rtol*=10 next time iteration)
+GEN step   136  t 3.628088e+03  dt 2.3714e-02  int(ice) 2.023692e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-02 -> 3.162e-02 
+GEN step   137  t 3.628112e+03  dt 3.1623e-02  int(ice) 2.023693e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-02 --> 2.371e-02 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 2.371e-02 --> 1.778e-02 (rtol*=10 next time iteration)
+GEN step   138  t 3.628130e+03  dt 1.7783e-02  int(ice) 2.023693e-05  int(T) -2.800000e-03
+Increase time step: 1.778e-02 -> 2.371e-02 
+GEN step   139  t 3.628148e+03  dt 2.3714e-02  int(ice) 2.023693e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 2.371e-02 --> 1.778e-02 (rtol*=10 next time iteration)
+GEN step   140  t 3.628165e+03  dt 1.7783e-02  int(ice) 2.023693e-05  int(T) -2.800000e-03
+Increase time step: 1.778e-02 -> 2.371e-02 
+GEN step   141  t 3.628183e+03  dt 2.3714e-02  int(ice) 2.023693e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 2.371e-02 --> 1.778e-02 (rtol*=10 next time iteration)
+GEN step   142  t 3.628201e+03  dt 1.7783e-02  int(ice) 2.023693e-05  int(T) -2.800000e-03
+Increase time step: 1.778e-02 -> 2.371e-02 
+GEN step   143  t 3.628219e+03  dt 2.3714e-02  int(ice) 2.023693e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 2.371e-02 --> 1.778e-02 (rtol*=10 next time iteration)
+GEN step   144  t 3.628237e+03  dt 1.7783e-02  int(ice) 2.023693e-05  int(T) -2.800000e-03
+Increase time step: 1.778e-02 -> 2.371e-02 
+GEN step   145  t 3.628254e+03  dt 2.3714e-02  int(ice) 2.023694e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 2.371e-02 --> 1.778e-02 (rtol*=10 next time iteration)
+GEN step   146  t 3.628272e+03  dt 1.7783e-02  int(ice) 2.023694e-05  int(T) -2.800000e-03
+Increase time step: 1.778e-02 -> 2.371e-02 
+GEN step   147  t 3.628290e+03  dt 2.3714e-02  int(ice) 2.023694e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 2.371e-02 --> 1.778e-02 (rtol*=10 next time iteration)
+GEN step   148  t 3.628308e+03  dt 1.7783e-02  int(ice) 2.023694e-05  int(T) -2.800000e-03
+Increase time step: 1.778e-02 -> 2.371e-02 
+GEN step   149  t 3.628325e+03  dt 2.3714e-02  int(ice) 2.023694e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 2.371e-02 --> 1.778e-02 (rtol*=10 next time iteration)
+GEN step   150  t 3.628343e+03  dt 1.7783e-02  int(ice) 2.023694e-05  int(T) -2.800000e-03
+Increase time step: 1.778e-02 -> 2.371e-02 
+GEN step   151  t 3.628361e+03  dt 2.3714e-02  int(ice) 2.023694e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 2.371e-02 --> 1.778e-02 (rtol*=10 next time iteration)
+GEN step   152  t 3.628379e+03  dt 1.7783e-02  int(ice) 2.023694e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-02 --> 1.334e-02 (rtol*=10 next time iteration)
+GEN step   153  t 3.628392e+03  dt 1.3335e-02  int(ice) 2.023694e-05  int(T) -2.800000e-03
+Increase time step: 1.334e-02 -> 1.778e-02 
+GEN step   154  t 3.628406e+03  dt 1.7783e-02  int(ice) 2.023695e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-02 --> 1.334e-02 (rtol*=10 next time iteration)
+GEN step   155  t 3.628419e+03  dt 1.3335e-02  int(ice) 2.023695e-05  int(T) -2.800000e-03
+Increase time step: 1.334e-02 -> 1.778e-02 
+GEN step   156  t 3.628432e+03  dt 1.7783e-02  int(ice) 2.023695e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-02 --> 1.334e-02 (rtol*=10 next time iteration)
+GEN step   157  t 3.628446e+03  dt 1.3335e-02  int(ice) 2.023695e-05  int(T) -2.800000e-03
+Increase time step: 1.334e-02 -> 1.778e-02 
+GEN step   158  t 3.628459e+03  dt 1.7783e-02  int(ice) 2.023695e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-02 --> 1.334e-02 (rtol*=10 next time iteration)
+GEN step   159  t 3.628472e+03  dt 1.3335e-02  int(ice) 2.023695e-05  int(T) -2.800000e-03
+Increase time step: 1.334e-02 -> 1.778e-02 
+GEN step   160  t 3.628486e+03  dt 1.7783e-02  int(ice) 2.023695e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-02 --> 1.334e-02 (rtol*=10 next time iteration)
+GEN step   161  t 3.628499e+03  dt 1.3335e-02  int(ice) 2.023695e-05  int(T) -2.800000e-03
+Increase time step: 1.334e-02 -> 1.778e-02 
+GEN step   162  t 3.628512e+03  dt 1.7783e-02  int(ice) 2.023695e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-02 --> 1.334e-02 (rtol*=10 next time iteration)
+GEN step   163  t 3.628526e+03  dt 1.3335e-02  int(ice) 2.023695e-05  int(T) -2.800000e-03
+Increase time step: 1.334e-02 -> 1.778e-02 
+GEN step   164  t 3.628539e+03  dt 1.7783e-02  int(ice) 2.023695e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-02 --> 1.334e-02 (rtol*=10 next time iteration)
+GEN step   165  t 3.628552e+03  dt 1.3335e-02  int(ice) 2.023696e-05  int(T) -2.800000e-03
+Increase time step: 1.334e-02 -> 1.778e-02 
+GEN step   166  t 3.628566e+03  dt 1.7783e-02  int(ice) 2.023696e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-02 --> 1.334e-02 (rtol*=10 next time iteration)
+GEN step   167  t 3.628579e+03  dt 1.3335e-02  int(ice) 2.023696e-05  int(T) -2.800000e-03
+Increase time step: 1.334e-02 -> 1.778e-02 
+GEN step   168  t 3.628592e+03  dt 1.7783e-02  int(ice) 2.023696e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-02 --> 1.334e-02 (rtol*=10 next time iteration)
+GEN step   169  t 3.628606e+03  dt 1.3335e-02  int(ice) 2.023696e-05  int(T) -2.800000e-03
+Increase time step: 1.334e-02 -> 1.778e-02 
+GEN step   170  t 3.628619e+03  dt 1.7783e-02  int(ice) 2.023696e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-02 --> 1.334e-02 (rtol*=10 next time iteration)
+GEN step   171  t 3.628632e+03  dt 1.3335e-02  int(ice) 2.023696e-05  int(T) -2.800000e-03
+Increase time step: 1.334e-02 -> 1.778e-02 
+GEN step   172  t 3.628646e+03  dt 1.7783e-02  int(ice) 2.023696e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-02 --> 1.334e-02 (rtol*=10 next time iteration)
+GEN step   173  t 3.628659e+03  dt 1.3335e-02  int(ice) 2.023696e-05  int(T) -2.800000e-03
+Increase time step: 1.334e-02 -> 1.778e-02 
+GEN step   174  t 3.628672e+03  dt 1.7783e-02  int(ice) 2.023696e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-02 --> 1.334e-02 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-02 --> 1.000e-02 (rtol*=10 next time iteration)
+GEN step   175  t 3.628682e+03  dt 1.0000e-02  int(ice) 2.023696e-05  int(T) -2.800000e-03
+Increase time step: 1.000e-02 -> 1.334e-02 
+GEN step   176  t 3.628692e+03  dt 1.3335e-02  int(ice) 2.023696e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-02 --> 1.000e-02 (rtol*=10 next time iteration)
+GEN step   177  t 3.628702e+03  dt 1.0000e-02  int(ice) 2.023697e-05  int(T) -2.800000e-03
+Increase time step: 1.000e-02 -> 1.334e-02 
+GEN step   178  t 3.628712e+03  dt 1.3335e-02  int(ice) 2.023697e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-02 --> 1.000e-02 (rtol*=10 next time iteration)
+GEN step   179  t 3.628722e+03  dt 1.0000e-02  int(ice) 2.023697e-05  int(T) -2.800000e-03
+Increase time step: 1.000e-02 -> 1.334e-02 
+GEN step   180  t 3.628732e+03  dt 1.3335e-02  int(ice) 2.023697e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-02 --> 1.000e-02 (rtol*=10 next time iteration)
+GEN step   181  t 3.628742e+03  dt 1.0000e-02  int(ice) 2.023697e-05  int(T) -2.800000e-03
+Increase time step: 1.000e-02 -> 1.334e-02 
+GEN step   182  t 3.628752e+03  dt 1.3335e-02  int(ice) 2.023697e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-02 --> 1.000e-02 (rtol*=10 next time iteration)
+GEN step   183  t 3.628762e+03  dt 1.0000e-02  int(ice) 2.023697e-05  int(T) -2.800000e-03
+Increase time step: 1.000e-02 -> 1.334e-02 
+GEN step   184  t 3.628772e+03  dt 1.3335e-02  int(ice) 2.023697e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-02 --> 1.000e-02 (rtol*=10 next time iteration)
+GEN step   185  t 3.628782e+03  dt 1.0000e-02  int(ice) 2.023697e-05  int(T) -2.800000e-03
+Increase time step: 1.000e-02 -> 1.334e-02 
+GEN step   186  t 3.628792e+03  dt 1.3335e-02  int(ice) 2.023697e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-02 --> 1.000e-02 (rtol*=10 next time iteration)
+GEN step   187  t 3.628802e+03  dt 1.0000e-02  int(ice) 2.023697e-05  int(T) -2.800000e-03
+Increase time step: 1.000e-02 -> 1.334e-02 
+GEN step   188  t 3.628812e+03  dt 1.3335e-02  int(ice) 2.023697e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-02 --> 1.000e-02 (rtol*=10 next time iteration)
+GEN step   189  t 3.628822e+03  dt 1.0000e-02  int(ice) 2.023697e-05  int(T) -2.800000e-03
+Increase time step: 1.000e-02 -> 1.334e-02 
+GEN step   190  t 3.628832e+03  dt 1.3335e-02  int(ice) 2.023697e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-02 --> 1.000e-02 (rtol*=10 next time iteration)
+GEN step   191  t 3.628842e+03  dt 1.0000e-02  int(ice) 2.023697e-05  int(T) -2.800000e-03
+Increase time step: 1.000e-02 -> 1.334e-02 
+GEN step   192  t 3.628852e+03  dt 1.3335e-02  int(ice) 2.023698e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-02 --> 1.000e-02 (rtol*=10 next time iteration)
+GEN step   193  t 3.628862e+03  dt 1.0000e-02  int(ice) 2.023698e-05  int(T) -2.800000e-03
+Increase time step: 1.000e-02 -> 1.334e-02 
+GEN step   194  t 3.628872e+03  dt 1.3335e-02  int(ice) 2.023698e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-02 --> 1.000e-02 (rtol*=10 next time iteration)
+GEN step   195  t 3.628882e+03  dt 1.0000e-02  int(ice) 2.023698e-05  int(T) -2.800000e-03
+Increase time step: 1.000e-02 -> 1.334e-02 
+GEN step   196  t 3.628892e+03  dt 1.3335e-02  int(ice) 2.023698e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-02 --> 1.000e-02 (rtol*=10 next time iteration)
+GEN step   197  t 3.628902e+03  dt 1.0000e-02  int(ice) 2.023698e-05  int(T) -2.800000e-03
+Increase time step: 1.000e-02 -> 1.334e-02 
+GEN step   198  t 3.628912e+03  dt 1.3335e-02  int(ice) 2.023698e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-02 --> 1.000e-02 (rtol*=10 next time iteration)
+GEN step   199  t 3.628922e+03  dt 1.0000e-02  int(ice) 2.023698e-05  int(T) -2.800000e-03
+Increase time step: 1.000e-02 -> 1.334e-02 
+GEN step   200  t 3.628932e+03  dt 1.3335e-02  int(ice) 2.023698e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-02 --> 1.000e-02 (rtol*=10 next time iteration)
+GEN step   201  t 3.628942e+03  dt 1.0000e-02  int(ice) 2.023698e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-02 --> 7.499e-03 (rtol*=10 next time iteration)
+GEN step   202  t 3.628950e+03  dt 7.4989e-03  int(ice) 2.023698e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-03 -> 1.000e-02 
+GEN step   203  t 3.628957e+03  dt 1.0000e-02  int(ice) 2.023698e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-02 --> 7.499e-03 (rtol*=10 next time iteration)
+GEN step   204  t 3.628965e+03  dt 7.4989e-03  int(ice) 2.023698e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-03 -> 1.000e-02 
+GEN step   205  t 3.628972e+03  dt 1.0000e-02  int(ice) 2.023698e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-02 --> 7.499e-03 (rtol*=10 next time iteration)
+GEN step   206  t 3.628980e+03  dt 7.4989e-03  int(ice) 2.023698e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-03 -> 1.000e-02 
+GEN step   207  t 3.628987e+03  dt 1.0000e-02  int(ice) 2.023698e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-02 --> 7.499e-03 (rtol*=10 next time iteration)
+GEN step   208  t 3.628995e+03  dt 7.4989e-03  int(ice) 2.023699e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-03 -> 1.000e-02 
+GEN step   209  t 3.629002e+03  dt 1.0000e-02  int(ice) 2.023699e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-02 --> 7.499e-03 (rtol*=10 next time iteration)
+GEN step   210  t 3.629010e+03  dt 7.4989e-03  int(ice) 2.023699e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-03 -> 1.000e-02 
+GEN step   211  t 3.629017e+03  dt 1.0000e-02  int(ice) 2.023699e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-02 --> 7.499e-03 (rtol*=10 next time iteration)
+GEN step   212  t 3.629025e+03  dt 7.4989e-03  int(ice) 2.023699e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-03 -> 1.000e-02 
+GEN step   213  t 3.629032e+03  dt 1.0000e-02  int(ice) 2.023699e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-02 --> 7.499e-03 (rtol*=10 next time iteration)
+GEN step   214  t 3.629040e+03  dt 7.4989e-03  int(ice) 2.023699e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-03 -> 1.000e-02 
+GEN step   215  t 3.629047e+03  dt 1.0000e-02  int(ice) 2.023699e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-02 --> 7.499e-03 (rtol*=10 next time iteration)
+GEN step   216  t 3.629055e+03  dt 7.4989e-03  int(ice) 2.023699e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-03 -> 1.000e-02 
+GEN step   217  t 3.629062e+03  dt 1.0000e-02  int(ice) 2.023699e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-02 --> 7.499e-03 (rtol*=10 next time iteration)
+GEN step   218  t 3.629070e+03  dt 7.4989e-03  int(ice) 2.023699e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-03 -> 1.000e-02 
+GEN step   219  t 3.629077e+03  dt 1.0000e-02  int(ice) 2.023699e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-02 --> 7.499e-03 (rtol*=10 next time iteration)
+GEN step   220  t 3.629085e+03  dt 7.4989e-03  int(ice) 2.023699e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-03 -> 1.000e-02 
+GEN step   221  t 3.629092e+03  dt 1.0000e-02  int(ice) 2.023699e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-02 --> 7.499e-03 (rtol*=10 next time iteration)
+GEN step   222  t 3.629100e+03  dt 7.4989e-03  int(ice) 2.023699e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-03 -> 1.000e-02 
+GEN step   223  t 3.629107e+03  dt 1.0000e-02  int(ice) 2.023699e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-02 --> 7.499e-03 (rtol*=10 next time iteration)
+GEN step   224  t 3.629115e+03  dt 7.4989e-03  int(ice) 2.023699e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-03 -> 1.000e-02 
+GEN step   225  t 3.629122e+03  dt 1.0000e-02  int(ice) 2.023699e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-02 --> 7.499e-03 (rtol*=10 next time iteration)
+GEN step   226  t 3.629130e+03  dt 7.4989e-03  int(ice) 2.023699e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-03 -> 1.000e-02 
+GEN step   227  t 3.629137e+03  dt 1.0000e-02  int(ice) 2.023699e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-02 --> 7.499e-03 (rtol*=10 next time iteration)
+GEN step   228  t 3.629145e+03  dt 7.4989e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-03 -> 1.000e-02 
+GEN step   229  t 3.629152e+03  dt 1.0000e-02  int(ice) 2.023700e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-02 --> 7.499e-03 (rtol*=10 next time iteration)
+GEN step   230  t 3.629160e+03  dt 7.4989e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-03 -> 1.000e-02 
+GEN step   231  t 3.629167e+03  dt 1.0000e-02  int(ice) 2.023700e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-02 --> 7.499e-03 (rtol*=10 next time iteration)
+GEN step   232  t 3.629175e+03  dt 7.4989e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-03 -> 1.000e-02 
+GEN step   233  t 3.629182e+03  dt 1.0000e-02  int(ice) 2.023700e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-02 --> 7.499e-03 (rtol*=10 next time iteration)
+GEN step   234  t 3.629190e+03  dt 7.4989e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-03 -> 1.000e-02 
+GEN step   235  t 3.629197e+03  dt 1.0000e-02  int(ice) 2.023700e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-02 --> 7.499e-03 (rtol*=10 next time iteration)
+GEN step   236  t 3.629205e+03  dt 7.4989e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   237  t 3.629210e+03  dt 5.6234e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   238  t 3.629216e+03  dt 7.4989e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   239  t 3.629222e+03  dt 5.6234e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   240  t 3.629227e+03  dt 7.4989e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   241  t 3.629233e+03  dt 5.6234e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   242  t 3.629238e+03  dt 7.4989e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   243  t 3.629244e+03  dt 5.6234e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   244  t 3.629250e+03  dt 7.4989e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   245  t 3.629255e+03  dt 5.6234e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   246  t 3.629261e+03  dt 7.4989e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   247  t 3.629267e+03  dt 5.6234e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   248  t 3.629272e+03  dt 7.4989e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   249  t 3.629278e+03  dt 5.6234e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   250  t 3.629283e+03  dt 7.4989e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   251  t 3.629289e+03  dt 5.6234e-03  int(ice) 2.023700e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   252  t 3.629295e+03  dt 7.4989e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   253  t 3.629300e+03  dt 5.6234e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   254  t 3.629306e+03  dt 7.4989e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   255  t 3.629312e+03  dt 5.6234e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   256  t 3.629317e+03  dt 7.4989e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   257  t 3.629323e+03  dt 5.6234e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   258  t 3.629328e+03  dt 7.4989e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   259  t 3.629334e+03  dt 5.6234e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   260  t 3.629340e+03  dt 7.4989e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   261  t 3.629345e+03  dt 5.6234e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   262  t 3.629351e+03  dt 7.4989e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   263  t 3.629357e+03  dt 5.6234e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   264  t 3.629362e+03  dt 7.4989e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   265  t 3.629368e+03  dt 5.6234e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   266  t 3.629373e+03  dt 7.4989e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   267  t 3.629379e+03  dt 5.6234e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   268  t 3.629385e+03  dt 7.4989e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   269  t 3.629390e+03  dt 5.6234e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   270  t 3.629396e+03  dt 7.4989e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   271  t 3.629402e+03  dt 5.6234e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   272  t 3.629407e+03  dt 7.4989e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   273  t 3.629413e+03  dt 5.6234e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   274  t 3.629418e+03  dt 7.4989e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   275  t 3.629424e+03  dt 5.6234e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   276  t 3.629430e+03  dt 7.4989e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   277  t 3.629435e+03  dt 5.6234e-03  int(ice) 2.023701e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   278  t 3.629441e+03  dt 7.4989e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   279  t 3.629446e+03  dt 5.6234e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+Increase time step: 5.623e-03 -> 7.499e-03 
+GEN step   280  t 3.629452e+03  dt 7.4989e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-03 --> 5.623e-03 (rtol*=10 next time iteration)
+GEN step   281  t 3.629458e+03  dt 5.6234e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   282  t 3.629462e+03  dt 4.2170e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   283  t 3.629466e+03  dt 5.6234e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   284  t 3.629470e+03  dt 4.2170e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   285  t 3.629475e+03  dt 5.6234e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   286  t 3.629479e+03  dt 4.2170e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   287  t 3.629483e+03  dt 5.6234e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   288  t 3.629487e+03  dt 4.2170e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   289  t 3.629491e+03  dt 5.6234e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   290  t 3.629496e+03  dt 4.2170e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   291  t 3.629500e+03  dt 5.6234e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   292  t 3.629504e+03  dt 4.2170e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   293  t 3.629508e+03  dt 5.6234e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   294  t 3.629513e+03  dt 4.2170e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   295  t 3.629517e+03  dt 5.6234e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   296  t 3.629521e+03  dt 4.2170e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   297  t 3.629525e+03  dt 5.6234e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   298  t 3.629529e+03  dt 4.2170e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   299  t 3.629534e+03  dt 5.6234e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   300  t 3.629538e+03  dt 4.2170e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   301  t 3.629542e+03  dt 5.6234e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   302  t 3.629546e+03  dt 4.2170e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   303  t 3.629551e+03  dt 5.6234e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   304  t 3.629555e+03  dt 4.2170e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   305  t 3.629559e+03  dt 5.6234e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   306  t 3.629563e+03  dt 4.2170e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   307  t 3.629567e+03  dt 5.6234e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   308  t 3.629572e+03  dt 4.2170e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   309  t 3.629576e+03  dt 5.6234e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   310  t 3.629580e+03  dt 4.2170e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   311  t 3.629584e+03  dt 5.6234e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   312  t 3.629588e+03  dt 4.2170e-03  int(ice) 2.023702e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   313  t 3.629593e+03  dt 5.6234e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   314  t 3.629597e+03  dt 4.2170e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   315  t 3.629601e+03  dt 5.6234e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   316  t 3.629605e+03  dt 4.2170e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   317  t 3.629610e+03  dt 5.6234e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   318  t 3.629614e+03  dt 4.2170e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   319  t 3.629618e+03  dt 5.6234e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   320  t 3.629622e+03  dt 4.2170e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   321  t 3.629626e+03  dt 5.6234e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   322  t 3.629631e+03  dt 4.2170e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   323  t 3.629635e+03  dt 5.6234e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   324  t 3.629639e+03  dt 4.2170e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   325  t 3.629643e+03  dt 5.6234e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   326  t 3.629647e+03  dt 4.2170e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   327  t 3.629652e+03  dt 5.6234e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   328  t 3.629656e+03  dt 4.2170e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   329  t 3.629660e+03  dt 5.6234e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   330  t 3.629664e+03  dt 4.2170e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   331  t 3.629669e+03  dt 5.6234e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   332  t 3.629673e+03  dt 4.2170e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   333  t 3.629677e+03  dt 5.6234e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   334  t 3.629681e+03  dt 4.2170e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   335  t 3.629685e+03  dt 5.6234e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   336  t 3.629690e+03  dt 4.2170e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   337  t 3.629694e+03  dt 5.6234e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   338  t 3.629698e+03  dt 4.2170e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+Increase time step: 4.217e-03 -> 5.623e-03 
+GEN step   339  t 3.629702e+03  dt 5.6234e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-03 --> 4.217e-03 (rtol*=10 next time iteration)
+GEN step   340  t 3.629707e+03  dt 4.2170e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   341  t 3.629710e+03  dt 3.1623e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   342  t 3.629713e+03  dt 4.2170e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   343  t 3.629716e+03  dt 3.1623e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   344  t 3.629719e+03  dt 4.2170e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   345  t 3.629722e+03  dt 3.1623e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   346  t 3.629726e+03  dt 4.2170e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   347  t 3.629729e+03  dt 3.1623e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   348  t 3.629732e+03  dt 4.2170e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   349  t 3.629735e+03  dt 3.1623e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   350  t 3.629738e+03  dt 4.2170e-03  int(ice) 2.023703e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   351  t 3.629741e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   352  t 3.629744e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   353  t 3.629748e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   354  t 3.629751e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   355  t 3.629754e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   356  t 3.629757e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   357  t 3.629760e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   358  t 3.629763e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   359  t 3.629767e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   360  t 3.629770e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   361  t 3.629773e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   362  t 3.629776e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   363  t 3.629779e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   364  t 3.629782e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   365  t 3.629786e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   366  t 3.629789e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   367  t 3.629792e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   368  t 3.629795e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   369  t 3.629798e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   370  t 3.629801e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   371  t 3.629805e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   372  t 3.629808e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   373  t 3.629811e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   374  t 3.629814e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   375  t 3.629817e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   376  t 3.629820e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   377  t 3.629824e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   378  t 3.629827e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   379  t 3.629830e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   380  t 3.629833e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   381  t 3.629836e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   382  t 3.629839e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   383  t 3.629843e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   384  t 3.629846e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   385  t 3.629849e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   386  t 3.629852e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   387  t 3.629855e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   388  t 3.629858e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   389  t 3.629861e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   390  t 3.629865e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   391  t 3.629868e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   392  t 3.629871e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   393  t 3.629874e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   394  t 3.629877e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   395  t 3.629880e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   396  t 3.629884e+03  dt 4.2170e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   397  t 3.629887e+03  dt 3.1623e-03  int(ice) 2.023704e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   398  t 3.629890e+03  dt 4.2170e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   399  t 3.629893e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   400  t 3.629896e+03  dt 4.2170e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   401  t 3.629899e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   402  t 3.629903e+03  dt 4.2170e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   403  t 3.629906e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   404  t 3.629909e+03  dt 4.2170e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   405  t 3.629912e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   406  t 3.629915e+03  dt 4.2170e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   407  t 3.629918e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   408  t 3.629922e+03  dt 4.2170e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   409  t 3.629925e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   410  t 3.629928e+03  dt 4.2170e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   411  t 3.629931e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   412  t 3.629934e+03  dt 4.2170e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   413  t 3.629937e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   414  t 3.629941e+03  dt 4.2170e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   415  t 3.629944e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   416  t 3.629947e+03  dt 4.2170e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   417  t 3.629950e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   418  t 3.629953e+03  dt 4.2170e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+GEN step   419  t 3.629956e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 3.162e-03 -> 4.217e-03 
+GEN step   420  t 3.629960e+03  dt 4.2170e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-03 --> 3.162e-03 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   421  t 3.629962e+03  dt 2.3714e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   422  t 3.629964e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   423  t 3.629967e+03  dt 2.3714e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   424  t 3.629969e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   425  t 3.629971e+03  dt 2.3714e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   426  t 3.629974e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   427  t 3.629976e+03  dt 2.3714e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   428  t 3.629978e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   429  t 3.629981e+03  dt 2.3714e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   430  t 3.629983e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   431  t 3.629986e+03  dt 2.3714e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   432  t 3.629988e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   433  t 3.629990e+03  dt 2.3714e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   434  t 3.629993e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   435  t 3.629995e+03  dt 2.3714e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   436  t 3.629997e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   437  t 3.630000e+03  dt 2.3714e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   438  t 3.630002e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   439  t 3.630005e+03  dt 2.3714e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   440  t 3.630007e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   441  t 3.630009e+03  dt 2.3714e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   442  t 3.630012e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   443  t 3.630014e+03  dt 2.3714e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   444  t 3.630016e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   445  t 3.630019e+03  dt 2.3714e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   446  t 3.630021e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   447  t 3.630024e+03  dt 2.3714e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   448  t 3.630026e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   449  t 3.630028e+03  dt 2.3714e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   450  t 3.630031e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   451  t 3.630033e+03  dt 2.3714e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   452  t 3.630035e+03  dt 3.1623e-03  int(ice) 2.023705e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   453  t 3.630038e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   454  t 3.630040e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   455  t 3.630043e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   456  t 3.630045e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   457  t 3.630047e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   458  t 3.630050e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   459  t 3.630052e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   460  t 3.630054e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   461  t 3.630057e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   462  t 3.630059e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   463  t 3.630061e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   464  t 3.630064e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   465  t 3.630066e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   466  t 3.630069e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   467  t 3.630071e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   468  t 3.630073e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   469  t 3.630076e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   470  t 3.630078e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   471  t 3.630080e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   472  t 3.630083e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   473  t 3.630085e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   474  t 3.630088e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   475  t 3.630090e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   476  t 3.630092e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   477  t 3.630095e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   478  t 3.630097e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   479  t 3.630099e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   480  t 3.630102e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   481  t 3.630104e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   482  t 3.630107e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   483  t 3.630109e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   484  t 3.630111e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   485  t 3.630114e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   486  t 3.630116e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   487  t 3.630118e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   488  t 3.630121e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   489  t 3.630123e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   490  t 3.630126e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   491  t 3.630128e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   492  t 3.630130e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   493  t 3.630133e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   494  t 3.630135e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   495  t 3.630137e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   496  t 3.630140e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   497  t 3.630142e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   498  t 3.630144e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   499  t 3.630147e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   500  t 3.630149e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   501  t 3.630152e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   502  t 3.630154e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   503  t 3.630156e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   504  t 3.630159e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   505  t 3.630161e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   506  t 3.630163e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   507  t 3.630166e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   508  t 3.630168e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   509  t 3.630171e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   510  t 3.630173e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   511  t 3.630175e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   512  t 3.630178e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   513  t 3.630180e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   514  t 3.630182e+03  dt 3.1623e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   515  t 3.630185e+03  dt 2.3714e-03  int(ice) 2.023706e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   516  t 3.630187e+03  dt 3.1623e-03  int(ice) 2.023707e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   517  t 3.630190e+03  dt 2.3714e-03  int(ice) 2.023707e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   518  t 3.630192e+03  dt 3.1623e-03  int(ice) 2.023707e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   519  t 3.630194e+03  dt 2.3714e-03  int(ice) 2.023707e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   520  t 3.630197e+03  dt 3.1623e-03  int(ice) 2.023707e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   521  t 3.630199e+03  dt 2.3714e-03  int(ice) 2.023707e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   522  t 3.630201e+03  dt 3.1623e-03  int(ice) 2.023707e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   523  t 3.630204e+03  dt 2.3714e-03  int(ice) 2.023707e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   524  t 3.630206e+03  dt 3.1623e-03  int(ice) 2.023707e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+GEN step   525  t 3.630209e+03  dt 2.3714e-03  int(ice) 2.023707e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-03 -> 3.162e-03 
+GEN step   526  t 3.630211e+03  dt 3.1623e-03  int(ice) 2.023707e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-03 --> 2.371e-03 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 2.371e-03 --> 1.778e-03 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-03 --> 1.334e-03 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-03 --> 1.000e-03 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-03 --> 7.499e-04 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-04 --> 5.623e-04 (rtol*=10 next time iteration)
+GEN step   527  t 3.630211e+03  dt 5.6234e-04  int(ice) 2.023707e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-04 --> 4.217e-04 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-04 --> 3.162e-04 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-04 --> 2.371e-04 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 2.371e-04 --> 1.778e-04 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-04 --> 1.334e-04 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-04 --> 1.000e-04 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-04 --> 7.499e-05 (rtol*=10 next time iteration)
+GEN step   528  t 3.630212e+03  dt 7.4989e-05  int(ice) 2.023707e-05  int(T) -2.800000e-03
+Increase time step: 7.499e-05 -> 1.000e-04 
+GEN step   529  t 3.630212e+03  dt 1.0000e-04  int(ice) 2.023707e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-04 --> 7.499e-05 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-05 --> 5.623e-05 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-05 --> 4.217e-05 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-05 --> 3.162e-05 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-05 --> 2.371e-05 (rtol*=10 next time iteration)
+GEN step   530  t 3.630212e+03  dt 2.3714e-05  int(ice) 2.023707e-05  int(T) -2.800000e-03
+Increase time step: 2.371e-05 -> 3.162e-05 
+GEN step   531  t 3.630212e+03  dt 3.1623e-05  int(ice) 2.023707e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-05 --> 2.371e-05 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 2.371e-05 --> 1.778e-05 (rtol*=10 next time iteration)
+GEN step   532  t 3.630212e+03  dt 1.7783e-05  int(ice) 2.023707e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-05 --> 1.334e-05 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-05 --> 1.000e-05 (rtol*=10 next time iteration)
+GEN step   533  t 3.630212e+03  dt 1.0000e-05  int(ice) 2.023707e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.000e-05 --> 7.499e-06 (rtol*=10 next time iteration)
+GEN step   534  t 3.630212e+03  dt 7.4989e-06  int(ice) 2.023707e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 7.499e-06 --> 5.623e-06 (rtol*=10 next time iteration)
+GEN step   535  t 3.630212e+03  dt 5.6234e-06  int(ice) 2.023707e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 5.623e-06 --> 4.217e-06 (rtol*=10 next time iteration)
+GEN step   536  t 3.630212e+03  dt 4.2170e-06  int(ice) 2.023707e-05  int(T) -2.800000e-03
+GEN step   537  t 3.630212e+03  dt 4.2170e-06  int(ice) 2.023707e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 4.217e-06 --> 3.162e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 3.162e-06 --> 2.371e-06 (rtol*=10 next time iteration)
+GEN step   538  t 3.630212e+03  dt 2.3714e-06  int(ice) 2.023707e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 2.371e-06 --> 1.778e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.778e-06 --> 1.334e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Reduce time step: 1.334e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+GEN step   539  t 3.630212e+03  dt 1.0000e-06  int(ice) 2.023707e-05  int(T) -2.800000e-03
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+  Nonlinear solve did not converge due to DIVERGED_MAX_IT iterations 50
+Min dt! can not Reduce time step: 1.000e-06 --> 1.000e-06 (rtol*=10 next time iteration)
+[0]PETSC ERROR: --------------------- Error Message --------------------------------------------------------------
+[0]PETSC ERROR: TSStep has failed due to DIVERGED_STEP_REJECTED
+[0]PETSC ERROR: WARNING! There are unused option(s) set! Could be the program crashed before usage or a spelling mistake, etc!
+[0]PETSC ERROR:   Option left: name:-ksp_gmres_restart value: 200 source: file
+[0]PETSC ERROR:   Option left: name:-vi_bounds value: 0 source: file
+[0]PETSC ERROR: See https://petsc.org/release/faq/ for trouble shooting.
+[0]PETSC ERROR: Petsc Release Version 3.20.1, unknown 
+[0]PETSC ERROR: /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/lunar_regolith_dsm on a MAC_Si-M2_MPICH-4.3.0_PETSC-3.20_GCC-12.4.0_DEBUG named dhcp-101-103.caltech.edu by jacksonbaglino Tue Nov 24 16:05:08 2026
+[0]PETSC ERROR: Configure options --with-cc=gcc --with-cxx=g++ --with-fc=gfortran-12 --with-debugging=yes --with-cuda=no --with-mpi=yes --with-shared-libraries=0 --with-64-bit-indices=0 COPTFLAGS="-O3 -march=native -mtune=native" CXXOPTFLAGS="-O3 -march=native -mtune=native" --download-mpich --download-fblaslapack --download-metis --download-parmetis --download-superlu_dist --download-cmake PETSC_ARCH=MAC_Si-M2_MPICH-4.3.0_PETSC-3.20_GCC-12.4.0_DEBUG
+[0]PETSC ERROR: #1 TSStep() at /Users/jacksonbaglino/Petsc-3.20/src/ts/interface/ts.c:3398
+[0]PETSC ERROR: #2 TSSolve() at /Users/jacksonbaglino/Petsc-3.20/src/ts/interface/ts.c:4015
+[0]PETSC ERROR: #3 GenRun() at src/generated_driver.c:606
+[0]PETSC ERROR: #4 main() at src/lunar_main.c:1183
+[0]PETSC ERROR: PETSc Option Table entries:
+[0]PETSC ERROR: -adap 1 (source: file)
+[0]PETSC ERROR: -beta_sub0 7.9408e6 (source: file)
+[0]PETSC ERROR: -C 1 (source: file)
+[0]PETSC ERROR: -delt_t 1.0e-4 (source: file)
+[0]PETSC ERROR: -dim 1 (source: file)
+[0]PETSC ERROR: -dof 3 (source: file)
+[0]PETSC ERROR: -dt_start 1e-4 (source: command line)
+[0]PETSC ERROR: -dtCFL 1 (source: file)
+[0]PETSC ERROR: -dtCFL_dphimax 0.2 (source: file)
+[0]PETSC ERROR: -dtmax 300.0 (source: file)
+[0]PETSC ERROR: -eps 4.292e-7 (source: file)
+[0]PETSC ERROR: -flag_BC_rhovfix 0 (source: file)
+[0]PETSC ERROR: -flag_BC_Tfix 0 (source: file)
+[0]PETSC ERROR: -flag_Tdep 0 (source: file)
+[0]PETSC ERROR: -gen_dirichlet rho_v:x1=8.4953396240e-04,T:x0=-20,T:x1=-20 (source: command line)
+[0]PETSC ERROR: -generated_model candidate (source: command line)
+[0]PETSC ERROR: -grad_temp0 0.0,0.0,0.0 (source: file)
+[0]PETSC ERROR: -humidity 1.0 (source: file)
+[0]PETSC ERROR: -initial_cond studies/full_run/data/F1_half/state.dat (source: command line)
+[0]PETSC ERROR: -ksp_atol 1e-30 (source: file)
+[0]PETSC ERROR: -ksp_converged_reason ::failed (source: file)
+[0]PETSC ERROR: -ksp_gmres_restart 200 (source: file)
+[0]PETSC ERROR: -ksp_max_it 1000 (source: file)
+[0]PETSC ERROR: -ksp_rtol 1e-08 (source: file)
+[0]PETSC ERROR: -ksp_type bcgs (source: file)
+[0]PETSC ERROR: -Lambda 0.0 (source: file)
+[0]PETSC ERROR: -Lx 1.4e-4 (source: file)
+[0]PETSC ERROR: -max_rej 50 (source: file)
+[0]PETSC ERROR: -n_out 13 (source: file)
+[0]PETSC ERROR: -NRmax 15 (source: file)
+[0]PETSC ERROR: -NRmin 5 (source: file)
+[0]PETSC ERROR: -Nx 1400 (source: file)
+[0]PETSC ERROR: -outp 0 (source: file)
+[0]PETSC ERROR: -output_path /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S067_test/F1_half/runs/fr_F1_1D_L140um_N1400_eps0.43um/2026-11-24__16.05.08_fr_F1_front_6e4s_md_F1_half (source: command line)
+[0]PETSC ERROR: -p 2 (source: file)
+[0]PETSC ERROR: -pc_asm_overlap 1 (source: file)
+[0]PETSC ERROR: -pc_type asm (source: file)
+[0]PETSC ERROR: -periodic 0 (source: file)
+[0]PETSC ERROR: -pf_monitor 1 (source: file)
+[0]PETSC ERROR: -pf_output 1 (source: file)
+[0]PETSC ERROR: -phase_hi 1.05 (source: file)
+[0]PETSC ERROR: -phase_lo -0.05 (source: file)
+[0]PETSC ERROR: -psi_file studies/full_run/data/F1_half/psi.dat (source: command line)
+[0]PETSC ERROR: -residual_model generated (source: command line)
+[0]PETSC ERROR: -snes_atol 1e-06 (source: file)
+[0]PETSC ERROR: -snes_converged_reason ::failed (source: file)
+[0]PETSC ERROR: -snes_linesearch_type basic (source: file)
+[0]PETSC ERROR: -snes_max_it 50 (source: file)
+[0]PETSC ERROR: -snes_rtol 1e-06 (source: file)
+[0]PETSC ERROR: -snes_stol 1e-06 (source: file)
+[0]PETSC ERROR: -snes_type newtonls (source: file)
+[0]PETSC ERROR: -sub_pc_factor_levels 3 (source: file)
+[0]PETSC ERROR: -sub_pc_type ilu (source: file)
+[0]PETSC ERROR: -t_final 6.0e4 (source: file)
+[0]PETSC ERROR: -t_start 0 (source: command line)
+[0]PETSC ERROR: -temp -20.0 (source: file)
+[0]PETSC ERROR: -ts_alpha_radius 0.5 (source: file)
+[0]PETSC ERROR: -vi_bounds 0 (source: file)
+[0]PETSC ERROR: -xi_T 1 (source: command line)
+[0]PETSC ERROR: -xi_v 1 (source: command line)
+[0]PETSC ERROR: ----------------End of Error Message -------send entire error message to petsc-maint@mcs.anl.gov----------
+application called MPI_Abort(MPI_COMM_SELF, 91) - process 0
+⚠️  Simulation exited with code 91 (continuing to post-processing)
+
+--- Copying source code ---
+✅ Source code copied to /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S067_test/F1_half/runs/fr_F1_1D_L140um_N1400_eps0.43um/2026-11-24__16.05.08_fr_F1_front_6e4s_md_F1_half/src
+
+=========================================================================
+  ⚠️  Workflow completed with simulation errors (exit code 91)
+  Results: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S067_test/F1_half/runs/fr_F1_1D_L140um_N1400_eps0.43um/2026-11-24__16.05.08_fr_F1_front_6e4s_md_F1_half
+  Figures: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S067_test/F1_half/runs/fr_F1_1D_L140um_N1400_eps0.43um/2026-11-24__16.05.08_fr_F1_front_6e4s_md_F1_half/plots
+=========================================================================
+

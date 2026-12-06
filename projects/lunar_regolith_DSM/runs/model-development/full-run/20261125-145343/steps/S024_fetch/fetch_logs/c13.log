@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "jafari_2020_51fe",
+  "doi": "10.3389/feart.2020.00249",
+  "title": "The Impact of Diffusive Water Vapor Transport on Snow Profiles in Deep and Shallow Snow Covers and on Sea Ice",
+  "year": 2020,
+  "copy_sha256": "5974e19b33e5ac482ba9178fe323e18ae3e726ae731810fd0ef1cbbb66016cf4",
+  "content": "library/papers/jafari_2020_51fe/content/5974e19b33e5ac48",
+  "exists": false
+ }
+}
+{
+ "paper_id": "jafari_2020_51fe",
+ "doi": "10.3389/feart.2020.00249",
+ "copy_sha256": "5974e19b33e5ac482ba9178fe323e18ae3e726ae731810fd0ef1cbbb66016cf4",
+ "pages": 25,
+ "equations": 18,
+ "numbered_equations": 18,
+ "headings": 34,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 0,
+ "seconds": 280.3,
+ "event": {
+  "time": "2026-11-25T16:31:05",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "jafari_2020_51fe",
+  "doi": "10.3389/feart.2020.00249",
+  "copy_sha256": "5974e19b33e5ac482ba9178fe323e18ae3e726ae731810fd0ef1cbbb66016cf4",
+  "card_sha256": "28e254ea2180404f30f7a0f082b3b7dba3f0d9bba3d4025a585052050b856633",
+  "manifest_sha256": "dca5d54e115d939d9332cbee6dd2343426b0354b18981dab2d9459e9ab588634",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

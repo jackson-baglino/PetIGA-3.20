@@ -1,0 +1,77 @@
+### fourteau_2021_fe26
+Q Q1: What pore-scale equations for heat conduction and vapor diffusion are used, and how does latent heat released or absorbed at the ice surface couple them?
+Q Q2: What law gives the diffusivity of water vapor in air as a function of temperature and pressure, with its coefficients and cited source?
+Q Q3: What thermal conductivities and heat capacities of ice and air are used, and from which sources?
+Q Q4: What surface kinetics or condensation coefficient is assumed at the ice-vapor interface, and what effect does it have?
+Q Q5: How are total water mass and thermal energy conserved in the formulation?
+FLAG: Q2: the paper gives no temperature- or pressure-dependent law for the diffusivity of water vapor in air. It uses a constant D_0 = 2e-5 m2 s-1 cited to Calonne et al. (2014).
+FLAG: Q3: no heat capacities of ice or air appear anywhere. The model is steady state, so none are needed.
+FLAG: Q3: numerical k_i(T) and k_a(T) values are given only graphically in Fig. 3. The paper cites Lide (2006) (based on Slack 1980) for ice and Kadoya et al. (1985) for air but prints no formula.
+FLAG: Figures 3, 5 and 7 captions mention colors (blue, orange, green), but the images are grayscale. Readings from the plots are approximate.
+FLAG: Eq. (1) is printed as a system with a right brace. The LaTeX uses a cases environment, and the order of terms is as printed.
+FLAG: The Supplement tables (values per sample) are not in the supplied pages.
+FLAG: The paper is a snow effective-conductivity study using homogenization and finite elements. It is not a phase-field or sintering model, and it has no moving interface or transient evolution.
+FLAG: Q2: the paper never writes a global or transient water-mass or energy conservation law. Conservation appears only as steady microscopic divergence-free fluxes (Eq. 1) with a latent-heat interface flux balance, plus macroscopic volume-averaged fluxes (Eqs. 6–8).
+FLAG: L is printed as 28 × 10^5 J kg^-1 on PDF page 6. I copied it as printed and did not correct it.
+FLAG: Units for c, c_sat, β and v_kin are not stated in the text I read.
+FLAG: Fig. 3 caption names colors (blue, orange, green) that I could not verify in the grayscale images, so my Fig. 3 claim relies on the caption text only.
+c001 p3 | we assume that the physics at the microscopic scale can be treated in a steady state.
+c002 p3 | the ice and air temperatures are impacted by the phase change in water vapor and the release/absorption of latent heat
+c003 p3 | the magnitude of the coupling between the heat flux and the vapor transport depends on the kinetics of the adsorption and desorption of water molecules
+c004 p3 | the saturation concentration of vapor can be treated as a function of the ice surface
+c005 p3 | the coupling between heat and water vapor can be neglected, and snow can be viewed as an inert medium
+c006 p4 | the vapor concentration equals its saturation value not only at the ice surface but also throughout the entire pore space
+c007 p4 | which is the system of equations governing the temperature and heat conduction in a microstructure without any explicit
+c008 p4 | where the conductivity of the air has been replaced by an apparent conductivity
+c009 p5 | that latent heat has an impact on the thermal properties of snow and that the vapor flux directly contributes to the effective thermal conductivity
+c010 p5 | we want to point out that in the fast kinetics case, the effective thermal conductivity and the effective
+c011 p6 | can thus be bounded by the slow kinetics and the fast kinetics cases
+c012 p6 | we performed finite element simulations of steady-state thermal conduction through several snow microstructures
+c013 p6 | two types of simulations were performed, one in which we assumed no impact of latent heat on the heat conduction
+c014 p6 | was obtained by assuming that water vapor follows the
+c015 p6 | were respectively taken from Lide (2006) (based on
+c016 p7 | an increasing temperature results in the decrease in the ice thermal conductivity
+c017 p6 | (Calonne et al., 2014) and the latent heat of sublimation of
+c018 p6 | (Calonne et al., 2014) and the latent heat of sublimation of
+c019 p6 | Finally, we assume that the density of ice
+c020 p8 | is maximal near the melting point, where it reaches more than
+c021 p10 | is the volume fraction of ice, and the constant terms in the polynomial equations correspond to
+c022 p13 | we conclude that under fast kinetics the normalized effective
+c023 p12 | This means that under the fast kinetics hypothesis a strong two-way coupling exists between heat conduction and water vapor
+c024 p12 | fast kinetics assumption generally applies for modeling mass and heat transport in snow and to highlight its potential limitations
+c025 p3 | is a coefficient less than or equal to unity referred to as the sticking coefficient
+c026 p3 | Moreover, we assume that the physics at the microscopic scale can be treated in a steady state.
+c027 p3 | sublimation/deposition on the continuity of the heat flux at the
+c029 p3 | is however out of the scope of this article. In this work, we limit ourselves to two limiting cases,
+c030 p3 | negligible compared to variations due to temperature differences
+c031 p3 | the coupling between heat and water vapor can be neglected, and snow can be viewed as an inert medium
+c032 p4 | of water molecules is fast enough to impose vapor saturation at the
+c033 p4 | Moreover, it can be shown that in this case the vapor concentration equals its saturation value not only at the ice
+c034 p4 | where the conductivity of the air has been replaced by an apparent conductivity
+c035 p4 | which is the system of equations governing the temperature and heat conduction in a microstructure without any explicit
+c036 p4 | which equals the volume average of the microscopic heat
+c037 p5 | Since in the fast kinetics case vapor is at saturation throughout the pore space
+c039 p5 | Contrary to the slow kinetics case, we now find that latent heat has an impact on the thermal properties
+c040 p5 | The presence of latent heat increases the apparent thermal conductivity of the pore space and thus
+c041 p5 | the effective thermal conductivity and the effective water vapor diffusion coefficient are linearly related
+c042 p6 | this curve represents an upper limit for the effective diffusion coefficient.
+c043 p6 | but for snow it remains unclear what value or expression should be used for
+c044 p6 | energy flux is minimal in the slow kinetics case as latent heat effects are absent
+c045 p6 | the other in which we increased the apparent thermal conductivity of air by a
+c046 p6 | and the latent heat of sublimation of ice
+c047 p6 | We set the diffusion coefficient of water vapor in air to
+c048 p6 | obtained by assuming that water vapor follows the
+c050 p8 | is maximal near the melting point, where it reaches more than
+c051 p8 | the fast kinetics effective thermal conductivity is between
+c052 p7 | Under the slow kinetics hypothesis, however, the effective thermal conductivity only barely decreases
+c053 p8 | values are consistent with the recent study of Fourteau
+c054 p10 | could thus make the reasonable simplifying assumption that
+c055 p10 | isothermal metamorphism is slightly better represented by a slow kinetics, while temperature gradient
+c056 p11 | clearly indicate an exponential-like increase in thermal conductivity with temperature, consistent with the fast kinetics
+c057 p11 | report an average normalized diffusion coefficient of 0.64 for snow densities
+c058 p11 | indicate that for water vapor diffusion the transition between the slow and fast kinetics regimes occurs for
+c059 p12 | Based on data by Libbrecht (2006), Kaempfer and Plapp (2009) report that
+c060 p12 | could be well represented under the fast kinetics hypothesis,
+c061 p12 | This means that under the fast kinetics hypothesis a strong
+c063 p2 | simplifying assumption that convection in the pore space does not occur or can be
+c064 p1 | latent heat exchanges at ice surfaces modify their

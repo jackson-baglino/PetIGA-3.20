@@ -1,0 +1,18 @@
+{
+ "id": "RP_W",
+ "pass": false,
+ "passed_run_test": false,
+ "check": {
+  "pass": false,
+  "error": "run stopped at t = 0.168754 s before t_final = 20 s",
+  "exit": 1
+ },
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S125_test/RP_W/runs/r3_box20um_N134/2026-11-29__23.30.38_r3_closed_20s_md_RP_W",
+ "wall_seconds": 167.0,
+ "error": null,
+ "details": {
+  "pass": false,
+  "error": "run stopped at t = 0.168754 s before t_final = 20 s",
+  "exit": 1
+ }
+}

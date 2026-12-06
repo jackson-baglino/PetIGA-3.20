@@ -1,0 +1,147 @@
+(1) p6 \frac {\partial c}{\partial t} = \frac {D v _ {0}}{R T _ {m}} \vec {\nabla} \cdot \left(\tilde {q} (\phi) c \vec {\nabla} \mu\right), \tag{1}
+(2) p6 c _ {l} (1 - k) V _ {n} = - D \frac {\partial c}{\partial n} + \dots \tag{2}
+(3) p7 c _ {0} (\phi) = \frac {c _ {s} + c _ {l}}{2} + \tilde {g} (\phi) \frac {c _ {s} - c _ {l}}{2}, \tag{3}
+(4) p7 \int_ {- \infty} ^ {0} d r \tilde {q} (\phi (r)) c _ {0} (\phi (r)) = \int_ {0} ^ {+ \infty} d r \left[ c _ {l} - \tilde {q} (\phi (r)) c _ {0} (\phi (r)) \right], \tag{4}
+(5) p7 \int_ {- \infty} ^ {0} d r \left[ c _ {0} (\phi (r)) - c _ {s} \right] = \int_ {0} ^ {+ \infty} d r \left[ c _ {l} - c _ {0} (\phi (r)) \right], \tag{5}
+(6) p7 \int_ {- \infty} ^ {0} d r \frac {c _ {0} (\phi (r)) - c _ {s}}{\tilde {q} (\phi (r)) c _ {0} (\phi (r))} = \int_ {0} ^ {+ \infty} d r \left[ (1 - k) - \frac {c _ {0} (\phi (r)) - c _ {s}}{\tilde {q} (\phi (r)) c _ {0} (\phi (r))} \right] \tag{6}
+(7) p10 \tau (T) \frac {\partial \phi}{\partial t} = W ^ {2} \nabla^ {2} \phi + \phi - \phi^ {3} - \frac {\tilde {\lambda}}{1 - k} \tilde {g} ^ {\prime} (\phi) \left(e ^ {u} - 1 - \frac {T - T _ {0}}{m c _ {l} ^ {0}}\right), \tag{7}
+(8) p10 \frac {\partial c}{\partial t} = \vec {\nabla} \left(D \tilde {q} (\phi) c \vec {\nabla} u - j _ {a t}\right), \tag{8}
+(9) p10 u = \frac {v _ {0}}{R T _ {m}} (\mu - \mu_ {E}) = \ln \left(\frac {2 c}{c _ {l} ^ {0} [ 1 + k - (1 - k) h (\phi) ]}\right) \tag{9}
+(10) p10 j _ {a t} = - a W (1 - k) c _ {l} ^ {0} e ^ {u} \frac {\partial \phi}{\partial t} \frac {\vec {\nabla} \phi}{| \vec {\nabla} \phi |}, \tag{10}
+(11) p10 \tau (T) = \tau_ {0} \left(1 + \frac {T - T _ {0}}{m c _ {l} ^ {0}}\right) \tag{11}
+(12) p11 d _ {0} = a _ {1} W / \lambda , \tag{12}
+(13) p11 \beta = a _ {1} \frac {\tau (T)}{\lambda W} \left[ 1 - a _ {2} \frac {\lambda W ^ {2}}{\tau_ {0} D} \right], \tag{13}
+(14) p12 c _ {s} = k c _ {l}, \tag{14}
+(15) p12 T = T _ {m} - | m | c _ {l} - \Gamma \mathcal {K} - V _ {n} / \mu_ {k}, \tag{15}
+(16) p12 \Gamma = \frac {\gamma T _ {m}}{L}, \tag{16}
+(17) p12 \partial_ {t} c = D \nabla^ {2} c, \tag{17}
+(18) p13 c _ {l} (1 - k) V _ {n} = - D \partial_ {n} c | ^ {+}, \tag{18}
+(19) p13 c _ {l} / c _ {l} ^ {0} = 1 - (1 - k) d _ {0} \mathcal {K} - (1 - k) \beta V _ {n} \tag{19}
+(20) p13 c _ {l} ^ {0} = (T _ {m} - T _ {0}) / | m |, \tag{20}
+(21) p13 d _ {0} = \frac {\Gamma}{\Delta T _ {0}}, \tag{21}
+(22) p13 T (z) = T _ {0} + G (z - V _ {p} t). \tag{22}
+(23) p13 c _ {l} / c _ {l} ^ {0} = 1 - (1 - k) d _ {0} \mathcal {K} - (1 - k) \beta V _ {n} - (1 - k) (z - V _ {p} t) / l _ {T} \tag{23}
+(24) p13 l _ {T} = \frac {| m | (1 - k) c _ {l} ^ {0}}{G} \tag{24}
+(25) p14 U = \frac {c - c _ {l} ^ {0}}{c _ {l} ^ {0} (1 - k)}. \tag{25}
+(26) p14 \partial_ {t} U = D \nabla^ {2} U \quad (\text {liquid}), \tag{26}
+(27) p14 [ 1 + (1 - k) U ] V _ {n} = - D \partial_ {n} U | ^ {+} \quad (\mathrm{interface}), \tag{27}
+(28) p14 U = - d _ {0} \mathcal {K} - \beta V _ {n} - (z - V _ {p} t) / l _ {T} \quad (\mathrm{interface}). \tag{28}
+(29) p14 F [ \phi , c, T ] = \int_ {d V} \left[ \frac {\sigma}{2} | \vec {\nabla} \phi | ^ {2} + f (\phi , T _ {m}) + f _ {A B} (\phi , c, T) \right], \tag{29}
+(30) p14 f (\phi , T _ {m}) = H (- \phi^ {2} / 2 + \phi^ {4} / 4) \tag{30}
+(31) p15 \frac {\partial \phi}{\partial t} = - K _ {\phi} \frac {\delta F}{\delta \phi}, \tag{31}
+(32) p15 \frac {\partial c}{\partial t} = \vec {\nabla} \cdot \left(M (\phi , c) \vec {\nabla} \frac {\delta F}{\delta c}\right), \tag{32}
+(33) p15 \frac {\partial c}{\partial t} + \vec {\nabla} \cdot \vec {J _ {c}} = 0, \tag{33}
+(34) p15 M (\phi , c) = \frac {v _ {0}}{R T _ {m}} D \tilde {q} (\phi) c \tag{34}
+(35) p16 f _ {\nu} (c, T) = f _ {\nu} ^ {A} (T) + \frac {R T}{v _ {0}} (c \ln c - c) + \varepsilon_ {\nu} c \quad \nu = \mathrm{l}, \mathrm{s}. \tag{35}
+(36) p16 f _ {\nu} (c, T) = f _ {\nu} ^ {A} (T _ {m}) - s _ {\nu} (T - T _ {m}) + \frac {R T _ {m}}{v _ {0}} (c \ln c - c) + \varepsilon_ {\nu} c, \tag{36}
+(37) p16 \left. \frac {\partial f _ {s} (c , T)}{\partial c} \right| _ {c = c _ {s}} = \left. \frac {\partial f _ {l} (c , T)}{\partial c} \right| _ {c = c _ {l}} = \mu_ {E} (T), \tag{37}
+(38) p16 f _ {s} (c _ {s}, T) - \mu_ {E} c _ {s} = f _ {l} (c _ {l}, T) - \mu_ {E} c _ {l} = \omega_ {E} (T). \tag{38}
+(39) p16 k = \exp \left(- \frac {v _ {0} \Delta \varepsilon}{R T _ {m}}\right), \tag{39}
+(40) p16 c _ {l} = \frac {L v _ {0}}{T _ {m} ^ {2} R (1 - k)} (T _ {m} - T), \tag{40}
+(41) p16 m = - \frac {T _ {m} ^ {2} R (1 - k)}{v _ {0} L}, \tag{41}
+(42) p17 f _ {A B} (\phi , c, T) = f ^ {A} (T _ {m}) - (T - T _ {m}) s (\phi) + \frac {R T _ {m}}{v _ {0}} (c \ln c - c) + \varepsilon (\phi) c, \tag{42}
+(43) p17 \varepsilon (\phi) = \bar {\varepsilon} + \bar {g} (\phi) \Delta \varepsilon / 2, \tag{43}
+(44) p17 s (\phi) = \frac {s _ {s} + s _ {l}}{2} - \tilde {g} (\phi) \frac {L}{2 T _ {m}}, \tag{44}
+(45) p17 \frac {\delta F}{\delta c} = \mu_ {E}, \tag{45}
+(46) p17 \frac {\delta F}{\delta \phi} = 0, \tag{46}
+(47) p17 \frac {R T _ {m}}{v _ {0}} \ln c _ {0} + \bar {\varepsilon} + \bar {g} (\phi_ {0}) \frac {\Delta \varepsilon}{2} = \mu_ {E}, \tag{47}
+(48) p17 c _ {0} (x) = c _ {l} \exp \left(\frac {\ln k}{2} \left[ 1 + \bar {g} (\phi_ {0} (x)) \right]\right) = c _ {l} k ^ {[ 1 + \bar {g} (\phi_ {0} (x)) ] / 2}. \tag{48}
+(49) p17 \sigma \frac {d ^ {2} \phi_ {0}}{d x ^ {2}} + H (\phi_ {0} - \phi_ {0} ^ {3}) = \frac {\tilde {g} ^ {\prime} (\phi_ {0})}{2} \frac {T - T _ {m}}{T _ {m}} L + \frac {\bar {g} ^ {\prime} (\phi_ {0})}{2} \Delta \varepsilon c _ {0}. \tag{49}
+(50) p18 \sigma \frac {d ^ {2} \phi_ {0}}{d x ^ {2}} + H (\phi_ {0} - \phi_ {0} ^ {3}) = - \frac {R T _ {m} (T - T _ {m})}{2 v _ {0} m} \left[ (1 - k) \tilde {g} ^ {\prime} (\phi_ {0}) + \ln k \frac {c _ {0} (x)}{c _ {l}} \bar {g} ^ {\prime} (\phi_ {0}) \right]. \tag{50}
+(51) p18 (1 - k) \frac {\tilde {g} ^ {\prime} (\phi)}{2} + \ln k \frac {\bar {g} ^ {\prime} (\phi)}{2} \exp \left(\frac {\ln k}{2} \left[ 1 + \bar {g} (\phi) \right]\right) = 0. \tag{51}
+(52) p18 \tilde {g} (\phi) = \frac {1 + k - 2 \exp \left(\frac {\ln k}{2} \left[ 1 + \bar {g} (\phi) \right]\right)}{1 - k} = \frac {1 + k - 2 k ^ {[ 1 + \bar {g} (\phi) ] / 2}}{1 - k}, \tag{52}
+(53) p18 \bar {g} (\phi) = \frac {2}{\ln k} \ln \left(\frac {1 + k - (1 - k) \tilde {g} (\phi)}{2}\right) - 1. \tag{53}
+(54) p18 c _ {0} (\phi) = c _ {l} \frac {1 + k - (1 - k) \tilde {g} (\phi)}{2} = \frac {c _ {s} + c _ {l}}{2} + \tilde {g} (\phi) \frac {c _ {s} - c _ {l}}{2}. \tag{54}
+(55) p19 \gamma = I W H \tag{55}
+(56) p19 \tau \frac {\partial \phi}{\partial t} = W ^ {2} \nabla^ {2} \phi + \phi - \phi^ {3} + \frac {R T _ {m} (T - T _ {m})}{2 v _ {0} H m} \ln k \bar {g} ^ {\prime} (\phi) \left[ \frac {c - c _ {0} (\phi , T)}{c _ {l} (T)} \right], \tag{56}
+(57) p19 u = \frac {v _ {0}}{R T _ {m}} (\mu - \mu_ {E}) = \ln \left(c / c _ {l} ^ {0}\right) - \frac {\ln k}{2} (\bar {g} (\phi) + 1) = \ln \left(\frac {2 c}{c _ {l} ^ {0} [ 1 + k - (1 - k) \tilde {g} (\phi) ]}\right), \tag{57}
+(58) p20 \tau \frac {\partial \phi}{\partial t} = W ^ {2} \nabla^ {2} \phi + \phi - \phi^ {3} - \frac {\tilde {\lambda}}{1 - k} \tilde {g} ^ {\prime} (\phi) \left(e ^ {u} - 1 - \frac {T - T _ {0}}{m c _ {l} ^ {0}}\right), \tag{58}
+(59) p20 \tilde {\lambda} = \frac {R T _ {m} (1 - k) ^ {2} c _ {l} ^ {0}}{2 v _ {0} H} = \frac {L \Delta T _ {0}}{2 H T _ {m}}, \tag{59}
+(60) p20 \tilde {\lambda} = I \Delta T _ {0} W / (2 \Gamma), \tag{60}
+(61) p20 u = \ln \left(\frac {2 c}{c _ {l} ^ {0} [ 1 + k - (1 - k) h (\phi) ]}\right). \tag{61}
+(62) p22 j _ {a t} = a (\phi) W (1 - k) c _ {l} ^ {0} e ^ {u} \frac {\partial \phi}{\partial t} \hat {n} = - a (\phi) W (1 - k) c _ {l} ^ {0} e ^ {u} \frac {\partial \phi}{\partial t} \frac {\vec {\nabla} \phi}{| \vec {\nabla} \phi |}, \tag{62}
+(63) p22 \frac {\partial c}{\partial t} = \vec {\nabla} \left(D \tilde {q} (\phi) c \vec {\nabla} u - j _ {a t}\right). \tag{63}
+(64) p22 U = \frac {e ^ {u} - 1}{1 - k}. \tag{64}
+(65) p22 \tilde {g} (\phi) = \frac {1 5}{8} \left(\phi - \frac {2 \phi^ {3}}{3} + \frac {\phi^ {5}}{5}\right), \tag{65}
+(66) p22 q (\phi) = \tilde {q} (\phi) \frac {1 + k - (1 - k) h (\phi)}{2}, \tag{66}
+(67) p22 g (\phi) = \frac {8}{1 5} \tilde {g} (\phi) = \left(\phi - \frac {2 \phi^ {3}}{3} + \frac {\phi^ {5}}{5}\right) \tag{67}
+(68) p22 \tau_ {0} \left[ 1 - (1 - k) \frac {z - V _ {p} t}{l _ {T}} \right] \frac {\partial \phi}{\partial t} = W ^ {2} \nabla^ {2} \phi + \phi - \phi^ {3} - \lambda g ^ {\prime} (\phi) \left(U + \frac {z - V _ {p} t}{l _ {T}}\right), \tag{68}
+(69) p22 \begin{array}{l} \left(\frac {1 + k}{2} - \frac {1 - k}{2} h (\phi)\right) \frac {\partial U}{\partial t} = \vec {\nabla} \cdot \left(D q (\phi) \vec {\nabla} U + a (\phi) W \left[ 1 + (1 - k) U \right] \frac {\partial \phi}{\partial t} \frac {\vec {\nabla} \phi}{| \vec {\nabla} \phi |}\right) \\ + [ 1 + (1 - k) U ] \frac {1}{2} \frac {\partial h (\phi)}{\partial t},  \\ \end{array} \tag{69}
+(70) p23 \lambda = \frac {1 5}{8} \tilde {\lambda}. \tag{70}
+(71) p24 d _ {0} = a _ {1} \frac {W}{\lambda} \tag{71}
+(72) p24 \alpha \epsilon^ {2} \partial_ {t} \phi = \epsilon^ {2} \nabla^ {2} \phi - f ^ {\prime} (\phi) - a _ {1} \epsilon g ^ {\prime} (\phi) (U + \nu z), \tag{72}
+(73) p24 \begin{array}{l} \left(\frac {1 + k}{2} - \frac {1 - k}{2} h (\phi)\right) \partial_ {t} U = \vec {\nabla} \cdot \left(q (\phi) \vec {\nabla} U + \epsilon a (\phi) \left[ 1 + (1 - k) U \right] \frac {\partial \phi}{\partial t} \frac {\vec {\nabla} \phi}{| \vec {\nabla} \phi |}\right) \\ + \left[ 1 + (1 - k) U \right] \frac {\partial_ {t} h (\phi)}{2},  \\ \end{array} \tag{73}
+(74) p24 \partial_ {t} U = \nabla^ {2} U \quad (\mathrm{liquid}), \tag{74}
+(75) p25 \left[ 1 + (1 - k) U \right] v _ {n} = - \partial_ {n} U | ^ {+} \quad \mathrm{(interface)}, \tag{75}
+(76) p25 U = - \kappa - \tilde {\beta} v _ {n} - \nu z \quad (\text {interface}), \tag{76}
+(77) p25 \phi = \phi_ {0} + \epsilon \phi_ {1} + \epsilon^ {2} \phi_ {2} + \dots , \tag{77}
+(78) p25 U = U _ {0} + \epsilon U _ {1} + \epsilon^ {2} U _ {2} + \dots , \tag{78}
+(79) p25 \partial_ {t} \tilde {U} = q (\pm 1) \nabla^ {2} \tilde {U}, \tag{79}
+(None) p26 \partial_ {t} = - \epsilon^ {- 1} v _ {n} \partial_ {\eta} + d _ {t} - v _ {t} \partial_ {s} + O (\epsilon),
+(None) p26 \nabla^ {2} = \epsilon^ {- 2} \partial_ {\eta} ^ {2} + \epsilon^ {- 1} \kappa \partial_ {\eta} - \kappa^ {2} \eta \partial_ {\eta} + \partial_ {s} ^ {2} + O (\epsilon),
+(None) p26 \vec {\nabla} \cdot (q \vec {\nabla}) = \epsilon^ {- 2} \partial_ {\eta} (q \partial_ {\eta}) + \epsilon^ {- 1} \kappa q \partial_ {\eta} - \kappa^ {2} q \eta \partial_ {\eta} + \partial_ {s} (q \partial_ {s}) + O (\epsilon),
+(None) p26 z = z _ {i} + \epsilon (\hat {n} \cdot \hat {z}) \eta ,
+(None) p26 - \frac {\vec {\nabla} \phi}{| \vec {\nabla} \phi |} = \hat {n} \left[ 1 + O (\epsilon^ {2}) \right] + \hat {s} O (\epsilon),
+(None) p26 \vec {\nabla} \cdot \vec {a} = \epsilon^ {- 1} \partial_ {\eta} (\hat {n} \cdot \vec {a}) + \partial_ {s} (\hat {s} \cdot \vec {a}) + \kappa \hat {n} \cdot \vec {a} + O (\epsilon),
+(80) p26 \begin{array}{l} \partial_ {\eta} ^ {2} \phi - f ^ {\prime} (\phi) \\ + \epsilon \left[ (\alpha v _ {n} + \kappa) \partial_ {\eta} \phi - a _ {1} g ^ {\prime} (\phi) (U + \nu z _ {i}) \right] \\ + \epsilon^ {2} \left[ \partial_ {s} ^ {2} \phi - \kappa^ {2} \eta \partial_ {\eta} \phi - a _ {1} \nu (\hat {n} \cdot \hat {z}) \eta g ^ {\prime} (\phi) \right] = \mathcal {O} (\epsilon^ {3}),  \\ \end{array} \tag{80}
+(81) p27 \begin{array}{l} \epsilon^ {- 2} \partial_ {\eta} (q \partial_ {\eta} U) \\ + \epsilon^ {- 1} \left\{\left[ v _ {n} \left(\frac {1 + k}{2} - \frac {1 - k}{2} h (\phi)\right) + \kappa q \right] \partial_ {\eta} U \right. \\ \left. + v _ {n} \partial_ {\eta} \left\{a [ 1 + (1 - k) U ] \partial_ {\eta} \phi \right\} - \frac {v _ {n}}{2} [ 1 + (1 - k) U ] \partial_ {\eta} h \right\} \\ + \epsilon^ {0} \left\{\partial_ {s} (q \partial_ {s} U) - \kappa^ {2} \eta q \partial_ {\eta} U + a v _ {n} \kappa
+(82) p27 \begin{array}{l} \lim _ {\eta = \pm \infty} \left[ U _ {0} (\eta , s) - \tilde {U} _ {0} | ^ {\pm} (s) \right] = 0, \\ \lim _ {\eta = \pm \infty} \left[ U _ {1} (\eta , s) - \left(\tilde {U} _ {1} | ^ {\pm} (s) + \eta \partial_ {r} \tilde {U} _ {0} | ^ {\pm} (s)\right) \right] = 0, \\ \lim _ {\eta = \pm \infty} \left[ U _ {2} (\eta , s) - \left(\tilde {U} _ {2} | ^ {\pm} (s) + \eta \partial_ {r} \tilde {U} _ {1} | ^ {\pm} (s) + (\eta^ {2} / 2) \partial_ {r} ^ {2} \tilde {U} _ {0} | ^ {\pm} (s)\r
+(83) p27 \begin{array}{l} \lim _ {\eta = \pm \infty} \partial_ {\eta} U _ {0} (\eta , s) = \lim _ {\eta = \pm \infty} \partial_ {\eta} ^ {2} U _ {1} (\eta , s) = 0, \\ \partial_ {r} \tilde {U} _ {0} | ^ {\pm} (s) = \lim _ {\eta = \pm \infty} \partial_ {\eta} U _ {1} (\eta , s), \\ \partial_ {r} \tilde {U} _ {1} | ^ {\pm} (s) = \lim _ {\eta = \pm \infty} \left[ \partial_ {\eta} U _ {2} (\eta , s, t) - \eta \partial_ {r} ^ {2} \tilde {U} _ {0} | ^ {\pm} (s) \right].  \\ \end{array} \tag{83}
+(84) p27 \partial_ {\eta} ^ {2} \phi_ {0} - f ^ {\prime} (\phi_ {0}) = 0 \tag{84}
+(85) p27 \phi_ {0} (\eta) = - \tanh \frac {\eta}{\sqrt {2}}. \tag{85}
+(86) p27 \partial_ {\eta} \left(q (\phi_ {0}) \partial_ {\eta} U _ {0}\right) = 0, \tag{86}
+(87) p27 U _ {0} = \bar {U} _ {0} (s). \tag{87}
+(88) p28 \mathcal {L} \phi_ {1} = a _ {1} g ^ {\prime} (\phi_ {0}) (U _ {0} + \nu z _ {i}) - (\alpha v _ {n} + \kappa) \partial_ {\eta} \phi_ {0}, \tag{88}
+(89) p28 a _ {1} \left(\bar {U} _ {0} + \nu z _ {i}\right) J + (\alpha v _ {n} + \kappa) I = 0, \tag{89}
+(90) p28 \bar {U} _ {0} = - \nu z _ {i} - \alpha v _ {n} - \kappa , \tag{90}
+(91) p28 \partial_ {\eta} \left[ q (\phi_ {0}) \partial_ {\eta} U _ {1} \right] = - v _ {n} \partial_ {\eta} \left\{a (\phi_ {0}) \left[ 1 + (1 - k) U _ {0} \right] \partial_ {\eta} \phi_ {0} \right\} + \frac {v _ {n}}{2} \left[ 1 + (1 - k) U _ {0} \right] \partial_ {\eta} h (\phi_ {0}), \quad \tag{91}
+(92) p28 q (\phi_ {0}) \partial_ {\eta} U _ {1} = v _ {n} [ 1 + (1 - k) U _ {0} ] [ h (\phi_ {0}) / 2 - a (\phi_ {0}) \partial_ {\eta} \phi_ {0} ] + A _ {1} (s), \tag{92}
+(93) p28 U _ {1} = \bar {U} _ {1} + \frac {v _ {n}}{2} \left[ 1 + (1 - k) U _ {0} \right] \int_ {0} ^ {\eta} p [ \phi_ {0} (\xi) ] d \xi , \tag{93}
+(94) p28 p (\phi_ {0}) = \frac {h (\phi_ {0}) - 1 - 2 a (\phi_ {0}) \partial_ {\eta} \phi_ {0}}{q (\phi_ {0})}. \tag{94}
+(95) p29 \begin{array}{l} \mathcal {L} \phi_ {2} = \frac {f ^ {\prime \prime \prime} (\phi_ {0})}{2} \phi_ {1} ^ {2} - (\alpha v _ {n} + \kappa) \partial_ {\eta} \phi_ {1} + a _ {1} g ^ {\prime} (\phi_ {0}) U _ {1} + g ^ {\prime \prime} (\phi_ {0}) \phi_ {1} a _ {1} (U _ {0} + \nu z _ {i}) \\ + \kappa^ {2} \eta \partial_ {\eta} \phi_ {0} + g ^ {\prime} (\phi_ {0}) a _ {1} \nu (\hat {n} \cdot \hat {z}) \eta  \\ \end{array} \tag{95}
+(96) p29 \mathcal {L} \phi_ {1} = - (\alpha v _ {n} + \kappa) (a _ {1} g ^ {\prime} (\phi_ {0}) + \partial_ {\eta} \phi_ {0}), \tag{96}
+(97) p29 g ^ {\prime} (\phi_ {0}) = - \partial_ {\eta} \phi_ {0} / a _ {1}, \tag{97}
+(98) p30 \frac {v _ {n}}{2} \left[ 1 + (1 - k) U _ {0} \right] K - J \bar {U} _ {1} = 0 \tag{98}
+(99) p30 K = \int_ {- \infty} ^ {+ \infty} d \eta \partial_ {\eta} \phi_ {0} g ^ {\prime} (\phi^ {0}) \int_ {0} ^ {\eta} p (\phi_ {0} (\xi)) d \xi . \tag{99}
+(100) p30 \tilde {U} _ {1} | ^ {\pm} = - v _ {n} \tilde {\beta} _ {1} ^ {\pm}, \tag{100}
+(101) p30 \tilde {\beta} _ {1} ^ {\pm} = - \left[ 1 + (1 - k) U _ {0} \right] \frac {J F ^ {\pm} + K}{2 J}, \tag{101}
+(102) p30 F ^ {\pm} \equiv \int_ {0} ^ {\pm \infty} [ p (\phi_ {0}) - p (\phi^ {\pm}) ] d \eta . \tag{102}
+(103) p30 \tilde {\beta} ^ {\pm} = \tilde {\beta} _ {0} + \epsilon \tilde {\beta} _ {1} ^ {\pm} = \alpha - \epsilon \left[ 1 + (1 - k) U _ {0} \right] \frac {K + J F ^ {\pm}}{2 J}. \tag{103}
+(104) p31 \begin{array}{l} q (\phi_ {0}) \partial_ {\eta} U _ {2} + q ^ {\prime} (\phi_ {0}) \phi_ {1} \partial_ {\eta} U _ {1} \\ + \kappa \int_ {0} ^ {\eta} d \xi q (\phi_ {0}) \partial_ {\xi} U _ {1} + v _ {n} \int_ {0} ^ {\eta} d \xi \left(\frac {1 + k}{2} - \frac {1 - k}{2} h (\phi_ {0})\right) \partial_ {\xi} U _ {1} \\ + v _ {n} \left\{a ^ {\prime} (\phi_ {0}) \phi_ {1} \left[ 1 + (1 - k) U _ {0} \right] + a (\phi_ {0}) (1 - k) U _ {1} \right\} \partial_ {\eta} \phi_ {0} \\ + v _ {n} a \left(\phi_ 
+(105) p31 (3) = \frac {\kappa v _ {n}}{2} \left[ 1 + (1 - k) U _ {0} \right] \int_ {0} ^ {\eta} d \xi \left[ h (\phi_ {0}) - 1 - 2 a (\phi_ {0}) \partial_ {\xi} \phi_ {0} \right], \tag{105}
+(106) p31 \lim _ {\eta \rightarrow \pm \infty} [ (3) + (7) ] = \kappa \eta \partial_ {r} \tilde {U _ {0}} | ^ {\pm} + \frac {\kappa v _ {n}}{2} \left[ 1 + (1 - k) U _ {0} \right] \int_ {0} ^ {\eta} d \xi \left[ h (\phi_ {0}) - h (\mp 1) \right]. \tag{106}
+(107) p31 (4) + (8) = v _ {n} \left(\frac {1 + k}{2} - \frac {1 - k}{2} h (\phi_ {0})\right) U _ {1} (\eta). \tag{107}
+(108) p31 A _ {2} = \frac {\kappa v _ {n}}{2} \left[ 1 + (1 - k) U _ {0} \right] \int_ {0} ^ {- \infty} d \eta \left[ h (\phi_ {0}) - 1 \right] + v _ {n} k \tilde {U} _ {1} ^ {-} + \partial_ {s s} \tilde {U} _ {0} \int_ {0} ^ {- \infty} d \eta q (\phi_ {0}). \tag{108}
+(109) p31 \begin{array}{l} \partial_ {r} \tilde {U} _ {1} | ^ {+} = - \frac {\kappa v _ {n}}{2} \left[ 1 + (1 - k) U _ {0} \right] (H ^ {+} - H ^ {-}) - \partial_ {s s} \tilde {U} _ {0} (Q ^ {+} - Q ^ {-}) \\ - v _ {n} (1 - k) \tilde {U} _ {1} ^ {+} - v _ {n} k (\tilde {U} _ {1} ^ {+} - \tilde {U} _ {1} ^ {-})  \\ \end{array} \tag{109}
+(110) p32 H ^ {\pm} = \int_ {0} ^ {\pm \infty} d \eta [ h (\phi_ {0} (\eta)) - h (\phi^ {\pm}) ], \tag{110}
+(111) p32 Q ^ {\pm} = \int_ {0} ^ {\pm \infty} d \eta [ q (\phi_ {0} (\eta)) - q (\phi^ {\pm}) ]. \tag{111}
+(112) p32 \begin{array}{l} \left[ 1 + (1 - k) (\tilde {U} _ {0} + \epsilon \tilde {U} _ {1}) \right] v _ {n} = - \partial_ {r} (\tilde {U} _ {0} + \epsilon \tilde {U} _ {1}) + \epsilon \biggl \{\frac {\kappa v _ {n}}{2} \left[ 1 + (1 - k) \tilde {U} _ {0} \right] (H ^ {+} - H ^ {-}) \\ + \partial_ {s s} \tilde {U} _ {0} (Q ^ {+} - Q ^ {-}) \\ \left. + \frac {v _ {n} ^ {2} k}{2} \left[ 1 + (1 - k) \tilde {U} _ {0} \right] \left(F ^ {+} - F ^ {-}\right) \right\}.  \\ \end{array} \tag{112}
+(113) p33 F ^ {+} = F ^ {-} \quad H ^ {+} = H ^ {-} \quad Q ^ {+} = Q ^ {-}. \tag{113}
+(114) p34 q (\phi) = (1 - \phi) / 2, \tag{114}
+(115) p34 h (\phi) = \phi , \tag{115}
+(116) p34 a (\phi) = \frac {1}{2 \sqrt {2}}, \tag{116}
+(117) p34 a (\phi) = \frac {[ h (\phi) - 1 ] [ 1 - q (\phi) ]}{\sqrt {2} (\phi^ {2} - 1)}. \tag{117}
+(118) p34 a (\phi) = \frac {[ (3 \phi^ {3} - 7 \phi) (\phi + 1) ] / 8 + 1}{2 \sqrt {2}}. \tag{118}
+(119) p35 \beta = a _ {1} \frac {\tau}{\lambda W} \left\{1 - a _ {2} \frac {\lambda W ^ {2}}{\tau D} \left[ 1 + (1 - k) U _ {0} \right] \right\}, \tag{119}
+(120) p35 a _ {2} = \frac {K + J F}{2 I}. \tag{120}
+(121) p35 \tau = \tau_ {0} [ 1 - (1 - k) z / l _ {T} ]. \tag{121}
+(122) p35 \beta = \beta_ {0} (1 - k) (d _ {0} \mathcal {K} + \beta_ {0} V _ {n}), \tag{122}
+(123) p36 \tau = \tau_ {0} \left[ 1 + (1 - k) U \right]. \tag{123}
+(124) p36 U _ {0} = \frac {- \nu z _ {i} - \alpha v _ {n} - \kappa}{1 + \alpha v _ {n} (1 - k)}. \tag{124}
+(125) p36 \begin{array}{l} a _ {1} \left\{\frac {v _ {n}}{2} \left[ 1 + (1 - k) U _ {0} \right] K - J \bar {U} _ {1} \right\} \\ - \alpha v _ {n} (1 - k) [ 1 + (1 - k) U _ {0} ] \left\{I \bar {U} _ {1} - \frac {v _ {n}}{2} [ 1 + (1 - k) U _ {0} ] K ^ {\prime} \right\} = 0,  \\ \end{array} \tag{125}
+(126) p36 K ^ {\prime} = - \int_ {- \infty} ^ {\infty} d \eta (\partial_ {\eta} \phi_ {0}) ^ {2} \int_ {0} ^ {\eta} p (\phi_ {0} (\xi)) d \xi , \tag{126}
+(127) p36 \bar {U} _ {1} = \frac {v _ {n}}{2} \left[ 1 + (1 - k) U _ {0} \right] \frac {K}{J} \left\{\frac {1 + \alpha v _ {n} (1 - k) \left[ 1 + (1 - k) U _ {0} \right] [ K ^ {\prime} J / (K I) ]}{1 + \alpha v _ {n} (1 - k) \left[ 1 + (1 - k) U _ {0} \right]} \right\}. \tag{127}
+(128) p37 \epsilon \bar {U} \ll 1. \tag{128}
+(129) p37 W / R + p (\tilde {\beta} + \epsilon) \ll 1. \tag{129}
+(130) p38 W (\mathbf {n}) = W a _ {s} (\mathbf {n}) = W (1 - 3 \epsilon_ {4}) \left[ 1 + \frac {4 \epsilon_ {4}}{1 - 3 \epsilon_ {4}} \frac {(\partial_ {x} \phi) ^ {4} + (\partial_ {y} \phi) ^ {4}}{| \nabla \phi | ^ {4}} \right], \tag{130}
+(131) p38 \tau (\mathbf {n}) = \tau_ {0} a _ {s} ^ {2} (\mathbf {n}). \tag{131}
+(None) p40 \begin{array}{l} \left[ 1 - (1 - k) \frac {z - \tilde {V} _ {p} t}{\tilde {l} _ {T}} \right] a _ {s} (\mathbf {n}) ^ {2} \frac {\partial \phi}{\partial t} = \vec {\nabla} \left[ a _ {s} (\mathbf {n}) ^ {2} \vec {\nabla} \phi \right] \\ + \partial_ {x} \left(\left| \vec {\nabla} \phi \right| ^ {2} a _ {s} (\mathbf {n}) \frac {\partial a _ {s} (\mathbf {n})}{\partial (\partial_ {x} \phi)}\right) + \partial_ {y} \left(\left| \vec {\nabla} \phi \right| ^ {2} a _ {s} (\mathbf {n}) \frac {\partial a _
+(A1) p47 U _ {1} = \bar {U} _ {1} + \frac {v _ {n}}{2} \left[ 1 + (1 - k) U _ {0} \right] \int_ {0} ^ {\eta} \frac {\phi_ {0} (\xi) - 1}{q [ \phi_ {0} (\xi) ]} d \xi , \tag{A1}
+(A2) p47 U _ {1} = \bar {U} _ {1} - v _ {n} [ 1 + (1 - k) U _ {0} ] \eta . \tag{A2}
+(None) p47 \partial_ {\eta} [ q (\phi_ {0}) \partial_ {\eta} U _ {1} ] = \frac {v _ {n}}{2} \left[ 1 + (1 - k) U _ {0} \right] \partial_ {\eta} \phi_ {0} - \epsilon v _ {n} \left(\frac {1 + k}{2} - \frac {1 - k}{2} \phi_ {0}\right) \partial_ {\eta} U _ {1}. \qquad \mathrm{(A3)}
+(A4) p47 q (\phi_ {0}) \partial_ {\eta} U _ {1} = \frac {v _ {n}}{2} \left[ 1 + (1 - k) U _ {0} \right] (\phi_ {0} - 1) - \epsilon v _ {n} \int_ {- \infty} ^ {\eta} \left(\frac {1 + k}{2} - \frac {1 - k}{2} \phi_ {0} (\xi)\right) \partial_ {\xi} U _ {1} (\xi) d \xi \tag{A4}
+(A5) p47 U _ {1} (\eta) = U _ {1} (- \infty) + \frac {1 + (1 - k) U _ {0}}{2 \epsilon} (\phi_ {0} - 1). \tag{A5}
+(A6) p48 \eta^ {\star} = - \sqrt {2} \cosh^ {- 1} \frac {1}{\sqrt {2 \sqrt {2} \epsilon v _ {n}}} . \tag{A6}
+(A7) p48 F ^ {-} = U _ {1} (- \infty) - U _ {1} (0) = \frac {v _ {n}}{2 \sqrt {2}} \left[ 1 + (1 - k) U _ {0} \right] \left[ 1 - 2 \ln (\epsilon v _ {n} / \sqrt {2}) \right]. \tag{A7}
+(B1) p49 \begin{array}{l} \nabla^ {2} \phi_ {i, j} = \frac {2}{3} (\phi_ {i + 1, j} + \phi_ {i - 1, j} + \phi_ {i, j + 1} + \phi_ {i, j - 1}) \\ + \frac {1}{3} \left(\phi_ {i + 1, j + 1} + \phi_ {i - 1, j + 1} + \phi_ {i + 1, j + 1} + \phi_ {i - 1, j - 1}\right) - 5 \phi_ {i, j}  \\ \end{array} \tag{B1}
+(B2) p49 \partial_ {y} \phi = \frac {\phi_ {i + 1 , j + 1} - \phi_ {i + 1 , j - 1} + \phi_ {i , j + 1} - \phi_ {i , j - 1}}{4 \Delta x}, \tag{B2}

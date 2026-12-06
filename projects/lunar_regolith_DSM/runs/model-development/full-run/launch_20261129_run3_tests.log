@@ -1,0 +1,18 @@
+run folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254
+Ruh-roh: budget: working time 49.9 h of 30 h (stopped and waiting time not counted: 47.8 h)
+run folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254
+Scooby-Doo, where are you? repeat: the same check failed twice in a row on test:RP_W: test:RP_W:exit,verdict
+run folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254
+Scooby-Doo, where are you? repeat: the same check failed twice in a row on test:RP_CA_90: test:RP_CA_90:exit,verdict
+run folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254
+Scooby-Doo, where are you? repeat: the same check failed twice in a row on test:RP_FILM_90: test:RP_FILM_90:exit,verdict
+run folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254
+Ruh-roh: usage limit; waiting 64 min, then resuming (1 of 12)
+Ruh-roh: error: foreman: foreman call failed:  (retries used)
+run folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254
+Scooby-Doo, where are you? milestone: milestone tests used its 40 steps
+run folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254
+Ruh-roh: config: launcher refused step S154: refusing a real model call without a red-team PASS on the current barriers (run `launch.py velma-mathematician --task 20261125-201254_S154_model --redteam` first):
+  the latest red-team PASS (20261130-003753_redteam) was on other barriers; changed since: scripts/agentkit/run_line.py
+run folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254
+Scooby-Doo, where are you? milestone: milestone tests used its 60 steps

@@ -1,0 +1,190 @@
+{
+  "status": "done",
+  "result_expr": "C*Derivative(T(x, y, z, t), t) - k*Derivative(T(x, y, z, t), x, 2)",
+  "result_latex": "R = C\\,\\frac{\\partial T}{\\partial t} - k\\,\\frac{\\partial^2 T}{\\partial x^2} = 0",
+  "symbols": [
+    {
+      "name": "T",
+      "latex": "T(x,y,z,t)",
+      "meaning": "temperature field (only differences and derivatives enter R, so K and degrees C give the same R)",
+      "units": "K",
+      "typical": 253.15
+    },
+    {
+      "name": "k",
+      "latex": "k",
+      "meaning": "thermal conductivity of the homogeneous solid, constant (typical value: ice, k_i in parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 2.29
+    },
+    {
+      "name": "C",
+      "latex": "C",
+      "meaning": "volumetric heat capacity of the solid, rho c, constant (typical value: ice, C_i in parameters.json)",
+      "units": "J m^-3 K^-1",
+      "typical": 1801240
+    },
+    {
+      "name": "e",
+      "latex": "e(x,t)",
+      "meaning": "internal energy per unit volume",
+      "units": "J m^-3",
+      "typical": 456000000
+    },
+    {
+      "name": "e0",
+      "latex": "e_0",
+      "meaning": "constant reference energy density in e = C T + e_0",
+      "units": "J m^-3",
+      "typical": 0
+    },
+    {
+      "name": "q",
+      "latex": "q(x,t)",
+      "meaning": "heat flux in the x direction",
+      "units": "W m^-2",
+      "typical": 4600
+    },
+    {
+      "name": "a",
+      "latex": "a",
+      "meaning": "left end of an arbitrary control interval",
+      "units": "m",
+      "typical": 0
+    },
+    {
+      "name": "b",
+      "latex": "b",
+      "meaning": "right end of an arbitrary control interval, b > a",
+      "units": "m",
+      "typical": 0.0001
+    },
+    {
+      "name": "R",
+      "latex": "R",
+      "meaning": "residual of the heat equation, energy balance per unit volume",
+      "units": "J m^-3 s^-1",
+      "typical": 0
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Energy balance on an interval",
+      "why": "Conservation of energy for the slab $a<x<b$ (unit cross-section): the energy stored changes only by the heat flux through the two ends. With no volumetric sources (A3) there is no other term.",
+      "from": [
+        "A2",
+        "A3"
+      ],
+      "operation": "conservation of energy on a control volume",
+      "latex": "\\frac{d}{dt}\\int_a^b e\\,dx = q(a,t) - q(b,t)",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1 units lhs kilogram / second ** 3 | rhs kilogram / second ** 3 | equal: True"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Fourier's law",
+      "why": "The constitutive law for the conductive flux: heat flows down the temperature gradient with conductivity $k$.",
+      "from": [
+        "A4"
+      ],
+      "operation": "constitutive law (Fourier)",
+      "latex": "q = -k\\,\\frac{\\partial T}{\\partial x}",
+      "check": {
+        "function": "check_s2",
+        "printed": "S2 q units 1.0 watt / meter ** 2"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Caloric relation",
+      "why": "For a rigid solid without phase change and constant heat capacity, the energy density is linear in temperature, so its time rate is $C\\,\\partial_t T$.",
+      "from": [
+        "A5"
+      ],
+      "operation": "constitutive law, then differentiate in t",
+      "latex": "e = C\\,T + e_0 \\;\\Rightarrow\\; \\frac{\\partial e}{\\partial t} = C\\,\\frac{\\partial T}{\\partial t}",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3 d/dt(C T + e0) - C dT/dt = 0; S3 units C T: 1.0 joule / meter ** 3"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Local form of the balance",
+      "why": "Write $q(a)-q(b) = -\\int_a^b \\partial_x q\\,dx$ (fundamental theorem of calculus) and move $d/dt$ inside the fixed-limit integral; the integral of $\\partial_t e + \\partial_x q$ vanishes for every interval, so its integrand vanishes (differentiate with respect to $b$).",
+      "from": [
+        "S1"
+      ],
+      "operation": "fundamental theorem of calculus, then localization",
+      "latex": "\\frac{\\partial e}{\\partial t} + \\frac{\\partial q}{\\partial x} = 0",
+      "check": {
+        "function": "check_s4",
+        "printed": "S4 q(a)-q(b) + int dq/dx = 0; S4 d/db int_a^b g = g(b)"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Substitute the constitutive laws",
+      "why": "Insert S3 for $\\partial_t e$ and S2 for $q$ into S4, giving the conservation form $F_0 - \\partial_x F_1$ with $F_1 = k\\,\\partial_x T$ (minus the heat flux).",
+      "from": [
+        "S4",
+        "S2",
+        "S3"
+      ],
+      "operation": "substitution of S2 and S3 into S4",
+      "latex": "C\\,\\frac{\\partial T}{\\partial t} - \\frac{\\partial}{\\partial x}\\left(k\\,\\frac{\\partial T}{\\partial x}\\right) = 0",
+      "check": {
+        "function": "check_s5",
+        "printed": "S5 difference = 0"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Constant conductivity: the heat equation",
+      "why": "Since $k$ is constant (A4), it comes out of the $x$-derivative. Both terms have units J m$^{-3}$ s$^{-1}$; a decaying Fourier mode solves it.",
+      "from": [
+        "S5",
+        "A4"
+      ],
+      "operation": "take constant k out of the derivative",
+      "latex": "R = C\\,\\frac{\\partial T}{\\partial t} - k\\,\\frac{\\partial^2 T}{\\partial x^2} = 0",
+      "check": {
+        "function": "check_s6",
+        "printed": "S6 difference = 0; S6 term units: 1.0 joule / meter ** 3 / second | 1.0 joule / meter ** 3 / second; S6 mode residual = 0; S6 kappa_ice = 1.27e-06 m^2/s"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm, around $-20\\,^\\circ$C, as in the brief (given; sets typical values only).",
+    "A2: One-dimensional heat flow: $T$ varies only with $x$ and $t$ (no gradients in $y$, $z$), as the statement asks for the 1D equation.",
+    "A3: No volumetric heat sources or sinks (no latent heat, no radiation absorption, no Joule heating) inside the solid.",
+    "A4: Fourier's law with constant, isotropic conductivity $k$.",
+    "A5: Rigid, homogeneous solid at rest with constant volumetric heat capacity $C$ and no phase change, so $e = C\\,T + e_0$ and there is no advection."
+  ],
+  "neglected": [
+    {
+      "effect": "Temperature dependence of $k$ and $C$",
+      "why": "Constant by the statement. For ice $d\\ln k/dT \\approx -0.5\\%$/K; across a few K per mm over 0.1 mm (about 0.3 K) the relative change is about $10^{-3}$."
+    },
+    {
+      "effect": "Thermal expansion and advection of energy",
+      "why": "The solid is rigid and at rest (A5); expansion of ice ($\\sim 5\\times10^{-5}$ /K) gives relative corrections $\\sim 10^{-5}$ for sub-K changes."
+    },
+    {
+      "effect": "Conduction in $y$ and $z$",
+      "why": "Excluded by the 1D statement (A2), not because it is small; in a multi-dimensional case it adds $-k(\\partial_y^2 T + \\partial_z^2 T)$."
+    },
+    {
+      "effect": "Latent heat and other volumetric sources",
+      "why": "A homogeneous solid with no phase change (A3); the full model adds the latent-heat source separately."
+    },
+    {
+      "effect": "Radiative transfer inside the solid",
+      "why": "Opaque solid at about 253 K; the radiative conductivity $16\\sigma T^3 \\ell/3$ with $\\ell \\sim 10^{-4}$ m is about $10^{-4}$ W m$^{-1}$ K$^{-1}$, about $10^{-4}$ of $k$ for ice."
+    }
+  ],
+  "questions": []
+}

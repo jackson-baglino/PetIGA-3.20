@@ -1,0 +1,40 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_read.py --paper-id libbrecht_2014_e4b4 --questions runs/model-development/full-run/20261125-145343/steps/S014_read/questions.json --out runs/model-development/full-run/20261125-145343/steps/S014_read/untrusted
+--- stdout
+{
+ "paper_id": "libbrecht_2014_e4b4",
+ "copy": "cb033268aca70d36",
+ "pages": 8,
+ "questions": 6,
+ "claims": 24,
+ "claims_by_question": {
+  "Q1": 12,
+  "Q2": 0,
+  "Q3": 3,
+  "Q4": 2,
+  "Q5": 1,
+  "Q6": 8
+ },
+ "quote_ok": 13,
+ "quote_on_cited_page": 16,
+ "symbols": 17,
+ "flags": 5,
+ "equations_mineru": 9,
+ "equations_mineru_numbered": 6,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {
+  "0": 16
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 67861,
+  "cache_read_input_tokens": 18767,
+  "output_tokens": 9639,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}
+
+--- stderr
+

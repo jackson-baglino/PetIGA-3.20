@@ -1,0 +1,55 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_fetch.py --candidates runs/model-development/full-run/20261125-145343/steps/S017_search/candidates.json --pick c07,c20,c10,c23 --zotero-only --out runs/model-development/full-run/20261125-145343/steps/S029_fetch
+--- stdout
+c07: adding from zotero (MinerU extraction; this takes minutes)
+c07: failed  pages=None equations=None
+c20: already in library as plapp_2011
+c10: already in library as folch_plapp_2005
+c23: adding from zotero (MinerU extraction; this takes minutes)
+c23: added pinzer_2012_6753 pages=15 equations=8
+{
+ "fetch": "runs/model-development/full-run/20261125-145343/steps/S029_fetch/fetch.json",
+ "statuses": {
+  "failed": 1,
+  "already_in_library": 2,
+  "added": 1
+ },
+ "papers": [
+  {
+   "pick": "c07",
+   "paper_id": null,
+   "source": "zotero",
+   "status": "failed",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c20",
+   "paper_id": "plapp_2011",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c10",
+   "paper_id": "folch_plapp_2005",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c23",
+   "paper_id": "pinzer_2012_6753",
+   "source": "zotero",
+   "status": "added",
+   "pages": 15,
+   "equations": 8
+  }
+ ],
+ "index_papers": 31
+}
+
+--- stderr
+warning: invalid marked content and clip nesting
+

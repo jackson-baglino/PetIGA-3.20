@@ -1,0 +1,7 @@
+Main points
+- Local exponent d ln k_eff / d ln SSA against theta for all 125 runs (diagnostic, supplementary).
+- Early (theta below about 3) the local exponent is about {median_local_exponent[0.325][0.1-1]} at porosity 0.325; it settles near {median_local_exponent[0.325][100-1000]} after theta of about 30.
+- Shows where the early transient ends without choosing a reference age.
+
+Caption
+Local exponent of the conductivity against surface area for every run, colored by porosity, against sintering age theta. The exponent changes during an early transient and settles to a nearly constant value after theta of about 30.

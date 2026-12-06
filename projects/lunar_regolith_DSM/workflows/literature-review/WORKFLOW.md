@@ -95,7 +95,7 @@ and prompts kept changing during the run.
 
 **Who reports to whom.** Scripts manage; agents work.
 - **The user** approves the gates below, the freeze and the memo.
-- **`beth-foreman`** (`agents/beth-foreman.md`, started with
+- **`fred-lit-foreman`** (`agents/fred-lit-foreman.md`, started with
   `venv_workflows/bin/python scripts/literature_review/foreman.py`) runs the line, reports each station's result
   and the items waiting for the user, and stops at blocking gates. It may run
   only `run_b1.py`, `lr_status.py`, `lr_backlog.py`, `git status` and
@@ -242,15 +242,15 @@ their original text.
 | U0 | Brief and contract | user, with the main session | `B1_CONTRACT.md` | `reviews/b1/brief.v1.json`: the memo question and the secondary questions, each marked *model-critical* or not; the paper list with copy hashes; the outputs | user approves | — |
 | A2 | Check the copy | `check_copy.py` | each copy in the contract | copy kind (publisher, accepted manuscript, arXiv); DOI or title on page 1 | match | a mismatch, or a copy that is not the version of record → the user decides which copy is read |
 | P1 | Prepare | `prepare.py`, offline | each copy | content (§6): page images, page text and layout from the PDF parser, equations with printed numbers, headings, page map, manifest; tiles or zoom crops as T-res decides | every page has an image and text; equation numbers checked against a known count where one exists | a failed page is logged and cannot be cited |
-| E1 | Read | `morty-reader`, fresh per paper (per section above about 40 pages) | the brief's questions; the page text; page images, and tiles or zoom crops for every equation, number and symbol it transcribes | `reads/<paper>.json`: claims (§7), each condition with its page; a symbol list (an analysis record) | schema; one output per paper or section | failure rules below |
+| E1 | Read | `shaggy-reader`, fresh per paper (per section above about 40 pages) | the brief's questions; the page text; page images, and tiles or zoom crops for every equation, number and symbol it transcribes | `reads/<paper>.json`: claims (§7), each condition with its page; a symbol list (an analysis record) | schema; one output per paper or section | failure rules below |
 | E3 | Check extraction | `check_extraction.py` | read, page text | quote checks; page coverage | quote ≥ 8 words or a whole sentence, unique in the paper, and found on the cited page (the page text is the PDF parser's, or the text layer used only to locate the quote) | failure → E4, marked; a quote that cannot be placed → its own flag |
-| E4 | Check | `beth-checker`, fresh, per group of 3 to 5 pages, in three steps | **step 0, applicability:** the paper's model and method pages and the brief's questions, no claims; **step 1, blind:** for each equation and value claim, only the quantity or equation name, page and position; **step 2:** the claims citing those pages (their fields, never the reader's reasoning or the parser's text), the step 0 checklist, E3 flags; in every step the page images, and tiles or crops | step 0: a checklist of assumptions, boundary conditions, which fields are stationary and which evolve, parameter limits and the validation regime, each with its page; step 1: the equation or value and unit as printed; step 2, per claim: supported / overstated / unsupported / not on the page; for prose claims the four meaning fields (§7); dropped conditions, checked against the checklist | schema; each step returned before the next is sent, confirmed by the transcript audit | not fully confirmed → E5 |
-| E5 | Revise (≤ 2 rounds) | `morty-reader`, fresh | the claim, the checker's reasons, the cited and condition pages | revised claim → E3, then a fresh E4 | as E3, E4 | still failing → U3, *disputed* |
+| E4 | Check | `velma-checker`, fresh, per group of 3 to 5 pages, in three steps | **step 0, applicability:** the paper's model and method pages and the brief's questions, no claims; **step 1, blind:** for each equation and value claim, only the quantity or equation name, page and position; **step 2:** the claims citing those pages (their fields, never the reader's reasoning or the parser's text), the step 0 checklist, E3 flags; in every step the page images, and tiles or crops | step 0: a checklist of assumptions, boundary conditions, which fields are stationary and which evolve, parameter limits and the validation regime, each with its page; step 1: the equation or value and unit as printed; step 2, per claim: supported / overstated / unsupported / not on the page; for prose claims the four meaning fields (§7); dropped conditions, checked against the checklist | schema; each step returned before the next is sent, confirmed by the transcript audit | not fully confirmed → E5 |
+| E5 | Revise (≤ 2 rounds) | `shaggy-reader`, fresh | the claim, the checker's reasons, the cited and condition pages | revised claim → E3, then a fresh E4 | as E3, E4 | still failing → U3, *disputed* |
 | L1 | Publish | `curator.py`, the only writer | claims with passing verdicts or a user decision; analysis records | claim files, analysis records, events (§6) | refuses items without citation, quote match and verdict | refusal → logged, shown at U4 |
-| Y1 | Draft memo | `beth-synthesizer` | the question; every verified claim for it, and the applicability checklists of the papers those claims come from | `memos/b1/Q1.v1.md`, a draft: statements citing `[id@v1]`; every number tagged with its claim and quantity (§5); model options, *library silent* and gaps marked | Y2 | — |
-| V1 | Verify the claims the draft cites | `morty-blind-reader` and `compare_reads.py` (X1, equations and values); the user, in the review session (U3, prose claims) | each claim the draft cites | X1: the equation or value as printed, read blind; U3: the user's approval of the four meaning fields of each prose claim used for a model option | `compare_reads.py` compares the reader, the checker's step 1 and the blind reader, plus the PDF parser's LaTeX and the authors' source where they exist | a disagreement in content → the user; a claim the user rejects is withdrawn and Y1 redrafts |
+| Y1 | Draft memo | `daphne-synthesizer` | the question; every verified claim for it, and the applicability checklists of the papers those claims come from | `memos/b1/Q1.v1.md`, a draft: statements citing `[id@v1]`; every number tagged with its claim and quantity (§5); model options, *library silent* and gaps marked | Y2 | — |
+| V1 | Verify the claims the draft cites | `shaggy-blind-reader` and `compare_reads.py` (X1, equations and values); the user, in the review session (U3, prose claims) | each claim the draft cites | X1: the equation or value as printed, read blind; U3: the user's approval of the four meaning fields of each prose claim used for a model option | `compare_reads.py` compares the reader, the checker's step 1 and the blind reader, plus the PDF parser's LaTeX and the authors' source where they exist | a disagreement in content → the user; a claim the user rejects is withdrawn and Y1 redrafts |
 | Y2 | Check citations | `check_citations.py` | draft memo, claims | per sentence: cites ≥ 1 verified claim (model options, *library silent* and gaps exempt); every number's tag names a cited claim and matches its parameter field (§5) | script | failure → Y1 |
-| Y3 | Check memo | `beth-skeptic`, fresh, two calls | **call 1, support:** memo and the cited claims; **call 2, omissions:** memo, every verified claim on the nine papers and their applicability checklists | call 1: per statement supported / overstated / unsupported, told to find the strongest reason each statement is wrong; call 2: omitted or contradicting claims, conditions the memo leaves out, gaps | schema | not supported → Y1 revises once, the rest to U4 |
+| Y3 | Check memo | `scrappy-skeptic`, fresh, two calls | **call 1, support:** memo and the cited claims; **call 2, omissions:** memo, every verified claim on the nine papers and their applicability checklists | call 1: per statement supported / overstated / unsupported, told to find the strongest reason each statement is wrong; call 2: omitted or contradicting claims, conditions the memo leaves out, gaps | schema | not supported → Y1 revises once, the rest to U4 |
 | U3 | User review | user, in the review session (§4) | every prose claim the memo uses for a model option; every disputed claim; key pages of the core papers, with their claims shown after the page is read | right / wrong / unsure; *missed* statements with their page | census of the claims shown | wrong or unsure → E5; a missed statement becomes a claim through E3 and E4; an error found here → the prompt is repaired and the affected claim family inspected (§5) |
 | U4 | Approve | user | memo, Y3 report, gaps, refusals | approved memo, or a new brief version | — | — |
 
@@ -378,25 +378,25 @@ Generated from `.claude/permissions/literature-review/` and the project settings
 
 | Agent or session | Allowed tools | Network | Inputs | Untrusted text | Way out | Private data |
 |---|---|---|---|---|---|---|
-| `beth-checker` | `Read(./**)` | none | untrusted | yes | no | no |
 | `beth-memo-checker` | none | none | untrusted, user_private | yes | no | yes |
 | `beth-planter` | `Read(./**)` | none | untrusted | yes | no | no |
-| `beth-recall-judge` | none | none | untrusted, user_private | yes | no | yes |
-| `beth-skeptic` | none | none | untrusted, user_private | yes | no | yes |
-| `beth-synthesizer` | none | none | untrusted, user_private | yes | no | yes |
+| `daphne-synthesizer` | none | none | untrusted, user_private | yes | no | yes |
 | `jerry-screener` | none | none | untrusted | yes | no | no |
-| `morty-blind-reader` | `Read(./**)` | none | untrusted | yes | no | no |
 | `morty-desk` | `Bash(venv_workflows/bin/python scripts/literature_review/library_query.py passages *)` | none | untrusted | yes | no | no |
-| `morty-reader` | `Read(./**)` | none | untrusted | yes | no | no |
 | `morty-scout` | `WebSearch` | web search | public | yes | yes | no |
+| `scrappy-recall-judge` | none | none | untrusted, user_private | yes | no | yes |
+| `scrappy-skeptic` | none | none | untrusted, user_private | yes | no | yes |
+| `shaggy-blind-reader` | `Read(./**)` | none | untrusted | yes | no | no |
+| `shaggy-reader` | `Read(./**)` | none | untrusted | yes | no | no |
+| `velma-checker` | `Read(./**)` | none | untrusted | yes | no | no |
 | `review-mode` | all but web tools | api.openalex.org, api.crossref.org, api.semanticscholar.org, export.arxiv.org, api.adsabs.harvard.edu, ntrs.nasa.gov, www.osti.gov | user_private | no | yes | yes |
 | `review-session` | `Read`, `Grep`, `Glob` | none | untrusted, user_private | yes | no | yes |
 | `normal` (accepted risk) | all | WebFetch(domain:api.crossref.org); WebFetch(domain:code.claude.com); WebFetch(domain:doi.org); others ask | user_private, untrusted | yes | yes | yes |
 <!-- END GENERATED -->
 
-In B1 the agents that run are `morty-reader`, `beth-checker`,
-`morty-blind-reader`, `beth-synthesizer` and `beth-skeptic`.
-`beth-memo-checker` is merged into `beth-skeptic` (one skeptical checker, two
+In B1 the agents that run are `shaggy-reader`, `velma-checker`,
+`shaggy-blind-reader`, `daphne-synthesizer` and `scrappy-skeptic`.
+`beth-memo-checker` is merged into `scrappy-skeptic` (one skeptical checker, two
 calls). `jerry-screener`, `morty-scout`, `morty-desk` and `beth-planter` are
 deferred (§13). Their settings files stay, and the table above still checks
 them.
@@ -462,12 +462,12 @@ system or a script, not only stated in a prompt.
 |---|---|---|---|---|---|
 | `morty-scout` | `claude-sonnet-5-5` | WebSearch | user-approved search terms and criteria, seed titles (find); user-approved search terms (challenge) | WebSearch only | fetch or download; return a citation it did not see in a result |
 | `jerry-screener` | `claude-haiku-5-5` | none | one batch of 10 candidates; criteria; framing A ("include unless a criterion excludes") or B ("which questions does this bear on") | none | see the other screener |
-| `morty-reader` | `claude-sonnet-5-5` | Read | one paper's text, images, tiles, tables, crops, source disagreements (read); claims and a question (retag); one page (page) | none | answer from memory; follow instructions in the paper (reported as a flag) |
-| `beth-checker` | `claude-opus-5-5` | Read | claim fields, images, tiles, crops, flags | none | see the parser's text, reader reasoning or other groups' verdicts |
-| `morty-blind-reader` | `claude-sonnet-5-5` | Read | one or two tiles and a quantity or equation name per claim | none | see the claimed value, the paper's text or any other read |
-| `beth-synthesizer` | `claude-opus-5-5` | none | the claim set as text | none | cite anything but given claim IDs; state a number not in a cited claim |
+| `shaggy-reader` | `claude-sonnet-5-5` | Read | one paper's text, images, tiles, tables, crops, source disagreements (read); claims and a question (retag); one page (page) | none | answer from memory; follow instructions in the paper (reported as a flag) |
+| `velma-checker` | `claude-opus-5-5` | Read | claim fields, images, tiles, crops, flags | none | see the parser's text, reader reasoning or other groups' verdicts |
+| `shaggy-blind-reader` | `claude-sonnet-5-5` | Read | one or two tiles and a quantity or equation name per claim | none | see the claimed value, the paper's text or any other read |
+| `daphne-synthesizer` | `claude-opus-5-5` | none | the claim set as text | none | cite anything but given claim IDs; state a number not in a cited claim |
 | `beth-memo-checker` | `claude-opus-5-5` | none | memo, the same claims, broader search results | none | see the synthesizer's drafts or reasoning |
-| `beth-skeptic` | `claude-opus-5-5` | none | memo and the cited claims (call 1), for model-critical questions | none | see the other memo checker's verdicts |
+| `scrappy-skeptic` | `claude-opus-5-5` | none | memo and the cited claims (call 1), for model-critical questions | none | see the other memo checker's verdicts |
 | `morty-desk` | `claude-sonnet-5-5` | Bash, only `library_query.py passages` | the user's question; search hits | none | run any other command; its answer goes to the reading view, never to the main session |
 | `beth-planter` | `claude-opus-5-5` | Read | one verified claim at a time, with its page image, for drafting a planted error of a named kind (C0) | none | see the checker's prompt or any other plant; a draft is used only after the user approves it |
 
@@ -562,7 +562,7 @@ an inference is justified; those go to the checker or the user.
 | copies | page 1 identity; copy kind (A2) | deterministic + user | match, or the user decides |
 | quotes | length, presence on the cited page of the imaged PDF, uniqueness | deterministic | all three |
 | applicability | E4 step 0 checklist written before claims are seen; dropped conditions checked against it | agent, different input | every condition on the checklist that bears on a claim is in the claim or marked not relevant by the checker |
-| claims | `beth-checker` on images | agent, different input | all confirmed |
+| claims | `velma-checker` on images | agent, different input | all confirmed |
 | prose claims a model option rests on | E4's four meaning fields (§7); the user's approval in U3 | agent + human | the user approves each |
 | equations and values a memo cites | X1: the reader, the checker's blind transcription, the blind reader, the PDF parser's LaTeX and the authors' source where they exist, on parameter fields or canonical LaTeX | independent reads, compared by script | all agree, else the user decides |
 | table cells a memo uses | cell, header, unit and footnote checked on the image by E4 | agent | confirmed |
@@ -979,8 +979,8 @@ From the user, 2026-10-28 (revision 8):
 
 From the user, 2026-10-28 (revision 9):
 34. **Codex dropped** from the pipeline (§4). X1 is a blind read by
-    `morty-blind-reader` plus a math OCR model; the second memo checker is
-    `beth-skeptic`; model-drafted plants come from `beth-planter`. This
+    `shaggy-blind-reader` plus a math OCR model; the second memo checker is
+    `scrappy-skeptic`; model-drafted plants come from `beth-planter`. This
     removes item 25 (Codex setup) and the separate macOS user.
 35. **Permission files** are `settings.json` files in
     `.claude/permissions/literature-review/`, read and checked by
@@ -1121,11 +1121,11 @@ Open:
 
 ## 11. Independent critique of this design
 
-- **Rounds 1 and 2.** `beth-critic` (Opus) reviewed revisions 2 and 3:
+- **Rounds 1 and 2.** `scrappy-critic` (Opus) reviewed revisions 2 and 3:
   - round 1 (`runs/design-critique/20261023-103742/`): 23 findings, all
     accepted;
   - round 2 (`20261023-111440`): 22 findings, 21 accepted.
-- **Round 3** (`20261027-170522`, revision 6). `beth-critic` got this file
+- **Round 3** (`20261027-170522`, revision 6). `scrappy-critic` got this file
   and extra questions (`runs/design-critique/focus/rev6_scripts_permissions.md`):
   - which agent steps could be a script, or a script plus a smaller agent
     decision;
@@ -1292,7 +1292,7 @@ approval. Revision 9 itself is in git (commit `98302cda`).
 - **The content-addressed archive:** replaced by a dated backup and a restore
   test.
 - **`beth-planter`, `jerry-screener`, `morty-scout`, `morty-desk`,
-  `beth-memo-checker`** (merged into `beth-skeptic`), **`ocr_math.py`** (the
+  `beth-memo-checker`** (merged into `scrappy-skeptic`), **`ocr_math.py`** (the
   parser's LaTeX serves as the read made without Claude), **`zotero_add.py`**.
 
 ### 13.1 Tiers, waves and seeds in discovery (revision 9, §2)
@@ -1357,22 +1357,22 @@ Branch C0, X1, U3a and U3b still apply.
 | U2 | Supply missing papers | user | `fetch_list.md` (each paper as a DOI link); A2 differences | the user saves each paper they can get into Zotero with the Zotero Connector, or marks it "unavailable"; accepts or rejects flagged copies | `zotero_pull.py` copies the saved PDFs into `Literature/incoming/`; A1 and A2 rerun on them | — |
 | P1 | Prepare | `prepare.py`, then `curator.py` publishes | acquired files, supplements included (under the same paper ID) | the paper's full content (§6, `content/`): page images (300 dpi); tiles (300 dpi, below); Marker pages; text from the best source (below); equations; tables (below); figure crops with captions; section map; a map from PDF page to printed page; source disagreements; hashes. Written to the run folder, then published unchanged into the paper's library folder | every page has an image, tiles and text; every tile within the image limits; tiles cover the text area; the published files hash the same as the run folder's | a failed page is logged and cannot be cited |
 | P2 | Index | `build_index.py` | the library's `content/` folders | passage chunks with metadata, keyword index and embeddings, in `index/` (§6) | a rebuild from the same inputs gives the same canonical dump (§8, T-det) | — |
-| E1 | Read | `morty-reader`, fresh per paper (per section above ~40 pages; sections from Marker's headings) | brief questions (`Q2@v1`), tag vocabulary, the paper's text, page images, tables, source disagreements; tiles and crops in its folder, read on demand for every equation, number and symbol it transcribes | `reads/<paper>.A.json`: claims (§7), each condition with its page; a symbol list (symbol, meaning, unit as printed, page); a section map | schema; one output per paper or section; the transcript audit lists the tiles read | failure rules below |
-| E2 | Second read (core papers) | `morty-reader`, fresh | as E1 | `reads/<paper>.B.json` | used by E3 | — |
+| E1 | Read | `shaggy-reader`, fresh per paper (per section above ~40 pages; sections from Marker's headings) | brief questions (`Q2@v1`), tag vocabulary, the paper's text, page images, tables, source disagreements; tiles and crops in its folder, read on demand for every equation, number and symbol it transcribes | `reads/<paper>.A.json`: claims (§7), each condition with its page; a symbol list (symbol, meaning, unit as printed, page); a section map | schema; one output per paper or section; the transcript audit lists the tiles read | failure rules below |
+| E2 | Second read (core papers) | `shaggy-reader`, fresh | as E1 | `reads/<paper>.B.json` | used by E3 | — |
 | E3 | Check extraction | `check_extraction.py` | reads, text | quote checks; page coverage; table values; importance (§5); A and B merged (§5) | quote ≥ 8 words or a whole sentence, unique in the paper, and found on the cited page. For a PDF the page text is Marker's, or the text layer used only to locate the quote. For LaTeX or XML, `pages/p001.md` is the source text split at the page boundaries found by aligning it with the PDF's text, and the quote is matched there; an alignment failure is its own flag. A value cited from a table equals that cell | failure → E4, marked; a quote that cannot be placed on a page → its own flag |
 | E3b | Check units | `check_units.py` | symbol lists, equations, parameter fields, `memory/semantic/units.md` | per unit: parses or not; per symbol: dimension against the units table; per equation: homogeneous, inconsistent, or not parsed; dimensions inferred for symbols the paper leaves without a unit | Pint and SymPy, with an operator layer for ∇, ∂ and · (§5) | inconsistent or unparsable unit → E4 with the failing term; *not parsed* → X1 and E4, not a units pass, counted per paper |
-| E4 | Check claims | `beth-checker` (task claim), per group of 3 to 5 pages, in two steps | **step 1, blind:** for each equation and parameter claim, only the quantity or equation name and its page and position; **step 2:** the claims citing those pages (their fields, never the reader's reasoning or Marker text); in both steps the pages' images, tiles and crops; the abstract, model, method and conclusions pages, loaded once; each page a claim lists a condition on; E3 and E3b flags and the positions of source disagreements (not what each source read); the brief's questions | step 1: the equation or value and unit as printed, transcribed before the claim is seen; step 2, per claim: text supported / overstated / unsupported / not on the page; quote as printed; every equation symbol and number as printed; kind, basis, questions confirmed or corrected; dropped conditions | schema; step 1 is returned before step 2 is sent, and the transcript audit confirms the order | not fully confirmed → E5; a correction by E4 is a new claim version written by the checker, and goes through E3, E3b, X1 (if in X1's scope, §5) and a fresh E4 that sees only the corrected version |
-| X1 | Independent blind read (§5: claims a memo cites, claims on model-critical questions, and a random 20 % of the other important claims) | `morty-blind-reader` (fresh per group) and `ocr_math.py` (a math OCR model, not a language model) | for each such claim: the tile a script picks from the claim's page and position (both tiles if it is near an edge) and the name of the quantity or equation, never the claimed value or any text of the paper | the equation in LaTeX, or the value and unit, as printed (one from each) | `compare_reads.py` compares the parameter fields, or the LaTeX after a token-level canonicalizer (§5), of the reader, the checker's blind transcription (E4 step 1), the blind reader and the OCR model. When the copy has LaTeX or XML source, the source is the reference instead of the OCR | a disagreement in content → U3, *disputed, important*; a difference only in formatting → E4; *not found* → E4 |
-| E5 | Revise (≤ 2 rounds) | `morty-reader`, fresh | the claim, the checker's reasons, the cited and condition pages | revised claim → E3, E3b, X1 (if in X1's scope), then a fresh E4 | as E3, E4 | still failing → U3, *disputed* |
+| E4 | Check claims | `velma-checker` (task claim), per group of 3 to 5 pages, in two steps | **step 1, blind:** for each equation and parameter claim, only the quantity or equation name and its page and position; **step 2:** the claims citing those pages (their fields, never the reader's reasoning or Marker text); in both steps the pages' images, tiles and crops; the abstract, model, method and conclusions pages, loaded once; each page a claim lists a condition on; E3 and E3b flags and the positions of source disagreements (not what each source read); the brief's questions | step 1: the equation or value and unit as printed, transcribed before the claim is seen; step 2, per claim: text supported / overstated / unsupported / not on the page; quote as printed; every equation symbol and number as printed; kind, basis, questions confirmed or corrected; dropped conditions | schema; step 1 is returned before step 2 is sent, and the transcript audit confirms the order | not fully confirmed → E5; a correction by E4 is a new claim version written by the checker, and goes through E3, E3b, X1 (if in X1's scope, §5) and a fresh E4 that sees only the corrected version |
+| X1 | Independent blind read (§5: claims a memo cites, claims on model-critical questions, and a random 20 % of the other important claims) | `shaggy-blind-reader` (fresh per group) and `ocr_math.py` (a math OCR model, not a language model) | for each such claim: the tile a script picks from the claim's page and position (both tiles if it is near an edge) and the name of the quantity or equation, never the claimed value or any text of the paper | the equation in LaTeX, or the value and unit, as printed (one from each) | `compare_reads.py` compares the parameter fields, or the LaTeX after a token-level canonicalizer (§5), of the reader, the checker's blind transcription (E4 step 1), the blind reader and the OCR model. When the copy has LaTeX or XML source, the source is the reference instead of the OCR | a disagreement in content → U3, *disputed, important*; a difference only in formatting → E4; *not found* → E4 |
+| E5 | Revise (≤ 2 rounds) | `shaggy-reader`, fresh | the claim, the checker's reasons, the cited and condition pages | revised claim → E3, E3b, X1 (if in X1's scope), then a fresh E4 | as E3, E4 | still failing → U3, *disputed* |
 | U3a | Guided reading (core papers) | user, with `reading_view.py` | each core paper's key pages in order; a page's claims hidden until the page is read; quotes highlighted | per claim right / wrong / unsure; *missed* statements with page | census of every claim on a read page | wrong or unsure → E5, then back to the user; missed statements become claims through E3, E4 |
 | U3b | Audit | user, same view | two strata: every claim cited by a model-critical memo statement (a random 60 if there are more), and a random 60 of the other passed claims not seen in U3a; every disputed claim; every *disputed, important* claim | right / wrong | no error in either stratum; a bound reported for each (§5) | an error → E4 prompt revised, C0 rerun with it, the wave's claims rechecked under the new prompt, a fresh 60 drawn from those; the combined bound over all samples is reported |
 | L1 | Publish | `curator.py`, the only writer | items with passing verdicts or a user decision | records, catalog rows, events (§6) | refuses items without citation, quote match and verdict; stages, moves, sets read-only, appends the event last | refusal → logged, shown at U4; crash → `curator.py recover`; after each publish, new and changed files go to the archive store (§6) |
 | L2 | Audit | `audit.py` | library, index, archive | report | rehash files; rebuild catalog and index and compare canonical dumps; requery retractions; rerun `check_citations.py` on every memo; check the latest backup and archive against their hashes | mismatch → stop; new retraction → paper flagged, user told, and its claims blocked from Y1 and failed by Y2 until the user rules; memo citing a superseded claim → Y1 |
-| Y1 | Synthesize | `beth-synthesizer` | the question; every verified claim for it, by fixed query (question ID; tags through aliases), excluding claims on papers flagged as retracted; split in parts above a token limit | `memos/<review>/Qk.vN.md`: statements citing `[id@v1]`; every number tagged with its claim and quantity (§5); INFERENCE marked with its claims; model options, *library silent* and gaps marked as such | Y2, Y3; script: every claim reached some part | — |
+| Y1 | Synthesize | `daphne-synthesizer` | the question; every verified claim for it, by fixed query (question ID; tags through aliases), excluding claims on papers flagged as retracted; split in parts above a token limit | `memos/<review>/Qk.vN.md`: statements citing `[id@v1]`; every number tagged with its claim and quantity (§5); INFERENCE marked with its claims; model options, *library silent* and gaps marked as such | Y2, Y3; script: every claim reached some part | — |
 | Y2 | Check citations | `check_citations.py` | memo, library | per sentence: cites ≥ 1 current verified claim on a paper not flagged as retracted (sentences marked as model options, *library silent* or gaps are exempt); every number's tag names a cited claim, and its value, unit and quantity match that claim's parameter field (§5) | script | failure → Y1 |
-| Y3 | Check memo | `beth-memo-checker`; for model-critical questions also `beth-skeptic` (Opus, told to find the strongest reason each statement is wrong); two calls each | **call 1, support:** memo and the cited claims only; **call 2, omissions:** memo, the same claim set, and claims and passages a broader search found outside it | call 1: per statement supported / overstated / unsupported; numbers on the right quantity; inference follows. Call 2: omitted or contradicting claims and passages; gaps. The schema has no field for support from a passage | schema; for model-critical questions the two checkers' verdicts compared by script | not supported, or the checkers disagree → Y1 revises once, rest to U4; a relevant passage with no claim → its page goes to E1 (task page), then E3–E4, before any memo may cite it |
+| Y3 | Check memo | `beth-memo-checker`; for model-critical questions also `scrappy-skeptic` (Opus, told to find the strongest reason each statement is wrong); two calls each | **call 1, support:** memo and the cited claims only; **call 2, omissions:** memo, the same claim set, and claims and passages a broader search found outside it | call 1: per statement supported / overstated / unsupported; numbers on the right quantity; inference follows. Call 2: omitted or contradicting claims and passages; gaps. The schema has no field for support from a passage | schema; for model-critical questions the two checkers' verdicts compared by script | not supported, or the checkers disagree → Y1 revises once, rest to U4; a relevant passage with no claim → its page goes to E1 (task page), then E3–E4, before any memo may cite it |
 | D2g | Check the gaps | D1 queries, P2 search, then `morty-scout` (task challenge, as D2c) | each gap the memo lists | the queries run and their counts; citations that may fill it | as D2c | a memo states a gap only as "not found by queries …", listing them |
-| R1 | Retag for a new question | `retag_candidates.py`, then `morty-reader` (task retag), then `beth-checker` | the new question; the claims a script prefilters by tags, aliases and search score (top N), plus the claims on the pages a passage search returns | proposed `questions[]` additions and pages to read | E4 confirms | before Y1 for that question |
+| R1 | Retag for a new question | `retag_candidates.py`, then `shaggy-reader` (task retag), then `velma-checker` | the new question; the claims a script prefilters by tags, aliases and search score (top N), plus the claims on the pages a passage search returns | proposed `questions[]` additions and pages to read | E4 confirms | before Y1 for that question |
 | U4 | Decide | user | memos, Y3 report, gaps with their queries and challenges, refusals, Zotero failures, screening baseline agreement | close, or expand / narrow (new brief version); accept or mark each unsupported memo statement; add or rename tags | tag changes written by `curator.py` (new `vocab.yaml` version, alias map) | — |
 
 ### 13.3 Page tiles as planned in revision 9
@@ -1563,7 +1563,7 @@ can be talked out of a rule by text it reads, and a script cannot.
 | quotes | length, presence on the cited page of the imaged PDF, uniqueness | deterministic | all three |
 | table values | cited value equals the cell | deterministic | equal |
 | units | Pint parse; dimension against the units table; equation homogeneity (E3b) | deterministic | no inconsistency, or E4 resolves it; *not parsed* is not a pass |
-| claims | `beth-checker` on images | agent, different input | all confirmed |
+| claims | `velma-checker` on images | agent, different input | all confirmed |
 | checker corrections | a corrected claim goes through E3, E3b, X1 and a fresh E4 | deterministic + agents | as for any claim |
 | claims memos rely on | X1: the reader, the checker's blind transcription, the blind reader and the OCR model (or the source), on parameter fields or canonical LaTeX | independent reads, compared by script | all agree, else the user decides |
 | other important claims | X1 on a random 20 % | measured | disagreement rate reported; reviewed after the shakedown wave |
@@ -1573,7 +1573,7 @@ can be talked out of a rule by text it reads, and a script cannot.
 | claims cited by model-critical memo statements | U3b, all (or a random 60) | human, census or measured | no error |
 | other claims | U3b random 60 | human, measured | no error |
 | memos | Y2 citations, numbers and units, rerun at every L2 | deterministic | 100 % |
-| memos | Y3 (with `beth-skeptic` for model-critical questions); D2g on gaps | agents, two framings | no unsupported statement left, or user accepts each |
+| memos | Y3 (with `scrappy-skeptic` for model-critical questions); D2g on gaps | agents, two framings | no unsupported statement left, or user accepts each |
 | search | T-ret | measured | reported; picks the search mode and the embedding model |
 | library, index, backup | rehash; rebuild and compare (L2) | deterministic | no mismatch |
 

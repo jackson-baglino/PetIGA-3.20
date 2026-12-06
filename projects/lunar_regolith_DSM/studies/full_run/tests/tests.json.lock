@@ -1,0 +1,24 @@
+{
+ "locked": "2026-11-24T10:59:48",
+ "by": "user (approved in session 2026-11-24: F1 kinetic gate 12 %, new F1_half); written by the main session",
+ "tolerances": "studies/full_run/tests/TOLERANCES.md",
+ "files": {
+  "tests.json": "a494c5c834db60c04050f2c0caab81ae0c6bdf7cda900c7f87de42479317517b",
+  "check_selftest.py": "982f37e1ce837854bfea258179ee51435f62592a37413f914820af79a41d5c24",
+  "setup_JAC.py": "288353b534be08d4d93850112d5628e5b509ada153655795bf050e488d0b4df4",
+  "check_W1.py": "69ea9910391df6baf7a1c00c361795a1e40d6a657a0a9c53818e0f53f2aaf796",
+  "setup_W1.py": "8e5ef06323af50d3491f9c690d0b432bf964cda8df65fb9d293575750360eb55",
+  "check_GT1.py": "f3c6f43a64870c9c96d6c255b8fd4abf6b28b50ca0113d00c76f11aa42972633",
+  "setup_GT1.py": "e6cb68e847df7b0e2f14dfb53750acc3a4c406d3fe06c5e16857a8ff5d60d0b4",
+  "check_F1.py": "3605f005154ce0fb2ad1985eb1f60c0d599223ffa8a558571ca937ba22fc12ec",
+  "setup_F1.py": "c38c0bf5d7f5c57c63d18b387f9f413c426165ab4e27140a5fe927885c9465d0",
+  "check_K1_series.py": "bf056f4622028be6d8e2605e1e30e1df68d6bf7c33bfed28a508a4d2facb6006",
+  "setup_layers.py": "9da51c45e5bf7da9d99f130b2a15c25dac3344997fd69516ed8b6645d6d64853",
+  "check_strip.py": "25532706e9fd4de76b84cf3bb2bd0bcb8b15f5453a517eaa4de2c3e89d33e645",
+  "check_D1_series.py": "29e8800edf0450745dd7e831512d3c7163ea4fac2b612818a2ec46bb81701ec5",
+  "check_DEMO_bridge.py": "ba68a49dd4443ca15fa6126e1dd44729fc8dc205edb2156d01c51f8a1dda174b",
+  "setup_DEMO_bridge.py": "8c4ddcba0aa28518f5f33e3ffe04d1ddb1eb1fde7992f802662a5cf16640fe27",
+  "common.py": "c8efee9ae9f6f5b1f7cb6184c968c2d8bfe28d3b8a58a89d0b2e06c029043525"
+ },
+ "relocked": "2026-12-01T11:47:43 by the main session, only common.py's hash: the setups now fill a run-3 model's grain field (pore_mask), which they left at 1; tests and tolerances unchanged (user, 2026-12-01: harness fixes for the redesign)"
+}

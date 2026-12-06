@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S119_derive",
+  "goal": "derive",
+  "statement": "Derivation step for the acceptance-test failures. The tests show three problems: a gas film between ice and a flat grain wall at 90 and 150 deg; no convergence near the contact lines of a 90 deg ice half-disk; and, in a closed box with a grain, output-fraction water that is not conserved. Brief section 12 (items 2 and 3) traces this to the state conversion, which sets the ice field to zero at grain points. The grain side of the diffuse grain surface then counts as gas. Extending the ice field into the grain along the normal removed the film. Derive in small checked steps: (1) The map from gridded ice fraction and pore_mask to the model's fields, including each field's value inside grains and across the diffuse grain surface, with no gas layer at ice-grain contact and no ice in grains (req. 4.5). (2) Whether the S107 equations keep that extended field in place inside grains over long times. If not, find the smallest change inside grains that does, keeping exact conservation (4.3), the contact angle (4.6), the bounds (4.8) and the Gibbs-Thomson behavior in the pores. (3) Output-contract ice and gas fractions whose water equals the model's stored water. Name each changed term and why. Change nothing the passing energy and Gibbs-Thomson tests depend on unless you show it is required.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

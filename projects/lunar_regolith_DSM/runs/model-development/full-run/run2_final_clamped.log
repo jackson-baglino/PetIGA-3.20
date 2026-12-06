@@ -1,0 +1,15 @@
+fullrun2_S060_clamped_by_main_session JAC          expect pass got pass OK
+fullrun2_S060_clamped_by_main_session W1           expect pass got pass OK
+fullrun2_S060_clamped_by_main_session E1           expect pass got pass OK
+fullrun2_S060_clamped_by_main_session GT1_R5       expect pass got pass OK
+fullrun2_S060_clamped_by_main_session GT1_R10      expect pass got pass OK
+fullrun2_S060_clamped_by_main_session F1           expect pass got pass OK
+fullrun2_S060_clamped_by_main_session F1_half      expect pass got pass OK
+fullrun2_S060_clamped_by_main_session K1_series    expect pass got pass OK
+fullrun2_S060_clamped_by_main_session K1_par_w05   expect pass got pass OK
+fullrun2_S060_clamped_by_main_session K1_par_w025  expect pass got pass OK
+fullrun2_S060_clamped_by_main_session D1_series    expect pass got pass OK
+fullrun2_S060_clamped_by_main_session D1_par_w05   expect pass got pass OK
+fullrun2_S060_clamped_by_main_session D1_par_w025  expect pass got pass OK
+fullrun2_S060_clamped_by_main_session DEMO_bridge  expect pass got pass OK
+14 of 14 outcomes as expected; results in /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261124-173622

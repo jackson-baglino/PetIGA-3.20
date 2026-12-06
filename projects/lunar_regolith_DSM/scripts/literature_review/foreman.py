@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Start the B1 foreman session: `claude --agent beth-foreman` with its definition taken from
-workflows/literature-review/agents/beth-foreman.md (WORKFLOW.md §0).
+"""Start the B1 foreman session: `claude --agent fred-lit-foreman` with its definition taken from
+workflows/literature-review/agents/fred-lit-foreman.md (WORKFLOW.md §0).
 
     venv_workflows/bin/python scripts/literature_review/foreman.py [extra claude arguments]
 
@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agent_call  # noqa: E402
 
-NAME = "beth-foreman"
+NAME = "fred-lit-foreman"
 
 
 def definition(name=NAME):

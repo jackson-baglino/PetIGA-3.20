@@ -13,7 +13,7 @@ class Chain(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.path = Path(self.tmp.name) / "PROVENANCE.md"
         p = provenance.Provenance(self.path, "PROVENANCE: test", "Written only by the launcher.")
-        p.add("run started", ["agent: beth-mathematician", "task: T01"])
+        p.add("run started", ["agent: velma-mathematician", "task: T01"])
         p.add("grade", ["pass: True"])
         self.final = p.add("verdict", ["**PASS**"])
 

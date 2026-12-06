@@ -1,0 +1,16 @@
+wrote /Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/studies/full_run/data/DEMO_bridge/psi.dat: psi range [0, 1], aux names ['psi']
+Traceback (most recent call last):
+  File "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/studies/full_run/tests/setup_DEMO_bridge.py", line 37, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/studies/full_run/tests/setup_DEMO_bridge.py", line 32, in main
+    s.write_state(psi, ice, PAR["T0_C"], rho_vs(PAR["T0_C"]))
+  File "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/studies/full_run/tests/common.py", line 316, in write_state
+    u = self.mod.from_contract(c, self.aux_dict(psi), par or {"temp0": PAR["T0_C"]},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/src/generated/gen_candidate_contract.py", line 48, in from_contract
+    aux, par = _aux(aux), _par(par)
+                          ^^^^^^^^^
+  File "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/src/generated/gen_candidate_contract.py", line 24, in _par
+    raise ValueError(f'give the solver-side params {missing} in par')
+ValueError: give the solver-side params ['air_lim', 'alph_sub', 'cp_air', 'cp_ice', 'dif_vap', 'eps', 'lat_sub', 'mob_sub', 'phase_hi', 'phase_lo', 'rho_air', 'rho_ice', 'rhovs0', 'thcond_air', 'thcond_ice', 'xi_T', 'xi_v'] in par

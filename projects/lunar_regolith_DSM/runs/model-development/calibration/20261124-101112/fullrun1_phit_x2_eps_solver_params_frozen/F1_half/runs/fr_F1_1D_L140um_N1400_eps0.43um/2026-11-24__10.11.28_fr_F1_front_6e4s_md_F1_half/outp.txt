@@ -1,0 +1,245 @@
+Running on 1 processes.
+
+
+  -beta_sub0 override: 9.9000e+05 -> 7.9408e+06 (factor 0.12)
+
+================================================================================
+ GENERATED MODEL candidate  (model.json sha256 242744414b8fbf94a003a3c7d9c8f2ad799e5ebd8312f06d6b82e7f54c981522)
+   fields: phi [1] T [K] rho_v [kg/m^3]
+   param temp0          = -2.0000000000e+01
+   param phase_lo       = -5.0000000000e-02
+   param phase_hi       = 1.0500000000e+00
+   param T_abs0         = 2.7315000000e+02
+   param T0             = 2.5315000000e+02
+   param rho_i          = 9.1900000000e+02
+   param rho_a          = 1.3410000000e+00
+   param C_i            = 1.8012400000e+06
+   param C_a            = 1.4000040000e+03
+   param C_g            = 2.4360000000e+06
+   param k_i            = 2.2900000000e+00
+   param k_a            = 2.0000000000e-02
+   param k_g            = 1.7000000000e+00
+   param L_sub          = 2.8300000000e+06
+   param D_v            = 1.8979543001e-05
+   param rho_vs         = 8.4868527712e-04
+   param b_vs           = 6.2000000000e-01
+   param ashrae_K0      = -5.8650000000e+03
+   param ashrae_K2      = 1.3750000000e-02
+   param ashrae_K3      = -3.4030000000e-05
+   param ashrae_K4      = 2.6970000000e-08
+   param ashrae_K5      = 6.9180000000e-01
+   param eps            = 4.2920000000e-07
+   param tau_sub        = 5.8580105434e+03
+   param alpha_src      = 7.8151915710e+05
+   param cos_theta      = 0.0000000000e+00
+   aux psi from studies/full_run/data/F1_half/psi.dat: range [1, 1]
+   dim 1, planar
+   Dirichlet rho_v = 0.0008495339624 on x1
+   Dirichlet T = -20 on x0
+   Dirichlet T = -20 on x1
+   initial state from studies/full_run/data/F1_half/state.dat; t = 0.000000e+00 s, dt = 1.000000e-04 s
+GEN step     0  t 0.000000e+00  dt 1.0000e-04  int(ice) 2.000000e-05  int(T) -2.800000e-03
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Reduce time step: 1.000e-04 -> 7.499e-05 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Reduce time step: 7.499e-05 -> 5.623e-05 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Reduce time step: 5.623e-05 -> 4.217e-05 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Reduce time step: 4.217e-05 -> 3.162e-05 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Reduce time step: 3.162e-05 -> 2.371e-05 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Reduce time step: 2.371e-05 -> 1.778e-05 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Reduce time step: 1.778e-05 -> 1.334e-05 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Reduce time step: 1.334e-05 -> 1.000e-05 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Reduce time step: 1.000e-05 -> 7.499e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Reduce time step: 7.499e-06 -> 5.623e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Reduce time step: 5.623e-06 -> 4.217e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Reduce time step: 4.217e-06 -> 3.162e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Reduce time step: 3.162e-06 -> 2.371e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Reduce time step: 2.371e-06 -> 1.778e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Reduce time step: 1.778e-06 -> 1.334e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Reduce time step: 1.334e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to SUBPC_ERROR 
+  Nonlinear solve did not converge due to DIVERGED_LINEAR_SOLVE iterations 0
+Min dt! can not Reduce time step: 1.000e-06 -> 1.000e-06 (rtol*=10 next TS-iteration)

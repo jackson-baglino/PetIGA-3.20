@@ -1,0 +1,163 @@
+### yu_chen_thornton_2012
+Q Q1: How does the method represent a fixed, complex-shaped domain with a smoothed domain parameter on a regular mesh?
+Q Q2: How are no-flux (Neumann) boundary conditions imposed on the embedded boundary?
+Q Q3: How are Dirichlet and mixed (Robin) boundary conditions imposed on the embedded boundary?
+Q Q4: What accuracy or convergence to the sharp-boundary solution is reported as the boundary width shrinks?
+Q Q5: How many mesh points across the diffuse boundary are needed, or what mesh resolution rule is stated?
+FLAG: Printed page numbers are one less than PDF page numbers (page 1 is a cover sheet); all page_pdf values use PDF numbering.
+FLAG: Appendices A-E (convergence proofs, distance-function procedure, discretization, mechanical derivation) and sections 5+ are outside pages 1-21 and were not read.
+FLAG: Figure 2 and Figure 3 captions say 'red' and 'blue' lines but the images are greyscale; no data relied on from line colors.
+FLAG: Table 1 rows used only for 1(b) and noted rows; table values transcribed directly from the page image.
+FLAG: Equations (6), (7), (12), (14), (17), (22), (23) and (27) and sections 3 and 4 are on pages outside this range (1-21). Claims about them are taken only from this section's references to them.
+FLAG: The tanh smoothing formula appears unnumbered in Appendix E (p38); the text on p23 calls it equation (27).
+FLAG: Quote for the A.1 claim ('where the region of the interface and xi is the thickness of the interface') omits symbols mid-sentence in the page text and may not match verbatim; the page shows 'where a_i - xi/2 < x < a_i + xi/2 is the region of the interface and xi is the thickness of the interface'. Use an alternative quote if E3 fails.
+FLAG: The quote for the 'small value necessarily added' claim is only 8 words; the page reads 'a small value is necessarily added to psi to avoid singularity'.
+FLAG: How the unit normal n is computed on the diffuse boundary (for the surface Laplacian) is not stated on these pages.
+FLAG: Table 3 header, delta_phi, w and R3 definitions are defined in earlier pages; values in the table were not extracted as parameters.
+FLAG: Pages 22-42 are covered by another reader. Appendix A (convergence/scaling of error, equations A.2 and A.5) is not on pages 1-21, so the analytic convergence-with-thickness claims are only cited here by reference.
+FLAG: Text on PDF page 19 gives the thick-interface average relative error for kappa = 50 as 2.90e-3, but Table 2 on the same page lists 2.90e-2; I used the table value in the parameter field.
+FLAG: Text on PDF page 19 writes the interfacial thickness as 29.2% of the cylinder radius with R2 = 3.42, whereas elsewhere 3.42 is R1; I did not correct it.
+FLAG: Section 4.3 on PDF pages 20-21 gives no numerical contact-angle error versus interface width on these pages; Figure 7 values were not read off the plots.
+FLAG: Figure 2 and Figure 3 captions refer to colour lines (red/blue) but the images are greyscale; no extraction depends on colour.
+FLAG: Line-wrapped typo 'should to be added' appears on PDF page 10 near equation (23); not quoted.
+FLAG: The definitions of R1, R2, ξ0 and ξφ, and sections 4.1 to 4.3 (including Table 2), are on pages outside this range (22 to 42), so those ratios are used only as printed.
+FLAG: Table 3 error values are read from the page image and not independently verified beyond the three cells extracted.
+FLAG: The Appendix E domain-parameter equation is printed inline without an equation number on page 38, so it is described in the claim text and not extracted as a numbered equation.
+FLAG: The quotes for the Table 3 cell claims reuse the sentences that state the trend; the cell values themselves appear only in the table.
+c002 p3 | However, the method was only applicable to no-flux boundary conditions, and no further extensions to other types
+c003 p4 | we employ a continuous domain parameter, which is uniformly 1 within the domain of interest and uniformly 0 outside.
+c004 p4 | The equations are solved where the domain parameter is 1, with boundary conditions imposed where the domain parameter is at an intermediate value
+c006 p5 | In this work, we have assumed the domain parameter to take the form of a hyperbolic tangent function for three reasons.
+c007 p5 | one could use the phase-field equations or level-set distancing method to obtain the domain parameter
+c009 p5 | Similarly, to derive the SBM formulation for the Dirichlet boundary condition, the differential equation is multiplied by the square of the domain parameter.
+c010 p6 | Instead of directly solving the diffusion equation, we multiply equation (3) by
+c011 p6 | is the unit inward normal vector at the boundary defined in the diffuse interface description.
+c012 p6 | with the Neumann boundary condition appearing in the second term.
+c013 p6 | When a no-flux boundary is imposed, the second term vanishes and the resulting equation is the same as that proposed
+c014 p6 | is the Dirichlet boundary condition imposed at the diffuse interface to replace
+c015 p7 | it is convenient to use weighting factors to combine equations (6) and (7) to impose Neumann and Dirichlet boundary conditions simultaneously
+c016 p7 | should be added to the domain parameter appearing in the denominators to avoid singularities resulting from the terms
+c017 p8 | which combines the bulk diffusion and surface diffusion terms into a single equation
+c019 p9 | yields the SBM formulated mechanical equilibrium equation with a traction boundary condition on the solid surface
+c020 p9 | should be the boundary values of the displacements at the solid surface; see appendix C for the derivation.
+c021 p10 | This contact-angle boundary condition is similar to that suggested by Warren
+c022 p10 | the order parameter evolves according to the local chemical potential variation
+c024 p11 | where the interfacial region is defined by the range
+c025 p11 | A standard central finite difference scheme in space and an Euler explicit time scheme were employed in the simulations.
+c026 p12 | This clearly demonstrates that both Neumann and Dirichlet boundary conditions are satisfied on the diffuse interfaces
+c027 p13 | This is equivalent to the number of grid points within the interfacial region, and if it is very small, the numerical
+c028 p15 | we found that the relative error is very small in a 1D calculation.
+c029 p15 | indicating the error associated with a Dirichlet boundary condition is larger than that with a Neumann boundary condition
+c030 p15 | at least one point with an intermediate value between the two bulk values is required in order to achieve numerical stability.
+c031 p16 | unless the interfaces are flat and coincident with the grid system, it must be smoothed over several grid points.
+c032 p14 | one must obtain a smooth function, for example, through
+c033 p16 | further reduction is unnecessary and should be avoided so that a larger time step can be employed.
+c034 p17 | When the diffuse interface is properly resolved, the error scales with the interfacial thickness.
+c035 p17 | of the continuous domain parameter to define a cylinder, where
+c036 p19 | The maximum error tends to concentrate at the edge of the cylinder, and is less than
+c037 p19 | The results are still in reasonably good agreement with the original sharp-interface results
+c038 p20 | This indicates that the error originates from the boundary condition affecting the bulk solution
+c041 p5 | the convention can be reversed such that the domain
+c042 p23 | To smooth the voxelated, discontinuous data, we first employed a level set distance function method
+c043 p38 | First, we construct the sign function by assigning positive and negative values to the voxels
+c044 p38 | we obtain a domain parameter based on the experimentally acquired voxelated data by taking the hyperbolic tangent of the distance function
+c045 p24 | This set of parameters may result in errors between those given for the medium-interface and thick-interface cases
+c046 p24 | The SBM can also be used to impose Dirichlet boundary conditions on irregular surfaces.
+c047 p25 | The SBM formulated governing equation is obtained by modifying equation
+c048 p26 | determines the transition profiles from the Neumann to the Dirichlet boundary conditions in the regions of three-phase boundaries
+c049 p26 | As a result, the concentration drops rapidly within a short distance
+c050 p27 | Because diffusing atoms cannot depart from the solid region, a no-flux boundary condition is imposed at the solid surface.
+c051 p27 | One great advantage in employing a phase-field-type equation is that it automatically maintains the
+c052 p29 | The solid surface is assumed to be traction-free
+c054 p37 | To impose a Dirichlet boundary condition (a specified displacement) on the mechanical equilibrium equation
+c055 p30 | having a hyperbolic-tangent-like profile continuously transitioning through the substrate surface
+c056 p31 | A magnified view of the three-phase boundary, showing that the contact angle is accurately set.
+c057 p32 | features exist that are not fully captured by this parameter set
+c058 p32 | This method allows Neumann, Dirichlet or mixed boundary conditions to be imposed on a diffuse interface
+c059 p33 | Instead, any grid system, including a regular Cartesian grid system, can be used with this method.
+c060 p33 | When sharing the diffuse interfaces between domains, the physical quantities can be interconnected as boundary conditions for
+c061 p34 | this method can be applied to almost any geometry as long as it can be defined by the domain parameter
+c062 p33 | inevitably introduces an error proportional to the interfacial thickness because we expand an originally zero-thickness boundary
+c063 p33 | three to five grid points are necessary to properly resolve the diffuse interfaces so that the errors are well-controlled
+c064 p33 | In practice, a small value is necessarily added to
+c065 p35 | clearly shows that the SBM recovers the Neumann boundary condition at the boundary when the thickness of the diffuse boundary approaches zero
+c067 p34 | By eliminating the second terms on the right-hand sides of equations
+c068 p35 | Therefore, the SBM formulation recovers the specified Dirichlet boundary condition
+c069 p36 | The surface Laplacian operator is defined by the surface divergence of the surface gradient
+c070 p23 | The conservation of the order parameter was met within a numerical error
+c071 p22 | These results again clearly show that the error
+c072 p4 | to show that the phase-field governing equations approach the corresponding sharp-interface equations in the sharp-interface limit.
+c073 p4 | instead of the in-depth investigations for each individual problem presented or
+c074 p5 | A better convergence could possibly be obtained using a function that has a more confined gradient
+c075 p4 | boundary conditions imposed where the domain parameter is at an intermediate value (approximately 0.5).
+c076 p6 | Instead of directly solving the diffusion equation, we multiply
+c077 p6 | with the Neumann boundary condition appearing in the second term.
+c078 p6 | To impose the Dirichlet boundary condition, we manipulate the original governing equation in a procedure similar to the derivation of equation
+c079 p7 | it is convenient to use weighting factors to combine
+c080 p7 | should be added to the domain parameter appearing in the denominators to avoid singularities resulting from the terms
+c081 p8 | which combines the bulk diffusion and surface diffusion terms into a single equation used in
+c082 p8 | When the interfacial thickness approaches zero, it reduces to equation
+c083 p10 | For a nonconserved order parameter in the phase-field models, the evolution is governed by
+c084 p10 | where the rate of the order parameter change is equal to the divergence of its flux
+c085 p10 | and the latter is the number of the grid points within the interface.
+c086 p11 | where the interfacial region is defined by the range
+c087 p11 | The computational box was discretized to 1200 grid points
+c088 p12 | we ensured that the sharp-interface result was converged sufficiently to the exact solution.
+c089 p12 | The comparison shows an excellent agreement between the two methods.
+c090 p13 | which indicates how large the interface is compared with the grid size.
+c091 p13 | This is equivalent to the number of grid points within the interfacial region, and if it is very small, the numerical accuracy may not be sufficient.
+c092 p13 | but it becomes important in 2D or 3D calculations where curved and tilted interfaces must be smoothly represented.
+c093 p13 | the relative error in the concentration is defined by the root-mean-square (rms) deviation between the SBM result and the sharp-interface solution divided by the average sharp-interface result.
+c094 p13 | In the first set of parametric study (case 1), we simply varied the interfacial thickness by
+c095 p15 | the result indicates that the increased interfacial thickness is the dominant source of error as long as the variation of domain parameter in the interfacial region can be properly resolved.
+c096 p15 | The results clearly show that the error increases as the interfacial thickness increases.
+c097 p15 | A scaling of the error to the interfacial thickness is observed as
+c098 p15 | Even when the interfacial thickness is as large as 19.2% of the domain size
+c099 p15 | indicating the error associated with a Dirichlet boundary condition is larger than that with a Neumann boundary condition
+c100 p15 | It has been determined that at least one point with an intermediate value between the two bulk values is required in order to achieve numerical stability.
+c101 p15 | Therefore, in the 1D case, an interface does not need to be fully resolved, and in fact the accuracy can be increased by not doing so.
+c102 p15 | In multi-dimensional calculations, higher resolution is necessary to ensure that there are a sufficient number of grid points across
+c103 p16 | unless the interfaces are flat and coincident with the grid system, it must be smoothed over several grid points.
+c104 p16 | The results show that the error quickly converges to a small value when
+c105 p17 | When the diffuse interface is properly resolved, the error scales with the interfacial thickness.
+c106 p17 | such that the cylinder contains 57 and 300 grid points in the radial and axial directions, respectively.
+c107 p17 | was explicitly imposed at the 57th grid points in the radial direction.
+c108 p18 | The relative error is calculated by dividing the differences between the SBM and sharp-interface results by the corresponding average concentration of the sharp-interface result.
+c109 p19 | The maximum error tends to concentrate at the edge of the cylinder, and is less than 0.2% and 1.5% for the two cases considered, respectively.
+c110 p19 | As expected, the error increases as the interface becomes thicker
+c111 p19 | corresponding to numbers of grid points within the cylinders of 29 and 15, respectively, were examined.
+c112 p19 | The results are still in reasonably good agreement with the original sharp-interface results
+c113 p19 | the behavior of the error is inconsistent across the parameter sets
+c114 p20 | This indicates that the error originates from the boundary condition affecting the bulk solution
+c115 p20 | Both ratios can affect the accuracy when imposing contact-angle boundary conditions.
+c116 p21 | angle is maintained during the entire evolution, except for the very early transient period
+c118 p22 | These results again clearly show that the error (for a given phase-interface thickness) increases as the domain-interface thickness increases
+c119 p22 | the error is relatively insensitive to the phase-interface thickness once the phase interfaces are properly resolved
+c120 p22 | when the phase interface is very thin, the error tends to increase because of the insufficient resolution of the phase interface
+c121 p22 | Since there were at least 3.14 grid points spanning the domain interface in these simulations
+c122 p22 | where the factor of two in the denominator stems from the total variation of the magnitude of the cosine function.
+c123 p22 | These results again clearly show that the error (for a given phase-interface thickness) increases as the domain-interface thickness increases
+c124 p22 | These results again clearly show that the error (for a given phase-interface thickness) increases as the domain-interface thickness increases
+c125 p22 | when the phase interface is very thin, the error tends to increase because of the insufficient resolution of the phase interface
+c126 p23 | in the contact angle) as long as the phase interface is properly resolved.
+c127 p23 | The conservation of the order parameter was met within a numerical error (well below 1% in most cases) in these validation simulations
+c128 p24 | in errors between those given for the medium-interface and thick-interface cases in section 4.2 and table 2
+c129 p27 | providing diffuse interface that can be resolved numerically
+c130 p28 | in section 4.1, the error for the diffusion equation should be less than 1%.
+c131 p29 | Each grid point represents a voxel in the experimentally obtained microstructure.
+c132 p30 | using the standard central difference scheme in space and an Euler explicit scheme in time.
+c133 p31 | A magnified view of the three-phase boundary, showing that the contact angle is accurately set.
+c134 p32 | such features are effectively smoothed out over the interfacial thickness in the simulation.
+c135 p32 | This method allows Neumann, Dirichlet or mixed boundary conditions to be imposed on a diffuse interface
+c137 p33 | In particular, the error increases when the characteristic lengths in the system are not sufficiently larger than the interfacial thickness.
+c138 p33 | and set the interfacial thickness such that a large fraction of the microstructural features have sufficiently larger radii of curvatures than the interfacial thickness.
+c139 p33 | Based on our experience, three to five grid points are necessary to properly resolve the diffuse interfaces so that the errors are well-controlled.
+c140 p33 | which suggests it is unnecessary to select a smaller value for the singularity-control term.
+c141 p33 | the SBM can be conveniently employed to solve partial differential equations with moving boundaries.
+c142 p27 | One great advantage in employing a phase-field-type equation is that it automatically maintains the profile of the domain parameter
+c143 p27 | Because diffusing atoms cannot depart from the solid region, a no-flux boundary condition is imposed at the solid surface.
+c144 p35 | clearly shows that the SBM recovers the Neumann boundary condition at the boundary when the thickness of the diffuse boundary approaches zero.
+c145 p35 | This convergence has been observed for both stationary and moving boundaries
+c146 p35 | Therefore, the SBM formulation recovers the specified Dirichlet boundary condition
+c147 p35 | is proportional to the interfacial thickness and approaches zero in the limit of
+c148 p38 | we obtain a domain parameter based on the experimentally acquired voxelated data by taking the hyperbolic tangent of the distance function

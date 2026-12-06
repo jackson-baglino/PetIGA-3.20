@@ -1,0 +1,301 @@
+{
+  "status": "blocked",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "ice phase field (S230 field), 1 in ice, 0 in gas",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "q_c",
+      "latex": "q_c",
+      "meaning": "counted ice per total volume (S230 field), index-1 relation q_c = S_g clamp(phi)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "vapor density per unit gas volume (S230 field)",
+      "units": "kg m^-3",
+      "typical": 0.00088
+    },
+    {
+      "name": "S_g",
+      "latex": "S_g",
+      "meaning": "clamped pore indicator Min(Max(pore_mask,0),1) (S230 function)",
+      "units": "1",
+      "typical": 0.6
+    },
+    {
+      "name": "chi_b",
+      "latex": "\\chi_b",
+      "meaning": "core indicator complement Min(1, S_g/delta_w) (S230 function, from S223 S10)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "K_phi",
+      "latex": "\\mathbf K_\\phi",
+      "meaning": "grain-side extension flux of the phi equation (S230 Kphi_x, Kphi_y, Kphi_z)",
+      "units": "m",
+      "typical": 1e-07
+    },
+    {
+      "name": "eps_c",
+      "latex": "\\epsilon_c",
+      "meaning": "grain vapor conductance weight (S230 param; 1e-4 in S202)",
+      "units": "1",
+      "typical": 1e-05
+    },
+    {
+      "name": "g_w",
+      "latex": "g_w",
+      "meaning": "diagnostic gas-covered wall density (1-phi) sqrt(N_g) (S230 function, used by no equation)",
+      "units": "m^-1",
+      "typical": 3000000
+    },
+    {
+      "name": "N_g",
+      "latex": "N_g",
+      "meaning": "regularized squared norm of grad pore_mask (S230 function, unchanged since S202)",
+      "units": "m^-2",
+      "typical": 44000000000000
+    },
+    {
+      "name": "G_n",
+      "latex": "G_n",
+      "meaning": "projected gradient of rho_v T_K along grad phi (S230 function, unchanged since S202)",
+      "units": "K kg m^-3",
+      "typical": 0.1
+    },
+    {
+      "name": "w_b",
+      "latex": "w_b",
+      "meaning": "phi relaxation weight (S230 function), delta_w in the wall band",
+      "units": "1",
+      "typical": 1e-06
+    },
+    {
+      "name": "tau_phi",
+      "latex": "\\tau_\\phi",
+      "meaning": "phase-field relaxation time tau_S041/Q_s (S230 function)",
+      "units": "s",
+      "typical": 0.27
+    },
+    {
+      "name": "delta_w",
+      "latex": "\\delta_w",
+      "meaning": "floor of w_b and threshold of chi_b (S230 param)",
+      "units": "1",
+      "typical": 1e-06
+    },
+    {
+      "name": "epsilon_d",
+      "latex": "\\epsilon_d",
+      "meaning": "isotropic grain-core stiffness ratio (S230 param)",
+      "units": "1",
+      "typical": 0.00025
+    },
+    {
+      "name": "W",
+      "latex": "W",
+      "meaning": "ice-gas interface width, W = h_m (S230 resolution length)",
+      "units": "m",
+      "typical": 1.5e-07
+    },
+    {
+      "name": "h_m",
+      "latex": "h_m",
+      "meaning": "mesh spacing (S230 param)",
+      "units": "m",
+      "typical": 1.5e-07
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "density of ice (parameters.json)",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}",
+      "meaning": "saturation vapor density over flat ice at the local temperature (S230 function)",
+      "units": "kg m^-3",
+      "typical": 0.00088
+    },
+    {
+      "name": "A_v",
+      "latex": "A_v",
+      "meaning": "vapor storage weight S_g - (1-delta_a)(q_c - S_g B_c) (S230 function)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "R_q",
+      "latex": "R_q",
+      "meaning": "residual of the index-1 relation, q_c - S_g Min(Max(phi,0),1), at a quadrature point",
+      "units": "1",
+      "typical": 0.05
+    },
+    {
+      "name": "Delta_q",
+      "latex": "\\Delta q_c",
+      "meaning": "change of q_c over the first time step",
+      "units": "1",
+      "typical": 0.05
+    },
+    {
+      "name": "Delta_rho",
+      "latex": "\\Delta\\rho_v",
+      "meaning": "change of rho_v over the first time step",
+      "units": "kg m^-3",
+      "typical": 0.0009
+    },
+    {
+      "name": "Delta_t",
+      "latex": "\\Delta t",
+      "meaning": "time step of backward Euler",
+      "units": "s",
+      "typical": 2.7e-05
+    },
+    {
+      "name": "t_b",
+      "latex": "t_b",
+      "meaning": "relaxation time of the phi rows in the wall band, w_b tau_phi = delta_w tau_phi",
+      "units": "s",
+      "typical": 2.7e-07
+    },
+    {
+      "name": "t_c",
+      "latex": "t_c",
+      "meaning": "relaxation time of the phi extension in the grain core per element, delta_w tau_phi h_m^2/(epsilon_d W^2)",
+      "units": "s",
+      "typical": 0.0011
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Only two equation changes from S202 to S230",
+      "why": "To find which term separates a stalling run (S202) from a failing one (S230), I compare the two model files item by item, and I trace which functions any equation uses. The only changes are the prefactor of $\\mathbf K_\\phi$, from $1-S_g$ to $1-\\chi_b$ (S223), and $\\epsilon_c$, from $10^{-4}$ to $10^{-5}$ (S221). $g_w$ is used by no equation. $N_g$, $G_n$ and the projected flux $(1-a_s)\\nabla\\phi\\,G_n$ are the same strings in S202. So suspect (a), as named, is not a change between the two runs, and $g_w$ cannot be stiff because no equation contains it.",
+      "from": [
+        "given"
+      ],
+      "operation": "item-by-item comparison of S202_model.json and S230_model.json; reachability of each function from the four equations",
+      "latex": "\\Delta(\\text{S230},\\text{S202})=\\{\\mathbf K_\\phi:\\ 1-S_g\\to1-\\chi_b,\\ \\ \\epsilon_c:10^{-4}\\to10^{-5}\\},\\quad g_w\\notin\\text{equations},\\quad N_g,\\ G_n,\\ \\mathbf J\\ \\text{unchanged}",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1 changed functions: ['Kphi_x', 'Kphi_y', 'Kphi_z'] ; new functions: ['chi_b', 'g_w', 'R_lim', 'lam_t', 'lam_n', 'Theta_w'] ; params changed: [('eps_c', 0.0001, 1e-05)] ; equation strings changed: [] ; new functions used by an equation: [] ; chi_b used: True ; N_g used: True ; G_n used: True ; N_g, G_n unchanged since S202: True"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Time scales of the phi rows at -20 C",
+      "why": "The work order asks how the stiff coefficient compares with $\\tau_\\phi$. The stiffest $\\phi$ coefficient in both models is the band weight $w_b\\tau_\\phi=\\delta_w\\tau_\\phi$, which S230 did not change. I evaluate it, and the grain-core extension time, at $-20\\,^\\circ$C.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "evaluation of the S230 functions $\\tau_\\phi$, $w_b$ at $T_K=253.15$ K, $\\alpha_c\\in\\{1,10^{-3}\\}$",
+      "latex": "\\tau_\\phi=0.270\\ \\text{s}\\ (\\alpha_c=1),\\ 169\\ \\text{s}\\ (\\alpha_c=10^{-3});\\quad t_b=\\delta_w\\tau_\\phi=2.7\\times10^{-7}\\ \\text{to}\\ 1.7\\times10^{-4}\\ \\text{s};\\quad t_c=\\frac{\\delta_w\\tau_\\phi h_m^2}{\\epsilon_dW^2}=1.1\\times10^{-3}\\ \\text{to}\\ 0.68\\ \\text{s}",
+      "check": {
+        "function": "check_s2",
+        "printed": "alpha 1e+00: tau_phi 2.697e-01 s ; band delta_w tau_phi 2.697e-07 s ; core extension time 1.079e-03 s ; alpha 1e-03: tau_phi 1.690e+02 s ; band 1.690e-04 s ; core 6.760e-01 s ; rho_vs 8.844e-04 kg/m3, rho_i/rho_vs 1.039e+06"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "The undercut start violates the index-1 relation",
+      "why": "Backward Euler cannot remove a defect in a row that has no time derivative by shrinking $\\Delta t$. So I evaluate the $q_c$ relation at the quadrature points for the start written by the S202 conversion ($q_c$ control $=P_m\\phi$ at the nodes), on a reduced $p=2$, $h_m=W$ mesh. For the plain cap it holds to $1.3\\times10^{-7}$. With the two-row undercut it is off by $4.8\\times10^{-2}$, where the ice-gas interface of the wedge roof overlaps the wall band ($S_g=0.61$). Of that, $9.5\\times10^{-3}$ remains when the grain under the wedge is not set to gas.",
+      "from": [
+        "given",
+        "A2",
+        "A3"
+      ],
+      "operation": "evaluation of $R_q$ at the quadrature points of the converted start",
+      "latex": "\\max|R_q|=\\max\\big|q_c-S_g\\min(\\max(\\phi,0),1)\\big|=\\begin{cases}1.3\\times10^{-7}&\\text{cap}\\\\4.8\\times10^{-2}&\\text{undercut}\\\\9.5\\times10^{-3}&\\text{undercut, grain not overridden}\\end{cases}",
+      "check": {
+        "function": "check_s3",
+        "printed": "cap: 1.323e-07 at (5.11, 4.11) S_g 0.606 phi 1.000 ; undercut 2 rows: 4.841e-02 at (12.50, 4.11) S_g 0.606 phi 0.207 ; grain under wedge not overridden: 9.469e-03 at (19.11, 4.11) ; undercut 4 rows: 4.836e-02"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "The defect makes a step-size-independent water impulse",
+      "why": "As $\\Delta t\\to0$, $\\phi$ barely moves (S2), so the $q_c$ row forces $\\Delta q_c\\to-R_q$, a jump that does not shrink with $\\Delta t$. The water row then gives $\\rho_i\\Delta q_c+A_v\\Delta\\rho_v-(1-\\delta_a)\\rho_v\\Delta q_c=O(\\Delta t)$. With $\\rho_i/\\rho_{vs}=1.04\\times10^6$, a defect of $10^{-2}$ asks for a vapor change of about $10^4\\rho_{vs}/A_v$, far outside the physical range, at every step size. This mechanism would explain a failure that no amount of step cutting cures.",
+      "from": [
+        "S3",
+        "given"
+      ],
+      "operation": "limit $\\Delta t\\to0$ of the backward-Euler water row with $\\Delta\\phi\\to0$; solve for $\\Delta\\rho_v$",
+      "latex": "\\Delta\\rho_v\\to-\\frac{(\\rho_i-(1-\\delta_a)\\rho_v)\\,\\Delta q_c}{A_v},\\qquad \\frac{|\\Delta\\rho_v|}{\\rho_{vs}}\\approx\\frac{1.04\\times10^6\\,|R_q|}{A_v}",
+      "check": {
+        "function": "check_s4",
+        "printed": "S230 undercut dt/tau 1e-08: rho_v/rho_vs in [-2.06e+00, 2.60e+01], phi min -9.41e-04 ; dt/tau 1e-04: rho_v/rho_vs in [9.96e-01, 1.01e+00], phi min -4.29e-03 (units: [rho_i Delta q_c / A_v] = kg m^-3 = [Delta rho_v])"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "The reduced model does not separate S202 from S230",
+      "why": "I take one backward-Euler Newton step with the S202 and the S230 $\\phi$ flux and $\\epsilon_c$ (isothermal, reduced domain), for the cap and for the undercut. Both models converge to the same states within a few percent. In both, the undercut drives $\\phi$ to about $-4.5\\times10^{-3}$ at $\\Delta t=10^{-4}\\tau_\\phi$, against $-5\\times10^{-8}$ for the cap, and $\\rho_v$ outside $[0,\\rho_i]$-meaningful values at $10^{-8}\\tau_\\phi$. So neither S230 edit is shown to be the term that makes the step unsolvable, and the defect of S3 is common to both models. This contradicts the reported S202 stall, and I cannot resolve that from my inputs.",
+      "from": [
+        "S1",
+        "S3",
+        "S4",
+        "A2",
+        "A3"
+      ],
+      "operation": "one backward-Euler Newton step of the reduced Galerkin model for both variants",
+      "latex": "\\min\\phi\\big|_{\\Delta t=10^{-4}\\tau_\\phi}^{\\text{undercut}}=-4.66\\times10^{-3}\\ (\\text{S202}),\\ -4.29\\times10^{-3}\\ (\\text{S230});\\qquad \\min\\phi\\big|^{\\text{cap}}\\approx-4\\times10^{-8}",
+      "check": {
+        "function": "check_s4",
+        "printed": "S202 cap 1e-4: phi min -4.83e-08 ; S202 undercut 1e-4: -4.66e-03 ; 1e-8: -9.25e-04, rho_v/rho_vs [-4.98e-01, 2.55e+01] ; S230 cap 1e-4: -3.39e-08 ; S230 undercut 1e-4: -4.29e-03 ; 1e-8: -9.41e-04, rho_v/rho_vs [-2.06e+00, 2.60e+01]"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief (given).",
+    "A2: The undercut start is written by the S202/S230 conversion: control values $q_c=P_m\\phi$ at the nodes, $\\phi$ continued into the grain along the wall normal, and set to 0 in the grain under the wedge. The interfaces are $\\tanh$ profiles of width $W$, and $P_m$ has control values in $\\{0,1\\}$ (S223 A4).",
+    "A3: Reduced check model: 2D, $p=2$, $h_m=W=1.5\\times10^{-7}$ m, $40\\times22$ elements, a flat wall, a 12-element (1.8 $\\mu$m) two-row wedge instead of 2.5 $\\mu$m, isothermal ($T_K$ fixed at 253.15 K, no energy row), $\\rho_v$ held at $\\rho_{vs}$ on the top edge, finite-difference Jacobian, full Newton with backtracking, no bound rejection, $\\theta=90^\\circ$."
+  ],
+  "neglected": [
+    {
+      "effect": "Energy equation and latent-heat coupling in the reduced check",
+      "why": "Isothermal reduction (A3). The energy row stores latent heat only through $L_{sub}\\rho_vA_v$, about $10^{-6}$ of $\\rho_i$ per unit $q_c$, so it should not change the $q_c$ impulse of S4. It may matter for the real solver's convergence test, which was not reproduced."
+    },
+    {
+      "effect": "Wedge length 1.8 $\\mu$m instead of 2.5 $\\mu$m, and the coarse reduced domain",
+      "why": "The defect of S3 sits at the wedge roof and tip, a few elements wide, so it does not depend on the wedge length. The domain size only sets the vapor supply at finite $\\Delta t$."
+    },
+    {
+      "effect": "The real solver's bound handling and tolerances",
+      "why": "Not in my inputs. The reduced Newton has no bound rejection, so it shows where states go, not how PETSc rejects them."
+    }
+  ],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "Suspect (a), as named, is not a change between the two runs. $g_w$ is used by no equation, and $N_g$, $G_n$ and the projected flux $(1-a_s)\\nabla\\phi\\,G_n$ are the same in S202 and S230 (S1). S224 and S225 changed no equation, so S230 has no 'wedge-closing drive' term to keep or rescale. The only equation edits are the $\\mathbf K_\\phi$ prefactor $1-\\chi_b$ (S223) and $\\epsilon_c=10^{-5}$ (S221). Please confirm that the work order should target these two edits, not a wedge term."
+    },
+    {
+      "to": "foreman",
+      "text": "My reduced model (S5) gives the same first step for the S202 and the S230 $\\phi$ flux. What it shows instead: the undercut start breaks the index-1 relation $q_c=S_g\\phi$ by $4.8\\times10^{-2}$ at the quadrature points, against $1.3\\times10^{-7}$ for the plain cap (S3). That forces a vapor jump of about $10^6|R_q|\\rho_{vs}/A_v$ that does not shrink with $\\Delta t$ (S4), which matches 'fails at 0 %, every step cut fails'. It points to suspect (c), the start and conversion, rather than a model term. To decide, can the main session provide either (1) the S202 run's own first-step log and setup file, to confirm it used the same start (the grain under the wedge set to gas, two gas rows), or (2) for the S230 failure, the field and node where the first rejection occurs and the reason PETSc gives (domain error, bound, or SNES divergence)?",
+      "options": [
+        "Send the S202 setup and log for the undercut, to compare starts",
+        "Send the S230 first-rejection field, node and reason",
+        "Rerun S230 undercut with q_c initialized from the relation (q_c = L2 projection of S_g phi)",
+        "Rerun S202 on today's undercut setup"
+      ]
+    },
+    {
+      "to": "foreman",
+      "text": "If (c) is confirmed, the repair is a consistent start, not a change to the $\\phi$ equation. But the consistent start itself, the $L^2$ projection of $S_g\\,\\mathrm{clamp}(\\phi)$, has $q_c$ controls down to $-4.2\\times10^{-2}$ in the undercut (scratch/undercut_out.txt, 'proj' rows), below the $q_c$ bound. So a correct fix needs either a bound-preserving conversion (for example, the wedge roof placed at least $2W$ above the band, or $\\phi$ written with the relation enforced by a lumped projection), or a derivation that the solver's bound tolerance admits it. Which should the next step derive?"
+    }
+  ]
+}

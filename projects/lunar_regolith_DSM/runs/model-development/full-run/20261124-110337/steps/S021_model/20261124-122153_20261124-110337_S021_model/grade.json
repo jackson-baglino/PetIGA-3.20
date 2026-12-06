@@ -1,0 +1,48 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "phi",
+      "T",
+      "rho_v"
+    ]
+  },
+  "checks": [
+    {
+      "check": "fields include T and rho_v (the tests fix them by name)",
+      "pass": true,
+      "details": [
+        "phi",
+        "T",
+        "rho_v"
+      ]
+    },
+    {
+      "check": "every physical number is a value from parameters.json",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "every quantity that depends on eps is named in a derivation step given as input",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "the interface width eps is read from the solver; 'from' names only eps, temp0, phase_lo, phase_hi",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": false,
+      "details": "units warning: phi.F0: log of a dimensional argument __p11 + __u1\nunits warning: phi.F0: terms with different units in __p18 - exp(__p19/(__p11 + __u1) + __p20 + __p21*(__p11 + __u1) + __p22*(__p11 + __u1)**2 + __p23*(_: ['[mass] / [length] / [time] ** 2', 'dimensionless']\nunits warning: phi.F0: log of a dimensional argument __p11 + __u1\nunits warning: phi.F0: terms with different units in -__p16*__p17*exp(__p19/(__p11 + __u1) + __p20 + __p21*(__p11 + __u1) + __p22*(__p11 + __u1)**2 + __p: ['[mass] / [length] ** 3', '[time] ** 2 / [length] ** 2']"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "9 of 9 steps; [{'step': 'S1', 'function': 'check_contract', 'rerun_ok': True, 'rerun_printed': 'CONTRACT: phi test_range [0.0, 1.0]; 72 samples: min fraction 0.0, max fraction 1, max |ice+gas-psi| 5.6e-17; round trip max |phi_back-phi| (psi>0) 1.1e-16; psi = 0 points where from_contract phi is 0/0: 9; symbolic ice+gas-psi = 0, phi_back - phi = 0\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_ranges', 'rerun_ok': True, 'rerun_printed': \"NGES: test ranges {'phi': [0.0, 1.0], 'T': [-40.0, 0.0], 'rho_v': [0.0, 0.005047249]} (S020: phi [0,1], T [-40,0] degC, rho_v [0, 5.047249e-03]) ; on T range: min T+T_abs0 = 233.15 K, rho_vs from 1.0550e-04 to 5.047249e-03 (increasing True), D_v from 1.6353e-05 to 2.1780e-05 ; rho_vs(T_hi) - rho_v test_hi = -8.7e-18 ; min C_vol = 1400.004, min k_eff = 0.020 on [0,1]^2; samples inside ranges: True\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_params', 'rerun_ok': True, 'rerun_printed': \"PARAMS: all value params equal parameters.json in value and units except as listed: ['eps<-solver:eps', 'phase_lo<-solver:phase_lo', 'phase_hi<-solver:phase_hi', 'cos_theta=0 vs cos(theta)=6.1e-17']\\n\", 'rerun_error': None}, {'step': 'S4', 'f"
+    }
+  ],
+  "exit": 1
+}

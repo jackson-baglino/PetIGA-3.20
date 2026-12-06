@@ -1,0 +1,11 @@
+{
+ "reason": "Looks like we've got a mystery on our hands. The choose step S034 passed, but open question S034.Q2 must be closed before we advance. It says two laws with cited coefficients are missing: saturation vapor density over ice and vapor diffusivity in air. The model file can't be written without them, and the 1992 polynomial-fits paper failed to fetch twice. Only the user can add papers to Zotero, so I'm asking now rather than stalling at the model step.",
+ "questions": [
+  {
+   "id": "S034.Q2",
+   "text": "The literature gaps in choice.json should go to the user as additions to the Zotero library. Two of them are needed before the model file can be written: the saturation vapor density law over ice with coefficients down to 193 K (Murphy and Koop 2005) and the law for vapor diffusivity in air (Massman 1998). The wetting condition at a smoothed boundary and the one-sided thin-interface/antitrapping analysis (Karma 2001; Echebarria et al. 2004) are needed for requirements 6, 1, 2 and 9.",
+   "options": [],
+   "from": "S034"
+  }
+ ]
+}

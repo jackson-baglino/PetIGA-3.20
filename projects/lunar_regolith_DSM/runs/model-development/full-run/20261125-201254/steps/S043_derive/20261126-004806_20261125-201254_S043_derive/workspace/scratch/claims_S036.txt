@@ -1,0 +1,106 @@
+[junseokkim_2012_2527-c001] ok=True | The paper obtains Young's equation from the equilibrium force balance on the three-phase line; when phase gamma is a solid (dihedral angle pi) the balance reduces to sigma_ab cos(theta_b) = sigma_ga - sigma_bg, and theta_b is then denoted theta.
+    Q: At equilibrium, the net force on any element of the three phase lines vanishes.
+    EQ: {'latex': '\\sigma_{\\alpha\\beta}\\cos\\theta_{\\beta}=\\sigma_{\\gamma\\alpha}-\\sigma_{\\beta\\gamma}', 'number': 'unnumbered (follows 2.14)'}
+[junseokkim_2012_2527-c002] ok=True | The phase-field wall condition is a natural boundary condition on the domain boundary: the normal derivative of phi equals minus f_w'(phi)/epsilon^2, together with zero normal derivative of the chemical potential.
+    Q: In the phase-field model, on the domain boundary
+    EQ: {'latex': "\\frac{\\partial\\phi(\\mathbf{x},t)}{\\partial n}=-\\frac{f_w'(\\phi(\\mathbf{x},t))}{\\epsilon^2},\\quad \\mathbf{x}\\in\\partial\\Omega,\\quad 0<t\\leq T", 'number': '2.15a'}
+[junseokkim_2012_2527-c003] ok=True | The specific wall free energy is f_w(phi) = epsilon (phi^3 - 3 phi)/(3 sqrt 2) cos theta, depending only on the concentration at the solid surface and the contact angle theta.
+    Q: is the specific wall free energy, which depends only on the concentration at the solid surface and the contact angle
+    EQ: {'latex': 'f_w(\\phi)=\\epsilon(\\phi^3-3\\phi)/(3\\sqrt{2})\\cos\\theta', 'number': 'unnumbered (defined after 2.15)'}
+[junseokkim_2012_2527-c004] ok=True | The wall condition derives from a total Helmholtz free energy functional equal to the Ginzburg-Landau bulk energy plus a surface integral of f_w over the domain boundary, the surface term representing solid-fluid interactions.
+    Q: represents the contribution of solid-fluid interactions; it is
+    EQ: {'latex': '\\mathcal{F}(\\phi)=\\mathcal{E}(\\phi)+\\mathcal{W}(\\phi)=\\int_{\\Omega}\\left(F(\\phi)+\\frac{\\epsilon^2}{2}|\\nabla\\phi|^2\\right)d\\mathbf{x}+\\int_{\\partial\\Omega}f_w(\\phi)ds', 'number': 'unnumbered'}
+[junseokkim_2012_2527-c005] ok=True | Ding and Spelt's geometric formulation gives the contact angle from the interface normal n_s = grad phi/|grad phi|: tan(pi/2 - theta) = n.grad phi / |grad phi - (n.grad phi) n|, with n the wall normal.
+    Q: is referred to as a geometric formulation for the computation of the contact
+    EQ: {'latex': '\\tan\\left(\\frac{\\pi}{2}-\\theta\\right)=\\frac{\\mathbf{n}\\cdot\\nabla\\phi}{|\\nabla\\phi-(\\mathbf{n}\\cdot\\nabla\\phi)\\mathbf{n}|}', 'number': '2.16'}
+[junseokkim_2012_2527-c006] ok=True | To impose the geometric condition numerically, a ghost value just outside the wall is extrapolated from interior values: phi_{i,0} = phi_{i,2} - tan(pi/2 - theta) |phi_{i+1,1} - phi_{i-1,1}|.
+    Q: Then, the contact angle can be computed geometrically in terms of
+    EQ: {'latex': '\\phi_{i,0}=\\phi_{i,2}-\\tan\\left(\\frac{\\pi}{2}-\\theta\\right)|\\phi_{i+1,1}-\\phi_{i-1,1}|', 'number': 'unnumbered'}
+[junseokkim_2012_2527-c007] ok=True | For a contact angle boundary condition, the paper states grad phi . m = 0 with m = (cos theta, sin theta) the unit tangent to the interface at the contact point and theta the prescribed contact angle; the consistent profile is phi = tanh((sin(theta)x - cos(theta)y)/(sqrt2 epsilon)), with contact angle theta at the origin.
+    Q: For a contact angle boundary condition, we have
+[junseokkim_2012_2527-c008] ok=True | For particular prescribed angles the ghost value is set by a characteristic (stencil) interpolation: theta = 90 deg gives phi_{i,0} = phi_{i,1}; theta = 45 deg and theta = arctan(0.5) in degrees use points one and two cells to the side, selected by comparing phi_{i-1,1} with phi_{i+1,1}.
+    Q: These interpolations are shown in Fig. 6(a). If the prescribed contact angle is not
+[junseokkim_2012_2527-c009] ok=True | For other prescribed angles the ghost value is obtained by interpolating between the two closest special-angle stencils, e.g. for 60 deg between 45 and 90 deg with weights 1/sqrt3 and 1 - 1/sqrt3.
+    Q: then we use an interpolation between the two closest points
+[junseokkim_2012_2527-c010] ok=True | In general, for theta not equal to 0, 90 or 180 deg, the characteristic line y = tan(theta) x is intersected at x = h/tan(theta) = k + alpha (integer k, 0<=alpha<1), and the ghost value is a linear interpolation of the two neighbouring interior values on that line.
+    Q: as a sum of an integer part and a fraction part
+    EQ: {'latex': '\\phi_{i,0}^{n+1}=\\begin{cases}(1-\\alpha)\\phi_{i+k,1}^{n+1}+\\alpha\\phi_{i+k+1,1}^{n+1}, & \\text{if } \\phi_{i-1,1}^{n+1}>\\phi_{i+1,1}^{n+1},\\\\ \\alpha\\phi_{i+k-1,1}^{n+1}+(1-\\alpha)\\phi_{i+k,1}^{n+1}, & \\text{otherwise.}\\end{cases}', 'number': 'unnumbered'}
+[junseokkim_2012_2527-c011] ok=True | The review points the reader to another reference for more detailed discussion of contact angle boundary conditions.
+    Q: For more detailed discussions about contact angle boundary conditions, interested readers are referred to
+[junseokkim_2012_2527-c012] ok=True | The paper cites a finite-element treatment of the Navier-Stokes/Cahn-Hilliard contact-line problem that combines operator splitting with a finite element approximation and a least-squares solver for the Cahn-Hilliard part.
+    Q: authors combined an operator-splitting scheme for the time-discretization with a finite element space approximation for the system coupling the
+[junseokkim_2012_2527-c013] ok=True | The characteristic interpolation stencils for contact angles are drawn at a domain boundary of a Cartesian grid, with the ghost value in a layer below the first interior cell layer; the wall is the domain boundary, not an interior solid region.
+    Q: Illustration of the characteristic interpolation stencil for particular contact angles
+[junseokkim_2012_2527-c014] ok=False | The baseline Cahn-Hilliard boundary conditions are the natural condition on phi (zero normal derivative) and no-flux for the chemical potential flux.
+    Q: The natural and no-flux boundary conditions are
+    EQ: {'latex': '\\frac{\\partial\\phi}{\\partial n}=\\nabla\\phi\\cdot\\mathbf{n}=0\\ \\text{and}\\ \\mathcal{J}\\cdot\\mathbf{n}=0\\ \\text{on}\\ \\partial\\Omega', 'number': '2.3'}
+[junseokkim_2012_2527-c015] ok=True | In the finite-difference Cahn-Hilliard solver the zero Neumann condition is implemented by mirroring boundary ghost cells (phi_{0j}=phi_{1j} etc.), the same relation the paper gives for a 90 deg contact angle.
+    Q: We first implement the zero Neumann boundary condition
+[junseokkim_2012_2527-c016] ok=True | The only wall-wetting test in these pages applies the paper's contact angle boundary condition (Eqs. 2.15a-2.15b, stated on pages outside this section) to the binary Cahn-Hilliard equations without advection, to confirm the contact angle formula; the condition's form and its derivation from surface or wall energies are not given on these pages.
+    Q: The purpose of this section is to confirm contact angle boundary condition formula.
+[junseokkim_2012_2527-c017] ok=False | The contact angle test uses a 2D rectangular domain with a 256x128 mesh and an initial rectangular phase-field patch; it is run for one prescribed angle, theta = 135 degrees, and evolves to a steady shape.
+    Q: We take the simulation parameters, h=1/128, epsilon=0.13 sqrt(h), and mesh size of 256x128
+[junseokkim_2012_2527-c018] ok=True | For Q2, only the single angle 135 degrees is shown in the wetting test; the paper reports no angular range of validity and no quantitative contact angle error for the wall condition, and defers details to reference [67].
+    Q: Please refer to [67] for more details about the contact angle problem and numerical solutions.
+[junseokkim_2012_2527-c019] ok=False | Figure 24 shows interface evolution towards a steady shape for the prescribed contact angle of 135 degrees; the figure gives no numerical error against the target angle.
+    Q: The arrow shows the direction of the evolution and the thicker line corresponds to a steady shape.
+[junseokkim_2012_2527-c020] ok=True | A reviewed droplet-impact study treats a smooth, flat, chemically homogeneous solid surface with a Cahn-Hilliard diffuse-interface model extended to non-90-degree contact angles.
+    Q: The impact of micron-size drops on a smooth, flat, chemically homogeneous solid surface
+[junseokkim_2012_2527-c021] ok=True | In the cited droplet-impact study at Re=130 and We=1.5, the wettability (contact angle theta) changes the outcome: theta below 60 oscillates to equilibrium, theta of 60 or more gives partial rebound, and total rebound occurs near theta of about 120 degrees.
+    Q: The wettability significantly affects the impact behavior and this is particularly demonstrated with an impact
+[junseokkim_2012_2527-c022] ok=True | The ternary-fluid lens test checks equilibrium triple-junction angles between three fluids using the Young's-law relation of lens length d to area A; this is a fluid-fluid-fluid junction, not a solid wall.
+    Q: The relationship between the lens area A, its length d (the distance between two triple
+    EQ: {'latex': '\\frac{\\sin\\theta_1}{\\sigma_{23}}=\\frac{\\sin\\theta_2}{\\sigma_{13}}=\\frac{\\sin\\theta_3}{\\sigma_{12}}', 'number': 'unnumbered'}
+[junseokkim_2012_2527-c023] ok=True | For the ternary lens, the simulated steady-state lens length d is 0.4539 against the theoretical 0.4596, which the paper calls very good agreement (about 1.2 percent difference, my arithmetic).
+    Q: We found that there was very good agreement between the theoretical value
+[junseokkim_2012_2527-c024] ok=True | The review defines the contact angle as the dihedral angle at the junction of three fluid phases, or of two fluids and a solid surface, and gives the three-phase force balance (2.14a-c) and Young's equation for the solid case.
+    Q: The contact angle is the dihedral angle formed at the interface among three fluid phases
+[junseokkim_2012_2527-c025] ok=True | For a binary fluid in contact with a solid wall, the wall condition is a boundary condition on the phase field of the form dphi/dn = -f_w'(phi)/eps^2, together with a zero normal derivative of the chemical potential.
+    Q: In the phase-field model, on the domain boundary
+    EQ: {'latex': "\\frac{\\partial \\phi(\\mathbf{x},t)}{\\partial n}=-\\frac{f_w'(\\phi(\\mathbf{x},t))}{\\epsilon^2},\\quad \\mathbf{x}\\in\\partial\\Omega,\\quad 0<t\\le T,", 'number': '2.15a'}
+[junseokkim_2012_2527-c026] ok=True | The wall free energy f_w depends only on the phase-field value at the solid surface and on the contact angle theta, and it adds a surface integral to the Ginzburg-Landau free energy.
+    Q: is the specific wall free energy, which depends only on the concentration at the solid surface and the contact angle
+    EQ: {'latex': 'f_w(\\phi)=\\epsilon(\\phi^3-3\\phi)/(3\\sqrt{2})\\cos\\theta', 'number': 'unnumbered'}
+[junseokkim_2012_2527-c027] ok=True | As an alternative to the wall free energy, Ding and Spelt's geometric formulation sets the contact angle by relating the interface normal to the wall normal, Eq. (2.16), and prescribes the phase field in boundary ghost cells by extrapolation.
+    Q: is referred to as a geometric formulation for the computation of the contact angle
+    EQ: {'latex': '\\tan\\left(\\frac{\\pi}{2}-\\theta\\right)=\\frac{\\mathbf{n}\\cdot\\nabla\\phi}{|\\nabla\\phi-(\\mathbf{n}\\cdot\\nabla\\phi)\\mathbf{n}|}.', 'number': '2.16'}
+[junseokkim_2012_2527-c028] ok=True | For prescribed contact angles other than 90 deg, 45 deg and arctan(0.5), the ghost-cell phase-field value is obtained by interpolation between the two closest stencil points (characteristic interpolation).
+    Q: then we use an interpolation between the two closest points
+[junseokkim_2012_2527-c029] ok=True | The review reports that a finite-element operator-splitting scheme was developed for coupled Navier-Stokes and Cahn-Hilliard equations for a contact line between two immiscible fluids at a solid wall, with a least-squares treatment of the nonlinearity and the boundary conditions.
+    Q: the combination that they considered allowed large time discretization steps
+[junseokkim_2012_2527-c030] ok=True | For three immiscible fluids, the review models the bulk free energy as a sum over pairs of the squared concentrations, with minima at the three vertices of the Gibbs triangle and a maximum at the centre.
+    Q: For three immiscible fluids, the free energy can be modeled by
+    EQ: {'latex': 'F(\\mathbf{c})=\\frac{1}{4}\\sum_{i<j}^{3}c_i^2c_j^2', 'number': 'unnumbered'}
+[junseokkim_2012_2527-c031] ok=True | The ternary Navier-Stokes-Cahn-Hilliard system evolves c_1 and c_2 with advective Cahn-Hilliard equations, and the physical interfacial tensions are decomposed into phase-specific coefficients sigma_1, sigma_2 and sigma_3.
+    Q: We decompose the given physical surface tension coefficients
+[junseokkim_2012_2527-c032] ok=False | The decomposition of the three interfacial tensions into phase-specific coefficients is uniquely defined, and the continuous surface tension force is the sum over the three phase-specific forces.
+    Q: The decomposition is uniquely defined as
+    EQ: {'latex': '\\sigma_1=(\\sigma_{12}-\\sigma_{23}+\\sigma_{13})/2,\\quad \\sigma_2=(\\sigma_{12}+\\sigma_{23}-\\sigma_{13})/2,\\quad \\sigma_3=(-\\sigma_{12}+\\sigma_{23}+\\sigma_{13})/2', 'number': 'unnumbered'}
+[junseokkim_2012_2527-c033] ok=True | For the ternary system, density and viscosity interpolations are chosen so that the pure-phase values are preserved even when c_i is not exactly 1 because of numerical error.
+    Q: Contrary to the arithmetic or harmonic averages used in the literature
+[junseokkim_2012_2527-c034] ok=True | The review states that for four or more components the phase-specific decomposition of surface tensions cannot be used because it gives an over-determined system.
+    Q: in the quaternary case, the use of phase specific decomposition cannot be used
+[junseokkim_2012_2527-c035] ok=True | For four fluids, the sum of the concentrations is kept equal to one by a variable Lagrange multiplier beta(c) in the Cahn-Hilliard chemical potentials, with beta given by minus one quarter of the sum of dF/dc_i.
+    Q: In order to ensure this last constraint, we use a variable Lagrangian multiplier
+[junseokkim_2012_2527-c036] ok=True | To avoid the solvability problem of the over-determined surface tension system, a generalized continuous surface tension force built from pairwise terms with smoothed delta delta(c_i,c_j)=5 c_i c_j is proposed.
+    Q: To avoid the solvability problem imposed by the over-determined system
+[junseokkim_2012_2527-c037] ok=True | For N component fluids the surface tension force is written as a double sum over all fluid pairs of the pairwise smoothed-delta terms.
+    Q: In general, for N component fluids, the surface tension force formulation is
+    EQ: {'latex': '\\mathbf{SF}(\\mathbf{c})=\\sum_{i=1}^{N-1}\\left(\\sum_{j=i+1}^{N}\\frac{\\sigma_{ij}}{2}[\\mathbf{sf}(c_i)+\\mathbf{sf}(c_j)]\\delta(c_i,c_j)\\right).', 'number': 'unnumbered'}
+[junseokkim_2012_2527-c038] ok=True | The review mentions a volume-preserving Allen-Cahn type phase equation with a Lagrange multiplier, used in place of Cahn-Hilliard because its numerical treatment is simpler (no fourth-order operators); no wall or wetting condition is given for it.
+    Q: One of the reasons for choosing Allen-Cahn rather than Cahn-Hilliard is its numerical
+    EQ: {'latex': '\\phi_t+\\mathbf{u}\\cdot\\nabla\\phi=\\frac{1}{Pe}\\left(-f(\\phi)+\\epsilon^2\\Delta\\phi+\\xi(t)\\right),\\qquad \\frac{d}{dt}\\int_{\\Omega}\\phi\\,d\\mathbf{x}=0,', 'number': 'unnumbered'}
+[junseokkim_2012_2527-c039] ok=True | The review reports (citing Khatavkhar et al.) a Cahn-Hilliard-based diffuse-interface study of drop impact on a smooth, flat, chemically homogeneous solid surface, extended to non-90 degree contact angles; the wall treatment is a contact angle for a two-fluid (binary) system.
+    Q: The impact of micron-size drops on a smooth, flat, chemically homogeneous solid surface was studied using a diffuse-interface model.
+[junseokkim_2012_2527-c040] ok=True | In the cited droplet-impact study, wettability strongly affects impact behavior at Re=130 and We=1.5: for contact angle below 60 the drop oscillates before equilibrium, and for 60 or above partial rebound occurs, with transition to total rebound near 120 degrees.
+    Q: The wettability significantly affects the impact behavior and this is particularly demonstrated with an impact at
+[junseokkim_2012_2527-c041] ok=True | The paper tests its contact angle boundary condition (Eqs. 2.15a-2.15b, defined on pages not in this section) on a binary Cahn-Hilliard system by relaxing a rectangular drop to a steady shape at a prescribed contact angle of 135 degrees against a wall.
+    Q: The purpose of this section is to confirm contact angle boundary condition formula.
+[junseokkim_2012_2527-c042] ok=True | The ternary-fluid test (spreading liquid lens) is set at an interface between two other immiscible fluids, with no solid wall, so it checks the triple-junction (Young) balance but not a three-phase solid-wall condition.
+    Q: we next investigated the spreading of a circular liquid lens
+[junseokkim_2012_2527-c043] ok=True | For the steady lens, the paper checks the three-phase contact angle against surface tensions and finds the simulated lens length d=0.4539 against the theoretical d=0.4596.
+    Q: Theoretically, the shape of the steady-state drop is controlled by the three surface tension coefficients.
+[junseokkim_2012_2527-c044] ok=True | The four-component (more than ternary) example uses periodic boundary conditions in both directions and no solid wall, and checks Laplace pressure jumps (numerical 0.248, 0.126, 0.135 against theoretical 0.25, 0.125, 0.1416).
+    Q: Periodic boundary conditions for both directions are applied.
+[junseokkim_2012_2527-c045] ok=False | The conclusions describe the reviewed models as a Navier-Stokes system coupled with a multi-component Cahn-Hilliard system, with no Allen-Cahn variant or solid-wall multiphase treatment mentioned.
+    Q: The models consist of a Navier-Stokes system coupled with a multi-component Cahn-Hilliard system

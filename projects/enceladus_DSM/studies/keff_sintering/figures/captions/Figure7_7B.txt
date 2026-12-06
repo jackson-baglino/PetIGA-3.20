@@ -1,0 +1,10 @@
+Main points
+- SSA as a state variable for k_eff across porosity (normalized at theta_r = {theta_r}).
+- (a) k_eff against time for five porosities at -20 C, instants 1 to 4 of Figure 5 marked.
+- (b) k_eff against SSA, every run with porosity up to {phi_max_fitted}; common exponent {p_common} (through the reference), {p_common_free} with a free intercept.
+- (c) The level k_eff/k_ice at the reference falls with porosity (log slope {level_fit_slope_per_unit_phi} per unit porosity).
+- (d) The exponent of each packing; porosities above {phi_max_fitted} shaded.
+- {runs_in_fits} of {runs_available} runs enter the fits, including {minus40_runs_in_fits} at -40 C.
+
+Caption
+Specific surface area as a state variable for the effective thermal conductivity across porosity. (a) Conductivity against time for five porosities at -20 C, the mean of five packings with their range shaded; the dotted lines mark the instants of Figure 5. (b) Relative conductivity against relative surface area for every packing and temperature with porosity up to {phi_max_fitted}, measured samples shown as dots, with the common power law (dashed). (c) The conductivity at the reference state relative to that of ice. (d) The exponent of each packing. Porosity sets the level of the conductivity and the surface area sets its change. The cells are two-dimensional, so absolute conductivities are not claimed.

@@ -1,0 +1,85 @@
+{
+ "made": "2026-11-24T11:20:35",
+ "tool": "lit_fetch.py",
+ "candidates": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S001_search/candidates.json",
+ "candidates_sha256": "bc0ed98a36941eefaf58c5ee371cc1fdbb7cbaf94b54ee44ddf0fa068ced7bf8",
+ "picks": [
+  "c04",
+  "c15",
+  "c23",
+  "c11"
+ ],
+ "dry_run": false,
+ "statuses": {
+  "already_in_library": 3,
+  "added": 1
+ },
+ "papers": [
+  {
+   "pick": "c04",
+   "status": "already_in_library",
+   "id": "c04",
+   "title": "A free-energy-based and interfacially consistent phase-field model for solid-state sintering without artificial void generation",
+   "doi": "10.1016/j.commatsci.2023.112387",
+   "arxiv_id": null,
+   "paper_id": "yang_2023_0890"
+  },
+  {
+   "pick": "c15",
+   "status": "already_in_library",
+   "id": "c15",
+   "title": "Modified multi-phase diffuse-interface model for compound droplets in contact with solid",
+   "doi": "10.1016/j.jcp.2023.112345",
+   "arxiv_id": null,
+   "paper_id": "yang_2023_b568"
+  },
+  {
+   "pick": "c23",
+   "status": "added",
+   "id": "c23",
+   "title": "An energy-based equilibrium contact angle boundary condition on jagged surfaces for phase-field methods",
+   "doi": "10.48550/arxiv.1711.05815",
+   "arxiv_id": "1711.05815",
+   "source": "arxiv",
+   "zotero_attachment_key": null,
+   "sha256": "8e94e127c6a05c6bbcd1bec9a16b5e3d85a5e1db1ec0470b848c654acaae2230",
+   "size": 1792277,
+   "doi_used": "10.48550/arxiv.1711.05815",
+   "paper_id": "frank_2017_c434",
+   "metadata_source": "arxiv-api",
+   "pages": 11,
+   "equations": 23,
+   "numbered_equations": 14,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c11",
+   "status": "already_in_library",
+   "id": "c11",
+   "title": "Snow Equi‐Temperature Metamorphism Described by a Phase‐Field Model Applicable on Micro‐Tomographic Images: Prediction of Microstructural and Transport Properties",
+   "doi": "10.1029/2022ms002998",
+   "arxiv_id": null,
+   "paper_id": "bouvet_2022_d195"
+  }
+ ],
+ "index": {
+  "papers": 16,
+  "n_chunks": 8179,
+  "by_kind": {
+   "claim": {
+    "chunks": 230,
+    "papers": 9
+   },
+   "equation": {
+    "chunks": 1102,
+    "papers": 16
+   },
+   "page": {
+    "chunks": 6847,
+    "papers": 16
+   }
+  },
+  "built_at": "2026-11-24T11:20:35",
+  "files_sha256": "4e4ac703efc0b8407772112cf61734428e34cf3685238b56172f5508977acfb3"
+ }
+}

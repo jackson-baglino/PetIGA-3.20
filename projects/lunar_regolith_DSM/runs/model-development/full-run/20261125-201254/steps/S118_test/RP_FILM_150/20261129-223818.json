@@ -1,0 +1,122 @@
+{
+ "id": "RP_FILM_150",
+ "claim": "As R3FILM_90 at contact angle 150 deg, where ice does not wet the grain and a film is most favored: still no gas layer between ice and grain while they touch (brief, section 3.7).",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 2,
+  "wall_minutes": 30.0,
+  "grid": [
+   240,
+   140,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 100800,
+  "dofs_per_rank": 50400
+ },
+ "started": "20261129-223818",
+ "draft": false,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S118_test/RP_FILM_150/20261129-223818_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S118_test/RP_FILM_150/runs/r3_CA_box24x14um_N240x140/2026-11-29__22.38.19_r3_CA_isothermal_200s_md_RP_FILM_150",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S118_test/RP_FILM_150/runs/r3_CA_box24x14um_N240x140/2026-11-29__22.38.19_r3_CA_isothermal_200s_md_RP_FILM_150",
+  "n_snapshots": 9,
+  "snapshots": [
+   {
+    "snapshot": "contract_00000.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 1.0,
+    "film_gas_share_mean": 0.5,
+    "grain_ice_max": 0.0
+   },
+   {
+    "snapshot": "contract_00001.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 1.0,
+    "film_gas_share_mean": 0.49997939585415235,
+    "grain_ice_max": 3.352128359605378e-10
+   },
+   {
+    "snapshot": "contract_00047.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 0.8480919729165631,
+    "film_gas_share_mean": 0.391794017297787,
+    "grain_ice_max": 5.462443740125149e-08
+   },
+   {
+    "snapshot": "contract_00050.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 0.848083154513519,
+    "film_gas_share_mean": 0.39178308842997317,
+    "grain_ice_max": 5.462834998362372e-08
+   },
+   {
+    "snapshot": "contract_00051.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 0.8480780642986768,
+    "film_gas_share_mean": 0.39177678358864404,
+    "grain_ice_max": 5.463039027606692e-08
+   },
+   {
+    "snapshot": "contract_00052.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 0.8480712782475179,
+    "film_gas_share_mean": 0.39176837664588443,
+    "grain_ice_max": 5.463316537399413e-08
+   },
+   {
+    "snapshot": "contract_00053.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 0.8480622269310268,
+    "film_gas_share_mean": 0.39175716488901635,
+    "grain_ice_max": 5.463684629586384e-08
+   },
+   {
+    "snapshot": "contract_00054.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 0.8480501560603962,
+    "film_gas_share_mean": 0.39174221326240977,
+    "grain_ice_max": 5.46417620930037e-08
+   },
+   {
+    "snapshot": "contract_00055.dat",
+    "contact_nodes": 1452,
+    "film_gas_share_max": 0.8480381707859501,
+    "film_gas_share_mean": 0.3917273692744887,
+    "grain_ice_max": 5.464664187390868e-08
+   }
+  ],
+  "film_tol": 0.05,
+  "grain_ice_tol": 0.01,
+  "failures": [
+   "contract_00000.dat: gas share 1 at the ice-grain contact",
+   "contract_00001.dat: gas share 1 at the ice-grain contact",
+   "contract_00047.dat: gas share 0.848 at the ice-grain contact",
+   "contract_00050.dat: gas share 0.848 at the ice-grain contact",
+   "contract_00051.dat: gas share 0.848 at the ice-grain contact",
+   "contract_00052.dat: gas share 0.848 at the ice-grain contact",
+   "contract_00053.dat: gas share 0.848 at the ice-grain contact",
+   "contract_00054.dat: gas share 0.848 at the ice-grain contact",
+   "contract_00055.dat: gas share 0.848 at the ice-grain contact"
+  ],
+  "pass": false,
+  "exit": 1
+ },
+ "pass": false,
+ "wall_seconds": 223.5
+}

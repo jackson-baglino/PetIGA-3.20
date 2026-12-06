@@ -1,0 +1,96 @@
+{
+ "made": "2026-11-25T23:20:08",
+ "tool": "lit_fetch.py",
+ "candidates": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S032_search/candidates.json",
+ "candidates_sha256": "be0fd52d317b0e0d6c477d86fac0521b14cb1509a61bc2a837e94d12273612ea",
+ "picks": [
+  "c21",
+  "c15",
+  "c03",
+  "c07"
+ ],
+ "dry_run": false,
+ "zotero_only": true,
+ "statuses": {
+  "added": 2,
+  "already_in_library": 2
+ },
+ "papers": [
+  {
+   "pick": "c21",
+   "status": "added",
+   "id": "c21",
+   "title": "A review of the molecular diffusivities of H2O, CO2, CH4, CO, O3, SO2, NH3, N2O, NO, and NO2 in air, O2 and N2 near STP",
+   "doi": "10.1016/s1352-2310(97)00391-9",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "B49GTLBJ",
+   "sha256": "06fe40fee02bd0145ec2bd291aaba399da02c850f233dd171b92dd9bf4af836d",
+   "size": 516282,
+   "doi_used": "10.1016/s1352-2310(97)00391-9",
+   "paper_id": "massman_1998_f7c2",
+   "metadata_source": "crossref",
+   "pages": 17,
+   "equations": 6,
+   "numbered_equations": 5,
+   "failed_pages": 0
+  },
+  {
+   "pick": "c15",
+   "status": "already_in_library",
+   "id": "c15",
+   "title": "Unified derivation of phase-field models for alloy solidification from a grand-potential functional",
+   "doi": "10.1103/physreve.84.031601",
+   "arxiv_id": null,
+   "paper_id": "plapp_2011"
+  },
+  {
+   "pick": "c03",
+   "status": "already_in_library",
+   "id": "c03",
+   "title": "Quantitative phase-field modeling of two-phase growth",
+   "doi": "10.1103/physreve.72.011602",
+   "arxiv_id": null,
+   "paper_id": "folch_plapp_2005"
+  },
+  {
+   "pick": "c07",
+   "status": "added",
+   "id": "c07",
+   "title": "Phase-Field Models for Multi-Component Fluid Flows",
+   "doi": "10.4208/cicp.301110.040811a",
+   "arxiv_id": null,
+   "source": "zotero",
+   "zotero_attachment_key": "C7A6ITMN",
+   "sha256": "78b0db484a77d48038c3332d2e243c8e10f8fc61c78d07aacd460303d47352fe",
+   "size": 1476196,
+   "doi_used": "10.4208/cicp.301110.040811a",
+   "paper_id": "junseokkim_2012_2527",
+   "metadata_source": "crossref",
+   "pages": 49,
+   "equations": 168,
+   "numbered_equations": 87,
+   "failed_pages": 0
+  }
+ ],
+ "index": {
+  "papers": 40,
+  "n_chunks": 17810,
+  "by_kind": {
+   "claim": {
+    "chunks": 230,
+    "papers": 9
+   },
+   "equation": {
+    "chunks": 2020,
+    "papers": 40
+   },
+   "page": {
+    "chunks": 15560,
+    "papers": 40
+   }
+  },
+  "built_at": "2026-11-25T23:20:08",
+  "files_sha256": "50d2529e3b755a4ca0abff847237c78170e1f7a1dd343697176734ccdd773a36"
+ }
+}

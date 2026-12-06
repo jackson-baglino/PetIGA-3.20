@@ -1,0 +1,784 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+
+% Terms that differ from Moure and Fu (2024) are printed in red.
+\newcommand{\dif}[1]{\textcolor{red}{#1}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+
+\title{Governing equations of the run 3 model (S107)\\written with the parameters of Moure and Fu (2024)}
+\author{Lunar regolith phase-field project, model-development line}
+\date{Draft, 1 December 2026}
+
+\begin{document}
+\maketitle
+
+\paragraph{Summary.}
+The run 3 model describes water ice that grows and sublimates in the pores
+between fixed basalt grains filled with air at 1 atm. It is a phase-field
+model. One field $\phi$ divides the pore space into ice ($\phi=1$) and gas
+($\phi=0$). The vapor density $\rho_v$ and the temperature $T$ are defined
+everywhere. A fourth field, the smoothed grain indicator $\psi_s$, describes the grains. The model has three
+balance laws: an Allen-Cahn equation for $\phi$, a conservation law for
+energy and a conservation law for water (ice plus vapor). A fourth,
+time-independent equation smooths the grain geometry. Written with Moure and
+Fu's mobility $M_0$ and sublimation rate $\alpha_{sub}$, the ice phase-field
+equation has the structure of their Eq.~1 on the ice-air side. It differs in six places.
+The time derivative carries a storage weight. A grain indicator $S$
+weights every term, and a wetting term sets the contact angle on grains. A growth limiter slows deposition when the vapor is nearly used up.
+$M_0$ and $\alpha_{sub}$ vary with the local temperature and supersaturation,
+as fixed by a thin-interface analysis. The energy and water equations are
+written in conservation form. The water flux is driven by
+$\nabla(\rho_vT)/T$ and has a mobility tensor that is enhanced along the
+interface normal. This tensor replaced an antitrapping current. Every storage
+and flux term carries a grain weight. The model has no temporal scaling
+factors and no water phase. All differences are printed in
+\dif{red} below.
+
+\paragraph{Sources and conventions.}
+Every model equation below is taken from the model file
+\nolinkurl{.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/models/run3/run3_S107.json}
+(``[M: name]'' refers to an entry of that file). The model file is the
+statement of the model; where a derivation step differs, the model file
+governs. Other equations either follow from the model file by an identity stated
+next to them, marked ``identity'', or are quoted from Moure and Fu (2024),
+\emph{Crystal Growth \& Design} 24, 7808--7821, marked ``MF Eq.~$n$, p.~$p$''
+with the printed page. Identities taken from the project's methods draft
+(\nolinkurl{docs/run3/methods_draft_v2.md}) are marked ``[methods draft]''.
+A step id such as S041.S11 is sub-step S11 of derivation step S041 in
+\nolinkurl{runs/model-development/full-run/20261125-201254/steps/}. The model
+file writes each equation as $F_0-\nabla\cdot\mathbf F_1=0$; below we move
+terms between sides and change nothing else.
+
+%======================================================================
+\section{Variables and volume fractions}
+
+The unknowns are functions of position $\mathbf x$ in the domain $\Omega$ and
+of time $t$ [M: fields]:
+\begin{itemize}
+\item $\phi$, the ice phase field in the pore space: 1 in ice, 0 in gas. It
+  starts at 0 inside grains, where it has no physical meaning.
+\item $\rho_v$ (kg\,m$^{-3}$), the vapor density per unit gas volume.
+\item $T$ (K), the temperature, continuous through ice, gas and grains
+  (\texttt{T\_K} in the model file; Moure and Fu use $^\circ$C).
+\item $\psi_s$, the smoothed pore indicator. It is computed from the gridded
+  pore mask $P_m$ (1 in pore space, 0 in grain) by the equation of
+  Section~\ref{sec:grain} and has no time derivative.
+\end{itemize}
+From $\psi_s$ the model builds the sharpened wall indicator
+$S=S_m(\psi_s)$ [M: S\_sh]. $S\to1$ in the pore space, $S\to0$ in a grain, and
+$S$ changes over the wall width $\xi_g$. Moure and Fu describe their mixture by the
+volume fractions $\phi_i$, $\phi_w$, $\phi_a$ of ice, liquid water and air (MF
+Section~2.1, p.~7809). This model has no liquid water and adds a grain
+fraction $\phi_s$:
+\begin{equation}
+\phi_i=S\,\phi,\qquad \phi_a=S\,(1-\phi),\qquad \phi_s=1-S,\qquad
+\phi_i+\phi_a+\phi_s=1 .
+\label{eq:fractions}
+\end{equation}
+The sum holds identically, so the model needs no Lagrange multiplier for the
+constraint (MF Eq.~4 carries $\beta(1-\phi_i-\phi_w-\phi_a)$). The model's
+output fractions are $S\phi_c$ and $S(1-\phi_c)$ with
+$\phi_c=\min(\max(\phi,0),1)$ [M: f\_ice, f\_gas]. Two derived weights recur:
+\begin{equation}
+w=\delta_w+(1-\delta_w)\,S,\qquad
+a_g=\delta_a+(1-\delta_a)\min\big(\max(1-\phi,0),1\big),
+\label{eq:weights}
+\end{equation}
+the storage weight and the gas factor [M: w\_wt, a\_g], with floors
+$\delta_w=10^{-6}$ and $\delta_a=10^{-5}$ [M: delta\_w, delta\_a]. For
+$0\le\phi\le1$, $a_g=(1-\phi)+\delta_a\phi$ (identity).
+
+%======================================================================
+\section{Ice phase-field equation}
+\label{sec:phi}
+
+\subsection{Moure and Fu's form}
+Moure and Fu's ice equation is (MF Eq.~1, p.~7810)
+\begin{equation}
+\pd{\phi_i}{t}=-\frac{M_0}{\Sigma_i}\frac{\delta\mathcal F^{tri}(\bar\phi)}{\delta\phi_i}
+-\alpha_{sol}\phi_i^2\phi_w^2\frac{T-T_{melt}}{L_{sol}/c_{p,w}}
++\alpha_{sub}\,\phi_i^2\phi_a^2\,\frac{\rho_v-\rho_{vs}^I(T)}{\rho_i}
++\theta_{nucl}(\bar\phi,T),
+\label{eq:mf1}
+\end{equation}
+with the free energy (MF Eqs.~4 and 5, p.~7810)
+\begin{equation}
+\mathcal F^{tri}=\int\Big(\frac{3}{\varepsilon}F^{tri}(\bar\phi)
++\frac32\varepsilon\big[\Sigma_i(\nabla\phi_i)^2+\Sigma_w(\nabla\phi_w)^2+\Sigma_a(\nabla\phi_a)^2\big]
++\beta(1-\phi_i-\phi_w-\phi_a)\Big)d\Omega,
+\end{equation}
+\begin{equation}
+F^{tri}=\tfrac12\Sigma_i\phi_i^2(1-\phi_i)^2+\tfrac12\Sigma_w\phi_w^2(1-\phi_w)^2
++\tfrac12\Sigma_a\phi_a^2(1-\phi_a)^2+\Lambda\phi_i^2\phi_w^2\phi_a^2 .
+\end{equation}
+Here $\varepsilon$ is the interface width and $\Sigma_l$ are combinations of
+the surface tensions (MF Eq.~6). $M_0$ is the phase-dependent mobility. It
+takes the constant value $M_{sub}$ where $\phi_w<\phi_a$, $\phi_w<\phi_i$ and
+$\phi_w<0.01$, the ice-air side of their ternary diagram (MF Eq.~16,
+p.~7811). The exact expression for $M_{sub}$ is in their Supporting
+Information. $\alpha_{sub}$ is the parameter of the term that ``accounts
+for sublimation or deposition''. Its value is estimated in their Supporting
+Information, Section~1 and Table~S1 (MF p.~7810). Moure and Fu do not print
+the units of $M_0$ or $\alpha_{sub}$ in the main text. From
+Eq.~\eqref{eq:mf1}, $\alpha_{sub}$ has units of s$^{-1}$, and $M_0$ has units
+of m\,s$^{-1}$ if $\Sigma_i$ is a surface energy (our dimensional reading).
+
+\subsection{The model's equation as written in the model file}
+From [M: equations.phi, f\_dw, g\_tl, U\_s, F\_wet, gpsi\_n], in strong form:
+\begin{equation}
+w\,\tau_\phi\big(\partial_t\phi+G_{lim}\big)
+=\nabla\cdot\big(S\,W^2\nabla\phi\big)-S\,f'(\phi)+\lambda_c\,S\,g'(\phi)\,U
++\sqrt2\,W\cos\theta\;\phi(1-\phi)\,|\nabla S|_n ,
+\label{eq:phi_model}
+\end{equation}
+with
+\begin{align*}
+f'(\phi)&=2\phi(1-\phi)(1-2\phi), &
+g'(\phi)&=c_g\,\phi^2(1-\phi)^2,\ c_g=30, &
+U&=\frac{\rho_v}{\rho_{vs}(T)}-1,\\
+|\nabla S|_n&=\Big(S_m'(\psi_s)^2|\nabla\psi_s|^2+\frac{\delta_a^2}{W^2}\Big)^{1/2}, &
+\lambda_c&=\frac{\sqrt2\,W}{6\,d_0(T)}, &
+\tau_\phi&=\frac{\tau_\phi^{(0)}}{Q(\bar s)},
+\end{align*}
+\begin{equation}
+\tau_\phi^{(0)}=\frac{W^2}{\rho_{vs}\,d_0}\Big[\rho_i\,\beta_{sub}+a_e\,(\rho_i-\rho_{vs})\frac{W}{D_v}\Big],\qquad
+d_0=\frac{\gamma_{iv}m_w}{\rho_ik_BT},\qquad
+\beta_{sub}=\frac{1}{\alpha_c}\sqrt{\frac{2\pi m_w}{k_BT}},
+\label{eq:tau0}
+\end{equation}
+$a_e=a_k-\pi\delta_a/4$ with $a_k=0.5539003$,
+$\bar s=\min(\max(\lambda_cU,-s_{cap}),s_{cap})$ with $s_{cap}=0.5$, and
+$Q(s)=1+q_2s^2+q_4s^4+q_6s^6+q_8s^8$ [M: lam\_c, tau\_S041, a\_e, s\_bar,
+Q\_s, tau\_phi, d\_0, beta\_sub]. $\rho_{vs}$, $d_0$, $\beta_{sub}$ and $D_v$ are
+evaluated at the local temperature. The growth limiter is [M: G\_lim, rho\_fl,
+eps\_rho]
+\begin{equation}
+G_{lim}=\max\Big(0,\frac{\epsilon_v\,\rho_{vs}}{\max(\rho_v,\rho_{fl})}-1\Big)\max(\partial_t\phi,0),
+\qquad \rho_{fl}=\epsilon_\rho\,\rho_{vs},\qquad
+\epsilon_\rho=\frac{d_0(T_0)}{n_\rho R_{ref}} .
+\label{eq:glim}
+\end{equation}
+
+\subsection{The same equation with $M_0$ and $\alpha_{sub}$}
+Define, for this model, the free energy
+\begin{equation}
+\mathcal F_S[\phi]=\int_\Omega\Big\{\dif{S}\Big[\frac{3}{\varepsilon}\,\frac{\Sigma}{2}\phi^2(1-\phi)^2
++\frac32\,\varepsilon\,\Sigma\,|\nabla\phi|^2\Big]
+\;\dif{-\;3\,\Sigma\cos\theta\,|\nabla S|_n\Big(\frac{\phi^2}{2}-\frac{\phi^3}{3}\Big)}\Big\}\,dV .
+\label{eq:FS}
+\end{equation}
+Without the red terms, Eq.~\eqref{eq:FS} is MF Eqs.~4 and 5 for one field
+$\phi_i=\phi$, with $\Sigma_i=\Sigma$ and the other phases absent. The constants are
+\begin{align}
+\varepsilon&=\frac{W}{\sqrt2}, \label{eq:eps}\\
+\Sigma&=2\,\gamma_{iv}, \label{eq:Sigma}\\
+M_0&=\frac{\sqrt2\,W}{3\,\tau_\phi}=\frac{2\varepsilon}{3\,\tau_\phi}, \label{eq:M0}\\
+\alpha_{sub}&=\frac{c_g\,\lambda_c\,\rho_i}{\tau_\phi\,\rho_{vs}} . \label{eq:asub}
+\end{align}
+With these, Eq.~\eqref{eq:phi_model} is identical to
+\begin{equation}
+\boxed{\;
+\dif{w}\big(\partial_t\phi+\dif{G_{lim}}\big)=-\frac{\dif{M_0}}{\Sigma}\frac{\delta\mathcal F_S}{\delta\phi}
++\dif{\alpha_{sub}}\;\dif{S}\,\phi^2(1-\phi)^2\,\frac{\rho_v-\rho_{vs}(T)}{\rho_i}\;}
+\label{eq:phi_MF}
+\end{equation}
+Here $M_0$ and $\alpha_{sub}$ are red because they are not constants (item~5
+below).
+
+\paragraph{Algebra (identity).} The variational derivative of
+Eq.~\eqref{eq:FS} is, using $\frac{d}{d\phi}[\phi^2(1-\phi)^2]=f'(\phi)$ and
+$\frac{d}{d\phi}\big(\frac{\phi^2}{2}-\frac{\phi^3}{3}\big)=\phi(1-\phi)$,
+\begin{align*}
+\frac{1}{\Sigma}\frac{\delta\mathcal F_S}{\delta\phi}
+&=\frac{3}{2\varepsilon}\,S\,f'(\phi)-3\varepsilon\,\nabla\cdot(S\nabla\phi)-3\cos\theta\,|\nabla S|_n\,\phi(1-\phi).
+\intertext{Multiply by $2\varepsilon/3$:}
+\frac{2\varepsilon}{3}\,\frac{1}{\Sigma}\frac{\delta\mathcal F_S}{\delta\phi}
+&=S\,f'(\phi)-2\varepsilon^2\,\nabla\cdot(S\nabla\phi)-2\varepsilon\cos\theta\,|\nabla S|_n\,\phi(1-\phi).
+\intertext{With $\varepsilon=W/\sqrt2$, $2\varepsilon^2=W^2$ and $2\varepsilon=\sqrt2W$, and $W$ is constant in space:}
+\frac{\sqrt2W}{3}\,\frac{1}{\Sigma}\frac{\delta\mathcal F_S}{\delta\phi}
+&=S\,f'(\phi)-\nabla\cdot(SW^2\nabla\phi)-\sqrt2W\cos\theta\,\phi(1-\phi)\,|\nabla S|_n .
+\end{align*}
+This is minus the sum of the gradient, double-well and wetting terms on the
+right of Eq.~\eqref{eq:phi_model}. The coupling term is
+\begin{align*}
+\lambda_c\,S\,g'(\phi)\,U
+&=c_g\lambda_c\,S\,\phi^2(1-\phi)^2\,\frac{\rho_v-\rho_{vs}}{\rho_{vs}}\\
+&=\frac{c_g\lambda_c\rho_i}{\rho_{vs}}\,S\,\phi^2(1-\phi)^2\,\frac{\rho_v-\rho_{vs}}{\rho_i}.
+\end{align*}
+Dividing Eq.~\eqref{eq:phi_model} by $\tau_\phi$ gives
+Eq.~\eqref{eq:phi_MF} with $M_0$ and $\alpha_{sub}$ of
+Eqs.~\eqref{eq:M0} and \eqref{eq:asub}. The link
+$\alpha_{sub}=c_g\lambda_c\rho_i/(\tau_\phi\rho_{vs})$ where $S=w=1$ is also
+stated in the methods draft (Section~2.2.1).
+
+\paragraph{Why $\varepsilon=W/\sqrt2$ and $\Sigma=2\gamma_{iv}$.} Both are
+fixed by requiring $\mathcal F_S$ to describe the same interface as the model.
+(i) The stationary one-dimensional profile of $\mathcal F_S$ with $S=1$ solves
+$3\varepsilon\Sigma\phi''=\tfrac{3\Sigma}{2\varepsilon}f'(\phi)$, that is
+$2\varepsilon^2\phi''=f'(\phi)$. The model's profile solves
+$W^2\phi''=f'(\phi)$, with solution
+$\phi_0=\tfrac12\big[1-\tanh\big(r/(\sqrt2W)\big)\big]$ (S041.S3). The two
+equations agree only for $2\varepsilon^2=W^2$. (ii) On that profile the two
+energy densities are equal, so
+$|\phi'|=\phi(1-\phi)/\varepsilon$. The energy per unit area of a flat interface is then
+$\Sigma\int3\varepsilon\phi'^2\,dr=3\Sigma\int_0^1\phi(1-\phi)\,d\phi=\Sigma/2$.
+Setting it to $\gamma_{iv}$ gives Eq.~\eqref{eq:Sigma}. With these values,
+$\mathcal F_S$ equals the functional $\mathcal F$ of the methods draft (its
+Eq.~3, with prefactor $H=3\sqrt2\gamma_{iv}/W=3\Sigma/(2\varepsilon)$) term by
+term (identity). $\Sigma$ cancels in Eq.~\eqref{eq:phi_MF}, so it sets only the energy scale. $M_0$ depends on the choice of
+$\varepsilon$, and $\varepsilon$ is fixed by (i).
+
+\paragraph{Check against Moure and Fu's reduced equation.} In MF Eq.~23
+(p.~7812) the gradient term of the ice equation is
+$3M_0\varepsilon\nabla^2\phi_i$. With Eqs.~\eqref{eq:eps} and \eqref{eq:M0},
+$3M_0\varepsilon=2\varepsilon^2/\tau_\phi=W^2/\tau_\phi$, which is the
+gradient coefficient of Eq.~\eqref{eq:phi_model} divided by $\tau_\phi$ where
+$S=1$ (identity). We did not compare the double-well terms of MF Eq.~23. They
+carry the factors $\Sigma_T$ of the three-phase reduction.
+
+\paragraph{$M_0$ and $\alpha_{sub}$ in the model's inputs.} Substituting
+$\lambda_c$ and $\tau_\phi$ (identity), with
+$B\equiv\rho_i\beta_{sub}+a_e(\rho_i-\rho_{vs})W/D_v$ (units kg\,s\,m$^{-4}$):
+\begin{align}
+M_0&=\frac{\sqrt2\,W}{3}\cdot\frac{Q(\bar s)\,\rho_{vs}\,d_0}{W^2\,B}
+=\frac{\sqrt2\;Q(\bar s)\,\rho_{vs}(T)\,d_0(T)}{3\,W\,B}
+\qquad[\text{m\,s}^{-1}],\\
+\alpha_{sub}&=c_g\,\frac{\sqrt2\,W}{6\,d_0}\cdot\frac{\rho_i}{\rho_{vs}}\cdot\frac{Q(\bar s)\,\rho_{vs}\,d_0}{W^2\,B}
+=\frac{c_g\sqrt2\,\rho_i\,Q(\bar s)}{6\,W\,B}
+=\frac{5\sqrt2\,\rho_i\,Q(\bar s)}{W\,B}\qquad[\text{s}^{-1}],\\
+\frac{M_0}{\alpha_{sub}}&=\frac{2\,\rho_{vs}(T)\,d_0(T)}{c_g\,\rho_i}\qquad[\text{m}].
+\label{eq:ratio}
+\end{align}
+The last form of $\alpha_{sub}$ uses $c_g=30$. The ratio in
+Eq.~\eqref{eq:ratio} is the content of the curvature matching of S041.S11: it
+makes the model's Gibbs-Thomson coefficient equal to $d_0$. The sharp-interface
+condition the model is built to reproduce is
+$(\rho_v-\rho_{vs})/\rho_{vs}=d_0\chi+(\rho_i/\rho_{vs})\beta_{sub}v_n$
+(S038.S5). This is MF Eq.~20 (p.~7812) with $d_{sub}=d_0$ and their
+$\beta_{sub}$ equal to our $(\rho_i/\rho_{vs})\beta_{sub}$, because ours is
+the Hertz-Knudsen coefficient in s\,m$^{-1}$ [methods draft, Section~2.4].
+
+\paragraph{Grain-free, ice-air limit.} With no grains ($P_m\equiv1$, so
+$\psi_s=S=w=1$ and $S_m'=0$) and the limiter inactive,
+Eq.~\eqref{eq:phi_MF} reads
+$\partial_t\phi=-(M_0/\Sigma)\,\delta\mathcal F_S/\delta\phi+\alpha_{sub}\phi^2(1-\phi)^2(\rho_v-\rho_{vs})/\rho_i$.
+Here $|\nabla S|_n=\delta_a/W$ (identity). This has the structure of
+Eq.~\eqref{eq:mf1} on the ice-air side ($\phi_w=0$, $\phi_a=1-\phi_i$), where
+$\phi_i^2\phi_a^2=\phi^2(1-\phi)^2$. Moure and Fu reduce their model to two
+phases in their Supporting Information, Section~1, which we did not open. We
+therefore do not claim that the two reduced equations agree term by term. The
+model has no water phase, so it has no $\alpha_{sol}$, $\alpha_{eva}$,
+$\theta_{nucl}$ or $\Lambda$ terms.
+
+\subsection{Terms that differ from Moure and Fu (red in Eq.~\ref{eq:phi_MF})}
+\begin{enumerate}
+\item \textbf{Storage weight $w$ on the time derivative.} Moure and Fu evolve
+  $\phi_i$. The model evolves $\phi$ with the weight $w$. Because
+  $\partial_tS=0$ (Section~\ref{sec:grain}),
+  $w\,\partial_t\phi=\partial_t\phi_i+\delta_w(1-S)\,\partial_t\phi$
+  (identity). The floor $\delta_w$ keeps the time-derivative coefficient
+  positive inside grains, where $S\to0$.
+\item \textbf{Grain weight $S$ on the gradient, double-well and coupling
+  terms.} These terms decay into a grain with $S$. The coupling factor is
+  $S\phi^2(1-\phi)^2$. In terms of Eq.~\eqref{eq:fractions} this is not
+  $\phi_i^2\phi_a^2=S^4\phi^2(1-\phi)^2$. The two agree where $S=1$ and differ in the
+  wall layer (identity).
+\item \textbf{Wetting term.} The term
+  $-3\Sigma\cos\theta|\nabla S|_n(\phi^2/2-\phi^3/3)$ in $\mathcal F_S$ is the
+  energy of the grain surface spread over the diffuse wall. Its jump from gas
+  to ice is $-\Sigma\cos\theta/2=-\gamma_{iv}\cos\theta$ per unit wall area
+  (identity), which imposes Young's contact angle $\theta$ [methods draft,
+  Section~2.5]. Moure and Fu have no solid phase and no wetting term. The
+  floor $\delta_a/W$ in $|\nabla S|_n$ keeps the term differentiable. Away
+  from walls ($\nabla S=0$) it leaves a term
+  $\sqrt2\,\delta_a\cos\theta\,\phi(1-\phi)$ on the right of
+  Eq.~\eqref{eq:phi_model} (identity). S087.S10 bounds its effect as an
+  equivalent supersaturation shift $|\cos\theta|\delta_ad_0/W$, at most 0.16
+  of the vapor accuracy target $\epsilon_\rho$.
+\item \textbf{Growth limiter $G_{lim}$} (Eq.~\ref{eq:glim}). Ice growth
+  consumes vapor. The limiter multiplies the relaxation time of growth by
+  $1+L_g$, where $L_g$ is the first $\max$ factor in Eq.~\eqref{eq:glim}. It leaves sublimation unchanged. It acts
+  only where $\rho_v<\epsilon_v\rho_{vs}$ with $\epsilon_v=10^{-3}$. It is a
+  construction of the derivation with no literature source (S039.S3). Moure
+  and Fu have no counterpart.
+\item \textbf{$M_0$ and $\alpha_{sub}$ are not constants.} They follow from
+  $\lambda_c$ and $\tau_\phi$, which a thin-interface analysis fixes
+  (S041.S11, S041.S12). They depend on the local temperature through
+  $\rho_{vs}$, $d_0$, $\beta_{sub}$ and $D_v$. They depend on the local
+  supersaturation through the fitted ratio $Q(\bar s)$. $Q$ corrects the
+  slowdown of a planar traveling wave at larger tilt $\lambda_cU$ [methods
+  draft, Section~2.4]. The thin-interface constant $a_e=a_k-\pi\delta_a/4$ comes from the
+  analysis with the mobility tensor of Section~\ref{sec:water} (S078.S6).
+  In Moure and Fu, $M_0$ is piecewise constant (MF Eq.~16), and $\alpha_{sub}$
+  is a tabulated parameter. Their relations between $(M_j,\alpha_j)$ and
+  $(\beta_j,d_j)$ hold ``only under certain conditions'' (MF Section~3.2,
+  p.~7813). We did not open the Supporting Information, so we do not know
+  whether their coefficients depend on temperature.
+\item \textbf{Saturation density.} $\rho_{vs}(T)=m_wP_{vs}(T)/(k_BT)$
+  (ideal gas, [M: rho\_vs]). Moure and Fu use
+  $\rho_a\,0.62\,P_{vs}/(P_a-P_{vs})$ (MF Eq.~7, p.~7810). Both depend on the
+  local temperature. The $P_{vs}$ law has the functional form of MF Eq.~8
+  (p.~7810), in kelvin. Its coefficients come from the project's
+  \texttt{parameters.json} [M: k\_p0 to k\_p5], and we did not compare them
+  with MF Table~S2.
+\end{enumerate}
+
+%======================================================================
+\section{Energy and water balances}
+\label{sec:balances}
+
+\subsection{Energy}
+\label{sec:energy}
+\paragraph{Moure and Fu.} MF Eq.~12 (p.~7810) is
+$\rho(\bar\phi)c_p(\bar\phi)\,\partial_tT=\nabla\cdot[K(\bar\phi)\nabla T]
++\rho(\bar\phi)L_{sol}(\partial_t\phi_a+\partial_t\phi_i)-\rho(\bar\phi)L_{sub}\partial_t\phi_a$,
+with $\rho=\sum_l\phi_l\rho_l$, $c_p=\sum_l\phi_lc_{p,l}$ and
+$K=\sum_l\phi_lK_l$ (MF Eq.~13, p.~7811). On the ice-air side,
+$\phi_w\equiv0$. Their constraint $\phi_w=1-\phi_i-\phi_a$ (MF Section~3) then gives
+$\partial_t\phi_a=-\partial_t\phi_i$ (identity), and Eq.~12 becomes
+\begin{equation}
+\rho(\bar\phi)\,c_p(\bar\phi)\,\pd{T}{t}=\nabla\cdot\big[K(\bar\phi)\nabla T\big]+\rho(\bar\phi)\,L_{sub}\,\pd{\phi_i}{t}.
+\label{eq:mf12}
+\end{equation}
+
+\paragraph{The model.} From [M: equations.T\_K, e\_t, de\_dt, C\_v, k\_v, C\_g]:
+\begin{equation}
+\pd{}{t}\Big[C\,(T-T_0)+\dif{L_{sub}\,w\,a_g\,\rho_v}\Big]
+=\nabla\cdot\big(k\,\nabla T\big)\;\dif{-\;L_{sub}\,\nabla\cdot\big(S\,\mathbf J\big)},
+\label{eq:energy}
+\end{equation}
+\begin{equation}
+C=\rho_ic_i\,\dif{w}\phi+C_g\,\dif{w}(1-\phi)+\dif{\rho_rc_r(1-w)},\qquad
+k=k_i\,\dif{w}\phi+k_a\,\dif{w}(1-\phi)+\dif{k_r(1-w)},\qquad
+C_g=\frac{p_aM_ac_a}{k_BN_AT_0}.
+\label{eq:Ck}
+\end{equation}
+$\mathbf J$ is the water flux of Eq.~\eqref{eq:J}. $T_0$ is the run
+temperature, and the energy is measured from ice at $T_0$. The model file writes the time
+derivative by the chain rule, with the derivative of the clamp in $a_g$ taken
+as 1. This is exact for $0\le\phi\le1$ [M note 4; S091.S3].
+
+\paragraph{Reduced form for comparison (identity).} Subtract $L_{sub}$ times
+the water equation \eqref{eq:water}. In the model file's own expressions,
+\texttt{de\_dt}$\,-\,L_{sub}\,$\texttt{dm\_dt}$\,=\,$\texttt{dC\_dt}$\,-\,L_{sub}\rho_i(\dot w\phi+w\,\partial_t\phi)$.
+The $a_g$ terms cancel identically, and so do the fluxes $L_{sub}S\mathbf J$.
+With $\partial_tC=w(\rho_ic_i-C_g)\partial_t\phi+(\rho_ic_i\phi+C_g(1-\phi)-\rho_rc_r)\partial_tw$
+[M: dC\_dt] and $\partial_tw=0$ (Section~\ref{sec:grain}), this gives
+\begin{equation}
+C\,\pd{T}{t}=\nabla\cdot\big(k\nabla T\big)
++\dif{w}\,\big[\dif{\rho_i}\,L_{sub}\;\dif{-\;(T-T_0)(\rho_ic_i-C_g)}\big]\pd{\phi}{t}.
+\label{eq:energy_red}
+\end{equation}
+Eq.~\eqref{eq:energy_red} is a linear combination of the model's energy and
+water equations. We show it for reading only; the model solves
+Eq.~\eqref{eq:energy}.
+
+\paragraph{Terms that differ from Moure and Fu.}
+\begin{enumerate}
+\item \textbf{Conservation form.} The model solves for the total energy $e$, so
+  energy is conserved by the continuous equations whatever $\phi$ does
+  (S039.S7, S043.S8). The stored energy includes the latent energy of the vapor,
+  $L_{sub}w\,a_g\rho_v$. The energy flux includes the latent heat carried by
+  the water flux, $L_{sub}S\mathbf J$, because all water moves as vapor
+  (S039.S6). Moure and Fu solve the temperature form, Eq.~\eqref{eq:mf12}.
+\item \textbf{Latent source with $\rho_i$ and $w$.} After the reduction, the source is
+  $\rho_iL_{sub}w\,\partial_t\phi$. Moure and Fu have
+  $\rho(\bar\phi)L_{sub}\partial_t\phi_i$, with the mixture density
+  $\rho(\bar\phi)$, which is below $\rho_i$ inside the interface. The model's
+  $w\,\partial_t\phi$ equals $\partial_t\phi_i$ up to $\delta_w(1-S)\partial_t\phi$ (item~1 of
+  Section~\ref{sec:phi}).
+\item \textbf{Heat-capacity jump term.} The term $-(T-T_0)(\rho_ic_i-C_g)w\,\partial_t\phi$
+  keeps total energy exactly conserved when ice and air have different heat
+  capacities. It is the diffuse counterpart of the term
+  $(\rho_ic_i-C_g)(T-T_0)v_n$ in the sharp-interface energy balance
+  (S038.S7). Moure and Fu have no such term.
+\item \textbf{Heat capacity and conductivity.} The model averages the
+  volumetric heat capacities $(\rho c)_l$. Moure and Fu multiply an averaged
+  density by an averaged specific heat (MF Eq.~13). Both averages in the
+  model include the grain ($\rho_rc_r$, $k_r$) with weight $1-w$. They use $w$ in place of
+  $S$, so they equal $\sum_l\phi_l(\rho c)_l$ and $\sum_l\phi_lk_l$ to within
+  $\delta_w$ [methods draft, Section~2.3]. The air heat capacity $C_g$ is
+  fixed at $T_0$.
+\item \textbf{No temporal scaling.} Moure and Fu solve MF Eq.~25, which divides
+  the left side of Eq.~12 by $\xi_T$ ($\xi_T=1$ or $10^{-2}$, MF Section~3.1,
+  p.~7812). The model uses the physical storage coefficients.
+\end{enumerate}
+
+\subsection{Water (vapor mass)}
+\label{sec:water}
+\paragraph{Moure and Fu.} MF Eq.~14 (p.~7811) is
+$\partial_t(\phi_a\rho_v)=\nabla\cdot[\phi_aD_v(T)\nabla\rho_v]+\rho_{SE}(\bar\phi)\partial_t\phi_a$.
+On the ice-air side, $\rho_{SE}=\rho_i$ (MF p.~7811) and
+$\partial_t\phi_a=-\partial_t\phi_i$, so (identity)
+\begin{equation}
+\pd{(\phi_a\rho_v)}{t}=\nabla\cdot\big[\phi_a\,D_v(T)\,\nabla\rho_v\big]-\rho_i\pd{\phi_i}{t}.
+\label{eq:mf14}
+\end{equation}
+
+\paragraph{The model.} From [M: equations.rho\_v, m\_t, dm\_dt, N\_pr, G\_n, J\_x]:
+\begin{equation}
+\pd{}{t}\Big[\dif{w}\big(\dif{\rho_i\phi}+\dif{a_g}\rho_v\big)\Big]=-\nabla\cdot\big(\dif{S}\,\mathbf J\big),
+\label{eq:water}
+\end{equation}
+\begin{equation}
+\mathbf J=-\frac{D_v(T)}{\dif{T}}\;\dif{\mathsf M}\;\nabla(\rho_v\dif{T}),\qquad
+\mathsf M=a_g\,\mathbf I+(1-a_g)\,\frac{\nabla\phi\otimes\nabla\phi}{|\nabla\phi|^2+\delta_a^2/W^2},
+\qquad D_v(T)=D_{v0}\Big(\frac{T}{T_{v0}}\Big)^{n_v}.
+\label{eq:J}
+\end{equation}
+The model file writes $\mathbf J$ in components,
+$J_l=-(D_v/T)[a_g\partial_l(\rho_vT)+(1-a_g)\partial_l\phi\,G_n]$ with
+$G_n=\nabla\phi\cdot\nabla(\rho_vT)/(|\nabla\phi|^2+\delta_a^2/W^2)$. This
+equals $\mathsf M\nabla(\rho_vT)$ term by term (S078.S2). The time derivative
+is written by the chain rule with the clamp derivative taken as 1, which is
+exact for $0\le\phi\le1$ [M note 4]. Moving the ice term to the right gives the
+vapor form (identity, with $\partial_tw=0$):
+\begin{equation}
+\pd{(\dif{w\,a_g}\,\rho_v)}{t}=\nabla\cdot\Big(\dif{S}\,\frac{D_v}{\dif{T}}\,\dif{\mathsf M}\,\nabla(\rho_v\dif{T})\Big)-\rho_i\,\dif{w}\,\pd{\phi}{t}.
+\label{eq:vapor}
+\end{equation}
+
+\paragraph{Terms that differ from Moure and Fu.}
+\begin{enumerate}
+\item \textbf{Total water in conservation form.} The model's conserved
+  quantity is the water mass $m=w(\rho_i\phi+a_g\rho_v)$, ice plus vapor. The
+  continuous equations therefore conserve water exactly (S039.S7, S043.S8,
+  S078.S3). For Eq.~\eqref{eq:mf14} the two-phase sum
+  $\phi_a\rho_v+\rho_i\phi_i$ is also conserved (identity). The difference is the
+  form in which the equation is solved.
+\item \textbf{Storage weights.} Vapor is stored with $w\,a_g$ in place of
+  $\phi_a=S(1-\phi)$. For $0\le\phi\le1$,
+  $w\,a_g=w(1-\phi)+\delta_a w\phi$, so vapor is also stored in ice at the
+  weight $\delta_a=10^{-5}$ (identity). This keeps the vapor storage
+  coefficient from vanishing in bulk ice [methods draft, Section~2.2.3].
+\item \textbf{Flux driven by $\nabla(\rho_vT)/T$.} This is Fick's law in the
+  vapor mole fraction at uniform pressure:
+  $-(D_v/T)\nabla(\rho_vT)=-D_v\nabla\rho_v-D_v\rho_v\nabla T/T$
+  (S038.S1). The second term changes a thermally driven flux by 3.3\,\% at
+  193.15~K and 4.7\,\% at 273.15~K (S038.S2). Moure and Fu use
+  $-D_v\nabla\rho_v$. The diffusivity law has the form of MF Eq.~15 with $T$ in kelvin and
+  $n_v=1.81$. We did not compare $D_{v0}$ with their value.
+\item \textbf{Mobility tensor $\mathsf M$ in place of the gas fraction
+  $\phi_a$.} Along the interface (perpendicular to $\nabla\phi$) the
+  diffusivity is $a_gD_v$, which is close to Moure and Fu's $\phi_aD_v$ where $S=1$.
+  Along $\nabla\phi$ it is raised toward $D_v$ inside the interface. The
+  eigenvalues of $\mathsf M$ lie in $[a_g,1]$ (S078.S1). This tensor
+  replaced the antitrapping current of S039 and S041. That current needed
+  $\partial_t\phi$ inside the flux, which forced an extra field.
+  $\mathsf M$ gives the same first-order inner vapor profile that the
+  antitrapping current was built to give (S078.S5). It shifts the kinetic
+  constant by $\pi\delta_a/4$ and leaves $\lambda_c$ unchanged (S078.S6).
+  Moure and Fu use no antitrapping current. They discuss the condition
+  $\varepsilon<D\beta'$ under which none is needed (MF Section~3.2,
+  p.~7813).
+\item \textbf{Grain weight $S$ on the flux.} The physical water flux is
+  $S\mathbf J$, which decays into grains. Grains are impermeable to vapor in
+  the sharp problem (S038.S9). The upper bound on $\xi_g$ limits the leak
+  through the thinnest grain (Section~\ref{sec:grain}).
+\item \textbf{Ice term with $w$.} The vapor sink is $\rho_iw\,\partial_t\phi$
+  in place of $\rho_i\partial_t\phi_i$. The two agree to within $\delta_w$ (item~1 of
+  Section~\ref{sec:phi}).
+\item \textbf{No temporal scaling.} Moure and Fu solve MF Eq.~26, which divides
+  the left side by $\xi_v=10^{-3}$ (MF Section~3.1, p.~7812). The model uses
+  the physical storage.
+\end{enumerate}
+
+%======================================================================
+\section{The grain (sediment) equation}
+\label{sec:grain}
+
+\paragraph{Smoothing.} The pore mask $P_m$ is a 0/1 field on the mesh
+nodes [M: aux]. The model smooths it with a screened Poisson equation
+[M: equations.psi\_s]:
+\begin{equation}
+\psi_s-\ell_s^2\,\nabla^2\psi_s=P_m ,
+\label{eq:psi}
+\end{equation}
+with zero normal derivative (the natural condition of the weak form) or
+periodic conditions on $\partial\Omega$. The maximum principle gives
+$0\le\psi_s\le1$. Integrating over $\Omega$ gives
+$\int_\Omega\psi_s\,dV=\int_\Omega P_m\,dV$, so the pore volume is kept
+(S043.S2, derived there for the same equation). Near a flat wall, with $d$
+the signed distance from the wall (positive into the pore), the solution is
+$\psi_s=\tfrac12e^{d/\ell_s}$ for $d<0$ and $1-\tfrac12e^{-d/\ell_s}$ for
+$d>0$ (S043.S1, with $\ell_s$ as the smoothing length). The smoothing filters
+the voxel staircase of the mask.
+
+\paragraph{Sharpening.} The indicator used in every other equation is a
+pointwise, monotone power of $\psi_s$ with exponent $m=\ell_s/\xi_g$
+[M: S\_sh, m\_sh]:
+\begin{equation}
+S=S_m(\psi_s)=\begin{cases}0,&\psi_s<0,\\[2pt]\tfrac12(2\psi_s)^m,&0\le\psi_s\le\tfrac12,\\[2pt]1-\tfrac12(2-2\psi_s)^m,&\tfrac12\le\psi_s\le1,\\[2pt]1,&\psi_s>1.\end{cases}
+\label{eq:Sm}
+\end{equation}
+The model file writes this as one product of clamped factors, which reduces
+to these branches (identity). Substituting the flat-wall $\psi_s$ gives
+$S=\tfrac12e^{d/\xi_g}$ for $d<0$ and $1-\tfrac12e^{-d/\xi_g}$ for $d>0$,
+because $m/\ell_s=1/\xi_g$ (identity). The smoothing therefore sets the shape and
+the power restores the wall width $\xi_g$. $S$ is small inside a grain but
+not zero. The derivative is $S_m'=m[(2c)^{m-1}+(2-2d)^{m-1}-1]$ with
+$c=\min(\max(\psi_s,0),\tfrac12)$, $d=\max(\min(\psi_s,1),\tfrac12)$
+[M: dS\_sh]. It is 0 outside $[0,1]$ and bounded by $m$ only if $m\ge1$, which
+is the reason for the bound $\ell_s\ge\xi_g$ (S087.S9). The sharpening is a
+construction of the derivation, with no literature source [methods draft,
+Section~2.3].
+
+\paragraph{Why there is no time derivative.} $P_m$ and the boundary
+conditions do not change in time, and Eq.~\eqref{eq:psi} has a unique
+solution. Hence $\partial_t\psi_s=0$ and $\partial_tw=0$ (S091.S1, S091.S2).
+The model file keeps the chain-rule term $\dot w=(1-\delta_w)S_m'\partial_t\psi_s$
+in the storage derivatives, and it is zero [M: w\_dt]. At $t=0$ the back map
+from the input fractions gives $\psi_s=0$ or 1 for a binary mask. The first solve
+replaces it with the solution of Eq.~\eqref{eq:psi}. This moves pore space within
+about $\xi_g$ of the walls, with zero net volume at flat walls [M note 2].
+
+\paragraph{How $S$ enters each equation.}
+\begin{itemize}
+\item \emph{Storage}, through $w=\delta_w+(1-\delta_w)S$: the time
+  derivative and limiter of the $\phi$ equation; the water $w(\rho_i\phi+a_g\rho_v)$; the
+  vapor latent energy $L_{sub}w\,a_g\rho_v$; and the heat capacity $C$.
+\item \emph{Fluxes and driving forces}, through $S$: the gradient flux
+  $SW^2\nabla\phi$, the double well and the coupling term of the $\phi$
+  equation; the water flux $S\mathbf J$; and the latent energy flux
+  $L_{sub}S\mathbf J$. Conduction uses $k$, which weights the grain by $1-w$, so
+  heat crosses grains.
+\item \emph{Wetting}, through $|\nabla S|_n=(S_m'^2|\nabla\psi_s|^2+\delta_a^2/W^2)^{1/2}$,
+  which is nonzero mainly within about $\xi_g$ of a wall.
+\item \emph{Output}, through $S$: ice fraction $S\phi_c$, gas fraction
+  $S(1-\phi_c)$ [M: f\_ice, f\_gas]. The stored water exceeds the output total
+  $\rho_iS\phi_c+\rho_vS(1-\phi_c)$ by at most $\delta_w\rho_i+\delta_a\rho_v$ per unit volume [M note 1].
+\end{itemize}
+Deep in a grain the rate factor $S/w$ of the $\phi$ equation goes to zero, so
+$\phi$ stays near its initial value 0 (S043.S12).
+
+\paragraph{The floors.}
+$\delta_w=10^{-6}$ keeps every storage coefficient positive inside grains,
+so the equations do not degenerate where $S\to0$. Its admissible range is
+$2.2\times10^{-11}\le\delta_w\le10^{-5}$ (S087.S6). $\delta_a=10^{-5}$ plays
+three roles: the floor of the gas factor $a_g$, the regularization of the
+projector in $\mathsf M$, and the floor $\delta_a/W$ of $|\nabla S|_n$. Its
+admissible range at $W=h$ is $3.3\times10^{-7}\le\delta_a\le2.03\times10^{-5}$
+(S087.S7).
+
+\paragraph{The lengths.}
+\begin{itemize}
+\item $W$, the width of the ice-gas interface. The $\phi$ profile spans
+  $2\ln19\,W/\sqrt2\approx4.16\,W$ between the levels 0.05 and 0.95 [methods
+  draft, Section~3]. Bounds: $h\le W\le$ the smallest of a curvature, a
+  heat-jump, a Gibbs-Thomson gas-gradient and a coupling bound
+  [M: W]. Value $W=h$.
+\item $\xi_g$, the width of the sharpened wall indicator $S$. Bounds:
+  $\max(h,\text{contact-angle bound})\le\xi_g\le\min(\epsilon_q\ell_T/(2m_{ra}),\,b_{min}/x_{leak})$.
+  The upper bounds limit the heat resistance of grain-air walls and the vapor
+  leak through grains [M: xi\_g]. Value $\xi_g=h$.
+\item $\ell_s$, the smoothing length of $\psi_s$. Bounds:
+  $\max(h,\xi_g)\le\ell_s\le\min(\sqrt{hR_{g,min}},\ell_{st},\ell_{sl})$. The
+  first upper bound limits the shift of curved walls by smoothing
+  [M: ell\_s]. Value $\ell_s=\sqrt{hR_{g,min}}=0.6124\,\mu$m, which gives
+  $m=4.0825$ (S087.S8).
+\item $h$, the mesh spacing, the smallest chosen length with one element per
+  length: $h=0.15\,\mu$m, $600\times320$ square elements on
+  $90\times48\,\mu$m [M note 5].
+\end{itemize}
+Over $-80$, $-40$ and $0\,^\circ$C, the admissible ranges are
+$W\in[0.150,0.1859]\,\mu$m and $\xi_g\in[0.150,0.1665]\,\mu$m (derivation
+notes of S107, step S3). Three lower bounds on $\xi_g$ (contact-angle trend,
+grain curvature, contact foot) are left out and treated as minimum sizes of
+the test geometry [M note 3].
+
+%======================================================================
+\section{How the equations were built}
+\begin{enumerate}
+\item \textbf{Sharp-interface problem (S038).} We wrote the target problem.
+  Vapor diffuses in the gas with the mole-fraction flux
+  $-(D_v/T)\nabla(\rho_vT)$. Each phase has its own energy balance, with ice
+  at $T_{ref}$ as the zero of energy. At the ice surface, Gibbs-Thomson with
+  Hertz-Knudsen kinetics holds at the local temperature, together with the water jump
+  $(\rho_i-\rho_v)v_n+\mathbf j_v\cdot\mathbf n=0$ and a Stefan condition that
+  carries $(\rho_ic_i-C_g)(T-T_{ref})v_n$. Grain surfaces carry no vapor flux,
+  and Young's law holds at the contact line.
+\item \textbf{Diffuse-interface equations (S039).} We chose an Allen-Cahn
+  equation for $\phi$ with the tilt $\lambda_cg'(\phi)U$, $g'=30\phi^2(1-\phi)^2$
+  and a growth limiter. The water and energy balances are written in
+  conservation form, so both are conserved exactly. The water flux had an
+  antitrapping current. First-touch arguments keep $0\le\phi\le1$ and
+  $\rho_v\ge0$ for the continuous equations.
+\item \textbf{Thin-interface analysis (S040, S041).} A one-sided asymptotic
+  analysis of the alloy type matched the diffuse equations to the
+  sharp problem. It gave $\lambda_c=\sqrt2W/(6d_0)$ from the curvature term
+  (S041.S11), $\tau_\phi$ from the kinetic term (S041.S12), the antitrapping
+  coefficient $1/\sqrt2$, and $a_k=0.5539003$. S040 also treated a
+  temperature that varies across the interface. It gave the temperature-jump
+  coefficient $-3.35209$ and a latent term in $\tau_\phi$ (S040.S12). The
+  model's $\tau_\phi$ has the S041 form without that term [M: tau\_S041].
+\item \textbf{Grains (S043).} We added grains by the smoothed-boundary method. A
+  screened Poisson smoothing of the mask gives the indicator. The storage is
+  weighted by $w$ with the floor $\delta_w$, and the fluxes and driving forces by
+  the indicator. The energy includes grain properties. With no grains the
+  equations reduce term by term to S039 (S043.S7). Conservation and the bounds
+  carry over (S043.S8, S043.S9).
+\item \textbf{Wetting (S046, S047).} We added a wall energy that imposes
+  Young's angle. S047 showed that the wetted equation is a gradient flow
+  (S047.S1). It also showed that no flat gas film between ice and a flat wall
+  is stationary for $0^\circ<\theta<180^\circ$, at saturation, without the
+  limiter and with the exact $|\nabla S|$ (S047.S2, S047.S3). S046 is cited from
+  the methods draft; we did not reopen it.
+\item \textbf{Antitrapping replaced (S078).} The antitrapping current required
+  $\partial_t\phi$ in the flux and an extra field. We replaced it with the
+  normal-enhanced mobility tensor $\mathsf M$ (S078.S1). This kept $\lambda_c$
+  and shifted the kinetic constant to $a_e=a_k-\pi\delta_a/4$ (S078.S6). We
+  added a floor $\rho_{fl}$ to the limiter (S078.S10) and dropped the
+  $\partial_t\phi$ field (S078.S12).
+\item \textbf{Resolution and values (S085, S087, S091).} S085 computed the
+  budget of unknowns for four fields and the largest mesh of square elements within it ($600\times320$
+  elements, $h=0.15\,\mu$m, 775{,}376 unknowns); S087.S8 adopted that mesh.
+  S087 also recomputed $a_k$, derived $c_g=30$ from $g(1)-g(0)=1$, refit $Q$,
+  and set the admissible ranges of $\epsilon_v$, $\delta_w$ and $\delta_a$. It
+  introduced the mesh rule $\xi_g\ge h$, chose $W=\xi_g=h$ and
+  $\ell_s=0.6124\,\mu$m, and floored $|\nabla S|$. S091 showed
+  $\partial_t\psi_s=0$, wrote the storage derivatives by the chain rule
+  ($H_g=1$), and fixed $C_g$ at $T_0$ and the coefficients $G_g$, $m_{ra}$ and the
+  leak lengths. The sharpening $S_m$ and $\ell_s$ come from S049, which these
+  steps cite and which we did not open.
+\item \textbf{Model file (S107).} S107 assembled the S078 equations with the S087 values and
+  the S091 time derivatives into the model file. Its checks confirm units, finite
+  output maps, and that the equations equal the S078/S087 forms
+  (derivation notes of S107, steps S5 to S8).
+\end{enumerate}
+
+%======================================================================
+\section{Closing note}
+This document describes the model as derived through S107. The repair stage
+of run 3, now under way, is redesigning the grain treatment, including how the
+ice field behaves inside grains. Section~\ref{sec:grain} and the
+grain-weighted terms of Sections~\ref{sec:phi} and~\ref{sec:balances} will
+change. The methods draft reports that none of the grain properties has
+passed a test yet, and that in a closed-box test with a grain $\phi$ left
+$[0,1]$ next to the grain wall (methods draft, Status).
+
+\paragraph{Not checked here.} We did not open Moure and Fu's Supporting
+Information. We therefore did not check the expressions for $M_{sub}$ and
+$\alpha_{sub}$, their reduction to two phases, their values of $D_{v0}$ and the $P_{vs}$
+coefficients, or whether their coefficients depend on temperature. We did not
+reopen steps S046, S049 or \texttt{parameters.json}; the values in the tables
+are those of the model file. The units given for $M_0$ in Moure and Fu's model
+are our dimensional reading, not a printed statement.
+
+%======================================================================
+\section{Symbols}
+Values are from the model file [M: params]. A ``condition'' is set for each
+simulation. MF denotes a symbol of Moure and Fu (2024).
+
+\begin{table}[h!]
+\centering\small
+\caption{Fields, fractions and model functions.}
+\begin{tabular}{@{}p{2.3cm}p{8.2cm}p{4.2cm}@{}}
+\toprule
+Symbol & Meaning & Units; value or rule\\
+\midrule
+$\phi$ & ice phase field in the pore space & 1; in $[0,1]$\\
+$\rho_v$ & vapor density per unit gas volume & kg\,m$^{-3}$; in $[0,\rho_i]$\\
+$T$ & temperature (\texttt{T\_K}) & K\\
+$\psi_s$ & smoothed pore indicator, Eq.~\eqref{eq:psi} & 1; in $[0,1]$\\
+$P_m$ & pore mask (\texttt{pore\_mask}) & 1; 1 pore, 0 grain\\
+$S$ & sharpened wall indicator $S_m(\psi_s)$, Eq.~\eqref{eq:Sm} & 1\\
+$\phi_i,\phi_a,\phi_s$ & ice, air (gas), grain volume fractions, Eq.~\eqref{eq:fractions} & 1\\
+$w$ & storage weight $\delta_w+(1-\delta_w)S$ & 1\\
+$a_g$ & gas factor, Eq.~\eqref{eq:weights} & 1\\
+$|\nabla S|_n$ & floored norm of $\nabla S$ & m$^{-1}$\\
+$U$ & supersaturation $\rho_v/\rho_{vs}-1$ & 1\\
+$f'$, $g'$ & $2\phi(1-\phi)(1-2\phi)$; $c_g\phi^2(1-\phi)^2$ & 1\\
+$\mathsf M$, $\mathbf J$ & vapor mobility tensor; water flux per gas-weighted area, Eq.~\eqref{eq:J} & 1; kg\,m$^{-2}$\,s$^{-1}$\\
+$G_{lim}$ & growth limiter, Eq.~\eqref{eq:glim} & s$^{-1}$\\
+$C$, $k$ & volumetric heat capacity; conductivity, Eq.~\eqref{eq:Ck} & J\,m$^{-3}$\,K$^{-1}$; W\,m$^{-1}$\,K$^{-1}$\\
+$\rho_{vs}(T)$ & saturation vapor density, $m_wP_{vs}/(k_BT)$ & kg\,m$^{-3}$\\
+$P_{vs}(T)$ & $P_1\exp(k_{p0}/T+k_{p1}+k_{p2}T+k_{p3}T^2+k_{p4}T^3+k_{p5}\ln(T/T_1))$ & Pa\\
+$D_v(T)$ & vapor diffusivity in air, $D_{v0}(T/T_{v0})^{n_v}$ & m$^2$\,s$^{-1}$\\
+$d_0(T)$ & capillary length $\gamma_{iv}m_w/(\rho_ik_BT)$ & m\\
+$\beta_{sub}(T)$ & Hertz-Knudsen coefficient $\sqrt{2\pi m_w/(k_BT)}/\alpha_c$ & s\,m$^{-1}$\\
+$\lambda_c$ & coupling constant $\sqrt2W/(6d_0)$ & 1\\
+$\tau_\phi$ & relaxation time $\tau_\phi^{(0)}/Q(\bar s)$, Eq.~\eqref{eq:tau0} & s\\
+$Q$, $\bar s$ & traveling-wave ratio fit; clipped tilt $\lambda_cU$ & 1\\
+$C_g$ & air heat capacity $p_aM_ac_a/(k_BN_AT_0)$ & J\,m$^{-3}$\,K$^{-1}$\\
+$\epsilon_\rho$, $\rho_{fl}$ & $d_0(T_0)/(n_\rho R_{ref})$; $\epsilon_\rho\rho_{vs}$ & 1; kg\,m$^{-3}$\\
+\midrule
+$M_0$ & mobility, Eq.~\eqref{eq:M0}: $\sqrt2W/(3\tau_\phi)$ & m\,s$^{-1}$\\
+$\alpha_{sub}$ & sublimation rate, Eq.~\eqref{eq:asub}: $c_g\lambda_c\rho_i/(\tau_\phi\rho_{vs})$ & s$^{-1}$\\
+$\varepsilon$ & MF interface width; here $W/\sqrt2$ & m\\
+$\Sigma$ & MF surface-tension coefficient; here $2\gamma_{iv}$ & J\,m$^{-2}$\\
+$\mathcal F_S$ & free energy, Eq.~\eqref{eq:FS} & J (per unit length in 2D)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering\small
+\caption{Material constants and run conditions.}
+\begin{tabular}{@{}p{2.3cm}p{6.7cm}p{5.7cm}@{}}
+\toprule
+Symbol & Meaning & Value\\
+\midrule
+$\rho_i$ & ice density & 919 kg\,m$^{-3}$\\
+$c_i$ & specific heat of ice & 1960 J\,kg$^{-1}$\,K$^{-1}$\\
+$k_i$ & conductivity of ice & 2.29 W\,m$^{-1}$\,K$^{-1}$\\
+$k_a$ & conductivity of pore air & 0.02 W\,m$^{-1}$\,K$^{-1}$\\
+$c_a$ & specific heat of air at constant pressure & 1044 J\,kg$^{-1}$\,K$^{-1}$\\
+$M_a$ & molar mass of dry air & 0.0289644 kg\,mol$^{-1}$\\
+$p_a$ & pore gas pressure & 101325 Pa\\
+$\rho_r$ & grain (basalt) density & 2900 kg\,m$^{-3}$\\
+$c_r$ & grain specific heat & 840 J\,kg$^{-1}$\,K$^{-1}$\\
+$k_r$ & grain conductivity & 1.7 W\,m$^{-1}$\,K$^{-1}$\\
+$L_{sub}$ & latent heat of sublimation & $2.83\times10^6$ J\,kg$^{-1}$\\
+$\gamma_{iv}$ & ice-vapor surface energy & 0.109 J\,m$^{-2}$\\
+$m_w$ & mass of a water molecule & $2.9915\times10^{-26}$ kg\\
+$k_B$ & Boltzmann constant & $1.380649\times10^{-23}$ J\,K$^{-1}$\\
+$N_A$ & Avogadro constant & $6.02214076\times10^{23}$ mol$^{-1}$\\
+$P_1$, $T_1$ & unit prefactors of the $P_{vs}$ law & 1 Pa; 1 K\\
+$k_{p0},\dots,k_{p5}$ & $P_{vs}$ coefficients & $-5865$ K; 22.24; 0.01375 K$^{-1}$; $-3.403\times10^{-5}$ K$^{-2}$; $2.697\times10^{-8}$ K$^{-3}$; 0.6918\\
+$D_{v0}$, $T_{v0}$, $n_v$ & diffusivity law (\texttt{D\_wa0}, \texttt{T\_wa0}, \texttt{n\_wa}) & $2.178\times10^{-5}$ m$^2$\,s$^{-1}$; 273.15 K; 1.81\\
+$T_0$ & run temperature and energy reference (not MF's $T_0=273.15$) & condition, $-80$ to $0\,^\circ$C\\
+$\alpha_c$ & condensation coefficient & condition, $10^{-4}$ to 1\\
+$\theta$ & Young contact angle of ice on grain & condition, $20^\circ$ to $160^\circ$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering\small
+\caption{Numerical constants and lengths.}
+\begin{tabular}{@{}p{2.3cm}p{8.2cm}p{4.2cm}@{}}
+\toprule
+Symbol & Meaning & Value or rule\\
+\midrule
+$\delta_w$ & storage-weight floor & $10^{-6}$\\
+$\delta_a$ & gas-factor, projector and $|\nabla S|$ floor & $10^{-5}$\\
+$c_g$ & tilt factor, $g(1)-g(0)=1$ & 30\\
+$a_k$; $a_e$ & thin-interface kinetic constant; with projector shift & 0.5539003; $a_k-\pi\delta_a/4$\\
+$q_2,q_4,q_6,q_8$ & coefficients of $Q(s)$ & 1.9582; $-7.5986$; 24.7965; $-34.8477$\\
+$s_{cap}$ & tilt clip and fit range & 0.5\\
+$\epsilon_v$ & limiter threshold & $10^{-3}$\\
+$n_\rho$, $R_{ref}$ & limiter floor constants & 100; 24 $\mu$m\\
+$T_{off}$ & Celsius offset & 273.15 K\\
+$h$ & mesh spacing & 0.15 $\mu$m\\
+$W$ & ice-gas interface width & $h$\\
+$\xi_g$ & width of $S$ at a wall & $h$\\
+$\ell_s$ & smoothing length of $\psi_s$ & $\sqrt{hR_{g,min}}=0.6124\,\mu$m\\
+$m$ & sharpening exponent $\ell_s/\xi_g$ & 4.0825\\
+$R_{g,min}$ & smallest grain radius & 2.5 $\mu$m\\
+$\epsilon_\chi$, $R_{min}$ & curvature tolerance; smallest ice radius & 0.04; 2.5 $\mu$m\\
+$\epsilon_q$, $\ell_T$ & heat-flux tolerance; thinnest gas layer & 0.05; 25 $\mu$m\\
+$J_k$, $G_g$, $m_{ra}$ & jump, gas-gradient, wall-resistance coefficients & 3.352; 3.36120802; 3.75318304\\
+$U_{i,max}$ & largest interface supersaturation & 0.008\\
+$\chi_c$ & ice curvature at a contact line & $2\times10^5$ m$^{-1}$\\
+$b_{min}$, $x_{leak}$ & thinnest grain or throat; leak-law root & 5 $\mu$m; 15.614\\
+$\ell_{st}$, $\ell_{sl}$ & thin-feature and leak bounds on $\ell_s$ & 1.598 $\mu$m; 2.508 $\mu$m\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

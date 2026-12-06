@@ -1,0 +1,71 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "phi",
+      "T",
+      "rho_v"
+    ]
+  },
+  "checks": [
+    {
+      "check": "fields include T and rho_v (the tests fix them by name)",
+      "pass": true,
+      "details": [
+        "phi",
+        "T",
+        "rho_v"
+      ]
+    },
+    {
+      "check": "every physical number is a value from parameters.json",
+      "pass": false,
+      "details": [
+        "functions.cos_theta: 3.141592653589793",
+        "functions.cos_theta: 180"
+      ]
+    },
+    {
+      "check": "every quantity that depends on eps is named in a derivation step given as input",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "the interface width eps is read from the solver; 'from' names only eps, temp0, phase_lo, phase_hi",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip",
+      "pass": true,
+      "details": "worst relative error 1.15e-16 over 20 random states"
+    },
+    {
+      "check": "ice + gas = psi",
+      "pass": true,
+      "details": "worst |ice + gas - psi| = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (psi = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "9 of 9 steps; [{'step': 'S1', 'function': 'check_params', 'rerun_ok': True, 'rerun_printed': \"PARAMS: 26 valued params, all equal to parameters.json: True; from-solver: ['eps', 'phase_lo', 'phase_hi']\\nPARAMS: bare numbers in functions and equations: ['1', '180', '2', '3', '3.141592653589793']\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_equations', 'rerun_ok': True, 'rerun_printed': 'EQ phi: model residual - S015 result_expr = 0\\nEQ T: model residual - S016 result_expr = 0\\nEQ rho_v: model residual - S014 result_expr = 0\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_functions', 'rerun_ok': True, 'rerun_printed': 'FUNC rho_vs - S022: 0\\nFUNC D_v - S013 S12: 0\\nFUNC lambda_phi - S015 S11: 0 ; tau_phi - S015 S11: 0\\nFUNC rho_vs(-20 C) = 8.4868527712e-04 (parameters.json 8.4868527712e-04); rho_vs(0 C) = 5.0472491172e-03 (rho_v test_range hi 5.0472491170e-03)\\nFUNC lambda_phi = 4.5781e+09, tau_phi = 5.8604e+03 s at parameters.json eps; cos_theta = 6.123e-17\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_units', 'rerun_ok': True, 'rerun_printed': \"UNITS phi: 4 F0 terms all -> {'dimensionless'} ; F1 -> meter ; div F1 -> dimensionless\\nUNITS T: 3 "
+    }
+  ],
+  "exit": 1
+}

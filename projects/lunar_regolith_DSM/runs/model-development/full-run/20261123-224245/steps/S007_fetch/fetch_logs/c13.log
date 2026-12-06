@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "yang_2023_b568",
+  "doi": "10.1016/j.jcp.2023.112345",
+  "title": "Modified multi-phase diffuse-interface model for compound droplets in contact with solid",
+  "year": 2023,
+  "copy_sha256": "166c65b2dac77b39e46a518216ce853933da13398131b857ac1647b02be7c03e",
+  "content": "library/papers/yang_2023_b568/content/166c65b2dac77b39",
+  "exists": false
+ }
+}
+{
+ "paper_id": "yang_2023_b568",
+ "doi": "10.1016/j.jcp.2023.112345",
+ "copy_sha256": "166c65b2dac77b39e46a518216ce853933da13398131b857ac1647b02be7c03e",
+ "pages": 16,
+ "equations": 41,
+ "numbered_equations": 33,
+ "headings": 26,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 0,
+ "seconds": 202.7,
+ "event": {
+  "time": "2026-11-23T23:08:53",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "yang_2023_b568",
+  "doi": "10.1016/j.jcp.2023.112345",
+  "copy_sha256": "166c65b2dac77b39e46a518216ce853933da13398131b857ac1647b02be7c03e",
+  "card_sha256": "102f11d9316d7dbff40d843de756d6d62f1d698061081e1c10f8c62f12dcebdf",
+  "manifest_sha256": "676f6972885f9be8cbdf85f89a4add320b75d073b3f567d96d546ca8cb38753e",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

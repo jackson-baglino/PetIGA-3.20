@@ -1,0 +1,430 @@
+{
+  "status": "done",
+  "result_expr": "",
+  "result_latex": "\\begin{aligned}&\\phi:\\ \\psi\\partial_t\\phi-\\tfrac{2}{\\tau}\\psi\\phi(1-\\phi)(2\\phi-1)-2\\alpha_{src}\\psi\\tfrac{\\rho_{vs}^0}{\\rho_i}\\sigma\\phi^2(1-\\phi)^2-\\tfrac{2\\epsilon}{\\tau}|\\nabla\\psi|\\cos\\theta\\,\\phi(1-\\phi)-\\nabla\\cdot\\big(\\tfrac{2\\epsilon^2}{\\tau}\\psi\\nabla\\phi\\big)=0\\\\&T:\\ C(\\phi,\\psi)\\partial_tT+(T+T_{abs0}-T_0)(C_i-C_a)\\psi\\partial_t\\phi-\\rho_iL\\psi\\partial_t\\phi-\\nabla\\cdot\\big(k(\\phi,\\psi)\\nabla T\\big)=0\\\\&\\rho_v:\\ (\\rho_i-\\rho_v)\\psi\\partial_t\\phi+\\psi(1-\\phi)\\partial_t\\rho_v-\\nabla\\cdot\\big(\\psi(1-\\phi)D_v\\nabla\\rho_v\\big)=0\\end{aligned}",
+  "symbols": [
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "field: ice fraction of the pore space (1 ice, 0 gas)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "psi",
+      "latex": "\\psi",
+      "meaning": "fixed aux field: 1 in pore space, 0 in grain",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "T",
+      "latex": "T",
+      "meaning": "field: temperature in degrees C; its unit string in model.json is 'K', as in model_example.json, so pint sees only temperature differences",
+      "units": "K",
+      "typical": -20
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "field: vapor density in the gas",
+      "units": "kg m^-3",
+      "typical": 0.00085
+    },
+    {
+      "name": "T_abs0",
+      "latex": "T_{abs0}",
+      "meaning": "0 degrees C in kelvin (parameters.json T_abs0); this is the work order's T_offset",
+      "units": "K",
+      "typical": 273.15
+    },
+    {
+      "name": "T0",
+      "latex": "T_0",
+      "meaning": "reference temperature (parameters.json T0)",
+      "units": "K",
+      "typical": 253.15
+    },
+    {
+      "name": "T_K",
+      "latex": "T_K",
+      "meaning": "helper function, absolute temperature T + T_abs0",
+      "units": "K",
+      "typical": 253.15
+    },
+    {
+      "name": "Esat",
+      "latex": "\\mathcal{E}(T)",
+      "meaning": "helper function p_vs(T)/p_vs(T_0), the ASHRAE law normalized at T_0",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "rho_vsI",
+      "latex": "\\rho_{vsI}(T)",
+      "meaning": "helper function: saturation vapor density over flat ice at T",
+      "units": "kg m^-3",
+      "typical": 0.00085
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}^0",
+      "meaning": "saturation vapor density at T_0 (parameters.json rho_vs)",
+      "units": "kg m^-3",
+      "typical": 0.00085
+    },
+    {
+      "name": "supersat",
+      "latex": "\\sigma",
+      "meaning": "helper function: supersaturation (rho_v - rho_vsI)/rho_vsI",
+      "units": "1",
+      "typical": 0.001
+    },
+    {
+      "name": "Cvol",
+      "latex": "C(\\phi,\\psi)",
+      "meaning": "helper function: volume-fraction sum of rho c",
+      "units": "J m^-3 K^-1",
+      "typical": 901320
+    },
+    {
+      "name": "kmix",
+      "latex": "k(\\phi,\\psi)",
+      "meaning": "helper function: blended conductivity",
+      "units": "W m^-1 K^-1",
+      "typical": 1.15
+    },
+    {
+      "name": "cos_theta",
+      "latex": "\\cos\\theta",
+      "meaning": "scalar parameter: cosine of the contact angle theta = 90 degree; not in parameters.json",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "ice density",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "L_sub",
+      "latex": "L",
+      "meaning": "latent heat of sublimation",
+      "units": "J kg^-1",
+      "typical": 2830000
+    },
+    {
+      "name": "C_i",
+      "latex": "C_i",
+      "meaning": "volumetric heat capacity of ice",
+      "units": "J m^-3 K^-1",
+      "typical": 1801240
+    },
+    {
+      "name": "C_a",
+      "latex": "C_a",
+      "meaning": "volumetric heat capacity of air",
+      "units": "J m^-3 K^-1",
+      "typical": 1400
+    },
+    {
+      "name": "C_g",
+      "latex": "C_g",
+      "meaning": "volumetric heat capacity of grain",
+      "units": "J m^-3 K^-1",
+      "typical": 2436000
+    },
+    {
+      "name": "k_i",
+      "latex": "k_i",
+      "meaning": "conductivity of ice",
+      "units": "W m^-1 K^-1",
+      "typical": 2.29
+    },
+    {
+      "name": "k_a",
+      "latex": "k_a",
+      "meaning": "conductivity of air",
+      "units": "W m^-1 K^-1",
+      "typical": 0.02
+    },
+    {
+      "name": "k_g",
+      "latex": "k_g",
+      "meaning": "conductivity of grain",
+      "units": "W m^-1 K^-1",
+      "typical": 1.7
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v",
+      "meaning": "vapor diffusivity in air at T_0",
+      "units": "m^2 s^-1",
+      "typical": 1.9e-05
+    },
+    {
+      "name": "rho_a",
+      "latex": "\\rho_a",
+      "meaning": "air density",
+      "units": "kg m^-3",
+      "typical": 1.341
+    },
+    {
+      "name": "b_vs",
+      "latex": "b",
+      "meaning": "molar-mass ratio in the ASHRAE humidity ratio",
+      "units": "1",
+      "typical": 0.62
+    },
+    {
+      "name": "ashrae_K0",
+      "latex": "K_0",
+      "meaning": "ASHRAE coefficient 0",
+      "units": "K",
+      "typical": -5865
+    },
+    {
+      "name": "ashrae_K2",
+      "latex": "K_2",
+      "meaning": "ASHRAE coefficient 2",
+      "units": "K^-1",
+      "typical": 0.01375
+    },
+    {
+      "name": "ashrae_K3",
+      "latex": "K_3",
+      "meaning": "ASHRAE coefficient 3",
+      "units": "K^-2",
+      "typical": -3.4e-05
+    },
+    {
+      "name": "ashrae_K4",
+      "latex": "K_4",
+      "meaning": "ASHRAE coefficient 4",
+      "units": "K^-3",
+      "typical": 2.7e-08
+    },
+    {
+      "name": "ashrae_K5",
+      "latex": "K_5",
+      "meaning": "ASHRAE coefficient 5",
+      "units": "1",
+      "typical": 0.6918
+    },
+    {
+      "name": "eps",
+      "latex": "\\epsilon",
+      "meaning": "interface parameter",
+      "units": "m",
+      "typical": 8.6e-07
+    },
+    {
+      "name": "tau_sub",
+      "latex": "\\tau",
+      "meaning": "phase-field relaxation time",
+      "units": "s",
+      "typical": 5858
+    },
+    {
+      "name": "alpha_src",
+      "latex": "\\alpha_{src}",
+      "meaning": "coupling rate",
+      "units": "s^-1",
+      "typical": 781519
+    },
+    {
+      "name": "F0",
+      "latex": "F_0",
+      "meaning": "time and source part of an equation (1/s for phi, W m^-3 for T, kg m^-3 s^-1 for rho_v)",
+      "units": "varies",
+      "typical": 0
+    },
+    {
+      "name": "F1",
+      "latex": "\\mathbf{F}_1",
+      "meaning": "flux part of an equation (m/s for phi, W m^-2 for T, kg m^-2 s^-1 for rho_v)",
+      "units": "varies",
+      "typical": 0
+    },
+    {
+      "name": "R",
+      "latex": "R",
+      "meaning": "residual F0 - div F1 of an equation",
+      "units": "varies",
+      "typical": 0
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Temperature units without offsets",
+      "why": "S019 failed the code generator's pint check. To avoid offset-unit arithmetic, $T$ and every temperature parameter get the unit string 'K', as model_example.json does for T and temp0. Every absolute temperature is the helper $T_K=T+T_{abs0}$, with $T_{abs0}$ from parameters.json. Every other temperature appears only in the plain difference $T_K-T_0$.",
+      "from": [
+        "given",
+        "A1"
+      ],
+      "operation": "declare units as in model_example.json; define helper T_K",
+      "latex": "T_K=T+T_{abs0}\\ [\\mathrm{K}],\\qquad T_K-T_0\\ [\\mathrm{K}]",
+      "check": {
+        "function": "check_units",
+        "printed": "function T_K -> kelvin declared K same: True; to_contract T -> kelvin"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Saturation law with dimensionless exp and log",
+      "why": "This is the S018 result, written with $T_K$. Each exponent term is dimensionless once $K_0$ is in K, $K_2$ in K$^{-1}$, $K_3$ in K$^{-2}$ and $K_4$ in K$^{-3}$ (S018 A3). The log argument is $T_K/T_0$.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "substitution of S1 into the S018 result",
+      "latex": "\\mathcal{E}=\\exp\\Big[K_0\\big(\\tfrac{1}{T_K}-\\tfrac{1}{T_0}\\big)+K_2(T_K-T_0)+K_3(T_K^2-T_0^2)+K_4(T_K^3-T_0^3)+K_5\\ln\\tfrac{T_K}{T_0}\\Big],\\quad \\rho_{vsI}=\\frac{\\rho_ab\\rho_{vs}^0\\mathcal{E}}{\\rho_ab+\\rho_{vs}^0(1-\\mathcal{E})}",
+      "check": {
+        "function": "check_rho_vsI",
+        "printed": "model rho_vsI - S018 law = 0; vs solver law at -40..-5 C: rel <= 2.2e-15; rho_vsI(-20) - rho_vs = 5.4e-19; check_units: Esat exponent terms all dimensionless; exp/log arguments dimensionless"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Material helpers",
+      "why": "These helpers hold only fields, aux and params: the supersaturation $\\sigma$ (S017 S4), the heat capacity $C$ (S015 S2) and the conductivity $k$ (S015 S3). Time derivatives and $|\\nabla\\psi|$ are kept inline in the equations, because the schema lists only fields, aux, params and coordinates for functions.",
+      "from": [
+        "S2",
+        "given"
+      ],
+      "operation": "definitions from S015 and S017",
+      "latex": "\\sigma=\\frac{\\rho_v-\\rho_{vsI}}{\\rho_{vsI}},\\quad C=\\psi\\phi C_i+\\psi(1-\\phi)C_a+(1-\\psi)C_g,\\quad k=\\psi\\phi k_i+\\psi(1-\\phi)k_a+(1-\\psi)k_g",
+      "check": {
+        "function": "check_units",
+        "printed": "supersat dimensionless; Cvol joule/kelvin/meter**3; kmix watt/kelvin/meter; all match declared units"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "phi equation",
+      "why": "This is S017 S12, with $\\cos\\theta$ as the scalar parameter cos_theta (S018 S9) and $\\rho_{vs}(T)$ as the S2 helper. $F_0$ is in s$^{-1}$ and $\\mathbf{F}_1$ in m s$^{-1}$.",
+      "from": [
+        "S2",
+        "S3",
+        "given"
+      ],
+      "operation": "transcription of S017 S12",
+      "latex": "F_0=\\psi\\partial_t\\phi-\\tfrac{2}{\\tau}\\psi\\phi(1-\\phi)(2\\phi-1)-2\\alpha_{src}\\psi\\tfrac{\\rho_{vs}^0}{\\rho_i}\\sigma\\phi^2(1-\\phi)^2-\\tfrac{2\\epsilon}{\\tau}|\\nabla\\psi|\\cos\\theta\\,\\phi(1-\\phi),\\quad \\mathbf{F}_1=\\tfrac{2\\epsilon^2}{\\tau}\\psi\\nabla\\phi",
+      "check": {
+        "function": "check_phi",
+        "printed": "model residual - S017 result (rho_vsI from S018, cosd(theta) -> cos_theta) = 0; check_units: phi F0 4 terms all 1/second; F1 meter/second; div F1 1/second"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Energy equation",
+      "why": "This is S015 S7 per unit volume, with $T+T_{abs0}-T_0$ written as $T_K-T_0$. $F_0$ is in W m$^{-3}$, and $\\mathbf{F}_1=k\\nabla T$ is in W m$^{-2}$ (the physical heat flux is $-\\mathbf{F}_1$).",
+      "from": [
+        "S1",
+        "S3",
+        "given"
+      ],
+      "operation": "transcription of S015 S7",
+      "latex": "F_0=C\\,\\partial_tT+(T_K-T_0)(C_i-C_a)\\psi\\partial_t\\phi-\\rho_iL\\psi\\partial_t\\phi,\\quad \\mathbf{F}_1=k\\nabla T",
+      "check": {
+        "function": "check_energy",
+        "printed": "model residual - S015 result = 0; check_units: T F0 3 terms all watt/meter**3; F1 watt/meter**2; div F1 watt/meter**3"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Water equation",
+      "why": "This is S014 S10 per unit volume. $F_0$ is in kg m$^{-3}$ s$^{-1}$, and $\\mathbf{F}_1$ is in kg m$^{-2}$ s$^{-1}$ (the physical vapor flux is $-\\mathbf{F}_1$).",
+      "from": [
+        "given"
+      ],
+      "operation": "transcription of S014 S10",
+      "latex": "F_0=(\\rho_i-\\rho_v)\\psi\\partial_t\\phi+\\psi(1-\\phi)\\partial_t\\rho_v,\\quad \\mathbf{F}_1=\\psi(1-\\phi)D_v\\nabla\\rho_v",
+      "check": {
+        "function": "check_water",
+        "printed": "model residual - S014 result = 0; check_units: rho_v F0 2 terms all kilogram/meter**3/second; F1 kilogram/meter**2/second"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "One phase-change rate",
+      "why": "The rate $\\psi\\partial_t\\phi$ enters each $F_0$ with the coefficients 1, $(T_K-T_0)(C_i-C_a)-\\rho_iL$ and $\\rho_i-\\rho_v$. So the phi equation sets one rate, and that rate drives the energy and water equations (S017 S13).",
+      "from": [
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "operation": "differentiate each F0 with respect to $\\psi\\partial_t\\phi$",
+      "latex": "\\frac{\\partial F_0^{\\phi}}{\\partial(\\psi\\partial_t\\phi)}=1,\\ \\frac{\\partial F_0^{T}}{\\partial(\\psi\\partial_t\\phi)}=(T_K-T_0)(C_i-C_a)-\\rho_iL,\\ \\frac{\\partial F_0^{\\rho_v}}{\\partial(\\psi\\partial_t\\phi)}=\\rho_i-\\rho_v",
+      "check": {
+        "function": "check_same_rate",
+        "printed": "phi: 1 ; T: C_a*T0 - C_a*T_K - C_i*T0 + C_i*T_K - L_sub*rho_i ; rho_v: rho_i - rho_v"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Contract translation",
+      "why": "The contract maps the fields as choice.json and S019 did. The ice and gas fractions add up to $\\psi$, and the inverse map $\\phi=\\text{ice}/\\psi$ returns the fields exactly wherever $\\psi>0$.",
+      "from": [
+        "given"
+      ],
+      "operation": "definition and substitution round trip",
+      "latex": "\\text{ice}=\\psi\\phi,\\ \\text{gas}=\\psi(1-\\phi),\\ \\phi=\\text{ice}/\\psi,\\ \\text{ice}+\\text{gas}=\\psi",
+      "check": {
+        "function": "check_contract",
+        "printed": "ice + gas - psi = 0; round trip symbolic {phi: 0, T: 0, rho_v: 0}; numeric max error over 1000 states (psi in [1e-3,1]): 0"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Parameters and names",
+      "why": "Every numeric parameter is checked against parameters.json. The only one missing is cos_theta, which equals $\\cos 90^\\circ=0$ from parameters.json theta. temp0, phase_lo and phase_hi are solver values given through 'from'. The check also covers names (no Python keywords, no leading underscore, no duplicates), undeclared tokens and allowed functions.",
+      "from": [
+        "given"
+      ],
+      "operation": "compare with parameters.json; token scan",
+      "latex": "\\cos\\theta=\\cos(90^\\circ)=0\\ (\\text{not in parameters.json})",
+      "check": {
+        "function": "check_params",
+        "printed": "all 24 valued params equal parameters.json except cos_theta=0 NOT IN parameters.json; check_schema: bad names [], duplicates False, undeclared tokens [], jsonschema not installed (schema validation not run)"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Reduction at psi = 1",
+      "why": "With $\\psi=1$ and $\\nabla\\psi=0$, the wetting term and the grain terms vanish. What remains is the S017 S7, S015 and S014 pore equations.",
+      "from": [
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "operation": "substitute $\\psi=1$, $\\nabla\\psi=0$",
+      "latex": "R_\\phi|_{\\psi=1}=\\partial_t\\phi-\\tfrac{2}{\\tau}\\phi(1-\\phi)(2\\phi-1)-2\\alpha_{src}\\tfrac{\\rho_{vs}^0}{\\rho_i}\\sigma\\phi^2(1-\\phi)^2-\\tfrac{2\\epsilon^2}{\\tau}\\nabla^2\\phi",
+      "check": {
+        "function": "check_reduction",
+        "printed": "phi: F0=-2*alpha_src*phi**2*rho_vs*supersat*(1-phi)**2/rho_i - 2*phi*(1-phi)*(2*phi-1)/tau_sub + phi_t; T: F0=Cvol*T_t - L_sub*phi_t*rho_i + phi_t*(C_i-C_a)*(T_K-T0); rho_v: F0=phi_t*(rho_i-rho_v)+rho_v_t*(1-phi)"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm, around $-20\\,^\\circ$C, as in the brief. The solver holds $T$ in degrees C, and its unit string is 'K', as in model_example.json, so only temperature differences reach pint.",
+    "A2: The ASHRAE coefficients carry the units K, K$^{-1}$, K$^{-2}$, K$^{-3}$ and 1 (S018 A3). parameters.json lists them as '(see meaning)'.",
+    "A3: The solver's phase_lo and phase_hi are the physical bounds for $\\phi$. Their values are not in my inputs."
+  ],
+  "neglected": [
+    {
+      "effect": "No new terms beyond the derivations",
+      "why": "model.json holds exactly the S014, S015, S017 and S018 results (checks return a difference of 0). Their own neglected effects (temperature dependence of $D_v$, Moure & Fu time scaling, and others) carry over unchanged."
+    }
+  ],
+  "questions": [
+    "Missing from parameters.json: cos_theta. The model uses the value 0, which is $\\cos 90^\\circ$ for parameters.json theta. Please add cos_theta to parameters.json.",
+    "Not blocking: as S014, S017 and choice.json noted, the $\\phi$ and $\\rho_v$ equations degenerate where $\\psi=0$ exactly (every term vanishes), and $\\rho_v$ has no storage where $\\phi=1$. No regularizing term was derived, so none was added. If the solver's Jacobian is singular in the grain, should a term like $(1-\\psi)\\partial_t\\phi$ and $(1-\\psi)\\partial_t\\rho_v$ be derived next?",
+    "Not blocking: from_contract uses $\\phi=$ ice_fraction$/\\psi$, which is 0/0 where $\\psi=0$. The initial-state writer needs $\\psi>0$ or a stated value of $\\phi$ inside the grain.",
+    "Not checked: jsonschema is not installed here, so the schema validation itself did not run. Names, tokens and units were checked by hand-written code. The bounds use solver values phase_lo and phase_hi for $\\phi$, $[-T_{abs0}, 0]$ for $T$ (ice model, no melting), and $[0, \\rho_a]$ for $\\rho_v$. Please confirm that phase_lo and phase_hi have the intended values.",
+    "Naming: the 0 C offset is the parameter T_abs0 (the parameters.json name), used as the work order's T_offset in T_K = T + T_abs0."
+  ]
+}

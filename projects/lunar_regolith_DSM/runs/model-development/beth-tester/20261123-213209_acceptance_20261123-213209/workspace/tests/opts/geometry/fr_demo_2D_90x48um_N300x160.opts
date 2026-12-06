@@ -1,0 +1,14 @@
+# Full-run demonstration DEMO_bridge. 2D box 90 x 48 um, 300 x 160 quadratic elements (h = 0.3 um
+# = eps/2.9); 302 x 162 nodes x 3 = 146,772 unknowns = 36,693 per rank on 4 ranks.
+# Two grains (R = 20 um, gap 3 um) and an ice bridge from tests/setup_DEMO_bridge.py.
+-ic_type ice_slab
+-dim 2
+-Lx 9.0e-5
+-Ly 4.8e-5
+-Lz 0
+-Nx 300
+-Ny 160
+-Nz 1
+-periodic 0
+-eps 8.584e-7
+-delt_t 1.0e-4

@@ -1,0 +1,220 @@
+{
+ "id": "RP_CORE_150",
+ "pass": true,
+ "passed_run_test": true,
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S219_test/RP_CORE_150/runs/r3_core_box21x21um_N210x210/2026-12-05__07.42.03_r3_CA_isothermal_2e5s_md_RP_CORE_150",
+  "film_tol": 0.05,
+  "snapshots": [
+   {
+    "snapshot": "contract_00000.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 1.078026556911027e-13,
+    "gas_share_mean": 7.75658607111371e-14,
+    "ice_share_min": 0.9999999999998922,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00001.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 8.426592756904938e-14,
+    "gas_share_mean": 5.65439168355603e-14,
+    "ice_share_min": 0.9999999999999157,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00121.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.662936703425854e-13,
+    "gas_share_mean": 4.041863742923403e-13,
+    "ice_share_min": 0.9999999999995337,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00184.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.664046926450481e-13,
+    "gas_share_mean": 4.041631370662435e-13,
+    "ice_share_min": 0.9999999999995336,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00247.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.665157149475105e-13,
+    "gas_share_mean": 4.0416442802324886e-13,
+    "ice_share_min": 0.9999999999995335,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00310.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.66626737249973e-13,
+    "gas_share_mean": 4.041605551522327e-13,
+    "ice_share_min": 0.9999999999995334,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00374.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.66626737249973e-13,
+    "gas_share_mean": 4.0415732775971927e-13,
+    "ice_share_min": 0.9999999999995334,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00437.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.665157149475106e-13,
+    "gas_share_mean": 4.0416636445875693e-13,
+    "ice_share_min": 0.9999999999995335,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00500.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.66626737249973e-13,
+    "gas_share_mean": 4.041586187167247e-13,
+    "ice_share_min": 0.9999999999995334,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00563.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.665157149475106e-13,
+    "gas_share_mean": 4.04168300894265e-13,
+    "ice_share_min": 0.9999999999995335,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00627.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.66626737249973e-13,
+    "gas_share_mean": 4.041637825447462e-13,
+    "ice_share_min": 0.9999999999995334,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00690.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.666267372499732e-13,
+    "gas_share_mean": 4.0416184610923813e-13,
+    "ice_share_min": 0.9999999999995334,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   }
+  ],
+  "stored_water_change_rel": 2.3132309559105748e-10,
+  "failures": [],
+  "pass": true,
+  "exit": 0
+ },
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S219_test/RP_CORE_150/runs/r3_core_box21x21um_N210x210/2026-12-05__07.42.03_r3_CA_isothermal_2e5s_md_RP_CORE_150",
+ "wall_seconds": 1017.0,
+ "error": null,
+ "details": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S219_test/RP_CORE_150/runs/r3_core_box21x21um_N210x210/2026-12-05__07.42.03_r3_CA_isothermal_2e5s_md_RP_CORE_150",
+  "film_tol": 0.05,
+  "snapshots": [
+   {
+    "snapshot": "contract_00000.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 1.078026556911027e-13,
+    "gas_share_mean": 7.75658607111371e-14,
+    "ice_share_min": 0.9999999999998922,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00001.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 8.426592756904938e-14,
+    "gas_share_mean": 5.65439168355603e-14,
+    "ice_share_min": 0.9999999999999157,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00121.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.662936703425854e-13,
+    "gas_share_mean": 4.041863742923403e-13,
+    "ice_share_min": 0.9999999999995337,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00184.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.664046926450481e-13,
+    "gas_share_mean": 4.041631370662435e-13,
+    "ice_share_min": 0.9999999999995336,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00247.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.665157149475105e-13,
+    "gas_share_mean": 4.0416442802324886e-13,
+    "ice_share_min": 0.9999999999995335,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00310.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.66626737249973e-13,
+    "gas_share_mean": 4.041605551522327e-13,
+    "ice_share_min": 0.9999999999995334,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00374.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.66626737249973e-13,
+    "gas_share_mean": 4.0415732775971927e-13,
+    "ice_share_min": 0.9999999999995334,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00437.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.665157149475106e-13,
+    "gas_share_mean": 4.0416636445875693e-13,
+    "ice_share_min": 0.9999999999995335,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00500.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.66626737249973e-13,
+    "gas_share_mean": 4.041586187167247e-13,
+    "ice_share_min": 0.9999999999995334,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00563.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.665157149475106e-13,
+    "gas_share_mean": 4.04168300894265e-13,
+    "ice_share_min": 0.9999999999995335,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00627.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.66626737249973e-13,
+    "gas_share_mean": 4.041637825447462e-13,
+    "ice_share_min": 0.9999999999995334,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   },
+   {
+    "snapshot": "contract_00690.dat",
+    "contact_nodes": 172,
+    "gas_share_max": 4.666267372499732e-13,
+    "gas_share_mean": 4.0416184610923813e-13,
+    "ice_share_min": 0.9999999999995334,
+    "ice_cover_min_m": 3.1780497164141396e-06
+   }
+  ],
+  "stored_water_change_rel": 2.3132309559105748e-10,
+  "failures": [],
+  "pass": true,
+  "exit": 0
+ }
+}

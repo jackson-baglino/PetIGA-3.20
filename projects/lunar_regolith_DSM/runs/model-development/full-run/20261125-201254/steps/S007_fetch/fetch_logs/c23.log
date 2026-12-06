@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "karma_2001_01ba",
+  "doi": "10.1103/physrevlett.87.115701",
+  "title": "Phase-Field Formulation for Quantitative Modeling of Alloy Solidification",
+  "year": 2001,
+  "copy_sha256": "cb3dd2319592f480452e2b9376ceca10a55e023366d44880c221672cada502c4",
+  "content": "library/papers/karma_2001_01ba/content/cb3dd2319592f480",
+  "exists": false
+ }
+}
+{
+ "paper_id": "karma_2001_01ba",
+ "doi": "10.1103/physrevlett.87.115701",
+ "copy_sha256": "cb3dd2319592f480452e2b9376ceca10a55e023366d44880c221672cada502c4",
+ "pages": 4,
+ "equations": 22,
+ "numbered_equations": 22,
+ "headings": 1,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 0,
+ "seconds": 74.7,
+ "event": {
+  "time": "2026-11-25T20:44:30",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "karma_2001_01ba",
+  "doi": "10.1103/physrevlett.87.115701",
+  "copy_sha256": "cb3dd2319592f480452e2b9376ceca10a55e023366d44880c221672cada502c4",
+  "card_sha256": "c8008af45792c8bc7de19dbecbd0f13b4d2678c564a00252fb25b874ec2b6519",
+  "manifest_sha256": "d0175310a71f071cb9b9756ac16ad0c129f5fd548ecb2a355273250eb6011371",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

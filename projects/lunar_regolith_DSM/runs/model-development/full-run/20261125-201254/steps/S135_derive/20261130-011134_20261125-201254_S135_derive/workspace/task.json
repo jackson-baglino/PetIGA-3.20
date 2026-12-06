@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S135_derive",
+  "goal": "derive",
+  "statement": "One derivation step from the S123 model and S133, following the answers to S134.Q1-Q3. from_contract stays local: contract quantities, pore_mask and grad pore_mask only, with no initialize entry.\n(1) Make the grain indicator a local closed-form expression of pore_mask and grad pore_mask, in place of the unknown psi_s, which jumps at the first solve. It must be exact where there is no grain. Bound how it differs near grains. Otherwise, show that the psi_s jump exchanges no water or energy.\n(2) Re-derive how the gas fraction and the stored water, energy and ice depend on the ice field on the grain side of the smoothed grain surface. Its value inside a grain must create no gas and store nothing. A local fill (for example 0) must then leave no gas layer under ice that touches a grain (req. 4.5). Keep the ice field within its bounds without the S120 extension term. State whether that term is removed.\n(3) Show that the no-grain equations are unchanged from S107.\n(4) The back map is exact on the ice, temperature and vapor fields. Bound the forward departure in the wall band. Show that water and energy counted through the output fractions are conserved in time.\nFor each change, state the residual at t = 0 in each equation and its effect on stored water and energy. Keep checks self-contained and fast.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

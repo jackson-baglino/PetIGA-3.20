@@ -1,0 +1,75 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 5
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'psi', 'T', 'beta_sub', 'rho_vs', 'd_0']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "5 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": "1 / m"
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": "J / m ** 2"
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "12 of 12 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: dF/dphi - (R_2^w - w tau phi_t) at U=0 = 0\\nS1: wetting term at phi=0, phi=1: [0, 0]\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': \"S2: dE1/dy - (-psi'[(Wq + c sqrt(2f))^2/2 + sin^2 f]) = 0\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': \"S3: theta=20: min over W/xi in (0.2,1.4), h/xi in (-2,0,2) of int psi' B dy = 6.268e-03 ; E1 at the ends ~ 0.0e+00\\nS3: theta=90: min over W/xi in (0.2,1.4), h/xi in (-2,0,2) of int psi' B dy = 3.231e-03 ; E1 at the ends ~ 0.0e+00\\nS3: theta=160: min over W/xi in (0.2,1.4), h/xi in (-2,0,2) of int psi' B dy = 1.949e-04 ; E1 at the ends ~ 0.0e+00\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': '9e-04 ; W/xi=0.2: min dE/dh / (sigma(1+cos)) = 1.426e-03 ; W/xi=1.4: min dE/dh / (sigma(1+cos)) = 2.760e-03\\nS4: theta=160: E/sigma - [psi(h)(1+cos)-cos] at W/xi=0.05, h=-3..3: max|.| = 6.5e-04 ; W/xi=0.2: min dE/dh / (sigma(1+cos)) = 1.425e-03 ; W/xi=1.4: min dE/dh / (sigma(1+cos)) = 2.760e-03\\nS4: E(+inf)-E(-inf) per sigma = 1 + cos theta: [np.float64(1.9397), np.float64(1.0), np.float64(0.0603)]\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': '.28e-11 m/s, xi/v = 6.04e+03 s\\nS5: theta=90: chi_ph^w = -2.0000e+06 1/m (<0) ; d0 p(1+cos) = 2.661e-03 ; a"
+    }
+  ],
+  "exit": 0
+}

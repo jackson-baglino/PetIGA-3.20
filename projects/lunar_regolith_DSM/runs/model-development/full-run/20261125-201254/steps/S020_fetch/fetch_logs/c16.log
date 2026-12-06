@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "wexler_1977_da69",
+  "doi": "10.6028/jres.081a.003",
+  "title": "Vapor pressure formulation for ice",
+  "year": 1977,
+  "copy_sha256": "1b0533e447ef59623dcda12ffd741ede43a713ec165d7adc97b7bf9e7f2e5a78",
+  "content": "library/papers/wexler_1977_da69/content/1b0533e447ef5962",
+  "exists": false
+ }
+}
+{
+ "paper_id": "wexler_1977_da69",
+ "doi": "10.6028/jres.081a.003",
+ "copy_sha256": "1b0533e447ef59623dcda12ffd741ede43a713ec165d7adc97b7bf9e7f2e5a78",
+ "pages": 16,
+ "equations": 65,
+ "numbered_equations": 58,
+ "headings": 16,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 4,
+ "seconds": 285.9,
+ "event": {
+  "time": "2026-11-25T21:51:55",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "wexler_1977_da69",
+  "doi": "10.6028/jres.081a.003",
+  "copy_sha256": "1b0533e447ef59623dcda12ffd741ede43a713ec165d7adc97b7bf9e7f2e5a78",
+  "card_sha256": "006db9fcf8d111f8f8f1f81ae8ba2e546c2a87ff44d242d74fa5aab8f2276d41",
+  "manifest_sha256": "7dbd85b3acccd922c9c0ab63ff0edbaca97caca42f1501e2be3123bc4a647128",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

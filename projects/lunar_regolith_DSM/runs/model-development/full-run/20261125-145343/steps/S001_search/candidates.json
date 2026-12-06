@@ -1,0 +1,1210 @@
+{
+ "made": "2026-11-25T14:53:51",
+ "tool": "lit_search.py",
+ "queries": [
+  "phase-field model ice sublimation deposition vapor diffusion",
+  "snow metamorphism pore-scale simulation",
+  "ice sintering coarsening Gibbs-Thomson curvature",
+  "water ice regolith pores vapor transport",
+  "condensation coefficient Hertz-Knudsen ice growth kinetics"
+ ],
+ "max": 25,
+ "zotero_only": true,
+ "ranking": "reciprocal-rank fusion, k=60",
+ "counts": {
+  "queries": 5,
+  "per_query": [
+   {
+    "query": "phase-field model ice sublimation deposition vapor diffusion",
+    "arxiv": 0,
+    "zotero": 25
+   },
+   {
+    "query": "snow metamorphism pore-scale simulation",
+    "arxiv": 0,
+    "zotero": 25
+   },
+   {
+    "query": "ice sintering coarsening Gibbs-Thomson curvature",
+    "arxiv": 0,
+    "zotero": 25
+   },
+   {
+    "query": "water ice regolith pores vapor transport",
+    "arxiv": 0,
+    "zotero": 25
+   },
+   {
+    "query": "condensation coefficient Hertz-Knudsen ice growth kinetics",
+    "arxiv": 0,
+    "zotero": 25
+   }
+  ],
+  "records": 204,
+  "unique": 79,
+  "kept": 25,
+  "in_zotero": 25,
+  "arxiv_only": 0,
+  "zotero_only": 25,
+  "both": 0,
+  "has_pdf": 22,
+  "in_library": 4
+ },
+ "candidates": [
+  {
+   "id": "c01",
+   "title": "Ice Sintering by Sublimation and Condensation",
+   "authors": [
+    "Demmenie, Menno",
+    "Woutersen, Sander",
+    "Bonn, Daniel"
+   ],
+   "year": 2025,
+   "doi": "10.1021/acs.jpclett.5c00050",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "The Journal of Physical Chemistry Letters",
+   "abstract": "The sintering behavior of ice has been the subject of controversy for more than 160 years. Various factors have led to confusion about the mechanisms behind mass transport during sintering; erroneously derived growth rate exponents, experimental challenges in achieving equilibrium conditions, and incorrect comparisons between ice sintering and snow densification have all played a role. Here we demonstrate that sintering of ice under equilibrium conditions proceeds primarily through sublimation and condensation. Mass transfer occurs through the vapor phase, driven by increased volatility at the formed neck due to its high curvature. Our findings on the sintering of ice spheres are consistent with the healing of micrometer-sized scratches in ice under similar conditions.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "92HHU2AV"
+    ],
+    "pdf_attachment_keys": [
+     "DLAMPE2J"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.056531,
+   "hits": [
+    {
+     "query": "condensation coefficient Hertz-Knudsen ice growth kinetics",
+     "source": "zotero",
+     "rank": 3
+    },
+    {
+     "query": "ice sintering coarsening Gibbs-Thomson curvature",
+     "source": "zotero",
+     "rank": 1
+    },
+    {
+     "query": "phase-field model ice sublimation deposition vapor diffusion",
+     "source": "zotero",
+     "rank": 20
+    },
+    {
+     "query": "water ice regolith pores vapor transport",
+     "source": "zotero",
+     "rank": 25
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "title": "Effective Density Derived from Laboratory Measurements of the Vapor Growth Rates of Small Ice Crystals at −65° to −40°C",
+   "authors": [
+    "Pokrifka, Gwenore F.",
+    "Moyle, Alfred M.",
+    "Harrington, Jerry Y."
+   ],
+   "year": 2023,
+   "doi": "10.1175/jas-d-22-0077.1",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of the Atmospheric Sciences",
+   "abstract": "Abstract\n            \n              An electrodynamic levitation thermal-gradient diffusion chamber was used to grow 268 individual, small ice particles (initial radii of 8–26\n              μ\n              m) from the vapor, at temperatures ranging from −65° to −40°C, and supersaturations up to liquid saturation. Growth limited by attachment kinetics was frequently measured at low supersaturation, as shown in prior work. At high supersaturation, enhanced growth was measured, likely due to the development of branches and hollowed facets. The effects of branching and hollowing on particle growth are often treated with an effective density\n              ρ\n              eff\n              . We fit the measured time series with two different models to estimate size-dependent\n              ρ\n              eff\n              values: the first model decreases\n              ρ\n              eff\n              to an asymptotic deposition density\n              ρ\n              dep\n              , and the second models\n              ρ\n              eff\n              by a power law with exponent\n              P\n              . Both methods produce similar results, though the fits with\n              ρ\n              dep\n              typically have lower relative errors. The fit results do not correspond well with models of isometric or planar single-crystalline growth. While single-crystalline columnar crystals correspond to some of the highest growth rates, a newly constructed geometric model of budding rosette crystals produces the best match with the growth data. The relative frequency of occurrence of\n              ρ\n              dep\n              and\n              P\n              values show a clear dependence on ice supersaturation normalized to liquid saturation. We use these relative frequencies of\n              ρ\n              dep\n              and\n              P\n              to derive two supersaturation-dependent mass–size relationships suitable for cloud modeling applications.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "KSBJMMFA"
+    ],
+    "pdf_attachment_keys": []
+   },
+   "has_pdf": false,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.056404,
+   "hits": [
+    {
+     "query": "condensation coefficient Hertz-Knudsen ice growth kinetics",
+     "source": "zotero",
+     "rank": 2
+    },
+    {
+     "query": "ice sintering coarsening Gibbs-Thomson curvature",
+     "source": "zotero",
+     "rank": 24
+    },
+    {
+     "query": "phase-field model ice sublimation deposition vapor diffusion",
+     "source": "zotero",
+     "rank": 11
+    },
+    {
+     "query": "water ice regolith pores vapor transport",
+     "source": "zotero",
+     "rank": 10
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "title": "Ceres' Salty Ices: Sublimation-Driven Evolution From Water Ice Exposures to Na-Carbonate Deposits",
+   "authors": [
+    "Kachmar, V. V.",
+    "Ehlmann, B. L."
+   ],
+   "year": 2026,
+   "doi": "10.1029/2025je009421",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Geophysical Research: Planets",
+   "abstract": "The dwarf planet Ceres hosts nine geologically recent water ice exposures revealed by NASA's Dawn mission. We investigated the 0.04–11 km2 sites using visible imagery and infrared (1.0–4.3 μm) reflectance spectroscopy. Ice occurrence was mapped, and its abundance, grain size, and mixing mode with local regolith were constrained with Hapke-based spectral modeling and diagnostic metrics (1.35–1.84 μm slope, 2-μm band depth and area). At spatially resolved deposits (Oxo, Juling, and Kahukura craters), ice properties show illumination/surface temperature dependence. Shadowed surfaces have more ice that is typically coarser-grained compared to sunlit surfaces. Modeled ice contents at the optical surface are commonly within 10–50 vol% for assumed regolith grain sizes of 10–100 μm. We observe changes in ice prevalence at multiple sites over the months to years timescales of Dawn imagery. Ice-salt spatial distribution supports differential sublimation of initially salty ice as the source of Ceres' bright deposits: in the same craters, pole-facing crater walls are steeper and ice-bearing, while warmer, equator-facing walls are shallow and only Na-carbonate is detected. Salt may remain spectrally undetected in ice of various grain sizes even at high salt fractions (≳30–50 vol%). We propose an evolutionary model where surface ice is replenished by mass wasting until depleted or insulated by lag, leaving ice-free bright walls with Na-carbonate salt.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "SGXIJWAI"
+    ],
+    "pdf_attachment_keys": [
+     "Z44TAR5I"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.052067,
+   "hits": [
+    {
+     "query": "condensation coefficient Hertz-Knudsen ice growth kinetics",
+     "source": "zotero",
+     "rank": 22
+    },
+    {
+     "query": "ice sintering coarsening Gibbs-Thomson curvature",
+     "source": "zotero",
+     "rank": 18
+    },
+    {
+     "query": "phase-field model ice sublimation deposition vapor diffusion",
+     "source": "zotero",
+     "rank": 21
+    },
+    {
+     "query": "water ice regolith pores vapor transport",
+     "source": "zotero",
+     "rank": 8
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "title": "Snow Equi‐Temperature Metamorphism Described by a Phase‐Field Model Applicable on Micro‐Tomographic Images: Prediction of Microstructural and Transport Properties",
+   "authors": [
+    "Bouvet, L.",
+    "Calonne, N.",
+    "Flin, F.",
+    "Geindreau, C."
+   ],
+   "year": 2022,
+   "doi": "10.1029/2022ms002998",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Advances in Modeling Earth Systems",
+   "abstract": "Abstract\n            \n              Representing snow equi‐temperature metamorphism (ETM) is key to model the evolution and properties of the snow cover. Recently, a phase‐field model describing mean curvature flow evolution on 3D microstructures was proposed (Bretin et al., 2019,\n              https://doi.org/10.1051/m2an/2018075\n              ). In the present work, this model is used to simulate snow ETM at the pore scale, considering the only process of moving interfaces by sublimation‐deposition driven by curvatures. We take 3D micro‐tomographic images of snow as input in the model and obtain a time series of simulated microstructures as output. Relating the numerical time, as defined in the model, to the real physical time involves the condensation coefficient\n              α\n              , a poorly constrained parameter in literature. A calibration was performed by fitting simulations to experimental data through the evolution of specific surface area (SSA) of snow under ETM at −2°C. A value of the condensation coefficient was obtained: (9.8 ± 0.7) × 10\n              −4\n              and was used in all the following simulations. We then show that the calibrated model enables to well reproduce an independent time series of ETM at −2°C in terms of SSA, covariance length, and mean curvature distribution. Finally, the calibrated model was used to investigate the effect of ETM on microstructure and effective transport properties (thermal conductivity, vapor diffusion, and permeability) for four different samples. As an interesting preliminary result, simulations show an enhancement of the structural anisotropy of snow in the case of initially anisotropic microstructures, such as depth hoar. Results highlight the potential of such microscale models for the development of snow property predictions for large‐scale snowpack models.\n            \n          , \n            Plain Language Summary\n            \n              Snow on the ground is a skeleton of ice in air evolving continuously under different environmental constraints. When the temperature gradient within the snowpack is weak, the snow grains tend to gradually become smoother and rounder. This so‐called equi‐temperature metamorphism (ETM) is one of the main mechanisms of snow evolution and its correct representation is crucial for snow modeling. Here, we use a mean curvature flow model, describing the smoothing of 3D microstructures, to simulate snow ETM. 3D micro‐tomographic images of snow samples are used as input; the output is a time series of 3D images showing ETM evolution. Describing ETM classically relies on the condensation coefficient\n              α\n              , a poorly constrained parameter, which drives the intensity of the evolution. We estimate this parameter for ETM at −2°C by fitting simulations to experimental data. Based on comparisons with an independent data set, we show that the model enables to well reproduce ETM at −2°C when no significant densification occurs. Finally, we use the model to investigate the effect of ETM on microstructure and effective transport properties of snow for four different samples. Overall, this work presents promising tools for snow metamorphism study and the development of predictive means for large‐scale snow models.\n            \n          , \n            Key Points\n            \n              \n                \n                  A phase‐field model of mean curvature flow is applied on the process of sublimation‐deposition, describing equi‐temperature metamorphism\n                \n                \n                  The model is calibrated through the condensation coefficient parameter by fitting experimental and simulated data at −2°C\n                \n                \n                  Equi‐temperature metamorphism is predicted on different snow microstructures; morphological and transport property changes are analyzed",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "G9TUP8Z8"
+    ],
+    "pdf_attachment_keys": [
+     "MD76TP8K"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "bouvet_2022_d195",
+   "score": 0.045005,
+   "hits": [
+    {
+     "query": "phase-field model ice sublimation deposition vapor diffusion",
+     "source": "zotero",
+     "rank": 1
+    },
+    {
+     "query": "snow metamorphism pore-scale simulation",
+     "source": "zotero",
+     "rank": 4
+    },
+    {
+     "query": "water ice regolith pores vapor transport",
+     "source": "zotero",
+     "rank": 17
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "title": "Macroscopic water vapor diffusion is not enhanced in snow",
+   "authors": [
+    "Fourteau, Kévin",
+    "Domine, Florent",
+    "Hagenmuller, Pascal"
+   ],
+   "year": 2021,
+   "doi": "10.5194/tc-15-389-2021",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "The Cryosphere",
+   "abstract": "Water vapor transport in dry snowpacks plays a significant role for snow metamorphism and the mass and energy balance of snowpacks. The molecular diffusion of water vapor in the interstitial pores is usually considered to be the main or only transport mechanism, and current detailed snow physics models therefore rely on the knowledge of the effective diffusion coefficient of water vapor in snow. Numerous previous studies have concluded that water vapor diffusion in snow is enhanced relative to that in air. Various field observations also indicate that for vapor transport in snow to be explained by diffusion alone, the effective diffusion coefficient should be larger than that in air. Here we show using theory and numerical simulations of idealized and measured snow microstructures that, although sublimation and deposition of water vapor onto snow crystal surfaces do enhance microscopic diffusion in the pore space, this effect is more than countered by the restriction of diffusion space due to ice. The interaction of water vapor with the ice results in water vapor diffusing more than inert molecules in snow but still less than in free air, regardless of the value of the sticking coefficient of water molecules on ice. Our results imply that processes other than diffusion play a predominant role in water vapor transport in dry snowpacks.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "ZAG28AA6"
+    ],
+    "pdf_attachment_keys": [
+     "M8QJKW8P"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.044989,
+   "hits": [
+    {
+     "query": "phase-field model ice sublimation deposition vapor diffusion",
+     "source": "zotero",
+     "rank": 2
+    },
+    {
+     "query": "snow metamorphism pore-scale simulation",
+     "source": "zotero",
+     "rank": 17
+    },
+    {
+     "query": "water ice regolith pores vapor transport",
+     "source": "zotero",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "title": "Toward a Comprehensive Model of Snow Crystal Growth: 3. The Correspondence Between Ice Growth from Water Vapor and Ice Growth from Liquid Water",
+   "authors": [
+    "Libbrecht, Kenneth G."
+   ],
+   "year": 2014,
+   "doi": "10.48550/arxiv.1407.0740",
+   "arxiv_id": "1407.0740",
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": null,
+   "abstract": "We examine ice crystal growth from water vapor at temperatures near the melting point, when surface premelting creates a quasiliquid layer at the solid/vapor interface. Recent ice growth measurements as a function of vapor supersaturation have demonstrated a substantial nucleation barrier on the basal surface at these temperatures, from which a molecular step energy can be extracted using classical nucleation theory. Additional ice growth measurements from liquid water as a function of supercooling exhibit a similar nucleation barrier on the basal surface, yielding about the same molecular step energy. These data suggest that ice growth from water vapor and from liquid water are both well described by essentially the same underlying nucleation phenomenon over a substantial temperature range. A physical picture is emerging in which molecular step energies at the solid/liquid, solid/quasiliquid, and solid/vapor interfaces create nucleation barriers that dominate the growth behavior of ice over a broad range of conditions. Since the step energy is an equilibrium quantity, just as surface melting is an equilibrium phenomenon, there exists a considerable opportunity to use many-body simulations of the ice surface structure and energetics at equilibrium to better understand many dynamical aspects of ice crystal growth.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "IY3GVFU2"
+    ],
+    "pdf_attachment_keys": [
+     "YXYX67I7"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": true,
+   "in_library": null,
+   "score": 0.042698,
+   "hits": [
+    {
+     "query": "condensation coefficient Hertz-Knudsen ice growth kinetics",
+     "source": "zotero",
+     "rank": 9
+    },
+    {
+     "query": "phase-field model ice sublimation deposition vapor diffusion",
+     "source": "zotero",
+     "rank": 18
+    },
+    {
+     "query": "water ice regolith pores vapor transport",
+     "source": "zotero",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "title": "A mean field model of the decrease of the specific surface area of dry snow during isothermal metamorphism",
+   "authors": [
+    "Legagneux, Loïc",
+    "Domine, Florent"
+   ],
+   "year": 2005,
+   "doi": "10.1029/2004jf000181",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Geophysical Research: Earth Surface",
+   "abstract": "The surface area of snow that is accessible to gases is an essential parameter for quantifying the exchange of trace gases between the snowpack and the atmosphere and is called the specific surface area (SSA). Snow SSA decreases during metamorphism, but this is not described in current snow models owing to the complexity of the physics and geometry of snow. In this paper, we test whether it is possible to model snow SSA changes during isothermal metamorphism without accounting for all the complexity of the three‐dimensional (3‐D) structure of real snow. We have developed a mean field model of snow metamorphism under isothermal conditions, grounded in the theoretical framework of transient Ostwald ripening and representing snow as a distribution of spherical particles. Analytical expressions of the growth rates of these spheres are obtained, and the evolution of two measurable parameters that characterize snow geometry, the SSA and the distribution of radii of curvature (DRC), are simulated and compared to experimental data obtained by X‐ray tomography. The qualitative effects of temperature, snow density, and the condensation coefficient on the rate of SSA decrease are examined. The model predicts very well the rate of evolution of the particle size distribution, which validates our physical description of isothermal metamorphism. In particular, we find that vapor phase diffusion is rate limiting. However, the calculation of the SSA from the DRC appears delicate and evidences too crude approximations in our description of the 3‐D geometry of snow. Finally, it is stressed that the initial DRC can greatly influence the rate of SSA decrease, while experimental measurements of the rate of SSA decrease suggest that all snow types evolve in a similar way. It is thus proposed that most natural fresh snows have similar DRCs.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "B3B2KD6F"
+    ],
+    "pdf_attachment_keys": [
+     "4MCJFN3M"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.041736,
+   "hits": [
+    {
+     "query": "condensation coefficient Hertz-Knudsen ice growth kinetics",
+     "source": "zotero",
+     "rank": 20
+    },
+    {
+     "query": "phase-field model ice sublimation deposition vapor diffusion",
+     "source": "zotero",
+     "rank": 6
+    },
+    {
+     "query": "snow metamorphism pore-scale simulation",
+     "source": "zotero",
+     "rank": 11
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "title": "Multiscale modeling of heat and mass transfer in dry snow: influence of the condensation coefficient and comparison with experiments",
+   "authors": [
+    "Bouvet, Lisa",
+    "Calonne, Neige",
+    "Flin, Frédéric",
+    "Geindreau, Christian"
+   ],
+   "year": 2024,
+   "doi": "10.5194/tc-18-4285-2024",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "The Cryosphere",
+   "abstract": "Temperature gradient metamorphism in dry snow is driven by heat and water vapor transfer through snow, which includes conduction/diffusion processes in both air and ice phases, as well as sublimation and deposition at the ice–air interface. The latter processes are driven by the condensation coefficient α, a poorly constrained parameter in the literature. In the present paper, we use an upscaling method to derive heat and mass transfer models at the snow layer scale for values of α in the range 10−10 to 1. A transition α value arises, of the order of 10−4, for typical snow microstructures (characteristic length ∼ 0.5 mm), such that the vapor transport is limited by sublimation–deposition below that value and by diffusion above it. Accordingly, different macroscopic models with specific domains of validity with respect to α values are derived. A comprehensive evaluation of the models is presented by comparison with three experimental datasets, as well as with pore-scale simulations using a simplified microstructure. The models reproduce the two main features of the experiments: the non-linear temperature profiles, with enhanced values in the center of the snow layer, and the mass transfer, with an abrupt basal mass loss. However, both features are underestimated overall by the models when compared to the experimental data. We investigate possible causes of these discrepancies and suggest potential improvements for the modeling of heat and mass transport in dry snow.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "ZFNVIU9W"
+    ],
+    "pdf_attachment_keys": [
+     "XA8XCCI6"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.041675,
+   "hits": [
+    {
+     "query": "condensation coefficient Hertz-Knudsen ice growth kinetics",
+     "source": "zotero",
+     "rank": 4
+    },
+    {
+     "query": "phase-field model ice sublimation deposition vapor diffusion",
+     "source": "zotero",
+     "rank": 25
+    },
+    {
+     "query": "snow metamorphism pore-scale simulation",
+     "source": "zotero",
+     "rank": 10
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "title": "The Microstructural Evolution of Water Ice in the Solar System Through Sintering",
+   "authors": [
+    "Molaro, J. L.",
+    "Choukroun, M.",
+    "Phillips, C. B.",
+    "Phelps, E. S.",
+    "Hodyss, R.",
+    "Mitchell, K. L.",
+    "Lora, J. M.",
+    "Meirion‐Griffith, G."
+   ],
+   "year": 2019,
+   "doi": "10.1029/2018je005773",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Geophysical Research: Planets",
+   "abstract": "Abstract\n            \n              Ice sintering is a form of metamorphism that drives the microstructural evolution of an aggregate of grains through surface and volume diffusion. This leads to an increase in the grain‐to‐grain contact area (\n              neck\n              ) and density of the aggregate over time, resulting in the evolution of its strength, porosity, thermal conductivity, and other properties. This process plays an important role in the evolution of icy planetary surfaces, though its rate and nature are not well constrained. In this study, we explore the model of Swinkels and Ashby (1981,\n              https://doi.org/10.1016/0001‐6160(81)90154‐1\n              ) and assess the extent to which it can be used to quantify sintering timescales for water ice. We compare predicted neck growth rates to new and historical observations of ice sintering and find agreement to some studies at the order of magnitude level. First‐order estimates of neck growth timescales on planetary surfaces show that ice may undergo significant modification over geologic timescales, even in the outer solar system. Densification occurs over much longer timescales, suggesting that some surfaces may develop cohesive, but porous, crusts. Sintering rates are extremely sensitive to temperature and grain size, occurring faster in warmer aggregates of smaller grains. This suggests that the microstructural evolution of ices may vary not only throughout the solar system but also spatially across the surface and in the near surface of a given body. Our experimental observations of complex grain growth and mass redistribution in ice aggregates point to components of the model that may benefit from improvement and areas where additional laboratory studies are needed.\n            \n          , \n            Plain Language Summary\n            \n              Ice sintering is a process that occurs to fresh ice grains deposited onto a planetary surface, which causes them to stick to each other and diffuse together. The contact regions (or\n              necks\n              ) between individual grains and the density of the aggregate increases, leading the ice to become stronger and more cohesive over time. This process plays an important role in how ice surfaces evolve, which has implications for predicting their surface characteristics, interpreting spacecraft and telescopic observations, and developing technology to land on and sample these bodies. In this study, we use a numerical model to calculate the rate that sintering occurs in ice grains of varying size and temperature. We compare the predicted sintering rates to experimental observations and calculate estimates of sintering timescales on planetary surfaces. Our results suggest that that ice on planetary surfaces can undergo significant modification over geologic timescales, even in the outer solar system where the cold temperatures result in slow sintering rates. We find that many bodies may develop a cohesive, but porous, surface crusts. Due to the temperature dependence of the process, the evolution of ices is likely to vary significantly throughout the solar system, as well as spatially across a given surface.\n            \n          , \n            Key Points\n            \n              \n                \n                  Sintering drives the microstructural evolution of ice through growth of grain‐to‐grain contacts (or necks) and aggregate density\n                \n                \n                  We use a model to predict ice sintering timescales on planetary surfaces and compare the results to experimental observations\n                \n                \n                  We find that densification occurs over longer timescales than neck growth, suggesting that surfaces may develop cohesive but porous crusts",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "H35XDKPK"
+    ],
+    "pdf_attachment_keys": [
+     "ADDVCRTV"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.040471,
+   "hits": [
+    {
+     "query": "condensation coefficient Hertz-Knudsen ice growth kinetics",
+     "source": "zotero",
+     "rank": 16
+    },
+    {
+     "query": "ice sintering coarsening Gibbs-Thomson curvature",
+     "source": "zotero",
+     "rank": 9
+    },
+    {
+     "query": "water ice regolith pores vapor transport",
+     "source": "zotero",
+     "rank": 18
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "title": "Ceres' Salty Ices: Sublimation‐Driven Evolution From Water Ice Exposures to Na‐Carbonate Deposits - Kachmar - 2026 - Journal of Geophysical Research: Planets - Wiley Online Library",
+   "authors": [],
+   "year": null,
+   "doi": null,
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": null,
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "NYVFKD5D"
+    ],
+    "pdf_attachment_keys": []
+   },
+   "has_pdf": false,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.039199,
+   "hits": [
+    {
+     "query": "condensation coefficient Hertz-Knudsen ice growth kinetics",
+     "source": "zotero",
+     "rank": 23
+    },
+    {
+     "query": "ice sintering coarsening Gibbs-Thomson curvature",
+     "source": "zotero",
+     "rank": 19
+    },
+    {
+     "query": "water ice regolith pores vapor transport",
+     "source": "zotero",
+     "rank": 9
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "title": "Phase-field modeling of dry snow metamorphism",
+   "authors": [
+    "Kaempfer, Thomas U.",
+    "Plapp, Mathis"
+   ],
+   "year": 2009,
+   "doi": "10.1103/physreve.79.031502",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Physical Review E",
+   "abstract": "Snow on the ground is a complex three-dimensional porous medium consisting of an ice matrix formed by sintered snow crystals and a pore space filled with air and water vapor. If a temperature gradient is imposed on the snow, a water vapor gradient in the pore space is induced and the snow microstructure changes due to diffusion, sublimation, and resublimation: the snow metamorphoses. The snow microstructure, in turn, determines macroscopic snow properties such as the thermal conductivity of a snowpack. We develop a phase-field model for snow metamorphism that operates on natural snow microstructures as observed by computed x-ray microtomography. The model takes into account heat and mass diffusion within the ice matrix and pore space, as well as phase changes at the ice-air interfaces. Its construction is inspired by phase-field models for alloy solidification, which allows us to relate the phase-field to a sharp-interface formulation of the problem without performing formal matched asymptotics. To overcome the computational difficulties created by the large difference between diffusional and interface-migration time scales, we introduce a method for accelerating the numerical simulations that formally amounts to reducing the heat- and mass-diffusion coefficients while maintaining the correct interface velocities. The model is validated by simulations for simple one- and two-dimensional test cases. Furthermore, we perform qualitative metamorphism simulations on natural snow structures to demonstrate the potential of the approach.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "6KI8RYQB"
+    ],
+    "pdf_attachment_keys": [
+     "DRHZVWBS"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "kaempfer_plapp_2009",
+   "score": 0.031746,
+   "hits": [
+    {
+     "query": "phase-field model ice sublimation deposition vapor diffusion",
+     "source": "zotero",
+     "rank": 3
+    },
+    {
+     "query": "snow metamorphism pore-scale simulation",
+     "source": "zotero",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "title": "Impact of water vapor diffusion and latent heat on the effective thermal conductivity of snow",
+   "authors": [
+    "Fourteau, Kévin",
+    "Domine, Florent",
+    "Hagenmuller, Pascal"
+   ],
+   "year": 2021,
+   "doi": "10.5194/tc-15-2739-2021",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "The Cryosphere",
+   "abstract": "Heat transport in snowpacks is understood to occur through the two processes of heat conduction and latent heat transport carried by water vapor, which are generally treated as decoupled from one another. This paper investigates the coupling between both these processes in snow, with an emphasis on the impacts of the kinetics of the sublimation and deposition of water vapor onto ice. In the case when kinetics is fast, latent heat exchanges at ice surfaces modify their temperature and therefore the thermal gradient within ice crystals and the heat conduction through the entire microstructure. Furthermore, in this case, the effective thermal conductivity of snow can be expressed by a purely conductive term complemented by a term directly proportional to the effective diffusion coefficient of water vapor in snow, which illustrates the inextricable coupling between heat conduction and water vapor transport. Numerical simulations on measured three-dimensional snow microstructures reveal that the effective thermal conductivity of snow can be significantly larger, by up to about 50 % for low-density snow, than if water vapor transport is neglected. A comparison of our numerical simulations with literature data suggests that the fast kinetics hypothesis could be a reasonable assumption for modeling heat and mass transport in snow. Lastly, we demonstrate that under the fast kinetics hypothesis the effective diffusion coefficient of water vapor is related to the effective thermal conductivity by a simple linear relationship. Under such a condition, the effective diffusion coefficient of water vapor is expected to lie in the narrow 100 % to about 80 % range of the value of the diffusion coefficient of water vapor in air for most seasonal snows. This may greatly facilitate the parameterization of water vapor diffusion of snow in models.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "JEBPDHND"
+    ],
+    "pdf_attachment_keys": [
+     "87YGTAYT"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.03055,
+   "hits": [
+    {
+     "query": "phase-field model ice sublimation deposition vapor diffusion",
+     "source": "zotero",
+     "rank": 4
+    },
+    {
+     "query": "water ice regolith pores vapor transport",
+     "source": "zotero",
+     "rank": 7
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "title": "The Impact of Diffusive Water Vapor Transport on Snow Profiles in Deep and Shallow Snow Covers and on Sea Ice",
+   "authors": [
+    "Jafari, Mahdi",
+    "Gouttevin, Isabelle",
+    "Couttet, Margaux",
+    "Wever, Nander",
+    "Michel, Adrien",
+    "Sharma, Varun",
+    "Rossmann, Leonard",
+    "Maass, Nina",
+    "Nicolaus, Marcel",
+    "Lehning, Michael"
+   ],
+   "year": 2020,
+   "doi": "10.3389/feart.2020.00249",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Frontiers in Earth Science",
+   "abstract": "Water vapor transport has been highlighted as a critical process in Arctic snowpacks, shaping the snow cover structure in terms of density, thermal conductivity, and temperature profile among others. Here, we present an attempt to describe the thermally-induced vertical diffusion of water vapor in the snow cover and its effects of the snowpack structure using the SNOWPACK model. Convection, that may also constitute a significant part of vapor transport, is not addressed. Assuming saturated conditions at the upper boundary of the snowpack and as initial condition, the vapor flux between snow layers is expressed by a 1-dimensional transient diffusion equation, which is solved with a finite difference routine. The implications on the snowpack of this vertical diffusive flux, are analyzed using metrics such as the cumulative density change due to diffusive vapor transport, the degree of over- or undersaturation, the instantaneous snow density change rate, and the percentage of snow density change. We present results for four different regions sampling the space of natural snow cover variability: Alpine, Subarctic, Arctic, and Antarctic sea ice. The largest impact of diffusive water vapor transport is observed in snow on sea ice in Weddell Sea and the shallow Arctic snowpack. The simulations show significant density reductions upon inclusion of diffusive water vapor transport: cumulative density changes from diffusive vapor transport can reach -62 and -66 kg m$^{-3}$ for the bottom layer in the shallow Arctic snowpack and snow on sea ice respectively. For comparison, in deeper snow covers, they rarely exceed -40 kg m$^{-3}$. This leads to changes in density for shallow snowpacks at the soil-snow interface in the range of -5\\% to -21\\%. Mirroring the density decease at depth is a thicker deposition layer above it with increase in density around 7.5\\%. Similarly, for the sea ice, the density decreased at the sea ice-snow interface by -20\\%. We acknowledge that vapor transport by diffusion may in some snow covers - such as in thin tundra snow - be small compared to convective transport, which will have to be addressed in future work.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "RVMXPJAG"
+    ],
+    "pdf_attachment_keys": [
+     "FUG7IPBI"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.02938,
+   "hits": [
+    {
+     "query": "phase-field model ice sublimation deposition vapor diffusion",
+     "source": "zotero",
+     "rank": 17
+    },
+    {
+     "query": "water ice regolith pores vapor transport",
+     "source": "zotero",
+     "rank": 1
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "title": "Regelation, Surface Diffusion, and Ice Sintering",
+   "authors": [
+    "Kingery, W. D."
+   ],
+   "year": 1960,
+   "doi": "10.1063/1.1735704",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Applied Physics",
+   "abstract": "The freezing together of ice particles when they are brought into contact, originally described by Faraday and called regelation, is shown to occur not only at the freezing point, but also at temperatures as low as −25°C. It is shown that pressure melting is not essential to the process, nor is the presence of any unique liquid film. The welding together of ice particles occurs as a result of surface diffusion, as indicated by the time dependence and particle size dependence for the process. Surface diffusion of H2O molecules over an ice surface is found to be rapid. Equations for the kinetics of the process are closely related to those derived for sintering phenomena, but a quantitative derivation of the surface diffusion coefficient is not obtained.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "4HJHWQPV"
+    ],
+    "pdf_attachment_keys": [
+     "VM74NBYV"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.029274,
+   "hits": [
+    {
+     "query": "condensation coefficient Hertz-Knudsen ice growth kinetics",
+     "source": "zotero",
+     "rank": 12
+    },
+    {
+     "query": "ice sintering coarsening Gibbs-Thomson curvature",
+     "source": "zotero",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "title": "Growth kinetics and morphology of snowflakes in supersaturated atmosphere using a three-dimensional phase-field model",
+   "authors": [
+    "Demange, G.",
+    "Zapolsky, H.",
+    "Patte, R.",
+    "Brunel, M."
+   ],
+   "year": 2017,
+   "doi": "10.1103/physreve.96.022803",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Physical Review E",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "JZEYTPXS"
+    ],
+    "pdf_attachment_keys": [
+     "HZZ2I3YT"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.02904,
+   "hits": [
+    {
+     "query": "condensation coefficient Hertz-Knudsen ice growth kinetics",
+     "source": "zotero",
+     "rank": 6
+    },
+    {
+     "query": "phase-field model ice sublimation deposition vapor diffusion",
+     "source": "zotero",
+     "rank": 12
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "title": "A free-energy-based and interfacially consistent phase-field model for solid-state sintering without artificial void generation",
+   "authors": [
+    "Yang, Qingcheng",
+    "Gao, Yongxin",
+    "Kirshtein, Arkadz",
+    "Zhen, Qiang",
+    "Liu, Chun"
+   ],
+   "year": 2023,
+   "doi": "10.1016/j.commatsci.2023.112387",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Computational Materials Science",
+   "abstract": "In this work, a new free-energy-based and interfacially consistent phase-field model for solid-state sintering has been proposed. A phase-field model is considered interfacially consistent if it does not generate any spurious voids at the junctions of grain boundaries in fully dense powder compacts during sintering. A mathematical analysis of Model I, a well-known and widely employed free-energy-based phase-field model, found that it may produce a spurious driving force at the junctions of grain boundaries, which could impede the kinetic pathway of grain growth. The locally generated non-physical porosity is significantly affected by the ratio of specific grain boundary energy to specific surface energy. Building on Model I, a novel free-energy-based phase-field model, termed Model II, has been proposed to protect interfacial consistency by decoupling the respective surface energy and grain boundary energy contributions to the overall free energy of the system. The theoretical analysis of both models has been numerically confirmed. Finally, Model II has been validated by comparing the phase-field dihedral angles and dynamic neck growth with those obtained from analytical models and experiments. Given the freedom in formulating free energies as a function of phase-field variables, interfacial consistency could serve as a criterion for constructing phase-field models free from artificial phase generation.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "6L9W5STQ"
+    ],
+    "pdf_attachment_keys": [
+     "JDIQGX9C"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "yang_2023_0890",
+   "score": 0.028718,
+   "hits": [
+    {
+     "query": "ice sintering coarsening Gibbs-Thomson curvature",
+     "source": "zotero",
+     "rank": 15
+    },
+    {
+     "query": "phase-field model ice sublimation deposition vapor diffusion",
+     "source": "zotero",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "title": "A Phase-Field Model for Wet Snow Metamorphism",
+   "authors": [
+    "Moure, Adrian",
+    "Fu, Xiaojing"
+   ],
+   "year": 2024,
+   "doi": "10.1021/acs.cgd.4c00539",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Crystal Growth & Design",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "25GB2AS2"
+    ],
+    "pdf_attachment_keys": [
+     "7663PFVQ"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "moure_fu_2024",
+   "score": 0.028624,
+   "hits": [
+    {
+     "query": "phase-field model ice sublimation deposition vapor diffusion",
+     "source": "zotero",
+     "rank": 7
+    },
+    {
+     "query": "snow metamorphism pore-scale simulation",
+     "source": "zotero",
+     "rank": 13
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "title": "A rigorous approach to the specific surface area evolution in snow during temperature gradient metamorphism",
+   "authors": [
+    "Braun, Anna",
+    "Fourteau, Kévin",
+    "Löwe, Henning"
+   ],
+   "year": 2024,
+   "doi": "10.5194/tc-18-1653-2024",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "The Cryosphere",
+   "abstract": "Despite being one of the most fundamental microstructural parameters of snow, the specific surface area (SSA) dynamics during temperature gradient metamorphism (TGM) have so far been addressed only within empirical modeling. To surpass this limitation, we propose a rigorous modeling of SSA dynamics using an exact equation for the temporal evolution of the surface area, fed by pore-scale finite-element simulations of the water vapor field coupled with the temperature field on X-ray computed tomography images. The proposed methodology is derived from the first principles of physics and thus does not rely on any empirical parameter. Since the calculated evolution of the SSA is highly sensitive to fluctuations in the experimental data, we quantify the impact of these fluctuations within a stochastic error model. In our simulations, the only poorly constrained physical parameter is the condensation coefficient α. We address this problem by simulating the SSA evolution for a wide range of α values and estimate optimal values by minimizing the differences between simulations and experiments. This methodology suggests that α lies in the intermediate range 10-3&lt;α&lt;10-1 and slightly varies between experiments. Also, our results suggest a transition of the value of α in one TGM experiment, which can be explained by a transition in the underlying surface morphology. Overall, we are able to reproduce very subtle variations in the SSA evolution with correlations of R2=0.95 and 0.99, respectively, for the two TGM time series considered. Finally, our work highlights the necessity of including kinetic effects and of using realistic microstructures to comprehend the evolution of SSA during TGM.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "A6YEBW7B"
+    ],
+    "pdf_attachment_keys": [
+     "I27CM823"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.028475,
+   "hits": [
+    {
+     "query": "condensation coefficient Hertz-Knudsen ice growth kinetics",
+     "source": "zotero",
+     "rank": 21
+    },
+    {
+     "query": "snow metamorphism pore-scale simulation",
+     "source": "zotero",
+     "rank": 2
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "title": "Initiation and growth of martian ice lenses",
+   "authors": [
+    "Sizemore, Hanna G.",
+    "Zent, Aaron P.",
+    "Rempel, Alan W."
+   ],
+   "year": 2015,
+   "doi": "10.1016/j.icarus.2014.04.013",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Icarus",
+   "abstract": "Water ice in the upper meters of the martian regolith is a major volatile reservoir. Although the geographic extent, burial depth, and thermal stability of this shallow ice are well understood, its origin, history, and stratigraphy are not. Over the past decade, a growing body of observational evidence has indicated that shallow ground ice exceeds the pore volume of its host soil over large regions of both martian hemispheres. This is confounding, given that (1) the physical theory that accurately predicts the location of ground ice also assumes that ice should be pore-ﬁlling in the upper meter of regolith, and (2) the Phoenix spacecraft uncovered far more pore-ﬁlling ice than excess ice at its landing site in the northern hemisphere. The development of ice lenses by low-temperature in situ segregation – analogous to the processes that generate frost heave on Earth – has been hypothesized to explain shallow excess ice on Mars. We have developed a numerical model of ice lens initiation and growth in the martian environment, and used it to test this hypothesis for the ﬁrst time. We carried out a large suite of numerical simulations in order to place quantitative constraints on the timing and location of ice lens initiation, and on the magnitude of ice lens growth in a variety of host soils. We ﬁnd that ice lens initiation is a ubiquitous process in the martian high latitudes, but the ultimate magnitude of lens growth, or frost heave, is sensitive to the properties of the host soil. Depending on the speciﬁc properties of martian soils, in situ segregation may be a very slow process sufﬁcient to explain the excess ice observed in the Dodo–Goldilocks trench at the Phoenix landing site, but without regionally signiﬁcant effects. Alternatively, if clay-sized particles or perchlorate salts are present, in situ segregation may be a vigorous process that has signiﬁcantly affected the stratigraphy of ground ice in the upper meter of regolith throughout the high latitudes.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "VWDKSQGK"
+    ],
+    "pdf_attachment_keys": [
+     "TXZ3YMIN"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.028405,
+   "hits": [
+    {
+     "query": "condensation coefficient Hertz-Knudsen ice growth kinetics",
+     "source": "zotero",
+     "rank": 8
+    },
+    {
+     "query": "water ice regolith pores vapor transport",
+     "source": "zotero",
+     "rank": 13
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "title": "Effect of Water Ice Content on Excavatability of Lunar Regolith",
+   "authors": [
+    "Gertsch, Leslie"
+   ],
+   "year": 2006,
+   "doi": "10.1063/1.2169290",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": null,
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "4XZGRYU7"
+    ],
+    "pdf_attachment_keys": [
+     "R2B5QFEJ"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.028177,
+   "hits": [
+    {
+     "query": "ice sintering coarsening Gibbs-Thomson curvature",
+     "source": "zotero",
+     "rank": 23
+    },
+    {
+     "query": "water ice regolith pores vapor transport",
+     "source": "zotero",
+     "rank": 2
+    }
+   ]
+  },
+  {
+   "id": "c21",
+   "title": "Sintering and sublimation of micrometre-sized water-ice particles: the formation of surface crusts on icy Solar System bodies",
+   "authors": [
+    "Gundlach, B",
+    "Ratte, J",
+    "Blum, J",
+    "Oesert, J",
+    "Gorb, S N"
+   ],
+   "year": 2018,
+   "doi": "10.1093/mnras/sty1839",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Monthly Notices of the Royal Astronomical Society",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "QH3KJUIS"
+    ],
+    "pdf_attachment_keys": [
+     "GJZAYPDG"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.028083,
+   "hits": [
+    {
+     "query": "ice sintering coarsening Gibbs-Thomson curvature",
+     "source": "zotero",
+     "rank": 7
+    },
+    {
+     "query": "water ice regolith pores vapor transport",
+     "source": "zotero",
+     "rank": 16
+    }
+   ]
+  },
+  {
+   "id": "c22",
+   "title": "Three-dimensional phase-field simulations of water freezing and thawing at pore scale",
+   "authors": [
+    "Strachota, Pavel"
+   ],
+   "year": 2025,
+   "doi": "10.1103/84nb-b6bd",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Physical Review E",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "MRSWYGCD"
+    ],
+    "pdf_attachment_keys": [
+     "YY22A7AG"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.028043,
+   "hits": [
+    {
+     "query": "snow metamorphism pore-scale simulation",
+     "source": "zotero",
+     "rank": 5
+    },
+    {
+     "query": "water ice regolith pores vapor transport",
+     "source": "zotero",
+     "rank": 19
+    }
+   ]
+  },
+  {
+   "id": "c23",
+   "title": "Structural evolution during ice‐sphere sintering",
+   "authors": [
+    "Chen, Si",
+    "Baker, Ian"
+   ],
+   "year": 2010,
+   "doi": "10.1002/hyp.7787",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Hydrological Processes",
+   "abstract": "Abstract\n            Two‐dimensional ice‐sphere arrays were produced in a cold room and studied as a geometrically simplified model of dry snow aggregates. The structural evolution of the ice‐sphere arrays under either a quasi‐isothermal condition or a temperature gradient was examined temporally. Two observational techniques were combined for the structural characterization. Optical microscopy was used to perform periodic observations, whereas scanning electron microscopy was used to both acquire high‐resolution images and confirm the hexagonal crystal structure. Different thermal conditions led to the development of different morphologies of necks between two ice spheres by affecting the water vapour transfer in the pore spaces and the sublimation–condensation of water molecules. The microstructure of necks could also play a significant role in the structure development at later times by inducing or enhancing the local temperature gradient. This feature was discussed on the basis of steady‐state heat transfer modelling of a two‐sphere structure. Copyright © 2010 John Wiley & Sons, Ltd.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "IEYU6Y7B"
+    ],
+    "pdf_attachment_keys": [
+     "HB495CXI"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.028039,
+   "hits": [
+    {
+     "query": "condensation coefficient Hertz-Knudsen ice growth kinetics",
+     "source": "zotero",
+     "rank": 15
+    },
+    {
+     "query": "ice sintering coarsening Gibbs-Thomson curvature",
+     "source": "zotero",
+     "rank": 8
+    }
+   ]
+  },
+  {
+   "id": "c24",
+   "title": "The sintering and adhesion of Ice",
+   "authors": [],
+   "year": null,
+   "doi": null,
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Philosophical Magazine",
+   "abstract": "The current theory of sintering is incomplete and consequently previous experiments on the sintering of ice have been misinterpreted. The evaporation–condensation theory is now extended to includ...",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "6YIYM4R5"
+    ],
+    "pdf_attachment_keys": []
+   },
+   "has_pdf": false,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.027273,
+   "hits": [
+    {
+     "query": "condensation coefficient Hertz-Knudsen ice growth kinetics",
+     "source": "zotero",
+     "rank": 17
+    },
+    {
+     "query": "ice sintering coarsening Gibbs-Thomson curvature",
+     "source": "zotero",
+     "rank": 10
+    }
+   ]
+  },
+  {
+   "id": "c25",
+   "title": "Growth rates of the principal facets of ice between −10°C and −40°C",
+   "authors": [
+    "Libbrecht, KennethG."
+   ],
+   "year": 2003,
+   "doi": "10.1016/s0022-0248(02",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Crystal Growth",
+   "abstract": "We describe measurements of the growth rates of the basal and prism facets of ice crystals grown from the vapor phase at temperatures 391CoTo 101C: We ﬁnd that all our data can be well described by a model in which the facet growth is limited primarily by 2D nucleation over this temperature range. The inferred critical supersaturations, and thus the step edge free energies, are essentially identical for the two facets, with values that decrease monotonically with increasing temperature. The growth scaling parameters, on the other hand, exhibit a more complex behavior with temperature that is quite different for the two facets. These data suggest that much of the peculiar behavior seen in ice crystal growth from vapor is due to differences in the surface diffusion of admolecules on the two principal facets.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "G6LLDAJE"
+    ],
+    "pdf_attachment_keys": [
+     "NXLA2WKK"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.026974,
+   "hits": [
+    {
+     "query": "condensation coefficient Hertz-Knudsen ice growth kinetics",
+     "source": "zotero",
+     "rank": 7
+    },
+    {
+     "query": "phase-field model ice sublimation deposition vapor diffusion",
+     "source": "zotero",
+     "rank": 23
+    }
+   ]
+  }
+ ]
+}

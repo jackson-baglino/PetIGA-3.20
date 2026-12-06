@@ -1,0 +1,35 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 1
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'psi', 'T']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "1 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": "W / m ** 3"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "11 of 11 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: ice + gas + grain fractions = 1\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': \"S2: units of C terms: ['joule / kelvin / meter ** 3', 'joule / kelvin / meter ** 3', 'joule / kelvin / meter ** 3'] ; same: True\\n   C(psi=1, phi=1) = C_i\\n   C(psi=1, phi=0) = C_a\\n   C(psi=0, phi=0) = C_g\\n   C(psi=1, phi=1/2) = 901320.002 J m^-3 K^-1\\n\", 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': \"S3: units of k terms: ['watt / kelvin / meter', 'watt / kelvin / meter', 'watt / kelvin / meter'] ; same: True\\n   k(psi=1, phi=1) = k_i\\n   k(psi=1, phi=0) = k_a\\n   k(psi=0, phi=0) = k_g\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: units sensible C*(T-T_r): joule / meter ** 3 ; latent rho_i*L_sub*psi*phi: joule / meter ** 3 ; same: True\\n   T_r = T0 - T_abs0 = -20.0 degC\\n   -dE/dphi at T = T_r: L_sub*rho_i*psi(x, y, z) (= latent heat per unit ice fraction)\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: (d/dt int e + q(l) - q(0)) - int (e_t + q_s) = 0\\n   units of q = -k grad T: watt / meter ** 2\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'S6: F0 units joule / meter ** 3 / second / joule / meter ** 3 / second ; F1 units watt / me"
+    }
+  ],
+  "exit": 0
+}

@@ -1,0 +1,53 @@
+{
+  "check": "model",
+  "pass": true,
+  "details": {
+    "fields": [
+      "phi",
+      "T",
+      "rho_v"
+    ]
+  },
+  "checks": [
+    {
+      "check": "fields include T and rho_v (the tests fix them by name)",
+      "pass": true,
+      "details": [
+        "phi",
+        "T",
+        "rho_v"
+      ]
+    },
+    {
+      "check": "every physical number is a value from parameters.json",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip",
+      "pass": true,
+      "details": "worst relative error 0.00e+00 over 20 random states"
+    },
+    {
+      "check": "ice + gas = psi",
+      "pass": true,
+      "details": "worst |ice + gas - psi| = 1.11e-16"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "10 of 10 steps; [{'step': 'S1', 'function': 'check_units', 'rerun_ok': True, 'rerun_printed': \"raction -> dimensionless\\ncheck_units: to_contract gas_fraction -> dimensionless\\ncheck_units: to_contract T -> kelvin\\ncheck_units: to_contract rho_v -> kilogram / meter ** 3\\ncheck_units: exp/log arguments: ['exp argument units: dimensionless', 'log argument units: dimensionless']\\ncheck_units: Esat exponent terms: ['dimensionless', 'dimensionless', 'dimensionless', 'dimensionless', 'dimensionless']\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_rho_vsI', 'rerun_ok': True, 'rerun_printed': 'check_rho_vsI: model rho_vsI - S018 law = 0\\ncheck_rho_vsI: vs solver law: -40 C: 1.055003e-04 rel 2.2e-15 ; -25 C: 5.199882e-04 rel 1.1e-15 ; -20 C: 8.486853e-04 rel 6.7e-16 ; -15 C: 1.359346e-03 rel -1.1e-16 ; -5 C: 3.311280e-03 rel 1.1e-15\\ncheck_rho_vsI: rho_vsI(temp0=-20) - rho_vs = 5.421010862427522e-19\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_units', 'rerun_ok': True, 'rerun_printed': \"raction -> dimensionless\\ncheck_units: to_contract gas_fraction -> dimensionless\\ncheck_units: to_contract T -> kelvin\\ncheck_units: to_contract rho_v -> kilogram / meter ** 3\\nch"
+    }
+  ],
+  "exit": 0
+}

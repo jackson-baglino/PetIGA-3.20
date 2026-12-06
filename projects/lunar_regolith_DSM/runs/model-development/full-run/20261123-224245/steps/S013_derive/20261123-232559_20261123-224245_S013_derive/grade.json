@@ -1,0 +1,35 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 1
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'rho_v', 'T', 'psi']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "1 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": false,
+      "details": "cannot take the units of Pow: (1 + T(x, y, z, t)/T_abs0)**n_D"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "10 of 12 steps; [{'step': 'S1', 'function': 'check_units', 'rerun_ok': True, 'rerun_printed': 'd_t(psi rho_i phi) -> kilogram / meter ** 3 / second\\nd_t(psi (1-phi) rho_v) -> kilogram / meter ** 3 / second\\ndiv(psi (1-phi) D_v grad rho_v) -> kilogram / meter ** 3 / second\\nF1 units: kilogram / meter ** 2 / second (kg m^-2 s^-1)\\nall terms kg m^-3 s^-1: True\\n(T+T_abs0)/T_abs0 at T=-20 C: 0.9267801574226615 ; D_v0*ratio^n_D = 1.89795430011201e-05 vs parameters.json D_v 1.89795430011201e-05\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'rho_SE on phi_w = 0: rho_i_ ; equals rho_i: True\\nEq.14 dry residual: True\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'Eq.14(dry) - [d_t w_p + div j] = 0\\n', 'rerun_error': None}, {'step': 'S4', 'function': None, 'rerun': 'no check named'}, {'step': 'S5', 'function': None, 'rerun': 'no check named'}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'psi*d_t w_p - d_t(psi w_p) = 0 (uses d_t psi = 0)\\nif psi depended on t, difference would be: -(rho_i*phi(x, y, z, t) - (phi(x, y, z, t) - 1)*rho_v(x, y, z, t))*Derivative(psi(x, y, z, t), t)\\n', 'rerun_error': None}, {'step': 'S7', 'function': 'check_s7', 'rerun_ok': True, 'rerun_printed': 'psi*(SBM form) - conservative form = 0\\n(1/psi)div(psi j) - [div j + grad psi . j / psi] = 0\\n', 'rerun_error': None}, {'step': 'S8', 'function': 'check_s8', 'rerun_ok': True, 'r"
+    }
+  ],
+  "exit": 1
+}

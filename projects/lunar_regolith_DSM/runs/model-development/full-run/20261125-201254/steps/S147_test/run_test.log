@@ -1,0 +1,3 @@
+{"id": "RP_GT_R10", "pass": true, "wall_seconds": 184.8, "caps": {"ranks": 2, "wall_minutes": 30.0, "grid": [214, 214, 1], "dof": 3, "total_dofs": 137388, "dofs_per_rank": 68694}, "result": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S147_test/RP_GT_R10/20261130-063934.json"}
+
+--- stderr

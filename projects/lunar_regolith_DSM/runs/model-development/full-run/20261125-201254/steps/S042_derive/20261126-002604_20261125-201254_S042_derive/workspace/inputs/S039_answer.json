@@ -1,0 +1,515 @@
+{
+  "status": "done",
+  "result_expr": "(phi_t(x, y, z, t) - Derivative(phi(x, y, z, t), t), tau_phi(T(x, y, z, t))*(phi_t(x, y, z, t) + G_lim(phi_t(x, y, z, t), rho_v(x, y, z, t), T(x, y, z, t))) - (Derivative(W**2*Derivative(phi(x, y, z, t), x), x) + Derivative(W**2*Derivative(phi(x, y, z, t), y), y) + Derivative(W**2*Derivative(phi(x, y, z, t), z), z)) + 2*phi(x, y, z, t)*(1 - phi(x, y, z, t))*(1 - 2*phi(x, y, z, t)) - lam_c(T(x, y, z, t))*30*phi(x, y, z, t)**2*(1 - phi(x, y, z, t))**2*(rho_v(x, y, z, t)/rho_vs(T(x, y, z, t)) - 1), Derivative(rho_i*phi(x, y, z, t) + (1 - phi(x, y, z, t))*rho_v(x, y, z, t), t) + Derivative((-D_v(T(x, y, z, t))*(1 - phi(x, y, z, t))/T(x, y, z, t)*Derivative(rho_v(x, y, z, t)*T(x, y, z, t), x) + sigma_v(rho_v(x, y, z, t), T(x, y, z, t))*a_at*W*(rho_i - rho_v(x, y, z, t))*phi_t(x, y, z, t)*Derivative(phi(x, y, z, t), x)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2)**(1/2)), x) + Derivative((-D_v(T(x, y, z, t))*(1 - phi(x, y, z, t))/T(x, y, z, t)*Derivative(rho_v(x, y, z, t)*T(x, y, z, t), y) + sigma_v(rho_v(x, y, z, t), T(x, y, z, t))*a_at*W*(rho_i - rho_v(x, y, z, t))*phi_t(x, y, z, t)*Derivative(phi(x, y, z, t), y)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2)**(1/2)), y) + Derivative((-D_v(T(x, y, z, t))*(1 - phi(x, y, z, t))/T(x, y, z, t)*Derivative(rho_v(x, y, z, t)*T(x, y, z, t), z) + sigma_v(rho_v(x, y, z, t), T(x, y, z, t))*a_at*W*(rho_i - rho_v(x, y, z, t))*phi_t(x, y, z, t)*Derivative(phi(x, y, z, t), z)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2)**(1/2)), z), Derivative((phi(x, y, z, t)*rho_i*c_i + (1 - phi(x, y, z, t))*C_g)*(T(x, y, z, t) - T_0) + L_sub*(1 - phi(x, y, z, t))*rho_v(x, y, z, t), t) + Derivative(-(phi(x, y, z, t)*k_i + (1 - phi(x, y, z, t))*k_a)*Derivative(T(x, y, z, t), x) + L_sub*(-D_v(T(x, y, z, t))*(1 - phi(x, y, z, t))/T(x, y, z, t)*Derivative(rho_v(x, y, z, t)*T(x, y, z, t), x) + sigma_v(rho_v(x, y, z, t), T(x, y, z, t))*a_at*W*(rho_i - rho_v(x, y, z, t))*phi_t(x, y, z, t)*Derivative(phi(x, y, z, t), x)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2)**(1/2)), x) + Derivative(-(phi(x, y, z, t)*k_i + (1 - phi(x, y, z, t))*k_a)*Derivative(T(x, y, z, t), y) + L_sub*(-D_v(T(x, y, z, t))*(1 - phi(x, y, z, t))/T(x, y, z, t)*Derivative(rho_v(x, y, z, t)*T(x, y, z, t), y) + sigma_v(rho_v(x, y, z, t), T(x, y, z, t))*a_at*W*(rho_i - rho_v(x, y, z, t))*phi_t(x, y, z, t)*Derivative(phi(x, y, z, t), y)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2)**(1/2)), y) + Derivative(-(phi(x, y, z, t)*k_i + (1 - phi(x, y, z, t))*k_a)*Derivative(T(x, y, z, t), z) + L_sub*(-D_v(T(x, y, z, t))*(1 - phi(x, y, z, t))/T(x, y, z, t)*Derivative(rho_v(x, y, z, t)*T(x, y, z, t), z) + sigma_v(rho_v(x, y, z, t), T(x, y, z, t))*a_at*W*(rho_i - rho_v(x, y, z, t))*phi_t(x, y, z, t)*Derivative(phi(x, y, z, t), z)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2)**(1/2)), z))",
+  "result_latex": "\\begin{aligned}&R_1=\\phi_t-\\partial_t\\phi=0,\\\\&R_2=\\tau_\\phi(T)\\big(\\phi_t+G_{lim}(\\phi_t,\\rho_v,T)\\big)-\\nabla\\cdot(W^2\\nabla\\phi)+2\\phi(1-\\phi)(1-2\\phi)-\\lambda_c(T)\\,30\\phi^2(1-\\phi)^2\\Big(\\frac{\\rho_v}{\\rho_{vs}(T)}-1\\Big)=0,\\\\&R_3=\\partial_t\\big[\\rho_i\\phi+(1-\\phi)\\rho_v\\big]+\\nabla\\cdot\\mathbf{J}=0,\\quad\\mathbf{J}=-\\frac{D_v(T)(1-\\phi)}{T}\\nabla(\\rho_vT)+\\sigma_v(\\rho_v,T)\\,a_{at}W(\\rho_i-\\rho_v)\\,\\phi_t\\frac{\\nabla\\phi}{|\\nabla\\phi|},\\\\&R_4=\\partial_t\\Big[\\big(\\phi\\rho_ic_i+(1-\\phi)C_g\\big)(T-T_0)+L_{sub}(1-\\phi)\\rho_v\\Big]+\\nabla\\cdot\\Big[-\\big(\\phi k_i+(1-\\phi)k_a\\big)\\nabla T+L_{sub}\\mathbf{J}\\Big]=0\\end{aligned}",
+  "symbols": [
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "ice phase field, field phi(x,y,z,t): 1 in ice, 0 in gas; the local ice volume fraction is h(phi)=phi and the gas fraction 1-phi (no grains yet)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "phi_t",
+      "latex": "\\phi_t",
+      "meaning": "auxiliary field equal to the time derivative of phi (S031 choice), field phi_t(x,y,z,t)",
+      "units": "s^-1",
+      "typical": 1e-05
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "water vapor mass density in the pore gas, field rho_v(x,y,z,t); it has no physical meaning where phi=1",
+      "units": "kg m^-3",
+      "typical": 6e-07
+    },
+    {
+      "name": "T",
+      "latex": "T",
+      "meaning": "temperature, one continuous field T(x,y,z,t) through ice and gas",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "T_0",
+      "latex": "T_0",
+      "meaning": "reference temperature of the energy variable: ice at T_0 has zero energy; taken equal to T_ref of S038 (the run temperature), per S037.Q3 as reported in S038",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "W",
+      "latex": "W",
+      "meaning": "width of the diffuse ice-gas interface (numerical length, S031); its bounds come in a later step",
+      "units": "m",
+      "typical": 7e-07
+    },
+    {
+      "name": "tau_phi",
+      "latex": "\\tau_\\phi(T)",
+      "meaning": "phase-field relaxation time (kinetic coefficient), left as a named function of the local temperature; fixed by the thin-interface analysis against S038",
+      "units": "s",
+      "typical": 1e-05
+    },
+    {
+      "name": "lam_c",
+      "latex": "\\lambda_c(T)",
+      "meaning": "dimensionless coupling constant between the phase field and the supersaturation, left as a named function of the local temperature; fixed by the thin-interface analysis against S038",
+      "units": "1",
+      "typical": 500
+    },
+    {
+      "name": "a_at",
+      "latex": "a_{at}",
+      "meaning": "anti-trapping coefficient (sign and size), left as a named constant; fixed by the thin-interface analysis (Karma and Echebarria give 1/(2 sqrt 2) for the one-sided alloy; claims karma_2001_01ba-c011, echebarria_2004_5e35-c147)",
+      "units": "1",
+      "typical": 0.35
+    },
+    {
+      "name": "eps_v",
+      "latex": "\\epsilon_v",
+      "meaning": "dimensionless threshold of the positivity limiter: the limiter acts only where rho_v < eps_v rho_vs(T) (numerical parameter, not a length; suggested at most 1e-3)",
+      "units": "1",
+      "typical": 0.001
+    },
+    {
+      "name": "sigma_v",
+      "latex": "\\sigma_v(\\rho_v,T)",
+      "meaning": "vapor-availability factor, sigma_v = Min(1, rho_v/(eps_v rho_vs(T))); equals 1 wherever rho_v >= eps_v rho_vs",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "G_lim",
+      "latex": "G_{lim}(\\phi_t,\\rho_v,T)",
+      "meaning": "growth-limiter term, G_lim = Max(0, eps_v rho_vs(T)/rho_v - 1) * Max(phi_t, 0) = (1/sigma_v - 1) Max(phi_t, 0); zero wherever rho_v >= eps_v rho_vs or phi_t <= 0",
+      "units": "s^-1",
+      "typical": 0
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}(T)",
+      "meaning": "saturation vapor density over flat ice, m_w p_ice(T)/(k_B T) with Murphy and Koop 2005 Eq. (7) (claim murphy_2005_322a-c001, S038 step S10)",
+      "units": "kg m^-3",
+      "typical": 6e-07
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v(T)",
+      "meaning": "diffusivity of water vapor in air, Massman 1998 law of S038 step S10 (claims massman_1998_f7c2-c001, -c003, -c004, -c006, -c020)",
+      "units": "m^2 s^-1",
+      "typical": 1.2e-05
+    },
+    {
+      "name": "C_g",
+      "latex": "C_g",
+      "meaning": "volumetric heat capacity of the pore air, p_gas M_a c_a/(N_A k_B T_0) (S038)",
+      "units": "J m^-3 K^-1",
+      "typical": 1840
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "ice density (parameters.json)",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "c_i",
+      "latex": "c_i",
+      "meaning": "specific heat of ice (parameters.json)",
+      "units": "J kg^-1 K^-1",
+      "typical": 1960
+    },
+    {
+      "name": "k_i",
+      "latex": "k_i",
+      "meaning": "thermal conductivity of ice (parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 2.29
+    },
+    {
+      "name": "k_a",
+      "latex": "k_a",
+      "meaning": "thermal conductivity of pore air (parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 0.02
+    },
+    {
+      "name": "L_sub",
+      "latex": "L_{sub}",
+      "meaning": "latent heat of sublimation (parameters.json)",
+      "units": "J kg^-1",
+      "typical": 2830000
+    },
+    {
+      "name": "m_w",
+      "latex": "m_w",
+      "meaning": "mass of a water molecule (parameters.json), used only in the flux identity of S4",
+      "units": "kg",
+      "typical": 2.9915e-26
+    },
+    {
+      "name": "k_B",
+      "latex": "k_B",
+      "meaning": "Boltzmann constant (parameters.json), used only in the flux identity of S4",
+      "units": "J K^-1",
+      "typical": 1.380649e-23
+    },
+    {
+      "name": "p_gas",
+      "latex": "p_{gas}",
+      "meaning": "pore gas pressure, uniform (parameters.json)",
+      "units": "Pa",
+      "typical": 101325
+    },
+    {
+      "name": "x_v",
+      "latex": "x_v",
+      "meaning": "mole fraction of water vapor, rho_v k_B T/(m_w p_gas) (S038)",
+      "units": "1",
+      "typical": 5e-07
+    },
+    {
+      "name": "c_n",
+      "latex": "c_n",
+      "meaning": "number density of the pore gas, p_gas/(k_B T) (S038)",
+      "units": "m^-3",
+      "typical": 3.7e+25
+    },
+    {
+      "name": "h",
+      "latex": "h(\\phi)",
+      "meaning": "ice volume-fraction interpolation, h = phi",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "q",
+      "latex": "q(\\phi)",
+      "meaning": "gas fraction and vapor-diffusivity interpolation, q = 1 - phi",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "f",
+      "latex": "f(\\phi)",
+      "meaning": "double-well potential phi^2 (1-phi)^2",
+      "units": "1",
+      "typical": 0.06
+    },
+    {
+      "name": "g",
+      "latex": "g(\\phi)",
+      "meaning": "tilting function phi^3 (10 - 15 phi + 6 phi^2), g' = 30 phi^2 (1-phi)^2",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "U",
+      "latex": "U",
+      "meaning": "supersaturation rho_v/rho_vs(T) - 1",
+      "units": "1",
+      "typical": 0.001
+    },
+    {
+      "name": "A_pf",
+      "latex": "A",
+      "meaning": "phase-field driving force W^2 lap(phi) - f'(phi) + lam_c g'(phi) U",
+      "units": "1",
+      "typical": 0.01
+    },
+    {
+      "name": "k_phi",
+      "latex": "k(\\phi)",
+      "meaning": "interpolated conductivity phi k_i + (1-phi) k_a",
+      "units": "W m^-1 K^-1",
+      "typical": 1.2
+    },
+    {
+      "name": "C_phi",
+      "latex": "C(\\phi)",
+      "meaning": "interpolated volumetric heat capacity phi rho_i c_i + (1-phi) C_g",
+      "units": "J m^-3 K^-1",
+      "typical": 900000
+    },
+    {
+      "name": "m_wat",
+      "latex": "m",
+      "meaning": "water mass per unit volume, rho_i phi + (1-phi) rho_v",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "e_en",
+      "latex": "e",
+      "meaning": "energy per unit volume relative to ice at T_0, C(phi)(T-T_0) + L_sub (1-phi) rho_v",
+      "units": "J m^-3",
+      "typical": 1000
+    },
+    {
+      "name": "J_d",
+      "latex": "\\mathbf{J}_d",
+      "meaning": "diffusive vapor mass flux -(D_v(T)(1-phi)/T) grad(rho_v T)",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-07
+    },
+    {
+      "name": "J_at",
+      "latex": "\\mathbf{J}_{at}",
+      "meaning": "anti-trapping water mass flux sigma_v a_at W (rho_i - rho_v) phi_t grad(phi)/|grad(phi)|",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-07
+    },
+    {
+      "name": "J",
+      "latex": "\\mathbf{J}",
+      "meaning": "total water mass flux J_d + J_at",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-07
+    },
+    {
+      "name": "F_E",
+      "latex": "\\mathbf{F}_E",
+      "meaning": "energy flux -k(phi) grad T + L_sub J",
+      "units": "W m^-2",
+      "typical": 1
+    },
+    {
+      "name": "tau_eff",
+      "latex": "\\tau_{eff}",
+      "meaning": "effective relaxation time: tau_phi for phi_t <= 0, tau_phi/sigma_v for phi_t > 0",
+      "units": "s",
+      "typical": 1e-05
+    },
+    {
+      "name": "Omega",
+      "latex": "\\Omega",
+      "meaning": "closed or periodic computational domain, with outward unit normal nu on its boundary",
+      "units": "m^3",
+      "typical": 1e-13
+    },
+    {
+      "name": "nu",
+      "latex": "\\boldsymbol{\\nu}",
+      "meaning": "outward unit normal of the domain boundary",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "M_tot",
+      "latex": "\\mathcal{M}",
+      "meaning": "total water mass in Omega",
+      "units": "kg",
+      "typical": 1e-10
+    },
+    {
+      "name": "E_tot",
+      "latex": "\\mathcal{E}",
+      "meaning": "total energy in Omega relative to ice at T_0",
+      "units": "J",
+      "typical": 1e-07
+    },
+    {
+      "name": "phi_E",
+      "latex": "\\phi_E",
+      "meaning": "phase field of Echebarria et al. and Karma, 2 phi - 1 (+1 solid, -1 liquid), used only to transcribe their functions",
+      "units": "1",
+      "typical": 0
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Interpolation and potential functions",
+      "why": "The chosen approach (S031) is the one-sided quantitative phase field, so I take its simplest published choices and rewrite them for $\\phi\\in[0,1]$ with $\\phi_E=2\\phi-1$. For the ice fraction I take $h=\\phi$ and for the gas diffusivity $q=1-\\phi$ (claims echebarria_2004_5e35-c147 and karma_2001_01ba-c011). The double well follows claim kaempfer_plapp_2009-c023, the tilting function follows claim echebarria_2004_5e35-c024, and linear interpolation of $k$ and $C$ follows claim kaempfer_plapp_2009-c076.",
+      "from": [
+        "given"
+      ],
+      "operation": "transcription of the published functions under $\\phi_E=2\\phi-1$",
+      "latex": "h(\\phi)=\\phi,\\ q(\\phi)=1-\\phi,\\ f(\\phi)=\\phi^2(1-\\phi)^2,\\ g(\\phi)=\\phi^3(10-15\\phi+6\\phi^2),\\ g'(\\phi)=30\\phi^2(1-\\phi)^2,\\ k(\\phi)=\\phi k_i+(1-\\phi)k_a,\\ C(\\phi)=\\phi\\rho_ic_i+(1-\\phi)C_g",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1: h(0),h(1),q(0),q(1) = 0 1 1 0 ; g' = 30*p**2*(p - 1)**2 ; f' = 2*p*(p - 1)*(2*p - 1) ; g(0),g(1) = 0 1 ; all transcriptions: True"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Driving force of the ice phase field",
+      "why": "Following the Allen-Cahn form of claim kaempfer_plapp_2009-c023, the driving force combines interface stiffness, the double well and a tilt proportional to the supersaturation $U=\\rho_v/\\rho_{vs}(T)-1$. Both $\\rho_{vs}$ and $\\lambda_c$ are evaluated at the local $T$. The coupling $\\lambda_c$ is left as a named symbol for the thin-interface step.",
+      "from": [
+        "S1"
+      ],
+      "operation": "substitute the S1 functions into the Allen-Cahn driving force",
+      "latex": "A=W^2\\nabla^2\\phi-f'(\\phi)+\\lambda_c(T)\\,g'(\\phi)\\,U=W^2\\nabla^2\\phi+2\\phi(1-\\phi)(2\\phi-1)+30\\lambda_c(T)\\phi^2(1-\\phi)^2\\Big(\\frac{\\rho_v}{\\rho_{vs}(T)}-1\\Big)",
+      "check": {
+        "function": "check_s2",
+        "printed": "S2: tau*phi_t -> dimensionless ; W^2 lap(phi) -> dimensionless ; reaction term = 2*p*(p - 1)*(15*U*lam*p**2 - 15*U*lam*p - 2*p + 1) ; at phi=0: 0 ; at phi=1: 0 ; divisible by phi(1-phi): True"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Phase-field equation with a growth limiter",
+      "why": "Requirement 4.8 needs $\\rho_v\\ge0$, and conservation turns ice growth into a vapor sink. I therefore slow growth, never sublimation, where the vapor is nearly exhausted. The relaxation time $\\tau_\\phi$ is replaced by $\\tau_\\phi/\\sigma_v$ when $\\phi_t>0$, with $\\sigma_v=\\min(1,\\rho_v/(\\epsilon_v\\rho_{vs}))$. The map $\\phi_t\\mapsto\\tau_{eff}\\phi_t$ is monotone, so it gives $\\phi_t=\\sigma_vA/\\tau_\\phi$ for $A>0$ and $A/\\tau_\\phi$ for $A\\le0$. The model is unchanged wherever $\\rho_v\\ge\\epsilon_v\\rho_{vs}$ or $\\phi_t\\le0$. This limiter is my construction; no checked claim supports it.",
+      "from": [
+        "S2"
+      ],
+      "operation": "set $\\tau_{eff}\\phi_t=A$ with $\\tau_{eff}\\phi_t=\\tau_\\phi(\\phi_t+G_{lim})$, $G_{lim}=\\max(0,\\epsilon_v\\rho_{vs}/\\rho_v-1)\\max(\\phi_t,0)$",
+      "latex": "\\tau_\\phi(T)\\big(\\phi_t+G_{lim}(\\phi_t,\\rho_v,T)\\big)-\\nabla\\cdot(W^2\\nabla\\phi)+f'(\\phi)-\\lambda_c(T)g'(\\phi)U=0,\\qquad \\phi_t-\\partial_t\\phi=0",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: 1/sigma - 1 identity OK; tau(phi_t + (1/sigma-1)Max(phi_t,0)) - A for A in (-2,-1/3,0,1/5,4): [0, 0, 0, 0, 0] ; slopes tau and tau/sigma > 0"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Water density and water flux",
+      "why": "The water per unit volume is ice plus vapor, weighted by $h=\\phi$. The diffusive flux is the full mole-fraction form of S038 S1 (S037.Q2) times the gas fraction $q=1-\\phi$. The anti-trapping flux is proportional to $\\partial_t\\phi$, to $W$ and to the density jump, and points along the normal (claims plapp_2011-c010, echebarria_2004_5e35-c046). It carries the same factor $\\sigma_v$ as S3, and $a_{at}$ is left named.",
+      "from": [
+        "S1",
+        "S3",
+        "given"
+      ],
+      "operation": "interpolate the S038 bulk density and flux with $h$ and $q$, and add the anti-trapping current",
+      "latex": "m=\\rho_i\\phi+(1-\\phi)\\rho_v,\\quad \\mathbf{J}=-m_wc_nD_v(1-\\phi)\\nabla x_v+\\mathbf{J}_{at}=-\\frac{D_v(T)(1-\\phi)}{T}\\nabla(\\rho_vT)+\\sigma_v\\,a_{at}W(\\rho_i-\\rho_v)\\phi_t\\frac{\\nabla\\phi}{|\\nabla\\phi|}",
+      "check": {
+        "function": "check_s4",
+        "printed": "S4: -m_w c_n D (1-phi) grad x_v == -(D(1-phi)/T) grad(rho_v T): True ; d_t m -> kilogram / meter ** 3 / second ; div J_d -> kilogram / meter ** 3 / second ; div J_at -> kilogram / meter ** 3 / second"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Water-mass equation in conservation form",
+      "why": "Local water balance per unit volume, with $\\mathbf{J}$ as the physical flux ($F_1=-\\mathbf{J}$ in the model format). Expanding the time derivative gives the vapor form used in S9: ice growth ($\\partial_t\\phi>0$) is a vapor sink of strength $(\\rho_i-\\rho_v)\\partial_t\\phi$.",
+      "from": [
+        "S4"
+      ],
+      "operation": "local balance $\\partial_tm+\\nabla\\cdot\\mathbf{J}=0$, then the product rule on $\\partial_tm$",
+      "latex": "\\partial_t\\big[\\rho_i\\phi+(1-\\phi)\\rho_v\\big]+\\nabla\\cdot\\mathbf{J}=0\\iff(1-\\phi)\\partial_t\\rho_v=-(\\rho_i-\\rho_v)\\partial_t\\phi-\\nabla\\cdot\\mathbf{J}",
+      "check": {
+        "function": "check_s5",
+        "printed": "S5: d_t[rho_i phi + (1-phi) rho_v] = (1-phi) d_t rho_v + (rho_i - rho_v) d_t phi: True"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Energy equation in conservation form",
+      "why": "The energy variable takes ice at $T_0$ as zero, as in S038 S4 (S037.Q3). Each phase holds its sensible heat, weighted by $h$, and the vapor holds $L_{sub}\\rho_v$. All water moves as vapor, so the energy flux is conduction plus $L_{sub}\\mathbf{J}$. Subtracting $L_{sub}$ times S5 leaves the familiar latent-heat source $L_{sub}\\rho_i\\partial_t\\phi$ (claim kaempfer_plapp_2009-c025) and the $(\\rho_ic_i-C_g)(T-T_0)\\partial_t\\phi$ term of S038 S7.",
+      "from": [
+        "S1",
+        "S4",
+        "S5",
+        "given"
+      ],
+      "operation": "local balance $\\partial_te+\\nabla\\cdot\\mathbf{F}_E=0$, then subtract $L_{sub}\\times$S5",
+      "latex": "\\partial_t\\Big[C(\\phi)(T-T_0)+L_{sub}(1-\\phi)\\rho_v\\Big]+\\nabla\\cdot\\big[-k(\\phi)\\nabla T+L_{sub}\\mathbf{J}\\big]=0\\ \\Rightarrow\\ \\partial_t\\big[C(\\phi)(T-T_0)\\big]-L_{sub}\\rho_i\\partial_t\\phi=\\nabla\\cdot\\big(k(\\phi)\\nabla T\\big)",
+      "check": {
+        "function": "check_s6",
+        "printed": "S6: (R4 - L_sub R3) - [d_t(C(phi)(T-T_0)) - L_sub rho_i d_t phi - div(k(phi) grad T)] = 0 ; all terms watt / meter ** 3 ; C_g = 1842.5 J/(K m^3)"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Exact conservation of total water and energy",
+      "why": "S5 and S6 are pure divergence laws, so integrating over $\\Omega$ with the divergence theorem leaves only boundary fluxes. These vanish on closed boundaries ($\\mathbf{J}\\cdot\\boldsymbol{\\nu}=\\mathbf{F}_E\\cdot\\boldsymbol{\\nu}=0$, the natural condition of the weak form) and cancel on periodic ones. This holds whatever $\\tau_\\phi$, $\\lambda_c$, $a_{at}$, $\\sigma_v$ and $G_{lim}$ are, so the next step cannot break it (requirement 4.3).",
+      "from": [
+        "S5",
+        "S6"
+      ],
+      "operation": "integrate over $\\Omega$ and apply the divergence theorem",
+      "latex": "\\frac{d\\mathcal{M}}{dt}=\\frac{d}{dt}\\int_\\Omega m\\,dV=-\\oint_{\\partial\\Omega}\\mathbf{J}\\cdot\\boldsymbol{\\nu}\\,dA=0,\\qquad\\frac{d\\mathcal{E}}{dt}=\\frac{d}{dt}\\int_\\Omega e\\,dV=-\\oint_{\\partial\\Omega}\\mathbf{F}_E\\cdot\\boldsymbol{\\nu}\\,dA=0",
+      "check": {
+        "function": "check_s7",
+        "printed": "S7: int_0^ell d_t m = -(J(ell)-J(0)): True ; closed or periodic ends: 0 ; example flux with J(0)=J(ell)=0 gives 0"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Ice fraction stays in [0, 1]",
+      "why": "Both $f'$ and $g'$ carry the factor $\\phi(1-\\phi)$ (S2 check), so $A=W^2\\nabla^2\\phi$ wherever $\\phi=0$ or $1$. At a first point where $\\phi$ reaches 1, $\\nabla^2\\phi\\le0$ gives $A\\le0$, and the monotone map of S3 gives $\\partial_t\\phi\\le0$. At a first point where $\\phi$ reaches 0, $A\\ge0$ gives $\\partial_t\\phi\\ge0$. By the weak maximum principle for $\\partial_t\\phi=c\\,(W^2\\nabla^2\\phi+\\phi(1-\\phi)r)$ with $c\\in[\\sigma_v/\\tau_\\phi,1/\\tau_\\phi]$ and $r$ bounded, $0\\le\\phi_0\\le1$ implies $0\\le\\phi\\le1$, so the ice fraction $\\phi$ and the gas fraction $1-\\phi$ stay in $[0,1]$. With $0<\\phi_0<1$ the strong principle keeps the bounds strict.",
+      "from": [
+        "S2",
+        "S3"
+      ],
+      "operation": "evaluate $A$ at $\\phi=1$ and $\\phi=0$ with $\\nabla\\phi=0$, then a maximum-principle argument",
+      "latex": "A\\big|_{\\phi=1}=W^2\\nabla^2\\phi\\le0\\Rightarrow\\partial_t\\phi\\le0,\\quad A\\big|_{\\phi=0}=W^2\\nabla^2\\phi\\ge0\\Rightarrow\\partial_t\\phi\\ge0\\ \\Rightarrow\\ 0\\le\\phi\\le1",
+      "check": {
+        "function": "check_s8",
+        "printed": "S8: A at phi=1: W**2*lap ; A at phi=0: W**2*lap (and S2: reaction term zero at phi=0 and phi=1)"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Vapor density stays non-negative",
+      "why": "Take a first point where $\\rho_v$ reaches 0 with $0<\\phi<1$ (S8). There $\\rho_v=0$, $\\nabla\\rho_v=0$ and $\\nabla^2\\rho_v\\ge0$. The diffusive term reduces to $D_v(1-\\phi)\\nabla^2\\rho_v\\ge0$, and $\\nabla\\cdot\\mathbf{J}_{at}=0$ because $\\sigma_v=\\rho_v/(\\epsilon_v\\rho_{vs})$ vanishes with zero gradient. Since $\\sigma_v=0$, S3 forces $\\partial_t\\phi\\le0$, so the sink $-\\rho_i\\partial_t\\phi$ is $\\ge0$. Hence $(1-\\phi)\\partial_t\\rho_v\\ge0$, and the usual first-touch (weak minimum principle) argument gives $\\rho_v\\ge0$ for $\\rho_v(\\cdot,0)\\ge0$. This holds for classical solutions of the continuous equations; discrete positivity is not covered.",
+      "from": [
+        "S3",
+        "S4",
+        "S5",
+        "S8"
+      ],
+      "operation": "evaluate S5 at a first zero of $\\rho_v$ (minimum-principle argument)",
+      "latex": "(1-\\phi)\\partial_t\\rho_v\\big|_{\\rho_v=0,\\nabla\\rho_v=0}=\\underbrace{-\\rho_i\\partial_t\\phi}_{\\ge0}+\\underbrace{D_v(T)(1-\\phi)\\nabla^2\\rho_v}_{\\ge0}-\\underbrace{\\nabla\\cdot\\mathbf{J}_{at}}_{=0}\\ \\ge0",
+      "check": {
+        "function": "check_s9",
+        "printed": "S9: div J_d at touch point = (r_xx*phi - r_xx + r_yy*phi - r_yy + r_zz*phi - r_zz)*D_v(T) equals -D_v(1-phi) lap(rho_v): True ; div J_at at touch point = 0"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Collected diffuse-interface equations",
+      "why": "This collects S3, S5 and S6 as residuals $R_1$ to $R_4$ for the fields $\\phi,\\phi_t,\\rho_v,T$, each in the form $F_0-\\nabla\\cdot F_1$. $R_3$ and $R_4$ are in conservation form with physical fluxes $\\mathbf{J}$ and $\\mathbf{F}_E$. The output contract is: ice fraction $\\phi$, gas fraction $1-\\phi$, temperature $T$, vapor density $\\rho_v$. I parsed the hand-written result string back and compared it with the symbolic build.",
+      "from": [
+        "S3",
+        "S5",
+        "S6"
+      ],
+      "operation": "collect the equations",
+      "latex": "(R_1,R_2,R_3,R_4)=0",
+      "check": {
+        "function": "check_result_clean",
+        "printed": "clean result string parses to the built residuals: [0, 0, 0, 0]"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at $p_{gas}=101325$ Pa, uniform in the pores; $T$ from $-80$ to $0\\,^{\\circ}$C with differences of order 1 K (task.json).",
+    "A2: The bulk physics of S038 hold: vapor moves only by molecular diffusion with the full mole-fraction flux $-(D_v/T)\\nabla(\\rho_vT)$, ice does not move, $C_g$ is constant, the vapor's own heat capacity is not included, and $T$ is continuous.",
+    "A3: The energy reference is ice at $T_0$, with $T_0$ equal to S038's $T_{ref}$ (S037.Q3 as applied in S038).",
+    "A4: Inside the diffuse interface, the volume fractions are $h=\\phi$ (ice) and $1-\\phi$ (gas), and every flux of water is a vapor flux, so it carries $L_{sub}$.",
+    "A5: The initial data satisfy $0<\\phi_0<1$ and $\\rho_v(\\cdot,0)\\ge0$, and solutions are classical (smooth enough for the maximum-principle arguments of S8 and S9)."
+  ],
+  "neglected": [
+    {
+      "effect": "Change of the dynamics by the positivity limiter ($G_{lim}$, $\\sigma_v$)",
+      "why": "Nothing is dropped: the limiter is in the result. It changes the model only where $\\rho_v<\\epsilon_v\\rho_{vs}$, and in the phase-field equation only where $\\phi_t>0$. With $\\epsilon_v\\le10^{-3}$, growth there would need $\\lambda_cg'U$ near $-\\lambda_cg'$ to be outweighed by the curvature term. This happens only in profile tails with $\\phi\\lesssim W|\\chi|/(30\\lambda_c)\\sim10^{-5}$, so the relative change of $v_n$ is of order $10^{-5}$. Kinetics-limited sublimation into $\\rho_v=0$ at $\\alpha_c=10^{-4}$ has $\\rho_v\\approx\\rho_{vs}L/\\ell_k\\gtrsim0.05\\rho_{vs}$ at the ice, so the limiter is inactive there."
+    },
+    {
+      "effect": "Stefan flow, vapor heat capacity, surface energy in the energy balance, Soret/Dufour",
+      "why": "These are carried over from S038 (relative sizes $\\le0.6\\%$, $\\le0.4\\%$ of $C_g$, about $8\\times10^{-4}$, and no cited coefficient)."
+    },
+    {
+      "effect": "Small terms kept on purpose",
+      "why": "$(1-\\phi)\\rho_v$ against $\\rho_i\\phi$ ($6.7\\times10^{-10}$ to $5.3\\times10^{-6}$), $\\rho_v$ in $\\rho_i-\\rho_v$ (same ratio), $C_g$ against $\\rho_ic_i$ ($10^{-3}$) and $\\nabla T/T$ in the flux (3 to 5% of thermally driven flux) are all kept in the result."
+    }
+  ],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "I did not receive the S037 answers. I took T_0 (energy reference: ice at T_0) equal to S038's T_ref, the run temperature, and C_g evaluated at T_0, as S038 states S037.Q3 requires. Please confirm."
+    },
+    {
+      "to": "foreman",
+      "text": "No checked claim gives a way to keep the vapor density non-negative. I built it in with my own limiter: ice growth is slowed by the factor sigma_v = Min(1, rho_v/(eps_v rho_vs)) and the anti-trapping flux carries the same factor. Sublimation is unchanged, and the model is unchanged wherever rho_v >= eps_v rho_vs. It uses Max and Min (allowed in the model format) and is not smooth at phi_t = 0 and rho_v = eps_v rho_vs. Is this acceptable, and may eps_v = 1e-3 be used? The alternative is a log-density field, which only turns a negative density into a blow-up."
+    },
+    {
+      "to": "foreman",
+      "text": "The vapor equation degenerates where phi = 1 (gas fraction 0), and the anti-trapping normal grad(phi)/|grad(phi)| is undefined where grad(phi) = 0. The proofs assume 0 < phi_0 < 1. The gridded initial ice fraction (0 or 1) must therefore be mapped strictly inside (0, 1), for example by a tanh profile of width W, and |grad phi| needs a small regularization in the model file. Should these be settled in the thin-interface step or in the model-file step?"
+    },
+    {
+      "to": "foreman",
+      "text": "The thin-interface step may need a shape function a_at(phi) instead of a constant, and a non-linear conductivity interpolation (unequal k_i and k_a). Neither changes S7 to S9, because conservation and the bounds hold for any choice. Is it acceptable that the next step may revise these named choices?"
+    }
+  ]
+}

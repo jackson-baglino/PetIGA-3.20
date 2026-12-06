@@ -1,0 +1,35 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 1
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['rho_vsI', 'T', 'exp', 'log']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "1 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "9 of 9 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: solver law rho_vs(T0) = 0.0008486852771236627 ; parameters.json rho_vs = 0.0008486852771236627 ; rel diff = 0.00e+00 ; p_vs(T0) = 103.324 Pa ; units rho_a b p/(p_atm-p): kilogram / meter ** 3\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: -20 degC in K (pint) = 253.15 ; T0 - T_abs0 = -20 degC\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': \"S3: ln(p_vs(T)/p_vs(T0)) - ln E = 0 ; exponent term units: ['dimensionless', 'dimensionless', 'dimensionless', 'dimensionless', 'dimensionless']\\n\", 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: p_vs0 = p_atm*rho_vs/(b*rho_a + rho_vs) ; numeric = 103.3236468 Pa ; solver p_vs(T0) = 103.3236468 Pa\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: lhs - rhs = 0 ; p_atm in rhs: False ; rhs(E=1) = rho_vs ; units: kilogram / meter ** 3\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'S6: closed form vs solver law: -60C: 8.884569e-06 rel 3.7e-15 ; -40C: 1.055003e-04 rel 2.1e-15 ; -25C: 5.199882e-04 rel 3.1e-15 ; -20C: 8.486853e-04 rel 3.4e-15 ; -15C: 1.359346e-03 rel 4.7e-15 ; -5C: 3.311280e-03 rel 3.0e-15 ; 0C: 5.047249e-03 rel 2.4e-15 ; rho_vsI(T0 - T_abs0) - rho_vs = -2.9e-18\\n', 'rer"
+    }
+  ],
+  "exit": 0
+}

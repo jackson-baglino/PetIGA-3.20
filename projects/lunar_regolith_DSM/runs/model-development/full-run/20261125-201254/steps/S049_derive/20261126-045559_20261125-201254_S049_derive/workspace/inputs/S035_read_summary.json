@@ -1,0 +1,35 @@
+{
+ "paper_id": "plapp_2011",
+ "copy": "0713491c5dd2dc37",
+ "pages": 15,
+ "questions": 6,
+ "claims": 51,
+ "claims_by_question": {
+  "Q1": 16,
+  "Q2": 14,
+  "Q3": 9,
+  "Q4": 11,
+  "Q5": 10,
+  "Q6": 8
+ },
+ "quote_ok": 46,
+ "quote_on_cited_page": 48,
+ "symbols": 39,
+ "flags": 10,
+ "equations_mineru": 122,
+ "equations_mineru_numbered": 122,
+ "quote_found_on_one_other_page": 0,
+ "page_offsets": {
+  "0": 48
+ },
+ "uniform_offset_applied": 0,
+ "reader_calls": 2,
+ "usage_total": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 122348,
+  "cache_read_input_tokens": 18900,
+  "output_tokens": 29957,
+  "calls": 2,
+  "calls_without_usage": 0
+ }
+}

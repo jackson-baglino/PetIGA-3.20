@@ -1,0 +1,253 @@
+{
+ "pass": true,
+ "cases": [
+  {
+   "case": "phi0_in_grain",
+   "made_by": "setup_CA.py cap without --extend-phi",
+   "expected": "algebraic",
+   "failed_rules": [
+    "algebraic"
+   ],
+   "caught": true,
+   "details": {
+    "algebraic": {
+     "verdict": "FAIL",
+     "q_c": {
+      "max_weak_residual": 0.10947916666666628,
+      "at_um": [
+       11.25,
+       4.05
+      ]
+     }
+    }
+   }
+  },
+  {
+   "case": "gas_on_wall",
+   "made_by": "setup_CA.py layer --seed-patch 6 18 0.5 (gas share 0.5 on the wall under the layer)",
+   "expected": "no_gas_at_contact",
+   "failed_rules": [
+    "no_gas_at_contact",
+    "smoothness"
+   ],
+   "caught": true,
+   "details": {
+    "smoothness": {
+     "verdict": "FAIL",
+     "max_slope_over_profile": 2.121
+    },
+    "no_gas_at_contact": {
+     "verdict": "FAIL",
+     "max_gas_share": 0.5,
+     "gauss_points": 3600
+    }
+   }
+  },
+  {
+   "case": "thin_gap",
+   "made_by": "setup_CA.py --undercut 2.5 --undercut-thick 0.3",
+   "expected": "separation",
+   "failed_rules": [
+    "separation"
+   ],
+   "caught": true,
+   "details": {
+    "separation": {
+     "verdict": "FAIL",
+     "ice": 32.0,
+     "gas": 2.7
+    }
+   }
+  },
+  {
+   "case": "wrong_drive",
+   "made_by": "setup_CA.py --rho-v-frac 1.01, declared at the cap's equilibrium",
+   "expected": "start_drive",
+   "failed_rules": [
+    "start_drive"
+   ],
+   "caught": true,
+   "details": {
+    "start_drive": {
+     "verdict": "FAIL",
+     "sigma0": 0.01,
+     "declared": 0.0002029,
+     "how": "cap R_eq 5.004 um at 90.0 deg"
+    }
+   }
+  },
+  {
+   "case": "small_body",
+   "made_by": "setup_GT.py --radius 2e-6",
+   "expected": "min_radius",
+   "failed_rules": [
+    "band_elements",
+    "dtmax",
+    "min_radius"
+   ],
+   "caught": true,
+   "details": {
+    "band_elements": {
+     "verdict": "FAIL",
+     "elements": {
+      "W": 4.16
+     },
+     "h_m": 1.4965986394557823e-07
+    },
+    "dtmax": {
+     "verdict": "FAIL",
+     "dtmax_s": 1000.0,
+     "two_tau_phi_s": 336.4746
+    },
+    "min_radius": {
+     "verdict": "FAIL",
+     "bodies": [
+      {
+       "body_radius_um": 2.038,
+       "tightest_corner_um": 1.715
+      }
+     ],
+     "R_min_um": 2.5
+    }
+   }
+  },
+  {
+   "case": "narrow_profile",
+   "made_by": "setup_GT.py on h = 0.1 um without --W (draws W = h), solver told W = 0.15 um",
+   "expected": "smoothness",
+   "failed_rules": [
+    "smoothness"
+   ],
+   "caught": true,
+   "details": {
+    "smoothness": {
+     "verdict": "FAIL",
+     "max_slope_over_profile": 1.44
+    }
+   }
+  },
+  {
+   "case": "abrupt_cut",
+   "made_by": "a gas pocket cut with no profile, 2 um long and 1.5 um thick under the cap's left edge (the first undercut start)",
+   "expected": "smoothness",
+   "failed_rules": [
+    "algebraic",
+    "separation",
+    "smoothness"
+   ],
+   "caught": true,
+   "details": {
+    "algebraic": {
+     "verdict": "FAIL",
+     "q_c": {
+      "max_weak_residual": 0.10947915730851095,
+      "at_um": [
+       8.75,
+       3.95
+      ]
+     }
+    },
+    "smoothness": {
+     "verdict": "FAIL",
+     "max_slope_over_profile": 4.243
+    },
+    "separation": {
+     "verdict": "FAIL",
+     "ice": 1.3,
+     "gas": 10.7
+    }
+   }
+  },
+  {
+   "case": "inconsistent_qc",
+   "made_by": "q_c raised by 0.05 in the ice band, breaking q_c = S_g phi (the S249 diagnosis)",
+   "expected": "algebraic",
+   "failed_rules": [
+    "algebraic"
+   ],
+   "caught": true,
+   "details": {
+    "algebraic": {
+     "verdict": "FAIL",
+     "q_c": {
+      "max_weak_residual": 0.05000000000000017,
+      "at_um": [
+       9.95,
+       8.55
+      ]
+     }
+    }
+   }
+  },
+  {
+   "case": "clean_cap",
+   "made_by": "setup_CA.py cap with --extend-phi (RP_CA_90's options)",
+   "expected": "all pass",
+   "failed_rules": [],
+   "caught": true,
+   "details": {}
+  },
+  {
+   "case": "RP_FILM_90",
+   "made_by": "the locked start as last written by its setup",
+   "expected": "all pass",
+   "failed_rules": [],
+   "caught": true,
+   "details": {}
+  },
+  {
+   "case": "RP_CORE_90",
+   "made_by": "the locked start as last written by its setup",
+   "expected": "all pass",
+   "failed_rules": [],
+   "caught": true,
+   "details": {}
+  },
+  {
+   "case": "RP_GT_R5",
+   "made_by": "the locked start as last written by its setup",
+   "expected": "band_elements",
+   "failed_rules": [
+    "band_elements",
+    "dtmax"
+   ],
+   "caught": true,
+   "details": {
+    "band_elements": {
+     "verdict": "FAIL",
+     "elements": {
+      "W": 4.16
+     },
+     "h_m": 1.4965986394557823e-07
+    },
+    "dtmax": {
+     "verdict": "FAIL",
+     "dtmax_s": 1000.0,
+     "two_tau_phi_s": 336.4746
+    }
+   }
+  },
+  {
+   "case": "RP_CA_60",
+   "made_by": "the locked start as last written by its setup",
+   "expected": "kinetic_share",
+   "failed_rules": [
+    "dtmax",
+    "kinetic_share"
+   ],
+   "caught": true,
+   "details": {
+    "kinetic_share": {
+     "verdict": "FAIL",
+     "share": 0.3738,
+     "alpha_c": 1.0
+    },
+    "dtmax": {
+     "verdict": "FAIL",
+     "dtmax_s": 340.0,
+     "two_tau_phi_s": 0.5395
+    }
+   }
+  }
+ ]
+}

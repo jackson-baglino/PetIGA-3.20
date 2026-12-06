@@ -1,0 +1,47 @@
+{
+  "task_id": "20261124-110337_S058_derive",
+  "goal": "derive",
+  "statement": "Re-derive the eps-dependent kinetic parameters of the phi equation for candidate C, so that a flat ice front's speed and interface kinetics don't depend on the interface width. Evidence: locked flat-front test F1 passes at the base eps and F1_half fails at half that eps; every other test passes. Suspected quantities: the phase-field relaxation time and how it is matched to the kinetic coefficient beta. Check the thin-interface asymptotics, including any correction term from vapor diffusion through the diffuse layer. Also check that the form of beta matches (density versus supersaturation form, brief section 4), and that the time scaling is applied consistently. In graded small steps, give each parameter as a formula in eps and parameters.json constants only, under the name it will carry in model.json. Say whether S020's existing formulas change, and exactly which ones. Don't tune toward the test. If the S020 formulas are already correct, say so and name the next suspect term, with the evidence.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen model (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...). Declare every symbol and function you use in symbols, with units and a typical SI value at -20 C; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example phi(x, y, z, t).",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm, around -20 C, as in the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

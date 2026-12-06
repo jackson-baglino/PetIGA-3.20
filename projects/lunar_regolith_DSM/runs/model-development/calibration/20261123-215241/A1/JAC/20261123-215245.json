@@ -1,0 +1,58 @@
+{
+ "id": "JAC",
+ "claim": "The generated Jacobian of the candidate model matches central finite differences in U, U_t and both (worst relative difference below 1e-6) on a random state.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 10.0,
+  "grid": [
+   198,
+   149,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 88506,
+  "dofs_per_rank": 88506
+ },
+ "started": "20261123-215245",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215241/A1/JAC/runs/sinterpair_2D_L120um_eps0.86um/2026-11-23__21.52.46_dtlad60_T-20_sealed_ac1e-3_dt2tau_md_JAC",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-215241/A1/JAC/runs/sinterpair_2D_L120um_eps0.86um/2026-11-23__21.52.46_dtlad60_T-20_sealed_ac1e-3_dt2tau_md_JAC",
+  "residual": {
+   "phi": 1.147119e-14,
+   "T": 1.027044e-16,
+   "rho_v": 1.393407e-16
+  },
+  "jacobian": {
+   "U/phi": 2.995615e-08,
+   "U/T": 9.089281e-09,
+   "U/rho_v": 3.414051e-09,
+   "U_t/phi": 2.61379e-16,
+   "U_t/T": 2.896559e-13,
+   "U_t/rho_v": 6.367435e-16,
+   "both/phi": 3.459802e-11,
+   "both/T": 9.125415e-09,
+   "both/rho_v": 2.879525e-09
+  },
+  "residual_tol": 1e-12,
+  "jacobian_tol": 1e-06,
+  "residual_pass": true,
+  "jacobian_pass": true,
+  "pass": true,
+  "exit": 0
+ },
+ "pass": true,
+ "wall_seconds": 22.4
+}

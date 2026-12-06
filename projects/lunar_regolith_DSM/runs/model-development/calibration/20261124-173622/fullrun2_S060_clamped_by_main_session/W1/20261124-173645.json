@@ -1,0 +1,64 @@
+{
+ "id": "W1",
+ "claim": "In a closed box with a grain, an ice cap on it and gas at 20 % of saturation, the ice sublimates until the gas saturates (|u_end| <= 0.05) and total water rho_i int(ice_fraction) + int(gas_fraction rho_v) changes by at most 2 % of the mass that changed phase.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 20.0,
+  "grid": [
+   80,
+   80,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 19200,
+  "dofs_per_rank": 19200
+ },
+ "started": "20261124-173645",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 0,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261124-173622/fullrun2_S060_clamped_by_main_session/W1/20261124-173645_setup.log"
+ },
+ "exit": 0,
+ "timed_out": false,
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261124-173622/fullrun2_S060_clamped_by_main_session/W1/runs/fr_W1_box20um_N80/2026-11-24__17.36.46_fr_W1_closed_20s_md_W1",
+ "check": {
+  "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261124-173622/fullrun2_S060_clamped_by_main_session/W1/runs/fr_W1_box20um_N80/2026-11-24__17.36.46_fr_W1_closed_20s_md_W1",
+  "snap_first": "contract_00000.dat",
+  "snap_last": "contract_00059.dat",
+  "dV_snap": 2.042494385022374e-13,
+  "dW_snap": -5.481949653774232e-16,
+  "ratio_snap": -0.0026839484573242447,
+  "dV_evo": 2.0423701144551793e-13,
+  "dW_evo": 1.4271219567870585e-19,
+  "ratio_evo": 6.987577553580469e-07,
+  "evo_print_resolution_W": 9.190055e-25,
+  "evo_t_first": 0.0,
+  "evo_t_last": 20.246760411956092,
+  "energy_balance": 0.014083431371566951,
+  "dT_mean_K": -0.002505407329197832,
+  "source": "gen_evo",
+  "dW_over_dV": 6.987577553580469e-07,
+  "tol": 0.02,
+  "u_start": -0.7999999999999999,
+  "u_end": 0.00042350434700888506,
+  "sat_tol": 0.05,
+  "dV_expected_from_saturation": 2.0424943197698338e-13,
+  "dV_over_expected": 0.9999391893953132,
+  "pass": true,
+  "exit": 0
+ },
+ "pass": true,
+ "wall_seconds": 23.1
+}

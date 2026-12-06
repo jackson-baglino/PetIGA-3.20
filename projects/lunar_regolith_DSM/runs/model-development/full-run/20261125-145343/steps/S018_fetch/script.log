@@ -1,0 +1,54 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_fetch.py --candidates runs/model-development/full-run/20261125-145343/steps/S017_search/candidates.json --pick c07,c05,c06,c18 --zotero-only --out runs/model-development/full-run/20261125-145343/steps/S018_fetch
+--- stdout
+c07: adding from zotero (MinerU extraction; this takes minutes)
+c07: failed  pages=None equations=None
+c05: adding from zotero (MinerU extraction; this takes minutes)
+c05: added karma_1996_a842 pages=4 equations=13
+c06: already in library as chadwick_2018_c8fb
+c18: already in library as zhang_2016_4685
+{
+ "fetch": "runs/model-development/full-run/20261125-145343/steps/S018_fetch/fetch.json",
+ "statuses": {
+  "failed": 1,
+  "added": 1,
+  "already_in_library": 2
+ },
+ "papers": [
+  {
+   "pick": "c07",
+   "paper_id": null,
+   "source": "zotero",
+   "status": "failed",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c05",
+   "paper_id": "karma_1996_a842",
+   "source": "zotero",
+   "status": "added",
+   "pages": 4,
+   "equations": 13
+  },
+  {
+   "pick": "c06",
+   "paper_id": "chadwick_2018_c8fb",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  },
+  {
+   "pick": "c18",
+   "paper_id": "zhang_2016_4685",
+   "source": null,
+   "status": "already_in_library",
+   "pages": null,
+   "equations": null
+  }
+ ],
+ "index_papers": 26
+}
+
+--- stderr
+

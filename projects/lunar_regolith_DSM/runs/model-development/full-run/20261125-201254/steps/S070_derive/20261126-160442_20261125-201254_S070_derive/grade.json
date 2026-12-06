@@ -1,0 +1,25 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 0
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['psi_s', 'phi', 'phi_t', 'rho_v', 'T', 'f_ice', 'f_gas', 'f_grain', 'phi_0', 'f_ice0', 'S_sh', 'g_a', 'rho_vs', 'D_v', 'd_0', 'sigma_v', 'eps_rho']"
+    },
+    {
+      "check": "parses",
+      "pass": false,
+      "details": "names neither in the work order nor declared in symbols: ['e']"
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "23 of 23 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S1: max|Max(g_c,delta_a) - Min(Max(1-phi,delta_a),1)| = 0.0 ; range g_a = [1.0e-05, 1.000] ; max|g_a-(1-phi)| on [0,1-delta_a] = 0.0\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: R_m(g_a -> 1-phi) - S050 R_m = 0 ; R_m = -d_t(storage) - d_x(flux): divergence form by construction\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: (R_e - L_sub R_m) - [-d_t(C(T-T_0)) + L_sub rho_i d_t(w phi) + d_x(k d_x T)] = 0 (g_a an arbitrary function of phi)\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: periodic sample: sum d_x(psi J) dx = 4.1e-26 (scale 3.9e-10); sum d_x F_E dx = 3.5e-16 (scale 2.2e+00); min storage w g_a = 1.60e-02 >= delta_w delta_a = 1e-11\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: j_gas = D*Delta_rho/(2*ell_k + ell_p) ; j_leak/j_gas - delta_a(ell_p+2 ell_k)/ell_ice = 0\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': \"S6: ell_k increasing in T: True ; ell_k,max(273.15 K, 1e-4) = 1.5376e-03 m ; delta_a upper bound = 3.241e-05 ; at alpha_c>=1e-3: 3.149e-04 ; bound/ell_p for ell_p=1,10,100 um: ['3.251e+00', '3.241e+00', '3.149e+00'] ; leak ratio at delta_a=1e-5: 3.09e-03\\n\", 'rerun_error': None}, {'step'"
+    }
+  ],
+  "exit": 1
+}

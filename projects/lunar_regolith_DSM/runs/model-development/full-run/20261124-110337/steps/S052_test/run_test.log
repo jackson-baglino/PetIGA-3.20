@@ -1,0 +1,3 @@
+{"id": "K1_series", "pass": true, "wall_seconds": 3.9, "caps": {"ranks": 1, "wall_minutes": 10.0, "grid": [6000, 1, 1], "dof": 3, "total_dofs": 18000, "dofs_per_rank": 18000}, "result": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S052_test/K1_series/20261124-153708.json"}
+
+--- stderr

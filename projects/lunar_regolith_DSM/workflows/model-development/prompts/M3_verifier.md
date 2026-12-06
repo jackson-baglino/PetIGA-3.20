@@ -1,4 +1,4 @@
-# Work order: M3:Derivation checks (beth-verifier)
+# Work order: M3:Derivation checks (velma-verifier)
 
 Run folder: {run}
 Read `{run}/derivation/ledger.json` (the claims). You may read `{run}/derivation/derivation.md` for the

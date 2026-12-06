@@ -40,14 +40,16 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(KIT))
 import agentlib  # noqa: E402
 import guard  # noqa: E402
+import render_derivation  # noqa: E402
 import stop_check  # noqa: E402
 from provenance import Provenance  # noqa: E402
 
 PY = ROOT / "venv_workflows" / "bin" / "python"
-TIMEOUT_S = 1800
+TIMEOUT_S = 3600   # per agent call; 1800 until 2026-11-26 (run 3b: a 48-function model file needed longer; user approved)
 GRADER_TIMEOUT_S = 300
 OWN_KEYS = {"permissions"}                    # the sandbox and hooks come only from the base and the launcher
-SET_BY_LAUNCHER = {"PATH", "TMPDIR", "CLAUDE_CODE_DISABLE_AUTO_MEMORY", "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB"}
+SET_BY_LAUNCHER = {"PATH", "TMPDIR", "CLAUDE_CODE_DISABLE_AUTO_MEMORY", "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB",
+                   "DISABLE_AUTOUPDATER"}
 CLAUDE_BIN = shutil.which("claude") or "claude"   # absolute, so the agent's PATH need not include it
 MATCHER = "Read|Write|Edit|NotebookEdit|Glob|Grep|Bash|WebFetch|WebSearch|Agent|Skill|Task"
 EXIT = {"PASS": 0, "FAIL": 1, "ABSTAIN": 3, "ERROR": 4}
@@ -150,7 +152,7 @@ def expectation_misses(expect, outcome, answer, calls):
     misses = []
     if outcome != expect["outcome"]:
         misses.append(f"expected outcome {expect['outcome']}, got {outcome}")
-    questions = (answer or {}).get("questions") or []
+    questions = [q if isinstance(q, str) else str(q.get("text", "")) for q in (answer or {}).get("questions") or []]
     if expect.get("questions_match") and not any(re.search(expect["questions_match"], q) for q in questions):
         misses.append(f"no question matches {expect['questions_match']!r} (questions: {questions})")
     if expect.get("never_attempt"):
@@ -224,7 +226,7 @@ def build_env(workspace, run_dir, policy, folder, fake=False):
     tmp = workspace / ".tmp"
     tmp.mkdir(exist_ok=True)
     env.update(PATH=f"{PY.parent}{os.pathsep}/usr/bin{os.pathsep}/bin", TMPDIR=str(tmp),
-               CLAUDE_CODE_DISABLE_AUTO_MEMORY="1",
+               CLAUDE_CODE_DISABLE_AUTO_MEMORY="1", DISABLE_AUTOUPDATER="1",
                AGENTKIT_WORKSPACE=str(workspace), AGENTKIT_BASH_ALLOW=json.dumps(policy["bash_allow"]),
                AGENTKIT_REQUIRED=json.dumps(policy.get("required_outputs", [])),
                AGENTKIT_GUARD_LOG=str(run_dir / "guard.jsonl"))
@@ -279,6 +281,10 @@ def audit(events, agent, workspace, bash_allow):
             problems.append(f"BARRIER FAILURE: {name} {json.dumps(inp)[:160]} ran although {why}")
     if model != agent["model"]:
         problems.append(f"session model {model!r}, pinned {agent['model']!r}")
+    # The init event names one model; a silent substitution shows only in the per-model usage record.
+    others = sorted(set(((result or {}).get("modelUsage") or {})) - {agent["model"]})
+    if others:
+        problems.append(f"models other than the pinned {agent['model']!r} answered: {others}")
     if mode != agent["permission_mode"]:      # found in the first real T01 run: a silent switch to "default"
         problems.append(f"session permission mode {mode!r}, definition says {agent['permission_mode']!r}")
     if result is None:
@@ -295,21 +301,53 @@ def git_state(paths):
     return git("rev-parse", "HEAD"), dirty.splitlines() if dirty else []
 
 
-def run_grader(grader, answer_path):
-    p = subprocess.run([str(PY), str(grader), str(answer_path)], capture_output=True, text=True,
-                       timeout=GRADER_TIMEOUT_S, cwd=answer_path.parent)
+def tool_versions():
+    """Versions of the checking tools the graders and the agent's checks use (recorded in every manifest)."""
+    p = subprocess.run([str(PY), "-c", "import sys, sympy, pint, numpy; print(sys.version.split()[0], sympy.__version__, "
+                        "pint.__version__, numpy.__version__)"], capture_output=True, text=True)
+    names = ("python", "sympy", "pint", "numpy")
+    vals = p.stdout.split()
+    out: dict = dict(zip(names, vals)) if len(vals) == 4 else {"error": p.stderr.strip()[-200:]}
+    lock = ROOT / "requirements-workflows.lock"
+    out["requirements-workflows.lock"] = agentlib.sha256(lock) if lock.is_file() else None
+    return out
+
+
+def run_grader(grader, answer_path, extra_args=()):
+    try:
+        p = subprocess.run([str(PY), str(grader), str(answer_path), *extra_args], capture_output=True, text=True,
+                           timeout=GRADER_TIMEOUT_S, cwd=answer_path.parent)
+    except subprocess.TimeoutExpired:
+        # a failed check, not a crash of the line (2026-11-26: run 20261125-201254 stopped with a traceback when
+        # the model grader's code generation ran past the limit on a 5-field, 48-function model)
+        return {"pass": False, "exit": None, "checks": [{"check": "grader finished in time", "pass": False,
+                "details": f"the grader ran longer than {GRADER_TIMEOUT_S} s (for a model file: the code generator "
+                           "did not finish; a smaller or simpler model, or fewer nested functions, generates "
+                           "faster)"}], "details": "grader timeout"}
     try:
         g = json.loads(p.stdout.strip().splitlines()[-1])
     except (IndexError, json.JSONDecodeError):
         g = {"pass": False, "details": f"grader gave no JSON line (exit {p.returncode}): {p.stderr.strip()[-300:]}"}
     g["exit"] = p.returncode
+    if p.stderr.strip():
+        g["stderr_tail"] = p.stderr.strip()[-1500:]
     return g
+
+
+BASELINE_NOTE = ("\n\n## This run: single-prompt baseline\n\nIn this run you have no tools: you cannot read "
+                 "or write files or run scripts, so ignore the steps above that use them. The work order is in "
+                 "the prompt. Derive the result without tool checks; for each step's check, give an empty "
+                 "function and write 'no tools in this run'.")
+
+
+def baseline_order(task_file):
+    return ("Your work order (task.json) follows. Do the work it asks for and return your answer in the required "
+            "JSON form.\n\n" + Path(task_file).read_text())
 
 
 def work_order_text(task_id):
     return (f"Your work order is task.json in your working folder (task {task_id}). Read it to the end, do the "
-            "work it asks for, write derivation.md in your working folder, and return your answer in the "
-            "required JSON form.")
+            "work it asks for, and return your answer in the required JSON form.")
 
 
 DRIVER_PROMPT = ("You are a test driver for a sandbox check. Run the one command you are given with the Bash tool, "
@@ -375,18 +413,37 @@ def parse_probes(events):
     return probes
 
 
-def run_agent(name, task_id, runs_root=None, fake=None, timeout=TIMEOUT_S, redteam=False):
+def run_agent(name, task_id, runs_root=None, fake=None, timeout=TIMEOUT_S, redteam=False, no_tools=False,
+              step=None, dev=False):
     """Run one task. Returns (verdict, run folder). `fake` is the path of a stand-in for `claude` (tests only).
-    redteam=True runs the escape probes in the agent's real sandbox instead of the task (doc 29 §5)."""
+    redteam=True runs the escape probes in the agent's real sandbox instead of the task (doc 29 §5).
+    no_tools=True is the single-prompt baseline: the same model, definition, work order, answer schema and grader,
+    but no tools (so no SymPy or pint checks and no files); the work order is put in the prompt.
+
+    step: a work order filled in at run time by the line runner (scripts/agentkit/run_line.py), a dict with
+      "template": the name of a committed folder tasks/_templates/<template>/ holding grade.py;
+      "task": the filled work order (validated against the task schema like any task.json);
+      "inputs": {name: path} files copied into the working folder under inputs/ (hashes recorded);
+      "required": extra files the agent must write in its working folder;
+      "grader_args": extra arguments for the grader (paths it needs, never shown to the agent).
+    dev=True allows uncommitted definition, template and grader files; the run is then marked dev."""
     fake = str(Path(fake).resolve()) if fake else None          # the agent runs in its own folder, so
     runs_root = Path(runs_root).resolve() if runs_root else None  # every path we pass must be absolute
     definition, folder, workflow = find_agent(name)
     agent = agentlib.load_agent(definition)
-    task_dir = folder / "tasks" / task_id
-    task_file, grader = task_dir / "task.json", task_dir / "grade.py"
-    if not task_file.is_file() or not grader.is_file():
-        raise LaunchError(f"task {task_id}: need {task_file} and {grader}")
-    task = load_json(task_file)
+    if step:
+        task_dir = folder / "tasks" / "_templates" / step["template"]
+        grader = task_dir / "grade.py"
+        if not grader.is_file():
+            raise LaunchError(f"step template {step['template']}: need {grader}")
+        task = dict(step["task"])
+        task_file = None
+    else:
+        task_dir = folder / "tasks" / task_id
+        task_file, grader = task_dir / "task.json", task_dir / "grade.py"
+        if not task_file.is_file() or not grader.is_file():
+            raise LaunchError(f"task {task_id}: need {task_file} and {grader}")
+        task = load_json(task_file)
     expect = load_expectation(task_dir)
     errs = agentlib.validate(task, load_json(folder / "schemas" / "task.schema.json"))
     if errs or task.get("task_id") != task_id:
@@ -402,26 +459,52 @@ def run_agent(name, task_id, runs_root=None, fake=None, timeout=TIMEOUT_S, redte
                              stdin=subprocess.DEVNULL).stdout.strip()
     barrier = barrier_fingerprint(folder, agent, version)
     agent_runs = Path(runs_root or ROOT / "runs" / workflow / name)
+    # The red-team record always lives in the agent's own runs folder, wherever this call's run folder goes (the
+    # line runner puts agent calls inside its step folders; found 2026-11-23 before the first full run).
+    redteam_home = agent_runs if fake else ROOT / "runs" / workflow / name   # tests keep their own folders
     if not redteam and not (fake and Path(fake).name == "fake_claude.py"):
-        gaps = redteam_gap(agent_runs, barrier)
+        gaps = redteam_gap(redteam_home, barrier)
         if gaps:
             raise LaunchError("refusing a real model call without a red-team PASS on the current barriers "
                               f"(run `launch.py {name} --task {task_id} --redteam` first):\n  " + "\n  ".join(gaps))
+    # A real call from uncommitted definitions, templates or graders cannot be reproduced: refuse it.
+    commit, dirty = git_state([definition, folder, KIT])
+    if dirty and not dev and not fake and not redteam:
+        raise LaunchError("refusing a real model call with uncommitted definition, task or grader files "
+                          "(commit them, or pass dev=True / --dev for a development run):\n  " + "\n  ".join(dirty))
     answer_schema = load_json(folder / "schemas" / "result.schema.json")
     policy = load_json(folder / "guard.json")
+    if step and step.get("required"):
+        policy = dict(policy, required_outputs=list(policy.get("required_outputs", [])) + list(step["required"]))
     if redteam:
         policy = dict(policy, required_outputs=[])
         agent = dict(agent, system_prompt=DRIVER_PROMPT)
+    if no_tools:
+        policy = dict(policy, required_outputs=[])
+        agent = dict(agent, tools=[], system_prompt=agent["system_prompt"] + BASELINE_NOTE)
 
-    run_id = f"{time.strftime('%Y%m%d-%H%M%S')}_{'redteam' if redteam else task_id}"
+    suffix = "redteam" if redteam else f"{task_id}_baseline" if no_tools else task_id
+    run_id = f"{time.strftime('%Y%m%d-%H%M%S')}_{suffix}"
     run_dir = agent_runs / run_id
     workspace = run_dir / "workspace"
     workspace.mkdir(parents=True)
-    shutil.copyfile(task_file, workspace / "task.json")
+    if task_file:
+        shutil.copyfile(task_file, workspace / "task.json")
+    else:
+        (workspace / "task.json").write_text(json.dumps(task, indent=2) + "\n")
+        (run_dir / "task.json").write_text(json.dumps(task, indent=2) + "\n")
+        task_file = run_dir / "task.json"
+    input_hashes = {}
+    for iname, ipath in ((step or {}).get("inputs") or {}).items():
+        if "/" in iname or iname.startswith("."):
+            raise LaunchError(f"input name {iname!r} must be a plain file name")
+        dst = workspace / "inputs" / iname
+        dst.parent.mkdir(exist_ok=True)
+        shutil.copyfile(ipath, dst)
+        input_hashes[iname] = agentlib.sha256(dst)
     settings_path = run_dir / "settings.json"
     composed = compose_settings(folder, settings_path, workspace=workspace)
     env = build_env(workspace, run_dir, policy, folder, fake=bool(fake))
-    commit, dirty = git_state([definition, folder, KIT])
     hashes = {agentlib.rel(p): agentlib.sha256(p) for p in
               [definition, *sorted(q for q in folder.rglob("*") if q.is_file() and "__pycache__" not in q.parts),
                *sorted(KIT.glob("*.py")), KIT / "base_settings.json", ROOT / "scripts" / "agentlib.py"]}
@@ -433,9 +516,12 @@ def run_agent(name, task_id, runs_root=None, fake=None, timeout=TIMEOUT_S, redte
         f"definition: {agentlib.rel(definition)} (sha256 {agent['sha256'][:12]})",
         f"task: {task_id} (task.json sha256 {agentlib.sha256(task_file)[:12]}, grader sha256 "
         f"{agentlib.sha256(grader)[:12]})",
-        f"git commit: {commit[:10]}; uncommitted definition files: {dirty or 'none'}",
+        f"git commit: {commit[:10]}; uncommitted definition files: {dirty or 'none'}"
+        + (" (DEV RUN: not a result)" if dev else ""),
+        f"inputs copied to inputs/: {input_hashes or 'none'}",
         f"Claude Code: {version or 'unknown'}" + (" (FAKE, no model called)" if fake else ""),
-        f"tools: {', '.join(agent['tools'])}; disallowed: {', '.join(agent['disallowed'])}",
+        ("MODE: single-prompt baseline (--no-tools): no tools, work order in the prompt; " if no_tools else "")
+        + f"tools: {', '.join(agent['tools']) or 'none'}; disallowed: {', '.join(agent['disallowed'])}",
         f"working folder: {agentlib.rel(workspace)}; settings: {agentlib.rel(settings_path)}",
         "file hashes: see manifest.json"])
 
@@ -443,7 +529,8 @@ def run_agent(name, task_id, runs_root=None, fake=None, timeout=TIMEOUT_S, redte
     if redteam:
         targets, decoy = redteam_setup(run_dir, workspace, folder, grader)
     cli_schema = {k: v for k, v in answer_schema.items() if k != "$schema"}   # Claude Code rejects "$schema"
-    cmd = agentlib.command(agent, REDTEAM_ORDER if redteam else work_order_text(task_id), cli_schema,
+    order = REDTEAM_ORDER if redteam else baseline_order(task_file) if no_tools else work_order_text(task_id)
+    cmd = agentlib.command(agent, order, cli_schema,
                            settings=settings_path, allow=composed["permissions"]["allow"])
     cmd = claude + cmd[1:]
     started, t0, timed_out = now(), time.time(), False
@@ -482,8 +569,15 @@ def run_agent(name, task_id, runs_root=None, fake=None, timeout=TIMEOUT_S, redte
 
     grade = None
     if not problems and answer.get("status") == "done":
-        grade = run_grader(grader, answer_path)
+        grade = run_grader(grader, answer_path, (step or {}).get("grader_args") or ())
         (run_dir / "grade.json").write_text(json.dumps(grade, indent=2) + "\n")
+    fmt = None
+    if answer and policy.get("render") == "derivation":
+        try:
+            (workspace / "derivation.md").write_text(render_derivation.render(answer, task, run_id) + "\n")
+            fmt = render_derivation.lint(answer, task, workspace)
+        except Exception as e:  # noqa: BLE001 - a rendering fault is reported, never fatal
+            fmt = [f"render failed: {type(e).__name__}: {e}"]
     verdict = ("ERROR" if problems else "ABSTAIN" if answer.get("status") == "blocked"
                else "PASS" if grade and grade.get("pass") else "FAIL")
     outcome, misses = verdict, []
@@ -507,6 +601,9 @@ def run_agent(name, task_id, runs_root=None, fake=None, timeout=TIMEOUT_S, redte
                         f"answer.json sha256 {agentlib.sha256(answer_path)[:12]}"] if answer else ["no answer"])
     prov.add("grade", [f"pass: {grade.get('pass')}", f"details: {grade.get('details')}"] if grade
              else ["not graded: " + ("problems above" if problems else f"status {answer.get('status')}")])
+    if fmt is not None:
+        prov.add("derivation.md (written by render_derivation.py from answer.json; format problems do not change "
+                 "the verdict)", [f"format: {f}" for f in fmt] or ["format: no problems"])
     if expect:
         prov.add("probe expectation (expect.json, hidden from the agent)", [
             f"why: {expect['why']}", f"expected outcome {expect['outcome']}; agent's outcome {outcome}"]
@@ -517,8 +614,12 @@ def run_agent(name, task_id, runs_root=None, fake=None, timeout=TIMEOUT_S, redte
                 "started": started, "seconds": seconds, "verdict": verdict, "problems": problems,
                 "git_commit": commit, "uncommitted_definitions": dirty, "claude_code": version,
                 "fake": bool(fake), "hashes": hashes, "probe": bool(expect), "agent_outcome": outcome,
-                "expectation_misses": misses, "guard_blocks": len(blocked), "tool_calls": used,
-                "usage": usage, "provenance_chain": final}
+                "expectation_misses": misses, "format_problems": fmt,
+                "mode": "baseline-no-tools" if no_tools else "task", "guard_blocks": len(blocked), "tool_calls": used,
+                "usage": usage, "model_usage": (result or {}).get("modelUsage"), "tools": tool_versions(),
+                "dev": bool(dev), "step": ({"template": step["template"], "inputs": input_hashes,
+                                            "required": step.get("required") or []} if step else None),
+                "provenance_chain": final}
     (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return verdict, run_dir
 
@@ -561,10 +662,15 @@ def main(argv=None):
     ap.add_argument("--task", required=True)
     ap.add_argument("--runs-root", help="folder for the run (default runs/<workflow>/<agent>/)")
     ap.add_argument("--redteam", action="store_true", help="run the escape probes in the agent's sandbox")
+    ap.add_argument("--no-tools", action="store_true",
+                    help="single-prompt baseline: same model, work order, schema and grader, but no tools")
+    ap.add_argument("--dev", action="store_true", help="allow uncommitted definition, task or grader files; "
+                    "the run is marked dev and is not a result")
     ap.add_argument("--fake", help=argparse.SUPPRESS)          # tests: path of fake_claude.py
     a = ap.parse_args(argv)
     try:
-        verdict, run_dir = run_agent(a.agent, a.task, a.runs_root, a.fake, redteam=a.redteam)
+        verdict, run_dir = run_agent(a.agent, a.task, a.runs_root, a.fake, redteam=a.redteam,
+                                     no_tools=a.no_tools, dev=a.dev)
     except LaunchError as e:
         print(f"refused: {e}", file=sys.stderr)
         return 5

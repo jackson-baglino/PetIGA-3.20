@@ -1,0 +1,526 @@
+{
+  "status": "done",
+  "result_expr": "(f_ice(x, y, z, t) - psi(x, y, z)*phi(x, y, z, t), f_gas(x, y, z, t) - psi(x, y, z)*(1 - phi(x, y, z, t)), psi(x, y, z)*rho_i*Derivative(phi(x, y, z, t), t) + Derivative(rho_v(x, y, z, t), t) - Derivative(psi(x, y, z)*(1 - phi(x, y, z, t))*D_v(T(x, y, z, t))*Derivative(rho_v(x, y, z, t), x), x) - Derivative(psi(x, y, z)*(1 - phi(x, y, z, t))*D_v(T(x, y, z, t))*Derivative(rho_v(x, y, z, t), y), y) - Derivative(psi(x, y, z)*(1 - phi(x, y, z, t))*D_v(T(x, y, z, t))*Derivative(rho_v(x, y, z, t), z), z), (psi(x, y, z)*phi(x, y, z, t)*C_i + psi(x, y, z)*(1 - phi(x, y, z, t))*C_a + (1 - psi(x, y, z))*C_g)*Derivative(T(x, y, z, t), t) + psi(x, y, z)*(C_i - C_a)*(T(x, y, z, t) + T_abs0 - T0)*Derivative(phi(x, y, z, t), t) - L_sub*rho_i*psi(x, y, z)*Derivative(phi(x, y, z, t), t) - Derivative((psi(x, y, z)*phi(x, y, z, t)*k_i + psi(x, y, z)*(1 - phi(x, y, z, t))*k_a + (1 - psi(x, y, z))*k_g)*Derivative(T(x, y, z, t), x), x) - Derivative((psi(x, y, z)*phi(x, y, z, t)*k_i + psi(x, y, z)*(1 - phi(x, y, z, t))*k_a + (1 - psi(x, y, z))*k_g)*Derivative(T(x, y, z, t), y), y) - Derivative((psi(x, y, z)*phi(x, y, z, t)*k_i + psi(x, y, z)*(1 - phi(x, y, z, t))*k_a + (1 - psi(x, y, z))*k_g)*Derivative(T(x, y, z, t), z), z))",
+  "result_latex": "\\Big(f_{ice}-\\psi\\phi,\\ f_{gas}-\\psi(1-\\phi),\\ \\psi\\rho_i\\partial_t\\phi+\\partial_t\\rho_v-\\nabla\\cdot[\\psi(1-\\phi)D_v(T)\\nabla\\rho_v],\\ C(\\psi,\\phi)\\partial_tT+\\psi(C_i-C_a)(T+T_{abs0}-T_0)\\partial_t\\phi-L\\rho_i\\psi\\partial_t\\phi-\\nabla\\cdot[k(\\psi,\\phi)\\nabla T]\\Big)=0,\\quad \\phi\\in[0,1],\\ T\\in[T_0-T_{abs0},\\,0]\\,^\\circ\\mathrm{C},\\ \\rho_v\\in[0,\\rho_{vs}(0\\,^\\circ\\mathrm{C})]",
+  "symbols": [
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "ice fraction of the pore space, phi(x,y,z,t) (S013 to S016)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "psi",
+      "latex": "\\psi",
+      "meaning": "fixed grain field psi(x,y,z), 1 in pore, 0 in grain",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "vapor density field rho_v(x,y,z,t)",
+      "units": "kg m^-3",
+      "typical": 0.000849
+    },
+    {
+      "name": "T",
+      "latex": "T",
+      "meaning": "temperature T(x,y,z,t), degrees C as in the solver",
+      "units": "degC",
+      "typical": -20
+    },
+    {
+      "name": "f_ice",
+      "latex": "f_{ice}",
+      "meaning": "contract ice volume fraction f_ice(x,y,z,t)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "f_gas",
+      "latex": "f_{gas}",
+      "meaning": "contract gas volume fraction f_gas(x,y,z,t)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "density of ice (parameters.json rho_i)",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v(T)",
+      "meaning": "vapor diffusivity in air, D_v0((T+T_abs0)/T_abs0)^n_D (S013 S12)",
+      "units": "m^2 s^-1",
+      "typical": 1.898e-05
+    },
+    {
+      "name": "D_v0",
+      "latex": "D_{v0}",
+      "meaning": "vapor diffusivity at 273.15 K (parameters.json D_v0)",
+      "units": "m^2 s^-1",
+      "typical": 2.178e-05
+    },
+    {
+      "name": "n_D",
+      "latex": "n_D",
+      "meaning": "exponent of D_v (parameters.json D_exp)",
+      "units": "1",
+      "typical": 1.81
+    },
+    {
+      "name": "C_i",
+      "latex": "C_i",
+      "meaning": "volumetric heat capacity of ice (parameters.json)",
+      "units": "J m^-3 K^-1",
+      "typical": 1801240
+    },
+    {
+      "name": "C_a",
+      "latex": "C_a",
+      "meaning": "volumetric heat capacity of air (parameters.json)",
+      "units": "J m^-3 K^-1",
+      "typical": 1400.004
+    },
+    {
+      "name": "C_g",
+      "latex": "C_g",
+      "meaning": "volumetric heat capacity of grain (parameters.json)",
+      "units": "J m^-3 K^-1",
+      "typical": 2436000
+    },
+    {
+      "name": "k_i",
+      "latex": "k_i",
+      "meaning": "thermal conductivity of ice (parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 2.29
+    },
+    {
+      "name": "k_a",
+      "latex": "k_a",
+      "meaning": "thermal conductivity of air (parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 0.02
+    },
+    {
+      "name": "k_g",
+      "latex": "k_g",
+      "meaning": "thermal conductivity of grain (parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 1.7
+    },
+    {
+      "name": "L_sub",
+      "latex": "L",
+      "meaning": "latent heat of sublimation (parameters.json L_sub)",
+      "units": "J kg^-1",
+      "typical": 2830000
+    },
+    {
+      "name": "T_abs0",
+      "latex": "T_{abs0}",
+      "meaning": "0 degrees C in kelvin (parameters.json)",
+      "units": "K",
+      "typical": 273.15
+    },
+    {
+      "name": "T0",
+      "latex": "T_0",
+      "meaning": "reference temperature (parameters.json T0)",
+      "units": "K",
+      "typical": 253.15
+    },
+    {
+      "name": "C",
+      "latex": "C(\\psi,\\phi)",
+      "meaning": "volume-fraction heat capacity psi phi C_i + psi(1-phi) C_a + (1-psi) C_g (S016)",
+      "units": "J m^-3 K^-1",
+      "typical": 901320
+    },
+    {
+      "name": "k",
+      "latex": "k(\\psi,\\phi)",
+      "meaning": "volume-fraction conductivity psi phi k_i + psi(1-phi) k_a + (1-psi) k_g (S016)",
+      "units": "W m^-1 K^-1",
+      "typical": 1.155
+    },
+    {
+      "name": "tau_phi",
+      "latex": "\\tau_\\phi",
+      "meaning": "phase-field relaxation time (S015 S11)",
+      "units": "s",
+      "typical": 5860
+    },
+    {
+      "name": "lambda_phi",
+      "latex": "\\lambda_\\phi",
+      "meaning": "phase-field coupling constant (S015 S11)",
+      "units": "1",
+      "typical": 4578000000
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}(T)",
+      "meaning": "saturation vapor density over ice, ASHRAE form of parameters.json, T in degrees C",
+      "units": "kg m^-3",
+      "typical": 0.000849
+    },
+    {
+      "name": "eps",
+      "latex": "\\epsilon",
+      "meaning": "interface width read from the solver",
+      "units": "m",
+      "typical": 8.584e-07
+    },
+    {
+      "name": "cos_theta",
+      "latex": "\\cos\\theta",
+      "meaning": "cosine of the Young contact angle (parameters.json theta = 90 deg)",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "a1",
+      "latex": "a_1",
+      "meaning": "thin-interface constant (parameters.json a1)",
+      "units": "1",
+      "typical": 5
+    },
+    {
+      "name": "d0",
+      "latex": "d_0",
+      "meaning": "capillary length (parameters.json d0)",
+      "units": "m",
+      "typical": 1.015e-09
+    },
+    {
+      "name": "N",
+      "latex": "N(\\phi)",
+      "meaning": "local (non-storage, non-flux) part of the S015 phi equation moved to the right side: tau_phi d_t phi = div(psi eps^2 grad phi) + N",
+      "units": "1",
+      "typical": 0.01
+    },
+    {
+      "name": "Lambda",
+      "latex": "\\Lambda",
+      "meaning": "local coupling strength lambda_phi (rho_v - rho_vs(T))/rho_i",
+      "units": "1",
+      "typical": 0.4
+    },
+    {
+      "name": "sigma",
+      "latex": "\\sigma",
+      "meaning": "supersaturation (rho_v - rho_vs(T))/rho_vs(T_0)",
+      "units": "1",
+      "typical": 0.0001
+    },
+    {
+      "name": "m0",
+      "latex": "m_0(\\phi)",
+      "meaning": "N divided by phi (polynomial)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "M",
+      "latex": "M",
+      "meaning": "bound of |m_0| and |m_1| over the bounded solution",
+      "units": "1",
+      "typical": 10
+    },
+    {
+      "name": "phi_minus",
+      "latex": "\\phi_-",
+      "meaning": "negative part min(phi, 0)",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "phi_plus",
+      "latex": "(\\phi-1)_+",
+      "meaning": "positive part max(phi - 1, 0)",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "phi_star",
+      "latex": "\\phi^*",
+      "meaning": "unstable root of N below 0 (undershoot threshold)",
+      "units": "1",
+      "typical": -0.24
+    },
+    {
+      "name": "phase_lo",
+      "latex": "\\phi_{lo}",
+      "meaning": "solver lower phase bound phase_lo (value not in the inputs)",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "phase_hi",
+      "latex": "\\phi_{hi}",
+      "meaning": "solver upper phase bound phase_hi (value not in the inputs)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "p",
+      "latex": "p(\\phi)",
+      "meaning": "generic map from phi to the ice share of the pore space, f_ice = psi p",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "p_c",
+      "latex": "p_c(\\phi)",
+      "meaning": "clamp map (|phi| - |phi - 1| + 1)/2 = min(max(phi,0),1)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "delta",
+      "latex": "\\delta",
+      "meaning": "small positive distance outside [0,1]",
+      "units": "1",
+      "typical": 0.001
+    },
+    {
+      "name": "W_r",
+      "latex": "W_r",
+      "meaning": "regularized stored water density (S014)",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "H",
+      "latex": "H",
+      "meaning": "enthalpy density (S016)",
+      "units": "J m^-3",
+      "typical": -1300000000
+    },
+    {
+      "name": "Omega",
+      "latex": "\\Omega",
+      "meaning": "computational domain",
+      "units": "m^3",
+      "typical": 1e-12
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "The local terms of the phi equation vanish at 0 and 1",
+      "why": "Move everything except the storage $\\tau_\\phi\\partial_t\\phi$ (S015 S6) and the flux to the right side, and call the local part $N$. With $\\Lambda=\\lambda_\\phi(\\rho_v-\\rho_{vs}(T))/\\rho_i$, every term of $N$ carries the factor $\\phi(1-\\phi)$, so $N=\\phi\\,m_0(\\phi)=(1-\\phi)\\,m_1(\\phi)$ with polynomials $m_0$, $m_1$. The constants $\\phi\\equiv0$ and $\\phi\\equiv1$ are therefore exact solutions for any $\\rho_v$, $T$ and $\\psi$.",
+      "from": [
+        "given"
+      ],
+      "operation": "factor the S015 residual at phi = 0 and phi = 1",
+      "latex": "\\tau_\\phi\\partial_t\\phi=\\nabla\\cdot(\\psi\\epsilon^2\\nabla\\phi)+N,\\quad N=-\\psi\\phi(1-\\phi)(1-2\\phi)+\\psi\\Lambda\\phi^2(1-\\phi)^2+\\epsilon\\cos\\theta|\\nabla\\psi|\\phi(1-\\phi),\\quad N(0)=N(1)=0",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1: N(0) = 0 ; N(1) = 0 ; N/phi polynomial: True ; N/(1-phi) polynomial: True"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "The S015 equation keeps phi in [0, 1]",
+      "why": "Multiply by $\\phi_-=\\min(\\phi,0)$ and integrate over $\\Omega$. The flux term gives $-\\int\\psi\\epsilon^2|\\nabla\\phi_-|^2\\le0$, because its boundary term vanishes for no-flux or periodic boundaries, and $N\\phi_-=m_0\\phi_-^2\\le M\\phi_-^2$. Gronwall then gives $\\int\\phi_-^2=0$ for all $t$ if it is 0 at $t=0$. The same argument with $(\\phi-1)_+$ and $m_1$ gives $\\phi\\le1$. So the range the continuous S015 equation admits is exactly $[0,1]$. The storage weight $\\tau_\\phi>0$ everywhere (S015 S6) holds in the grain too. A 1D explicit run with $|\\Lambda|$ up to 4.7 and initial values exactly 0 and 1 stays in $[0,1]$.",
+      "from": [
+        "S1",
+        "A2",
+        "A3"
+      ],
+      "operation": "multiply by phi_- (and (phi-1)_+), integrate over Omega, Gronwall",
+      "latex": "\\frac{d}{dt}\\int_\\Omega\\frac{\\tau_\\phi}{2}\\phi_-^2\\,dV=-\\int_\\Omega\\psi\\epsilon^2|\\nabla\\phi_-|^2dV+\\int_\\Omega m_0\\phi_-^2dV\\le M\\int_\\Omega\\phi_-^2dV\\ \\Rightarrow\\ 0\\le\\phi\\le1",
+      "check": {
+        "function": "check_s2",
+        "printed": "S2: N*phi - m0*phi^2 = 0 ; m0 = (phi - 1)*(Lambda*phi**2*psi - Lambda*phi*psi - cos_theta*eps*gradpsi - 2*phi*psi + psi); 1D explicit run, |Lambda| up to 4.68: min phi over run = 0.000e+00, max = 1.000000"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Discrete undershoots and the solver's phase bounds",
+      "why": "A finite-element solution has no maximum principle, so it can leave $[0,1]$ slightly. Below 0, $N\\approx-\\psi\\phi>0$ restores $\\phi$, but $N$ has a second root $\\phi^*$ below 0 when $\\Lambda<0$, beyond which an undershoot grows. For $\\sigma=-d_0/\\epsilon$ (the largest curvature the interface resolves), $\\Lambda=-a_1$ and $\\phi^*=-0.2385$. So the solver's phase_lo and phase_hi, whose values are not in my inputs, are numerical bounds on the discrete solution and not part of the model's range. Consistency requires $\\phi_{lo}\\le0$ and $\\phi_{hi}\\ge1$, so that they do not cut $[0,1]$. Unless they equal 0 and 1, they are not a valid test_range for the contract fractions (S4).",
+      "from": [
+        "S1",
+        "S2"
+      ],
+      "operation": "solve N = 0 for the roots other than 0 and 1; substitute Lambda = -a_1",
+      "latex": "-(1-2\\phi)+\\Lambda\\phi(1-\\phi)=0\\Rightarrow\\phi^*=\\frac{\\Lambda+2+\\sqrt{\\Lambda^2+4}}{2\\Lambda}\\ \\xrightarrow{\\Lambda=-a_1}\\ -0.2385;\\qquad [0,1]\\subseteq[\\phi_{lo},\\phi_{hi}]",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: interior roots: [(Lambda - sqrt(Lambda**2 + 4) + 2)/(2*Lambda), (Lambda + sqrt(Lambda**2 + 4) + 2)/(2*Lambda)]; with Lambda = -a1: ['0.8385', '-0.2385']; N(psi=1, Lambda=-a1) near 0: -phi"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "S013 fractions are in [0, 1] exactly when phi is in [0, 1]",
+      "why": "Test $f_{ice}=\\psi\\phi$ and $f_{gas}=\\psi(1-\\phi)$ (S013 S1) at every $\\psi\\in[0,1]$. At $\\psi=1$, $f_{ice}\\ge0$ needs $\\phi\\ge0$ and $f_{gas}\\ge0$ needs $\\phi\\le1$. For $\\phi\\in[0,1]$, both are products of numbers in $[0,1]$. The script checks the range ends 0 and 1, interior samples 0.25, 0.5, 0.75, and points outside: $-0.1$, $-10^{-3}$, $1+10^{-3}$ (printed as '+1' by the 3-digit format) and $1.1$. Only the points outside fail. The sum and the round trip are unchanged.",
+      "from": [
+        "S2",
+        "given"
+      ],
+      "operation": "evaluate the fractions on a grid of psi in [0,1] at the phi range ends, interior samples and outside points",
+      "latex": "\\{0\\le\\psi\\phi\\le1,\\ 0\\le\\psi(1-\\phi)\\le1\\ \\forall\\psi\\in[0,1]\\}\\iff\\phi\\in[0,1];\\qquad f_{ice}+f_{gas}=\\psi,\\quad \\frac{f_{ice}}{f_{ice}+f_{gas}}=\\phi",
+      "check": {
+        "function": "check_s4",
+        "printed": "S4: phi = -0.1: False (min f_ice -0.1); -0.001: False (min f_ice -0.001); 0, 0.25, 0.5, 0.75, 1: True; 1+1e-3: False (min f_gas -0.001); 1.1: False (min f_gas -0.1); f_ice+f_gas-psi = 0 ; round trip = phi"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Diagnosis of the S017/S018 failure",
+      "why": "By S2 and S4, the S013 map stays in $[0,1]$ over the whole range the S015 equation admits. It leaves $[0,1]$ only if the test samples $\\phi$ outside $[0,1]$, for example over $[\\phi_{lo},\\phi_{hi}]$ with $\\phi_{lo}<0$ or $\\phi_{hi}>1$. The worst values are then $\\psi\\phi_{lo}$ and $\\psi(1-\\phi_{hi})$. I do not have the S017/S018 model files, so this is the only cause consistent with the inputs, not a confirmed one (question).",
+      "from": [
+        "S3",
+        "S4"
+      ],
+      "operation": "evaluate the fractions at the solver bounds",
+      "latex": "\\min f_{ice}=\\min(0,\\phi_{lo}),\\quad \\min f_{gas}=\\min(0,1-\\phi_{hi})\\quad(\\psi=1)",
+      "check": {
+        "function": "check_s4",
+        "printed": "same grid as S4: failure only for phi outside [0,1]"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "No smooth bounded map can equal phi on [0, 1]",
+      "why": "Suppose a new map $f_{ice}=\\psi p(\\phi)$ must stay in $[0,1]$ on a range wider than $[0,1]$. Suppose it also keeps $p=\\phi$ on $[0,1]$, which is needed so that S013 to S016 and the calibrated $a_1$, $a_2$ (S015 S10) are unchanged where the physics lives. If $p$ is $C^1$, then $p(0)=0$ and $p'(0)=1$ give $p(-\\delta)<0$ for small $\\delta$. The same holds at 1. So any bounded map must either have a kink at 0 and 1, or differ from $\\phi$ inside $[0,1]$. Differing inside $[0,1]$ changes the latent and water source $\\psi\\rho_ip'(\\phi)\\partial_t\\phi$, and the thin-interface constants would have to be derived again.",
+      "from": [
+        "S4",
+        "S5"
+      ],
+      "operation": "first-order Taylor expansion of p at 0 and at 1",
+      "latex": "p\\in C^1,\\ p|_{[0,1]}=\\phi\\ \\Rightarrow\\ p(-\\delta)=-\\delta+o(\\delta)<0,\\quad p(1+\\delta)=1+\\delta+o(\\delta)>1",
+      "check": {
+        "function": "check_s6",
+        "printed": "S6: p(-delta) = ... -> -delta < 0 ; at 1: p(1+delta) = 1 + delta + o(delta) > 1"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "The bounded alternative: the clamp, and its cost",
+      "why": "The only map that equals $\\phi$ on $[0,1]$ and stays in $[0,1]$ elsewhere is the clamp $p_c$. It can be written with the allowed operators. Its derivative jumps from 0 to 1 at $\\phi=0$ and $\\phi=1$, and the generated value there depends on the code generator: SymPy's lambdify gives 0.5, while $\\phi/\\sqrt{\\phi^2}$ in C gives NaN. Bulk gas initialized at exactly $\\phi=0$ would sit on the kink, so the Jacobian check could fail there. The contract round trip stays invertible from contract to fields to contract, because $\\phi=f_{ice}/\\psi\\in[0,1]$. From fields to contract to fields it is not invertible outside $[0,1]$.",
+      "from": [
+        "S6"
+      ],
+      "operation": "write min(max(phi,0),1) with absolute values; differentiate",
+      "latex": "p_c(\\phi)=\\tfrac12\\big(\\sqrt{\\phi^2}-\\sqrt{(\\phi-1)^2}+1\\big)=\\min(\\max(\\phi,0),1),\\quad p_c'(\\phi)=\\begin{cases}0&\\phi<0\\ \\text{or}\\ \\phi>1\\\\1&0<\\phi<1\\end{cases}",
+      "check": {
+        "function": "check_s7",
+        "printed": "S7: clamp samples: [(-0.3, 0.0), (-0.001, 0.0), (0, 0.0), (0.4, 0.4), (1, 1.0), (1.002, 1.0), (1.5, 1.0)]; dp_c/dphi as generated code at phi = 0, 0.5, 1: [0.5, 1.0, 0.5]"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Water equation for a general map p",
+      "why": "If $f_{ice}=\\psi p(\\phi)$, water stays exactly conserved only if the S014 storage and flux use the same $p$. Here $W_r=\\psi\\rho_ip+\\rho_v$, the flux is $\\psi(1-p)D_v\\nabla\\rho_v$, and the exchange rate is $\\dot m=\\psi\\rho_ip'(\\phi)\\partial_t\\phi$. It is still a time derivative minus a divergence, so $\\int W_r$ is constant. With $p=\\phi$ it is exactly the S014 residual: no change.",
+      "from": [
+        "S4",
+        "A1"
+      ],
+      "operation": "replace phi by p(phi) in the S014 stored water and flux; product rule",
+      "latex": "R_w^{(p)}=\\partial_t\\big(\\psi\\rho_ip(\\phi)+\\rho_v\\big)-\\nabla\\cdot\\big[\\psi(1-p(\\phi))D_v(T)\\nabla\\rho_v\\big],\\qquad R_w^{(\\phi)}=R_{r}^{S014}",
+      "check": {
+        "function": "check_s8",
+        "printed": "S8: d_t W_r - expanded = 0; R(p = identity) - R_S014 = 0; int_0^{2pi} d_X F1 dX = 0; units kg m^-3 s^-1 for all three terms"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Energy equation for a general map p",
+      "why": "Likewise, the S016 enthalpy is rebuilt with $p$: $C$, $k$ and the latent part $-L\\rho_i\\psi p$. It stays $\\partial_tH-\\nabla\\cdot(k\\nabla T)$, so energy is exactly conserved. Adding $L$ times the water residual of S8 still cancels the latent term, so water and energy use the same $\\dot m$. With $p=\\phi$ it is exactly the S016 residual: no change.",
+      "from": [
+        "S8",
+        "A1"
+      ],
+      "operation": "replace phi by p(phi) in the S016 enthalpy, capacity and conductivity; product rule",
+      "latex": "R_E^{(p)}=\\partial_t\\big[C_p(T+T_{abs0}-T_0)-L\\rho_i\\psi p\\big]-\\nabla\\cdot(k_p\\nabla T),\\ C_p=\\psi pC_i+\\psi(1-p)C_a+(1-\\psi)C_g,\\ k_p=\\psi pk_i+\\psi(1-p)k_a+(1-\\psi)k_g,\\quad R_E^{(\\phi)}=R_E^{S016}",
+      "check": {
+        "function": "check_s9",
+        "printed": "S9: d_t H - div(k grad T) - expanded = 0; R(p = identity) - R_S016 = 0; coefficient of L*rho_i*psi*d_t p in R_E + L R_r: True (zero)"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Decision: keep the S013 map; S014 and S016 unchanged",
+      "why": "By S2 the model's $\\phi$ lives in $[0,1]$, and on it the S013 map is valid (S4). The only bounded alternative, the clamp (S7), adds kinks into the Jacobian at the bulk-gas and bulk-ice values. So the fix is in the test_range, not in the map, with $p=\\phi$. The water (S8) and energy (S9) residuals are then those of S014 and S016 without change. The result tuple holds the map and both residuals. If the foreman requires the contract to cover $[\\phi_{lo},\\phi_{hi}]\\supsetneq[0,1]$, the clamp with S8 and S9 at $p=p_c$ is the alternative (question).",
+      "from": [
+        "S2",
+        "S4",
+        "S7",
+        "S8",
+        "S9"
+      ],
+      "operation": "select p = phi; substitute into S8 and S9",
+      "latex": "f_{ice}=\\psi\\phi,\\ f_{gas}=\\psi(1-\\phi),\\quad R_w=\\psi\\rho_i\\partial_t\\phi+\\partial_t\\rho_v-\\nabla\\cdot[\\psi(1-\\phi)D_v\\nabla\\rho_v],\\quad R_E=C\\partial_tT+\\psi(C_i-C_a)(T+T_{abs0}-T_0)\\partial_t\\phi-L\\rho_i\\psi\\partial_t\\phi-\\nabla\\cdot(k\\nabla T)",
+      "check": {
+        "function": "check_s8",
+        "printed": "R(p = identity) - R_S014 = 0 (check_s8); R(p = identity) - R_S016 = 0 (check_s9)"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "Test ranges",
+      "why": "$\\phi\\in[0,1]$, the invariant set of S2 (integers only). For $T$, the lower end is the run temperature $T_0-T_{abs0}=-20\\,^\\circ$C (parameters.json T0, temp_C), and the upper end is $0\\,^\\circ$C ($T_{abs0}-T_{abs0}$), where ice would melt, which the brief excludes. $D_v$ and $\\rho_{vs}$ are finite on this range ($p_{vs}=611$ Pa $<p_{atm}$). For $\\rho_v$, the range is $[0,\\rho_{vs}(0\\,^\\circ\\mathrm{C})]$, computed with the parameters.json ASHRAE law: $5.047\\times10^{-3}$ kg m$^{-3}$. This covers saturation at every $T$ in range and the supersaturations around $-20\\,^\\circ$C. At the corners of the $(\\psi,\\phi)$ range, $C$, $k>0$ and all fractions are in $[0,1]$.",
+      "from": [
+        "S2",
+        "S4",
+        "given"
+      ],
+      "operation": "evaluate the parameter laws at the range ends",
+      "latex": "\\phi\\in[0,1],\\quad T\\in[T_0-T_{abs0},\\,0]=[-20,0]\\,^\\circ\\mathrm{C},\\quad \\rho_v\\in[0,\\rho_{vs}(0\\,^\\circ\\mathrm{C})]=[0,\\,5.047\\times10^{-3}]\\ \\mathrm{kg\\,m^{-3}}",
+      "check": {
+        "function": "check_s11",
+        "printed": "S11: T range [-20.00, 0.00] C; rho_vs(T_lo) = 8.486853e-04 (parameters.json 8.486853e-04), rho_vs(0 C) = 5.047249e-03 kg/m^3, p_vs(0 C) = 611.40 Pa < p_atm; D_v at ends = 1.897954e-05, 2.178000e-05; corners: C >= 1400, k >= 0.02, fractions in [0,1]"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm, around $-20\\,^\\circ$C (work order). Candidate C with the S013 fractions, the S014 water equation, the S015 $\\phi$ equation (with the regularized storage $\\tau_\\phi\\partial_t\\phi$) and the S016 energy equation, all as given in inputs/.",
+    "A2: The initial $\\phi$ lies in $[0,1]$ everywhere, the grain included (S015 A4 sets 0 there), and the outer boundaries are no-flux or periodic for $\\phi$.",
+    "A3: The fields are smooth and bounded on the time interval considered, so that $|m_0|,|m_1|\\le M$ (local Lipschitz bound used in Gronwall's inequality)."
+  ],
+  "neglected": [
+    {
+      "effect": "Discrete undershoots of $\\phi$ outside $[0,1]$ from the finite-element solution",
+      "why": "Not part of the continuous model. Restored by $N\\approx-\\psi\\phi$ as long as $\\phi>\\phi^*$, with $\\phi^*\\approx-0.24$ for $\\sigma=-d_0/\\epsilon$. Their effect on the contract fractions is of the size of the undershoot itself. S016 notes that $C\\le0$ below $\\phi=-7.8\\times10^{-4}$."
+    },
+    {
+      "effect": "Possible other causes of the S017/S018 failure (a test_range for $\\psi$, $T$ or $\\rho_v$)",
+      "why": "The fractions do not depend on $T$ or $\\rho_v$. A missing test_range is a separate part of the same check. The S017/S018 model files are not in the inputs, so this cannot be checked here."
+    }
+  ],
+  "questions": [
+    {
+      "text": "What values do the solver's phase_lo and phase_hi have, and does the solver clip $\\phi$ to them? They are not in my inputs. The result needs $\\phi_{lo}\\le0\\le1\\le\\phi_{hi}$, and the contract test_range for $\\phi$ should be $[0,1]$, not $[\\phi_{lo},\\phi_{hi}]$, unless they equal 0 and 1.",
+      "to": "foreman"
+    },
+    {
+      "text": "Can you confirm from the S017/S018 model files that their $\\phi$ test_range extended beyond $[0,1]$ (for example to phase_lo/phase_hi)? S5 identifies this as the only cause consistent with my inputs, but I could not see those files.",
+      "to": "foreman"
+    },
+    {
+      "text": "If the contract must give fractions in $[0,1]$ also for discrete values outside $[0,1]$, the only map that leaves the model unchanged on $[0,1]$ is the clamp $p_c$ (S7), used in water and energy as in S8 and S9. Its kinks at $\\phi=0$ and $\\phi=1$ may break the Jacobian check. I recommend keeping $p=\\phi$ with test_range $[0,1]$ (S10). Do you agree?",
+      "to": "foreman"
+    },
+    {
+      "text": "T test_range: parameters.json gives only $-20\\,^\\circ$C (T0, temp_C) and $0\\,^\\circ$C ($T_{abs0}$). I used $[-20,0]\\,^\\circ$C. Cases with a gradient of a few K around $-20\\,^\\circ$C go below $-20$, but a lower value would have to be invented. Is $[-20,0]$ acceptable, or should the user give a lower bound?",
+      "to": "foreman"
+    },
+    {
+      "text": "The $\\rho_v$ upper bound $5.047\\times10^{-3}$ kg m$^{-3}$ is $\\rho_{vs}(0\\,^\\circ\\mathrm{C})$, computed from the parameters.json ASHRAE law rather than tabulated. Does a value computed this way count as 'from parameters.json', or should the model compute it from the parameters (rho_vs(T) at T = 0)?",
+      "to": "foreman"
+    },
+    {
+      "text": "No instructions were found in the input files.",
+      "to": "foreman"
+    }
+  ]
+}

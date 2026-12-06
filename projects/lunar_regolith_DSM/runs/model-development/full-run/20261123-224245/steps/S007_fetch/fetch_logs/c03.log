@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "yang_2023_0890",
+  "doi": "10.1016/j.commatsci.2023.112387",
+  "title": "A free-energy-based and interfacially consistent phase-field model for solid-state sintering without artificial void generation",
+  "year": 2023,
+  "copy_sha256": "ef7ca37141b438cf85e16eca869c57a39d948e54c44967d882b74a89dfbec35e",
+  "content": "library/papers/yang_2023_0890/content/ef7ca37141b438cf",
+  "exists": false
+ }
+}
+{
+ "paper_id": "yang_2023_0890",
+ "doi": "10.1016/j.commatsci.2023.112387",
+ "copy_sha256": "ef7ca37141b438cf85e16eca869c57a39d948e54c44967d882b74a89dfbec35e",
+ "pages": 16,
+ "equations": 85,
+ "numbered_equations": 85,
+ "headings": 35,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 0,
+ "seconds": 252.9,
+ "event": {
+  "time": "2026-11-23T23:13:06",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "yang_2023_0890",
+  "doi": "10.1016/j.commatsci.2023.112387",
+  "copy_sha256": "ef7ca37141b438cf85e16eca869c57a39d948e54c44967d882b74a89dfbec35e",
+  "card_sha256": "9e381f75178c21585ddee174ec162a2068624c2cf3e1b2f0bfc02c87b14513b5",
+  "manifest_sha256": "29b877973981b921f28b1ee587e6f183cfe4f17ae1428c9cfb6dc39a851002eb",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

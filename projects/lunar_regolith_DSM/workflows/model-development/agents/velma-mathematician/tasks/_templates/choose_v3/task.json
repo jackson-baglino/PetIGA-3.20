@@ -1,0 +1,16 @@
+{
+  "task_id": "_template_choose_v3",
+  "goal": "choose",
+  "statement": "{objective}\n\nYour inputs are in inputs/: goal.md (the goal brief; read it all), parameters.json, and the claims files of the papers read so far (*claims.json). Each claim has an id, a verbatim quote, and quote_check.ok, which is true when a script found the quote on its page; each claims file also lists the paper's extracted equations (marked mineru-extraction, not quote-checked).\n\nScore at least four distinct modeling approaches found in these papers on each of twelve criteria, from 0 to 3: criteria 1 to 11 are the requirements of section 4 of the brief, and criterion 12 is the computational constraint of section 5 (finite elements with PETSc and PetIGA, in the form of section 7). Criterion 12 is a hard constraint: an approach that cannot be solved that way scores 0 and cannot be chosen; if the approach you judge best scores 0 there, say so in a question to the user. For every score that rests on the literature, cite the ids of claims whose quote_check.ok is true; give the verbatim quote text in your reason, not a paraphrase. Then choose one approach.\n\nWrite choice.json in your working folder with exactly this shape: {\"candidates\": [{\"name\": str, \"description\": str, \"scores\": {\"1\": {\"score\": 0-3, \"claims\": [claim ids], \"why\": str}, ..., \"12\": {...}}}], \"chosen\": the name of one candidate, \"reason\": str, \"fields\": [{\"name\": str, \"units\": str, \"meaning\": str}], \"equations\": [one sentence per equation to be derived], \"lengths\": [one sentence per numerical length the approach introduces, empty if none], \"literature_gaps\": [{\"topic\": str, \"why\": str, \"what to add\": str}, one per topic the papers read so far do not cover well enough for this choice, empty if none]}. In scratch/check.py write a function check_choice() that loads choice.json and asserts that every candidate scores all twelve criteria; name it as the check of your scoring step. Return status done with result_expr \"\" and your scoring in steps.",
+  "symbols": [],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "file",
+    "allowed_names": [],
+    "notes": "choice.json in the working folder; result_expr is empty"
+  },
+  "hand_estimate": null
+}

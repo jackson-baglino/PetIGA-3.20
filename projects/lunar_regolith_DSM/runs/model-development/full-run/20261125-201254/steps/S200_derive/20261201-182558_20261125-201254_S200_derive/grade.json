@@ -1,0 +1,245 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 22
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'q_c', 'rho_v', 'T_K', 'pore_mask', 'S_g', 'w_b', 'N_g', 'P_n', 'Kphi_x', 'Kphi_y', 'Kphi_z', 'tau_phi', 'G_lim', 'f_dw', 'g_tl', 'lambda_c', 'U_s', 'F_wet', 'B_c', 'A_v', 'C_v', 'k_v', 'm_t', 'e_t', 'J_x', 'J_y', 'J_z', 'Jc_x', 'Jc_y', 'Jc_z', 'Jw_x', 'Jw_y', 'Jw_z', 'Je_x', 'Je_y', 'Je_z']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "22 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": "kg / m ** 3 / s"
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": "W / m ** 3"
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 8",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 8 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 9",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 9 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 10",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 10 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 11",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 11 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 12",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 12 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 13",
+      "pass": true,
+      "details": "J / K / m ** 3"
+    },
+    {
+      "check": "equation 13 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 14",
+      "pass": true,
+      "details": "W / K / m"
+    },
+    {
+      "check": "equation 14 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 15",
+      "pass": true,
+      "details": "kg / m ** 3"
+    },
+    {
+      "check": "equation 15 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 16",
+      "pass": true,
+      "details": "J / m ** 3"
+    },
+    {
+      "check": "equation 16 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 17",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 17 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 18",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 18 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 19",
+      "pass": true,
+      "details": "kg / m ** 2 / s"
+    },
+    {
+      "check": "equation 19 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 20",
+      "pass": true,
+      "details": "W / m ** 2"
+    },
+    {
+      "check": "equation 20 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 21",
+      "pass": true,
+      "details": "W / m ** 2"
+    },
+    {
+      "check": "equation 21 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 22",
+      "pass": true,
+      "details": "W / m ** 2"
+    },
+    {
+      "check": "equation 22 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "16 of 16 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'S180 stored ice under pore ice with grain controls c: -S**2*c + S**2 + S*c ; deficit S_g - stored: S*(S - 1)*(c - 1) ; at c=0: -S*(S - 1)\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'dR_q/dq = 1 ; dR_q/dq_t = 0 (no time derivative) ; solved q = [S*phi]\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'random admissible data: min q_h^0 = 0.0  max (q_h^0 - S_g) = 0.00e+00 ; full ice (I_j = P_j): max |S_g - q_h^0| = 0.0\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'A_v - a_s(S180) at S_g=1,q=phi: 0 ; m_t - m_t(S180): 0 ; C_v - C_v(S180) with q=S_g phi: 0 ; A_v on physical branch: S + delta_a*q - q\\nmin A_v/S_g over phi in [0,1.01]: 5.000050e-06 (delta_a(1+delta_a)/2 = 5.00005e-06)\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': \"d m_t/dt - F0_water: 0 ; d e_t/dt - F0_energy: 0\\nB_c branches (v = phi-1-da/4): v<=0: B=0, B'=0; 0<v<da/2: B=v^2/da, B'=2v/da; v>=da/2: B=v-da/4, B'=1 ; continuity of B, B' at v=da/2: 0 0\\ntime derivatives in F0: phi_t, q_t, rho_v_t, T_K_t only; F1 contains none (no gradient of a time derivative)\\nmax |d B_c/dphi| on phi<=1+da/4: 0.0\\n\", 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'w_b(1) = 1.0 ; max(w"
+    }
+  ],
+  "exit": 0
+}

@@ -1,0 +1,33 @@
+model candidate
+sha256 242744414b8fbf94a003a3c7d9c8f2ad799e5ebd8312f06d6b82e7f54c981522
+fields phi T rho_v
+aux psi
+aux_from_file 1
+contract ice_fraction gas_fraction T rho_v
+param temp0 -20
+param phase_lo -0.050000000000000003
+param phase_hi 1.05
+param T_abs0 273.14999999999998
+param T0 253.14999999999998
+param rho_i 919
+param rho_a 1.341
+param C_i 1801240
+param C_a 1400.0039999999999
+param C_g 2436000
+param k_i 2.29
+param k_a 0.02
+param k_g 1.7
+param L_sub 2830000
+param D_v 1.8979543001120101e-05
+param rho_vs 0.00084868527712366273
+param b_vs 0.62
+param ashrae_K0 -5865
+param ashrae_K2 0.01375
+param ashrae_K3 -3.4029999999999998e-05
+param ashrae_K4 2.6969999999999999e-08
+param ashrae_K5 0.69179999999999997
+param eps 8.5840000000000001e-07
+param tau_sub 5858.0105433777298
+param alpha_src 781519.15709558513
+param cos_theta 0
+files sol_NNNNN.dat (fields, dof 3), contract_NNNNN.dat (dof 4), aux.dat (dof 1), igasol.dat (mesh); PETSc binary, natural node order, x fastest, dof interleaved

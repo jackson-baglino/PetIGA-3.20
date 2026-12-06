@@ -1,0 +1,36 @@
+{
+ "id": "JAC",
+ "claim": "The generated Jacobian of the candidate model matches central finite differences in U, U_t and both (worst relative difference below 1e-6) on a random state. A grain field (two disks) is read, so the terms in psi and grad psi are differentiated too.",
+ "runner": "solver",
+ "project": "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM",
+ "caps": {
+  "ranks": 1,
+  "wall_minutes": 10.0,
+  "grid": [
+   198,
+   149,
+   1
+  ],
+  "dof": 3,
+  "total_dofs": 88506,
+  "dofs_per_rank": 88506
+ },
+ "started": "20261123-221814",
+ "draft": true,
+ "limits": {
+  "max_ranks": 8,
+  "dofs_per_rank": [
+   20000,
+   100000
+  ],
+  "max_wall_min": 30
+ },
+ "setup": {
+  "exit": 2,
+  "timed_out": false,
+  "log": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/A1/JAC/20261123-221814_setup.log"
+ },
+ "pass": false,
+ "error": "setup failed (exit 2); see /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/calibration/20261123-221813/A1/JAC/20261123-221814_setup.log",
+ "wall_seconds": 0.0
+}

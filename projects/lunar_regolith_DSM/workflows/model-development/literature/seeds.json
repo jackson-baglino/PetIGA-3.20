@@ -1,0 +1,129 @@
+{
+  "status": "PROPOSED 2026-11-24; the user approves or edits this list before any corpus is built",
+  "how_used": "lit_corpus.py resolves each seed by title, first author and year (Semantic Scholar, then Crossref) and records the DOI it found; an unresolved seed is flagged, never guessed. Each seed's references and citing papers are chased (deterministic selection: include-term score, at most 30 per seed, then by ID).",
+  "background_not_counted": [
+    "Kaempfer 2009",
+    "Moure 2024"
+  ],
+  "seeds": [
+    {
+      "family": "embedded_boundary",
+      "first_author": "Li",
+      "year": 2009,
+      "title": "Solving PDEs in complex geometries: a diffuse domain approach",
+      "why": "the diffuse-domain method"
+    },
+    {
+      "family": "embedded_boundary",
+      "first_author": "Yu",
+      "year": 2012,
+      "title": "Extended smoothed boundary method for solving partial differential equations with general boundary conditions on complex boundaries",
+      "why": "the smoothed-boundary method"
+    },
+    {
+      "family": "embedded_boundary",
+      "first_author": "Lervåg",
+      "year": 2015,
+      "title": "Analysis of the diffuse-domain method for solving PDEs in complex geometries",
+      "why": "matched asymptotics of the diffuse-domain method"
+    },
+    {
+      "family": "embedded_boundary",
+      "first_author": "Chadwick",
+      "year": 2018,
+      "title": "Numerical Modeling of Localized Corrosion Using Phase-Field and Smoothed Boundary Methods",
+      "why": "moving phase-field front plus a fixed embedded boundary (read in run 2)"
+    },
+    {
+      "family": "embedded_boundary",
+      "first_author": "Oktasendra",
+      "year": 2025,
+      "title": "The diffuse solid method for wetting and multiphase fluid simulations in complex geometries",
+      "why": "fixed solid as a smooth field, with wetting (read in run 2)"
+    },
+    {
+      "family": "solid_as_phase",
+      "first_author": "Steinbach",
+      "year": 1996,
+      "title": "A phase field concept for multiphase systems",
+      "why": "the classic multiphase-field formulation"
+    },
+    {
+      "family": "solid_as_phase",
+      "first_author": "Yang",
+      "year": 2023,
+      "title": "A free-energy-based and interfacially consistent phase-field model for solid-state sintering without artificial void generation",
+      "why": "spurious-phase avoidance where interfaces meet (read in run 2)"
+    },
+    {
+      "family": "solid_as_phase",
+      "first_author": "Yang",
+      "year": 2023,
+      "title": "Modified multi-phase diffuse-interface model for compound droplets in contact with solid",
+      "why": "a solid as a phase, with contact angles (read in run 2)"
+    },
+    {
+      "family": "boundary_condition_pf",
+      "first_author": "Kaempfer",
+      "year": 2009,
+      "title": "Phase-field modeling of dry snow metamorphism",
+      "why": "the current model's kinetics (background: read, not counted)"
+    },
+    {
+      "family": "boundary_condition_pf",
+      "first_author": "Moure",
+      "year": 2024,
+      "title": "A Phase-Field Model for Wet Snow Metamorphism",
+      "why": "the current model's time scaling (background: read, not counted)"
+    },
+    {
+      "family": "boundary_condition_pf",
+      "first_author": "Frank",
+      "year": 2017,
+      "title": "An energy-based equilibrium contact angle boundary condition on jagged surfaces for phase-field methods",
+      "why": "contact angle on irregular walls (read in run 2)"
+    },
+    {
+      "family": "boundary_condition_pf",
+      "first_author": "Bouvet",
+      "year": 2022,
+      "title": "Snow Equi-Temperature Metamorphism Described by a Phase-Field Model Applicable on Micro-Tomographic Images: Prediction of Microstructural and Transport Properties",
+      "why": "snow phase field on real microstructures (read in run 2)"
+    },
+    {
+      "family": "sharp_interface",
+      "first_author": "Gibou",
+      "year": 2018,
+      "title": "A review of level-set methods and some recent applications",
+      "why": "entry point to sharp-interface methods"
+    },
+    {
+      "family": "immersed_penalized",
+      "first_author": "Peskin",
+      "year": 2002,
+      "title": "The immersed boundary method",
+      "why": "the immersed-boundary method"
+    },
+    {
+      "family": "immersed_penalized",
+      "first_author": "Angot",
+      "year": 1999,
+      "title": "A penalization method to take into account obstacles in incompressible viscous flows",
+      "why": "Brinkman/volume penalization"
+    },
+    {
+      "family": "other_method",
+      "first_author": "Karma",
+      "year": 1998,
+      "title": "Quantitative phase-field modeling of dendritic growth in two and three dimensions",
+      "why": "thin-interface analysis (the a1, a2 constants)"
+    },
+    {
+      "family": "other_method",
+      "first_author": "Kaempfer",
+      "year": 2007,
+      "title": "Observation of isothermal metamorphism of new snow and interpretation as a sintering process",
+      "why": "snow metamorphism observed (physics reference)"
+    }
+  ]
+}

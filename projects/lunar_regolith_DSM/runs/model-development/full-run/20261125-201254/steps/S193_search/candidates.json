@@ -1,0 +1,1251 @@
+{
+ "made": "2026-12-01T17:14:37",
+ "tool": "lit_search.py",
+ "queries": [
+  "diffuse domain method analysis",
+  "smoothed boundary method diffusion complex geometries",
+  "wetting boundary condition contact angle diffuse interface",
+  "penalized solid no-flux diffusion Brinkman",
+  "three-component Cahn-Hilliard spurious phase two-phase solidification"
+ ],
+ "max": 25,
+ "zotero_only": true,
+ "ranking": "reciprocal-rank fusion, k=60",
+ "counts": {
+  "queries": 5,
+  "per_query": [
+   {
+    "query": "diffuse domain method analysis",
+    "arxiv": 0,
+    "zotero": 25
+   },
+   {
+    "query": "smoothed boundary method diffusion complex geometries",
+    "arxiv": 0,
+    "zotero": 25
+   },
+   {
+    "query": "wetting boundary condition contact angle diffuse interface",
+    "arxiv": 0,
+    "zotero": 25
+   },
+   {
+    "query": "penalized solid no-flux diffusion Brinkman",
+    "arxiv": 0,
+    "zotero": 25
+   },
+   {
+    "query": "three-component Cahn-Hilliard spurious phase two-phase solidification",
+    "arxiv": 0,
+    "zotero": 25
+   }
+  ],
+  "records": 197,
+  "unique": 71,
+  "kept": 25,
+  "in_zotero": 25,
+  "arxiv_only": 0,
+  "zotero_only": 25,
+  "both": 0,
+  "has_pdf": 22,
+  "in_library": 8
+ },
+ "candidates": [
+  {
+   "id": "c01",
+   "title": "A Diffuse Domain Approximation with Transmission-Type Boundary Conditions I: Asymptotic Analysis and Numerics",
+   "authors": [
+    "Luong, Toai",
+    "Mengesha, Tadele",
+    "Wise, Steven M.",
+    "Wong, Ming Hei"
+   ],
+   "year": 2025,
+   "doi": "10.4208/ijnam2025-1030",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "International Journal of Numerical Analysis and Modeling",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "RBCTTC5Z",
+     "YGRQX263"
+    ],
+    "pdf_attachment_keys": [
+     "FEIIQ2KH"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.088413,
+   "hits": [
+    {
+     "query": "diffuse domain method analysis",
+     "source": "zotero",
+     "rank": 2
+    },
+    {
+     "query": "diffuse domain method analysis",
+     "source": "zotero",
+     "rank": 3
+    },
+    {
+     "query": "smoothed boundary method diffusion complex geometries",
+     "source": "zotero",
+     "rank": 13
+    },
+    {
+     "query": "smoothed boundary method diffusion complex geometries",
+     "source": "zotero",
+     "rank": 14
+    },
+    {
+     "query": "wetting boundary condition contact angle diffuse interface",
+     "source": "zotero",
+     "rank": 8
+    },
+    {
+     "query": "wetting boundary condition contact angle diffuse interface",
+     "source": "zotero",
+     "rank": 9
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "title": "A diffuse domain method for two-phase flows with large density ratio in complex geometries",
+   "authors": [
+    "Guo, Zhenlin",
+    "Yu, Fei",
+    "Lin, Ping",
+    "Wise, Steven",
+    "Lowengrub, John"
+   ],
+   "year": 2021,
+   "doi": "10.1017/jfm.2020.790",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Fluid Mechanics",
+   "abstract": "We present a quasi-incompressible Navier–Stokes–Cahn–Hilliard (q-NSCH) diffuse interface model for two-phase fluid flows with variable physical properties that maintains thermodynamic consistency. Then, we couple the diffuse domain method with this two-phase fluid model – yielding a new q-NSCH-DD model – to simulate the two-phase flows with moving contact lines in complex geometries. The original complex domain is extended to a larger regular domain, usually a cuboid, and the complex domain boundary is replaced by an interfacial region with finite thickness. A phase-field function is introduced to approximate the characteristic function of the original domain of interest. The original fluid model, q-NSCH, is reformulated on the larger domain with additional source terms that approximate the boundary conditions on the solid surface. We show that the q-NSCH-DD system converges to the q-NSCH system asymptotically as the thickness of the diffuse domain interface introduced by the phase-field function shrinks to zero () with . Our analytic results are confirmed numerically by measuring the errors in both and norms. In addition, we show that the q-NSCH-DD system not only allows the contact line to move on curved boundaries, but also makes the fluid–fluid interface intersect the solid object at an angle that is consistent with the prescribed contact angle.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "FMY6LGLL"
+    ],
+    "pdf_attachment_keys": [
+     "P434U45X"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.072593,
+   "hits": [
+    {
+     "query": "diffuse domain method analysis",
+     "source": "zotero",
+     "rank": 4
+    },
+    {
+     "query": "penalized solid no-flux diffusion Brinkman",
+     "source": "zotero",
+     "rank": 20
+    },
+    {
+     "query": "smoothed boundary method diffusion complex geometries",
+     "source": "zotero",
+     "rank": 3
+    },
+    {
+     "query": "three-component Cahn-Hilliard spurious phase two-phase solidification",
+     "source": "zotero",
+     "rank": 8
+    },
+    {
+     "query": "wetting boundary condition contact angle diffuse interface",
+     "source": "zotero",
+     "rank": 12
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "title": "Modified multi-phase diffuse-interface model for compound droplets in contact with solid",
+   "authors": [
+    "Yang, Junxiang",
+    "Li, Yibao",
+    "Kim, Junseok"
+   ],
+   "year": 2023,
+   "doi": "10.1016/j.jcp.2023.112345",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Computational Physics",
+   "abstract": "In this study, a novel diffuse-interface (phase-field) model is developed to efficiently describe the dynamics of compound droplets in contact with a solid object. Based on a classical four-component Cahn–Hilliard-type system, we propose modified governing equations, in which the solid is represented by an initially fixed phase. By considering Young's equality between surface tensions and microscale contact angles, equilibrium profiles of diffuse interfaces, and horizontal force balance between contact and interfacial angles, a correction term is derived and added into the phase-field equations to reflect the accurate contact line property for each component. The proposed model can be implemented on Eulerian grids in the absence of complicated treatment on the liquid-solid boundary. The standard finite difference method (FDM) is adopted to perform discretization in space. The linear second-order time-accurate method based on the two-step backward differentiation formula (BDF2) and a stabilization technique are adopted to update the phase-field variables. To accelerate convergence in solving the resulting fully discrete system, we use the linear multigrid method. At each time step, the calculations are completely decoupled. The numerical experiments not only indicate the desired accuracy but also show superior capability in complex geometries. Furthermore, the numerical and analytical results for the compound droplets on a flat solid are in good agreement with each other.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "8BZ63VJ7"
+    ],
+    "pdf_attachment_keys": [
+     "FI654RY4"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "yang_2023_b568",
+   "score": 0.071019,
+   "hits": [
+    {
+     "query": "diffuse domain method analysis",
+     "source": "zotero",
+     "rank": 17
+    },
+    {
+     "query": "penalized solid no-flux diffusion Brinkman",
+     "source": "zotero",
+     "rank": 8
+    },
+    {
+     "query": "smoothed boundary method diffusion complex geometries",
+     "source": "zotero",
+     "rank": 12
+    },
+    {
+     "query": "three-component Cahn-Hilliard spurious phase two-phase solidification",
+     "source": "zotero",
+     "rank": 10
+    },
+    {
+     "query": "wetting boundary condition contact angle diffuse interface",
+     "source": "zotero",
+     "rank": 6
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "title": "The diffuse solid method for wetting and multiphase fluid simulations in complex geometries",
+   "authors": [
+    "Oktasendra, Fandi",
+    "Rennick, Michael",
+    "Avis, Samuel J.",
+    "Panter, Jack R.",
+    "Kusumaatmaja, Halim"
+   ],
+   "year": 2025,
+   "doi": "10.1063/5.0267171",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Physics of Fluids",
+   "abstract": "We develop a diffuse solid method that is versatile and accurate for modeling wetting and multiphase flows in highly complex geometries. In this scheme, we harness N+1-component phase field models to investigate interface shapes and flow dynamics of N fluid components, and we optimize how to constrain the evolution of the component employed as the solid phase to conform to any pre-defined geometry. Implementations for phase field energy minimization and lattice Boltzmann method are presented. Our approach does not need special treatment for the fluid–solid wetting boundary condition, which makes it simple to implement. To demonstrate its broad applicability, we employ the diffuse solid method to explore wide-ranging examples, including droplet contact angle on a flat surface, particle adsorption on a fluid–fluid interface, critical pressure on micropillars and on Salvinia leaf structures, capillary rise against gravity, Lucas-Washburn's law for capillary filling, and droplet motion on a sinusoidally undulated surface. Our proposed approach can be beneficial to computationally study multiphase fluid interactions with textured solid surfaces that are ubiquitous in nature and engineering applications.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "YIGL8LAP"
+    ],
+    "pdf_attachment_keys": []
+   },
+   "has_pdf": false,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.057532,
+   "hits": [
+    {
+     "query": "diffuse domain method analysis",
+     "source": "zotero",
+     "rank": 12
+    },
+    {
+     "query": "penalized solid no-flux diffusion Brinkman",
+     "source": "zotero",
+     "rank": 15
+    },
+    {
+     "query": "smoothed boundary method diffusion complex geometries",
+     "source": "zotero",
+     "rank": 5
+    },
+    {
+     "query": "wetting boundary condition contact angle diffuse interface",
+     "source": "zotero",
+     "rank": 7
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "title": "Analysis of the diffuse-domain method for solving PDEs in complex geometries",
+   "authors": [
+    "Lervåg, Karl Yngve",
+    "Lowengrub, John"
+   ],
+   "year": 2015,
+   "doi": "10.4310/cms.2015.v13.n6.a6",
+   "arxiv_id": "1407.7480",
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Communications in Mathematical Sciences",
+   "abstract": "In recent work, Li et al.\\ (Comm.\\ Math.\\ Sci., 7:81-107, 2009) developed a diffuse-domain method (DDM) for solving partial differential equations in complex, dynamic geometries with Dirichlet, Neumann, and Robin boundary conditions. The diffuse-domain method uses an implicit representation of the geometry where the sharp boundary is replaced by a diffuse layer with thickness $ε$ that is typically proportional to the minimum grid size. The original equations are reformulated on a larger regular domain and the boundary conditions are incorporated via singular source terms. The resulting equations can be solved with standard finite difference and finite element software packages. Here, we present a matched asymptotic analysis of general diffuse-domain methods for Neumann and Robin boundary conditions. Our analysis shows that for certain choices of the boundary condition approximations, the DDM is second-order accurate in $ε$. However, for other choices the DDM is only first-order accurate. This helps to explain why the choice of boundary-condition approximation is important for rapid global convergence and high accuracy. Our analysis also suggests correction terms that may be added to yield more accurate diffuse-domain methods. Simple modifications of first-order boundary condition approximations are proposed to achieve asymptotically second-order accurate schemes. Our analytic results are confirmed numerically in the $L^2$ and $L^\\infty$ norms for selected test problems.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "LWYYHR2T"
+    ],
+    "pdf_attachment_keys": [
+     "CGTLZK54"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": true,
+   "in_library": "lervag_lowengrub_2015",
+   "score": 0.043783,
+   "hits": [
+    {
+     "query": "diffuse domain method analysis",
+     "source": "zotero",
+     "rank": 1
+    },
+    {
+     "query": "smoothed boundary method diffusion complex geometries",
+     "source": "zotero",
+     "rank": 4
+    },
+    {
+     "query": "wetting boundary condition contact angle diffuse interface",
+     "source": "zotero",
+     "rank": 25
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "title": "A hybrid variational Allen‐Cahn/ALE scheme for the coupled analysis of two‐phase fluid‐structure interaction - Joshi - 2019 - International Journal for Numerical Methods in Engineering - Wiley Online Library",
+   "authors": [],
+   "year": null,
+   "doi": null,
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": null,
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "VJDWQL4N"
+    ],
+    "pdf_attachment_keys": []
+   },
+   "has_pdf": false,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.043186,
+   "hits": [
+    {
+     "query": "diffuse domain method analysis",
+     "source": "zotero",
+     "rank": 9
+    },
+    {
+     "query": "smoothed boundary method diffusion complex geometries",
+     "source": "zotero",
+     "rank": 18
+    },
+    {
+     "query": "three-component Cahn-Hilliard spurious phase two-phase solidification",
+     "source": "zotero",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "title": "Smoothed Boundary Method for Diffusion-Related Partial Differential Equations in Complex Geometries",
+   "authors": [
+    "Poulsen, S. O.",
+    "Voorhees, P. W."
+   ],
+   "year": 2018,
+   "doi": "10.1142/s0219876218500147",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "International Journal of Computational Methods",
+   "abstract": "The smoothed boundary method has emerged as an attractive method for solving partial differential equations in domains of complex morphology. In the current work, we present two schemes for incorporating Dirichlet boundary conditions on complex domains into partial differential equations through an energy penalty formulation of the smoothed boundary method, which may be straightforwardly combined with, e.g., variational phase-field methods. Convergence to the exact solution is guaranteed in a certain limit, and it is shown how parameters of the smoothed boundary method should be chosen to minimize error, and avoid additional error introduced by poor spatial resolution during numerical solution. An example demonstrating the simplicity of the implementation of the methods is presented, and the scheme believed to have most general merit is determined.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "ZVL6VA62"
+    ],
+    "pdf_attachment_keys": [
+     "PDFZ3VV9"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.042913,
+   "hits": [
+    {
+     "query": "diffuse domain method analysis",
+     "source": "zotero",
+     "rank": 18
+    },
+    {
+     "query": "penalized solid no-flux diffusion Brinkman",
+     "source": "zotero",
+     "rank": 13
+    },
+    {
+     "query": "smoothed boundary method diffusion complex geometries",
+     "source": "zotero",
+     "rank": 1
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "title": "A fixed grid based accurate phase-field method for dendritic solidification in complex geometries",
+   "authors": [
+    "Sinhababu, Arijit",
+    "Bhattacharya, Anirban"
+   ],
+   "year": 2022,
+   "doi": "10.1016/j.commatsci.2021.110973",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Computational Materials Science",
+   "abstract": "In this paper, an easily implementable immersed interface method based high-resolution phase-field model is proposed for simulating dendritic growth related problems in complicated geometries. At first, resolution issues of different Fourier Pseudo-spectral based dealiasing schemes are shown for the anisotropic phase field equations at high thermal undercooling conditions using just adequate spatial grid resolution. The problems of aliasing error and spectral leakage are studied using high-order based exponential smoothing spectral filters, which generally occur at low sampling rate situations. A fully dealiased zero padding scheme based anisotropic phase-field method is also developed in conjunction with an optimal third order strong stability preserving Runge–Kutta (SSPRK3) time integration scheme for obtaining more accurate and stable numerical solutions. In the later part, a modified phase-field method is implemented with the indicator function which simulates different crystal growth problems in complex geometries without using non-trivial mesh refinement algorithm. Effect of non-interacting obstacles present in the computational domain can also be readily incorporated in the present numerical model by using the single order parameter based phase-field equations.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "P5XEQIDU"
+    ],
+    "pdf_attachment_keys": [
+     "BC8A9UFI"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.042554,
+   "hits": [
+    {
+     "query": "diffuse domain method analysis",
+     "source": "zotero",
+     "rank": 14
+    },
+    {
+     "query": "smoothed boundary method diffusion complex geometries",
+     "source": "zotero",
+     "rank": 6
+    },
+    {
+     "query": "three-component Cahn-Hilliard spurious phase two-phase solidification",
+     "source": "zotero",
+     "rank": 12
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "title": "A Diffuse Domain Approximation with Transmission-Type Boundary Conditions II: Gamma-Convergence",
+   "authors": [
+    "Luong, Toai",
+    "Mengesha, Tadele",
+    "Wise, Steven M.",
+    "Wong, Ming Hei"
+   ],
+   "year": 2025,
+   "doi": "10.4208/ijnam2025-1031",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "International Journal of Numerical Analysis and Modeling",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "7KAUUZE7"
+    ],
+    "pdf_attachment_keys": [
+     "HPWWCKQ5"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.042325,
+   "hits": [
+    {
+     "query": "diffuse domain method analysis",
+     "source": "zotero",
+     "rank": 8
+    },
+    {
+     "query": "smoothed boundary method diffusion complex geometries",
+     "source": "zotero",
+     "rank": 15
+    },
+    {
+     "query": "wetting boundary condition contact angle diffuse interface",
+     "source": "zotero",
+     "rank": 10
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "title": "A Diffuse-Interface Approach for Solid-State Dewetting with Anisotropic Surface Energies",
+   "authors": [
+    "Garcke, Harald",
+    "Knopf, Patrik",
+    "Nürnberg, Robert",
+    "Zhao, Quan"
+   ],
+   "year": 2023,
+   "doi": "10.1007/s00332-023-09889-y",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Nonlinear Science",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "9T8RY97R"
+    ],
+    "pdf_attachment_keys": [
+     "E27XQTGH"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.041552,
+   "hits": [
+    {
+     "query": "diffuse domain method analysis",
+     "source": "zotero",
+     "rank": 21
+    },
+    {
+     "query": "penalized solid no-flux diffusion Brinkman",
+     "source": "zotero",
+     "rank": 3
+    },
+    {
+     "query": "wetting boundary condition contact angle diffuse interface",
+     "source": "zotero",
+     "rank": 15
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "title": "Cohesive Elements or Phase-Field Fracture: Which Method Is Better for Dynamic Fracture Analyses?",
+   "authors": [
+    "Dally, Tim",
+    "Bilgen, Carola",
+    "Werner, Marek",
+    "Weinberg, Kerstin"
+   ],
+   "year": 2020,
+   "doi": "10.5772/intechopen.92180",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": null,
+   "abstract": "Numerical techniques to simulate crack propagation can roughly be divided into sharp and diffuse interface methods. Two prominent approaches to quantitative dynamic fracture analysis are compared here. Specifically, an adaptive cohesive element technique and a phase-field fracture approach are applied to simulate Hopkinson bar experiments on the fracture toughness of high-performance concrete. The experimental results are validated numerically in the sense of an inverse analysis. Both methods allow predictive numerical simulations of crack growth with an a priori unknown path and determine the related material parameter in a quantitative manner. Reliability, precision, and numerical costs differ however.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "TJAYJRDY"
+    ],
+    "pdf_attachment_keys": [
+     "2TRD4WXA"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.037949,
+   "hits": [
+    {
+     "query": "diffuse domain method analysis",
+     "source": "zotero",
+     "rank": 13
+    },
+    {
+     "query": "smoothed boundary method diffusion complex geometries",
+     "source": "zotero",
+     "rank": 21
+    },
+    {
+     "query": "three-component Cahn-Hilliard spurious phase two-phase solidification",
+     "source": "zotero",
+     "rank": 24
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "title": "A phase‐field based model for coupling two‐phase flow with the motion of immersed rigid bodies",
+   "authors": [
+    "Reder, Martin",
+    "Hoffrogge, Paul W.",
+    "Schneider, Daniel",
+    "Nestler, Britta"
+   ],
+   "year": 2022,
+   "doi": "10.1002/nme.6988",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "International Journal for Numerical Methods in Engineering",
+   "abstract": "Abstract\n            The interaction of immersed rigid bodies with two‐phase flow is of high interest in many applications. A model for the coupling of a Hohenberg–Halperin type model for two‐phase flow and a fictitious domain method for consideration of rigid bodies is introduced leading to a full multiphase‐field method to address the overall problem. A normalized phase variable is used alongside a method for application of wetting boundary conditions over a diffuse fluid‐solid interface. This enables the representation of capillary effects and different wetting behavior based on Young's law. A number of simulations is conducted in order to validate the model and highlight its ability to handle a variety of setups for two‐phase particulate flow. This includes dynamic wetting situations, the motion of multiple particles within the two‐phase flow and the interaction with arbitrarily shaped solid structures inside the domain.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "9N6F8XDP"
+    ],
+    "pdf_attachment_keys": [
+     "JCE4GIQK"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.037652,
+   "hits": [
+    {
+     "query": "penalized solid no-flux diffusion Brinkman",
+     "source": "zotero",
+     "rank": 23
+    },
+    {
+     "query": "three-component Cahn-Hilliard spurious phase two-phase solidification",
+     "source": "zotero",
+     "rank": 13
+    },
+    {
+     "query": "wetting boundary condition contact angle diffuse interface",
+     "source": "zotero",
+     "rank": 24
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "title": "Diffuse interface simulation of ternary fluids in contact with solid",
+   "authors": [
+    "Zhang, Chun-Yu",
+    "Ding, Hang",
+    "Gao, Peng",
+    "Wu, Yan-Ling"
+   ],
+   "year": 2016,
+   "doi": "10.1016/j.jcp.2015.12.054",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Computational Physics",
+   "abstract": "In this article we developed a geometrical wetting condition for diffuse-interface simulation of ternary fluid flows with moving contact lines. The wettability of the substrate in the presence of ternary fluid flows is represented by multiple contact angles, corresponding to the different material properties between the respective fluid and the substrate. Displacement of ternary fluid flows on the substrate leads to the occurrence of moving contact point, at which three moving contact lines meet. We proposed a weighted contact angle model, to replace the jump in contact angle at the contact point by a relatively smooth transition of contact angle over a region of ‘diffuse contact point’ of finite size. Based on this model, we extended the geometrical formulation of wetting condition for two-phase flows with moving contact lines to ternary flows with moving contact lines. Combining this wetting condition, a Navier–Stokes solver and a ternary-fluid model, we simulated two-dimensional spreading of a compound droplet on a substrate, and validated the numerical results of the drop shape at equilibrium by comparing against the analytical solution. We also checked the convergence rate of the simulation by investigating the axisymmetric drop spreading in a capillary tube. Finally, we applied the model to a variety of applications of practical importance, including impact of a circular cylinder into a pool of two layers of different fluids and sliding of a three-dimensional compound droplet in shear flows.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "AW9S2VCR"
+    ],
+    "pdf_attachment_keys": [
+     "G2SZB84W"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "zhang_2016_4685",
+   "score": 0.030769,
+   "hits": [
+    {
+     "query": "penalized solid no-flux diffusion Brinkman",
+     "source": "zotero",
+     "rank": 5
+    },
+    {
+     "query": "wetting boundary condition contact angle diffuse interface",
+     "source": "zotero",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "title": "A hybrid variational Allen-Cahn/ALE scheme for the coupled analysis of two-phase fluid-structure interaction",
+   "authors": [
+    "Joshi, Vaibhav",
+    "Jaiman, Rajeev K."
+   ],
+   "year": 2019,
+   "doi": "10.1002/nme.5961",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "International Journal for Numerical Methods in Engineering",
+   "abstract": "We present a partitioned iterative formulation for the modeling of fluid-structure interaction (FSI) in two-phase flows. The variational formulation consists of a stable and robust integration of three blocks of differential equations, viz, an incompressible viscous fluid, a rigid or flexible structure, and a two-phase indicator field. The fluid-fluid interface between the two phases, which may have high density and viscosity ratios, is evolved by solving the conservative phase-field Allen-Cahn equation in the arbitrary Lagrangian-Eulerian coordinates. While the Navier-Stokes equations are solved by a stabilized Petrov-Galerkin method, the conservative Allen-Cahn phase-field equation is discretized by the positivity preserving variational scheme. Fully decoupled implicit solvers for the two-phase fluid and the structure are integrated by the nonlinear iterative force correction in a staggered partitioned manner and the generalized-α method is employed for the time marching. We assess the accuracy and stability of the phase-field/ALE variational formulation for two- and three-dimensional problems involving the dynamical interaction of rigid bodies with free surface. We consider the decay test problems of increasing complexity, namely, free translational heave decay of a circular cylinder and free rotation of a rectangular barge. Through numerical experiments, we show that the proposed formulation is stable and robust for high density ratios across fluid-fluid interface and for low structure-to-fluid mass ratio with strong added-mass effects. Overall, the proposed variational formulation produces results with high accuracy and compares well with available measurements and reference numerical data. Using unstructured meshes, we demonstrate the second-order temporal accuracy of the coupled phase-field/ALE method via decay test of a circular cylinder interacting with the free surface. Finally, we demonstrate the three-dimensional phase-field FSI formulation for a practical problem of internal two-phase flow in a flexible circular pipe subjected to vortex-induced vibrations due to external fluid flow.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "EQAWQPSC"
+    ],
+    "pdf_attachment_keys": [
+     "C66WP9T7"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "joshi_jaiman_2018",
+   "score": 0.029462,
+   "hits": [
+    {
+     "query": "diffuse domain method analysis",
+     "source": "zotero",
+     "rank": 15
+    },
+    {
+     "query": "three-component Cahn-Hilliard spurious phase two-phase solidification",
+     "source": "zotero",
+     "rank": 2
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "title": "Contact-line dynamics of a diffuse fluid interface",
+   "authors": [
+    "Jacqmin, David"
+   ],
+   "year": 2000,
+   "doi": "10.1017/s0022112099006874",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Fluid Mechanics",
+   "abstract": "An investigation is made into the moving contact line dynamics of a Cahn–Hilliard–van der Waals (CHW) diffuse mean-field interface. The interface separates two incompressible viscous fluids and can evolve either through convection or through diffusion driven by chemical potential gradients. The purpose of this paper is to show how the CHW moving contact line compares to the classical sharp interface contact line. It therefore discusses the asymptotics of the CHW contact line velocity and chemical potential fields as the interface thickness ε and the mobility κ both go to zero. The CHW and classical velocity fields have the same outer behaviour but can have very different inner behaviours and physics. In the CHW model, wall–liquid bonds are broken by chemical potential gradients instead of by shear and change of material at the wall is accomplished by diffusion rather than convection. The result is, mathematically at least, that the CHW moving contact line can exist even with no-slip conditions for the velocity. The relevance and realism or lack thereof of this is considered through the course of the paper.The two contacting fluids are assumed to be Newtonian and, to a first approximation, to obey the no-slip condition. The analysis is linear. For simplicity most of the analysis and results are for a 90° contact angle and for the fluids having equal dynamic viscosity μ and mobility κ. There are two regions of flow. To leading order the outer-region velocity field is the same as for sharp interfaces (flow field independent of r) while the chemical potential behaves like r−ξ, ξ = π/2/max{θeq, π − θeq}, θeq being the equilibrium contact angle. An exception to this occurs for θeq = 90°, when the chemical potential behaves like ln r/r. The diffusive and viscous contact line singularities implied by these outer solutions are resolved in the inner region through chemical diffusion. The length scale of the inner region is about 10√μκ – typically about 0.5–5 nm. Diffusive fluxes in this region are O(1). These counterbalance the effects of the velocity, which, because of the assumed no-slip boundary condition, fluxes material through the interface in a narrow boundary layer next to the wall.The asymptotic analysis is supplemented by both linearized and nonlinear finite difference calculations. These are made at two scales, experimental and nanoscale. The first set is done to show CHW interface behaviour and to test the qualitative applicability of the CHW model and its asymptotic theory to practical computations of experimental scale, nonlinear, low capillary number flows. The nanoscale calculations are carried out with realistic interface thicknesses and diffusivities and with various assumed levels of shear-induced slip. These are discussed in an attempt to evaluate the physical relevance of the CHW diffusive model. The various asymptotic and numerical results together indicate a potential usefullness for the CHW model for calculating and modelling wetting and dewetting flows.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "NR8GW3SY"
+    ],
+    "pdf_attachment_keys": [
+     "CV4WFAV4"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.029287,
+   "hits": [
+    {
+     "query": "diffuse domain method analysis",
+     "source": "zotero",
+     "rank": 16
+    },
+    {
+     "query": "wetting boundary condition contact angle diffuse interface",
+     "source": "zotero",
+     "rank": 2
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "title": "SOLVING PDES IN COMPLEX GEOMETRIES: A DIFFUSE DOMAIN APPROACH",
+   "authors": [
+    "LI, X.",
+    "LOWENGRUB, J.",
+    "RÄTZ, A.",
+    "VOIGT, A."
+   ],
+   "year": 2009,
+   "doi": "10.4310/cms.2009.v7.n1.a4",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Communications in mathematical sciences",
+   "abstract": "We extend previous work and present a general approach for solving partial differential equations in complex, stationary, or moving geometries with Dirichlet, Neumann, and Robin boundary conditions. Using an implicit representation of the geometry through an auxilliary phase field function, which replaces the sharp boundary of the domain with a diffuse layer (e.g. diffuse domain), the equation is reformulated on a larger regular domain. The resulting partial differential equation is of the same order as the original equation, with additional lower order terms to approximate the boundary conditions. The reformulated equation can be solved by standard numerical techniques. We use the method of matched asymptotic expansions to show that solutions of the re-formulated equations converge to those of the original equations. We provide numerical simulations which confirm this analysis. We also present applications of the method to growing domains and complex three-dimensional structures and we discuss applications to cell biology and heteroepitaxy.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "DZWTQGHE"
+    ],
+    "pdf_attachment_keys": [
+     "SICBWPJX",
+     "V4S4LDHX"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "li_2009",
+   "score": 0.029211,
+   "hits": [
+    {
+     "query": "diffuse domain method analysis",
+     "source": "zotero",
+     "rank": 7
+    },
+    {
+     "query": "smoothed boundary method diffusion complex geometries",
+     "source": "zotero",
+     "rank": 10
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "title": "Extended smoothed boundary method for solving partial differential equations with general boundary conditions on complex boundaries",
+   "authors": [
+    "Yu, Hui-Chia",
+    "Chen, Hsun-Yi",
+    "Thornton, K"
+   ],
+   "year": 2012,
+   "doi": "10.1088/0965-0393/20/7/075008",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Modelling and Simulation in Materials Science and Engineering",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "D7GREG9S"
+    ],
+    "pdf_attachment_keys": [
+     "FPFXFI8J"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "yu_chen_thornton_2012",
+   "score": 0.02895,
+   "hits": [
+    {
+     "query": "smoothed boundary method diffusion complex geometries",
+     "source": "zotero",
+     "rank": 2
+    },
+    {
+     "query": "wetting boundary condition contact angle diffuse interface",
+     "source": "zotero",
+     "rank": 18
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "title": "Spectral Methods for Partial Differential Equations in Irregular Domains: The Spectral Smoothed Boundary Method",
+   "authors": [],
+   "year": null,
+   "doi": "10.1137/040607575",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": null,
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "DDQU82SH"
+    ],
+    "pdf_attachment_keys": [
+     "NLZJPGXJ"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.028577,
+   "hits": [
+    {
+     "query": "diffuse domain method analysis",
+     "source": "zotero",
+     "rank": 11
+    },
+    {
+     "query": "smoothed boundary method diffusion complex geometries",
+     "source": "zotero",
+     "rank": 9
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "title": "A fully Eulerian hybrid immersed boundary-phase field model for contact line dynamics on complex geometries",
+   "authors": [
+    "Shahmardi, Armin",
+    "Rosti, Marco Edoardo",
+    "Tammisola, Outi",
+    "Brandt, Luca"
+   ],
+   "year": 2021,
+   "doi": "10.1016/j.jcp.2021.110468",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Journal of Computational Physics",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "EMTNZUWF"
+    ],
+    "pdf_attachment_keys": [
+     "T5WF275C"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.028083,
+   "hits": [
+    {
+     "query": "smoothed boundary method diffusion complex geometries",
+     "source": "zotero",
+     "rank": 7
+    },
+    {
+     "query": "wetting boundary condition contact angle diffuse interface",
+     "source": "zotero",
+     "rank": 16
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "title": "Convergence of the Allen--Cahn Equation with a Nonlinear Robin Boundary Condition to Mean Curvature Flow with Contact Angle Close to 90°",
+   "authors": [
+    "Abels, Helmut",
+    "Moser, Maximilian"
+   ],
+   "year": 2022,
+   "doi": "10.1137/21m1424925",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "SIAM Journal on Mathematical Analysis",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "URN4JQ3Y"
+    ],
+    "pdf_attachment_keys": [
+     "Y8RKJ9BK"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.02782,
+   "hits": [
+    {
+     "query": "smoothed boundary method diffusion complex geometries",
+     "source": "zotero",
+     "rank": 22
+    },
+    {
+     "query": "wetting boundary condition contact angle diffuse interface",
+     "source": "zotero",
+     "rank": 4
+    }
+   ]
+  },
+  {
+   "id": "c21",
+   "title": "A free-energy-based and interfacially consistent phase-field model for solid-state sintering without artificial void generation",
+   "authors": [
+    "Yang, Qingcheng",
+    "Gao, Yongxin",
+    "Kirshtein, Arkadz",
+    "Zhen, Qiang",
+    "Liu, Chun"
+   ],
+   "year": 2023,
+   "doi": "10.1016/j.commatsci.2023.112387",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Computational Materials Science",
+   "abstract": "In this work, a new free-energy-based and interfacially consistent phase-field model for solid-state sintering has been proposed. A phase-field model is considered interfacially consistent if it does not generate any spurious voids at the junctions of grain boundaries in fully dense powder compacts during sintering. A mathematical analysis of Model I, a well-known and widely employed free-energy-based phase-field model, found that it may produce a spurious driving force at the junctions of grain boundaries, which could impede the kinetic pathway of grain growth. The locally generated non-physical porosity is significantly affected by the ratio of specific grain boundary energy to specific surface energy. Building on Model I, a novel free-energy-based phase-field model, termed Model II, has been proposed to protect interfacial consistency by decoupling the respective surface energy and grain boundary energy contributions to the overall free energy of the system. The theoretical analysis of both models has been numerically confirmed. Finally, Model II has been validated by comparing the phase-field dihedral angles and dynamic neck growth with those obtained from analytical models and experiments. Given the freedom in formulating free energies as a function of phase-field variables, interfacial consistency could serve as a criterion for constructing phase-field models free from artificial phase generation.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "6L9W5STQ"
+    ],
+    "pdf_attachment_keys": [
+     "JDIQGX9C"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "yang_2023_0890",
+   "score": 0.027673,
+   "hits": [
+    {
+     "query": "penalized solid no-flux diffusion Brinkman",
+     "source": "zotero",
+     "rank": 4
+    },
+    {
+     "query": "three-component Cahn-Hilliard spurious phase two-phase solidification",
+     "source": "zotero",
+     "rank": 23
+    }
+   ]
+  },
+  {
+   "id": "c22",
+   "title": "The contact line behaviour of solid-liquid-gas diffuse-interface models",
+   "authors": [
+    "Sibley, David N.",
+    "Nold, Andreas",
+    "Savva, Nikos",
+    "Kalliadasis, Serafim"
+   ],
+   "year": 2013,
+   "doi": "10.1063/1.4821288",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Physics of Fluids",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "BC8ZYUDD"
+    ],
+    "pdf_attachment_keys": [
+     "MSG8WX6E"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.027598,
+   "hits": [
+    {
+     "query": "penalized solid no-flux diffusion Brinkman",
+     "source": "zotero",
+     "rank": 14
+    },
+    {
+     "query": "wetting boundary condition contact angle diffuse interface",
+     "source": "zotero",
+     "rank": 11
+    }
+   ]
+  },
+  {
+   "id": "c23",
+   "title": "Phase-field modeling of binary alloy solidification with coupled heat and solute diffusion",
+   "authors": [
+    "Ramirez, J. C.",
+    "Beckermann, C.",
+    "Karma, A.",
+    "Diepers, H.-J."
+   ],
+   "year": 2004,
+   "doi": "10.1103/physreve.69.051607",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Physical Review E",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "T6TYRQQR"
+    ],
+    "pdf_attachment_keys": []
+   },
+   "has_pdf": false,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.027106,
+   "hits": [
+    {
+     "query": "penalized solid no-flux diffusion Brinkman",
+     "source": "zotero",
+     "rank": 10
+    },
+    {
+     "query": "three-component Cahn-Hilliard spurious phase two-phase solidification",
+     "source": "zotero",
+     "rank": 18
+    }
+   ]
+  },
+  {
+   "id": "c24",
+   "title": "Quantitative phase-field modeling of two-phase growth",
+   "authors": [
+    "Folch, R.",
+    "Plapp, M."
+   ],
+   "year": 2005,
+   "doi": "10.1103/physreve.72.011602",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Physical Review E",
+   "abstract": "A phase-field model that allows for quantitative simulations of low-speed eutectic and peritectic solidification under typical experimental conditions is developed. Its cornerstone is a smooth free-energy functional, specifically designed so that the stable solutions that connect any two phases are completely free of the third phase. For the simplest choice for this functional, the equations of motion for each of the two solid-liquid interfaces can be mapped to the standard phase-field model of single-phase solidification with its quartic double-well potential. By applying the thin-interface asymptotics and by extending the antitrapping current previously developed for this model, all spurious corrections to the dynamics of the solid-liquid interfaces linear in the interface thickness 𝑊 can be eliminated. This means that, for small enough values of 𝑊, simulation results become independent of it. As a consequence, accurate results can be obtained using values of 𝑊 much larger than the physical interface thickness, which yields a tremendous gain in computational power and makes simulations for realistic experimental parameters feasible. Convergence of the simulation outcome with decreasing 𝑊 is explicitly demonstrated. Furthermore, the results are compared to a boundary-integral formulation of the corresponding free-boundary problem. Excellent agreement is found, except in the immediate vicinity of bifurcation points, a very sensitive situation where noticeable differences arise. These differences reveal that, in contrast to the standard assumptions of the free-boundary problem, out of equilibrium the diffuse trijunction region of the phase-field model can (i) slightly deviate from Young’s law for the contact angles, and (ii) advance in a direction that forms a finite angle with the solid-solid interface at each instant. While the deviation (i) extrapolates to zero in the limit of vanishing interface thickness, the small angle in (ii) remains roughly constant, which indicates that it might be a genuine physical effect, present even for an atomic-scale interface thickness.",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "KZ6B6TFX"
+    ],
+    "pdf_attachment_keys": [
+     "9QQPQWFH"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": "folch_plapp_2005",
+   "score": 0.026838,
+   "hits": [
+    {
+     "query": "three-component Cahn-Hilliard spurious phase two-phase solidification",
+     "source": "zotero",
+     "rank": 9
+    },
+    {
+     "query": "wetting boundary condition contact angle diffuse interface",
+     "source": "zotero",
+     "rank": 21
+    }
+   ]
+  },
+  {
+   "id": "c25",
+   "title": "Multi-phase-field analysis of short-range forces between diffuse interfaces",
+   "authors": [
+    "Wang, N.",
+    "Spatschek, R.",
+    "Karma, A."
+   ],
+   "year": 2010,
+   "doi": "10.1103/physreve.81.051601",
+   "arxiv_id": null,
+   "arxiv_version": null,
+   "journal_ref": null,
+   "venue": "Physical Review E",
+   "abstract": "",
+   "sources": [
+    "zotero"
+   ],
+   "in_zotero": true,
+   "zotero": {
+    "item_keys": [
+     "4PDHQG6Y"
+    ],
+    "pdf_attachment_keys": [
+     "JCYPA2TM"
+    ]
+   },
+   "has_pdf": true,
+   "arxiv_pdf": false,
+   "in_library": null,
+   "score": 0.026786,
+   "hits": [
+    {
+     "query": "diffuse domain method analysis",
+     "source": "zotero",
+     "rank": 10
+    },
+    {
+     "query": "wetting boundary condition contact angle diffuse interface",
+     "source": "zotero",
+     "rank": 20
+    }
+   ]
+  }
+ ]
+}

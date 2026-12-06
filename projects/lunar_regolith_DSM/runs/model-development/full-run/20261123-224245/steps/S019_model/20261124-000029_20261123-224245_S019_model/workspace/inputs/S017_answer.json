@@ -1,0 +1,491 @@
+{
+  "status": "done",
+  "result_expr": "psi(x, y, z)*Derivative(phi(x, y, z, t), t) - 2/tau_sub*psi(x, y, z)*phi(x, y, z, t)*(1 - phi(x, y, z, t))*(2*phi(x, y, z, t) - 1) - 2*alpha_src*psi(x, y, z)*(rho_vs/rho_i)*((rho_v(x, y, z, t) - rho_vsI(T(x, y, z, t)))/rho_vsI(T(x, y, z, t)))*phi(x, y, z, t)**2*(1 - phi(x, y, z, t))**2 - 2*eps/tau_sub*(Derivative(psi(x, y, z), x)**2 + Derivative(psi(x, y, z), y)**2 + Derivative(psi(x, y, z), z)**2)**(1/2)*cosd(theta)*phi(x, y, z, t)*(1 - phi(x, y, z, t)) - Derivative(2*eps**2/tau_sub*psi(x, y, z)*Derivative(phi(x, y, z, t), x), x) - Derivative(2*eps**2/tau_sub*psi(x, y, z)*Derivative(phi(x, y, z, t), y), y) - Derivative(2*eps**2/tau_sub*psi(x, y, z)*Derivative(phi(x, y, z, t), z), z)",
+  "result_latex": "R=\\psi\\,\\partial_t\\phi-\\frac{2}{\\tau}\\,\\psi\\,\\phi(1-\\phi)(2\\phi-1)-2\\alpha_{src}\\,\\psi\\,\\frac{\\rho_{vs}^{0}}{\\rho_i}\\,\\frac{\\rho_v-\\rho_{vs}(T)}{\\rho_{vs}(T)}\\,\\phi^2(1-\\phi)^2-\\frac{2\\epsilon}{\\tau}\\,|\\nabla\\psi|\\cos\\theta\\,\\phi(1-\\phi)-\\nabla\\cdot\\Big(\\frac{2\\epsilon^2}{\\tau}\\,\\psi\\,\\nabla\\phi\\Big)=0\\quad[\\mathrm{s^{-1}}],\\qquad \\mathbf{F}_1=\\frac{2\\epsilon^2}{\\tau}\\psi\\nabla\\phi\\ [\\mathrm{m\\,s^{-1}}]",
+  "symbols": [
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "ice fraction of the pore space, phi(x, y, z, t): 1 in ice, 0 in gas; ice volume fraction is psi*phi (choice.json)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "psi",
+      "latex": "\\psi",
+      "meaning": "fixed grain field psi(x, y, z): 1 in pore, 0 in grain; does not depend on time",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "T",
+      "latex": "T",
+      "meaning": "temperature T(x, y, z, t) in degrees C (solver convention)",
+      "units": "degC",
+      "typical": -20
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "vapor density in the gas, rho_v(x, y, z, t)",
+      "units": "kg m^-3",
+      "typical": 0.00085
+    },
+    {
+      "name": "rho_vsI",
+      "latex": "\\rho_{vs}(T)",
+      "meaning": "declared function: saturation vapor density over flat ice in air at the local temperature T (degC), the solver's ASHRAE law rho_a b p_vs/(p_atm - p_vs) evaluated at T + T_abs0 kelvin; rho_vsI(T0 - T_abs0) equals parameters.json rho_vs",
+      "units": "kg m^-3",
+      "typical": 0.00085
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}^{0}",
+      "meaning": "parameters.json rho_vs: saturation vapor density over flat ice at T_0 = 253.15 K (a constant)",
+      "units": "kg m^-3",
+      "typical": 0.00084869
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "density of ice (parameters.json rho_i)",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "tau_sub",
+      "latex": "\\tau",
+      "meaning": "phase-field relaxation time of the current model (parameters.json tau_sub); it is the KP tau",
+      "units": "s",
+      "typical": 5858
+    },
+    {
+      "name": "eps",
+      "latex": "\\epsilon",
+      "meaning": "interface parameter of the current model (parameters.json eps); the KP interface thickness is W = sqrt(2) eps",
+      "units": "m",
+      "typical": 8.584e-07
+    },
+    {
+      "name": "alpha_src",
+      "latex": "\\alpha_{src}",
+      "meaning": "coupling rate of the current model (parameters.json alpha_src); related to the KP coupling constant by alpha_src = 4 lambda_c/tau (step S6)",
+      "units": "s^-1",
+      "typical": 781519
+    },
+    {
+      "name": "theta",
+      "latex": "\\theta",
+      "meaning": "equilibrium (Young) contact angle of ice on the grain, measured through the ice (parameters.json theta)",
+      "units": "degree",
+      "typical": 90
+    },
+    {
+      "name": "cosd",
+      "latex": "\\cos\\theta",
+      "meaning": "declared function: cosine of an angle given in degrees; cosd(theta) = 0 for theta = 90 degrees",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "W",
+      "latex": "W",
+      "meaning": "interface thickness of Kaempfer & Plapp Eq. 33 (intermediate); W = sqrt(2) eps",
+      "units": "m",
+      "typical": 1.214e-06
+    },
+    {
+      "name": "lambda_c",
+      "latex": "\\lambda_c",
+      "meaning": "dimensionless coupling constant of Kaempfer & Plapp Eq. 33 (written lambda in the paper; intermediate)",
+      "units": "1",
+      "typical": 1144536866
+    },
+    {
+      "name": "phi_KP",
+      "latex": "\\phi_{KP}",
+      "meaning": "Kaempfer & Plapp phase field, +1 in ice and -1 in air; phi_KP = 2 phi - 1 (intermediate)",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "u",
+      "latex": "u",
+      "meaning": "Kaempfer & Plapp reduced water density, Eq. 32 (intermediate)",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "u_eq",
+      "latex": "u_{eq}(T)",
+      "meaning": "Kaempfer & Plapp equilibrium value of u at T, [rho_vs(T) - rho_vs(T_0)]/rho_i (intermediate)",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "sigma",
+      "latex": "\\sigma",
+      "meaning": "supersaturation (rho_v - rho_vs(T))/rho_vs(T) (intermediate)",
+      "units": "1",
+      "typical": 0.001
+    },
+    {
+      "name": "d0",
+      "latex": "d_0",
+      "meaning": "capillary length (parameters.json d0); used only in the coefficient mapping",
+      "units": "m",
+      "typical": 1.0152e-09
+    },
+    {
+      "name": "beta",
+      "latex": "\\beta",
+      "meaning": "Hertz-Knudsen kinetic coefficient sqrt(2 pi m_w/(k_B T_0))/alpha_c (parameters.json beta); used only in the coefficient mapping",
+      "units": "s m^-1",
+      "typical": 7.333
+    },
+    {
+      "name": "alpha_c",
+      "latex": "\\alpha_c",
+      "meaning": "condensation coefficient (parameters.json alpha_c); enters only through beta",
+      "units": "1",
+      "typical": 0.001
+    },
+    {
+      "name": "a1",
+      "latex": "a_1",
+      "meaning": "Kaempfer & Plapp sharp-interface constant (5/8)sqrt(2), Eq. 37-38 (claim kaempfer_plapp_2009-c015)",
+      "units": "1",
+      "typical": 0.884
+    },
+    {
+      "name": "a2",
+      "latex": "a_2",
+      "meaning": "Kaempfer & Plapp thin-interface constant of Eq. 39; its value is not in the claims or parameters.json",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v",
+      "meaning": "vapor diffusivity in air (parameters.json D_v); used only in the thin-interface mapping",
+      "units": "m^2 s^-1",
+      "typical": 1.898e-05
+    },
+    {
+      "name": "kappa",
+      "latex": "\\kappa",
+      "meaning": "curvature of the ice surface, positive for convex ice",
+      "units": "m^-1",
+      "typical": 10000
+    },
+    {
+      "name": "v_n",
+      "latex": "v_n",
+      "meaning": "normal velocity of the ice surface (growth positive)",
+      "units": "m s^-1",
+      "typical": 1e-09
+    },
+    {
+      "name": "n_s",
+      "latex": "\\mathbf{n}_s",
+      "meaning": "unit normal of the grain surface from grain into pore, grad psi/|grad psi|",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "m",
+      "latex": "\\mathbf{m}",
+      "meaning": "unit normal of the ice surface pointing into the ice, grad phi/|grad phi|",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "M_sub",
+      "latex": "M_{code}",
+      "meaning": "phase-field mobility of the current model eps/(3 tau) (parameters.json M_sub); used only to compare: 2 eps^2/tau = 6 eps M_code",
+      "units": "m s^-1",
+      "typical": 4.884e-11
+    },
+    {
+      "name": "L_sub",
+      "latex": "L",
+      "meaning": "latent heat of sublimation (parameters.json L_sub); used only in the S015 consistency step",
+      "units": "J kg^-1",
+      "typical": 2830000
+    },
+    {
+      "name": "F0",
+      "latex": "F_0",
+      "meaning": "time and source part of the phi equation",
+      "units": "s^-1",
+      "typical": 1e-05
+    },
+    {
+      "name": "F1",
+      "latex": "\\mathbf{F}_1",
+      "meaning": "flux of the phi equation, (2 eps^2/tau) psi grad phi",
+      "units": "m s^-1",
+      "typical": 2e-10
+    },
+    {
+      "name": "R",
+      "latex": "R",
+      "meaning": "residual of the phi equation, F_0 - div F_1",
+      "units": "s^-1",
+      "typical": 0
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Starting equation: Kaempfer & Plapp Eq. 33",
+      "why": "The current model's phase-field kinetics are those of Kaempfer & Plapp (2009), Eq. 33, printed on page 7 (claim kaempfer_plapp_2009-c013; equation, not quote-checked). There $\\phi_{KP}=+1$ in ice and $-1$ in air. The KP coupling constant is renamed $\\lambda_c$. Moure & Fu (2024) do not time-scale the phase equations (claim moure_fu_2024-c035, page 5), so their time scaling does not enter this equation.",
+      "from": [
+        "given"
+      ],
+      "operation": "quote Kaempfer & Plapp Eq. 33 (p. 7)",
+      "latex": "\\tau\\,\\partial_t\\phi_{KP}=W^2\\nabla^2\\phi_{KP}+(\\phi_{KP}-\\phi_{KP}^3)+\\lambda_c\\,[u-u_{eq}(T)]\\,(1-\\phi_{KP}^2)^2",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1: W^2 phi'' + phi - phi^3 for tanh(s/(sqrt2 W)) = 0 ; units tau dphi/dt: dimensionless ; W^2 lap phi: dimensionless ; lambda(u-u_eq): dimensionless"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Rewrite for phi in [0, 1]",
+      "why": "The chosen model uses $\\phi\\in[0,1]$ (choice.json). Substitute $\\phi_{KP}=2\\phi-1$ and divide by 2. The double well turns into $2\\phi(1-\\phi)(2\\phi-1)$, and the coupling factor $(1-\\phi_{KP}^2)^2$ turns into $16\\phi^2(1-\\phi)^2$.",
+      "from": [
+        "S1"
+      ],
+      "operation": "substitute $\\phi_{KP}=2\\phi-1$, divide by 2",
+      "latex": "\\tau\\,\\partial_t\\phi=W^2\\nabla^2\\phi+2\\phi(1-\\phi)(2\\phi-1)+8\\lambda_c\\,[u-u_{eq}(T)]\\,\\phi^2(1-\\phi)^2",
+      "check": {
+        "function": "check_s2",
+        "printed": "S2: KP33(2phi-1) - 2*[[0,1] form] = 0"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Driving force in the gas",
+      "why": "In the gas, KP Eq. 32 gives $u=(\\rho_v-\\rho_{vs}^0)/\\rho_i$ (claim kaempfer_plapp_2009-c012, p. 7). The condition stated with KP Eq. 24 gives $u_{eq}(T)=[\\rho_{vs}(T)-\\rho_{vs}^0]/\\rho_i$ (claim kaempfer_plapp_2009-c007, p. 6). Their difference is the same driving force as in Moure & Fu Eq. 1 (claim moure_fu_2024-c001, p. 3; equation, not quote-checked).",
+      "from": [
+        "S2"
+      ],
+      "operation": "substitute KP Eq. 32 and $u_{eq}$ with $\\phi_{KP}=-1$",
+      "latex": "u-u_{eq}(T)=\\frac{\\rho_v-\\rho_{vs}(T)}{\\rho_i}",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: (u - u_eq) - (rho_v - rho_vs(T))/rho_i = 0"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Drive by the supersaturation",
+      "why": "The identity on the left writes the drive as $(\\rho_{vs}(T)/\\rho_i)\\,\\sigma$ with $\\sigma=(\\rho_v-\\rho_{vs}(T))/\\rho_{vs}(T)$ (KP Eq. 20, claim kaempfer_plapp_2009-c006, p. 6). Then, as KP do for the capillary length (claim kaempfer_plapp_2009-c009, p. 6; A3), the slowly varying prefactor $\\rho_{vs}(T)$ is replaced by its value at $T_0$, $\\rho_{vs}^0$ (parameters.json rho_vs). With this replacement, equilibrium gives exactly $\\sigma=d_0\\kappa$ (S5). The factor changed is $\\rho_{vs}^0/\\rho_{vs}(T)$, which is 1 at $T_0$ and changes by 9.6 % per K.",
+      "from": [
+        "S3",
+        "A3"
+      ],
+      "operation": "factor out $\\rho_{vs}(T)$; replace the prefactor by its $T_0$ value",
+      "latex": "\\frac{\\rho_v-\\rho_{vs}(T)}{\\rho_i}=\\frac{\\rho_{vs}(T)}{\\rho_i}\\,\\sigma\\;\\longrightarrow\\;\\frac{\\rho_{vs}^0}{\\rho_i}\\,\\sigma,\\qquad \\sigma=\\frac{\\rho_v-\\rho_{vs}(T)}{\\rho_{vs}(T)}",
+      "check": {
+        "function": "check_s4",
+        "printed": "S4: identity = 0 ; rho_vs(T0) from ASHRAE law = 0.0008486852771236627 ; parameters.json rho_vs = 0.0008486852771236627 ; d ln rho_vs/dT at T0 = 0.0961 per K"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Gibbs-Thomson and the mapping of d0 and alpha_c",
+      "why": "In the sharp-interface limit, KP Eq. 24 with KP Eqs. 37 and 39 (claims kaempfer_plapp_2009-c015, -c017, p. 8; equations, not quote-checked) states the drive as $d_0'\\kappa+\\beta'v_n$. Here the drive is $(\\rho_{vs}^0/\\rho_i)\\sigma$, and solving for $\\sigma$ gives the condition below. It equals $\\sigma=d_0\\kappa+\\beta v_n$ when $\\lambda_c$ and $\\tau$ take the values shown. At equilibrium ($v_n=0$) this is $\\rho_v=\\rho_{vs}(T)(1+d_0\\kappa)$, as KP Eq. 11 (claim kaempfer_plapp_2009-c001, p. 5) and criterion 3 require. $d_0$ sets $\\lambda_c$. $\\alpha_c$ enters only through $\\beta=\\sqrt{2\\pi m_w/(k_BT_0)}/\\alpha_c$, which sets $\\tau$.",
+      "from": [
+        "S2",
+        "S4"
+      ],
+      "operation": "substitute KP Eqs. 37, 39 into KP Eq. 24 with the S4 drive; solve for $\\sigma$, $\\lambda_c$, $\\tau$",
+      "latex": "\\sigma=d_0\\kappa+\\beta v_n\\iff\\lambda_c=\\frac{a_1W\\rho_i}{d_0\\rho_{vs}^0},\\quad \\tau=\\frac{W^2\\left(D_v\\beta\\rho_{vs}^0+a_1a_2W\\rho_i\\right)}{D_v\\,d_0\\,\\rho_{vs}^0}",
+      "check": {
+        "function": "check_s5",
+        "printed": "S5: sigma with lambda_c = a1 W rho_i/(d0 rho_vs0): d0*kappa + d0*tau*v_n/W**2 - W*a1*a2*rho_i*v_n/(D_v*rho_vs0) ; tau required: W**2*(D_v*beta*rho_vs0 + W*a1*a2*rho_i)/(D_v*d0*rho_vs0) ; at v_n = 0: sigma = d0*kappa"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Identify W, lambda_c, tau with parameters.json",
+      "why": "Take $\\tau$ = tau_sub. The parameters.json note on eps (5-95 % band about $5.9\\epsilon$) fixes $W=\\sqrt2\\,\\epsilon$: the S2 profile has a band of $5.889\\epsilon$. Then the S5 relation for $d_0$ holds exactly with $\\lambda_c=\\alpha_{src}\\tau/4$, so the S2 coupling coefficient is $8\\lambda_c/\\tau=2\\alpha_{src}$. Also $W^2/\\tau=2\\epsilon^2/\\tau=6\\epsilon M_{code}$. The S5 relation for $\\tau$ is NOT met by tau_sub (see questions); the equation keeps tau_sub as given.",
+      "from": [
+        "S5",
+        "given"
+      ],
+      "operation": "evaluate with parameters.json values",
+      "latex": "W=\\sqrt2\\,\\epsilon,\\quad \\lambda_c=\\tfrac14\\alpha_{src}\\tau\\;\\Rightarrow\\;\\frac{a_1W}{\\lambda_c}=\\frac{d_0\\rho_{vs}^0}{\\rho_i},\\quad \\frac{8\\lambda_c}{\\tau}=2\\alpha_{src}",
+      "check": {
+        "function": "check_s6",
+        "printed": "S6: band/eps = 5.8889 ; a1 W/lambda_c = 9.374971e-16 ; d0 rho_vs/rho_i = 9.374971e-16 ; ratio 1.000000 ; 8 lambda_c/tau = 1.563038e+06 = 2 alpha_src ; 2 eps^2/tau = 2.515702e-16 = 6 eps M_sub ; HK beta 7.333374 vs parameters.json beta 7.333259 ; W^2 beta/d0 = 1.0646e-02 s ; a2-coefficient 8.8870e+01 s ; tau_sub = 5.8580e+03 s ; a2 needed 65.917"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Pore-space equation in parameters.json names",
+      "why": "Divide S2 by $\\tau$ and substitute S4 and S6. Every coefficient is now a parameters.json value. Every term is in s$^{-1}$.",
+      "from": [
+        "S2",
+        "S4",
+        "S6"
+      ],
+      "operation": "divide by $\\tau$; substitute S4 and S6",
+      "latex": "\\partial_t\\phi=\\frac{2\\epsilon^2}{\\tau}\\nabla^2\\phi+\\frac{2}{\\tau}\\phi(1-\\phi)(2\\phi-1)+2\\alpha_{src}\\frac{\\rho_{vs}^0}{\\rho_i}\\,\\sigma\\,\\phi^2(1-\\phi)^2",
+      "check": {
+        "function": "check_s7",
+        "printed": "S7: S2/tau (W=sqrt2 eps, lambda_c=alpha_src tau/4) - S7 = 0 ; units: all 1 / second"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "psi-weighting (smoothed boundary)",
+      "why": "The smoothed-boundary method makes an equation hold only in the region where $\\psi>0$ by weighting it with $\\psi$ and moving $\\psi$ inside the divergence (claims chadwick_2018_c8fb-c003, p. 5; chadwick_2018_c8fb-c010, Eq. 16, p. 5, equation, not quote-checked). Multiply S7 by $\\psi$ and use the product rule. A term $\\nabla\\psi\\cdot\\nabla\\phi$ appears, and it lives only on the grain surface.",
+      "from": [
+        "S7",
+        "A2"
+      ],
+      "operation": "multiply by $\\psi$; product rule $\\psi\\nabla^2\\phi=\\nabla\\cdot(\\psi\\nabla\\phi)-\\nabla\\psi\\cdot\\nabla\\phi$",
+      "latex": "\\psi\\partial_t\\phi=\\nabla\\cdot\\Big(\\frac{2\\epsilon^2}{\\tau}\\psi\\nabla\\phi\\Big)-\\frac{2\\epsilon^2}{\\tau}\\nabla\\psi\\cdot\\nabla\\phi+\\psi\\Big[\\frac{2}{\\tau}\\phi(1-\\phi)(2\\phi-1)+2\\alpha_{src}\\frac{\\rho_{vs}^0}{\\rho_i}\\sigma\\phi^2(1-\\phi)^2\\Big]",
+      "check": {
+        "function": "check_s8",
+        "printed": "S8: psi lap f - [div(psi grad f) - grad psi . grad f] = 0"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Contact-angle condition on the grain",
+      "why": "In the smoothed-boundary method, the $|\\nabla\\psi|$ term carries the boundary condition on the grain surface (claims chadwick_2018_c8fb-c010, -c013, p. 5). The condition here is the angle $\\theta$ between the ice surface and the grain, measured through the ice; its source is the Young angle of the diffuse-solid models (claims oktasendra_2025_acc8-c014, Eq. 20, p. 5; -c034, p. 17). The geometry of a straight ice surface meeting a flat grain gives $\\mathbf{m}\\cdot\\mathbf{n}_s=-\\cos\\theta$, with $\\mathbf{m}$ pointing into the ice and $\\mathbf{n}_s=\\nabla\\psi/|\\nabla\\psi|$.",
+      "from": [
+        "S8",
+        "A4"
+      ],
+      "operation": "geometry of the contact line; write $\\nabla\\psi=|\\nabla\\psi|\\mathbf{n}_s$",
+      "latex": "\\mathbf{n}_s\\cdot\\nabla\\phi=-|\\nabla\\phi|\\cos\\theta\\;\\Rightarrow\\;\\nabla\\psi\\cdot\\nabla\\phi=-|\\nabla\\psi|\\,|\\nabla\\phi|\\cos\\theta",
+      "check": {
+        "function": "check_s9",
+        "printed": "S9: m . t = 0 ; |m| = 1 ; m . bisector = sin(theta/2) ; n_s . grad phi + |grad phi| cos th = 0 ; max |residual| at 12 sample points = 5.9e-126"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "|grad phi| from the equilibrium profile",
+      "why": "To keep the term local and free of $|\\nabla\\phi|$, replace $|\\nabla\\phi|$ by its value on the steady profile of S7, $\\phi=\\tfrac12[1+\\tanh(s/2\\epsilon)]$. This is the same profile assumption that the diffuse-solid angle uses (claim oktasendra_2025_acc8-c034, tanh profile condition, p. 17).",
+      "from": [
+        "S7",
+        "A4"
+      ],
+      "operation": "evaluate $|\\nabla\\phi|$ on the steady 1D profile",
+      "latex": "|\\nabla\\phi|=\\frac{\\phi(1-\\phi)}{\\epsilon}",
+      "check": {
+        "function": "check_s10",
+        "printed": "S10: |dphi/ds| - phi(1-phi)/eps = 0 ; steady residual of S7 bulk terms for this profile = 0"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "Wetting term",
+      "why": "Substitute S9 and S10 into the boundary term of S8. It becomes a local term in $\\phi$, $\\psi$ and $|\\nabla\\psi|$ times $\\cos\\theta$, as the work order asks. For $\\theta<90^\\circ$ it adds ice along the grain. At the parameters.json value $\\theta=90^\\circ$, $\\cos\\theta=0$, so the term is kept but is zero.",
+      "from": [
+        "S8",
+        "S9",
+        "S10"
+      ],
+      "operation": "substitution of S9 and S10",
+      "latex": "-\\frac{2\\epsilon^2}{\\tau}\\nabla\\psi\\cdot\\nabla\\phi=\\frac{2\\epsilon}{\\tau}|\\nabla\\psi|\\cos\\theta\\,\\phi(1-\\phi)",
+      "check": {
+        "function": "check_s11",
+        "printed": "S11: substituted boundary term - [-(2 eps/tau)|grad psi| cos(th) phi(1-phi)] = 0 ; cos(theta) at 90.0 deg: 6.123e-17"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "Solver form F0 - div F1 = 0",
+      "why": "Move all terms to one side. $F_0$ holds the time term, the double well, the supersaturation drive and the wetting term, all in s$^{-1}$. $\\mathbf{F}_1=(2\\epsilon^2/\\tau)\\psi\\nabla\\phi$ is in m s$^{-1}$, so $\\nabla\\cdot\\mathbf{F}_1$ is in s$^{-1}$. $F_0$ uses only $\\phi$, $\\partial_t\\phi$, $T$, $\\rho_v$, $\\psi$ and $|\\nabla\\psi|$, and $\\mathbf{F}_1$ uses only $\\psi$ and $\\nabla\\phi$ (brief section 6).",
+      "from": [
+        "S8",
+        "S11"
+      ],
+      "operation": "collect terms; name $F_0$ and $\\mathbf{F}_1$",
+      "latex": "R=\\underbrace{\\psi\\partial_t\\phi-\\frac{2}{\\tau}\\psi\\phi(1-\\phi)(2\\phi-1)-2\\alpha_{src}\\psi\\frac{\\rho_{vs}^0}{\\rho_i}\\sigma\\phi^2(1-\\phi)^2-\\frac{2\\epsilon}{\\tau}|\\nabla\\psi|\\cos\\theta\\,\\phi(1-\\phi)}_{F_0\\ [\\mathrm{s^{-1}}]}-\\nabla\\cdot\\underbrace{\\Big(\\frac{2\\epsilon^2}{\\tau}\\psi\\nabla\\phi\\Big)}_{\\mathbf{F}_1\\ [\\mathrm{m\\,s^{-1}}]}=0",
+      "check": {
+        "function": "check_s12",
+        "printed": "S12: psi*S7 - [R + (2eps^2/tau) grad psi.grad phi + wetting] = 0 ; units: all five terms 1 / second ; F1 units: meter / second (scratch/final.py: final string parsed; final - [psi*S7 - (2eps^2/tau) grad psi.grad phi - wetting] = 0)"
+      }
+    },
+    {
+      "id": "S13",
+      "title": "Same phase-change rate as S014 and S015",
+      "why": "The ice mass gained per unit volume and time is $\\rho_i\\psi\\partial_t\\phi$, where $\\psi\\partial_t\\phi$ is the first term of $F_0$. The S014 water equation stores ice as $\\partial_t(\\psi\\rho_i\\phi)$, and the S015 energy equation stores latent heat as $-\\partial_t(\\rho_iL\\psi\\phi)$. Both equal this rate times $\\rho_i$ or $-\\rho_iL$, because $\\partial_t\\psi=0$. So one rate, set by this equation, drives all three equations, and no separate source term can disagree.",
+      "from": [
+        "S12",
+        "given",
+        "A2"
+      ],
+      "operation": "product rule with $\\partial_t\\psi=0$ on the S014 and S015 storage terms",
+      "latex": "\\partial_t(\\psi\\rho_i\\phi)=\\rho_i\\,\\psi\\partial_t\\phi,\\qquad \\partial_t(-\\rho_iL\\psi\\phi)=-\\rho_iL\\,\\psi\\partial_t\\phi",
+      "check": {
+        "function": "check_s13",
+        "printed": "S13: d_t(psi rho_i phi) - rho_i psi d_t phi = 0 ; d_t(-rho_i L psi phi) + L rho_i psi d_t phi = 0 ; S014 water time term contains rho_i psi d_t phi: True"
+      }
+    },
+    {
+      "id": "S14",
+      "title": "Reduction at psi = 1",
+      "why": "With $\\psi=1$ and $\\nabla\\psi=0$, the wetting term vanishes and $R$ is S7 exactly, which is KP Eq. 33 rewritten. The only difference from the current drive $(\\rho_v-\\rho_{vs}(T))/\\rho_i$ (KP S3, Moure & Fu Eq. 1) is the factor $\\rho_{vs}^0/\\rho_{vs}(T)$ from S4. It is exactly 1 in the isothermal $-20\\,^\\circ$C case and about 9.6 % per K away from $T_0$. A second possible difference, a factor 2 in how the code uses $\\alpha_{src}$, cannot be settled without the code (questions).",
+      "from": [
+        "S12",
+        "S7",
+        "S3"
+      ],
+      "operation": "substitute $\\psi=1$, $\\nabla\\psi=0$; subtract the S2/S3 form",
+      "latex": "R\\big|_{\\psi=1}-R_{KP}=-\\frac{2\\alpha_{src}}{\\rho_i}\\,\\frac{(\\rho_v-\\rho_{vs}(T))(\\rho_{vs}^0-\\rho_{vs}(T))}{\\rho_{vs}(T)}\\,\\phi^2(1-\\phi)^2",
+      "check": {
+        "function": "check_s14",
+        "printed": "S14: R(psi=1) - S7 = 0 ; our drive / [(rho_v - rho_vs(T))/rho_i] = rho_vs0/rho_vsT ; R(psi=1) - KP33[0,1] = -2*alpha_src*(rho_v - rho_vsT)*(rho_vs0 - rho_vsT)*(phi - 1)**2*phi**2/(rho_i*rho_vsT)"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm, about $-20\\,^\\circ$C (work order; brief section 4).",
+    "A2: The grain field $\\psi$ is fixed in time ($\\partial_t\\psi=0$), equal to 1 in the pore and 0 in the grain (brief section 4; choice.json).",
+    "A3: Kaempfer & Plapp's approximation that the capillary length may be evaluated at the reference temperature $T_0$ (claim kaempfer_plapp_2009-c009, p. 6) is applied to the prefactor $\\rho_{vs}$ of the drive, so the prefactor is $\\rho_{vs}^0$ = parameters.json rho_vs.",
+    "A4: The ice surface meets the grain at the prescribed Young angle $\\theta$ (parameters.json theta), measured through the ice. Near the grain the ice-gas profile is the steady tanh profile of the pore equation, so $|\\nabla\\phi|=\\phi(1-\\phi)/\\epsilon$ (S10).",
+    "A5: The interface thickness of the current model is $W=\\sqrt2\\,\\epsilon$. This is inferred from the parameters.json note that the 5-95 % band is about $5.9\\epsilon$, and it makes KP Eq. 37 hold exactly with parameters.json d0, rho_vs, rho_i when $\\lambda_c=\\alpha_{src}\\tau/4$ (S6). I did not see the current code."
+  ],
+  "neglected": [
+    {
+      "effect": "Temperature dependence of the drive prefactor ($\\rho_{vs}(T)$ replaced by $\\rho_{vs}^0$, S4)",
+      "why": "This is what makes equilibrium give exactly $\\rho_v=\\rho_{vs}(T)(1+d_0\\kappa)$. It changes the kinetic prefactor relative to the current model by $\\rho_{vs}^0/\\rho_{vs}(T)-1\\approx0.096$ per K (check_s4). It is zero in the isothermal $-20\\,^\\circ$C case and about 10-30 % for a few K across the domain. It is kept in the result as a stated difference, not dropped."
+    },
+    {
+      "effect": "Replacing $|\\nabla\\phi|$ by its equilibrium-profile value $\\phi(1-\\phi)/\\epsilon$ in the wetting term (S10)",
+      "why": "Exact for the steady tanh profile. A moving front deforms the profile by a relative amount of order $\\tau v_n/W$ (claim kaempfer_plapp_2009-c020). The term is multiplied by $\\cos\\theta=0$ at the parameters.json $\\theta=90^\\circ$, so it contributes nothing in the planned cases."
+    },
+    {
+      "effect": "Smoothed-boundary approximation of the grain-surface condition (S8-S11)",
+      "why": "The boundary condition is imposed across the diffuse $\\psi$ layer rather than on a sharp surface. The error is confined to that layer, of order its width relative to the pore size. Chadwick et al. report an artifact near sharp corners (claim chadwick_2018_c8fb-c047)."
+    },
+    {
+      "effect": "Anisotropy of $d_0$ and $\\beta$",
+      "why": "Kaempfer & Plapp take both isotropic (claims kaempfer_plapp_2009-c010, -c026), as the current model does."
+    },
+    {
+      "effect": "Thin-interface correction ($a_2$ term of KP Eq. 39)",
+      "why": "Not dropped: it is part of the $\\tau$ mapping (S5). Its size relative to the $\\beta$ term is $a_1a_2W\\rho_i/(D_v\\beta\\rho_{vs}^0)\\approx8.4\\times10^{3}\\,a_2$ with parameters.json values (check_s6), so it dominates $\\tau$. It does not change the form of the equation."
+    },
+    {
+      "effect": "Moure & Fu time scaling",
+      "why": "Nothing is dropped: Moure & Fu do not scale the phase equations (claim moure_fu_2024-c035)."
+    }
+  ],
+  "questions": [
+    "Factor 2 on alpha_src (please confirm). From KP Eq. 33 with $W=\\sqrt2\\epsilon$, the KP $d_0$ relation (Eq. 37) holds exactly when $\\lambda_c=\\alpha_{src}\\tau/4$. That gives a coupling coefficient of $2\\alpha_{src}$ in the $\\phi\\in[0,1]$ equation (S6). If the current code instead uses $\\alpha_{src}$ itself as the coefficient of $\\phi^2(1-\\phi)^2(\\rho_v-\\rho_{vs})/\\rho_i$, as in Moure & Fu Eq. 1, the two differ by a factor 2, and with $W=\\sqrt2\\epsilon$ the code's capillary length would be $2d_0$. Which convention does 'lambda/tau' in parameters.json follow?",
+    "tau_sub does not match the KP kinetic mapping. With $\\beta=\\sqrt{2\\pi m_w/(k_BT_0)}/\\alpha_c=7.333$ s/m (which matches parameters.json beta), S5 needs $\\tau=W^2\\beta/d_0+a_2\\cdot88.9$ s $=0.0106$ s $+\\,88.9\\,a_2$ s. tau_sub = 5858 s would need $a_2\\approx66$, but KP's $a_2$ is a constant of order one (its value is not in the claims). Also, parameters.json labels beta as 'scaled form (KP beta')', yet its value is the unscaled Hertz-Knudsen $\\beta$; the scaled $\\beta'=\\beta\\rho_{vs}/\\rho_i$ would be $6.8\\times10^{-6}$ s/m. The result uses tau_sub as given, so the interface kinetics are those of the current model, not $\\beta$ at $\\alpha_c=10^{-3}$. Is tau_sub intended (for example, MF SI Eq. 9 with another convention)?",
+    "Grain interior: where $\\psi=0$ and $\\nabla\\psi=0$, every term of $R$ vanishes, so $\\phi$ has no equation there (choice.json open item). Should model.json add a non-degenerate term such as $(1-\\psi)\\partial_t\\phi$? It is not derived here. It would change the kinetics only inside the $\\psi$ layer, and it does not affect S014 or S015, which weight $\\phi$ by $\\psi$.",
+    "Contact angle: parameters.json gives theta = 90 degrees, but no value for $\\cos\\theta$. The result uses a declared function cosd(theta), cosine in degrees, equal to 0 here. Should model.json carry a parameter cos_theta = 0 instead?",
+    "Not blocking: the constants $a_1=(5/8)\\sqrt2$ (claim kaempfer_plapp_2009-c015) and $a_2$ (KP Eq. 39, value not in the claims) enter only the coefficient mapping, not the equation. Claims moure_fu_2024-c015 and -c038 failed their quote check; the derivation does not rest on them. The yang_2023_b568 wetting claims cited in choice.json were not among my inputs, so the wetting term is derived from geometry (S9) and the Chadwick and Oktasendra claims."
+  ]
+}

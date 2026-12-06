@@ -1,0 +1,68 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "phi",
+      "T",
+      "rho_v"
+    ]
+  },
+  "checks": [
+    {
+      "check": "fields include T and rho_v (the tests fix them by name)",
+      "pass": true,
+      "details": [
+        "phi",
+        "T",
+        "rho_v"
+      ]
+    },
+    {
+      "check": "every physical number is a value from parameters.json",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "every quantity that depends on eps is named in a derivation step given as input",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "the interface width eps is read from the solver; 'from' names only eps, temp0, phase_lo, phase_hi",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip",
+      "pass": true,
+      "details": "worst relative error 1.15e-16 over 20 random states"
+    },
+    {
+      "check": "ice + gas = psi",
+      "pass": true,
+      "details": "worst |ice + gas - psi| = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (psi = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": false,
+      "details": "psi=0, ice share 0: {'error': 'ZeroDivisionError: float division by zero'}; psi=0, ice share 0.5: {'error': 'ZeroDivisionError: float division by zero'}; psi=0, ice share 1: {'error': 'ZeroDivisionError: float division by zero'}"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "9 of 9 steps; [{'step': 'S1', 'function': 'check_params', 'rerun_ok': True, 'rerun_printed': \"p_atm    = 101325.0  <- parameters.json ['p_atm']\\n  param K0       = -5865.0  <- parameters.json ['ashrae_K0']\\n  param K2       = 0.01375  <- parameters.json ['ashrae_K2']\\n  param K3       = -3.403e-05  <- parameters.json ['ashrae_K3']\\n  param K4       = 2.697e-08  <- parameters.json ['ashrae_K4']\\n  param K5       = 0.6918  <- parameters.json ['ashrae_K5']\\nPARAMS: not found in parameters.json: []\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_material_laws', 'rerun_ok': True, 'rerun_printed': '349e-04, direct ASHRAE 5.1998817349e-04, rel diff 1.04e-15\\nRHOVS: T = -15 C: model 1.3593456127e-03, direct ASHRAE 1.3593456127e-03, rel diff 2.23e-15\\nRHOVS: model rho_vs(T0) = 8.486852771237e-04, parameters.json rho_vs = 8.486852771237e-04\\nDV: D_v(T0) = 1.8979543001e-05 vs parameters.json D_v = 1.8979543001e-05\\nLAMBDA_PHI = 4.57815e+09 ; TAU_PHI = 5.86043e+03 s (S015 S11: 4.5781e+09, 5.8604e+03)\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_phi', 'rerun_ok': True, 'rerun_printed': 'PHI: model residual - S015 result = 0\\nPHI: cos_theta function in model.json = 0 ;"
+    }
+  ],
+  "exit": 1
+}

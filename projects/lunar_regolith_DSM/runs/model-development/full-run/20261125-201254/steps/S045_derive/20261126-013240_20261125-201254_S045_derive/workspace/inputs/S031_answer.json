@@ -1,0 +1,209 @@
+{
+  "status": "done",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [
+    {
+      "name": "W",
+      "latex": "W",
+      "meaning": "width of the diffuse ice-gas interface (numerical length)",
+      "units": "m",
+      "typical": 7e-07
+    },
+    {
+      "name": "xi",
+      "latex": "\\xi",
+      "meaning": "width of the smoothed grain surface in the pore indicator (numerical length)",
+      "units": "m",
+      "typical": 5e-07
+    },
+    {
+      "name": "h",
+      "latex": "h",
+      "meaning": "mesh spacing",
+      "units": "m",
+      "typical": 1.6e-07
+    },
+    {
+      "name": "psi",
+      "latex": "\\psi",
+      "meaning": "smoothed pore indicator from pore_mask, 1 in pore, 0 in grain",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "ice phase field inside the pore space, 1 in ice, 0 in gas",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "phi_t",
+      "latex": "\\phi_t",
+      "meaning": "auxiliary field equal to the time derivative of the phase field",
+      "units": "s^-1",
+      "typical": 1e-05
+    },
+    {
+      "name": "d_0",
+      "latex": "d_0(T)",
+      "meaning": "capillary length gamma_iv a^3/(k_B T) at the local temperature",
+      "units": "m",
+      "typical": 1.3e-09
+    },
+    {
+      "name": "beta_sub",
+      "latex": "\\beta_{sub}(T,\\alpha_c)",
+      "meaning": "kinetic attachment coefficient sqrt(2 pi m_w/(k_B T))/alpha_c",
+      "units": "s m^-1",
+      "typical": 0.0084
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v",
+      "meaning": "diffusivity of water vapor in air (order-of-magnitude value only; law still to be cited)",
+      "units": "m^2 s^-1",
+      "typical": 2e-05
+    },
+    {
+      "name": "ell_k",
+      "latex": "\\ell_k",
+      "meaning": "kinetic length beta_sub D_v comparing attachment and diffusion",
+      "units": "m",
+      "typical": 1.7e-07
+    },
+    {
+      "name": "N_n",
+      "latex": "N_n",
+      "meaning": "number of mesh nodes allowed for the 2D sample",
+      "units": "1",
+      "typical": 160000
+    },
+    {
+      "name": "N_f",
+      "latex": "N_f",
+      "meaning": "number of unknown fields of the chosen model",
+      "units": "1",
+      "typical": 5
+    },
+    {
+      "name": "S_j",
+      "latex": "S_j",
+      "meaning": "total score of candidate j over the twelve criteria",
+      "units": "1",
+      "typical": 31
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Five candidate approaches",
+      "why": "I read every claims file and grouped the methods in the papers into five distinct approaches. These are: the Kaempfer\u2013Plapp phase field with grains as a smoothed domain (PF-KP-SB); the same model with a thin-interface analysis and an anti-trapping current (PF-TI-AT-SB); a multi-phase diffuse-interface model with the grain as a fixed phase (MP-DI); a sharp-interface or level-set model (SI-LS); and the kinetics-limited phase field of Bouvet 2022 (PF-KL).",
+      "from": [
+        "given"
+      ],
+      "operation": "classification of the methods in the input claims",
+      "latex": "j \\in \\{\\text{PF-KP-SB},\\ \\text{PF-TI-AT-SB},\\ \\text{MP-DI},\\ \\text{SI-LS},\\ \\text{PF-KL}\\}",
+      "check": {
+        "function": "",
+        "printed": "This is a reading step: grouping papers into approaches is a judgment, and no tool can check it."
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Scales that set the kinetics and cost scores",
+      "why": "Before scoring kinetics and cost, I computed $d_0(T)$, $\\beta_{sub}$ over the range of $\\alpha_c$, the kinetic length $\\ell_k=\\beta_{sub}D_v$, and the mesh spacing allowed for the 90 x 48 micrometre sample with 5 fields. At $\\alpha_c=1$, $\\ell_k$ is about 0.15 micrometre, below the affordable $W$ of about 0.7 micrometre. So a model without a thin-interface kinetic correction cannot reach $\\alpha_c=1$.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "evaluate the defining relations of parameters.json and count unknowns",
+      "latex": "\\ell_k=\\beta_{sub}D_v\\approx1.4\\text{--}1.7\\times10^{-7}\\,\\mathrm{m}\\ (\\alpha_c=1),\\quad h\\ge\\sqrt{\\frac{90\\times48\\,\\mu\\mathrm{m}^2}{8\\times10^5/N_f}}=0.164\\,\\mu\\mathrm{m},\\quad W\\approx4\\text{--}5\\,h",
+      "check": {
+        "function": "check_cost",
+        "printed": "d0 = 1.331e-9 m at 193.15 K, 9.408e-10 m at 273.15 K; beta_sub = 8.4e-3 to 84 s/m (193 K), 7.06e-3 to 70.6 s/m (273 K); beta*D = 1.4e-7 to 1.7e-3 m; 5 fields: nodes <= 160000, h >= 0.164 um, W = 0.66-0.82 um"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Scores on all twelve criteria",
+      "why": "I scored each candidate from 0 to 3 on requirements 4.1 to 4.11 and on criterion 12, citing only claims whose quote check passed. The build script copies each quote verbatim into the reason. Totals: PF-TI-AT-SB 31, PF-KP-SB 26, SI-LS 24 (but 0 on criterion 12), MP-DI 19, PF-KL 14.",
+      "from": [
+        "S1",
+        "S2",
+        "A1"
+      ],
+      "operation": "score each candidate against each criterion",
+      "latex": "S_j=\\sum_{c=1}^{12}s_{j,c},\\quad S=(26,\\,31,\\,19,\\,24,\\,14),\\quad s_{\\text{SI-LS},12}=0",
+      "check": {
+        "function": "check_choice",
+        "printed": "candidates 5 all 12 criteria scored; totals {'PF-KP-SB': 26, 'PF-TI-AT-SB': 31, 'MP-DI': 19, 'SI-LS': 24, 'PF-KL': 14} ; cited claims 107 all quote_check.ok and verbatim; chosen PF-TI-AT-SB"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Choice: thin-interface phase field with smoothed grains",
+      "why": "PF-TI-AT-SB has the highest total, no criterion below 2, and passes the hard constraint. The sharp-interface model SI-LS cannot be written as $F_0-\\nabla\\cdot F_1=0$ on a fixed spline mesh, so it is excluded, but it was not the best overall. The chosen model has five fields $\\psi,\\phi,\\rho_v,T,\\phi_t$ and two numerical lengths, $W$ and $\\xi$. The auxiliary field $\\phi_t$ keeps the time derivative out of the anti-trapping flux in $F_1$.",
+      "from": [
+        "S3"
+      ],
+      "operation": "choose the highest-scoring candidate with a nonzero score on criterion 12",
+      "latex": "j^*=\\arg\\max_{j:\\,s_{j,12}>0}S_j=\\text{PF-TI-AT-SB},\\quad u=(\\psi,\\phi,\\rho_v,T,\\phi_t)",
+      "check": {
+        "function": "check_choice",
+        "printed": "asserts the chosen candidate has the maximum total and a nonzero score on criterion 12: passed"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; the temperature range $-80$ to $0\\,^{\\circ}\\mathrm{C}$ and the conditions of the brief.",
+    "A2: For the cost estimate only, the vapor diffusivity is taken as $D_v\\approx2\\times10^{-5}\\,\\mathrm{m^2\\,s^{-1}}$, the constant used by Fourteau 2021 and Bouvet 2024. It is not a model value."
+  ],
+  "neglected": [
+    {
+      "effect": "Temperature dependence of $D_v$ in the cost estimate",
+      "why": "It changes $\\ell_k$ by a factor below 2 over the range. It does not change which candidates can reach $\\alpha_c=1$."
+    },
+    {
+      "effect": "Wall-clock time per test",
+      "why": "It cannot be estimated without the solver. The 30-minute limit is left open, which is why PF-TI-AT-SB scores 2, not 3, on criterion 10."
+    }
+  ],
+  "questions": [
+    {
+      "to": "user",
+      "text": "No paper read so far gives a law for the diffusivity of water vapor in air as a function of temperature and pressure; the brief requires one, cited, over -80 to 0 C at 1 atm. Bouvet et al. 2024 cite Massman (1998) for their constants. May the run fetch it, or will you add a source to Zotero?",
+      "options": [
+        "Add Massman (1998) to Zotero and read it",
+        "I will add another source",
+        "Search the library with: diffusion coefficient water vapor air temperature pressure"
+      ]
+    },
+    {
+      "to": "user",
+      "text": "The derivation needs a thin-interface analysis for growth from vapor. Vapor diffuses only in the gas, the density jump is large, ice and air conduct heat very differently, and d_0 and beta_sub depend on temperature. No paper read covers this; Kaempfer and Plapp call it beyond their scope. Should these be added: Karma and Rappel (1998), Almgren (1999) on unequal conductivities, Ohno and Matsuura (2009), Plapp (2011)?",
+      "options": [
+        "Add them and read them before the derivation",
+        "Derive from Echebarria 2004 and Karma 2001 alone",
+        "Add only Karma and Rappel (1998) and Almgren (1999)"
+      ]
+    },
+    {
+      "to": "user",
+      "text": "No paper read so far shows a contact-angle condition for a growing (non-conserved) phase field at a smoothed wall over 20 to 160 degrees with no gas layer. Should the Warren et al. paper that Yu, Chen and Thornton cite for this condition, and Ding and Spelt (2007), be added?",
+      "options": [
+        "Add both",
+        "Derive from Yu, Chen and Thornton alone"
+      ]
+    },
+    {
+      "to": "foreman",
+      "text": "The anti-trapping flux contains the time derivative of phi, which the model format forbids in F_1. I plan to add an auxiliary unknown phi_t with the equation phi_t - d(phi)/dt = 0, so the model has 5 fields (h about 0.16 micrometre, W about 0.7 micrometre). Please confirm this is acceptable."
+    },
+    {
+      "to": "foreman",
+      "text": "pore_mask arrives as a 0/1 field at the nodes, but the smoothed-boundary method needs a smooth profile of width xi. I plan to build psi inside the model with a time-independent smoothing equation driven by pore_mask. The alternative is to supply a pre-smoothed pore_mask (tanh of the signed distance, as in Yu, Chen and Thornton). Which should the derivation assume?"
+    }
+  ]
+}

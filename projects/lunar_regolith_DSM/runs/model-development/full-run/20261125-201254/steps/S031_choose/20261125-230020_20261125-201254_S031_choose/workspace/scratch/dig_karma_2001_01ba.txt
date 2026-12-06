@@ -1,0 +1,45 @@
+### karma_2001_01ba
+Q Q1: What is the anti-trapping current, why is it introduced, and which spurious interface effects (solute trapping, chemical potential jump, surface diffusion, interface stretching) does it eliminate?
+Q Q2: How does the thin-interface analysis recover the Gibbs-Thomson condition and a prescribed interface kinetic coefficient, including vanishing kinetics?
+Q Q3: What conditions or bounds on the interface thickness relative to the capillary length and the diffusion length are stated for quantitative results?
+Q Q4: How is a diffusivity that differs strongly between the two phases (e.g. negligible in the solid) handled, and how is mass conservation maintained?
+Q Q5: What computational savings or convergence with interface thickness are reported?
+FLAG: The paper (a Letter) states no explicit bound on W relative to the diffusion length. It only says W is small compared to the pattern scale but not smaller than d0, and it tests d0/W of 0.544 and 0.277.
+FLAG: Quote for the Eq. 5 claim is from p2; the Gibbs-Thomson equation itself includes symbols that were not placed in quotes.
+FLAG: The a1 = 0.8839 and a2 = 0.6267 values (p3) were not extracted as claims because no clean verbatim quote was available.
+FLAG: Quotes for equation-containing passages were chosen as plain text; one quote on page 2 contains the symbol q(\phi) written as LaTeX-like text and may fail the script check; page 2 quote for 'q(phi) must now be chosen' should be re-checked against the page text.
+FLAG: Eq. (17) and (2) quotes rely on the same page-3 sentence; the flux equation itself is printed on page 3.
+c001 p1 | formulation of alloy solidification that makes it possible to eliminate
+c002 p1 | translates into a chemical potential jump across the interface associated with the well-known effect of solute trapping
+c003 p1 | an interface stretching correction to the heat conservation condition at the interface
+c004 p2 | and is nonvanishing only in the diffuse interface region
+c005 p2 | solute flux from the solid to the liquid along the direction normal to the interface that counterbalances the trapping current associated
+c006 p2 | Thus the antitrapping current makes it possible to eliminate this jump while still leaving enough freedom
+c007 p2 | These two terms appear, equivalently, at two successive orders in the thin interface limit considered by KR
+c008 p2 | In summary, one is left with three conditions to satisfy
+c009 p2 | It is actually possible to satisfy two of these three conditions simultaneously within the standard phase-field formulation
+c010 p2 | the morphological stability of the interface that sets the initial scale of the pattern becomes significantly altered for computationally tractable choices of
+c011 p2 | With the antitrapping current present, one is now free to make the simplest choices
+c012 p2 | the thin interface limit of the one-sided model produces a velocity-dependent Gibbs-Thomson condition that is identical
+c013 p2 | of this model maps onto the Stefan problem defined by
+c014 p1 | interface kinetic effects by a specific choice of phase-field
+c015 p1 | is assumed small compared to the scale of the pattern, but not smaller than
+c016 p1 | yields a much less stringent restriction on the choice of interface thickness than previous formulations
+c017 p3 | The main difference here is again the addition of the antitrapping mass current.
+c018 p3 | which does not consider interface stretching and surface diffusion, and assumes that
+c019 p3 | interface stretching term vanish up to finite corrections that turn out to be small in computations
+c020 p3 | the conditions for c on the two sides of the interface have the desired form
+c021 p3 | which has a negligible effect on the thin-interface limit in typical alloys where solid diffusion
+c022 p3 | I used a simple finite-difference Euler method with
+c023 p4 | These plots show, as expected, that the present model is well
+c024 p4 | In contrast, this profile is already well converged for a twice smaller ratio in the present model
+c025 p4 | this dramatic difference of convergence for microsegregation is due to the fact that
+c026 p3 | with the same continuity relation (2) as before,
+c027 p3 | with the same continuity relation (2) as before,
+c029 p2 | It produces a solute flux from the solid to the liquid along the direction normal to the interface
+c030 p2 | Consequently, all three conditions must be satisfied to lift the restriction on W.
+c033 p3 | A small solid diffusivity can also be modeled by adding
+c034 p3 | The logarithmic dependence of u on c is related
+c035 p1 | The thin-interface limit of this formulation yields a much less stringent restriction
+c037 p4 | show, as expected, that the present model is well converged in this range of
+c038 p4 | this profile is already well converged for a twice smaller ratio in the present model;

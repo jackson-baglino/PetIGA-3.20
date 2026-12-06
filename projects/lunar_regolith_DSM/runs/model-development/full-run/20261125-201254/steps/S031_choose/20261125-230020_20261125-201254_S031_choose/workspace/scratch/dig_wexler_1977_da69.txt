@@ -1,0 +1,30 @@
+### wexler_1977_da69
+Q Q1: What functional form does the paper give for the saturation vapor pressure over ice as a function of temperature?
+Q Q2: What coefficient values does the formulation use, and in what units of pressure and temperature?
+Q Q3: Over what temperature range is the formulation stated to be valid, and does it cover -80 C to 0 C?
+Q Q4: What accuracy or uncertainty is stated for the formulation, and how does it compare with other formulations or measurements?
+FLAG: Page 7 (printed p.11) is rotated 90 degrees; eqs (53)-(64) and Table 3 were read from the rotated image and should be re-verified against the page image.
+FLAG: Table 2 prints no units for the K_j and L_j rows. Units for T (kelvin) and p (Pa) in eqs (54) and (63) are not restated next to those equations. K is inferred from Tt = 273.16 K, and Pa from the tabulation and the eq (22) context.
+FLAG: The quotes on the K_j and L_j parameter claims are generic text from page 5 about Table 2 and do not state the values. The values come from the table cells, so E4 should check them against the table.
+FLAG: Table 6 on page 14 has a block with the unit label MPa below -60 C (for example 54.8067 at -80 C). Table 3 shows .0548068 Pa at -80 C, so MPa appears to mean milli-pascal. I report it as printed.
+FLAG: Table 3 gives 611.154 Pa at 0 C, while Table 6 gives 611.153 Pa at 0 C, so the two tables disagree in the last digit.
+FLAG: The paper states validity from the triple point (0.01 C) to -100 C, and Table 6 starts at 0 C. The fit to eq (63) used data from the ice point to 172.15 K (about -101 C).
+FLAG: No embedded instructions were found in the paper.
+FLAG: Page 11 (Table 3 and eqs 53-64) is rotated 90 degrees; the 14 ppm/26 ppm quote is read from rotated text, so confirm it matches the text layer.
+FLAG: Paper is a thermodynamic vapor-pressure formulation, not a phase-field model; Q1 claims describe its uncertainty and its comparison with measurements and other formulations.
+FLAG: Abstract quote omits '-100 °C' to avoid symbols.
+c002 p1 | The Clausius-Clapeyron equation, when applied to the solid-vapor phase transition for the pure water-substance
+c004 p2 | is a sufficiently close approximation to the absolute thermodynamic temperature so that the thermal quantities
+c005 p2 | will be extrapolated below 0 °C with the full recognition that this may lead to large uncertainties
+c007 p6 | evaluated at intervals of 0.25 kelvins by means of the trapezoidal rule
+c008 p6 | Neglecting the integrals, therefore, would introduce an error of up to 389 ppm in the vapor pressure
+c011 p6 | value of 8.31441 J/mol K for the universal gas constant
+c015 p12 | If a simpler form is desired, then eq (63) may be used, but it
+c028 p12 | in pascals as a function of temperature (in degrees Celsius on the IPTS-68 scale)
+c030 p10 | Square root of the sum of the squares of the estimated errors contributed by each parameter.
+c031 p12 | Vapor pressures were computed from eq (54) and are given
+c033 p10 | The obvious conclusion is that a definitive set of measurements remains to be made.
+c034 p4 | Fitting the Giauque and Stout data from 169.42 to 267.77
+c036 p1 | the dispersion among those values far exceeds modern accuracy requirements
+c040 p2 | Unfortunately there are no similar high precision measurements below 273.16 K.
+c041 p6 | Neglecting the integrals, therefore, would introduce an error of up to 389 ppm in the vapor pressure.

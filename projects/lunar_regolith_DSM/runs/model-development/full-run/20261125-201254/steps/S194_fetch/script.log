@@ -1,0 +1,54 @@
+$ /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/venv_workflows/bin/python scripts/model_development/lit/lit_fetch.py --candidates /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S193_search/candidates.json --pick c25,c19,c22,c01 --zotero-only --out /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S194_fetch
+--- stdout
+c25: adding from zotero (MinerU extraction; this takes minutes)
+c25: added wang_2010_612c pages=24 equations=121
+c19: adding from zotero (MinerU extraction; this takes minutes)
+c19: added shahmardi_2021_6c1a pages=52 equations=62
+c22: adding from zotero (MinerU extraction; this takes minutes)
+c22: added sibley_2013_331a pages=33 equations=201
+c01: adding from zotero (MinerU extraction; this takes minutes)
+c01: added luong_2025_0c2e pages=39 equations=248
+{
+ "fetch": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S194_fetch/fetch.json",
+ "statuses": {
+  "added": 4
+ },
+ "papers": [
+  {
+   "pick": "c25",
+   "paper_id": "wang_2010_612c",
+   "source": "zotero",
+   "status": "added",
+   "pages": 24,
+   "equations": 121
+  },
+  {
+   "pick": "c19",
+   "paper_id": "shahmardi_2021_6c1a",
+   "source": "zotero",
+   "status": "added",
+   "pages": 52,
+   "equations": 62
+  },
+  {
+   "pick": "c22",
+   "paper_id": "sibley_2013_331a",
+   "source": "zotero",
+   "status": "added",
+   "pages": 33,
+   "equations": 201
+  },
+  {
+   "pick": "c01",
+   "paper_id": "luong_2025_0c2e",
+   "source": "zotero",
+   "status": "added",
+   "pages": 39,
+   "equations": 248
+  }
+ ],
+ "index_papers": 44
+}
+
+--- stderr
+

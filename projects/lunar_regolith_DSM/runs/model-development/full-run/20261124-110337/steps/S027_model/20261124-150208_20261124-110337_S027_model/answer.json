@@ -1,0 +1,73 @@
+{
+  "status": "blocked",
+  "result_expr": "",
+  "result_latex": "",
+  "symbols": [
+    {
+      "name": "theta_rad",
+      "latex": "\\theta_{\\mathrm{rad}}",
+      "meaning": "ice-grain contact angle in radians (parameters.json entry theta_rad, value 1.5707963267948966)",
+      "units": "1",
+      "typical": 1.5707963267948966
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "The inputs do not include S025's model file",
+      "why": "The work order says to rewrite S025's model.json with one change and to check that no other equation changes. I listed every file in the working folder: S025's model.json is not there, and neither is the chosen model's choice.json.",
+      "from": [
+        "given"
+      ],
+      "operation": "list the working folder and search it for model.json, choice.json and the text 'S025'",
+      "latex": "\\text{model.json}_{S025} \\notin \\text{inputs/}",
+      "check": {
+        "function": "check_inputs_have_s025",
+        "printed": "files: S013, S014, S015, S016, S020, S022 answers, goal.md, model_example.json, model_format.schema.json, parameters.json, task.json; model.json present: False; choice.json present: False; 'S025' appears only in task.json"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Route (a) exists: the angle in radians is in parameters.json",
+      "why": "parameters.json has theta_rad (units rad, value 1.5707963267948966) and cos_theta (value 0.0). So route (a) applies and routes (b) and (c) are not needed. Using $\\theta_{\\mathrm{rad}}$ keeps the same expression, $\\cos$ of the angle, without the bare literals 3.141592653589793 and 180.",
+      "from": [
+        "given"
+      ],
+      "operation": "substitute $\\theta\\,\\pi/180 \\to \\theta_{\\mathrm{rad}}$ (a parameters.json entry)",
+      "latex": "\\cos\\theta = \\cos\\left(\\theta_{\\mathrm{rad}}\\right)",
+      "check": {
+        "function": "check_route_a",
+        "printed": "theta_rad entry present: True rad; theta_rad == theta*pi/180: True"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "The new expression matches S025's value bit for bit",
+      "why": "I compared the S025 form as the task describes it, $\\cos(90\\cdot 3.141592653589793/180)$, with $\\cos(\\theta_{\\mathrm{rad}})$. They are the same double. The cos_theta parameter (0.0) would differ by $6\\times10^{-17}$, so I prefer theta_rad.",
+      "from": [
+        "S2"
+      ],
+      "operation": "evaluate both numerically",
+      "latex": "\\cos\\left(\\tfrac{90\\,\\pi}{180}\\right) = \\cos\\left(\\theta_{\\mathrm{rad}}\\right) = 6.123233995736766\\times10^{-17}",
+      "check": {
+        "function": "check_route_a",
+        "printed": "S025 form = 6.123233995736766e-17; cos(theta_rad) = 6.123233995736766e-17, equal bitwise: True; cos_theta param = 0.0, |diff| = 6.1e-17"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm, around $-20\\,^\\circ$C, as in the brief.",
+    "A2: S025's functions.cos_theta has the form $\\cos(\\theta\\cdot 3.141592653589793/180)$, with $\\theta$ the parameters.json angle in degrees, as the work order describes. I could not read that file to confirm this."
+  ],
+  "neglected": [],
+  "questions": [
+    {
+      "text": "I can't find S025's model.json (or the chosen model's choice.json) in inputs/. The work order asks me to rewrite that file exactly with one change and to check that nothing else changes, and I am not allowed to read outside my working folder. Please add S025's model.json (and choice.json) to inputs/ and run this step again. Rebuilding the whole model from the S013\u2013S022 derivations would not be 'exactly as in S025'. With the file present, the only edit is functions.cos_theta -> \"cos(theta_rad)\", plus a param theta_rad (units rad, value 1.5707963267948966, from parameters.json).",
+      "to": "foreman"
+    },
+    {
+      "text": "Route (a) has two possible entries. I chose theta_rad, because cos(theta_rad) equals S025's value bit for bit. The other entry, the cos_theta param (0.0), would also work but differs by 6e-17. Also, a param named cos_theta would clash with the function of the same name. Please confirm theta_rad.",
+      "to": "foreman"
+    }
+  ]
+}

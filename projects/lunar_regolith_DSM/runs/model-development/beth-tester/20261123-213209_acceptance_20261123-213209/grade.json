@@ -1,0 +1,45 @@
+{
+  "check": "acceptance",
+  "pass": false,
+  "details": {
+    "tests": [
+      "W1",
+      "GT1_R5",
+      "GT1_R10",
+      "F1",
+      "K1_series",
+      "K1_par_w05",
+      "K1_par_w025",
+      "D1_series",
+      "D1_par_w05",
+      "D1_par_w025",
+      "DEMO_bridge"
+    ]
+  },
+  "checks": [
+    {
+      "check": "every wanted test present",
+      "pass": false,
+      "details": [
+        "D1",
+        "GT1",
+        "K1"
+      ]
+    },
+    {
+      "check": "entries well formed and runnable",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "every test has a source, what it catches and a tolerance reason",
+      "pass": false,
+      "details": [
+        "GT1",
+        "K1",
+        "D1"
+      ]
+    }
+  ],
+  "exit": 1
+}

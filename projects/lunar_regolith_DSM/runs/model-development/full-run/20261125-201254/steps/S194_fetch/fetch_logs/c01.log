@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "luong_2025_0c2e",
+  "doi": "10.4208/ijnam2025-1030",
+  "title": "A Diffuse Domain Approximation with Transmission-Type Boundary Conditions I: Asymptotic Analysis and Numerics",
+  "year": 2025,
+  "copy_sha256": "85c03986e5e945701755be0b32a9847c3c695ab5968866621f4abb20888774b5",
+  "content": "library/papers/luong_2025_0c2e/content/85c03986e5e94570",
+  "exists": false
+ }
+}
+{
+ "paper_id": "luong_2025_0c2e",
+ "doi": "10.4208/ijnam2025-1030",
+ "copy_sha256": "85c03986e5e945701755be0b32a9847c3c695ab5968866621f4abb20888774b5",
+ "pages": 39,
+ "equations": 248,
+ "numbered_equations": 208,
+ "headings": 4,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 0,
+ "seconds": 354.9,
+ "event": {
+  "time": "2026-12-01T17:39:45",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "luong_2025_0c2e",
+  "doi": "10.4208/ijnam2025-1030",
+  "copy_sha256": "85c03986e5e945701755be0b32a9847c3c695ab5968866621f4abb20888774b5",
+  "card_sha256": "b2cbf14ed4011c0c43a254b8abbd566488f83d79a50128e12c03362d7255ac1b",
+  "manifest_sha256": "671c015c025193599f41241e8c1f18401d6c3a1e285c1e7a043493251c9331a3",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

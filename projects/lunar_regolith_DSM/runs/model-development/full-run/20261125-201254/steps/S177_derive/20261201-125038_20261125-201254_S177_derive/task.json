@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S177_derive",
+  "goal": "derive",
+  "statement": "Retry of S176 with one main change: you may now change how the stored ice (phi_e and its small-phi ramp) depends on phi inside the grains and across the diffuse grain surface (S176.Q1). Start from S164 plus the S174 phi treatment, and keep its extension and initialization. Away from grains, keep the S107 equations.\nDerive:\n(1) Grain-side phi stores no water and no latent heat, and the residual is smooth at ice-grain contact states (critic review b).\n(2) Vapor in the grains with eps_g removed: conductance epsilon_c, a numerical device, plus its storage. Your S176 S1-S5 may be reused.\n(3) A bound on epsilon_c that holds under both readings of the free-gas flux (gas of the grain's thickness; the whole sample without the grain). Give it as a function of the grain-to-sample length ratio, for grains of 5-100 um, sample lengths up to the largest test domain, and -80 C to 0 C. Give the value chosen, its margin and the rule for choosing it (S176.Q2).\n(4) rho_v is determined and the residual smooth everywhere, including at the indicator floor.\n(5) Requirements 4.3 (water and energy counted through the output fractions), 4.5 and 4.8 hold. Say whether this depends on the time step.\n(6) At the RP_D state (pores at 1.1 and 0.9 times saturation, no ice, -20 C), check the s_bar clip and the Min(.,1) kink of a_s. If either is non-smooth, replace it with a smooth form that keeps the no-grain results, and state the size of the change (S176.Q5).\nList unused params. State doubts as questions.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

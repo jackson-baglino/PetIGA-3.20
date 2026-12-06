@@ -1,0 +1,980 @@
+{
+  "status": "done",
+  "result_expr": "(psi_s(x, y, z, t) - pore_mask(x, y, z) - Derivative(ell_s**2*Derivative(psi_s(x, y, z, t), x), x) - Derivative(ell_s**2*Derivative(psi_s(x, y, z, t), y), y) - Derivative(ell_s**2*Derivative(psi_s(x, y, z, t), z), z), (delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*tau_phi(T(x, y, z, t), rho_v(x, y, z, t))*(Derivative(phi(x, y, z, t), t) + G_lim(Derivative(phi(x, y, z, t), t), rho_v(x, y, z, t), T(x, y, z, t))) - Derivative(W**2*S_sh(psi_s(x, y, z, t))*Derivative(phi(x, y, z, t), x), x) - Derivative(W**2*S_sh(psi_s(x, y, z, t))*Derivative(phi(x, y, z, t), y), y) - Derivative(W**2*S_sh(psi_s(x, y, z, t))*Derivative(phi(x, y, z, t), z), z) + 2*S_sh(psi_s(x, y, z, t))*phi(x, y, z, t)*(1 - phi(x, y, z, t))*(1 - 2*phi(x, y, z, t)) - 30*S_sh(psi_s(x, y, z, t))*lam_c(T(x, y, z, t))*phi(x, y, z, t)**2*(1 - phi(x, y, z, t))**2*(rho_v(x, y, z, t)/rho_vs(T(x, y, z, t)) - 1) - 2**(1/2)*W*cos_theta*phi(x, y, z, t)*(1 - phi(x, y, z, t))*(Derivative(S_sh(psi_s(x, y, z, t)), x)**2 + Derivative(S_sh(psi_s(x, y, z, t)), y)**2 + Derivative(S_sh(psi_s(x, y, z, t)), z)**2)**(1/2), -Derivative((delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*(rho_i*phi(x, y, z, t) + a_g(phi(x, y, z, t))*rho_v(x, y, z, t)), t) - Derivative(S_sh(psi_s(x, y, z, t))*(-D_v(T(x, y, z, t))/T(x, y, z, t)*(a_g(phi(x, y, z, t))*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), x) + (1 - a_g(phi(x, y, z, t)))*(Derivative(phi(x, y, z, t), x)*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), x) + Derivative(phi(x, y, z, t), y)*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), y) + Derivative(phi(x, y, z, t), z)*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), z))*Derivative(phi(x, y, z, t), x)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2 + c_n**2/W**2))), x) - Derivative(S_sh(psi_s(x, y, z, t))*(-D_v(T(x, y, z, t))/T(x, y, z, t)*(a_g(phi(x, y, z, t))*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), y) + (1 - a_g(phi(x, y, z, t)))*(Derivative(phi(x, y, z, t), x)*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), x) + Derivative(phi(x, y, z, t), y)*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), y) + Derivative(phi(x, y, z, t), z)*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), z))*Derivative(phi(x, y, z, t), y)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2 + c_n**2/W**2))), y) - Derivative(S_sh(psi_s(x, y, z, t))*(-D_v(T(x, y, z, t))/T(x, y, z, t)*(a_g(phi(x, y, z, t))*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), z) + (1 - a_g(phi(x, y, z, t)))*(Derivative(phi(x, y, z, t), x)*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), x) + Derivative(phi(x, y, z, t), y)*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), y) + Derivative(phi(x, y, z, t), z)*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), z))*Derivative(phi(x, y, z, t), z)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2 + c_n**2/W**2))), z), -Derivative((c_i*rho_i*(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*phi(x, y, z, t) + C_g*(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*(1 - phi(x, y, z, t)) + c_r*rho_r*(1 - (delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))))*(T(x, y, z, t) - T_0) + L_sub*(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*a_g(phi(x, y, z, t))*rho_v(x, y, z, t), t) - Derivative(-(k_i*(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*phi(x, y, z, t) + k_a*(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*(1 - phi(x, y, z, t)) + k_r*(1 - (delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))))*Derivative(T(x, y, z, t), x) + L_sub*S_sh(psi_s(x, y, z, t))*(-D_v(T(x, y, z, t))/T(x, y, z, t)*(a_g(phi(x, y, z, t))*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), x) + (1 - a_g(phi(x, y, z, t)))*(Derivative(phi(x, y, z, t), x)*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), x) + Derivative(phi(x, y, z, t), y)*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), y) + Derivative(phi(x, y, z, t), z)*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), z))*Derivative(phi(x, y, z, t), x)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2 + c_n**2/W**2))), x) - Derivative(-(k_i*(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*phi(x, y, z, t) + k_a*(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*(1 - phi(x, y, z, t)) + k_r*(1 - (delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))))*Derivative(T(x, y, z, t), y) + L_sub*S_sh(psi_s(x, y, z, t))*(-D_v(T(x, y, z, t))/T(x, y, z, t)*(a_g(phi(x, y, z, t))*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), y) + (1 - a_g(phi(x, y, z, t)))*(Derivative(phi(x, y, z, t), x)*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), x) + Derivative(phi(x, y, z, t), y)*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), y) + Derivative(phi(x, y, z, t), z)*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), z))*Derivative(phi(x, y, z, t), y)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2 + c_n**2/W**2))), y) - Derivative(-(k_i*(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*phi(x, y, z, t) + k_a*(delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*(1 - phi(x, y, z, t)) + k_r*(1 - (delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))))*Derivative(T(x, y, z, t), z) + L_sub*S_sh(psi_s(x, y, z, t))*(-D_v(T(x, y, z, t))/T(x, y, z, t)*(a_g(phi(x, y, z, t))*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), z) + (1 - a_g(phi(x, y, z, t)))*(Derivative(phi(x, y, z, t), x)*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), x) + Derivative(phi(x, y, z, t), y)*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), y) + Derivative(phi(x, y, z, t), z)*Derivative(T(x, y, z, t)*rho_v(x, y, z, t), z))*Derivative(phi(x, y, z, t), z)/(Derivative(phi(x, y, z, t), x)**2 + Derivative(phi(x, y, z, t), y)**2 + Derivative(phi(x, y, z, t), z)**2 + c_n**2/W**2))), z), eps_n - c_n/W, c_n - delta_a, c_n - eps_F*F_hat*delta_a**(1/2)/0.785398163397448, delta_a - eps_leak*(ell_p - 2**(1/2)*W*ln_n)/(ell_p + 2*ell_kmax), Delta_n - 2**(1/2)*W*ln_n, dak + 0.785398163397448*c_n, dFm - 0.785398163397448*c_n/delta_a**(1/2), e_kin - 0.785398163397448*c_n*W/ell_k, f_i(x, y, z, t) - (delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*phi(x, y, z, t), f_g(x, y, z, t) - (delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))*(1 - phi(x, y, z, t)), f_r(x, y, z, t) - (1 - (delta_w + (1 - delta_w)*S_sh(psi_s(x, y, z, t)))), psi_s(x, y, z, t) - S_inv((f_i(x, y, z, t) + f_g(x, y, z, t) - delta_w)/(1 - delta_w)), phi(x, y, z, t) - f_i(x, y, z, t)/(f_i(x, y, z, t) + f_g(x, y, z, t)))",
+  "result_latex": "\\begin{aligned}&R_{\\psi_s}=\\psi_s-P_m-\\nabla\\cdot(\\ell_s^2\\nabla\\psi_s)=0,\\\\&R_\\phi=w\\tau_\\phi(T,\\rho_v)\\big(\\partial_t\\phi+G_{lim}(\\partial_t\\phi,\\rho_v,T)\\big)-\\nabla\\cdot(\\psi W^2\\nabla\\phi)+\\psi f'(\\phi)-\\psi\\lambda_cg'(\\phi)U-\\sqrt2W\\cos\\theta\\,\\phi(1-\\phi)|\\nabla\\psi|=0,\\\\&R_m=-\\partial_t\\big[w(\\rho_i\\phi+a_g\\rho_v)\\big]-\\nabla\\cdot(\\psi\\mathbf J)=0,\\quad R_e=-\\partial_t\\big[C(T-T_0)+L_{sub}wa_g\\rho_v\\big]-\\nabla\\cdot\\big(-k\\nabla T+L_{sub}\\psi\\mathbf J\\big)=0,\\\\&\\mathbf J=-\\frac{D_v(T)}{T}\\Big[a_g\\mathbf I+(1-a_g)\\frac{\\nabla\\phi\\otimes\\nabla\\phi}{|\\nabla\\phi|^2+\\epsilon_n^2}\\Big]\\nabla(\\rho_vT),\\quad\\epsilon_n=\\frac{c_n}{W},\\ c_n=\\delta_a,\\\\&\\sqrt{\\tfrac{2}{\\delta_a}}e^{-(\\ell_p-\\delta_a(\\ell_p+2\\ell_{k,max})/\\epsilon_{leak})/(\\sqrt2W)}\\le c_n\\le\\frac{4\\epsilon_F\\hat F\\sqrt{\\delta_a}}{\\pi},\\quad\\delta_a\\le\\epsilon_{leak}\\frac{\\ell_p-\\Delta_n}{\\ell_p+2\\ell_{k,max}},\\ \\Delta_n=\\sqrt2W\\ln\\frac{\\sqrt2}{c_n\\sqrt{\\delta_a}},\\\\&\\delta a_k=-\\frac{\\pi c_n}{4},\\ \\delta F_-=\\frac{\\pi c_n}{4\\sqrt{\\delta_a}},\\ e_{kin}=\\frac{\\pi c_nW}{4\\ell_k},\\quad f_i=w\\phi,\\ f_g=w(1-\\phi),\\ f_r=1-w,\\ \\psi_s=S_m^{-1}\\Big(\\frac{f_i+f_g-\\delta_w}{1-\\delta_w}\\Big),\\ \\phi=\\frac{f_i}{f_i+f_g}\\end{aligned}",
+  "symbols": [
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "field phi(x,y,z,t): ice phase field, 1 in ice, 0 in gas (S050); 0 inside grains",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "field rho_v(x,y,z,t): vapor density per unit gas volume (S050); frozen at its initial value inside grains",
+      "units": "kg m^-3",
+      "typical": 6e-07
+    },
+    {
+      "name": "T",
+      "latex": "T",
+      "meaning": "field T(x,y,z,t): temperature",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "psi_s",
+      "latex": "\\psi_s",
+      "meaning": "field psi_s(x,y,z,t): smoothed pore indicator of S050 S1, time independent",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "pore_mask",
+      "latex": "P_m",
+      "meaning": "geometry input pore_mask(x,y,z): 1 in pore, 0 in grain",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "S_sh",
+      "latex": "S_m(\\psi_s)",
+      "meaning": "clamped sharpening of psi_s (S050 S1, product form S071 S14); psi = S_sh(psi_s)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "S_inv",
+      "latex": "S_m^{-1}",
+      "meaning": "inverse of S_sh on [0,1]: 0.5 (2 Min(q,1/2))^(1/m) + 1/2 - 0.5 (2 - 2 Max(q,1/2))^(1/m) (S071 S14)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "psi",
+      "latex": "\\psi",
+      "meaning": "sharpened wall indicator S_m(psi_s) (S050)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "w_wt",
+      "latex": "w",
+      "meaning": "pore weight delta_w + (1 - delta_w) psi (S050)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "delta_w",
+      "latex": "\\delta_w",
+      "meaning": "storage-weight floor (S050), 1e-6",
+      "units": "1",
+      "typical": 1e-06
+    },
+    {
+      "name": "ell_s",
+      "latex": "\\ell_s",
+      "meaning": "smoothing length of psi_s (S050), 0.643 um",
+      "units": "m",
+      "typical": 6.43e-07
+    },
+    {
+      "name": "W",
+      "latex": "W",
+      "meaning": "ice-gas interface width (S050 value rule W = h = 0.16518 um)",
+      "units": "m",
+      "typical": 1.6518e-07
+    },
+    {
+      "name": "a_g",
+      "latex": "a_g(\\phi)",
+      "meaning": "floored, clamped gas factor delta_a + (1 - delta_a) Min(Max(1 - phi, 0), 1) (S071 S1)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "delta_a",
+      "latex": "\\delta_a",
+      "meaning": "floor of the gas factor (S071), 1e-5",
+      "units": "1",
+      "typical": 1e-05
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v(T)",
+      "meaning": "vapor diffusivity in air, 0.2178e-4 m^2/s (T/273.15)^1.81 at 1 atm, Massman 1998, claims massman_1998_f7c2-c001 and -c007 (via S071)",
+      "units": "m^2 s^-1",
+      "typical": 1.16e-05
+    },
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}(T)",
+      "meaning": "saturation vapor density over flat ice, Murphy and Koop 2005 Eq. (7), claim murphy_2005_322a-c001 (via S071)",
+      "units": "kg m^-3",
+      "typical": 6.1e-07
+    },
+    {
+      "name": "tau_phi",
+      "latex": "\\tau_\\phi(T,\\rho_v)",
+      "meaning": "phase-field relaxation time tau_S041(T)/Q(s_bar) (S050 S2), unchanged",
+      "units": "s",
+      "typical": 240000
+    },
+    {
+      "name": "G_lim",
+      "latex": "G_{lim}(\\partial_t\\phi,\\rho_v,T)",
+      "meaning": "growth limiter of S039/S050, Max(0, eps_v rho_vs(T)/rho_v - 1) Max(d_t phi, 0); its argument is now the time derivative of phi itself (in F_0)",
+      "units": "s^-1",
+      "typical": 0
+    },
+    {
+      "name": "eps_v",
+      "latex": "\\epsilon_v",
+      "meaning": "limiter threshold of S039 (1e-3)",
+      "units": "1",
+      "typical": 0.001
+    },
+    {
+      "name": "lam_c",
+      "latex": "\\lambda_c(T)",
+      "meaning": "coupling constant sqrt2 W/(6 d_0(T)) (S041 S11)",
+      "units": "1",
+      "typical": 29
+    },
+    {
+      "name": "cos_theta",
+      "latex": "\\cos\\theta",
+      "meaning": "cosine of the prescribed contact angle (run condition)",
+      "units": "1",
+      "typical": 0
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "ice density (parameters.json)",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "c_i",
+      "latex": "c_i",
+      "meaning": "ice specific heat (parameters.json)",
+      "units": "J kg^-1 K^-1",
+      "typical": 1960
+    },
+    {
+      "name": "C_g",
+      "latex": "C_g",
+      "meaning": "volumetric heat capacity of pore air at T_0 (S038/S050)",
+      "units": "J m^-3 K^-1",
+      "typical": 1908
+    },
+    {
+      "name": "c_r",
+      "latex": "c_r",
+      "meaning": "grain specific heat (parameters.json)",
+      "units": "J kg^-1 K^-1",
+      "typical": 840
+    },
+    {
+      "name": "rho_r",
+      "latex": "\\rho_r",
+      "meaning": "grain density (parameters.json)",
+      "units": "kg m^-3",
+      "typical": 2900
+    },
+    {
+      "name": "k_i",
+      "latex": "k_i",
+      "meaning": "ice conductivity (parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 2.29
+    },
+    {
+      "name": "k_a",
+      "latex": "k_a",
+      "meaning": "air conductivity (parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 0.02
+    },
+    {
+      "name": "k_r",
+      "latex": "k_r",
+      "meaning": "grain conductivity (parameters.json)",
+      "units": "W m^-1 K^-1",
+      "typical": 1.7
+    },
+    {
+      "name": "C_v",
+      "latex": "C",
+      "meaning": "volumetric heat capacity w phi rho_i c_i + w(1-phi) C_g + (1-w) rho_r c_r (S050)",
+      "units": "J m^-3 K^-1",
+      "typical": 1000000
+    },
+    {
+      "name": "k_v",
+      "latex": "k",
+      "meaning": "conductivity w phi k_i + w(1-phi) k_a + (1-w) k_r (S050)",
+      "units": "W m^-1 K^-1",
+      "typical": 1.2
+    },
+    {
+      "name": "T_0",
+      "latex": "T_0",
+      "meaning": "run temperature and energy reference (S050)",
+      "units": "K",
+      "typical": 200
+    },
+    {
+      "name": "L_sub",
+      "latex": "L_{sub}",
+      "meaning": "latent heat of sublimation (parameters.json)",
+      "units": "J kg^-1",
+      "typical": 2830000
+    },
+    {
+      "name": "m_w",
+      "latex": "m_w",
+      "meaning": "mass of a water molecule (parameters.json)",
+      "units": "kg",
+      "typical": 2.9915e-26
+    },
+    {
+      "name": "k_B",
+      "latex": "k_B",
+      "meaning": "Boltzmann constant (parameters.json)",
+      "units": "J K^-1",
+      "typical": 1.380649e-23
+    },
+    {
+      "name": "J",
+      "latex": "\\mathbf J",
+      "meaning": "water flux per unit gas-weighted area, new form -(D_v/T) M grad(rho_v T); the physical flux is psi J",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-07
+    },
+    {
+      "name": "J_at",
+      "latex": "\\mathbf J_{at}",
+      "meaning": "S050/S071 anti-trapping flux sigma_v a_at W (rho_i - rho_v) phi_t grad phi/|grad phi| (removed here)",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-07
+    },
+    {
+      "name": "F_E",
+      "latex": "\\mathbf F_E",
+      "meaning": "physical energy flux -k grad T + L_sub psi J",
+      "units": "W m^-2",
+      "typical": 1
+    },
+    {
+      "name": "M_mob",
+      "latex": "\\mathbf M",
+      "meaning": "dimensionless vapor mobility tensor a_g I + (1 - a_g) grad phi grad phi/(|grad phi|^2 + eps_n^2)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "M_n",
+      "latex": "M_n",
+      "meaning": "eigenvalue of M along grad phi: a_g + (1 - a_g) r_n",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "r_n",
+      "latex": "r_n",
+      "meaning": "gradient factor |grad phi|^2/(|grad phi|^2 + eps_n^2)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "t_vec",
+      "latex": "\\mathbf t",
+      "meaning": "any unit vector perpendicular to grad phi (tangent to the interface)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "g_vec",
+      "latex": "\\mathbf g",
+      "meaning": "driving gradient grad(rho_v T)",
+      "units": "kg m^-4 K",
+      "typical": 0.001
+    },
+    {
+      "name": "H_hess",
+      "latex": "\\nabla\\nabla\\rho_v",
+      "meaning": "Hessian of rho_v at a first zero of rho_v",
+      "units": "kg m^-5",
+      "typical": 1
+    },
+    {
+      "name": "c_n",
+      "latex": "c_n",
+      "meaning": "dimensionless regularization of the normal projector, eps_n W; value rule c_n = delta_a = 1e-5",
+      "units": "1",
+      "typical": 1e-05
+    },
+    {
+      "name": "eps_n",
+      "latex": "\\epsilon_n",
+      "meaning": "gradient floor of the normal projector, c_n/W (60.5 m^-1 at the value rule)",
+      "units": "m^-1",
+      "typical": 60.5
+    },
+    {
+      "name": "eps_F",
+      "latex": "\\epsilon_F",
+      "meaning": "allowed relative change of the ice-side integral F_- (interface jump), 0.01 (A4)",
+      "units": "1",
+      "typical": 0.01
+    },
+    {
+      "name": "F_hat",
+      "latex": "\\hat F",
+      "meaning": "S041 S7 integral (sqrt2/2) ln 2 = 0.4901",
+      "units": "1",
+      "typical": 0.4901
+    },
+    {
+      "name": "F_p",
+      "latex": "F_+",
+      "meaning": "gas-side matching integral of the shape function s, int_0^inf (1 - s) d eta",
+      "units": "1",
+      "typical": 0.4901
+    },
+    {
+      "name": "F_m",
+      "latex": "F_-",
+      "meaning": "ice-side matching integral int_-inf^0 s d eta",
+      "units": "1",
+      "typical": 0.4926
+    },
+    {
+      "name": "s_shape",
+      "latex": "s(\\eta)",
+      "meaning": "shape of the first-order inner vapor gradient, (1 - phi_0)/M_n; S041 target 1 - phi_0",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "G_int",
+      "latex": "G(\\eta)",
+      "meaning": "integral of s from 0 to eta",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "eta",
+      "latex": "\\eta",
+      "meaning": "inner coordinate r/W, from ice into gas",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "r_c",
+      "latex": "r",
+      "meaning": "signed distance along the interface normal, from ice into gas",
+      "units": "m",
+      "typical": 1e-07
+    },
+    {
+      "name": "phi_0",
+      "latex": "\\phi_0",
+      "meaning": "leading-order inner profile 1/(1 + exp(sqrt2 eta)) (S041 S3)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "J_r",
+      "latex": "J_r",
+      "meaning": "normal component of the total water flux in the inner region",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-07
+    },
+    {
+      "name": "J_atr",
+      "latex": "J_{at,r}",
+      "meaning": "normal component of the S071 anti-trapping flux in the inner region",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-07
+    },
+    {
+      "name": "v_n",
+      "latex": "v_n",
+      "meaning": "normal velocity of the ice surface, positive for growth",
+      "units": "m s^-1",
+      "typical": 1e-09
+    },
+    {
+      "name": "g_p",
+      "latex": "g'(\\phi)",
+      "meaning": "tilt derivative 30 phi^2 (1-phi)^2 (S039)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "f_p",
+      "latex": "f'(\\phi)",
+      "meaning": "double-well derivative 2 phi (1-phi)(1-2 phi) (S039)",
+      "units": "1",
+      "typical": 0.1
+    },
+    {
+      "name": "U",
+      "latex": "U",
+      "meaning": "supersaturation rho_v/rho_vs - 1",
+      "units": "1",
+      "typical": 0.005
+    },
+    {
+      "name": "a_at",
+      "latex": "a_{at}",
+      "meaning": "S050 anti-trapping coefficient 1/sqrt2 (no longer used in the model)",
+      "units": "1",
+      "typical": 0.7071
+    },
+    {
+      "name": "sigma_v",
+      "latex": "\\sigma_v",
+      "meaning": "S050 vapor-availability factor of the anti-trapping flux (no longer used)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "a_k",
+      "latex": "a_k",
+      "meaning": "thin-interface kinetic constant 0.5539003 (S041 S9), kept in tau_phi",
+      "units": "1",
+      "typical": 0.5539
+    },
+    {
+      "name": "a_kp",
+      "latex": "a_k'",
+      "meaning": "kinetic constant the new flux actually produces, a_k - pi c_n/4",
+      "units": "1",
+      "typical": 0.5539
+    },
+    {
+      "name": "dak",
+      "latex": "\\delta a_k",
+      "meaning": "change of the kinetic constant, -pi c_n/4 (-7.85e-6)",
+      "units": "1",
+      "typical": -7.85e-06
+    },
+    {
+      "name": "dFm",
+      "latex": "\\delta F_-",
+      "meaning": "change of the ice-side integral F_-, pi c_n/(4 sqrt delta_a) (2.48e-3)",
+      "units": "1",
+      "typical": 0.00248
+    },
+    {
+      "name": "e_kin",
+      "latex": "e_{kin}",
+      "meaning": "bound on the relative Hertz-Knudsen coefficient error, pi c_n W/(4 ell_k)",
+      "units": "1",
+      "typical": 1.3e-08
+    },
+    {
+      "name": "beta_sub",
+      "latex": "\\beta_{sub}",
+      "meaning": "Hertz-Knudsen coefficient sqrt(2 pi m_w/(k_B T))/alpha_c",
+      "units": "s m^-1",
+      "typical": 8.4
+    },
+    {
+      "name": "delta_beta",
+      "latex": "\\delta\\beta",
+      "meaning": "error of the recovered Hertz-Knudsen coefficient",
+      "units": "s m^-1",
+      "typical": 1e-07
+    },
+    {
+      "name": "ell_k",
+      "latex": "\\ell_k",
+      "meaning": "local kinetic length beta_sub D_v",
+      "units": "m",
+      "typical": 9.8e-05
+    },
+    {
+      "name": "ell_kmax",
+      "latex": "\\ell_{k,max}",
+      "meaning": "largest kinetic length over the ranges, at 273.15 K and alpha_c = 1e-4: 1.538e-3 m (S071)",
+      "units": "m",
+      "typical": 0.001538
+    },
+    {
+      "name": "alpha_c",
+      "latex": "\\alpha_c",
+      "meaning": "condensation coefficient (run condition, 1e-4 to 1)",
+      "units": "1",
+      "typical": 0.001
+    },
+    {
+      "name": "ell_p",
+      "latex": "\\ell_p",
+      "meaning": "ice thickness a leak crosses, 10 um (S071 A6)",
+      "units": "m",
+      "typical": 1e-05
+    },
+    {
+      "name": "eps_leak",
+      "latex": "\\epsilon_{leak}",
+      "meaning": "allowed leak conductance ratio, 0.01 (S071 A6)",
+      "units": "1",
+      "typical": 0.01
+    },
+    {
+      "name": "ln_n",
+      "latex": "\\ln\\frac{\\sqrt2}{c_n\\sqrt{\\delta_a}}",
+      "meaning": "natural log of sqrt2/(c_n sqrt(delta_a)); 17.62 at c_n = delta_a = 1e-5",
+      "units": "1",
+      "typical": 17.62
+    },
+    {
+      "name": "Delta_n",
+      "latex": "\\Delta_n",
+      "meaning": "shortening of an ice slab's leak-resisting core by the two tails, sqrt2 W ln_n (4.115 um)",
+      "units": "m",
+      "typical": 4.115e-06
+    },
+    {
+      "name": "d_star",
+      "latex": "d^*",
+      "meaning": "depth into ice where M_n falls to delta_a, (W/sqrt2) ln_n (2.06 um = 12.5 W)",
+      "units": "m",
+      "typical": 2.06e-06
+    },
+    {
+      "name": "u_t",
+      "latex": "u",
+      "meaning": "ice-tail variable 1 - phi_0",
+      "units": "1",
+      "typical": 0.001
+    },
+    {
+      "name": "L_eff",
+      "latex": "L_{eff}",
+      "meaning": "effective leak-resisting length of an ice slab",
+      "units": "m",
+      "typical": 5.9e-06
+    },
+    {
+      "name": "r_leak",
+      "latex": "r_{leak}",
+      "meaning": "leak conductance of an ice slab relative to a gas gap with Hertz-Knudsen faces",
+      "units": "1",
+      "typical": 0.005
+    },
+    {
+      "name": "ell_pmin",
+      "latex": "\\ell_{p,min}",
+      "meaning": "thinnest ice whose leak is at most eps_leak",
+      "units": "m",
+      "typical": 7.2e-06
+    },
+    {
+      "name": "P_def",
+      "latex": "P_{def}",
+      "meaning": "pore-averaged phase-change rate (1/V_p) int w |d_t phi| dV (S071), now evaluated from d_t phi",
+      "units": "s^-1",
+      "typical": 0.0001
+    },
+    {
+      "name": "V_p",
+      "latex": "V_p",
+      "meaning": "pore volume, integral of w (S071)",
+      "units": "m^3",
+      "typical": 3e-13
+    },
+    {
+      "name": "f_i",
+      "latex": "f_i",
+      "meaning": "output field f_i(x,y,z,t): ice volume fraction per total volume",
+      "units": "1",
+      "typical": 0.4
+    },
+    {
+      "name": "f_g",
+      "latex": "f_g",
+      "meaning": "output field f_g(x,y,z,t): gas volume fraction per total volume",
+      "units": "1",
+      "typical": 0.3
+    },
+    {
+      "name": "f_r",
+      "latex": "f_r",
+      "meaning": "output field f_r(x,y,z,t): grain volume fraction",
+      "units": "1",
+      "typical": 0.3
+    },
+    {
+      "name": "rho_v0",
+      "latex": "\\rho_{v,0}",
+      "meaning": "initial vapor density field (input)",
+      "units": "kg m^-3",
+      "typical": 6e-07
+    },
+    {
+      "name": "nu",
+      "latex": "\\boldsymbol\\nu",
+      "meaning": "outward unit normal of the domain boundary",
+      "units": "1",
+      "typical": 1
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Why the rate field cannot simply be eliminated",
+      "why": "In the S071 water flux, the anti-trapping term carries $\\partial_t\\phi$, which may not appear in $F_1$. Solving $R_\\phi$ for $\\partial_t\\phi$ (limiter inactive) brings in $\\nabla\\cdot(\\psi W^2\\nabla\\phi)$, a second derivative, which $F_1$ may not hold either. So the anti-trapping term itself has to be replaced by a flux built from fields and first gradients.",
+      "from": [
+        "given",
+        "A2"
+      ],
+      "operation": "solve $R_\\phi=0$ for $\\partial_t\\phi$ with $G_{lim}=0$",
+      "latex": "\\mathbf J_{at}=\\sigma_va_{at}W(\\rho_i-\\rho_v)\\,\\partial_t\\phi\\,\\frac{\\nabla\\phi}{|\\nabla\\phi|},\\qquad\\partial_t\\phi=\\frac{\\nabla\\cdot(\\psi W^2\\nabla\\phi)-\\psi f'(\\phi)+\\psi\\lambda_cg'(\\phi)U+\\sqrt2W\\cos\\theta\\,\\phi(1-\\phi)|\\nabla\\psi|}{w\\tau_\\phi}",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1: d_t phi from R_phi = (-G*tau*w + 30*U*lam*psi*(phi(x, t) - 1)**2*phi(x, t)**2 + W**2*psi*Derivative(phi(x, t), (x, 2)) - 4*psi*phi(x, t)**3 + 6*psi*phi(x, t)**2 - 2*psi*phi(x, t))/(tau*w) ; contains d_xx phi: True"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Total normal flux in the inner region",
+      "why": "In the moving inner frame of S041 ($\\partial_t\\to-v_n\\partial_r$), I integrate the water balance from the ice side, where the flux vanishes. The total normal flux is then fixed by the storage alone, whatever way it is split between diffusion and anti-trapping. This is the quantity both formulations must share.",
+      "from": [
+        "given",
+        "A2",
+        "A3"
+      ],
+      "operation": "integrate $-\\partial_tS-\\partial_rJ_r=0$ from $r=-\\infty$ for a traveling profile",
+      "latex": "J_r=v_n\\big(S-S_{ice}\\big)=-v_n(1-\\phi_0)\\big(\\rho_i-(1-\\delta_a)\\rho_v\\big)",
+      "check": {
+        "function": "check_s2",
+        "printed": "S2: -d_t S - d_r J = 0 ; J - target = 0"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Target vapor profile set by anti-trapping",
+      "why": "With $a_{at}=1/\\sqrt2$, $\\partial_t\\phi=\\sqrt2v_n\\phi_0(1-\\phi_0)/W$ and $\\nabla\\phi/|\\nabla\\phi|=-\\mathbf e_r$, the anti-trapping part of $J_r$ is computed explicitly. The rest is the diffusive part, which fixes the inner vapor gradient. This gradient is the S041 S5/S6 profile that gives $a_k$ and $F_+=F_-$.",
+      "from": [
+        "S2",
+        "given",
+        "A3"
+      ],
+      "operation": "subtract $J_{at,r}$ from S2 and divide by $-D_va_g$ ($\\delta_a\\to0$, $T$ uniform across the interface)",
+      "latex": "J_{at,r}=-(\\rho_i-\\rho_v)v_n\\phi_0(1-\\phi_0),\\qquad\\frac1T\\partial_r(\\rho_vT)=\\frac{v_n(\\rho_i-\\rho_v)}{D_v}(1-\\phi_0)",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: J_at = p*v*(p - 1)*(rho_i - rho_v) ; J_d(delta_a=0) = -v*(p - 1)**2*(rho_i - rho_v) ; d_r rho_v - v(rho_i-rho_v)(1-phi0)/D = 0"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "New flux: diffusion enhanced along the interface normal",
+      "why": "S3 says the anti-trapping term acts exactly like raising the normal vapor mobility from $a_g$ to 1 inside the interface. I write that directly: the mobility tensor $\\mathbf M$ keeps $a_g$ along the interface and raises it toward 1 across it. The normal projector is regularized with $\\epsilon_n=c_n/W$, so the enhancement switches off in bulk ice and gas. It uses only fields and first gradients, and it needs no $\\phi_t$, $\\sigma_v$ or $a_{at}$.",
+      "from": [
+        "S3",
+        "A2"
+      ],
+      "operation": "replace $\\mathbf J_{at}$ by a normal mobility; compute the eigenvalues of $\\mathbf M$",
+      "latex": "\\mathbf J=-\\frac{D_v(T)}{T}\\mathbf M\\nabla(\\rho_vT),\\quad\\mathbf M=a_g\\mathbf I+(1-a_g)\\frac{\\nabla\\phi\\otimes\\nabla\\phi}{|\\nabla\\phi|^2+\\epsilon_n^2},\\quad\\mathbf M\\mathbf t=a_g\\mathbf t,\\ M_n=a_g+(1-a_g)r_n,\\ r_n=\\frac{|\\nabla\\phi|^2}{|\\nabla\\phi|^2+\\epsilon_n^2}",
+      "check": {
+        "function": "check_s4",
+        "printed": "S4: eigenvalues [a, (a*epsilon_n**2 + g_x**2 + g_y**2)/(epsilon_n**2 + g_x**2 + g_y**2)] ; M t - a t = [0, 0] ; normal eigenvalue (a*epsilon_n**2 + g_x**2 + g_y**2)/(epsilon_n**2 + g_x**2 + g_y**2) ; M(a_g=1) - I = [0, 0, 0, 0]"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Inner profile with the new flux equals the S041 profile",
+      "why": "Dividing the total flux of S2 by $-D_vM_n$ gives the inner gradient of the new model. Where $r_n=1$ we have $M_n=1$, and it is the S3 profile times $1+\\delta_a\\rho_v/(\\rho_i-\\rho_v)$, a factor within $5\\times10^{-11}$ of 1. So at first order in $Wv_n/D_v$ the new flux reproduces anti-trapping.",
+      "from": [
+        "S2",
+        "S4",
+        "A3"
+      ],
+      "operation": "divide S2 by $-D_vM_n$; set $M_n=1$",
+      "latex": "\\frac1T\\partial_r(\\rho_vT)=\\frac{v_n(1-\\phi_0)\\big(\\rho_i-(1-\\delta_a)\\rho_v\\big)}{D_vM_n}\\ \\overset{M_n=1}{=}\\ \\frac{v_n(\\rho_i-\\rho_v)(1-\\phi_0)}{D_v}\\Big(1+\\frac{\\delta_a\\rho_v}{\\rho_i-\\rho_v}\\Big)",
+      "check": {
+        "function": "check_s5",
+        "printed": "S5: d_r rho_v = -v*(p - 1)*(rho_i + rho_v*(delta_a - 1))/(D*M_n) ; (M_n=1, delta_a=0) minus S3 target = 0 ; relative change from delta_a with M_n=1 = delta_a*rho_v/(rho_i - rho_v)"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Thin-interface integrals with the regularization",
+      "why": "With $r_n<1$ the shape is $s=(1-\\phi_0)/M_n$. I recompute the S041 matching integrals and the solvability integral. On the gas tail $1-r_n\\approx c_n^2/(2\\phi_0^2+c_n^2)$ gives $\\int\\phi_0(1-r_n)d\\eta=\\pi c_n/4$. On the ice tail $M_n\\approx\\delta_a+2u^2/c_n^2$ gives $\\tfrac{1}{\\sqrt2}\\int du/(\\delta_a+2u^2/c_n^2)=\\pi c_n/(4\\sqrt{\\delta_a})$. The solvability integral does not change ($10^{-15}$).",
+      "from": [
+        "S5",
+        "A3"
+      ],
+      "operation": "numerical quadrature of $F_+$, $F_-$ and $\\int g'\\phi_0'G\\,d\\eta$; leading-order tail integrals",
+      "latex": "F_+=\\hat F-\\frac{\\pi c_n}{4},\\quad F_-=\\hat F+\\frac{\\pi c_n}{4\\sqrt{\\delta_a}},\\quad a_k'=F_+-\\int g'(\\phi_0)\\phi_0'G\\,d\\eta=a_k-\\frac{\\pi c_n}{4}",
+      "check": {
+        "function": "check_s6",
+        "printed": "S6: target (S041) Fp=0.49012907 Fm=0.49012907 IG=-0.06377124 a_k=0.55390031 ; S071 anti-trapping with delta_a: Fp=0.49013397 Fm=0.49005256 a_k=0.55390585 ; c_n=1e-05: Fp-F=-7.854e-06 (-pi c/4=-7.854e-06) Fm-F=2.4819e-03 (pi c/(4 sqrt da)=2.4836e-03) IG-IG0=4.9e-16 a_k-0.5539003=-7.842e-06 ; c_n=1e-06: Fp-F=-7.842e-07, Fm-F=2.4835e-04 (2.4836e-04) ; c_n=1e-04: Fm-F=2.4661e-02 (2.4836e-02)"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Surface diffusion, stretching and heat results unchanged",
+      "why": "Along the interface the mobility is still $a_g$, and the storage is unchanged. So the S041 S14 excesses (surface diffusion, stretching) are still zero. The energy residual minus $L_{sub}$ times the water residual contains no $\\mathbf J$ at all, so the S042 heat results (latent balance, $\\Delta T_W$, $\\delta T_{GT}$) hold for the new flux unchanged.",
+      "from": [
+        "S4",
+        "given"
+      ],
+      "operation": "evaluate the tangential excess; subtract $L_{sub}R_m$ from $R_e$ with an arbitrary flux",
+      "latex": "\\mathbf M\\mathbf t=a_g\\mathbf t,\\ \\int\\big[(1-\\phi_0)-\\Theta(\\eta)\\big]d\\eta=0;\\qquad R_e-L_{sub}R_m=-\\partial_t[C(T-T_0)]+L_{sub}\\rho_i\\partial_t(w\\phi)+\\nabla\\cdot(k\\nabla T)",
+      "check": {
+        "function": "check_s7",
+        "printed": "S7: (R_e - L_sub R_m) - [conduction + latent source] = 0 ; J present: False ; tangential excess Q+ + Q- = -1.6653345369377348e-16"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "4.8: vapor positivity without a sigma_v factor",
+      "why": "At a first zero of $\\rho_v$ ($\\rho_v=0$, $\\nabla\\rho_v=0$), the divergence of the new flux reduces to $-\\psi D_v\\mathbf M:\\nabla\\nabla\\rho_v$. $\\mathbf M$ is positive semidefinite (S4) and the Hessian is too, so this term is non-positive and the vapor storage rate is non-negative. $G_{lim}$ forces $\\partial_t\\phi\\le0$ there (S050 S7). So the S050/S071 positivity argument holds without $\\sigma_v$.",
+      "from": [
+        "S4",
+        "given"
+      ],
+      "operation": "evaluate $\\nabla\\cdot(\\psi\\mathbf J)$ at a first zero; trace inequality for PSD matrices",
+      "latex": "wa_g\\partial_t\\rho_v\\big|_{\\rho_v=0,\\nabla\\rho_v=0}=-w\\rho_i\\partial_t\\phi+\\psi D_v\\,\\mathbf M:\\nabla\\nabla\\rho_v\\ge0",
+      "check": {
+        "function": "check_s8",
+        "printed": "S8: div(psi J) at a first zero minus -psi D_v (M:H) = 0 ; min over 20000 random PSD H of (M:H)/tr H = 1.703e-05 (>= 0: True)"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "4.3: conservation form kept",
+      "why": "$R_m$ and $R_e$ are still pure divergence laws. $F_1=\\psi\\mathbf J$ and $F_1=\\mathbf F_E$ are the physical fluxes, and $F_0$ holds only the time derivatives of the storages, which are unchanged. Integrating over $\\Omega$ leaves only boundary fluxes.",
+      "from": [
+        "S4",
+        "S7"
+      ],
+      "operation": "integrate over $\\Omega$ and apply the divergence theorem",
+      "latex": "\\frac{d}{dt}\\int_\\Omega w(\\rho_i\\phi+a_g\\rho_v)dV=-\\oint_{\\partial\\Omega}\\psi\\mathbf J\\cdot\\boldsymbol\\nu\\,dA,\\qquad\\frac{d}{dt}\\int_\\Omega\\big[C(T-T_0)+L_{sub}wa_g\\rho_v\\big]dV=-\\oint_{\\partial\\Omega}\\mathbf F_E\\cdot\\boldsymbol\\nu\\,dA",
+      "check": {
+        "function": "check_s9",
+        "printed": "S9: periodic sample: int d_x(psi J) = 0.00e+00 (scale 2.7e-09) ; int d_x F_E = 1.37e-11 (scale 6.1e+04)"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Rest states, and so Gibbs-Thomson, unchanged",
+      "why": "The mobility bounds the quadratic form from below by $a_g|\\mathbf g|^2$. For a closed sample at rest, multiplying $\\nabla\\cdot(\\psi\\mathbf J)=0$ by $\\rho_vT$ and integrating gives $\\mathbf g=0$ wherever $\\psi>0$. That is the same rest state as S071, where $\\phi_t=0$ removes the anti-trapping term. So the curvature (Gibbs-Thomson) result is unchanged exactly.",
+      "from": [
+        "S4",
+        "S9"
+      ],
+      "operation": "multiply by $\\rho_vT$, integrate by parts, use $\\mathbf g\\cdot\\mathbf M\\mathbf g\\ge a_g|\\mathbf g|^2$",
+      "latex": "\\int_\\Omega\\psi\\frac{D_v}{T}\\,\\mathbf g\\cdot\\mathbf M\\mathbf g\\,dV=0,\\quad\\mathbf g\\cdot\\mathbf M\\mathbf g\\ge a_g|\\mathbf g|^2\\ \\Rightarrow\\ \\mathbf g=\\nabla(\\rho_vT)=0",
+      "check": {
+        "function": "check_s10",
+        "printed": "S10: min of g.M.g / (a_g |g|^2) over 20000 random cases = 1.000000 (>= 1: True)"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "4.2: kinetic error over the full ranges of T and alpha_c",
+      "why": "$\\tau_\\phi$ keeps $a_k=0.5539003$, while the new flux produces $a_k'=a_k-\\pi c_n/4$ (S6). Inserting this in S041 S10 gives an extra kinetic term. Relative to $\\rho_i\\beta_{sub}v_n$ it is at most $e_{kin}$. At $c_n=10^{-5}$ it is $1.3\\times10^{-5}$ at $\\alpha_c=1$, 193.15 K (the worst case), $1.3\\times10^{-8}$ at $\\alpha_c=10^{-3}$, and $1.3\\times10^{-9}$ at $\\alpha_c=10^{-4}$.",
+      "from": [
+        "S6",
+        "A1",
+        "A6"
+      ],
+      "operation": "substitute $a_k'$ into S041 S10 and divide by $\\rho_i\\beta_{sub}v_n$; evaluate at 193.15, 233.15, 273.15 K and $\\alpha_c=10^{-4},10^{-3},1$",
+      "latex": "\\frac{\\delta\\beta}{\\beta_{sub}}=\\frac{\\pi c_n}{4}\\Big(1-\\frac{\\rho_v}{\\rho_i}\\Big)\\frac{W}{\\ell_k}\\le e_{kin}=\\frac{\\pi c_nW}{4\\ell_k}\\le1.33\\times10^{-5}",
+      "check": {
+        "function": "check_s11",
+        "printed": "S11: T=193.15 a=1e-04 W/ell_k=1.691e-04 e_kin<=1.33e-09 ; T=193.15 a=1e-03 e_kin<=1.33e-08 ; T=193.15 a=1e+00 W/ell_k=1.691e+00 e_kin<=1.33e-05 ; T=233.15 a=1e-03 e_kin<=1.04e-08 ; a=1e+00 1.04e-05 ; T=273.15 a=1e-04 8.44e-10 ; a=1e-03 8.44e-09 ; a=1e+00 8.44e-06 ; max 1.33e-05"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "Ice-side interface jump over the ranges",
+      "why": "The jump between the ice-side and gas-side extrapolated vapor densities is $(\\rho_i-\\rho_v)(v_nW/D_v)(F_--F_+)$. Relative to the kinetic departure $\\rho_i\\beta_{sub}v_n$, it equals $(F_--F_+)W/\\ell_k$. At $c_n=\\delta_a$, $\\delta F_-/\\hat F=5.1\\times10^{-3}$. The jump is $4.2\\times10^{-3}$ of the kinetic departure at $\\alpha_c=1$ (193.15 K), $4.2\\times10^{-6}$ at $\\alpha_c=10^{-3}$, and $4\\times10^{-7}$ at $\\alpha_c=10^{-4}$. It lies on the ice side, where vapor has no physical meaning, and the gas-side condition (S11) is not affected.",
+      "from": [
+        "S6",
+        "A1",
+        "A6"
+      ],
+      "operation": "match the inner solution on both sides (S041 S7) and divide by $\\rho_i\\beta_{sub}v_n$",
+      "latex": "\\frac{|\\rho_v^{ice}(0)-\\rho_v^{gas}(0)|}{\\rho_i\\beta_{sub}v_n}=(F_--F_+)\\Big(1-\\frac{\\rho_v}{\\rho_i}\\Big)\\frac{W}{\\ell_k}\\approx\\frac{\\pi c_n}{4\\sqrt{\\delta_a}}\\frac{W}{\\ell_k}\\le4.2\\times10^{-3}",
+      "check": {
+        "function": "check_s12",
+        "printed": "S12: dF_-/F_hat = 5.067e-03 ; T=193.15 a=1e-04 jump/(rho_i beta v)=4.20e-07 ; a=1e-03 4.20e-06 ; a=1e+00 4.20e-03 ; T=233.15: 3.28e-07, 3.28e-06, 3.28e-03 ; T=273.15: 2.67e-07, 2.67e-06, 2.67e-03"
+      }
+    },
+    {
+      "id": "S13",
+      "title": "Leak through ice with the enhanced tails",
+      "why": "In the ice tail $u=1-\\phi_0\\approx e^{-\\sqrt2d/W}$, so $M_n\\approx\\delta_a+2u^2/c_n^2$ for $c_n\\ll\\sqrt{2\\delta_a}$. The core stays at $\\delta_a$ only beyond the depth $d^*$ where $2u^2/c_n^2=\\delta_a$. So each tail shortens the S071 slab by $d^*$ instead of $(W/\\sqrt2)\\ln(1/\\delta_a)$. A numerical slab confirms $\\Delta_n$ to $10^{-4}$ relative for $c_n\\le10^{-5}$. At $c_n=\\delta_a=10^{-5}$, $\\Delta_n=4.12\\,\\mu$m (S071: 2.69 $\\mu$m), and the worst leak at $\\ell_p=10\\,\\mu$m is $5.2\\times10^{-3}<\\epsilon_{leak}$.",
+      "from": [
+        "S4",
+        "A5",
+        "A6"
+      ],
+      "operation": "integrate $\\delta_a\\int dx/M_n$ across a slab; dominant balance in the tails",
+      "latex": "L_{eff}=\\ell_p-\\Delta_n,\\quad\\Delta_n=2d^*=\\sqrt2W\\ln\\frac{\\sqrt2}{c_n\\sqrt{\\delta_a}},\\quad r_{leak}=\\delta_a\\frac{\\ell_p+2\\ell_k}{\\ell_p-\\Delta_n}\\le5.24\\times10^{-3}",
+      "check": {
+        "function": "check_s13",
+        "printed": "S13: S071 (a_g only): shortening 2.6894e-06 vs sqrt2 W ln(1/da) 2.6894e-06 ; c_n=1e-03: shortening 3.0776e-06 formula 3.0393e-06 ; c_n=1e-05: shortening 4.1155e-06 formula 4.1151e-06 ; c_n=1e-07: 5.1908e-06 vs 5.1909e-06 ; c_n=1e-09: 6.2666e-06 vs 6.2666e-06 ; ln_n = 17.616, Delta_n = 4.1151e-06 m ; T=273.15 a=1e-04 r_leak=5.24e-03 da_bound=1.91e-05 lp_min=7.20e-06 ; T=193.15 a=1e-04 r_leak=3.34e-03 lp_min=6.07e-06 ; T=273.15 a=1e-03 r_leak=5.40e-04 lp_min=4.43e-06 ; a=1: r_leak=1.75e-05 lp_min=4.12e-06"
+      }
+    },
+    {
+      "id": "S14",
+      "title": "Bounds and value rule for c_n; no new length",
+      "why": "The upper bound comes from $\\delta F_-\\le\\epsilon_F\\hat F$ (S6, A4). The lower bound comes from $r_{leak}\\le\\epsilon_{leak}$ at $\\ell_{k,max}$ (S13). Together they give $6.2\\times10^{-11}\\le c_n\\le1.97\\times10^{-5}$. I take $c_n=\\delta_a=10^{-5}$, a factor 2 inside the upper bound. $\\epsilon_n=c_n/W$ scales with $W$, so there is no new numerical length: the mesh rule $h=W$ resolves it, and the S048/S049 bounds on $W$, $\\xi_g$, $\\ell_s$ are unchanged, because $a_k$ moves by only $7.9\\times10^{-6}$.",
+      "from": [
+        "S6",
+        "S13",
+        "A4",
+        "A5"
+      ],
+      "operation": "solve $\\delta F_-\\le\\epsilon_F\\hat F$ and $r_{leak}(\\ell_{k,max})\\le\\epsilon_{leak}$ for $c_n$",
+      "latex": "\\sqrt{\\frac{2}{\\delta_a}}\\exp\\Big(-\\frac{\\ell_p-\\delta_a(\\ell_p+2\\ell_{k,max})/\\epsilon_{leak}}{\\sqrt2W}\\Big)=6.2\\times10^{-11}\\le c_n\\le\\frac{4\\epsilon_F\\hat F\\sqrt{\\delta_a}}{\\pi}=1.97\\times10^{-5},\\quad c_n=\\delta_a,\\ \\epsilon_n=\\frac{c_n}{W}",
+      "check": {
+        "function": "check_s14",
+        "printed": "S14: ell_kmax=1.5376e-03 ; c_n upper = 1.973e-05 (numeric dF_-/F_hat there = 0.0100) ; c_n lower = 6.24e-11 ; value c_n = 1e-05 within: True"
+      }
+    },
+    {
+      "id": "S15",
+      "title": "Which S071 items change",
+      "why": "The storages are identical, so the S071 chain-rule defect, and with it $\\tau_{acc}$, $\\tau_{ro}$, $\\tau_m$, $f_s$, $E_{past}$ and $\\eta_{ceil}$, are unchanged. $\\epsilon_\\rho$ and $f_{th}$ do not involve the flux, so they are unchanged. $\\delta_a=10^{-5}$ is kept; its upper bound now uses $\\Delta_n$ (1.91e-5 at the worst case, was 2.37e-5), and its lower bound is unchanged. $P_{def}$ keeps its definition, with $\\phi_t$ read as $\\partial_t\\phi$. $G_{lim}$ keeps its form with $\\partial_t\\phi$ in $F_0$, which the format allows, and $w\\tau_\\phi(\\partial_t\\phi+G_{lim})$ stays nondecreasing in $\\partial_t\\phi$.",
+      "from": [
+        "S4",
+        "S13",
+        "A2",
+        "A7"
+      ],
+      "operation": "compare the new storage with S071's; recompute the chain-rule defect; test the monotonicity of the $\\phi$ rate term",
+      "latex": "\\delta m=w(1-\\delta_a)\\Delta\\phi\\,\\Delta\\rho_v\\ (\\text{unchanged}),\\quad\\delta_a\\le\\epsilon_{leak}\\frac{\\ell_p-\\Delta_n}{\\ell_p+2\\ell_{k,max}}=1.91\\times10^{-5},\\quad P_{def}=\\frac1{V_p}\\int_\\Omega w|\\partial_t\\phi|\\,dV",
+      "check": {
+        "function": "check_s15",
+        "printed": "S15: storage new - S071 = 0 ; chain-rule defect = -w*(delta_a - 1)*(phi0 - phi1)*(r0 - r1) ; w tau (p + G_lim(p)) nondecreasing in p over 2000 cases: True"
+      }
+    },
+    {
+      "id": "S16",
+      "title": "Unknown fields, contract maps, values in grains",
+      "why": "The fields are $(\\psi_s,\\phi,\\rho_v,T)$, with the four equations $R_{\\psi_s},R_\\phi,R_m,R_e$; $\\phi_t$ and $R_{\\phi_t}$ are gone. Each field follows from the contract pointwise. $\\psi_s$ is exact on $[0,1]$, where the maximum principle (S050 S7) keeps it. A discrete overshoot maps to the clamp value, which gives the same $\\psi$ and $w$ in every other equation, and $R_{\\psi_s}$ re-solves $\\psi_s$ from $P_m$. Inside grains: $\\phi=0$, $\\rho_v=\\rho_{v,0}$ (frozen, no meaning there), and $\\psi_s$ and $T$ are physical.",
+      "from": [
+        "S4",
+        "given"
+      ],
+      "operation": "evaluate the fractions; invert $w$, $S_m$ and the ice share pointwise",
+      "latex": "u=(\\psi_s,\\phi,\\rho_v,T);\\ f_i=w\\phi,\\ f_g=w(1-\\phi),\\ f_r=1-w;\\ \\psi_s=S_m^{-1}\\Big(\\frac{f_i+f_g-\\delta_w}{1-\\delta_w}\\Big),\\ \\phi=\\frac{f_i}{f_i+f_g};\\ \\text{grains: }\\phi=0,\\ \\rho_v=\\rho_{v,0}",
+      "check": {
+        "function": "check_s16",
+        "printed": "S16: round trip on 0.1<=psi_s<=0.9: max|psi_s err| = 3.9e-14, max|phi err| = 1.1e-16 ; fields: psi_s, phi, rho_v, T (no phi_t) ; S_m(-0.2) = 0.0 = S_m(0); S_m(1.2) = 1.0 = S_m(1)"
+      }
+    },
+    {
+      "id": "S17",
+      "title": "Units",
+      "why": "Both terms of $\\mathbf J$ are in kg m$^{-2}$ s$^{-1}$, because $\\epsilon_n$ is in m$^{-1}$ and $\\mathbf M$ is dimensionless. The terms of $R_m$ are in kg m$^{-3}$ s$^{-1}$, and the two parts of $\\mathbf F_E$ are in W m$^{-2}$. $e_{kin}$, $c_n$, $\\delta a_k$ and $\\delta F_-$ are dimensionless, and $\\Delta_n$ is a length.",
+      "from": [
+        "S4",
+        "S11",
+        "S13"
+      ],
+      "operation": "pint evaluation of each term",
+      "latex": "[\\mathbf J]=\\mathrm{kg\\,m^{-2}s^{-1}},\\ [\\epsilon_n]=\\mathrm m^{-1},\\ [R_m]=\\mathrm{kg\\,m^{-3}s^{-1}},\\ [\\mathbf F_E]=\\mathrm{W\\,m^{-2}},\\ [e_{kin}]=1,\\ [\\Delta_n]=\\mathrm m",
+      "check": {
+        "function": "check_s17",
+        "printed": "S17: J terms kg m^-2 s^-1: True ; R_m terms equal: True ; F_E terms W m^-2: True ; eps_n = 1 / meter ; e_kin dimensionless ; Delta_n meter"
+      }
+    },
+    {
+      "id": "S18",
+      "title": "Collected result",
+      "why": "The tuple holds the four field equations ($R_{\\psi_s}$ unchanged; $R_\\phi$ with $\\partial_t\\phi$; $R_m$ and $R_e$ with the new $\\mathbf J$), then $\\epsilon_n$, the value rule, the upper bound on $c_n$, the new $\\delta_a$ bound, $\\Delta_n$, the three error sizes, and the forward and back contract. The check parses it. Every name is declared, and no $\\phi_t$, E, e, pi, sqrt, exp, log, Max or Min appears.",
+      "from": [
+        "S4",
+        "S6",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "operation": "collect the relations",
+      "latex": "(R_{\\psi_s},R_\\phi,R_m,R_e,R_{\\epsilon_n},R_{c_n},R_{c_n}^{up},R_{\\delta_a}^{up},R_{\\Delta_n},R_{\\delta a_k},R_{\\delta F},R_{e_{kin}},R_{f_i},R_{f_g},R_{f_r},R_{\\psi_s}^{back},R_\\phi^{back})=0",
+      "check": {
+        "function": "check_result",
+        "printed": "RESULT: len 17 ; undeclared [] ; reserved/forbidden used [] ; chars 6432 ; phi_t-free: True"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm; $T$ from 193.15 to 273.15 K with differences of order 1 K; $\\alpha_c\\in[10^{-4},1]$ (task.json, parameters.json).",
+    "A2: The base is the S050 equation set as regularized in S071 ($a_g$ in storage, flux and latent storage). $R_{\\psi_s}$ is unchanged, and $R_\\phi$ is unchanged except that $\\phi_t$ becomes $\\partial_t\\phi$. Only the anti-trapping part of $\\mathbf J$ is replaced.",
+    "A3: The S041 thin-interface hypotheses: a quasi-static inner region, expansion to first order in $Wv_n/D_v$ and $W\\chi$, $T$ uniform across the interface at leading order, the limiter inactive ($\\sigma_v=1$, $G_{lim}=0$), and the inner profile $\\phi_0=1/(1+e^{\\sqrt2\\eta})$.",
+    "A4: The tolerance on the relative change of the ice-side matching integral $F_-$ (the interface jump) is $\\epsilon_F=0.01$. This is my choice, the same 1% as $\\epsilon_{leak}$.",
+    "A5: The S071 leak criterion and values: $\\epsilon_{leak}=0.01$, $\\ell_p=10\\,\\mu$m, $\\delta_a=10^{-5}$, and the value rule $W=h=0.16518\\,\\mu$m.",
+    "A6: $D_v=0.2178\\times10^{-4}(T/273.15)^{1.81}$ m$^2$/s (claims massman_1998_f7c2-c001, -c007, via S071), $\\ell_k=\\beta_{sub}D_v$, and $m_w$, $k_B$, $\\rho_i$ from parameters.json.",
+    "A7: The code generator accepts an $F_0$ that is nonlinear in the time derivative (the $G_{lim}$ term), as brief section 7 allows $F_0$ to depend on time derivatives."
+  ],
+  "neglected": [
+    {
+      "effect": "Second-order inner terms where anti-trapping and normal-enhanced diffusion differ",
+      "why": "They agree exactly at first order in $Wv_n/D_v$ and $W\\chi$ (S5). The difference is $O((Wv_n/D_v)^2,(W\\chi)^2)$, the same order S041 already neglects: $Wv_n/D_v\\le5\\times10^{-6}$, and $(W\\chi)^2$ is covered by the S048 bound."
+    },
+    {
+      "effect": "Factor $1+\\delta_a\\rho_v/(\\rho_i-\\rho_v)$ in the inner profile",
+      "why": "At most $10^{-5}\\times5.3\\times10^{-6}\\approx5\\times10^{-11}$ at 273.15 K (S5). Kept in the model."
+    },
+    {
+      "effect": "Shift $\\delta a_k=-\\pi c_n/4$ of the kinetic constant",
+      "why": "Kept in the model (it is not absorbed into $\\tau_\\phi$). Its relative effect on $\\beta_{sub}$ is at most $1.3\\times10^{-5}$ at $\\alpha_c=1$ and 193.15 K, and $1.3\\times10^{-8}$ at $\\alpha_c=10^{-3}$ (S11)."
+    },
+    {
+      "effect": "Ice-side jump from $\\delta F_-$",
+      "why": "Kept in the model. It is $4.2\\times10^{-3}$ of the kinetic departure at $\\alpha_c=1$ and $4.2\\times10^{-6}$ at $\\alpha_c=10^{-3}$. It lies in ice, where vapor storage is $\\delta_a$-weighted (S12)."
+    },
+    {
+      "effect": "Discrete resolution of the ice tail down to depth $d^*\\approx12.5W$",
+      "why": "$\\Delta_n$ assumes the continuous tanh tail. With quadratic splines at $h=W$, the deep-tail error shifts $d^*$ by $O(W)$, about $0.17\\,\\mu$m against $L_{eff}=5.9\\,\\mu$m: about a 3% change in $r_{leak}$, which still leaves a margin of 1.9 below $\\epsilon_{leak}$."
+    },
+    {
+      "effect": "Solver noise in $\\phi$ inside bulk ice",
+      "why": "The projector stays off in bulk ice only if $|\\nabla\\phi|W\\ll c_n\\sqrt{\\delta_a}\\approx3\\times10^{-8}$. Round-off ($\\sim10^{-16}$) meets this. A loose Newton tolerance on $\\phi$ might not; this is flagged as a question."
+    },
+    {
+      "effect": "Normal enhancement at ice-grain contacts and in non-equilibrium $\\phi$ profiles",
+      "why": "There $\\nabla\\phi$ follows the wall normal, and the flux into the grain is still cut by $\\psi$. The tangential mobility along the wall stays $a_g$, so the S048 wall-film paths are unchanged. At rest the term is zero ($\\mathbf g=0$, S10). Not estimated further."
+    }
+  ],
+  "questions": [
+    {
+      "to": "foreman",
+      "text": "The work order lists a 'G_lim floor' among the S071 items, but neither S071 nor any input defines a G_lim floor (S070 and S074 were not passed to me). I kept G_lim in its S050 form, Max(0, eps_v rho_vs/rho_v - 1) Max(d_t phi, 0), with d_t phi now a time derivative in F_0. Please check this against the S074.Q3 decision, or pass S074 to the model-file step."
+    },
+    {
+      "to": "foreman",
+      "text": "The replacement of the anti-trapping current by a diffusivity enhanced along the interface normal is my own derivation. No checked claim supports it, though S5-S6 show that it reproduces the S041 inner profile, a_k and F_+ = F_- at first order. A reader step could look for support: search terms 'anisotropic diffusivity anti-trapping phase field', 'normal diffusion interface tensor mobility one-sided model'."
+    },
+    {
+      "to": "foreman",
+      "text": "Changed known limit: the ice tails now conduct like gas to a depth of 12.5 W instead of 8.1 W. The thinnest ice that leaks at most 1% grows from 5.8 to 7.2 um at alpha_c = 1e-4 and from 3.0 to 4.4 um at alpha_c = 1e-3. The delta_a upper bound drops from 2.37e-5 to 1.91e-5, and delta_a = 1e-5 still meets it. Please confirm this is acceptable. A smaller penalty is not possible: c_n is already within a factor 2 of its accuracy bound (eps_F = 0.01, my choice)."
+    },
+    {
+      "to": "foreman",
+      "text": "Recoverability is exact for the model fields (psi_s, phi, rho_v, T). If the code uses a generalized-alpha integrator, PetIGA stores the time-derivative vector as integrator state; backward Euler does not. Restart from contract quantities then needs either backward Euler, or a first step that re-initializes the rate vector."
+    },
+    {
+      "to": "foreman",
+      "text": "Solver condition for the model-file step: in bulk ice, the Newton tolerance on phi must keep |grad phi| W well below c_n sqrt(delta_a) = 3e-8. Otherwise the normal projector switches on inside the ice and raises the leak."
+    }
+  ]
+}

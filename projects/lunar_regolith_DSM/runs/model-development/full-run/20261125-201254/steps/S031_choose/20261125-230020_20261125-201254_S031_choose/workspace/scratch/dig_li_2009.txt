@@ -1,0 +1,94 @@
+### li_2009
+Q Q1: How does the diffuse domain approach represent a complex domain with a smoothed characteristic function on a larger regular mesh, and how is the PDE reformulated with it?
+Q Q2: How are no-flux (Neumann) boundary conditions on the embedded boundary imposed in the diffuse domain formulation?
+Q Q3: How are Dirichlet and Robin boundary conditions imposed, and what different variants are given?
+Q Q4: What does the asymptotic analysis show about convergence to the sharp-boundary problem as the interface width goes to zero, and at what order in the width?
+Q Q5: What does the paper say about the interface width relative to the mesh spacing, and about regularization where the characteristic function vanishes?
+FLAG: Eq. (2.23) is printed with an unbalanced parenthesis in the term {(1+eps^-1 B(phi)) grad u)}; reproduced as printed.
+FLAG: B(phi) is printed as 36 phi^2(1-phi)^2 for Dirichlet and Neumann (Eqs. 2.22, 2.23, 2.30), but as phi^2(1-phi)^2 in the Robin Approximation 2 text (Sec. 2.5.1, p. 10); the normalization differs as printed.
+FLAG: The Robin condition is stated for k < 0 (p. 4), but the 3D example uses k = 1 (p. 18).
+FLAG: The paper has no separate equation for the no-flux (g = 0) case; Q2 is addressed through the Neumann approximations with general g. Zero flux appears only in the cited cell-diffusion work (p. 2), the zero outer boundary condition (p. 16) and the remark that k near 0 approximates no flux (p. 20).
+FLAG: Appendix A (p. 24) says it justifies the 'Dirichlet and Robin' conditions in Eqs. (2.35)-(2.36), but those are the Neumann and Robin conditions; this looks like a typo in the paper.
+FLAG: Eq. (4.11) on p. 19 has no supporting running-text sentence of 8 or more words on that page; the quote for it comes from the Eq. (4.10) discussion.
+FLAG: The section 3 Neumann test solves Delta u - u = f, while the model problem (2.2) is Delta u = f.
+FLAG: Dirichlet Approximation 4 matched-asymptotic analysis (p. 8) states a result ('an analysis of the equation shows') without showing the steps.
+FLAG: Eq. (2.23) is printed with an unbalanced parenthesis, 'nabla u)' inside braces. It is copied as printed, not corrected.
+FLAG: B(phi) is printed as 36 phi^2(1-phi)^2 in (2.22), (2.23), (2.30) and p. 22, but as phi^2(1-phi)^2 in the Robin Approximation 2 (2.32). The paper does not reconcile the normalization.
+FLAG: The asymptotic analysis is formal and stops at leading order. It gives no error bound or rate in epsilon. The only mention of order is the remark about extrapolation being essentially second order in epsilon on p. 14, which is not demonstrated.
+FLAG: The paper gives no mesh-spacing to epsilon relation for the 2D FEM convergence tests (Sec. 3). Grid-point counts across the layer appear only for the 2D moving-domain test (about 10) and the 3D tests (about 5 and 10).
+FLAG: Q2 regularization: the only treatment is Remark 2.3 (phi to phi + delta, delta = 1e-6 numerically, delta = epsilon sufficient for the asymptotics). The paper gives no further analysis of it.
+FLAG: Figures 3.1, 3.3 and 3.4 are low-contrast scatter plots. No convergence rate was read from them.
+c001 p2 | the phase-field function is approximately equal to one in the domain interior and to zero in the exterior of the domain, with a rapid transition between the two.
+c002 p2 | The phase-field function may be constructed from a signed-distance function that describes the distance of a spatial point to the domain boundary
+c003 p2 | The PDE is then reformulated on a larger, regular domain with additional source terms that approximate the boundary conditions.
+c004 p2 | This diffuse domain approach does not require any modification of standard finite element or finite difference software.
+c005 p2 | The diffuse domain method was introduced in [23] to study diffusion inside a cell with zero Neumann boundary conditions (no-flux) at the cell-boundary.
+c006 p2 | In [25], this approach was extended to couple bulk diffusion with an ordinary-differential equation description of reaction-kinetics
+c007 p2 | are typically restricted to Dirichlet or Neumann boundary conditions
+c008 p3 | is a small parameter that sets the width of the diffuse interface layer that bounds the diffuse domain
+c009 p3 | Letting the phase field function be a smeared-out version of the characteristic function of the complex domain, the original PDE is reformulated and extended to a larger, regular domain.
+c010 p4 | Although the approach we take is general, we begin by describing the method for the Poisson equation on a fixed domain.
+c011 p5 | A derivation of these forms of the equations may be found in the appendix.
+c012 p5 | A direct diffuse domain approximation of this equation was found to be less robust than the other approximations described below.
+c013 p5 | In each region, the variables are expanded in powers of the diffuse interface thickness
+c014 p6 | Below, we present four diffuse domain approximations for the Dirichlet problem
+c015 p6 | this list is by no means exhaustive; there are many other possible diffuse domain approximations
+c016 p14 | Observe that Approximation 3 appears to provide more accurate results than the others.
+c017 p6 | Numerical experimentation has shown that Approximation 4 is not as robust as Approximations 1–3.
+c018 p7 | Thus we also recover the boundary condition in equation (2.3) at leading order.
+c019 p8 | Thus, assuming sufficient smoothness of the solution, we conclude that
+c020 p8 | We next present four diffuse domain approximations for the Neumann problem
+c021 p8 | Observe that in all these approximations, the characteristic function of
+c022 p8 | Note that in equation (2.28) a lower order term
+c023 p20 | which approximates no flux boundary conditions. Again, the computational domain is
+c026 p10 | Actually, all four diffuse interface approximations of the Neumann problem described earlier could be used here.
+c027 p10 | Thus we also recover the boundary condition in equation (2.5) at leading order.
+c029 p11 | all that is needed to approximate a PDE in a complex geometry by a PDE on a larger regular domain is a restriction of the partial differential operators using the phase field variable
+c030 p11 | adding an additional lower order term to take care of the boundary conditions.
+c031 p24 | Thus, the natural boundary condition is to specify
+c032 p11 | The notation B.C. refers to the appropriate diffuse domain forms for the boundary conditions discussed in the previous subsections.
+c033 p11 | A justification of this diffuse domain formulation can be done by performing matched asymptotic expansions along the same lines as above
+c034 p12 | For this equation, we may consider alternative forms of the Neumann and Robin boundary conditions considered above
+c035 p12 | As before, equation (2.44) can be justified using the method of matched asymptotic expansions.
+c036 p13 | However, to obtain satisfactory numerical results a much smaller value of
+c037 p13 | field function can be constructed either using equation (2.1) or by solving an auxilliary phase field equation
+c038 p13 | a coarse grid representation is easy to construct. Starting from this coarse grid a hierarchy of finer meshes can be created using adaptive or global refinements.
+c039 p13 | we use a finite element discretization (FEM) implemented with the adaptive FEM toolbox AMDiS
+c040 p14 | The results reproduce the convergence result from the asymptotic analysis in section 2.3.
+c041 p14 | In this case, Approximation 1 appears to be the most accurate of the three.
+c042 p14 | and again reproduce the convergence result in the asymptotic analysis in section 2.5.
+c043 p15 | To approximate equation (4.1), we solve the diffuse domain model using
+c044 p16 | More generally, one could solve a Hamilton-Jacobi equation for the signed distance function
+c046 p16 | with the largest error occurring near the rightmost finger
+c047 p18 | with periodic boundary conditions using the AMDiS adaptive finite element framework described earlier.
+c048 p18 | the solution is shown with approximately 5 grid points across the diffuse interface layer
+c049 p19 | denotes the center of the bottom cuboid and
+c050 p22 | we have used Approximation 2 for the Neumann boundary condition from equation (2.28) in the last equation.
+c051 p23 | using Approximation 2 for the Neumann boundary condition from equation (2.28) in the volume concentration equation.
+c052 p21 | Matched asymptotic analyses were performed to demonstrate convergence to the original problem as the diffuse interface
+c053 p23 | equations (2.6) and (2.7) are actually the distribution forms of equation (2.2) with Neumann and Robin boundary conditions.
+c054 p25 | B.C. stands for the approximation of the boundary conditions.
+c056 p3 | is a small parameter that sets the width of the diffuse interface layer that bounds the
+c057 p3 | of the diffuse interface layer that bounds the diffuse domain (the actual width is
+c058 p5 | is used here to provide a formal justification of the diffuse domain approximations presented below.
+c059 p6 | Below, we present four diffuse domain approximations for the Dirichlet problem:
+c060 p7 | Taking limits and using the matching conditions, we obtain
+c061 p7 | Arguing as above, we recover the boundary condition in equation
+c062 p8 | Thus, assuming sufficient smoothness of the solution, we conclude that
+c063 p8 | Observe that in all these approximations, the characteristic function of
+c064 p9 | and by matching the inner and outer expansions it follows that
+c066 p10 | We next present two diffuse domain approximations for
+c067 p10 | By matching the inner and outer expansions we obtain
+c068 p11 | performing matched asymptotic expansions along the same lines as above using that
+c069 p12 | where as before, the B.C. refers to the appropriate diffuse domain forms for the
+c070 p13 | However, to obtain satisfactory numerical results a much smaller value of
+c071 p13 | we ensure that the reformulated equations are well posed in
+c072 p13 | such that the mesh is refined near the domain
+c073 p14 | extrapolation could be used in principle to obtain a more accurate solution (essentially second-order in
+c074 p14 | Observe that Approximation 3 appears to provide more accurate results than the others.
+c075 p16 | 10 grid points across the diffuse interface layer. The boxes correspond to the
+c076 p16 | The mesh is refined in the diffuse interface region around
+c077 p16 | Clearly the solution of the diffuse domain model provides a good approximation of the true solution.
+c078 p18 | the mesh is refined so that there are approximately 10 grid points across the layer
+c079 p21 | Matched asymptotic analyses were performed to demonstrate convergence to the original problem as the diffuse interface
+c080 p8 | then the lower order terms in Approximations 3 and 4 need to be rescaled

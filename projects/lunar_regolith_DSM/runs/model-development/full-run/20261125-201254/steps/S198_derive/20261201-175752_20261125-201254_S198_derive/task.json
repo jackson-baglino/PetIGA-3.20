@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S198_derive",
+  "goal": "derive",
+  "statement": "One redesign step from the S180 model (as defined by S174, S177 and S179), using the checked claims of S195 (ice field carried into a solid along the wall normal), S196 (when thin films are metastable) and S197 (a wall energy that sets a contact angle with no wall film). Derive how phi is defined inside the grains and in the grain-surface band, through from_contract or the equations themselves, with no one-time initialization. Requirement 4.5: no gas at an ice-grain contact must be an exact, stable solution at 20 to 160 degrees, at rest and while a contact line moves, and for later states (ice that touches a grain again). Test evidence (brief 12, 14): with phi zero in the grain, gas bubbles open at the wall, and water reaches the wall through the ice (vapor passes through ice); with phi extended along the normal, there is no gas. In a closed box, phi leaves its range by about 1% near the grain, and the output-fraction water differs from the stored water. Keep the vapor flux through grains negligible (RP_D_series). Keep the equations unchanged away from grains. Show: (a) exactness and stability, (b) the contact angle is kept, (c) phi stays within bounds, (d) output water equals stored water. Name the term behind each finding. Then either state that the S180 band change is gone (S180.Q2 lapses) or bound that band error for walls oblique to the mesh.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

@@ -1,0 +1,58 @@
+### fourteau_2021_70f7
+Q Q1: What law gives the diffusivity of water vapor in air as a function of temperature and pressure, with which coefficients and cited source?
+Q Q2: What pore-scale equations govern vapor diffusion in the pore space, and what boundary condition is applied at the ice surface (saturation, Hertz-Knudsen kinetics, curvature)?
+Q Q3: What value or range of the condensation coefficient is assumed, and how does it affect the results?
+Q Q4: How is the latent heat of sublimation coupled to heat conduction at the ice surface, and what conductivities of ice and air are used?
+Q Q5: What saturation vapor density law over ice is used, and with what source?
+FLAG: Q1: the paper gives no temperature- or pressure-dependent law for the vapor diffusivity in air; D0 is a constant 2e-5 m2/s citing Calonne et al. (2014).
+FLAG: Latent heat of sublimation is inconsistent within the paper: 51e3 J/mol in the text (page 8) versus 28e5 J/kg in Table D1 (page 16).
+FLAG: Figure 2 caption refers to ice in blue and flux in orange, but the figure images are grayscale; not relevant to the questions.
+FLAG: Quotes avoid equations and symbols, and some quotes stop before a hyphenated line break.
+FLAG: Delta H_s is printed two ways: p. 8 gives 51 x 10^3 J mol^-1, and Table D1 (p. 16) gives 28 x 10^5 J kg^-1. I left both as printed and did not reconcile them.
+FLAG: The paper does not couple latent heat to conduction in its own model; it states that latent heat is neglected (p. 7). Q1 is answered by that omission plus the Appendix C rederivation of the Hansen and Foslien model, which is another paper's coupling.
+FLAG: Eq. (11) has no separate cited source for the exponential law. Only P0 and delta H_s are referenced, to Lide (2006) in Table D1.
+FLAG: Figure captions on pp. 4 and 8 mention blue and orange colors, but the page images are grayscale. This does not affect any claim.
+FLAG: No Table D1 value for k_i or k_a is quoted from the table, because a table cell has fewer than 8 words of running text. The quote comes from p. 8 and the table is cited as a condition.
+FLAG: Eq. (C2) is transcribed as printed, with no outer bracket around the two conduction terms.
+c001 p8 | respectively (Riche and Schneebeli, 2013), and the diffusion coefficient of vapor
+c002 p16 | The physical constants used in this article are listed in
+c003 p3 | At the microscopic scale, vapor diffuses in response to vapor concentration gradients in the pore space.
+c004 p5 | The diffusion of water vapor at the microscopic scale is governed by the
+c005 p5 | The second equation of the system is the Hertz–Knudsen equation and governs the mass fluxes that
+c006 p5 | can be neglected compared to its dependence on temperature
+c007 p5 | the vapor concentration is constantly at saturation at the ice–pore interface, and
+c008 p5 | coefficient is not well known and in general will depend on the local saturation of water
+c009 p6 | the resulting macroscopic vapor flux cannot be greater than
+c010 p6 | The diffusion of water vapor in snow then becomes equivalent to the diffusion of a gas in an inert porous
+c011 p7 | zero heat and vapor normal fluxes are imposed on
+c012 p7 | Moreover, we do not take into account the impact of latent heat on the temperature field.
+c013 p8 | The vapor concentration is assumed to follow the
+c014 p8 | We recall that in general the boundary condition at the ice–air interface is given by the Hertz–Knudsen equation:
+c015 p8 | the internal boundary conditions (IBCs) applied at the ice surface.
+c016 p8 | with the saturation of vapor at the ice surface, corresponding to the infinitely fast kinetics case.
+c017 p8 | Note that this expression was determined for the attachment of vapor to the basal and prismatic facets
+c018 p9 | differs by less than 0.3 % from the infinitely fast case
+c019 p10 | in the inert-surface case, with a value of 0.764, and
+c020 p10 | the fast- and slow-surface-kinetics regimes occurs for values of
+c021 p12 | Computed normalized effective diffusion coefficients as a function of surface kinetics
+c022 p9 | use of the non-linear-surface-kinetics law leads to a
+c023 p13 | fast kinetics and inert ice surface cases, respectively, are the upper and lower limits for the vapor flux in snow.
+c024 p14 | We now show that this upper bound is reached in the infinitely fast kinetics case.
+c026 p7 | Moreover, we do not take into account the impact of
+c027 p8 | and warm the deposition surfaces, decreasing the thermal gradient in the pore space.
+c028 p8 | We first solve the steady-state heat equation in order to obtain the
+c029 p8 | The heat and diffusion equations are solved using the
+c030 p8 | The thermal conductivities of the ice and the air
+c031 p8 | The vapor concentration is assumed to follow the
+c032 p8 | is the saturation pressure of vapor over ice at
+c034 p5 | can be neglected compared to its dependence on temperature
+c035 p5 | thermal gradient is low enough so that the saturation vapor
+c036 p7 | The vapor concentrations in the pore space at the top and
+c037 p5 | The second equation of the system is the
+c038 p15 | Hansen and Foslien (2015) proposed that the heat flux
+c039 p15 | and L is the latent heat of sublimation of ice.
+c041 p15 | the identification of the latent-heat flux with the second term
+c042 p15 | and identify the second term with the latent-heat flux.
+c043 p7 | However, during the identification of the latent-heat contribution
+c044 p7 | proposed an analytical expression for the effective thermal conductivity of snow
+c046 p8 | All simulations are performed with an average temperature

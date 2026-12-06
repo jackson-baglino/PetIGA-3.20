@@ -1,0 +1,334 @@
+{
+  "status": "done",
+  "result_expr": "rho_vs(T(x, y, z, t)) - rho_a*b_vs*rho_vs0*((T(x, y, z, t) + T_abs0)/T0)**K5*exp(K0*(1/(T(x, y, z, t) + T_abs0) - 1/T0) + K2*(T(x, y, z, t) + T_abs0 - T0) + K3*((T(x, y, z, t) + T_abs0)**2 - T0**2) + K4*((T(x, y, z, t) + T_abs0)**3 - T0**3))/(rho_a*b_vs + rho_vs0*(1 - ((T(x, y, z, t) + T_abs0)/T0)**K5*exp(K0*(1/(T(x, y, z, t) + T_abs0) - 1/T0) + K2*(T(x, y, z, t) + T_abs0 - T0) + K3*((T(x, y, z, t) + T_abs0)**2 - T0**2) + K4*((T(x, y, z, t) + T_abs0)**3 - T0**3))))",
+  "result_latex": "\\rho_{vs}(T)-\\frac{\\rho_a\\,b\\,\\rho_{vs0}\\,X(T)}{\\rho_a b+\\rho_{vs0}\\,\\big(1-X(T)\\big)}=0,\\quad X(T)=\\Big(\\frac{T+T_{abs0}}{T_0}\\Big)^{K_5}\\exp\\!\\Big[K_0\\Big(\\frac{1}{T+T_{abs0}}-\\frac{1}{T_0}\\Big)+K_2\\big(T+T_{abs0}-T_0\\big)+K_3\\big((T+T_{abs0})^2-T_0^2\\big)+K_4\\big((T+T_{abs0})^3-T_0^3\\big)\\Big]",
+  "symbols": [
+    {
+      "name": "rho_vs",
+      "latex": "\\rho_{vs}(T)",
+      "meaning": "saturation vapor density over flat ice as a function of the solver temperature T (degrees C); written rho_vs(T(x, y, z, t))",
+      "units": "kg m^-3",
+      "typical": 0.000849
+    },
+    {
+      "name": "T",
+      "latex": "T",
+      "meaning": "temperature field T(x,y,z,t), degrees C as in the solver; T + T_abs0 is in K",
+      "units": "degC",
+      "typical": -20
+    },
+    {
+      "name": "rho_vs0",
+      "latex": "\\rho_{vs0}",
+      "meaning": "saturation vapor density at T_0, the parameters.json entry 'rho_vs' (same name as S013-S015 use)",
+      "units": "kg m^-3",
+      "typical": 0.000848685
+    },
+    {
+      "name": "rho_a",
+      "latex": "\\rho_a",
+      "meaning": "density of air (parameters.json rho_a)",
+      "units": "kg m^-3",
+      "typical": 1.341
+    },
+    {
+      "name": "b_vs",
+      "latex": "b",
+      "meaning": "molar-mass ratio in the humidity ratio (parameters.json b_vs)",
+      "units": "1",
+      "typical": 0.62
+    },
+    {
+      "name": "p_atm",
+      "latex": "p_{atm}",
+      "meaning": "air pressure in the pores (parameters.json p_atm); cancels from the result",
+      "units": "Pa",
+      "typical": 101325
+    },
+    {
+      "name": "T_abs0",
+      "latex": "T_{abs0}",
+      "meaning": "0 degrees C in kelvin (parameters.json T_abs0)",
+      "units": "K",
+      "typical": 273.15
+    },
+    {
+      "name": "T0",
+      "latex": "T_0",
+      "meaning": "reference temperature of the run (parameters.json T0)",
+      "units": "K",
+      "typical": 253.15
+    },
+    {
+      "name": "K0",
+      "latex": "K_0",
+      "meaning": "ASHRAE coefficient 0 (parameters.json ashrae_K0)",
+      "units": "K",
+      "typical": -5865
+    },
+    {
+      "name": "K1",
+      "latex": "K_1",
+      "meaning": "ASHRAE coefficient 1 (parameters.json ashrae_K1); cancels from the result",
+      "units": "1",
+      "typical": 22.24
+    },
+    {
+      "name": "K2",
+      "latex": "K_2",
+      "meaning": "ASHRAE coefficient 2 (parameters.json ashrae_K2)",
+      "units": "K^-1",
+      "typical": 0.01375
+    },
+    {
+      "name": "K3",
+      "latex": "K_3",
+      "meaning": "ASHRAE coefficient 3 (parameters.json ashrae_K3)",
+      "units": "K^-2",
+      "typical": -3.403e-05
+    },
+    {
+      "name": "K4",
+      "latex": "K_4",
+      "meaning": "ASHRAE coefficient 4 (parameters.json ashrae_K4)",
+      "units": "K^-3",
+      "typical": 2.697e-08
+    },
+    {
+      "name": "K5",
+      "latex": "K_5",
+      "meaning": "ASHRAE coefficient 5 (parameters.json ashrae_K5)",
+      "units": "1",
+      "typical": 0.6918
+    },
+    {
+      "name": "T_K",
+      "latex": "T_K",
+      "meaning": "absolute temperature T + T_abs0 (intermediate)",
+      "units": "K",
+      "typical": 253.15
+    },
+    {
+      "name": "p_vs",
+      "latex": "p_{vs}(T)",
+      "meaning": "saturation vapor pressure over ice (intermediate)",
+      "units": "Pa",
+      "typical": 103.3
+    },
+    {
+      "name": "p_vs0",
+      "latex": "p_{vs0}",
+      "meaning": "saturation vapor pressure at T_0, recovered from rho_vs0 (intermediate)",
+      "units": "Pa",
+      "typical": 103.32
+    },
+    {
+      "name": "P_u",
+      "latex": "P_u",
+      "meaning": "the unit 1 Pa that the original law uses without naming it (it shows the defect; it is not in the result)",
+      "units": "Pa",
+      "typical": 1
+    },
+    {
+      "name": "Theta_u",
+      "latex": "\\Theta_u",
+      "meaning": "the unit 1 K that the original law uses without naming it inside ln T (it shows the defect; it is not in the result)",
+      "units": "K",
+      "typical": 1
+    },
+    {
+      "name": "X",
+      "latex": "X(T)",
+      "meaning": "pressure ratio p_vs(T)/p_vs(T_0) (intermediate, inlined in the result)",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "exp",
+      "latex": "\\exp",
+      "meaning": "natural exponential (SymPy built-in function, as in the solver law)",
+      "units": "1",
+      "typical": 1
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Units of the ASHRAE coefficients and the offset",
+      "why": "The defined_by of ashrae_K0..K5 states $p_{vs}=\\exp(K_0/T_K+K_1+K_2T_K+K_3T_K^2+K_4T_K^3+K_5\\ln T_K)$ Pa with $T_K$ in K. For every term except the last to be dimensionless, parameters.json gives $K_0$ in K, $K_1$ in 1, $K_2$ in K$^{-1}$, $K_3$ in K$^{-2}$, $K_4$ in K$^{-3}$ and $K_5$ in 1, and the offset $T_{abs0}$ in K. Two defects remain: $\\ln T_K$ takes a dimensional argument, and the result in Pa comes from a hidden factor of 1 Pa.",
+      "from": [
+        "given"
+      ],
+      "operation": "read units from parameters.json; check each exponent term with pint",
+      "latex": "[K_0]=\\mathrm{K},\\ [K_1]=1,\\ [K_2]=\\mathrm{K^{-1}},\\ [K_3]=\\mathrm{K^{-2}},\\ [K_4]=\\mathrm{K^{-3}},\\ [K_5]=1,\\ [T_{abs0}]=\\mathrm{K}",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1: K0/T_K, K1, K2 T_K, K3 T_K^2, K4 T_K^3 all dimensionless; T+T_abs0 units = kelvin; T_abs0 units = kelvin; ln(T_K): argument dimensionless = False (the defect); exp(...) is dimensionless, but p_vs is in Pa: implicit factor 1 Pa (the defect)"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "The original law with its hidden units shown",
+      "why": "Write the solver's law with the solver temperature, $T_K=T+T_{abs0}$, and name the two hidden units $P_u=1$ Pa and $\\Theta_u=1$ K. In this form every term is dimensionless, but $P_u$ and $\\Theta_u$ are not in parameters.json, so this form cannot be used as it stands.",
+      "from": [
+        "S1"
+      ],
+      "operation": "substitute T_K = T + T_abs0 and write the hidden units",
+      "latex": "\\ln\\frac{p_{vs}(T)}{P_u}=\\frac{K_0}{T_K}+K_1+K_2T_K+K_3T_K^2+K_4T_K^3+K_5\\ln\\frac{T_K}{\\Theta_u},\\qquad T_K=T+T_{abs0}",
+      "check": {
+        "function": "",
+        "printed": "A restatement of the parameters.json defined_by with its units shown; the units are checked in check_s1."
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Subtract the law at the reference temperature",
+      "why": "Take the S2 law at $T$ minus the same law at $T_0$. Then $K_1$, $\\ln P_u$ and $K_5\\ln\\Theta_u$ cancel, so the hidden units are gone. Each remaining term is a coefficient times a difference of powers of temperature in K, or the log of a ratio of two temperatures, so each is dimensionless.",
+      "from": [
+        "S2"
+      ],
+      "operation": "subtract the S2 law at T_0 from the S2 law at T",
+      "latex": "\\ln\\frac{p_{vs}(T)}{p_{vs0}}=K_0\\Big(\\frac{1}{T_K}-\\frac{1}{T_0}\\Big)+K_2(T_K-T_0)+K_3(T_K^2-T_0^2)+K_4(T_K^3-T_0^3)+K_5\\ln\\frac{T_K}{T_0}",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: law(T)-law(T0) - target = 0; K1 cancels: 0; units of [K0(1/TK-1/T0), K2(TK-T0), K3(TK^2-T0^2), K4(TK^3-T0^3), TK/T0] = all dimensionless=[True, True, True, True, True]"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Exponentiate: the pressure ratio X",
+      "why": "Take the exponential of S3. Write $K_5\\ln(T_K/T_0)$ as a power, so the only log left has a dimensionless argument. That gives the dimensionless ratio $X=p_{vs}(T)/p_{vs0}$, with $X(T_0)=1$.",
+      "from": [
+        "S3"
+      ],
+      "operation": "exponentiate both sides",
+      "latex": "X(T)\\equiv\\frac{p_{vs}(T)}{p_{vs0}}=\\Big(\\frac{T_K}{T_0}\\Big)^{K_5}\\exp\\!\\Big[K_0\\Big(\\frac{1}{T_K}-\\frac{1}{T_0}\\Big)+K_2(T_K-T_0)+K_3(T_K^2-T_0^2)+K_4(T_K^3-T_0^3)\\Big]",
+      "check": {
+        "function": "check_s3",
+        "printed": "Same check as S3. The exponential of an identity between dimensionless quantities is an identity; X is evaluated numerically in check_s8."
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Reference pressure from parameters.json rho_vs",
+      "why": "S4 needs $p_{vs0}$, which parameters.json does not list. It does list $\\rho_{vs0}=\\rho_{vs}(T_0)$, computed with the same law. Solve the defining relation $\\rho_{vs}=\\rho_a b\\,p_{vs}/(p_{atm}-p_{vs})$ at $T_0$ for $p_{vs}$. The result is in Pa and matches the ASHRAE value at $T_0$ to $10^{-16}$, so $K_1$ is fully carried by $\\rho_{vs0}$.",
+      "from": [
+        "given"
+      ],
+      "operation": "solve the b_vs defined_by relation at T_0 for p_vs",
+      "latex": "p_{vs0}=\\frac{p_{atm}\\,\\rho_{vs0}}{\\rho_a b+\\rho_{vs0}}",
+      "check": {
+        "function": "check_s5",
+        "printed": "S5: solve -> [p_atm*rho_vs0/(b*rho_a + rho_vs0)]; minus target = 0; p_vs(T0) = 103.3236468 pascal (units kilogram / meter / second ** 2); ASHRAE at T0 = 103.3236468 Pa; rel diff = -1.38e-16; ln-law residual incl. K1 = 0.00e+00"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Substitute into the density law; p_atm cancels",
+      "why": "Insert $p_{vs}=p_{vs0}X$, with $p_{vs0}$ from S5, into $\\rho_{vs}=\\rho_a b\\,p_{vs}/(p_{atm}-p_{vs})$, then multiply the numerator and the denominator by $(\\rho_a b+\\rho_{vs0})/p_{atm}$. $p_{atm}$ cancels, and every summed term is a density.",
+      "from": [
+        "S4",
+        "S5"
+      ],
+      "operation": "substitution of S4 and S5 into the rho_vs law, then simplify",
+      "latex": "\\rho_{vs}(T)=\\frac{\\rho_a b\\,\\rho_{vs0}\\,X(T)}{\\rho_a b+\\rho_{vs0}\\big(1-X(T)\\big)}",
+      "check": {
+        "function": "check_s6",
+        "printed": "S6: rho_a b p/(p_atm-p) - target = 0; d/dp_atm = 0; value at X=1: rho_vs0"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Strict unit check of the rewritten form",
+      "why": "With pint, check every argument and every summed term: the exp argument and the power base $T_K/T_0$ are dimensionless, the exponent $K_5$ is dimensionless, the two denominator terms are both kg m$^{-3}$, and the result is kg m$^{-3}$. Here $T$ is treated as a difference from 0 \u00b0C, so $T+T_{abs0}$ is in K.",
+      "from": [
+        "S6",
+        "S1"
+      ],
+      "operation": "unit check with pint at T = -40, -20, 0 degrees C",
+      "latex": "[X]=1,\\quad [\\rho_a b]=[\\rho_{vs0}(1-X)]=[\\rho_{vs}]=\\mathrm{kg\\,m^{-3}}",
+      "check": {
+        "function": "check_s7",
+        "printed": "S7: exponent dimensionless=True; power base dimensionless=True; exponent K5 dimensionless=True; denominator terms units [kilogram / meter ** 3, kilogram / meter ** 3] same=True; result units kilogram / meter ** 3"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Numerical match over the S020 T test_range",
+      "why": "Evaluate the original solver law and the rewritten form at 4001 points over $T\\in[2(T_0-T_{abs0}),0]=[-40,0]$ \u00b0C, the S020 range. They agree to rounding error.",
+      "from": [
+        "S6"
+      ],
+      "operation": "evaluate both forms on a grid and compare",
+      "latex": "\\max_{T\\in[-40,0]\\,^\\circ\\mathrm C}\\frac{|\\rho_{vs}^{new}-\\rho_{vs}^{orig}|}{\\rho_{vs}^{orig}}=6.3\\times10^{-15}",
+      "check": {
+        "function": "check_s8",
+        "printed": "S8: T in [-40.00, 0.00] degC, 4001 samples: max rel diff = 6.29e-15; rho_vs range new [1.055003e-04, 5.047249e-03] kg/m3; at T0: new 8.486852771237e-04 orig 8.486852771237e-04 param 8.486852771237e-04"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "The rho_v test_range upper end is unchanged",
+      "why": "The S020 upper end is $\\rho_{vs}(T_{hi}^{test})$ with $T_{hi}^{test}=0$ \u00b0C. Both forms give the same value, which equals the $5.047249\\times10^{-3}$ kg m$^{-3}$ that S020 printed, so the S020 relation $\\rho_{v,hi}^{test}-\\rho_{vs}(T_{hi}^{test})=0$ and its value stand.",
+      "from": [
+        "S8"
+      ],
+      "operation": "evaluate both forms at T = 0 degrees C",
+      "latex": "\\rho_{v,hi}^{test}=\\rho_{vs}(0\\,^\\circ\\mathrm C)=5.047249\\times10^{-3}\\ \\mathrm{kg\\,m^{-3}}\\ (\\text{both forms})",
+      "check": {
+        "function": "check_s9",
+        "printed": "S9: rho_v_test_hi = rho_vs(0 degC): orig 5.047249117e-03, new 5.047249117e-03, rel diff -1.72e-16; S020 printed 5.047249e-03"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Result as R = 0, and where rho_vs appears",
+      "why": "Move S6 to one side, with $X$ written out and $T_K=T+T_{abs0}$. The SymPy string uses no reserved names, and it gives $R/\\rho_{vs}\\le1.4\\times10^{-15}$ when the original law is put in. $\\rho_{vs}(T)$ appears only in the S015 $\\phi$ equation, in the drive $(\\rho_v-\\rho_{vs}(T))/\\rho_i$, and in the S020 range $\\rho_{v,hi}^{test}$. S013/S014 use only the constant $\\rho_{vs0}$, and the S016 energy equation has no $\\rho_{vs}$. These equations are unchanged: only the closed form of the function changes, and its values agree to $10^{-14}$.",
+      "from": [
+        "S6",
+        "S7",
+        "S8",
+        "S9"
+      ],
+      "operation": "move to one side; parse with SymPy; search the S013-S016 and S020 results",
+      "latex": "R=\\rho_{vs}(T)-\\frac{\\rho_a b\\,\\rho_{vs0}\\,X(T)}{\\rho_a b+\\rho_{vs0}\\big(1-X(T)\\big)}=0",
+      "check": {
+        "function": "check_names",
+        "printed": "NAMES: clashes []; free symbols ['K0', 'K2', 'K3', 'K4', 'K5', 'T0', 'T_abs0', 'b_vs', 'rho_a', 'rho_vs0', 't', 'x', 'y', 'z']; R/rho_vs with original law at -40,-20,0 C = ['0.0e+00', '1.4e-15', '5.2e-16']"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at $p_{atm}=1$ atm, around $-20$ \u00b0C (work order).",
+    "A2: The parameters.json value $\\rho_{vs0}$ (entry 'rho_vs') is the solver's ASHRAE law evaluated at $T_0$ with the same $\\rho_a$, $b$ and $p_{atm}$. Its source line says so, and check_s5 confirms it to $10^{-16}$. If $T_0$ or $p_{atm}$ changes, parameters.json is regenerated together with $\\rho_{vs0}$.",
+    "A3: In unit checks, the solver field $T$ (\u00b0C) counts as a temperature difference from 0 \u00b0C, so $T+T_{abs0}$ has units of K, as S016 already uses in $T+T_{abs0}-T_0$."
+  ],
+  "neglected": [
+    {
+      "effect": "Floating-point difference between the rewritten and the original law",
+      "why": "Largest relative difference $6.3\\times10^{-15}$ over $[-40,0]$ \u00b0C (check_s8). Nothing is dropped analytically: the rewrite is exact given A2."
+    }
+  ],
+  "questions": [
+    {
+      "text": "The rewrite removes the hidden 1 Pa and 1 K by measuring from the reference state $T_0$, using parameters.json 'rho_vs' ($\\rho_{vs0}$, named rho_vs0 as in S013-S015). As a result, $K_1$ and $p_{atm}$ drop out of the expression. Is this acceptable? The only alternative that keeps $K_1$ explicit needs two reference quantities, $P_u=1$ Pa and $\\Theta_u=1$ K, which parameters.json does not contain.",
+      "to": "foreman"
+    },
+    {
+      "text": "The work order says rho_vs enters the energy equation (S016), but the S016 result_expr contains no rho_vs. Its latent-heat term is $L\\rho_i\\psi\\partial_t\\phi$. I confirmed only the S015 phi equation and the S020 test_range, plus the constant rho_vs0 in S013/S014. Is there an S016 variant I was not given?",
+      "to": "foreman"
+    },
+    {
+      "text": "The S021 answer, with its exact unit-check messages, was not in inputs/. I worked from the two messages quoted in the work order. The rewrite assumes the codegen accepts $T+T_{abs0}$ as K when $T$ is declared in degC (A3), as it did for S016. If it rejects that addition, $T$ needs to be declared as a difference in degC (delta_degC). Can the foreman confirm?",
+      "to": "foreman"
+    },
+    {
+      "text": "The result uses the function exp, which is not in the work order's allowed_names list (only x, y, z, t, Derivative and declared names). It cannot be avoided for this law. I declared it in symbols as the SymPy built-in. Is exp accepted by the model format?",
+      "to": "foreman"
+    },
+    {
+      "text": "No instructions were found in the input files.",
+      "to": "foreman"
+    }
+  ]
+}

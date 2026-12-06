@@ -1,0 +1,25 @@
+{
+  "check": "derive",
+  "pass": false,
+  "details": {
+    "equations": 0
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['rho_v', 'T_g', 'T_i', 'T_r', 'v_n', 'chi', 'n_x', 'n_y', 'n_z', 'm_x', 'm_y', 'm_z', 'rho_vs', 'D_v', 'd_0', 'beta_sub', 'rho_a']"
+    },
+    {
+      "check": "parses",
+      "pass": false,
+      "details": "symbol name 'Lambda' is reserved"
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "14 of 16 steps; [{'step': 'S1', 'function': None, 'rerun': 'no check named'}, {'step': 'S2', 'function': 'check_s2_murphy', 'rerun_ok': True, 'rerun_printed': 'p_ice(210.0) = 0.702023 Pa, table 0.70202, rel diff 4.94e-06\\np_ice(240.0) = 27.2724 Pa, table 27.272, rel diff 1.34e-05\\np_ice(273.15) = 611.154 Pa, table 611.154, rel diff -6.69e-07\\np_ice(273.16) = 611.657 Pa, table 611.657, rel diff 1.12e-07\\nexp(b2 ln T) == T**b2: ok\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3_rho_vs', 'rerun_ok': True, 'rerun_printed': 'T = 193.15 K: p_ice = 0.05481 Pa, rho_vs = 6.148e-07 kg/m^3, x_v = p_ice/p = 5.41e-07\\nT = 273.15 K: p_ice = 611.2 Pa, rho_vs = 0.004848 kg/m^3, x_v = p_ice/p = 0.00603\\nunits of m_w p/(k_B T): kilogram / meter ** 3\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4_D', 'rerun_ok': True, 'rerun_printed': 'D_v(193.15) = 1.163e-05 m^2/s\\nD_v(273.15) = 2.178e-05 m^2/s\\nratio D(alpha=1.5)/D(alpha=1.81) at 193.15 K = 1.113\\nratio D(alpha=1.7768)/D(alpha=1.81) at 193.15 K = 1.012\\nratio D(alpha=2.0)/D(alpha=1.81) at 193.15 K = 0.936\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5_flux', 'rerun_ok': True, 'rerun_printed': 'difference: 0\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_units', 'rerun_ok': True, 'rerun_printed': 'in\\nR9 curvature: all terms in 1 / meter\\nR10 no-flux: all terms in kilogram / meter ** 2 / second\\nR12/R14 heat flux: all terms in kilogram / second ** 3\\nR15 Young: all terms in kilogram /"
+    }
+  ],
+  "exit": 1
+}

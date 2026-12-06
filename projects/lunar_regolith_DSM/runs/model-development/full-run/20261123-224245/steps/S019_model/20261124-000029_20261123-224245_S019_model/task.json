@@ -1,0 +1,16 @@
+{
+  "task_id": "20261123-224245_S019_model",
+  "goal": "model",
+  "statement": "Write model.json in the required format (brief section 6), using only the passing derivations S014 (water), S015 (energy), S017 (phi) and S018 (rho_vsI(T)). Use the S012 choice. Unknown fields: T (degrees C), rho_v (kg m^-3) and phi (dimensionless). psi is the fixed grain field, with its gradient. Write one equation per unknown in the form F0 - div F1 = 0. Energy is per unit volume, with F1 the heat flux (W m^-2). Water is per unit volume, with F1 the vapor mass flux (kg m^-2 s^-1). Use the same phase-change rate in all three equations. Write the contact-angle cosine as a scalar parameter (cos_theta, as S018 stated), not as a field. Do not use Python keywords or names that start with an underscore. Use no power law with a symbolic exponent, and only declared functions. Every physical number must come from parameters.json; flag any that are missing (e.g. the grain's rho*c, the grain's conductivity, the contact angle) and do not invent them. Contract translation: ice fraction = psi*phi, gas fraction = psi*(1-phi), plus T and rho_v. Inverse: phi from the ice fraction and psi, guarded where psi = 0. State the reduction at psi = 1, and list the known difference in heat capacity. Give a free energy if S017 defines one.\n\nYour inputs are in inputs/: goal.md (the goal brief; sections 6 and 7 define the required format and the output contract), parameters.json, model_format.schema.json (the exact JSON schema the code generator reads) and model_example.json (a small valid example: heat conduction through grains), the chosen model (*choice.json) and the passing derivation answers. Write model.json in your working folder: every equation of the chosen model in the form F0 - div(F1) = 0, with its fields (each with units, bounds where the field is physically bounded, and a test_range of typical values), the fixed grain field psi as an aux field, the parameters (numbers from parameters.json with their units, or solver values through 'from'), helper functions, to_contract for ice_fraction, gas_fraction, T and rho_v, and from_contract for every field. The grain fraction is 1 - psi, so ice_fraction + gas_fraction must equal psi everywhere. Temperatures in the solver are in degrees C (temp0 = -20). The unknowns must include T (degrees C) and rho_v (kg m^-3) under exactly those names. Every physical number must be a value from parameters.json (as a param whose value equals it, or a solver value through 'from'); only integers and simple fractions may appear bare. Write the energy equation per unit volume so its F1 is the heat flux, and the water equation per unit volume so its F1 is the vapor mass flux. Keep every term the derivation kept. In scratch/check.py check what you can (units with pint, that the equations equal your derivation's results with SymPy) and name those checks in your steps. Return status done with result_expr \"\".",
+  "symbols": [],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm, around -20 C, as in the brief"
+  ],
+  "deliverable": {
+    "kind": "file",
+    "allowed_names": [],
+    "notes": "model.json in the working folder; result_expr is empty"
+  },
+  "hand_estimate": null
+}

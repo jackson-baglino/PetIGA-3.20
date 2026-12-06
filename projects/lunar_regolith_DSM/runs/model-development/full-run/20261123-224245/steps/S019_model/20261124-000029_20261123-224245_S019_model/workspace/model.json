@@ -1,0 +1,100 @@
+{
+ "name": "sbm_ice_vapor_heat",
+ "description": "Smoothed-boundary two-phase ice-gas phase field in the pore space (choice S012, candidate B), from derivations S014 (water), S015 (energy), S017 (phi) and S018 (rho_vsI). Fields: phi = ice fraction of the pore space, T (degC), rho_v (kg m^-3); aux psi = 1 in pore, 0 in grain. Ice volume fraction psi*phi, gas psi*(1-phi), grain 1-psi. All three equations share one phase-change rate, psi*phi_t: ice mass rate rho_i*psi*phi_t (water), latent heat -rho_i*L_sub*psi*phi_t (energy). Water and energy have no source terms: F0 is the exact time derivative of the total water psi*[rho_i*phi + (1-phi)*rho_v] and of the total enthalpy C_vol*(T + T_abs0 - T0) - rho_i*L_sub*psi*phi. Sign convention: the physical fluxes are -F1. REDUCTION at psi = 1 (grad psi = 0): the wetting term vanishes and all psi weights are 1. phi: Kaempfer & Plapp Eq. 33 rewritten for phi in [0,1] with W = sqrt(2) eps, coupling 2*alpha_src; differs from the current drive (rho_v - rho_vsI)/rho_i only by the prefactor rho_vs/rho_vsI(T), exactly 1 at -20 C. Water: the current model's two-phase vapor equation with constant D_v (= D_v0 (T/T_abs0)^1.81 at T0) and no Moure & Fu time scaling. Energy: k is the current phase-weighted conductivity. KNOWN DIFFERENCES (energy, at psi = 1): (1) heat capacity is the volume-fraction sum phi*C_i + (1-phi)*C_a, not the current blended product [phi*rho_i + (1-phi)*rho_a]*[phi*c_i + (1-phi)*c_a]; the product is lower by phi*(1-phi)*(rho_i - rho_a)*(c_i - c_a), 23 % at phi = 1/2, zero in bulk ice and gas; (2) latent heat uses rho_i, not the blended density (Moure & Fu Eq. 31), so it matches the water equation's ice storage; (3) the term (T + T_abs0 - T0)*psi*(C_i - C_a)*phi_t, zero at T = -20 C; (4) no Moure & Fu time scaling xi_T. FREE ENERGY: S017 does not define one, so none is given. Grain interior (psi = 0, grad psi = 0): the phi and rho_v equations have no storage term there (open question, not regularized here).",
+ "fields": [
+  {
+   "name": "phi",
+   "units": "1",
+   "description": "ice fraction of the pore space (1 ice, 0 gas)",
+   "bounds": ["phase_lo", "phase_hi"],
+   "test_range": [0.1, 0.9]
+  },
+  {
+   "name": "T",
+   "units": "degC",
+   "description": "temperature in degrees C (solver convention), in ice, gas and grain",
+   "bounds": ["-T_abs0", 0],
+   "test_range": ["temp0 - 1", "temp0 + 1"]
+  },
+  {
+   "name": "rho_v",
+   "units": "kg/m^3",
+   "description": "water vapor density in the gas",
+   "bounds": [0, "rho_i"],
+   "test_range": ["9/10*rho_vs", "11/10*rho_vs"]
+  }
+ ],
+ "aux": [
+  {
+   "name": "psi",
+   "units": "1",
+   "default": 1,
+   "description": "grain indicator: 1 = pore space, 0 = grain; fixed in time"
+  }
+ ],
+ "params": [
+  {"name": "temp0", "units": "degC", "from": "temp0", "description": "solver reference temperature (-20 C); used only for test_range"},
+  {"name": "phase_lo", "units": "1", "from": "phase_lo", "description": "solver lower bound of the phase field (used as the bound of phi)"},
+  {"name": "phase_hi", "units": "1", "from": "phase_hi", "description": "solver upper bound of the phase field (used as the bound of phi)"},
+  {"name": "rho_i", "units": "kg/m^3", "value": 919.0, "description": "density of ice (parameters.json rho_i)"},
+  {"name": "rho_a", "units": "kg/m^3", "value": 1.341, "description": "density of air (parameters.json rho_a)"},
+  {"name": "C_i", "units": "J/(m^3*K)", "value": 1801240.0, "description": "volumetric heat capacity of ice (parameters.json C_i)"},
+  {"name": "C_a", "units": "J/(m^3*K)", "value": 1400.004, "description": "volumetric heat capacity of air (parameters.json C_a)"},
+  {"name": "C_g", "units": "J/(m^3*K)", "value": 2436000, "description": "volumetric heat capacity of the grain (parameters.json C_g; user value, unverified)"},
+  {"name": "k_i", "units": "W/(m*K)", "value": 2.29, "description": "thermal conductivity of ice (parameters.json k_i)"},
+  {"name": "k_a", "units": "W/(m*K)", "value": 0.02, "description": "thermal conductivity of air (parameters.json k_a)"},
+  {"name": "k_g", "units": "W/(m*K)", "value": 1.7, "description": "thermal conductivity of the grain (parameters.json k_g; user value, unverified)"},
+  {"name": "L_sub", "units": "J/kg", "value": 2830000.0, "description": "latent heat of sublimation (parameters.json L_sub), taken at T0"},
+  {"name": "D_v", "units": "m^2/s", "value": 1.89795430011201e-05, "description": "vapor diffusivity in air at T0 and 1 atm (parameters.json D_v), constant"},
+  {"name": "T0", "units": "K", "value": 253.14999999999998, "description": "reference temperature (parameters.json T0)"},
+  {"name": "T_abs0", "units": "K", "value": 273.15, "description": "0 C in kelvin (parameters.json T_abs0)"},
+  {"name": "rho_vs", "units": "kg/m^3", "value": 0.0008486852771236627, "description": "saturation vapor density over flat ice at T0 (parameters.json rho_vs)"},
+  {"name": "b_vs", "units": "1", "value": 0.62, "description": "ASHRAE humidity-ratio factor (parameters.json b_vs)"},
+  {"name": "ashrae_K0", "units": "K", "value": -5865.0, "description": "ASHRAE coefficient 0 (parameters.json ashrae_K0)"},
+  {"name": "ashrae_K2", "units": "1/K", "value": 0.01375, "description": "ASHRAE coefficient 2 (parameters.json ashrae_K2)"},
+  {"name": "ashrae_K3", "units": "1/K^2", "value": -3.403e-05, "description": "ASHRAE coefficient 3 (parameters.json ashrae_K3)"},
+  {"name": "ashrae_K4", "units": "1/K^3", "value": 2.697e-08, "description": "ASHRAE coefficient 4 (parameters.json ashrae_K4)"},
+  {"name": "ashrae_K5", "units": "1", "value": 0.6918, "description": "ASHRAE coefficient 5 (parameters.json ashrae_K5)"},
+  {"name": "eps", "units": "m", "value": 8.584e-07, "description": "interface parameter (parameters.json eps); W = sqrt(2) eps"},
+  {"name": "tau_sub", "units": "s", "value": 5858.01054337773, "description": "phase-field relaxation time (parameters.json tau_sub)"},
+  {"name": "alpha_src", "units": "1/s", "value": 781519.1570955851, "description": "coupling rate (parameters.json alpha_src)"},
+  {"name": "cos_theta", "units": "1", "value": 0, "description": "cosine of the Young contact angle; parameters.json gives theta = 90 degrees, cos(90 deg) = 0; cos_theta itself is NOT in parameters.json"},
+  {"name": "psi_min", "units": "1", "value": 1e-12, "description": "NUMERICAL guard (not a physical value, not in parameters.json): floor of psi in the inverse phi = ice_fraction/psi"}
+ ],
+ "functions": [
+  {"name": "grad_psi_norm", "units": "1/m", "expr": "sqrt(grad_psi_x**2 + grad_psi_y**2 + grad_psi_z**2)", "description": "|grad psi|"},
+  {"name": "T_K", "units": "K", "expr": "T + T_abs0", "description": "absolute temperature"},
+  {"name": "E_sat", "units": "1", "expr": "exp(ashrae_K0*(1/T_K - 1/T0) + ashrae_K2*(T_K - T0) + ashrae_K3*(T_K**2 - T0**2) + ashrae_K4*(T_K**3 - T0**3) + ashrae_K5*log(T_K/T0))", "description": "p_vs(T)/p_vs(T0), ASHRAE law over ice (S018)"},
+  {"name": "rho_vsI", "units": "kg/m^3", "expr": "rho_a*b_vs*rho_vs*E_sat/(rho_a*b_vs + rho_vs*(1 - E_sat))", "description": "saturation vapor density over flat ice at T (S018)"},
+  {"name": "C_vol", "units": "J/(m^3*K)", "expr": "psi*phi*C_i + psi*(1 - phi)*C_a + (1 - psi)*C_g", "description": "heat capacity per unit volume, volume-fraction sum (S015)"},
+  {"name": "k_th", "units": "W/(m*K)", "expr": "psi*phi*k_i + psi*(1 - phi)*k_a + (1 - psi)*k_g", "description": "thermal conductivity, volume-fraction blend (S015)"}
+ ],
+ "equations": {
+  "phi": {
+   "F0": "psi*phi_t - 2/tau_sub*psi*phi*(1 - phi)*(2*phi - 1) - 2*alpha_src*psi*(rho_vs/rho_i)*((rho_v - rho_vsI)/rho_vsI)*phi**2*(1 - phi)**2 - 2*eps/tau_sub*grad_psi_norm*cos_theta*phi*(1 - phi)",
+   "F1": "2*eps**2/tau_sub*psi*grad_phi_i",
+   "description": "S017: psi-weighted Allen-Cahn equation (s^-1), with supersaturation drive and |grad psi| wetting term; F1 in m s^-1"
+  },
+  "T": {
+   "F0": "C_vol*T_t + (T + T_abs0 - T0)*psi*(C_i - C_a)*phi_t - rho_i*L_sub*psi*phi_t",
+   "F1": "k_th*grad_T_i",
+   "description": "S015: energy per unit volume (J m^-3 s^-1), F0 = d/dt[C_vol*(T + T_abs0 - T0) - rho_i*L_sub*psi*phi] expanded (S015 step S7); F1 = k grad T (W m^-2; physical heat flux is -F1)"
+  },
+  "rho_v": {
+   "F0": "psi*((rho_i - rho_v)*phi_t + (1 - phi)*rho_v_t)",
+   "F1": "psi*(1 - phi)*D_v*grad_rho_v_i",
+   "description": "S014: water per unit volume (kg m^-3 s^-1), F0 = d/dt{psi*[rho_i*phi + (1-phi)*rho_v]} expanded (S014 step S10); F1 in kg m^-2 s^-1 (physical vapor mass flux is -F1)"
+  }
+ },
+ "to_contract": {
+  "ice_fraction": "psi*phi",
+  "gas_fraction": "psi*(1 - phi)",
+  "T": "T",
+  "rho_v": "rho_v"
+ },
+ "from_contract": {
+  "phi": "ice_fraction/Max(psi, psi_min)",
+  "T": "T",
+  "rho_v": "rho_v"
+ }
+}

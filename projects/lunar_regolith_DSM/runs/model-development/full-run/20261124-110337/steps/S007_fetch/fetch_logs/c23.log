@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "frank_2017_c434",
+  "doi": "10.48550/arxiv.1711.05815",
+  "title": "An energy-based equilibrium contact angle boundary condition on jagged surfaces for phase-field methods",
+  "year": 2017,
+  "copy_sha256": "8e94e127c6a05c6bbcd1bec9a16b5e3d85a5e1db1ec0470b848c654acaae2230",
+  "content": "library/papers/frank_2017_c434/content/8e94e127c6a05c6b",
+  "exists": false
+ }
+}
+{
+ "paper_id": "frank_2017_c434",
+ "doi": "10.48550/arxiv.1711.05815",
+ "copy_sha256": "8e94e127c6a05c6bbcd1bec9a16b5e3d85a5e1db1ec0470b848c654acaae2230",
+ "pages": 11,
+ "equations": 23,
+ "numbered_equations": 14,
+ "headings": 19,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": 0,
+ "seconds": 149.7,
+ "event": {
+  "time": "2026-11-24T11:20:35",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "frank_2017_c434",
+  "doi": "10.48550/arxiv.1711.05815",
+  "copy_sha256": "8e94e127c6a05c6bbcd1bec9a16b5e3d85a5e1db1ec0470b848c654acaae2230",
+  "card_sha256": "8d757c4c558c24b723a4398d8ff2342c2e481d3a97700dc62c9f3efd756042cd",
+  "manifest_sha256": "d33abf9e21d76eade405f7ecc79ec3573fdc602ff036022faceef4a81f847794",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build

@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S045_derive",
+  "goal": "derive",
+  "statement": "Retry of S044, made smaller. S044 failed only on the output schema (the message was 'schema:' with no detail). Before finishing, check that answer.json follows the derive_v3 template schema exactly: every required field present, correct types, nothing extra. Scope: add wetting at ice-grain contacts to the S043 equations, using the coefficients of S041 and S042. (a) Recover a prescribed contact angle theta (a run condition, 20 to 160 degrees) where ice meets a grain surface, consistent with Young's law (brief 3.7, requirement 4.6). Derive the leading-order contact angle the model recovers and check it over the full range 20 to 160 degrees, not only near 90. Account for the interaction of the wetting term with the extra curvature from the grain weight psi near grains (S043.Q4). (b) Show that no gas layer or spurious phase forms where ice meets or grows against a grain, and that ice does not enter grains (4.5). Name the leading contact-angle errors with their scaling in W and xi_g. Leave conservation and the 4.8 bounds with the wetting term, and the full bounds and value and mesh rules, to later steps. Cite the checked wetting claims (S017, S018, S030, S036) used, and none whose quote check failed. Check each step with a self-contained rerun. Use no reserved SymPy names as bare symbols (Lambda, lambda, beta, gamma, zeta, pi, E, I, N, S, O, Q).\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

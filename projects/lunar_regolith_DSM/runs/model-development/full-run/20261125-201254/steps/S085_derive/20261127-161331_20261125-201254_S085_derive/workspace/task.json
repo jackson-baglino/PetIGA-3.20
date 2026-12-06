@@ -1,0 +1,47 @@
+{
+  "task_id": "20261125-201254_S085_derive",
+  "goal": "derive",
+  "statement": "One small derivation step: recompute the mesh-budget spacing h_b for the S078 model, which has 4 unknown fields (psi_s, phi, rho_v, T). S048's budget assumed 5 fields. Use the same method as S048 (the h_bud step), with the S049/S071 revisions to the resolution lengths. The case is the 90 um x 48 um 2D sample at alpha_c >= 1e-3, capped at 8 processes x 100,000 unknowns (requirement 4.10). Then recompute the values that follow from h_b: W, xi_g and ell_s, each with its elements-per-length ratio. Check each against its derived bounds from S048/S049/S050/S071 and the known-limit figures of S078. Report the new unknown count and its margin under the cap. If a bound is no longer met, say which one and do not adjust it. This is user decision 2026-11-27 (main session): recompute h_b for 4 fields. Note: the saturation law and the diffusivity law now come from parameters.json (group user_selected_laws) and need no literature citation; this step does not change them.\n\nYour inputs are in inputs/: goal.md (the goal brief), parameters.json, the chosen approach (a *choice.json), and the answers and claims of earlier steps the foreman passed to you. Derive the result in small numbered steps, each from the given material or earlier steps by one named operation, and check each step you can in scratch/check.py (SymPy for algebra and calculus, pint for units). Keep every term: if you judge a term small, keep it in the result anyway and also list it in neglected with its estimated relative size over the ranges of the brief. Write the result as R = 0 and return R in result_expr; for a set of equations, return them as a tuple (R1, R2, ...); for a bound on a numerical length, return length - bound (an upper bound) or bound - length (a lower bound). Declare every symbol and function you use in symbols, with units and a typical SI value; the coordinates x, y, z, t are given. Fields are functions of (x, y, z, t), for example u(x, y, z, t). A number from the literature is a declared symbol whose meaning names the claim id it comes from.",
+  "symbols": [
+    {
+      "name": "x",
+      "latex": "x",
+      "meaning": "first position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "y",
+      "latex": "y",
+      "meaning": "second position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "z",
+      "latex": "z",
+      "meaning": "third position coordinate",
+      "units": "m"
+    },
+    {
+      "name": "t",
+      "latex": "t",
+      "meaning": "time",
+      "units": "s"
+    }
+  ],
+  "given": [],
+  "assumptions": [
+    "Earth-laboratory conditions: air at 1 atm; the temperature range and conditions of the brief"
+  ],
+  "deliverable": {
+    "kind": "sympy_expression",
+    "allowed_names": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "Derivative"
+    ],
+    "notes": "You may also use every name you declare in symbols. A property that depends on other quantities is a function: declare it as, for example, D(T) and write it as D(T(x, y, z, t)). Use only these names, numbers, + - * / ** , and parentheses; write each derivative with Derivative, for example Derivative(rho_v(x, y, z, t), x)."
+  },
+  "hand_estimate": null
+}

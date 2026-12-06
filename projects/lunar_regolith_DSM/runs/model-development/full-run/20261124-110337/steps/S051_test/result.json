@@ -1,0 +1,18 @@
+{
+ "id": "F1_half",
+ "pass": false,
+ "passed_run_test": false,
+ "check": {
+  "pass": false,
+  "error": "run stopped at t = 3631.84 s before t_final = 60000 s",
+  "exit": 1
+ },
+ "run_folder": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261124-110337/steps/S051_test/F1_half/runs/fr_F1_1D_L140um_N1400_eps0.43um/2026-11-24__15.36.16_fr_F1_front_6e4s_md_F1_half",
+ "wall_seconds": 52.0,
+ "error": null,
+ "details": {
+  "pass": false,
+  "error": "run stopped at t = 3631.84 s before t_final = 60000 s",
+  "exit": 1
+ }
+}

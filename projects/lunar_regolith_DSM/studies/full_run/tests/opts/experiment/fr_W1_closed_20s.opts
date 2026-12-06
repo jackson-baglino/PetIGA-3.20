@@ -1,0 +1,13 @@
+# W1: closed, isothermal start at -20 C, alpha_c = 1e-3. The gas (20 % of saturation) reaches saturation by
+# Hertz-Knudsen exchange in ~ (gas area / ice perimeter) beta' = 2.3e-4 s (scratch/calc.py); 20 s is
+# ~1e5 such times and ~3e-3 tau, so the ice shape barely changes while the phase change completes.
+-temp -20.0
+-humidity 1.0
+-grad_temp0 0.0,0.0,0.0
+-beta_sub0 7.9408e6                     # K&P beta0 at -20 C (alpha_c = 1e-3)
+-t_final 20.0
+-dtmax 2.0
+-dtCFL 1
+-dtCFL_dphimax 0.2
+-outp 0
+-n_out 11

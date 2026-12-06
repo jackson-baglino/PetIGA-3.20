@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""S4 and S4m of units-verification: beth-unit-checker on disputed rows and on every row's meaning.
+"""S4 and S4m of units-verification: velma-unit-checker on disputed rows and on every row's meaning.
 
     python scripts/units_verification/check_rows.py --run-id <id> --task S4    # each DISAGREE / NOT_FOUND row
     python scripts/units_verification/check_rows.py --run-id <id> --task S4m   # meanings, one call per cited page
@@ -24,7 +24,7 @@ import render_pages
 import unitparse as up
 import uvlib
 
-AGENT = "beth-unit-checker"
+AGENT = "velma-unit-checker"
 NS = {"type": ["string", "null"]}
 S4_SCHEMA = {
     "type": "object", "additionalProperties": False,

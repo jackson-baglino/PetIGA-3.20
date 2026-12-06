@@ -1,0 +1,473 @@
+{
+  "status": "done",
+  "result_expr": "Derivative((psi(x, y, z)*phi(x, y, z, t)*C_i + psi(x, y, z)*(1 - phi(x, y, z, t))*C_a + (1 - psi(x, y, z))*C_g)*(T(x, y, z, t) + T_abs0 - T0) - rho_i*L_sub*psi(x, y, z)*phi(x, y, z, t), t) - Derivative((psi(x, y, z)*phi(x, y, z, t)*k_i + psi(x, y, z)*(1 - phi(x, y, z, t))*k_a + (1 - psi(x, y, z))*k_g)*Derivative(T(x, y, z, t), x), x) - Derivative((psi(x, y, z)*phi(x, y, z, t)*k_i + psi(x, y, z)*(1 - phi(x, y, z, t))*k_a + (1 - psi(x, y, z))*k_g)*Derivative(T(x, y, z, t), y), y) - Derivative((psi(x, y, z)*phi(x, y, z, t)*k_i + psi(x, y, z)*(1 - phi(x, y, z, t))*k_a + (1 - psi(x, y, z))*k_g)*Derivative(T(x, y, z, t), z), z)",
+  "result_latex": "R = \\partial_t\\Big\\{\\big[\\psi\\phi C_i+\\psi(1-\\phi)C_a+(1-\\psi)C_g\\big]\\,(T+T_{abs0}-T_0)-\\rho_i L\\,\\psi\\phi\\Big\\}-\\nabla\\cdot\\Big\\{\\big[\\psi\\phi k_i+\\psi(1-\\phi)k_a+(1-\\psi)k_g\\big]\\nabla T\\Big\\}=0,\\quad F_0=\\partial_t E,\\ \\ \\mathbf{F}_1=k(\\phi,\\psi)\\nabla T",
+  "symbols": [
+    {
+      "name": "phi",
+      "latex": "\\phi",
+      "meaning": "ice fraction of the pore space, phi(x, y, z, t); 1 in ice, 0 in gas (choice.json, S014)",
+      "units": "1",
+      "typical": 0.5
+    },
+    {
+      "name": "psi",
+      "latex": "\\psi",
+      "meaning": "fixed grain field psi(x, y, z): 1 in pore, 0 in grain; time-independent",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "T",
+      "latex": "T",
+      "meaning": "temperature T(x, y, z, t) in degrees C (solver convention); defined in ice, gas and grain",
+      "units": "degC",
+      "typical": -20
+    },
+    {
+      "name": "rho_v",
+      "latex": "\\rho_v",
+      "meaning": "vapor density in the gas, rho_v(x, y, z, t) (used only in the S014 consistency step S8)",
+      "units": "kg m^-3",
+      "typical": 0.00085
+    },
+    {
+      "name": "rho_i",
+      "latex": "\\rho_i",
+      "meaning": "density of ice (parameters.json rho_i)",
+      "units": "kg m^-3",
+      "typical": 919
+    },
+    {
+      "name": "C_i",
+      "latex": "C_i",
+      "meaning": "volumetric heat capacity of ice rho_i c_i (parameters.json C_i)",
+      "units": "J m^-3 K^-1",
+      "typical": 1801240
+    },
+    {
+      "name": "C_a",
+      "latex": "C_a",
+      "meaning": "volumetric heat capacity of air rho_a c_a (parameters.json C_a)",
+      "units": "J m^-3 K^-1",
+      "typical": 1400
+    },
+    {
+      "name": "C_g",
+      "latex": "C_g",
+      "meaning": "volumetric heat capacity of the grain material (parameters.json C_g; user value, unverified)",
+      "units": "J m^-3 K^-1",
+      "typical": 2436000
+    },
+    {
+      "name": "k_i",
+      "latex": "k_i",
+      "meaning": "thermal conductivity of ice (parameters.json k_i)",
+      "units": "W m^-1 K^-1",
+      "typical": 2.29
+    },
+    {
+      "name": "k_a",
+      "latex": "k_a",
+      "meaning": "thermal conductivity of air (parameters.json k_a)",
+      "units": "W m^-1 K^-1",
+      "typical": 0.02
+    },
+    {
+      "name": "k_g",
+      "latex": "k_g",
+      "meaning": "thermal conductivity of the grain material (parameters.json k_g; user value, unverified)",
+      "units": "W m^-1 K^-1",
+      "typical": 1.7
+    },
+    {
+      "name": "L_sub",
+      "latex": "L",
+      "meaning": "latent heat of sublimation (parameters.json L_sub), taken as its value at T_0 (A3)",
+      "units": "J kg^-1",
+      "typical": 2830000
+    },
+    {
+      "name": "T0",
+      "latex": "T_0",
+      "meaning": "reference temperature (parameters.json T0)",
+      "units": "K",
+      "typical": 253.15
+    },
+    {
+      "name": "T_abs0",
+      "latex": "T_{abs0}",
+      "meaning": "0 degrees C in kelvin (parameters.json T_abs0)",
+      "units": "K",
+      "typical": 273.15
+    },
+    {
+      "name": "T_r",
+      "latex": "T_r",
+      "meaning": "reference temperature of the enthalpy, in degrees C: T_r = T_0 - T_{abs0} (intermediate)",
+      "units": "degC",
+      "typical": -20
+    },
+    {
+      "name": "D_v",
+      "latex": "D_v",
+      "meaning": "vapor diffusivity in air (parameters.json D_v); appears only in the S014 consistency step S8",
+      "units": "m^2 s^-1",
+      "typical": 1.9e-05
+    },
+    {
+      "name": "rho_a",
+      "latex": "\\rho_a",
+      "meaning": "density of air (parameters.json rho_a); used only to state the known difference from the current model",
+      "units": "kg m^-3",
+      "typical": 1.341
+    },
+    {
+      "name": "c_i",
+      "latex": "c_i",
+      "meaning": "specific heat of ice, C_i/rho_i (only for the known difference)",
+      "units": "J kg^-1 K^-1",
+      "typical": 1960
+    },
+    {
+      "name": "c_a",
+      "latex": "c_a",
+      "meaning": "specific heat of air, C_a/rho_a (only for the known difference)",
+      "units": "J kg^-1 K^-1",
+      "typical": 1044
+    },
+    {
+      "name": "C",
+      "latex": "C(\\phi,\\psi)",
+      "meaning": "volumetric heat capacity, volume-fraction sum of rho*c",
+      "units": "J m^-3 K^-1",
+      "typical": 901320
+    },
+    {
+      "name": "k",
+      "latex": "k(\\phi,\\psi)",
+      "meaning": "blended thermal conductivity",
+      "units": "W m^-1 K^-1",
+      "typical": 1.15
+    },
+    {
+      "name": "E",
+      "latex": "E",
+      "meaning": "total energy (enthalpy) density, sensible plus latent, relative to ice-free gas and grain at T_r (intermediate)",
+      "units": "J m^-3",
+      "typical": -1300000000
+    },
+    {
+      "name": "q",
+      "latex": "\\mathbf{q}",
+      "meaning": "physical conductive heat flux -k grad T (intermediate)",
+      "units": "W m^-2",
+      "typical": 5
+    },
+    {
+      "name": "F0",
+      "latex": "F_0",
+      "meaning": "time term of the energy equation, d_t E",
+      "units": "J m^-3 s^-1",
+      "typical": 1000
+    },
+    {
+      "name": "F1",
+      "latex": "\\mathbf{F}_1",
+      "meaning": "flux term of the energy equation, k grad T = -q",
+      "units": "W m^-2",
+      "typical": 5
+    },
+    {
+      "name": "R",
+      "latex": "R",
+      "meaning": "residual of the energy equation, F_0 - div F_1",
+      "units": "J m^-3 s^-1",
+      "typical": 0
+    },
+    {
+      "name": "w",
+      "latex": "w",
+      "meaning": "total water per unit volume of S014, psi[rho_i phi + (1-phi) rho_v]",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "R_w",
+      "latex": "R_w",
+      "meaning": "residual of the S014 water equation",
+      "units": "kg m^-3 s^-1",
+      "typical": 0
+    },
+    {
+      "name": "F1w",
+      "latex": "\\mathbf{F}_{1w}",
+      "meaning": "S014 water flux term psi(1-phi) D_v grad rho_v",
+      "units": "kg m^-2 s^-1",
+      "typical": 1e-07
+    },
+    {
+      "name": "E_A",
+      "latex": "E_A",
+      "meaning": "total energy density with vapor as the latent-heat carrier, E + L w (intermediate)",
+      "units": "J m^-3",
+      "typical": 1200
+    },
+    {
+      "name": "R_A",
+      "latex": "R_A",
+      "meaning": "energy residual written with E_A and flux k grad T + L F_1w",
+      "units": "J m^-3 s^-1",
+      "typical": 0
+    },
+    {
+      "name": "Omega",
+      "latex": "\\Omega",
+      "meaning": "computational domain, grains included",
+      "units": "m^3",
+      "typical": 1e-12
+    },
+    {
+      "name": "n",
+      "latex": "\\mathbf{n}",
+      "meaning": "outward unit normal on the domain boundary",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "rho_bar",
+      "latex": "\\bar\\rho(\\phi)",
+      "meaning": "Moure & Fu blended density phi rho_i + (1-phi) rho_a (current model)",
+      "units": "kg m^-3",
+      "typical": 460
+    },
+    {
+      "name": "c_bar",
+      "latex": "\\bar c_p(\\phi)",
+      "meaning": "Moure & Fu blended specific heat phi c_i + (1-phi) c_a (current model)",
+      "units": "J kg^-1 K^-1",
+      "typical": 1500
+    },
+    {
+      "name": "xi_T",
+      "latex": "\\xi_T",
+      "meaning": "Moure & Fu time-scaling factor of the energy equation (Eq. 31); not in parameters.json",
+      "units": "1",
+      "typical": 1
+    },
+    {
+      "name": "R_MF",
+      "latex": "R_{MF}",
+      "meaning": "residual of Moure & Fu Eq. 31 with xi_T = 1, phi_a = 1-phi (current model's energy equation)",
+      "units": "J m^-3 s^-1",
+      "typical": 0
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Three volume fractions",
+      "why": "In the chosen model (choice.json, candidate B) the ice volume fraction is $\\psi\\phi$, the gas fraction $\\psi(1-\\phi)$ and the grain fraction $1-\\psi$. They sum to one, so they can serve as weights for the phase properties.",
+      "from": [
+        "given"
+      ],
+      "operation": "sum of the volume fractions from choice.json",
+      "latex": "\\psi\\phi+\\psi(1-\\phi)+(1-\\psi)=1",
+      "check": {
+        "function": "check_s1",
+        "printed": "S1: ice + gas + grain fractions = 1"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Heat capacity per unit volume",
+      "why": "Brief section 4 asks for the volume-fraction sum of the phases' $\\rho c$. Each $\\rho c$ is one parameter of parameters.json: $C_i$, $C_a$, $C_g$. The sum reduces to each pure value in the bulk phases.",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "weight $C_i$, $C_a$, $C_g$ by the S1 fractions and add",
+      "latex": "C(\\phi,\\psi)=\\psi\\phi\\,C_i+\\psi(1-\\phi)\\,C_a+(1-\\psi)\\,C_g\\quad[\\mathrm{J\\,m^{-3}\\,K^{-1}}]",
+      "check": {
+        "function": "check_s2",
+        "printed": "S2: units of C terms all joule / kelvin / meter ** 3, same: True; C(1,1)=C_i, C(1,0)=C_a, C(0,0)=C_g; C(psi=1, phi=1/2) = 901320.002 J m^-3 K^-1"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Blended conductivity",
+      "why": "The work order asks for a blend of the three conductivities with the same weights. At $\\psi=1$ this is the phase-weighted average $K(\\bar\\phi)$ of Moure & Fu Eq. 13 (claim moure_fu_2024-c008, condition on page 4).",
+      "from": [
+        "S1",
+        "given"
+      ],
+      "operation": "weight $k_i$, $k_a$, $k_g$ by the S1 fractions and add",
+      "latex": "k(\\phi,\\psi)=\\psi\\phi\\,k_i+\\psi(1-\\phi)\\,k_a+(1-\\psi)\\,k_g\\quad[\\mathrm{W\\,m^{-1}\\,K^{-1}}]",
+      "check": {
+        "function": "check_s3",
+        "printed": "S3: units of k terms all watt / kelvin / meter, same: True; k(1,1)=k_i, k(1,0)=k_a, k(0,0)=k_g"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Total energy density, sensible plus latent",
+      "why": "Take the enthalpy of each phase relative to its state at $T_r=T_0-T_{abs0}$ ($-20\\,^\\circ$C). Ice carries an extra $-L$ per kg, because it sits $L$ below vapor. The ice mass per unit volume, $\\rho_i\\psi\\phi$, is the same ice storage as in the S014 water equation. This is what makes water and energy consistent. $T+T_{abs0}-T_0=T-T_r$ is a temperature difference in K.",
+      "from": [
+        "S2",
+        "A2",
+        "A3"
+      ],
+      "operation": "sum of phase enthalpies per unit volume",
+      "latex": "E=C(\\phi,\\psi)\\,(T+T_{abs0}-T_0)-\\rho_i L\\,\\psi\\phi\\quad[\\mathrm{J\\,m^{-3}}]",
+      "check": {
+        "function": "check_s4",
+        "printed": "S4: units sensible C*(T-T_r): joule / meter ** 3 ; latent: joule / meter ** 3 ; same: True; T_r = -20.0 degC; -dE/dphi at T = T_r: L_sub*rho_i*psi"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Local energy balance",
+      "why": "For any fixed control volume, the change of $\\int E$ equals minus the conductive heat flux $\\mathbf{q}=-k\\nabla T$ (Fourier's law) out through its surface. The divergence theorem, applied to an arbitrary volume, gives the local balance. No source term appears: phase change only moves energy between the sensible and latent parts of $E$.",
+      "from": [
+        "S4",
+        "S3"
+      ],
+      "operation": "integral balance over a fixed volume, divergence theorem, localize",
+      "latex": "\\partial_t E+\\nabla\\cdot\\mathbf{q}=0,\\qquad \\mathbf{q}=-k(\\phi,\\psi)\\nabla T\\quad[\\mathrm{W\\,m^{-2}}]",
+      "check": {
+        "function": "check_s5",
+        "printed": "S5: (d/dt int e + q(l) - q(0)) - int (e_t + q_s) = 0 ; units of q = -k grad T: watt / meter ** 2"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Solver form F0 - div F1 = 0",
+      "why": "Set $F_0=\\partial_t E$ and $\\mathbf{F}_1=-\\mathbf{q}=k\\nabla T$, so that S5 reads $F_0-\\nabla\\cdot\\mathbf{F}_1=0$ per unit volume (brief section 6). As in S014, $\\mathbf{F}_1$ has the units of the heat flux, and the physical heat flux is $-\\mathbf{F}_1$. $F_0$ is a pure time derivative of $E$, so the equation is in exact conservation form.",
+      "from": [
+        "S5"
+      ],
+      "operation": "substitute S4 and S3 into S5; name $F_0$ and $\\mathbf{F}_1$",
+      "latex": "R=\\partial_t\\big\\{C(\\phi,\\psi)(T+T_{abs0}-T_0)-\\rho_iL\\psi\\phi\\big\\}-\\nabla\\cdot\\big[k(\\phi,\\psi)\\nabla T\\big]=0",
+      "check": {
+        "function": "check_s6",
+        "printed": "S6: F0 units joule / meter ** 3 / second (both parts); F1 units watt / meter ** 2; div F1 units joule / meter ** 3 / second; all residual terms same dimension: True"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Expanded time term",
+      "why": "For the solver and for comparison, expand $F_0$ by the product rule with $\\partial_t\\psi=0$ (A2). Three terms appear: the sensible storage $C\\partial_tT$, the latent heat $-\\rho_iL\\psi\\partial_t\\phi$ (heat released when ice grows), and a term that is zero at $T=T_r$. That third term comes from $C$ changing as ice replaces gas; its size relative to the latent term is $0.069\\,\\%$ per K away from $T_0$.",
+      "from": [
+        "S6",
+        "A2"
+      ],
+      "operation": "product rule on $\\partial_t(C\\,(T-T_r))$ with $\\partial_t\\psi=0$",
+      "latex": "F_0=C(\\phi,\\psi)\\,\\partial_tT+(T+T_{abs0}-T_0)\\,\\psi(C_i-C_a)\\,\\partial_t\\phi-\\rho_iL\\,\\psi\\,\\partial_t\\phi",
+      "check": {
+        "function": "check_s7",
+        "printed": "S7: d_t E - expanded = 0 ; (C_i - C_a)/(rho_i L_sub) = 0.000692 per K"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Consistency with the S014 water equation",
+      "why": "Add $L$ times the S014 residual $R_w$ (S014 step S8: $w=\\psi[\\rho_i\\phi+(1-\\phi)\\rho_v]$, $\\mathbf{F}_{1w}=\\psi(1-\\phi)D_v\\nabla\\rho_v$). The ice parts cancel, and what remains is the same energy balance written with vapor as the latent-heat carrier, with the latent flux $L\\mathbf{F}_{1w}$ added to the conductive flux. So, wherever water is conserved ($R_w=0$), the two forms are identical. The latent heat released equals $L$ times the ice gained, which is exactly the vapor that S014 removes.",
+      "from": [
+        "S6",
+        "given"
+      ],
+      "operation": "add $L\\,R_w$ (S014 result) to $R$",
+      "latex": "R+L\\,R_w=\\partial_t\\big[C(\\phi,\\psi)(T-T_r)+L\\psi(1-\\phi)\\rho_v\\big]-\\nabla\\cdot\\big[k\\nabla T+L\\psi(1-\\phi)D_v\\nabla\\rho_v\\big]=R_A",
+      "check": {
+        "function": "check_s8",
+        "printed": "S8: E + L_sub*w - E_A = 0 ; R + L_sub*R_w - R_A = 0 ; units L_sub*F1_w: watt / meter ** 2"
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Global conservation, grains included",
+      "why": "Integrate S6 over $\\Omega$ and apply the divergence theorem. Total energy changes only through the outer boundary. Unlike the water flux, $\\mathbf{F}_1$ is not multiplied by $\\psi$, so heat flows through grains with $k_g$, as brief section 4 requires. The equation holds in the whole domain with no $|\\nabla\\psi|$ term. Continuity of $T$ and of the normal heat flux at the grain surface is therefore built in.",
+      "from": [
+        "S6"
+      ],
+      "operation": "integrate over $\\Omega$, divergence theorem",
+      "latex": "\\frac{d}{dt}\\int_\\Omega E\\,dV=\\oint_{\\partial\\Omega}k(\\phi,\\psi)\\nabla T\\cdot\\mathbf{n}\\,dA",
+      "check": {
+        "function": "check_s9",
+        "printed": "S9: int_0^l dF1/ds ds - (F1(l) - F1(0)) = 0 (1D, grain-pore-grain psi profile) ; k at psi=0: k_g ; no |grad psi| term in R: True"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Reduction at psi = 1",
+      "why": "Set $\\psi=1$. Compare with the current model's energy equation, Moure & Fu Eq. 31 (claim moure_fu_2024-c024, printed Eq. 31, page 8; equation, not quote-checked), with $\\xi_T=1$ and $\\phi_a=1-\\phi$. The conductivities agree exactly. The residuals differ only by the three terms on the right, all zero in bulk ice or bulk gas at $T=T_0$.",
+      "from": [
+        "S6",
+        "S3",
+        "A4"
+      ],
+      "operation": "substitute $\\psi=1$, $\\nabla\\psi=0$; subtract $R_{MF}$",
+      "latex": "R\\big|_{\\psi=1}-R_{MF}=\\big[\\phi C_i+(1-\\phi)C_a-\\bar\\rho\\bar c_p\\big]\\partial_tT+(T-T_r)(C_i-C_a)\\partial_t\\phi+(\\bar\\rho-\\rho_i)L\\,\\partial_t\\phi",
+      "check": {
+        "function": "check_s10",
+        "printed": "S10: R(psi=1) - R_MF31(xi_T=1, phi_a=1-phi) - stated differences = 0 ; k(psi=1) - K_MF = 0"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "Known difference: heat capacity and latent density",
+      "why": "The first difference in S10 is the brief's known difference (criterion 5), and it is not reproduced. The blended product $\\bar\\rho\\bar c_p$ is lower than the volume-fraction sum by $\\phi(1-\\phi)(\\rho_i-\\rho_a)(c_i-c_a)$, which is $23\\,\\%$ at $\\phi=1/2$. The second is that Eq. 31 multiplies $L$ by $\\bar\\rho$ instead of $\\rho_i$, which makes the latent term $50\\,\\%$ smaller at $\\phi=1/2$. Only $\\rho_i$ matches the S014 ice storage, so we keep $\\rho_i$. The third (S7) is zero at $T_0$.",
+      "from": [
+        "S10"
+      ],
+      "operation": "factor the heat-capacity difference; evaluate with parameters.json values",
+      "latex": "\\bar\\rho\\bar c_p-\\big[\\phi C_i+(1-\\phi)C_a\\big]=-\\phi(1-\\phi)(\\rho_i-\\rho_a)(c_i-c_a),\\quad c_i=C_i/\\rho_i,\\ c_a=C_a/\\rho_a",
+      "check": {
+        "function": "check_s11",
+        "printed": "S11: check vs -phi(1-phi)(rho_i-rho_a)(c_i-c_a): 0 ; at phi=1/2: product = 691176.091, volume sum = 901320.002, ratio = 0.767 ; latent (rho(phi)-rho_i)/rho_i at phi=1/2 = -0.499"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm, about $-20\\,^\\circ$C (work order, brief section 4). Enthalpy at constant pressure is the stored energy, and each $C$ is a constant-pressure $\\rho c$.",
+    "A2: The grain field $\\psi$ is fixed in time ($\\partial_t\\psi=0$), and grains conduct heat with their own $k_g$ and $C_g$ (brief section 4).",
+    "A3: $L$ (parameters.json L_sub, given with no temperature) is the latent heat of sublimation at $T_0$, so the enthalpy reference is $T_r=T_0-T_{abs0}=-20\\,^\\circ$C. With this choice the latent heat per unit ice fraction is exactly $\\rho_iL\\psi$ at $T_0$, as in the current model.",
+    "A4: The current model's energy equation is Moure & Fu Eq. 31 (claim moure_fu_2024-c024, printed Eq. 31, page 8; equation, not quote-checked) with $\\xi_T=1$, $\\phi_a=1-\\phi$, and $\\bar\\rho$, $\\bar c_p$, $K$ the phase-weighted averages of Eq. 13 (claim moure_fu_2024-c008). I did not see the current code."
+  ],
+  "neglected": [
+    {
+      "effect": "Sensible heat of the water vapor (its $\\rho_v c_{pv}$ in the gas heat capacity)",
+      "why": "No vapor heat capacity is in parameters.json, so the gas uses $C_a$. Estimate with the ideal-gas $c_{pv}=4R_v$: $\\rho_{vs}4R_v/C_a=1.1\\times10^{-3}$ of the gas heat capacity (check_neglected), and far less of the total."
+    },
+    {
+      "effect": "Temperature dependence of the latent heat (kept, not dropped)",
+      "why": "The term $(T-T_r)\\psi(C_i-C_a)\\partial_t\\phi$ is kept in the result because it is required for exact conservation. Its size relative to the latent term is $(C_i-C_a)/(\\rho_iL)=6.9\\times10^{-4}$ per K away from $T_0$, so it is zero in the isothermal case. It uses $C_a$, not the vapor's heat capacity, so it is not the true Kirchhoff correction; stated, not tuned."
+    },
+    {
+      "effect": "Moure & Fu time scaling $1/\\xi_T$ of the heat storage (Eq. 31)",
+      "why": "Left out ($\\xi_T=1$), as in S014 for $\\xi_v$, because it breaks the physical energy balance. If the current code uses it, this is a stated difference, and $\\xi_T$ is not in parameters.json."
+    },
+    {
+      "effect": "Thermal contact resistance at the ice-grain and gas-grain surfaces",
+      "why": "Not in the brief. The whole-domain equation implies continuous $T$ and normal flux across the $\\psi$ layer."
+    },
+    {
+      "effect": "Air enthalpy carried by air displaced as ice grows, and pressure work",
+      "why": "Air is not tracked (fixed 1 atm, no air flow in the brief). Air sensible heat per unit volume is $C_a$, $1/1300$ of $C_i$, and it is referenced to $T_r$, so it vanishes at $T_0$."
+    },
+    {
+      "effect": "Latent heat stored in the vapor ($L\\psi(1-\\phi)\\rho_v$) and its flux",
+      "why": "Not neglected. S8 shows that it is exactly included when S014 holds: it differs from the chosen form by $L R_w$. Its storage relative to the ice latent heat is $\\rho_{vs}/\\rho_i=9\\times10^{-7}$."
+    },
+    {
+      "effect": "Diffuse-interface arithmetic blending of $k$ (instead of a series/harmonic rule)",
+      "why": "This is the blend the work order asks for. It is exact in the bulk phases. Across a $\\psi$ or $\\phi$ layer normal to the heat flow, the effective resistance differs from the series value only within the interface width, of order $\\epsilon/\\ell$ with $\\epsilon=0.86\\,\\mu$m against the pore size $\\ell$."
+    }
+  ],
+  "questions": [
+    "Not blocking: parameters.json must supply rho_i, L_sub, C_i, C_a, C_g, k_i, k_a, k_g, T0 and T_abs0. All of them are present. C_g, k_g (and rho_g, which is not needed here) are user choices marked 'typical handbook value (unverified)'. Do you confirm them?",
+    "Not blocking: is L_sub = 2.83e6 J/kg meant to be the value at T_0 = 253.15 K (assumption A3)? If you prefer a different reference temperature, only T_r in E changes, and the conservation form is unaffected.",
+    "Note on convention: $\\mathbf{F}_1=k\\nabla T$ has the units of heat flux, but the physical heat flux is $-\\mathbf{F}_1$, the same sign convention as the S014 water flux.",
+    "Known difference to confirm: besides the $\\rho c$ product, Moure & Fu Eq. 31 multiplies $L$ by the blended density $\\bar\\rho(\\phi)$, not $\\rho_i$. We use $\\rho_i$ to match the S014 ice storage. If the current code follows Eq. 31, its interface latent heat is about half ours at $\\phi=1/2$."
+  ]
+}

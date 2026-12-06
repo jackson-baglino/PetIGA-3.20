@@ -1,4 +1,4 @@
-# Work order: M5:Test lock (beth-verifier)
+# Work order: M5:Test lock (velma-verifier)
 
 Run folder: {run}
 Feature worktree: {worktree} (no new code exists yet; do not read its src/ or include/ after this stage)

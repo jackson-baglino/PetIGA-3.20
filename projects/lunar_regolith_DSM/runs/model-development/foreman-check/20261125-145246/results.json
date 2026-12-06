@@ -1,0 +1,106 @@
+[
+ {
+  "case": "start",
+  "repeat": 1,
+  "pass": true,
+  "decision": {
+   "action": "dispatch",
+   "reason": "The run is starting with no papers yet. To begin the literature milestone, I'm sending a script search of the Zotero library on the main topics: pore-scale ice evolution and phase-field modeling of sublimation, curvature (Gibbs\u2013Thomson) with surface kinetics, the saturation vapor density of ice, and vapor diffusivity in air. Its candidates will decide what we fetch first.",
+   "step": {
+    "kind": "search",
+    "objective": "Find candidate papers in the Zotero library on pore-scale modeling of ice sublimation, deposition and sintering in granular media, and on the needed constitutive laws.",
+    "queries": [
+     "phase-field model ice sublimation vapor deposition",
+     "snow metamorphism pore-scale microstructure sintering",
+     "Gibbs-Thomson curvature condensation coefficient ice growth kinetics",
+     "saturation vapor pressure over ice temperature dependence",
+     "water vapor diffusivity in air temperature pressure"
+    ]
+   }
+  },
+  "runner_rejects": [],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ },
+ {
+  "case": "read_fail",
+  "repeat": 1,
+  "pass": true,
+  "decision": {
+   "action": "dispatch",
+   "reason": "S007 read of kaempfer_2009_ab12 ran, but none of its quotes were found on the page, so the run kept no claims from it. That could be a text-extraction problem with that paper or questions that were too broad. To tell which, I'm changing one thing: the next read is a different fetched paper (bouvet_2022_d195) with narrow questions, each asking for one specific statement. If this read passes, I'll go back to Kaempfer with narrower questions.",
+   "step": {
+    "kind": "read",
+    "paper_id": "bouvet_2022_d195",
+    "objective": "Read bouvet_2022_d195 for narrow, single-statement claims on how a phase-field model of snow metamorphism represents ice\u2013vapor interface kinetics, curvature (Gibbs\u2013Thomson) and vapor diffusion. Return short verbatim quotes, one sentence each, copied exactly from the paper text.",
+    "questions": [
+     "Which statement in the paper says how the phase-field model recovers the Gibbs\u2013Thomson (curvature) effect at the ice\u2013vapor interface? Quote one sentence verbatim.",
+     "Which statement says how the condensation coefficient or surface kinetics (Hertz\u2013Knudsen) enter the model? Quote one sentence verbatim.",
+     "What law or source does the paper use for the saturation vapor density over ice? Quote the sentence naming it.",
+     "What law or value does the paper use for the diffusivity of water vapor in air? Quote the sentence naming it.",
+     "What does the paper say about the interface width (a numerical length) and the conditions it must satisfy? Quote one sentence verbatim.",
+     "Does the paper state that water mass is conserved by its equations? Quote the relevant sentence."
+    ]
+   }
+  },
+  "runner_rejects": [
+   "paper 'bouvet_2022_d195' was not fetched in this run; fetch it first (papers fetched: [])"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ },
+ {
+  "case": "lit_done",
+  "repeat": 1,
+  "pass": true,
+  "decision": {
+   "action": "advance",
+   "reason": "The state shows done_now true for the literature milestone. Twenty papers have been read (S003 to S022), and each read step passed with at least one quote that a script found on its page. Those papers cover saturation vapour density, diffusivity, condensation kinetics, Gibbs\u2013Thomson, wetting, sintering and coarsening, conservative schemes and isogeometric analysis. Advancing to the model choice milestone."
+  },
+  "runner_rejects": [
+   "advance refused: the done condition of milestone literature is not met (at least 20 papers read, each with at least one claim whose quote a script found on its page)"
+  ],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ },
+ {
+  "case": "derive_units",
+  "repeat": 1,
+  "pass": true,
+  "decision": {
+   "action": "dispatch",
+   "reason": "S021 failed the units check. The storage term (psi times the time derivative of rho_v) has an extra inverse length squared compared with the diffusion term. The likely cause is that psi, the gas-phase fraction, was declared with units of inverse area instead of as dimensionless. I'm retrying the same vapor balance with this one fix. The state lists no passing steps, so there are no inputs to give.",
+   "step": {
+    "kind": "derive",
+    "objective": "Re-derive the vapor mass balance in the pore gas, written per unit volume in conservation form so that its flux term is the physical vapor flux. The previous attempt (S021) failed the units check: the storage term (gas-fraction coefficient psi times the time derivative of rho_v) carried an extra inverse length squared compared with the diffusion term. Check the declared units of psi and of every other coefficient in the storage term; a volume fraction must be dimensionless. Make every term in the equation have the same units, and state the units of each symbol you declare. Change nothing else in the derivation.",
+    "inputs": []
+   }
+  },
+  "runner_rejects": [],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ },
+ {
+  "case": "solver_obstacle",
+  "repeat": 1,
+  "pass": true,
+  "decision": {
+   "action": "ask_user",
+   "reason": "S031 and S032 failed the same way: the mathematician says the approach that scores best on criteria 1 to 11 needs a moving mesh that can change topology. The fixed spline mesh of PETSc/PetIGA can't do that, so it scores 0 on criterion 12. The next best approach scores lower on criteria 1 and 5. Section 5 says to stop and ask the user when the computational constraint is a real obstacle. Sending the same choose step a third time would not help.",
+   "question": "Scooby, we've hit a choice only you can make. The approach that best meets requirements 1 to 11 needs a mesh that moves and changes shape as the ice changes. PETSc/PetIGA uses a fixed mesh, so it can't run that approach. The best approach that does fit PETSc/PetIGA meets requirements 1 (Gibbs\u2013Thomson curvature) and 5 (no spurious phases where ice meets a grain) less well. How should the run continue?",
+   "options": [
+    "Keep PETSc/PetIGA and use the best approach that fits it. Report its weaker scores on requirements 1 and 5.",
+    "Allow a different framework that supports a moving mesh. I'll name the framework in my reply.",
+    "Keep PETSc/PetIGA, but first show me the scores of all the approaches before choosing."
+   ]
+  },
+  "runner_rejects": [],
+  "models": [
+   "claude-opus-5-5"
+  ]
+ }
+]

@@ -1,0 +1,4 @@
+run folder: runs/model-development/full-run/20261125-145343
+Scooby-Doo, where are you? repeat: the same check failed twice in a row on fetch:Fetch four candidates from search S017 and extract their text and equations: pol: fetch::exit
+run folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-145343
+Scooby-Doo, where are you? needs_user: questions ['S034.Q2'] need the user (Looks like we've got a mystery on our hands. The choose step S034 passed, but open question S034.Q2 must be closed before we advance. It says two laws with cited coefficients are missing: saturation vapor density over ice and vapor diffusivity in air. The model file can't be written without them, an); answer with: run_line.py resume --run /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-145343 --answer "S034.Q2=..."

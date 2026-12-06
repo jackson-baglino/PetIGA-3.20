@@ -1,0 +1,117 @@
+### kaempfer_plapp_2009
+Q Q1: How does the model recover the Gibbs–Thomson condition at the ice–vapor interface, and what asymptotic analysis or limit does it rely on?
+Q Q2: How does the model represent the surface attachment kinetics (condensation coefficient), and how is the kinetic coefficient related to model parameters?
+Q Q3: What is the role of the interface thickness, and what conditions or bounds on it are stated for the results to be accurate (relative to capillary length, diffusion length, or grain size)?
+Q Q4: How does the model conserve total water mass and handle latent heat release and heat conduction?
+Q Q5: Which law and coefficients are used for the saturation vapor density over ice and for the vapor diffusivity in air, and what sources are cited for them?
+Q Q6: What numerical method, grid resolution and time scales are used, and what limitations of the approach does the paper state?
+FLAG: Q1: The paper does not carry out the matched-asymptotic or thin-interface analysis for its own model (p.7: 'beyond the scope of this paper'). The Gibbs-Thomson recovery rests on analogy with the cited solidification results (Eqs. 37-41 on p.8).
+FLAG: Q3: The conditions on W (Eqs. 42-46) come from dimensional arguments and scaling, not from a full thin-interface derivation, as the paper states on p.8.
+FLAG: Table I (p.4) prints the molecular mass as '0.018/6.02x10^23=2.99x20^-26 kg'. The exponent looks like a typo in the paper; I did not correct it and extracted no claim from it.
+FLAG: Table I (p.4) gives no unit for alpha, and gives none for beta', d0' or beta0'. I marked these as not printed.
+FLAG: The quotes avoid line-break hyphenation. Some quotes contain single-letter symbols in running text (W, d0) as printed. Equations are transcribed in LaTeX from the page images, and I read all of them with certainty.
+FLAG: Eq. (11) uses the sharp-interface rho_vs(T)(1 + d0 K + beta v_n) form. The phase-field Eqs. (33)-(35) contain no explicit antitrapping current; the paper only reports a test with one added (p.9).
+FLAG: Table I prints the mass of a water molecule as '0.018/6.02x10^23 = 2.99x20^-26 kg' (apparent typo for 10^-26); I did not correct it.
+FLAG: The paper has no explicit statement or numerical check of global water-mass conservation for the discrete scheme; conservation appears only through the Stefan condition (Eq. 6), the paired source terms in Eqs. 34-35, and the u/rho_i formulation. Experimental bubble case is open to the atmosphere, so mass conservation was not given a priori.
+FLAG: Table I lists t_D ~1e-4 s and t_n ~1e5 s while the text (Sec. II.D) gives about 5e-4 s and 3e5 s; both reported as printed.
+FLAG: Table I gives beta = 5.5e5 s/m 'in simulations' within the range 3e4-3e6 s/m; d_0 is 1.3e-9 m in Table I but 'about 1e-9 m' in Eq. 14.
+FLAG: Paper models dry snow (ice-air) only; grain boundaries and multigrain sintering are not modeled (multigrain extension mentioned only as future work, citing Wang).
+FLAG: Quotes were chosen to avoid line-end hyphenation and symbols; several quotes span a line break in the printed page.
+c001 p1 | which allows us to relate the phase-field to a sharp-interface formulation of the problem without performing formal matched asymptotics.
+c003 p3 | W is small but finite, and the spatial variations of the transport fields through the interface are taken into account.
+c006 p5 | For the temperature, we suppose that it is continuous across the interface,
+c008 p5 | is related to the saturation pressure over a flat surface
+c009 p5 | which defines the dependence of the chemical potential at the ice-air interface on the curvature
+c010 p4 | Unless stated otherwise, the constants used for the phase-field computations were evaluated at a reference temperature
+c011 p5 | is very small for snow grains which are expected to have radii of the order of 0.1 mm.
+c012 p5 | mass conservation implies that the motion of the interface is linked to the diffusion flux in the pore by the Stefan condition
+c013 p6 | Attachment kinetics in ice are usually studied by the means of the condensation coefficient
+c014 p6 | For the moment, our goal is thus only to estimate the order of magnitude of
+c015 p6 | is the fraction of the attempts to join the crystal structure that is successful.
+c016 p6 | this kinetic coefficient is very large when compared to typical kinetic coefficients for solidification.
+c017 p6 | From the most recent ice crystal growth rate experiments by Libbrecht
+c018 p4 | Unless stated otherwise, the constants used for the phase-field computations were evaluated at a reference temperature
+c019 p6 | it is useful to define a dimensionless concentration field in the pores.
+c020 p6 | the Stefan and Gibbs-Thomson boundary conditions can be rewritten as
+c022 p7 | its temperature dependence arises from the square root term only
+c023 p7 | evolution equation of the phase-field model, which can be obtained by minimizing a free energy functional
+c025 p7 | For justifying the latent heat term, we follow Borcia and Bestehorn
+c026 p7 | This amounts to supposing that, at equilibrium, the air in the pore space is saturated with water vapor.
+c028 p7 | of matched asymptotics relies on the separation of scales between the small thickness of the diffuse interfaces and the length scales of the microstructural pattern
+c029 p7 | A complete development of this expansion for the model given above is beyond the scope of this paper.
+c030 p8 | would map onto the classical phase-field formulation for the solidification of a pure substance by identifying
+c031 p8 | the basic microscopic parameters of the phase-field model relate to the capillary length and kinetic coefficient
+c033 p8 | it is necessary to assume that the diffusion field
+c035 p8 | which is the ratio of interface thickness to diffusion length;
+c036 p8 | When diffusion becomes asymmetrical, the use of a mesoscopic W additionally magnifies several nonequilibrium effects at the interface.
+c037 p8 | where the correction added to the sharp-interface limit is now dependent on the heat and solute conductivities
+c038 p8 | The requirement that the sharp-interface limit be a good approximation for the behavior of our model then yields the conditions
+c039 p8 | A simpler way to make progress is to observe that from simple
+c040 p9 | the most stringent condition arises from the heat conduction in the solid ice
+c041 p9 | needs to remain small compared to any local radius of curvature
+c042 p9 | the conditions for the sharp-interface limit are stronger by one to three orders of magnitude
+c043 p9 | This condition guarantees that the phase field remains sufficiently close to its equilibrium profile
+c044 p9 | Since typical interface propagation velocities during snow metamorphism are of the order
+c045 p9 | This constraint yields thus an interface width that is of similar order as the one given by the sharp-interface constraint
+c046 p9 | only a certain range of interface kinetics can be simulated with reasonable numerical effort.
+c048 p10 | unchanged, even though physically they depend on the ice density
+c049 p10 | This sets a limit for the value of the scaling factor of
+c050 p12 | The fluxes converge towards values that only slightly differ from the pseudoanalytical solution.
+c051 p11 | The iterative procedure leading to a quasisteady solution then reads
+c052 p12 | Again, we observed very little influence of timescaling on the results as long as
+c053 p12 | We set the phase-field parameters as before and fixed a diffuse interface thickness close to the limit for the sharp
+c054 p13 | For all the four experiments, our simulated velocities are within the order of magnitude of the experimental values
+c055 p13 | was chosen at the very limit of the numerical phase-field criteria
+c056 p14 | Therefore, the results are only qualitative. Nevertheless, we can gain some insights into the heat and mass
+c057 p15 | computational costs are very high if we want to respect the sharp-interface criteria
+c059 p15 | facetted growth means that the kinetic coefficient can vary by several orders of magnitude between facets and rough orientations
+c060 p5 | neither experiments nor models have been able so far to fully elucidate these processes, in particular the kinetic aspects.
+c061 p5 | transport of matter is limited to diffusion in the pore space
+c062 p5 | mass conservation implies that the motion of the interface is linked to the diffusion flux in the
+c063 p5 | Energy can be transported in two ways: either by direct heat conduction through ice and air
+c064 p5 | the conservation of energy implies a second Stefan condition
+c065 p5 | we suppose that it is continuous across the interface
+c066 p5 | The vapor density satisfies a generalized Gibbs-Thomson boundary condition
+c067 p3 | it is the physical origin of the coupling between temperature gradient and vapor diffusion
+c068 p3 | The latter varies strongly with temperature and can be approximated by the formula
+c069 p4 | Unless stated otherwise, the constants used for the phase-field computations were evaluated at a reference temperature
+c070 p5 | define the equilibrium water vapor mass density at saturation
+c071 p5 | based on the kinetic theory of a binary gas and will be
+c072 p4 | Unless stated otherwise, the constants used for the phase-field computations were evaluated at a reference temperature
+c073 p4 | Unless stated otherwise, the constants used for the phase-field computations were evaluated at a reference temperature
+c074 p5 | properties are needed and are supposed to be constant: the water vapor diffusion coefficient in air
+c075 p3 | the temperature-induced variations of the physical properties are small
+c076 p7 | physical parameters everywhere in space by a continuous interpolation of the bulk values
+c077 p7 | can be extended to the whole system by defining
+c078 p6 | the Stefan and Gibbs-Thomson boundary conditions can be rewritten as
+c079 p7 | With the above hypotheses and notations the snow metamorphism model reads
+c080 p7 | For justifying the latent heat term, we follow Borcia and Bestehorn
+c081 p7 | to construct the solid, water vapor has to be consumed
+c082 p7 | the time derivatives can be neglected, and the Stefan condition for the energy
+c083 p8 | the basic microscopic parameters of the phase-field model relate to the capillary length and kinetic
+c084 p9 | the most stringent condition arises from the heat conduction in the solid ice
+c085 p9 | This constraint yields thus an interface width that is of similar order as the one
+c086 p9 | A further consequence of these observations is that only a certain range of interface kinetics
+c087 p9 | the water vapor diffusion time across the pore is given by
+c088 p9 | whereas the main time dependence arises from the motion of the
+c089 p10 | diffusion coefficient and the heat conductivities are all scaled by the same factor
+c090 p10 | In other words, the density must be scaled in the transport equations, but not in the definitions of the interfacial properties.
+c091 p10 | used during the model development must remain valid
+c092 p1 | numerical simulations that formally amounts to reducing the heat- and mass-diffusion coefficients
+c093 p10 | used a fully explicit scheme for the phase-field equation
+c094 p10 | in one dimension or by a squared conjugate gradient method in two or three dimensions
+c095 p10 | the first step of any computation consists in initializing the phase field using the binary voxel image
+c096 p11 | are the heat sources due to water vapor transport and phase change
+c097 p11 | we increased successively the spatial resolution by factors of two from
+c098 p12 | The fluxes converge towards values that only slightly differ from the pseudoanalytical solution
+c099 p12 | the minimum and maximum heat fluxes start to deviate from the unscaled values
+c100 p13 | we defined a rectangular grid with spatial resolution
+c101 p13 | our simulated velocities are within the order of magnitude of the experimental values
+c102 p13 | can obviously not predict the creation of frost within the bubble because of the simplified kinetics
+c103 p14 | an artificial ice layer of 10 voxels at the top and bottom
+c104 p15 | computational costs are very high if we want to respect the sharp-interface criteria
+c105 p15 | we can accelerate the simulations by up to four orders of magnitude while
+c106 p15 | the kinetic coefficient can vary by several orders of magnitude between facets and rough orientations
+c107 p15 | The influence of grain boundaries, volume diffusion in ice, viscous flow, or
+c108 p3 | in particular grain boundary diffusion or the anisotropies created by the crystal structure
+c109 p16 | A. Wexler, J. Res. Natl. Bur. Stand., Sect. A

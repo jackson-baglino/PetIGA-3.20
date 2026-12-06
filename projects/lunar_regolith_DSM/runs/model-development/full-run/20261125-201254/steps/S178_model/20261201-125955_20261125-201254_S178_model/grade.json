@@ -1,0 +1,81 @@
+{
+  "check": "model",
+  "pass": false,
+  "details": {
+    "fields": [
+      "phi",
+      "rho_v",
+      "T_K"
+    ]
+  },
+  "checks": [
+    {
+      "check": "the grain geometry is the aux field pore_mask",
+      "pass": true,
+      "details": [
+        "pore_mask"
+      ]
+    },
+    {
+      "check": "every number is simple, a value of parameters.json, or a param citing a checked literature claim that contains it",
+      "pass": false,
+      "details": [
+        "functions.delta_s: 100 (give it a named param whose 'source' is the derivation step that fixes it, e.g. \"S087\", or a checked claim)"
+      ]
+    },
+    {
+      "check": "'from' names only temp0",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "resolution lengths: derived, bounds and choice valid over the condition ranges, affordable mesh",
+      "pass": true,
+      "details": [
+        "largest demonstration mesh at the expected conditions: 5.76e+05 DOFs"
+      ]
+    },
+    {
+      "check": "every function that depends on a resolution length is named in an input derivation",
+      "pass": false,
+      "details": [
+        "functions.Kphi_x: depends on a resolution length but is not named in any input derivation",
+        "functions.Kphi_y: depends on a resolution length but is not named in any input derivation",
+        "functions.Kphi_z: depends on a resolution length but is not named in any input derivation",
+        "functions.N_g: depends on a resolution length but is not named in any input derivation",
+        "functions.x_s: depends on a resolution length but is not named in any input derivation"
+      ]
+    },
+    {
+      "check": "code generator accepts it (schema, names, units, form)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract round trip of the fields with a time derivative",
+      "pass": true,
+      "details": "worst relative error 0.00e+00 over 20 random states: fields ['T_K', 'phi', 'rho_v'] where pore_mask = 1; the output quantities after a second forward conversion where 0 < pore_mask < 1 (fields without a time derivative are solved each step and need only a finite starting value)"
+    },
+    {
+      "check": "ice + gas <= 1",
+      "pass": true,
+      "details": "largest ice + gas - 1 = 0.00e+00"
+    },
+    {
+      "check": "fractions in [0, 1]; every field has a test_range",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "contract maps finite inside and at the edge of a grain (pore_mask = 0, 1e-12, 1e-6, 1e-3)",
+      "pass": true,
+      "details": "ok"
+    },
+    {
+      "check": "check functions rerun",
+      "pass": true,
+      "details": "11 of 11 steps; [{'step': 'S1', 'function': 'check_struct', 'rerun_ok': True, 'rerun_printed': \"STRUCT: jsonschema not installed ; params with exactly one kind: True ; undeclared: [] ; unused params: [] ; unused functions: [] ; removed names still present: [] ; bad chars: 0 ; from_contract keys: ['T_K', 'phi', 'rho_v'] ; fields: ['phi', 'rho_v', 'T_K']\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_phi_flux', 'rerun_ok': True, 'rerun_printed': 'PHI_FLUX: model - S174 K grad phi: [0, 0, 0] ; S_g=1 minus W^2 grad phi: [0, 0, 0] ; deep grain minus eps_d W^2 grad phi: [0, 0, 0]\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_gc', 'rerun_ok': True, 'rerun_printed': 'G_C: max |g_c - (1-phi)| on [-0.3, 1+da/4] 0.0e+00; max |FD - dg_c| 5.0e-05; min a_s 5.000050e-06 vs da(1+da)/2 5.000050e-06\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_storage', 'rerun_ok': True, 'rerun_printed': 'STORAGE: max rel |FD - dm_dt| 3.3e-07, |FD - de_dt| 6.0e-08 (phi from -0.01 to 1+1e-5, S_g in 0, 0.6, 1); at S_g=0 with only phi_t=1: dm_dt = 0.0, de_dt = 0.0\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_units', 'rerun_ok': True, 'rerun_printed': \"UNITS: func"
+    }
+  ],
+  "exit": 1
+}

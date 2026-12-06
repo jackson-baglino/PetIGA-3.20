@@ -1,0 +1,6 @@
+[{"label": "fullrun2_S060_as_written", "model": "calibration/fullrun2_S060.json", "edit": null,
+  "tests": ["F1_half"], "expect": "fail"},
+ {"label": "fullrun2_S060_air_fraction_clamped", "model": "calibration/fullrun2_S060.json",
+  "edit": [["equations.rho_v.F0", "psi*(1 - phi) + delta_v", "psi*Min(Max(1 - phi, 0), 1) + delta_v"],
+           ["equations.rho_v.F1", "psi*(1 - phi)*D_v", "psi*Min(Max(1 - phi, 0), 1)*D_v"]],
+  "tests": ["F1_half"], "expect": "pass"}]

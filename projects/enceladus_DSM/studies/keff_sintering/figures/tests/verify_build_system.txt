@@ -1,0 +1,46 @@
+Figure build system self-test
+
+PASS  first batch builds everything
+      want (0, {'TestA:a': 'rebuilt', 'TestB:b': 'rebuilt'})
+      got  (0, {'TestA:a': 'rebuilt', 'TestB:b': 'rebuilt'})
+PASS  second batch, nothing changed: everything copied
+      want (0, {'TestA:a': 'copied', 'TestB:b': 'copied'})
+      got  (0, {'TestA:a': 'copied', 'TestB:b': 'copied'})
+PASS  rules changed: everything rebuilt
+      want (0, {'TestA:a': 'rebuilt', 'TestB:b': 'rebuilt'})
+      got  (0, {'TestA:a': 'rebuilt', 'TestB:b': 'rebuilt'})
+PASS  figure A module edited: only A rebuilt
+      want (0, {'TestA:a': 'rebuilt', 'TestB:b': 'copied'})
+      got  (0, {'TestA:a': 'rebuilt', 'TestB:b': 'copied'})
+PASS  caption B template edited: only B rebuilt
+      want (0, {'TestA:a': 'copied', 'TestB:b': 'rebuilt'})
+      got  (0, {'TestA:a': 'copied', 'TestB:b': 'rebuilt'})
+PASS  data file touched, content unchanged: copied
+      want (0, {'TestA:a': 'copied', 'TestB:b': 'copied'})
+      got  (0, {'TestA:a': 'copied', 'TestB:b': 'copied'})
+PASS  data file content changed: only A rebuilt
+      want (0, {'TestA:a': 'rebuilt', 'TestB:b': 'copied'})
+      got  (0, {'TestA:a': 'rebuilt', 'TestB:b': 'copied'})
+PASS  file added to the run directory: only A rebuilt
+      want (0, {'TestA:a': 'rebuilt', 'TestB:b': 'copied'})
+      got  (0, {'TestA:a': 'rebuilt', 'TestB:b': 'copied'})
+PASS  two forced builds are identical (PNG pixels, PDF bytes)
+      want (0, 0, {'TestA png pixels': True, 'TestA pdf bytes': True, 'TestB png pixels': True, 'TestB pdf bytes': True})
+      got  (0, 0, {'TestA png pixels': True, 'TestA pdf bytes': True, 'TestB png pixels': True, 'TestB pdf bytes': True})
+PASS  frozen B rebuilt with identical output: passes
+      want 0
+      got  0
+PASS  registry edit to B's entry leaves A copied
+      want copied
+      got  copied
+PASS  frozen B changes without --accept: batch fails
+      want 1
+      got  1
+PASS  frozen B changes with --accept TestB: passes
+      want 0
+      got  0
+PASS  a figure reading an unregistered run is refused
+      want (1, True)
+      got  (1, True)
+
+ALL PASS

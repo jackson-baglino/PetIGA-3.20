@@ -1,0 +1,115 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 9
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['s_bar', 'x_s', 'pos', 'lambda_c', 'U_s', 'S_g', 'pore_mask', 'phi', 'T_K', 'rho_v', 'N_g', 'Kphi_x', 'Kphi_y', 'Kphi_z']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "9 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 3",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 3 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 4",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 4 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 5",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 5 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 6",
+      "pass": true,
+      "details": "1 / m ** 2"
+    },
+    {
+      "check": "equation 6 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 7",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 7 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 8",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 8 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 9",
+      "pass": true,
+      "details": "m"
+    },
+    {
+      "check": "equation 9 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "8 of 9 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'at s-D: 0\\nslope jump at s-D: 0\\nvalue jump at s+D: 0\\nslope jump at s+D: 0\\nclip - smooth on [s-D,s]: (-D - X + s)**2/(4*D) ; on [s,s+D]: (D - X + s)**2/(4*D)\\nat corner X=s: D/4\\nsecond derivative in band: -1/(2*D)\\nnumeric max |smooth - clip| (s_cap=0.5, delta_s=0.005): 0.0012500000000000289 at x = 0.5\\nmax |diff| outside |x| in (0.495, 0.505): 2.2737367544323206e-13\\nodd symmetry max |f(x)+f(-x)|: 0.0\\n', 'rerun_error': None}, {'step': 'S2', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': 'at s-D: 0\\nslope jump at s-D: 0\\nvalue jump at s+D: 0\\nslope jump at s+D: 0\\nclip - smooth on [s-D,s]: (-D - X + s)**2/(4*D) ; on [s,s+D]: (D - X + s)**2/(4*D)\\nat corner X=s: D/4\\nsecond derivative in band: -1/(2*D)\\nnumeric max |smooth - clip| (s_cap=0.5, delta_s=0.005): 0.0012500000000000289 at x = 0.5\\nmax |diff| outside |x| in (0.495, 0.505): 2.2737367544323206e-13\\nodd symmetry max |f(x)+f(-x)|: 0.0\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': '.4084e-10 m, lambda_c=37.5785, lambda_c*U_imax=0.3006\\nupper bound on delta_s: s_cap - x_max = 0.1993719586881329 ; delta_s = 0.005 ok: True\\nW coupling bound at T_hi: 2.4947772560642836e-07  W = 1.5e-07\\nlargest change delta_s/4 = 0.00125 ; relative to s_cap = 0.0025\\nQ(s_cap)= 1.2659589843749997  Q(s_cap - delta_s/4)= 1.265168935597366  max |dQ|/Q = 0.000624071385711899\\nmax |dQ| for x"
+    }
+  ],
+  "exit": 0
+}

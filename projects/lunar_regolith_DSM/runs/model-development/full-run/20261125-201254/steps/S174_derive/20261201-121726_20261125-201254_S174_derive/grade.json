@@ -1,0 +1,45 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 2
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'rho_v', 'T_K', 'pore_mask', 'S_g', 'w_wt', 'tau_phi', 'G_lim', 'lambda_c', 'U_s', 'phi_0']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "2 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "units of equation 2",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "equation 2 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "15 of 16 steps; [{'step': 'S1', 'function': None, 'rerun': 'no check named'}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S164 1D IGA, fill 0, theta=160, dt=0.05 tau: min control -0.4926, max control 1.0088; theta=20, dt=tau: min -0.4926, max 1.000008\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'ice-side phi_h - (S+c(1-S)) = 0; gas-side phi_h - c(1-S) = 0; f_ice under gas at S_g=0.7 for c=0,0.5,1: [0.0, 0.15000000000000002, 0.30000000000000004]; max f_gas under ice over c,S: 1.499e-06 (1.5 delta_w = 1.5e-6)\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'P symmetric: True; P g - p g = [0, 0, 0]; P t = [0, 0, 0]; eigenvalues at |g|=3, delta_a/W=0.1: {900/901: 1, 0: 2}; P(g=0) = 0: True\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': 'K_g + S_g W^2 I at S_g=1 minus W^2 I: [0, 0, 0, 0, 0, 0, 0, 0, 0]; min eigenvalue over 2000 random states: 2.099e-03 (>0: True)\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s7', 'rerun_ok': True, 'rerun_printed': 'F1_new - F1_S164 at S_g=1: [0, 0, 0]; at S_g=1, grad pore_mask=0: [0, 0, 0]\\n', 'rerun_error': None}, {'step': 'S7', 'function': 'check_s8', 'rerun_ok': True, 'rerun_printed': 'phi=0: local terms = 0; flux W^2 K grad(const) = 0; phi_t = 0, G_lim = 0 -> R_phi = 0\\nphi=1: local terms = 0; flux W^2 K grad(const) = 0; phi_t = 0, G_lim = 0"
+    }
+  ],
+  "exit": 0
+}

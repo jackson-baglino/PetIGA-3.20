@@ -1,0 +1,3 @@
+{"id": "RP_CORE_150", "pass": true, "wall_seconds": 946.3, "caps": {"ranks": 4, "wall_minutes": 30.0, "grid": [210, 210, 1], "dof": 3, "total_dofs": 132300, "dofs_per_rank": 33075}, "result": "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254/steps/S247_test/RP_CORE_150/20261205-120219.json"}
+
+--- stderr

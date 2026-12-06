@@ -1,0 +1,220 @@
+{
+  "status": "done",
+  "result_expr": "",
+  "result_latex": "\\tau_\\phi=\\frac{\\epsilon\\lambda_\\phi}{a_1}\\Big(\\beta+\\frac{\\rho_{vs}'(T_0)\\,L\\,\\epsilon\\,I_k}{k_a}\\Big),\\quad \\lambda_\\phi=\\frac{a_1\\epsilon\\rho_i}{d_0\\rho_{vs}(T_0)}\\ \\text{(unchanged)}",
+  "symbols": [
+    {
+      "name": "drho_vs0",
+      "latex": "\\rho_{vs}'(T_0)",
+      "meaning": "slope of the S022 saturation law at $T_0$ (model.json function drho_vs0); does not depend on $\\epsilon$",
+      "units": "kg m^-3 K^-1",
+      "typical": 8.152e-05
+    },
+    {
+      "name": "I_k",
+      "latex": "I_k",
+      "meaning": "dimensionless integral that depends on the conductivity ratio $r=k_i/k_a$ (model.json function I_k, closed form with log); does not depend on $\\epsilon$",
+      "units": "1",
+      "typical": 0.04151
+    },
+    {
+      "name": "r",
+      "latex": "r",
+      "meaning": "conductivity ratio $k_i/k_a$, written inline in I_k",
+      "units": "1",
+      "typical": 114.5
+    },
+    {
+      "name": "lambda_phi",
+      "latex": "\\lambda_\\phi",
+      "meaning": "phase-field coupling constant (unchanged from S044)",
+      "units": "1",
+      "typical": 4578000000
+    },
+    {
+      "name": "tau_phi",
+      "latex": "\\tau_\\phi",
+      "meaning": "phase-field relaxation time (S058 form)",
+      "units": "s",
+      "typical": 5764
+    },
+    {
+      "name": "beta_hk",
+      "latex": "\\beta",
+      "meaning": "Hertz-Knudsen coefficient in density form (parameters.json beta; model.json name beta_hk, as in S044)",
+      "units": "s m^-1",
+      "typical": 7.333
+    },
+    {
+      "name": "L_sub",
+      "latex": "L",
+      "meaning": "latent heat of sublimation (parameters.json L_sub)",
+      "units": "J kg^-1",
+      "typical": 2830000
+    },
+    {
+      "name": "a2",
+      "latex": "a_2",
+      "meaning": "old Karma-Rappel constant; removed from model.json",
+      "units": "1",
+      "typical": 0.1581
+    },
+    {
+      "name": "D_heat",
+      "latex": "D_{heat}",
+      "meaning": "old mean thermal diffusivity; removed from model.json",
+      "units": "m^2 s^-1",
+      "typical": 7.78e-06
+    },
+    {
+      "name": "D_v0T",
+      "latex": "D_v(T_0)",
+      "meaning": "vapor diffusivity at $T_0$ (parameters.json D_v); used only in the removed term, so it was removed from model.json",
+      "units": "m^2 s^-1",
+      "typical": 1.898e-05
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Check that log is declared",
+      "why": "S058.Q4 asks whether the model format accepts log for the closed form of $I_k$. The schema description lists the allowed operators and functions, and log is among them. So $I_k$ can be written directly as an expression, with no computed number.",
+      "from": [
+        "given"
+      ],
+      "operation": "read model_format.schema.json",
+      "latex": "\\text{allowed: } \\exp,\\ \\log,\\ \\sqrt{\\ },\\ \\tanh,\\dots\\ \\Rightarrow\\ \\ln r \\text{ may be used in } I_k",
+      "check": {
+        "function": "check_schema",
+        "printed": "SCHEMA: jsonschema not installed; checked required keys by hand: True; SCHEMA: log declared in allowed functions: True"
+      }
+    },
+    {
+      "id": "S2",
+      "title": "Add the eps-free helper drho_vs0",
+      "why": "The new heat term needs $\\rho_{vs}'(T_0)$. It is written as a function of the existing parameters exactly as in S058 S9, so it holds no typed number.",
+      "from": [
+        "given"
+      ],
+      "operation": "transcribe S058 S9 into model.json function drho_vs0",
+      "latex": "\\rho_{vs}'(T_0)=\\frac{\\rho_{vs}(T_0)(\\rho_ab+\\rho_{vs}(T_0))}{\\rho_ab}\\Big(-\\frac{K_0}{T_0^2}+K_2+2K_3T_0+3K_4T_0^2+\\frac{K_5}{T_0}\\Big)",
+      "check": {
+        "function": "check_vs_s058",
+        "printed": "model.json minus S058 result (symbolic): drho_vs0: 0; drho_vs0 = 8.152100e-05; eps in drho_vs0: False"
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Add the eps-free helper I_k",
+      "why": "The closed form of S058 S7 and S13 is written with $r=k_i/k_a$ inline and log, which S1 showed is declared. It agrees with direct quadrature of the defining integral.",
+      "from": [
+        "S1"
+      ],
+      "operation": "transcribe the closed form of S058 S13 into model.json function I_k",
+      "latex": "I_k=\\frac{3r^3-21r^2+21r-3+2r^2(r^2-5r+10)\\ln r}{2(r-1)^5},\\quad r=\\frac{k_i}{k_a}",
+      "check": {
+        "function": "check_vs_s058",
+        "printed": "I_k: 0 (symbolic difference); I_k = 4.151499e-02; I_k quadrature = 0.0415149867; eps in I_k: False"
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Replace tau_phi; keep lambda_phi",
+      "why": "Following S058 S8 and S058.Q1, the S015 term $a_2\\epsilon(1/D_{heat}+1/D_v)$ is removed and the heat term is added. $\\lambda_\\phi$ keeps its S044 expression. The sharp-interface reference stays the gas-side outer fields extrapolated to the $\\phi=1/2$ level (S058 A5).",
+      "from": [
+        "S2",
+        "S3"
+      ],
+      "operation": "substitute S058 S8 for the tau_phi expression",
+      "latex": "\\tau_\\phi=\\frac{\\epsilon\\lambda_\\phi}{a_1}\\Big(\\beta+\\frac{\\rho_{vs}'(T_0)L\\epsilon I_k}{k_a}\\Big)",
+      "check": {
+        "function": "check_vs_s058",
+        "printed": "model.json minus S058 result (symbolic): {'lambda_phi': 0, 'tau_phi': 0, 'drho_vs0': 0, 'I_k': 0}; lambda_phi = 4.578147e+09; tau_phi = 5.764091e+03; tau_phi(eps/2)/tau_phi(eps) = 0.249993"
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Remove the unused a2, D_heat and D_v0T",
+      "why": "After S4, nothing uses the parameter $a_2$ or the function $D_{heat}$, so they are removed as the work order says. The parameter D_v0T (parameters.json D_v) appeared only in the removed term, so it is now unused and is removed as part of the same change. The water equation uses the temperature-dependent function $D_v(T)$, which is unchanged.",
+      "from": [
+        "S4"
+      ],
+      "operation": "delete unused declarations; scan all expressions for names",
+      "latex": "\\{a_2,\\ D_{heat},\\ D_v(T_0)\\}\\cap\\text{names used}=\\varnothing",
+      "check": {
+        "function": "check_names",
+        "printed": "NAMES: undeclared names: [] ; unused params: [] ; unused functions: [] ; a2, D_heat, D_v0T as names in any expression or param: []"
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Nothing else changed",
+      "why": "A diff against S044 shows that only the kinetics declarations differ. Every F0 and F1, the fields, aux, to_contract and from_contract are identical, so the water, energy and contract maps stay as in S044.",
+      "from": [
+        "S4",
+        "S5"
+      ],
+      "operation": "compare model.json with S044 model.json entry by entry",
+      "latex": "\\Delta(\\text{S044}\\to\\text{S059})=\\{\\tau_\\phi,\\ \\rho_{vs}'(T_0),\\ I_k,\\ -a_2,\\ -D_{heat},\\ -D_v(T_0)\\}",
+      "check": {
+        "function": "check_diff",
+        "printed": "DIFF: functions changed: ['D_heat', 'I_k', 'drho_vs0', 'tau_phi'] ; params changed: ['D_v0T', 'a2'] ; F0/F1 identical: True ; fields identical: True ; aux identical: True ; to_contract identical: True ; from_contract identical: True"
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Units of the new terms",
+      "why": "Both terms in the $\\tau_\\phi$ bracket are in s/m, so $\\tau_\\phi$ is in seconds and $\\tau_\\phi\\partial_t\\phi$ is dimensionless, like the other terms of the $\\phi$ equation. At the parameters.json $\\epsilon$, the heat term is $5.6\\times10^{-5}$ of the leading term.",
+      "from": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "operation": "evaluate with pint quantities (any sum of unlike units raises an error)",
+      "latex": "[\\beta]=\\Big[\\frac{\\rho_{vs}'(T_0)L\\epsilon I_k}{k_a}\\Big]=\\mathrm{s\\,m^{-1}},\\quad[\\tau_\\phi]=\\mathrm s",
+      "check": {
+        "function": "check_units",
+        "printed": "drho_vs0 = 8.152100e-05 kilogram / kelvin / meter ** 3 (match True); I_k = 4.151499e-02 dimensionless (match True); lambda_phi = 4.578147e+09 dimensionless (match True); tau_phi = 5.764091e+03 second (match True); tau bracket terms: beta_hk [second / meter], drho_vs0*L_sub*eps*I_k/k_a [second / meter]; ratio heat/leading = 5.606e-05; tau_phi*phi_t -> dimensionless"
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Values come from parameters.json; round trip intact",
+      "why": "Every param value equals its parameters.json entry, with matching units. $\\epsilon$ and the phase bounds come from the solver. The only bare numbers are integers. The contract round trip and $\\psi=0$ behavior are unchanged from S044.",
+      "from": [
+        "S6"
+      ],
+      "operation": "compare params with parameters.json; scan for bare numbers; symbolic round trip",
+      "latex": "\\phi=\\frac{\\psi\\phi}{\\psi}\\ (\\psi>0),\\quad \\phi=0\\ (\\psi=0),\\quad \\psi\\phi+\\psi(1-\\phi)=\\psi",
+      "check": {
+        "function": "check_params",
+        "printed": "all valued params equal parameters.json (True), units True; eps, phase_lo, phase_hi from the solver; bare numbers: ['1','10','2','21','3','5']. check_roundtrip: from(to(phi)) - phi = 0 ; grain_value phi = 0 ; ice+gas-psi = 0"
+      }
+    }
+  ],
+  "assumptions_used": [
+    "A1: Earth-laboratory conditions: air at 1 atm, around $-20\\,^\\circ$C (work order).",
+    "A2: Sharp-interface reference convention of S058 A5, kept here: the kinetic law refers to the gas-side outer fields ($\\rho_v$ and $T$) extrapolated to the $\\phi=1/2$ level set. The heat term in $\\tau_\\phi$ depends on this convention.",
+    "A3: S058.Q1 is answered as S058 proposed: $\\lambda_\\phi$ is unchanged; in $\\tau_\\phi$ the $a_2$ term is replaced by the heat term."
+  ],
+  "neglected": [
+    {
+      "effect": "Gas-gradient offset $-\\rho_{vs}'(T_0)\\epsilon I_k(r-1)G_a$ in the kinetic law (S058 S11)",
+      "why": "It cannot be absorbed into $\\tau_\\phi$ and is not part of the S058 result, so it is not in model.json. It is $O(\\epsilon)$ and zero without a gas-side temperature gradient (the isothermal demonstration)."
+    },
+    {
+      "effect": "Full schema validation with jsonschema",
+      "why": "jsonschema is not installed in the venv. The required keys, declared names and allowed functions were checked by hand in check.py. The runner's own script check will validate the file."
+    }
+  ],
+  "questions": [
+    {
+      "text": "I also removed the parameter D_v0T (parameters.json D_v), because its only use was in the removed $a_2$ term. The water equation still uses the function $D_v(T)$. Please confirm this falls under 'remove if nothing else uses them'.",
+      "to": "foreman"
+    },
+    {
+      "text": "No instructions were found in the input files.",
+      "to": "foreman"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "check": "derive",
+  "pass": true,
+  "details": {
+    "equations": 1
+  },
+  "checks": [
+    {
+      "check": "names declared bare but used as fields",
+      "pass": true,
+      "details": "read as functions of (x, y, z, t): ['phi', 'psi', 'T', 'rho_v', 'rho_vsI', 'cosd']"
+    },
+    {
+      "check": "parses",
+      "pass": true,
+      "details": "1 equation(s)"
+    },
+    {
+      "check": "units of equation 1",
+      "pass": true,
+      "details": "1 / s"
+    },
+    {
+      "check": "equation 1 not zero",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "check": "steps checked by rerun",
+      "pass": true,
+      "details": "14 of 14 steps; [{'step': 'S1', 'function': 'check_s1', 'rerun_ok': True, 'rerun_printed': \"S1: W^2 phi'' + phi - phi^3 for tanh(s/(sqrt2 W)) = 0\\nS1: units tau dphi/dt: dimensionless ; W^2 lap phi: dimensionless ; lambda(u-u_eq): dimensionless\\n\", 'rerun_error': None}, {'step': 'S2', 'function': 'check_s2', 'rerun_ok': True, 'rerun_printed': 'S2: KP33(2phi-1) - 2*[[0,1] form] = 0\\n', 'rerun_error': None}, {'step': 'S3', 'function': 'check_s3', 'rerun_ok': True, 'rerun_printed': 'S3: (u - u_eq) - (rho_v - rho_vs(T))/rho_i = 0\\n', 'rerun_error': None}, {'step': 'S4', 'function': 'check_s4', 'rerun_ok': True, 'rerun_printed': 'S4: (rho_v-rho_vs(T))/rho_i - (rho_vs(T)/rho_i) sigma = 0\\nS4: rho_vs(T0) from ASHRAE law = 0.0008486852771236627 ; parameters.json rho_vs = 0.0008486852771236627\\nS4: d ln rho_vs/dT at T0 = 0.0961 per K\\n', 'rerun_error': None}, {'step': 'S5', 'function': 'check_s5', 'rerun_ok': True, 'rerun_printed': 'S5: sigma with lambda_c = a1 W rho_i/(d0 rho_vs0): d0*kappa + d0*tau*v_n/W**2 - W*a1*a2*rho_i*v_n/(D_v*rho_vs0)\\nS5: tau required for sigma = d0 kappa + beta v_n: W**2*(D_v*beta*rho_vs0 + W*a1*a2*rho_i)/(D_v*d0*rho_vs0)\\nS5: at v_n = 0: rho_v = rho_vs(T)(1+sigma) with sigma = d0*kappa\\n', 'rerun_error': None}, {'step': 'S6', 'function': 'check_s6', 'rerun_ok': True, 'rerun_printed': ' = 2.515702e-16 = 6 eps M_sub = 2.515702e-16\\nS6: Hertz-Knudsen sqrt(2 pi m_w/(k_B T0))/alpha_c = 7.333374 s/m ; parameters.json beta = 7.333259\\nS6: a1 tau/(W lambda_c) = 3.7"
+    }
+  ],
+  "exit": 0
+}

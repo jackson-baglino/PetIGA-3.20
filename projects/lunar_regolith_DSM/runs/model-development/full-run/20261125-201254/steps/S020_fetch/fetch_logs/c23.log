@@ -1,0 +1,36 @@
+{
+ "plan": {
+  "paper_id": "siegler_2012_b98c",
+  "doi": "10.1029/2011je003938",
+  "title": "Measurements of thermal properties of icy Mars regolith analogs",
+  "year": 2012,
+  "copy_sha256": "a71edf0c8a66e9ae9f138e59818f0d5b71e0877ef5559fa156956eb9287a2e35",
+  "content": "library/papers/siegler_2012_b98c/content/a71edf0c8a66e9ae",
+  "exists": false
+ }
+}
+{
+ "paper_id": "siegler_2012_b98c",
+ "doi": "10.1029/2011je003938",
+ "copy_sha256": "a71edf0c8a66e9ae9f138e59818f0d5b71e0877ef5559fa156956eb9287a2e35",
+ "pages": 24,
+ "equations": 37,
+ "numbered_equations": 36,
+ "headings": 28,
+ "failed_pages": [],
+ "pages_ink_not_fully_covered": [],
+ "page_map_offset": null,
+ "seconds": 344.7,
+ "event": {
+  "time": "2026-11-25T21:57:40",
+  "who": "jacksonbaglino",
+  "what": "add_paper content_only",
+  "paper_id": "siegler_2012_b98c",
+  "doi": "10.1029/2011je003938",
+  "copy_sha256": "a71edf0c8a66e9ae9f138e59818f0d5b71e0877ef5559fa156956eb9287a2e35",
+  "card_sha256": "9797455d2683c977bd20af1a0eea8b8d0be31e8a73c2eea06a3cd3866d9ec6ba",
+  "manifest_sha256": "a275f2a8ac082cef07072a9a9263cc1e18918d9d4a7f55b623413c8585fab00f",
+  "tool": "scripts/model_development/add_paper.py"
+ }
+}
+next: venv_workflows/bin/python scripts/model_development/library_search.py build
