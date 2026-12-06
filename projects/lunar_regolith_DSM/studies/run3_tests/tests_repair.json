@@ -68,7 +68,10 @@
     "--out-tol",
     "0.5"
    ],
-   "author": "main session, 2026-12-01, rebuilt after a critic review (the user asked for a better initial configuration): the earlier start had phi = 0 inside a curved grain under the lens, the lens met the grain at 117 deg while 90 deg was prescribed, the ice band was resolved by 4.2 elements, and the saturation criterion already held at t = 0. Now the contact tests' flat wall, mesh and filled start (setup_CA.py) and an equilibrium criterion; provisional, to be re-locked by the user. Earlier entry: main session, 2026-11-29 night: repair list for the agents (from R3W); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user"
+   "author": "main session, 2026-12-01, rebuilt after a critic review (the user asked for a better initial configuration): the earlier start had phi = 0 inside a curved grain under the lens, the lens met the grain at 117 deg while 90 deg was prescribed, the ice band was resolved by 4.2 elements, and the saturation criterion already held at t = 0. Now the contact tests' flat wall, mesh and filled start (setup_CA.py) and an equilibrium criterion; provisional, to be re-locked by the user. Earlier entry: main session, 2026-11-29 night: repair list for the agents (from R3W); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user",
+   "preflight": {
+    "drive": -0.01
+   }
   },
   {
    "id": "RP_E",
@@ -131,7 +134,10 @@
     "--out-tol",
     "0.5"
    ],
-   "author": "main session, 2026-11-29 night: repair list for the agents (from R3E); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user"
+   "author": "main session, 2026-11-29 night: repair list for the agents (from R3E); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user",
+   "preflight": {
+    "drive": -0.01
+   }
   },
   {
    "id": "RP_GT_R5",
@@ -191,7 +197,10 @@
     "--d0",
     "1.0151700098076286e-09"
    ],
-   "author": "main session, 2026-11-29 night: repair list for the agents (from R3GT_R5); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user"
+   "author": "main session, 2026-11-29 night: repair list for the agents (from R3GT_R5); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user",
+   "preflight": {
+    "drive": 0.0
+   }
   },
   {
    "id": "RP_GT_R10",
@@ -251,7 +260,10 @@
     "--d0",
     "1.0151700098076286e-09"
    ],
-   "author": "main session, 2026-11-29 night: repair list for the agents (from R3GT_R10); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user"
+   "author": "main session, 2026-11-29 night: repair list for the agents (from R3GT_R10); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user",
+   "preflight": {
+    "drive": 0.0
+   }
   },
   {
    "id": "RP_GT_m60_T0m20",
@@ -315,7 +327,10 @@
     "--d0",
     "1.2056781045404698e-09"
    ],
-   "author": "main session, 2026-11-29 night: repair list for the agents (from R3GT_R5_m60_T0m20); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user"
+   "author": "main session, 2026-11-29 night: repair list for the agents (from R3GT_R5_m60_T0m20); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user",
+   "preflight": {
+    "drive": 0.0
+   }
   },
   {
    "id": "RP_CA_90",
@@ -384,7 +399,11 @@
     "--settle-tol",
     "1"
    ],
-   "author": "main session, 2026-11-29 night: repair list for the agents (from R3CA_90); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user; 2026-12-01: alpha_c 1 -> 1e-3 and 200 s -> 2e5 s (user: alpha_c = 1 needs a much finer mesh; comp_resolution.py's kinetic share check gives W <= 2.8e-8 m at alpha_c = 1); 2026-12-01: phi set inside the grain at t = 0 (--extend-phi; the user allowed initialization; RP_FILM_90 with the phi = 0 start grew two gas bubbles at the wall, R3FILM_90_ext_ac3 with this start none) and 4 ranks so 2e5 s fits in 30 minutes"
+   "author": "main session, 2026-11-29 night: repair list for the agents (from R3CA_90); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user; 2026-12-01: alpha_c 1 -> 1e-3 and 200 s -> 2e5 s (user: alpha_c = 1 needs a much finer mesh; comp_resolution.py's kinetic share check gives W <= 2.8e-8 m at alpha_c = 1); 2026-12-01: phi set inside the grain at t = 0 (--extend-phi; the user allowed initialization; RP_FILM_90 with the phi = 0 start grew two gas bubbles at the wall, R3FILM_90_ext_ac3 with this start none) and 4 ranks so 2e5 s fits in 30 minutes",
+   "preflight": {
+    "drive": "cap",
+    "theta_deg": 90.0
+   }
   },
   {
    "id": "RP_FILM_90",
@@ -447,7 +466,10 @@
     "--grain-ice-tol",
     "0.01"
    ],
-   "author": "main session, 2026-11-29 night: repair list for the agents (from R3FILM_90); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user; 2026-12-01: alpha_c 1 -> 1e-3 and 200 s -> 2e5 s (user: alpha_c = 1 needs a much finer mesh; comp_resolution.py's kinetic share check gives W <= 2.8e-8 m at alpha_c = 1); 2026-12-01: phi set inside the grain at t = 0 (--extend-phi; the user allowed initialization; RP_FILM_90 with the phi = 0 start grew two gas bubbles at the wall, R3FILM_90_ext_ac3 with this start none) and 4 ranks so 2e5 s fits in 30 minutes"
+   "author": "main session, 2026-11-29 night: repair list for the agents (from R3FILM_90); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user; 2026-12-01: alpha_c 1 -> 1e-3 and 200 s -> 2e5 s (user: alpha_c = 1 needs a much finer mesh; comp_resolution.py's kinetic share check gives W <= 2.8e-8 m at alpha_c = 1); 2026-12-01: phi set inside the grain at t = 0 (--extend-phi; the user allowed initialization; RP_FILM_90 with the phi = 0 start grew two gas bubbles at the wall, R3FILM_90_ext_ac3 with this start none) and 4 ranks so 2e5 s fits in 30 minutes",
+   "preflight": {
+    "drive": "flat"
+   }
   },
   {
    "id": "RP_FILM_150",
@@ -510,7 +532,10 @@
     "--grain-ice-tol",
     "0.01"
    ],
-   "author": "main session, 2026-11-29 night: repair list for the agents (from R3FILM_150); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user; 2026-12-01: alpha_c 1 -> 1e-3 and 200 s -> 2e5 s (user: alpha_c = 1 needs a much finer mesh; comp_resolution.py's kinetic share check gives W <= 2.8e-8 m at alpha_c = 1); 2026-12-01: phi set inside the grain at t = 0 (--extend-phi; the user allowed initialization; RP_FILM_90 with the phi = 0 start grew two gas bubbles at the wall, R3FILM_90_ext_ac3 with this start none) and 4 ranks so 2e5 s fits in 30 minutes"
+   "author": "main session, 2026-11-29 night: repair list for the agents (from R3FILM_150); model 'candidate', the full run's latest generated code; per-field Newton tolerances from candidate.solver.json; tolerances provisional, locked for the overnight run, to be re-locked by the user; 2026-12-01: alpha_c 1 -> 1e-3 and 200 s -> 2e5 s (user: alpha_c = 1 needs a much finer mesh; comp_resolution.py's kinetic share check gives W <= 2.8e-8 m at alpha_c = 1); 2026-12-01: phi set inside the grain at t = 0 (--extend-phi; the user allowed initialization; RP_FILM_90 with the phi = 0 start grew two gas bubbles at the wall, R3FILM_90_ext_ac3 with this start none) and 4 ranks so 2e5 s fits in 30 minutes",
+   "preflight": {
+    "drive": "flat"
+   }
   },
   {
    "id": "RP_D_series",
@@ -560,7 +585,12 @@
     "--steady-tol",
     "0.001"
    ],
-   "author": "main session, 2026-12-01: the user ruled that grains admit no vapor leak; run 2's D1_series on run 3's setup, gate 1e-3"
+   "author": "main session, 2026-12-01: the user ruled that grains admit no vapor leak; run 2's D1_series on run 3's setup, gate 1e-3",
+   "preflight": {
+    "exempt": {
+     "start_drive": "1D steady vapor diffusion between two held vapor densities: the start is the initial guess of a steady state, not a state at rest"
+    }
+   }
   },
   {
    "id": "RP_CL_grow",
@@ -650,7 +680,10 @@
     "--r-min",
     "2.5e-06"
    ],
-   "author": "main session, 2026-12-01: moving contact line tests after the user accepted 'no gas at an ice-grain contact is an exact, stable solution' as a requirement; provisional tolerances, to be re-locked by the user; 2026-12-01 critic review: the film is measured more than 1 um inside the contact line, the angle at every snapshot while the cap radius is at least the model's R_min = 2.5 um, no settle gate"
+   "author": "main session, 2026-12-01: moving contact line tests after the user accepted 'no gas at an ice-grain contact is an exact, stable solution' as a requirement; provisional tolerances, to be re-locked by the user; 2026-12-01 critic review: the film is measured more than 1 um inside the contact line, the angle at every snapshot while the cap radius is at least the model's R_min = 2.5 um, no settle gate",
+   "preflight": {
+    "drive": 0.001
+   }
   },
   {
    "id": "RP_CL_shrink",
@@ -740,7 +773,10 @@
     "--r-min",
     "2.5e-06"
    ],
-   "author": "main session, 2026-12-01: moving contact line tests after the user accepted 'no gas at an ice-grain contact is an exact, stable solution' as a requirement; provisional tolerances, to be re-locked by the user; 2026-12-01 critic review: the film is measured more than 1 um inside the contact line, the angle at every snapshot while the cap radius is at least the model's R_min = 2.5 um, no settle gate"
+   "author": "main session, 2026-12-01: moving contact line tests after the user accepted 'no gas at an ice-grain contact is an exact, stable solution' as a requirement; provisional tolerances, to be re-locked by the user; 2026-12-01 critic review: the film is measured more than 1 um inside the contact line, the angle at every snapshot while the cap radius is at least the model's R_min = 2.5 um, no settle gate",
+   "preflight": {
+    "drive": -0.001
+   }
   },
   {
    "id": "RP_CA_60",
@@ -813,7 +849,11 @@
     "--model",
     "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/models/candidate.json"
    ],
-   "author": "main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_CA_60); provisional, to be re-locked by the user"
+   "author": "main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_CA_60); provisional, to be re-locked by the user",
+   "preflight": {
+    "drive": "cap",
+    "theta_deg": 60.0
+   }
   },
   {
    "id": "RP_CA_120",
@@ -886,7 +926,11 @@
     "--model",
     "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/models/candidate.json"
    ],
-   "author": "main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_CA_120); provisional, to be re-locked by the user"
+   "author": "main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_CA_120); provisional, to be re-locked by the user",
+   "preflight": {
+    "drive": "cap",
+    "theta_deg": 120.0
+   }
   },
   {
    "id": "RP_CA_90_undercut",
@@ -963,7 +1007,11 @@
     "--footprint-min",
     "8e-06"
    ],
-   "author": "main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_CA_90_undercut); provisional, to be re-locked by the user; 2026-12-05: gas layer 0.3 um -> 1.5 um (it was 2 W thick, overlapping interfaces) and a footprint gate"
+   "author": "main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_CA_90_undercut); provisional, to be re-locked by the user; 2026-12-05: gas layer 0.3 um -> 1.5 um (it was 2 W thick, overlapping interfaces) and a footprint gate",
+   "preflight": {
+    "drive": "cap",
+    "theta_deg": 90.0
+   }
   },
   {
    "id": "RP_CORE_90",
@@ -1024,7 +1072,10 @@
     "--min-cover",
     "1e-6"
    ],
-   "author": "main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_CORE_90); provisional, to be re-locked by the user"
+   "author": "main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_CORE_90); provisional, to be re-locked by the user",
+   "preflight": {
+    "drive": 0.00016243
+   }
   },
   {
    "id": "RP_CORE_150",
@@ -1085,7 +1136,10 @@
     "--min-cover",
     "1e-6"
    ],
-   "author": "main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_CORE_150); provisional, to be re-locked by the user"
+   "author": "main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_CORE_150); provisional, to be re-locked by the user",
+   "preflight": {
+    "drive": 0.00016243
+   }
   },
   {
    "id": "RP_D_5um",
@@ -1138,7 +1192,12 @@
     "--steady-tol",
     "0.001"
    ],
-   "author": "main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_D_5um); provisional, to be re-locked by the user"
+   "author": "main session, 2026-12-05: locked after the critic reviews of the test starts and one trial run on the S202 model (draft R3_D_5um); provisional, to be re-locked by the user",
+   "preflight": {
+    "exempt": {
+     "start_drive": "1D steady vapor diffusion between two held vapor densities: the start is the initial guess of a steady state, not a state at rest"
+    }
+   }
   }
  ]
 }

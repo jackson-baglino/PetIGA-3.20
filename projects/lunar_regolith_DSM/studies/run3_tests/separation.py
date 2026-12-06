@@ -59,18 +59,8 @@ def check_start(run_folder, min_widths=10.0, contact_exclusion=10.0):
     return r["pass"], f"thinnest regions at the start, in W: {thin} (rule: at least {min_widths} W)"
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
-    ap.add_argument("--run-folder", required=True)
-    ap.add_argument("--snapshot", type=int, default=0, help="index into the snapshot list")
-    ap.add_argument("--W", type=float, default=1.5e-7)
-    ap.add_argument("--min-widths", type=float, default=10.0)
-    ap.add_argument("--contact-exclusion", type=float, default=10.0, help="in W")
-    a = ap.parse_args(argv)
-    mesh = C.Mesh(C.run_opts(a.run_folder))
-    f = C.snapshots(a.run_folder)[a.snapshot]
-    c = C.load_contract(f, mesh)
-    ice, gas = np.squeeze(c["ice_fraction"]), np.squeeze(c["gas_fraction"])
+def measure(ice, gas, mesh, W, min_widths=10.0, contact_exclusion=10.0):
+    """(ok, {region: {min_thickness_m, min_thickness_W, at_um}}) for 2D node arrays of ice and gas fraction."""
     pore = ice + gas
     s = np.where(pore > 1e-6, ice / np.maximum(pore, 1e-12), 0.0)
     grain = pore < 0.5
@@ -84,22 +74,37 @@ def main(argv=None):
         dc = ndimage.distance_transform_edt(~contact, sampling=(dx, dy))
     else:
         dc = np.full(ice.shape, np.inf)
-    out = {"run_folder": a.run_folder, "snapshot": os.path.basename(f), "W": a.W, "min_widths": a.min_widths,
-           "contact_exclusion_W": a.contact_exclusion, "regions": {}}
-    ok = True
+    ok, regions = True, {}
     for name, reg in (("ice", ice_r), ("gas", gas_r)):
         if not reg.any():
             continue
         d, ridge = thickness(reg, dx, dy)
-        keep = ridge & (dc > a.contact_exclusion * a.W)
+        keep = ridge & (dc > contact_exclusion * W)
         if not keep.any():
             continue
         t = 2 * d[keep]
         k = int(np.argmin(t))
-        xs, ys = X[keep][k], Y[keep][k]
-        out["regions"][name] = {"min_thickness_m": float(t[k]), "min_thickness_W": float(t[k] / a.W),
-                                "at_um": [round(xs * 1e6, 2), round(ys * 1e6, 2)]}
-        ok = ok and t[k] >= a.min_widths * a.W
+        regions[name] = {"min_thickness_m": float(t[k]), "min_thickness_W": float(t[k] / W),
+                         "at_um": [round(float(X[keep][k]) * 1e6, 2), round(float(Y[keep][k]) * 1e6, 2)]}
+        ok = ok and t[k] >= min_widths * W
+    return bool(ok), regions
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
+    ap.add_argument("--run-folder", required=True)
+    ap.add_argument("--snapshot", type=int, default=0, help="index into the snapshot list")
+    ap.add_argument("--W", type=float, default=1.5e-7)
+    ap.add_argument("--min-widths", type=float, default=10.0)
+    ap.add_argument("--contact-exclusion", type=float, default=10.0, help="in W")
+    a = ap.parse_args(argv)
+    mesh = C.Mesh(C.run_opts(a.run_folder))
+    f = C.snapshots(a.run_folder)[a.snapshot]
+    c = C.load_contract(f, mesh)
+    ok, regions = measure(np.squeeze(c["ice_fraction"]), np.squeeze(c["gas_fraction"]), mesh, a.W, a.min_widths,
+                          a.contact_exclusion)
+    out = {"run_folder": a.run_folder, "snapshot": os.path.basename(f), "W": a.W, "min_widths": a.min_widths,
+           "contact_exclusion_W": a.contact_exclusion, "regions": regions}
     out["pass"] = bool(ok)
     print(json.dumps(out))
     return 0

@@ -1,0 +1,58 @@
+{
+ "comment": "Rules every test start must meet before a simulation runs (preflight.py; user approved the system 2026-12-06). Each rule has its source. A test may be exempted from a rule only by a written reason in its own 'preflight' entry ('exempt': {rule: reason}); the reason is locked with the test and printed in every report. 2026-12-06, main session.",
+ "rules": {
+  "fields_valid": {
+   "what": "every field finite; ice and gas fractions in [0, 1] and their sum at most 1 (to 1e-9); rho_v >= 0; T > 0 K",
+   "tol": 1e-9,
+   "source": "output contract definitions (studies/full_run/tests/common.py CONTRACT)"
+  },
+  "algebraic": {
+   "what": "every algebraic equation of the model (an F0 with no time derivative and no flux) holds at the nodes",
+   "tol": 1e-3,
+   "source": "the model file's equations; run 3's q_c relation (S202), as the weak residual per basis function at the solver's Gauss points. A start that breaks it forces a jump the time step cannot resolve: the agents measured 5e-2 on the abrupt undercut start, which stopped at step 0 (S249). The locked starts that run cleanly reach at most 2.5e-5 (the half-disk cap at its contact line, 2026-12-06); the tolerance sits between"
+  },
+  "band_elements": {
+   "what": "elements across the 0.05-0.95 band of every diffuse interface the model declares a width for",
+   "min": 5.0,
+   "max": 10.0,
+   "band_in_widths": {"W": 4.1641, "xi_g": 4.6052},
+   "source": "user, 2026-11-29; band factors from comp_resolution.py (2 ln 19 / sqrt 2 for W, 2 ln 10 for xi_g)"
+  },
+  "kinetic_share": {
+   "what": "the thin-interface correction is at most this share of the interface relaxation time, a_e (rho_i - rho_vs) W / D_v over rho_i beta_sub + that term",
+   "max": 0.1,
+   "source": "user, 2026-12-01; comp_resolution.py step 6"
+  },
+  "dtmax": {
+   "what": "the time-step cap of the experiment is at most 2 tau_phi of the flat interface (Q_s = 1) at the test's W, alpha_c and temperature",
+   "max_over_tau": 2.0,
+   "tol": 0.05,
+   "source": "project rule since 2026-10-02 (dtmax = 2 tau); tau_phi from comp_resolution.py kinetic_share"
+  },
+  "smoothness": {
+   "what": "the steepest change of ice share between neighboring pore nodes, away from the grain, is at most this multiple of the flat profile's steepest slope 1/(2 sqrt 2 W)",
+   "max_ratio": 1.5,
+   "source": "the model's flat profile phi_0 = (1 - tanh(x/(sqrt 2 W)))/2 (derivation S041); catches abrupt cuts (the first undercut start, 2026-12-05)"
+  },
+  "separation": {
+   "what": "every ice and gas region in the pore is at least this many W thick between two interfaces, contact lines excepted",
+   "min_widths": 10.0,
+   "contact_exclusion_widths": 10.0,
+   "source": "user, 2026-12-05 (overlap of two profiles falls as exp(-sqrt 2 d / W): 6 % at 2 W, 1e-6 at 10 W); separation.py"
+  },
+  "no_gas_at_contact": {
+   "what": "at the solver's Gauss points near the grain wall under ice, away from contact lines, the gas share of the pore is at most this",
+   "max_gas_share": 0.05,
+   "source": "user, 2026-12-01: no gas at an ice-grain contact is an exact, stable solution; a start with gas there (phi = 0 in the grain) grew bubbles in RP_FILM_90"
+  },
+  "min_radius": {
+   "what": "every ice body that does not span the box has a radius of curvature (1 / the median |curvature| on its 0.3-0.7 band, 10 W from the grain) of at least the model's R_min; the tightest corner (95th percentile) is reported, not judged",
+   "source": "model parameter R_min (2.5e-6 m in run 3's model): the smallest radius its bounds assume"
+  },
+  "start_drive": {
+   "what": "the vapor in the gas far from interfaces (at least 10 W away) matches the supersaturation the test declares: 'flat' (0), 'disk' (d0 / R of the ice body), 'cap' (d0 / R_eq of the equilibrium cap of the declared angle with the same ice area), or a number",
+   "tol_abs": 2e-5,
+   "source": "Gibbs-Thomson, sigma = d0 kappa; a start that is not at its declared drive mixes relaxation with the claim (the 117 degree lens of the first water test)"
+  }
+ }
+}

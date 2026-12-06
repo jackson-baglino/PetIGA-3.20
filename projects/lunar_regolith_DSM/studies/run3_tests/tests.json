@@ -2849,7 +2849,11 @@
     "--model",
     "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/models/candidate.json"
    ],
-   "author": "main session, 2026-12-06: draft of RP_CA_60 at alpha_c 1e-3 and 2e5 s (as RP_CA_90), at the user's request, because the audit critic noted that alpha_c = 1 is outside the kinetic-share bound at W = 1.5e-7 m"
+   "author": "main session, 2026-12-06: draft of RP_CA_60 at alpha_c 1e-3 and 2e5 s (as RP_CA_90), at the user's request, because the audit critic noted that alpha_c = 1 is outside the kinetic-share bound at W = 1.5e-7 m",
+   "preflight": {
+    "drive": "cap",
+    "theta_deg": 60.0
+   }
   },
   {
    "id": "R3_CA_120_ac3",
@@ -2922,7 +2926,11 @@
     "--model",
     "/Users/jacksonbaglino/PetIGA-3.20/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/scripts/model_development/codegen/models/candidate.json"
    ],
-   "author": "main session, 2026-12-06: draft of RP_CA_120 at alpha_c 1e-3 and 2e5 s (as RP_CA_90), at the user's request, because the audit critic noted that alpha_c = 1 is outside the kinetic-share bound at W = 1.5e-7 m"
+   "author": "main session, 2026-12-06: draft of RP_CA_120 at alpha_c 1e-3 and 2e5 s (as RP_CA_90), at the user's request, because the audit critic noted that alpha_c = 1 is outside the kinetic-share bound at W = 1.5e-7 m",
+   "preflight": {
+    "drive": "cap",
+    "theta_deg": 120.0
+   }
   }
  ]
 }

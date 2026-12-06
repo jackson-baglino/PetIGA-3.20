@@ -10,7 +10,10 @@ The caps, enforced here and nowhere else:
   - DOFs per rank in [MIN_DOFS_PER_RANK, MAX_DOFS_PER_RANK]; a test on one rank may be smaller;
   - at most MAX_WALL_MIN minutes, after which the whole process group is killed;
   - only tests in the locked list: when <tests.json>.lock exists, the hash of tests.json and of every check
-    script must match it (`--draft` skips this only while the verifier writes the tests in M5:Test lock).
+    script must match it (`--draft` skips this only while the verifier writes the tests in M5:Test lock);
+  - preflight (2026-12-06): when the tests' folder has preflight.py, the start a setup wrote is checked against
+    preflight_rules.json before the run and the report is recorded; a list with "preflight_gate": true at its top
+    level refuses a start that fails ("INVALID START (the test, not the model)") and runs nothing.
 
 Test entry (tests.json: {"tests": [ ... ]}):
   {"id": "T01", "claim": "...", "runner": "solver" | "python",
@@ -42,6 +45,8 @@ MIN_DOFS_PER_RANK = 20_000
 MAX_DOFS_PER_RANK = 100_000
 MAX_WALL_MIN = 30
 VENV_LUNAR_PY = ROOT / "venv_lunar" / "bin" / "python"
+VENV_WF_PY = ROOT / "venv_workflows" / "bin" / "python"
+PREFLIGHT, PREFLIGHT_RULES = "preflight.py", "preflight_rules.json"
 
 
 def sha256(path):
@@ -50,6 +55,10 @@ def sha256(path):
 
 class SetupFailed(RuntimeError):
     pass
+
+
+class InvalidStart(RuntimeError):
+    """The preflight found the test's start breaking a rule: the test's fault, not the model's (2026-12-06)."""
 
 
 def lock_hashes(tests_path, tests):
@@ -62,6 +71,9 @@ def lock_hashes(tests_path, tests):
     # Shared helpers the scripts import (common.py) are part of the tests too (2026-11-23).
     for f in sorted(base.glob("*.py")):
         files.setdefault(f.name, sha256(f))
+    # The preflight's rules are part of the tests too (2026-12-06).
+    if (base / PREFLIGHT_RULES).is_file():
+        files[PREFLIGHT_RULES] = sha256(base / PREFLIGHT_RULES)
     return files
 
 
@@ -176,7 +188,9 @@ def main(argv=None):
 
     tests_path = Path(a.tests).resolve()
     project = Path(a.project).resolve()
-    tests = json.loads(tests_path.read_text())["tests"]
+    tests_doc = json.loads(tests_path.read_text())
+    tests = tests_doc["tests"]
+    gate = bool(tests_doc.get("preflight_gate"))
     test = next((t for t in tests if t["id"] == a.id), None)
     if test is None:
         raise SystemExit(f"no test {a.id!r} in {tests_path}")
@@ -215,6 +229,21 @@ def main(argv=None):
             record["setup"] = {"exit": code, "timed_out": timed_out, "log": str(sp_log)}
             if code != 0 or timed_out:
                 raise SetupFailed(f"setup failed (exit {code}); see {sp_log}")
+            # Preflight (user, 2026-12-06): the start the setup wrote is checked against preflight_rules.json before
+            # any run, when the test list has a preflight.py. A list whose top level says "preflight_gate": true
+            # refuses to run a start that fails; otherwise the report is only recorded.
+            if (tests_path.parent / PREFLIGHT).is_file() and test["runner"] == "solver":
+                pf = subprocess.run([str(VENV_WF_PY), str(tests_path.parent / PREFLIGHT), "--tests", str(tests_path),
+                                     "--id", a.id, "--project", str(project)], cwd=project, capture_output=True,
+                                    text=True, timeout=600)
+                try:
+                    report = json.loads(pf.stdout.strip().splitlines()[-1])
+                except (json.JSONDecodeError, IndexError):
+                    report = {"pass": False, "error": "preflight printed no JSON", "stderr": pf.stderr[-500:]}
+                record["preflight"] = report
+                if gate and not report.get("pass"):
+                    bad = [c["rule"] for c in report.get("checks", []) if c.get("verdict") == "FAIL"]
+                    raise InvalidStart(f"INVALID START (the test, not the model): preflight failed {bad or report}")
         if test["runner"] == "solver":
             results = out / "runs"
             results.mkdir(exist_ok=True)
@@ -248,6 +277,8 @@ def main(argv=None):
         record["pass"] = bool(verdict and verdict.get("pass") and verdict.get("exit") == 0 and not timed_out)
     except SetupFailed as e:
         record.update({"pass": False, "error": str(e)})
+    except InvalidStart as e:
+        record.update({"pass": False, "error": str(e), "invalid_start": True})
     finally:
         record["wall_seconds"] = round(time.time() - t0, 1)
         release_lock()
