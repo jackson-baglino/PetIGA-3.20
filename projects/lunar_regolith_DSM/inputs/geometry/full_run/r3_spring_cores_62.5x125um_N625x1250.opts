@@ -1,0 +1,17 @@
+# The spring 2026 case at its real size (user, 2026-12-06): two touching ice grains of radius 18.75 um around sediment
+# cores of radius 9.375 um, centered at (31.25, 43.75) and (31.25, 81.25) um, in a 62.5 x 125 um box (weekly update
+# 2026-05-20, slide 27; core radius as in diag commit cdc2dabe). pore_mask and the start come from
+# setup_cores.py --spring. Mesh by the user's rule: W = 0.15 um on h = 0.1 um, 6.2 elements across the ice band
+# (preflight band_elements). 627 x 1252 nodes x 4 fields = 3,140,016 unknowns: an HPC run (the local cap is
+# 800,000), about 63 ranks at 50,000 unknowns per rank.
+-ic_type ice_slab
+-dim 2
+-Lx 6.25e-05
+-Ly 1.25e-04
+-Lz 0
+-Nx 625
+-Ny 1250
+-Nz 1
+-periodic 0
+-eps 8.584e-7
+-delt_t 1.0e-5
