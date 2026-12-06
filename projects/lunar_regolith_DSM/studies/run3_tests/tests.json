@@ -3320,7 +3320,7 @@
    ],
    "ranks": 64,
    "wall_minutes": 30,
-   "setup": "setup_cores.py",
+   "setup": "../spring_rerun/setup_spring.py",
    "setup_args": [
     "--id",
     "R3_SPRING_24h",
@@ -3389,7 +3389,7 @@
    ],
    "ranks": 4,
    "wall_minutes": 30,
-   "setup": "setup_cores.py",
+   "setup": "../spring_rerun/setup_spring.py",
    "setup_args": [
     "--id",
     "R3_SPRING_smoke",
