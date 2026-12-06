@@ -7,7 +7,7 @@ weeks (LOG.md keeps the history), and never let it pass about 150 lines.
 Run-level detail lives in `studies/cryosuction/RUNS.md`; session history in
 `LOG.md`; the plan itself in the iCloud folder below.
 
-**Last updated:** 2026-12-04 (session 78e1f097)
+**Last updated:** 2026-12-05 (session 78e1f097)
 
 ## Goal and deadline
 
@@ -150,6 +150,8 @@ Hypotheses: the user writes them; none recorded yet.
   pair in the shakedown. The enceladus 200k optimum is for 24 M DoF meshes.
 
 ## Done recently
+- 2026-12-05 (session 78e1f097): deck v10 (2026-AGU/BaglinoJackson_AGU2026_draft_v10.pptx, from v9; scratch/patch_deck_v10.py):
+  slide 2 Mars photo now Mellon et al. 2009 Fig. 2a (Dodo-Goldilocks trench), replacing Sizemore et al. 2015 Fig. 1.
 - 2026-12-04 (session 78e1f097): deck v9 (2026-AGU/BaglinoJackson_AGU2026_draft_v9.pptx, from the user's v8 with
   the advisor's notes; scratch/patch_deck_v9.py): titles anchored at the top (slide master); zoom slide laid out;
   w(t) on the validation photo and movie; grains and dogbones as two movies each, played in sequence, one color bar;
