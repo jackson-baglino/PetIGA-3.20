@@ -12,12 +12,12 @@ rho_v) and the fixed grain field psi (aux.dat). Each snapshot is evaluated as th
 
 What a frame shows (nothing else: no title, no legend boxes):
 - Each point is a mix by volume fraction of three materials, so diffuse edges look as the model has them:
-  sediment grain (1 - psi), a fixed grainy texture through a warm charcoal-to-ash gray colormap (lunar regolith is
+  sediment grain (1 - psi), a fixed grainy texture through cmocean "gray", in its dark-to-mid range (lunar regolith is
   medium-to-dark gray with a slight brown cast); ice (ice_fraction), cmocean "ice" by the local ice fraction
   ice/psi; pore gas (gas_fraction), cmocean "balance" by the vapor supersaturation rho_v/rho_vs(T) - 1 in parts per
   million, on a scale symmetric about 0 (white = saturated).
 - Two color bars (ice fraction; vapor supersaturation), a 10 um scale bar, the time, the temperature in the
-  domain (mean and spread), and the boundary conditions read from the run's -gen_dirichlet flags in its job log.
+  domain (mean), and the boundary conditions read from the run's -gen_dirichlet flags in its job log.
 - --sub frames are interpolated linearly between consecutive snapshots (display only; the clock shows the
   interpolated time). Snapshots less than 1 s after the previous one are skipped.
 
@@ -38,18 +38,18 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from igakit.io import PetIGA  # noqa: E402
-from matplotlib.colors import LinearSegmentedColormap, Normalize  # noqa: E402
+from matplotlib.colors import Normalize  # noqa: E402
 from scipy.ndimage import gaussian_filter  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 
-# Ice: cmocean "ice" cut at 0.85 so that solid ice (light blue) stays distinct from saturated gas (the white
-# center of "balance").
-ICE_CMAP = LinearSegmentedColormap.from_list("ice_cut", cmocean.cm.ice(np.linspace(0.0, 0.85, 256)))
+# Ice: cmocean "ice", full range, bounds [0, 1] in ice fraction.
+ICE_CMAP = cmocean.cm.ice
 GAS_CMAP = cmocean.cm.balance
-# Sediment: warm charcoal to ash gray (Apollo soil photographs: medium-to-dark gray, slightly brown).
-REGOLITH_CMAP = LinearSegmentedColormap.from_list("regolith", ["#2b2926", "#55514b", "#837d74", "#a9a296"])
+# Sediment: cmocean "gray"; the texture values sit in [0.2, 0.7] of it, medium-to-dark gray as in Apollo soil
+# photographs.
+REGOLITH_CMAP = cmocean.cm.gray
 WALLS = {"x0": "left", "x1": "right", "y0": "bottom", "y1": "top"}
 
 
@@ -127,7 +127,7 @@ def regolith_texture(shape, seed=7):
     n = rng.standard_normal(shape)
     f = gaussian_filter(n, 1.0) + 0.6 * gaussian_filter(n, 3.0) * 3.0 + 0.4 * gaussian_filter(n, 8.0) * 8.0
     f = (f - f.mean()) / f.std()
-    return np.clip(0.5 + 0.18 * f, 0, 1)
+    return np.clip(0.45 + 0.10 * f, 0.2, 0.7)
 
 
 def main(argv=None):
@@ -247,7 +247,7 @@ def main(argv=None):
     # layout check (smallest font is 9 pt): no two blocks overlap and all stay inside the frame, with the longest
     # texts the movie shows
     t_txt.set_text("t = 24.00 h")
-    T_txt.set_text("Temperature in the domain: −20.0000 °C  (spread 99.9 µK)")
+    T_txt.set_text("Temperature in the domain: −20.00 °C")
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
     boxes = {"time": t_txt.get_window_extent(r), "temperature": T_txt.get_window_extent(r),
@@ -282,8 +282,7 @@ def main(argv=None):
         im.set_data(compose(F))
         h = t_s / 3600.0
         t_txt.set_text(f"t = {h:5.2f} h")
-        Tm, Tlo, Thi = F["T"].mean(), F["T"].min(), F["T"].max()
-        T_txt.set_text(f"Temperature in the domain: {num(Tm, '.4f')} °C  (spread {(Thi - Tlo) * 1e6:.1f} µK)")
+        T_txt.set_text(f"Temperature in the domain: {num(F['T'].mean(), '.2f')} °C")
         fig.canvas.draw()
         buf = fig.canvas.buffer_rgba()
         reps = (1 + hold) if k in (0, n_frames - 1) else 1
