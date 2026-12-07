@@ -12,7 +12,7 @@ sublimation) as
 with eps = W/sqrt 2, M_0 = 2 eps/(3 tau_phi), alpha_sub = 30 lam_c rho_i/(tau_phi rho_vs), k_phi = K_phi/W^2.
 The script reads the phase-field equation from the model file (equations.phi: F0 and F1, every function substituted
 except tau_phi, lam_c, w_b, G_lim, S_g and rho_vs, in 3D) and checks that F0 and each component of F1 equal tau_phi times the
-corresponding parts of the note's Eq. (1), with the regularized |grad S_g|_delta of the model's F_wet. (Adopted
+corresponding parts of the note's Eq. (1), with the regularized |grad S_g|_delta of the model's F_wet, and the vapor flux J against Eq. (3). (Adopted
 2026-12-07 from the second fact-check, which showed that the first version rebuilt the model's terms from this
 docstring and passed a deliberately wrong model.) It then
 checks the parameter relations the note states:
@@ -82,6 +82,27 @@ def main(argv=None):
         ok &= dc == 0
     K = sp.sympify(F["Kphi_x"]["expr"])
     ok &= W not in sp.simplify(K / W ** 2).free_symbols
+
+    # Eq. (3), the vapor flux in the pore: -(D_v/T)[a_s I + (1 - a_s) grad phi grad phi/(|grad phi|^2 + delta_a^2/(2 eps^2))]
+    # grad(rho_v T). The normal projector is regularized by delta_a (added 2026-12-07 after the code check found the note
+    # wrote the exact n n).
+    def expand_keep(e, kept):
+        e = sp.sympify(e)
+        for _ in range(40):
+            sub = {S(n): sp.sympify(F[n]["expr"]) for n in F if S(n) in e.free_symbols and n not in kept}
+            if not sub:
+                return e
+            e = e.xreplace(sub)
+        raise RuntimeError("function substitution did not terminate")
+    gp = sp.Matrix([S("grad_phi_" + ax) for ax in "xyz"])
+    grT = sp.Matrix([S("T_K") * S("grad_rho_v_" + ax) + S("rho_v") * S("grad_T_K_" + ax) for ax in "xyz"])
+    den = (gp.T * gp)[0] + S("delta_a") ** 2 / (2 * eps ** 2)
+    a_s = S("a_s")
+    J_note = -(S("D_v") / S("T_K")) * (a_s * grT + (1 - a_s) * gp * (gp.T * grT)[0] / den)
+    for i, ax in enumerate("xyz"):
+        dj = sp.simplify(expand_keep(F["J_" + ax]["expr"], {"a_s", "D_v"}) - J_note[i])
+        print(f"J_{ax} (model) - Eq. (3) =", dj)
+        ok &= dj == 0
 
     # equilibrium profile: eps phi'' = phi(1-phi)(1-2phi)/eps has phi = (1 - tanh(x/(2 eps)))/2, i.e. tanh(x/(sqrt2 W))
     x = S("x")

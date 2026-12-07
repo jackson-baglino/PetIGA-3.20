@@ -1,5 +1,5 @@
 \documentclass[10pt,twocolumn]{article}
-\usepackage[letterpaper,hmargin=0.5in,vmargin=0.45in,columnsep=0.22in]{geometry}
+\usepackage[letterpaper,hmargin=0.45in,vmargin=0.4in,columnsep=0.22in]{geometry}
 \usepackage{amsmath,amssymb,bm}
 \usepackage{graphicx}
 \usepackage[numbers,sort&compress]{natbib}
@@ -7,7 +7,7 @@
 \usepackage[font=footnotesize,labelfont=bf]{caption}
 \usepackage{siunitx}
 \usepackage[hidelinks]{hyperref}
-\setlength{\parskip}{0pt}\linespread{0.96}
+\setlength{\parskip}{0pt}\linespread{0.95}
 \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
 \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}
 \makeatletter
@@ -59,19 +59,20 @@ In the variables of \citet{MoureFu2024} (their two-phase sublimation limit), the
 where $M_0$ is the mobility, $\varepsilon$ the interface width parameter (a flat interface has the profile
 $\phi=[1-\tanh(x/2\varepsilon)]/2$, with $x$ the distance from the interface into the gas, so $\phi$ goes from 0.05 to
 0.95 over $2\ln19\,\varepsilon\approx5.9\varepsilon$), $\alpha_{sub}$ the sublimation rate coefficient, $\rho_i$ the
-ice density and $\rho_{vs}(T)$ the saturation vapor density over flat ice. The first two terms in brackets are the
-Allen--Cahn kinetics of \citet{MoureFu2024}, and the last term is their sublimation--deposition term; here both are
-weighted by $S_g$, so they act in the pore only. The third term in brackets imposes the contact angle $\theta$ of ice on
+ice density and $\rho_{vs}(T)$ the saturation vapor density over flat ice. The first two bracketed terms (Allen--Cahn
+kinetics) and the last term (sublimation and deposition) are those of \citet{MoureFu2024}, weighted by $S_g$ so they act
+only in the pore. The third term in brackets imposes the contact angle $\theta$ of ice on
 the grain (Young's law) through the grain-surface density
 $|\nabla S_g|_\delta=(|\nabla S_g|^2+S_g^2\delta_a^2/(2\varepsilon^2))^{1/2}$
 \citep{YuChenThornton2012,Kim2012,Zhang2016,Yang2023}; its regularization ($\delta_a=10^{-5}$) leaves a negligible term
 on ice--gas interfaces away from grains, zero at $\theta=90^\circ$. The other terms are numerical devices that act only in the grains and their surface band, or where the vapor is
-depleted. The weight $w_b$ is 1 where $S_g=1$ and $\delta_w=10^{-6}$ where $S_g\le1-\delta_w$, so $\phi$ in the grain
+depleted. The weight $w_b$ is 1 where $S_g=1$ and $\delta_w=10^{-6}$ where $S_g\le1-\delta_w$ (linear between), so $\phi$ in the grain
 and its surface band follows the pore side quasi-statically (an instantaneous wall relaxation
 \citep{Sibley2013,Shahmardi2021}). $\mathbf k_\phi$, nonzero only where $S_g<\delta_w$, is in the grain core (where
 $\nabla S_g=0$) the weak flux $\epsilon_d\nabla\phi$, $\epsilon_d=2.5\times10^{-4}$, that keeps $\phi$ defined there
 \citep{Shahmardi2021}; in a sliver about $10^{-3}h$ wide at the outer edge of the band it also carries $\phi$ along the
-grain normal. $G_{lim}$, zero unless $\rho_v<10^{-3}\rho_{vs}$ while ice grows, stops growth where no vapor is left.
+grain normal. $G_{lim}$, zero unless $\rho_v<10^{-3}\rho_{vs}$ while ice grows, slows growth there by the factor
+$\rho_v/(10^{-3}\rho_{vs})$, floored at $4\times10^{-4}$.
 No gas layer forms where ice touches a grain: ice ($\phi\equiv1$) through the surface band and the grain is an exact
 steady state of Eq.~\eqref{eq:phi} (a constant $\phi$ carries no flux, and the double-well, wetting and sublimation
 terms vanish at $\phi=0$ and 1), and with $\mathbf k_\phi$ switched off in the band it is the only stable wall state
@@ -88,13 +89,14 @@ Ice and vapor together conserve water,
 where $A_v=S_g\,a_s$ is the gas volume fraction, with $a_s=\delta_a+(1-\delta_a)(1-\phi)$ the gas share of the
 pore (for $0\le\phi\le1$; the floor $\delta_a$ keeps a trace of vapor storage in ice). The vapor flux in the pore,
 \begin{equation}
-  \mathbf J = -\frac{D_v(T)}{T}\Big[a_s\mathbf I + (1-a_s)\,\hat{\mathbf n}\hat{\mathbf n}\Big]\nabla(\rho_v T),
+  \mathbf J = -\frac{D_v(T)}{T}\Big[a_s\mathbf I + (1-a_s)\,\frac{\nabla\phi\,\nabla\phi}{|\nabla\phi|^2+\delta_a^2/(2\varepsilon^2)}\Big]\nabla(\rho_v T),
   \label{eq:flux}
 \end{equation}
-is driven by the gradient of the vapor partial pressure $p_v=\rho_v k_B T/m_w$. Here
-$\hat{\mathbf n}=\nabla\phi/|\nabla\phi|$ is the interface normal: vapor crosses the diffuse band with the full
-diffusivity $D_v$ along $\hat{\mathbf n}$, while transport along the band is weighted by the gas share. This takes the
-place of an anti-trapping current. Vapor diffuses at nearly full $D_v$ along $\hat{\mathbf n}$ about $12\varepsilon$
+is driven by the gradient of the vapor partial pressure $p_v=\rho_v k_B T/m_w$. The fraction in the brackets is
+$\hat{\mathbf n}\hat{\mathbf n}$, with $\hat{\mathbf n}=\nabla\phi/|\nabla\phi|$ the interface normal, regularized by
+$\delta_a$: vapor crosses the diffuse band with the full diffusivity $D_v$ along $\hat{\mathbf n}$, while transport
+along the band is weighted by the gas share. This takes the place of an anti-trapping current. The normal conductance
+stays near $D_v$ until $|\nabla\phi|$ falls to $\delta_a/(\sqrt2\varepsilon)$, about $12\varepsilon$
 (\SI{1.3}{\mu m}) into the ice, so ice layers thinner than about \SI{3}{\mu m} are permeable: on the equilibrium
 profile a \SI{2}{\mu m} layer adds the resistance of about \SI{1}{\mu m} of gas, a \SI{4}{\mu m} layer that of
 \SI{3}{cm}. $\mathbf J_c=-\epsilon_c(1-S_g)D_v\nabla(\rho_vT)/T$ with $\epsilon_c=10^{-5}$ is
@@ -151,35 +153,37 @@ when (with $Q=1$ in the analysis)
   \frac{\beta_{sub}\rho_{vs}}{\rho_i} = \frac{5\,Q}{\alpha_{sub}\varepsilon} - \sqrt2\,a_e\Big(1-\frac{\rho_{vs}}{\rho_i}\Big)\frac{\varepsilon}{D_v},
   \label{eq:tau}
 \end{equation}
-which the model enforces by computing $M_0$ and $\alpha_{sub}$ from them at the local temperature. These are the relations of \citet{MoureFu2024} with their $a_1=5$ (our
+which the model enforces by computing $M_0$ and $\alpha_{sub}$ from them at the local temperature and supersaturation. These are the relations of \citet{MoureFu2024} with their $a_1=5$ (our
 relaxation time $\tau_\phi=2\varepsilon/(3M_0)$ is twice their $\tau_{sub}$); the vapor-side correction
 $\sqrt2a_e=0.783$ ($a_e=0.554$, Karma's thin-interface constant less $\pi\delta_a/4$) agrees to 1\% with their
 $a_1a_2\approx0.79$. Unlike theirs, the relation has no thermal term: the analysis of the energy equation leaves
 first-order errors (a heat-flux jump and a Gibbs--Thomson temperature offset, both proportional to $\varepsilon$ times
 the normal temperature gradients) that are not corrected but kept small by the bound on $\varepsilon$
 (Sec.~\ref{sec:num}). The analysis also assumes $\varepsilon|U|\ll3d_{sub}$, with $U=\rho_v/\rho_{vs}-1$. $Q$ (1 at small
-supersaturation, 1.27 at $\varepsilon|U|=1.5d_{sub}$) is a fit of the model's planar traveling-wave solution, evaluated at $\varepsilon U/(3d_{sub})$. In the surface band, the wetting term of
+supersaturation, held at 1.27 beyond $\varepsilon|U|=1.5d_{sub}$) is a fit of the model's planar traveling-wave solution, evaluated at $\varepsilon U/(3d_{sub})$. In the surface band, the wetting term of
 Eq.~\eqref{eq:phi} reproduces Young's law $\gamma_{gi}-\gamma_{gv}=-\gamma\cos\theta$
 \citep{Kim2012,Zhang2016,Yang2023}.
 
 \section{Numerical implementation}\label{sec:num}
 The model file (SymPy) generates the residual and its exact Jacobian in C for PetIGA \citep{Dalcin2016}: quadratic
 $C^1$ B-splines on a uniform mesh, the generalized-$\alpha$ method in time \citep{ChungHulbert1993,Jansen2000}, and
-Newton's method with per-field relative ($10^{-5}$) and absolute tolerances. The model's resolution bound is set by the thermal error above:
+Newton's method with per-field relative ($10^{-5}$), absolute and step tolerances; a trial state with $\phi$ or
+$q_c$ more than 0.05 outside $[0,1]$ at a quadrature point is rejected and the line search backs off. The model's resolution bound is set by the thermal error above:
 $\varepsilon\le\ell_T\epsilon_q/(2\sqrt2G_g)=\SI{0.13}{\mu m}$, with $\ell_T=\SI{25}{\mu m}$ the thinnest gas layer
 carrying heat in a test, $\epsilon_q=0.05$ the allowed relative error and $G_g=3.36$ from the analysis. We use
 $\varepsilon=\SI{0.106}{\mu m}$ on elements of $h=\SI{0.1}{\mu m}$: 6.2 elements across the $0.05$--$0.95$ band of
-$\phi$ (width $5.9\varepsilon=\SI{0.62}{\mu m}$). Unlike our earlier models, the vapor and heat equations are solved
-implicitly at their physical rates, with no temporal scaling; the time step grows by a factor $10^{1/8}$ per step
-from \SI{e-5}{s} up to a cap just below $2\tau_\phi$. The model passes the 17 acceptance tests we locked on 6 December 2026: Gibbs--Thomson equilibrium
+$\phi$ ($5.9\varepsilon$). Unlike our earlier models, the vapor and heat equations are solved
+implicitly at their physical rates, with no temporal scaling; the time step starts at \SI{e-5}{s} and grows by a
+factor $10^{1/8}$ after each step that converges in fewer than five Newton iterations, up to a cap just below
+$2\tau_\phi$. The model passes the 17 acceptance tests we locked on 6 December 2026: Gibbs--Thomson equilibrium
 of ice disks (relative error at most \num{4.9e-5}, tolerance 8\%), static contact angles of $60^\circ$--$120^\circ$, moving contact
 lines, no gas film at ice--grain contacts, closed-box water and energy conservation, and no vapor leak through
 grains.
 
 \section{The spring case: result and cost}
-Fig.~\ref{fig:spring} shows the configuration in which our earlier three-phase model grew spurious gas at the
-ice--sediment interface. Over 24 h the largest gas fraction at either core boundary stays below $\num{2e-13}$ in all 98
-saved states (machine round-off), no gas pocket forms inside the ice, and the thinnest ice cover over the cores thins by
+In the configuration of Fig.~\ref{fig:spring}, where our earlier three-phase model grew spurious gas at the
+ice--sediment interface, the largest gas fraction at either core boundary stays below $\num{2e-13}$ in all 98
+saved states over 24 h (machine round-off), no gas pocket forms inside the ice, and the thinnest ice cover over the cores thins by
 \SI{0.61}{\mu m} as vapor diffuses to the walls held at flat-ice saturation. The water and energy budgets close
 (Fig.~\ref{fig:spring}d).
 
@@ -187,9 +191,9 @@ saved states (machine round-off), no gas pocket forms inside the ice, and the th
 two recent runs of the two-phase model of our companion study on the same cluster. Those used $\alpha_c=10^{-2}$, held
 one face at 99\% humidity and slowed the vapor equation by a factor $10^3$ (temporal scaling), and in the three-day run
 the ice was gone by \SI{2.0e5}{s}, so the comparison is not like-for-like. Per unknown and step the new model costs 3
-to 4 times more (four coupled fields, a larger generated Jacobian), but its step cap $2\tau_\phi$, proportional to
-$1/\alpha_c$ (\SI{336}{s} here; the step reached \SI{316}{s}), gives it 3 to 5 times fewer steps per simulated day, so
-the cost per unknown and simulated day is similar. At $\alpha_c=10^{-2}$ (cap \SI{34}{s}) it would cost roughly 5 to 9
+to 4 times more (four coupled fields, a larger generated Jacobian), but its step cap (\SI{336}{s}, just below
+$2\tau_\phi=\SI{338}{s}$, which is nearly proportional to $1/\alpha_c$; the step reached \SI{316}{s}) gives it 3 to 5 times fewer steps per simulated day, so
+the cost per unknown and simulated day is similar. At $\alpha_c=10^{-2}$ ($2\tau_\phi=\SI{34}{s}$) it would cost roughly 5 to 9
 times more (an estimate). Its mesh is also 2.3 to 2.8 times finer in each direction: $\varepsilon=\SI{0.106}{\mu m}$
 on $h=\SI{0.1}{\mu m}$, against $\varepsilon=0.33$ and \SI{0.39}{\mu m} on $h=0.23$ and \SI{0.28}{\mu m} (same definition).
 
