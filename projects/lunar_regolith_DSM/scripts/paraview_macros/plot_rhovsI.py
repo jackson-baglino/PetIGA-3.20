@@ -150,12 +150,33 @@ Notes
 """
 
 import builtins
+import importlib
 import os
 import re
+import sys
+
+
+def _lib():
+    try:
+        here = os.path.dirname(os.path.realpath(__file__))
+    except NameError:
+        here = None
+    root = os.environ.get("PV_DSM_ROOT", "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM")
+    for d in (here and os.path.join(here, "lib"), os.path.join(root, "scripts", "paraview_macros", "lib")):
+        if d and os.path.isfile(os.path.join(d, "pv_dsm.py")):
+            return d
+    raise RuntimeError("cannot find lib/pv_dsm.py: link this macro from scripts/paraview_macros (README.md) "
+                       "or set PV_DSM_ROOT to the project folder")
+
+
+sys.path.insert(0, _lib())
+import pv_dsm  # noqa: E402
+
+importlib.reload(pv_dsm)
 
 builtins_max = builtins.max
 
-from paraview.simple import (
+from paraview.simple import (  # noqa: E402
     ColorBy,
     CreateRenderView,
     GetActiveSource,
@@ -212,8 +233,7 @@ SED_ARRAY_CANDIDATES = ("SedPhase", "phasesed")
 # A generated model's run (gen_info.txt beside the data): its own phase field,
 # continuous through the sediment, is the right field for the ice-gas normal.
 GEN_PHASE_CANDIDATES = ("model_phi",) + PHASE_ARRAY_CANDIDATES
-GEN_KEYS = ("W", "gamma_iv", "m_w", "k_B", "rho_i", "P_1", "T_1",
-            "k_p0", "k_p1", "k_p2", "k_p3", "k_p4", "k_p5")
+# (The generated model's constants are read by lib/pv_dsm.py gen_info.)
 
 
 # The body below runs inside ParaView's Programmable Filter, so it must be
@@ -232,12 +252,6 @@ from vtk.numpy_interface import dataset_adapter as dsa
 # algs.max(n, axis=1) and dies with "axis 1 is out of bounds". Reach for the
 # real ones through `builtins`.
 import builtins
-
-# Constants copied verbatim from RhoVS_I() in src/material_properties.c
-PATM = 101325.0
-BB   = 0.62
-K0, K1, K2 = -0.5865e4, 0.2224e2, 0.1375e-1
-K3, K4, K5 = -0.3403e-4, 0.2697e-7, 0.6918
 
 inp = inputs[0]
 output.ShallowCopy(inp.VTKObject)
@@ -262,27 +276,11 @@ if temp_name is None:
 tem  = np.asarray(inp.PointData[temp_name], dtype=np.float64)   # deg Celsius
 temK = tem + 273.15
 
-if LAW == "ideal":
-    # A generated model's own law, constants from its gen_info.txt (2026-12-07):
-    # rho_vs = m_w P_vs / (k_B T), P_vs = P_1 exp(k_p0/T + ... + k_p5 ln(T/T_1)),
-    # and d0 = gamma_iv m_w / (rho_i k_B T). Same P_vs fit as below; only the
-    # step from P_vs to a density differs (about 4 percent at -20 C).
-    Pvs = GEN["P_1"] * np.exp(GEN["k_p0"] / temK + GEN["k_p1"] + GEN["k_p2"] * temK
-                              + GEN["k_p3"] * temK ** 2 + GEN["k_p4"] * temK ** 3
-                              + GEN["k_p5"] * np.log(temK / GEN["T_1"]))
-    rho_vs = GEN["m_w"] * Pvs / (GEN["k_B"] * temK)
-    D0_OF_T = GEN["gamma_iv"] * GEN["m_w"] / (GEN["rho_i"] * GEN["k_B"] * temK)
-else:
-    Pvs = np.exp(K0 / temK + K1 + K2 * temK
-                 + K3 * temK ** 2 + K4 * temK ** 3
-                 + K5 * np.log(temK))
-    # Pvs -> Patm only near the boiling point; guard so the macro never divides
-    # by zero on a stray out-of-range temperature.
-    denom = np.maximum(PATM - Pvs, 1.0e-12)
-    rho_vs = RHO_AIR * BB * Pvs / denom
-    D0_OF_T = GAMMA_VM_OVER_R / temK
+# The run's own law (lib/pv_dsm.py SATURATION_CODE): a generated model's from its gen_info.txt, else the
+# hand-written solver's RhoVS_I() in src/material_properties.c. Also d0(T).
+rho_vs, D0_OF_T = rho_vs_of(temK)
 output.PointData.append(rho_vs, "RhoVS_I")
-print("plot_rhovsI: saturation law = %s" % ("the generated model's ideal gas, m_w P_vs/(k_B T)"
+say("plot_rhovsI: saturation law = %s" % ("the generated model's ideal gas, m_w P_vs/(k_B T)"
       if LAW == "ideal" else "the hand-written solver's rho_air bb P_vs/(Patm - P_vs)"))
 
 # --- Gibbs-Thomson curvature correction -------------------------------------
@@ -294,7 +292,7 @@ phase_name = pick(PHASE_CANDIDATES)
 rho_vs_eff = None
 
 if phase_name is None:
-    print("plot_rhovsI: no phase array (looked for %s), skipping the "
+    say("plot_rhovsI: no phase array (looked for %s), skipping the "
           "Gibbs-Thomson fields" % (list(PHASE_CANDIDATES),))
 else:
     phi = inp.PointData[phase_name]
@@ -321,7 +319,7 @@ else:
     else:
         raise RuntimeError("plot_rhovsI: phase field is constant; cannot "
                            "determine eps. Set PV_EPS or the EPS constant.")
-    print("plot_rhovsI: eps = %.4g m (%s)" % (EPS_USED, eps_src))
+    say("plot_rhovsI: eps = %.4g m (%s)" % (EPS_USED, eps_src))
 
     # --- normalize FIRST, differentiate SECOND ------------------------------
     #
@@ -456,7 +454,7 @@ else:
                 block[tuple(hi)] = block[tuple(src_hi)]
         kappa = block.reshape(-1)
     else:
-        print("plot_rhovsI: unstructured input, leaving the boundary ring of "
+        say("plot_rhovsI: unstructured input, leaving the boundary ring of "
               "kappa uncorrected (it reads low; see the module docstring)")
 
     # Zero kappa away from the diffuse band, where it is a regularization
@@ -470,7 +468,7 @@ else:
         sed = np.asarray(inp.PointData[sed_name], dtype=np.float64)
         n_sed = int((band & (sed >= 0.5)).sum())
         band = band & (sed < 0.5)
-        print("plot_rhovsI: %d band points inside sediment ('%s' >= 0.5) left out" % (n_sed, sed_name))
+        say("plot_rhovsI: %d band points inside sediment ('%s' >= 0.5) left out" % (n_sed, sed_name))
     kappa = np.where(band, kappa, 0.0)
     output.PointData.append(kappa, "Curvature")
 
@@ -479,7 +477,7 @@ else:
     output.PointData.append(rho_vs_eff, "RhoVS_I_GT")
 
     n_band = int(band.sum())
-    print("plot_rhovsI: curvature on %d of %d points (%.1f%% in the band), "
+    say("plot_rhovsI: curvature on %d of %d points (%.1f%% in the band), "
           "method = %s%s"
           % (n_band, len(kappa), 100.0 * n_band / builtins.max(len(kappa), 1),
              method_src,
@@ -487,11 +485,11 @@ else:
     if n_band:
         kb = np.abs(kappa[band])
         rel = np.abs(d0[band] * kappa[band])
-        print("  |kappa| in band: median %.4g, p99 %.4g /m  "
+        say("  |kappa| in band: median %.4g, p99 %.4g /m  "
               "(radius of curvature %.4g m at the median)"
               % (np.median(kb), np.percentile(kb, 99),
                  1.0 / builtins.max(np.median(kb), 1e-300)))
-        print("  |d0*kappa|: median %.3e, max %.3e  "
+        say("  |d0*kappa|: median %.3e, max %.3e  "
               "<- relative size of the GT correction"
               % (np.median(rel), rel.max()))
 
@@ -500,7 +498,7 @@ else:
         # disagree by that factor, and kappa carries the same bias.
         eq = gmag[band] * EPS_USED / np.maximum(
             phi_np[band] * (1.0 - phi_np[band]), 1.0e-12)
-        print("  equipartition |grad phi|*eps/(phi(1-phi)): median %.3f, "
+        say("  equipartition |grad phi|*eps/(phi(1-phi)): median %.3f, "
               "p10 %.3f, p90 %.3f  (1.0 = at equilibrium)"
               % (np.median(eq), np.percentile(eq, 10), np.percentile(eq, 90)))
 
@@ -513,7 +511,7 @@ else:
                                    (bnds[3] - bnds[2]) / (ny_p - 1))
             unresolved = int((kb * spacing > 1.0).sum())
             if unresolved:
-                print("  %d of %d band points (%.2f%%) have a curvature radius "
+                say("  %d of %d band points (%.2f%%) have a curvature radius "
                       "below the %.3g m cell -- unresolved features "
                       "(grain-contact cusps at t = 0, typically)"
                       % (unresolved, n_band, 100.0 * unresolved / n_band,
@@ -522,7 +520,7 @@ else:
 # --- Supersaturation, the driving force for deposition/sublimation -----------
 rhov_name = pick(RHOV_CANDIDATES)
 if rhov_name is None:
-    print("plot_rhovsI: no vapor-density array (looked for %s), "
+    say("plot_rhovsI: no vapor-density array (looked for %s), "
           "skipping Supersaturation" % (list(RHOV_CANDIDATES),))
 else:
     rho_v = np.asarray(inp.PointData[rhov_name], dtype=np.float64)
@@ -549,15 +547,15 @@ def _filter_script(eps, axisym, eps_origin="given", denom=None, method=None, gen
         "RHOV_CANDIDATES = %r\n"
         "PHASE_CANDIDATES = %r\n"
         "SED_CANDIDATES  = %r\n"
-        "LAW             = %r\n"
-        "GEN             = %r\n"
+        "TAG             = 'plot_rhovsI'\n"
+        "import numpy as np\n"
     ) % (RHO_AIR, GAMMA_VM_OVER_R, LOC_FLOOR, eps, eps_origin,
          method if method is not None else METHOD,
          denom if denom is not None else DENOM, bool(axisym),
          TEMP_ARRAY_CANDIDATES, RHOV_ARRAY_CANDIDATES,
          tuple(phase_candidates) if phase_candidates else PHASE_ARRAY_CANDIDATES,
-         SED_ARRAY_CANDIDATES, "ideal" if gen else "solver", dict(gen or {}))
-    return header + FILTER_BODY
+         SED_ARRAY_CANDIDATES)
+    return header + pv_dsm.law_header(gen) + pv_dsm.SATURATION_CODE + pv_dsm.PRINT_ONCE_CODE + FILTER_BODY
 
 
 def _source_files(src):
@@ -631,36 +629,8 @@ def _scan_opts(src):
 
 
 def _gen_info(src):
-    """The parameters of a generated model's run ({name: value} for GEN_KEYS), read
-    from the gen_info.txt the solver writes in the run folder, or None when the data
-    is not from a generated model (or a key is missing: then the solver's law is
-    used and the macro says so)."""
-    files = _source_files(src)
-    if not files:
-        return None
-    directory = os.path.dirname(os.path.abspath(files[0]))
-    for _ in range(4):
-        path = os.path.join(directory, "gen_info.txt")
-        if os.path.isfile(path):
-            vals = {}
-            with open(path) as handle:
-                for line in handle:
-                    parts = line.split()
-                    if len(parts) >= 3 and parts[0] == "param":
-                        try:
-                            vals[parts[1]] = float(parts[2])
-                        except ValueError:
-                            pass
-            missing = [k for k in GEN_KEYS if k not in vals]
-            if missing:
-                print("plot_rhovsI: %s lacks %s; using the hand-written solver's law" % (path, missing))
-                return None
-            return {k: vals[k] for k in GEN_KEYS}
-        parent = os.path.dirname(directory)
-        if parent == directory:
-            break
-        directory = parent
-    return None
+    """A generated model's parameters from its gen_info.txt (lib/pv_dsm.py), or None."""
+    return pv_dsm.gen_info(src)
 
 
 def _render_view():

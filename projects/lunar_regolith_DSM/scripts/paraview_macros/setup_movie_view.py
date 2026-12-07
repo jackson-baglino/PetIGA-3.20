@@ -17,9 +17,10 @@ This macro reproduces the script's scene setup on whatever source is selected:
   - ice IsoVolume where ice has the largest volume fraction, coloured by
     IcePhase (cmocean ice, range 0..1)
   - air IsoVolume where air has the largest fraction, coloured by VaporDensity
-    (cmocean balance, fixed range -- see VAPOR_RANGE below)
-  - sediment IsoVolume where sediment has the largest fraction, in a solid
-    regolith color -- only when the run has a SedPhase array (2026-12-07: the
+    (cmocean dense) or, with AIR_COLOR_BY = "Supersaturation", by rho_v/rho_vs - 1
+    (cmocean balance, symmetric about 0); fixed range -- see VAPOR_RANGE below
+  - sediment IsoVolume where sediment has the largest fraction, coloured by
+    SedPhase (cmocean turbid) -- only when the run has a SedPhase array (2026-12-07: the
     generated models' runs). In a run without sediment air = 1 - ice and the
     split is exactly IcePhase = 0.5, as before.
   - scalar bars and orientation axes off, 2D interaction
@@ -48,64 +49,59 @@ Use
 
 Colormaps
 ---------
-The cmocean presets live in <project>/postprocess/colormaps/*.json. ParaView
-COPIES a macro into its own Macros directory, so this file usually cannot find
-the project by relative path -- set PV_DSM_ROOT to the project root before
-launching ParaView, or edit PROJECT_ROOT below. Once imported, the presets are
-remembered in ParaView's settings and the JSON is no longer needed. Without
-them the macro falls back to built-in presets and says so.
+The cmocean presets (ice, dense, balance, turbid) live in
+<project>/postprocess/colormaps/*.json; lib/pv_dsm.py imports them on first
+use, finding the project through this macro's link (README.md, Install) or
+PV_DSM_ROOT. Once imported, ParaView remembers them. Without them the macro
+falls back to built-in presets and says so.
 
 Tunables are the constants directly below.
 """
 
+import importlib
 import os
+import sys
 
-import numpy as np
 
-from paraview import servermanager
-from paraview.simple import (
-    ColorBy,
-    CreateRenderView,
+def _lib():
+    try:
+        here = os.path.dirname(os.path.realpath(__file__))
+    except NameError:
+        here = None
+    root = os.environ.get("PV_DSM_ROOT", "/Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM")
+    for d in (here and os.path.join(here, "lib"), os.path.join(root, "scripts", "paraview_macros", "lib")):
+        if d and os.path.isfile(os.path.join(d, "pv_dsm.py")):
+            return d
+    raise RuntimeError("cannot find lib/pv_dsm.py: link this macro from scripts/paraview_macros (README.md) "
+                       "or set PV_DSM_ROOT to the project folder")
+
+
+sys.path.insert(0, _lib())
+import pv_dsm  # noqa: E402
+
+importlib.reload(pv_dsm)
+import numpy as np  # noqa: E402
+
+from paraview import servermanager  # noqa: E402
+from paraview.simple import (  # noqa: E402
     GetActiveSource,
-    GetActiveView,
     GetAnimationScene,
-    GetColorTransferFunction,
     GetLayout,
-    GetViews,
     Hide,
     IsoVolume,
     RenameSource,
     Render,
-    SetActiveView,
     Show,
-    ProgrammableFilter,
     TemporalInterpolator,
 )
-from vtk.numpy_interface import dataset_adapter as dsa
+from vtk.numpy_interface import dataset_adapter as dsa  # noqa: E402
 
 # --- scene ------------------------------------------------------------------
-# Phase arrays (first name present wins). Air falls back to 1 - ice - sediment.
-ICE_CANDIDATES = ["IcePhase", "phaseice", "phi", "Phase"]
-SED_CANDIDATES = ["SedPhase", "phasesed"]
-AIR_CANDIDATES = ["AirPhase", "phaseair"]
-SED_RGB = (0.62, 0.55, 0.45)  # solid regolith color for the sediment volume
+# Color the air by "VaporDensity" (cmocean dense) or "Supersaturation" (cmocean balance, symmetric about 0,
+# with the run's own saturation law: lib/pv_dsm.py). Ice: IcePhase, cmocean ice; sediment: SedPhase, turbid.
+AIR_COLOR_BY = os.environ.get("PV_AIR_COLOR_BY", "VaporDensity")
 
-# Which phase dominates each point (same filter as split_phases.py; each macro
-# is copied alone into ParaView's Macros folder, so the few lines are repeated).
-DOMINANCE_BODY = r'''
-import numpy as np
-inp = inputs[0]
-output.ShallowCopy(inp.VTKObject)
-ice = np.asarray(inp.PointData[ICE], dtype=np.float64)
-sed = np.asarray(inp.PointData[SED], dtype=np.float64) if SED else np.zeros_like(ice)
-air = np.asarray(inp.PointData[AIR], dtype=np.float64) if AIR else 1.0 - ice - sed
-output.PointData.append(ice - np.maximum(air, sed), "IceDominance")
-output.PointData.append(air - np.maximum(ice, sed), "AirDominance")
-if SED:
-    output.PointData.append(sed - np.maximum(ice, air), "SedDominance")
-'''
-
-# Fixed [min, max] for the vapor-density colormap. None => auto-detect from
+# Fixed [min, max] for the air colormap. None => auto-detect from
 # VAPOR_PERCENTILE over VAPOR_RANGE_SAMPLES timesteps, which costs one data
 # fetch per sample; set it explicitly (e.g. (1e-4, 5e-4)) to skip that entirely.
 VAPOR_RANGE = None
@@ -131,68 +127,7 @@ MAX_WIDTH = 4096
 # there, which the GUI's Save Animation cannot do per frame.
 BACKGROUND_RGB = (0.0, 0.0, 0.0)
 
-# Project root holding postprocess/colormaps/. Env var wins; edit as a fallback.
-PROJECT_ROOT = os.environ.get("PV_DSM_ROOT", "")
-
-
-def _colormap_dir():
-    """Locate <project>/postprocess/colormaps, or "" if it can't be found."""
-    candidates = []
-    if PROJECT_ROOT:
-        candidates.append(os.path.join(PROJECT_ROOT, "postprocess", "colormaps"))
-    # Works only when the macro is run from its place in the repo, not from the
-    # copy ParaView keeps in its Macros directory.
-    here = os.path.dirname(os.path.abspath(__file__))
-    candidates.append(os.path.join(os.path.dirname(os.path.dirname(here)),
-                                   "postprocess", "colormaps"))
-    candidates.append(os.path.join(os.getcwd(), "postprocess", "colormaps"))
-    for cand in candidates:
-        if os.path.isdir(cand):
-            return cand
-    return ""
-
-
-def _apply_preset(lut, preset_name, json_name, fallbacks):
-    """Apply preset_name, importing its JSON if ParaView doesn't know it yet.
-
-    Presets imported once persist in ParaView's settings, so the JSON is only
-    needed the first time. Falls back to a built-in when neither is available.
-    """
-    presets = servermanager.vtkSMTransferFunctionPresets.GetInstance()
-    if not presets.HasPreset(preset_name):
-        cmap_dir = _colormap_dir()
-        path = os.path.join(cmap_dir, json_name) if cmap_dir else ""
-        if path and os.path.isfile(path):
-            presets.ImportPresets(path)
-    if presets.HasPreset(preset_name):
-        lut.ApplyPreset(preset_name, True)
-        return preset_name
-    for name in fallbacks:
-        try:
-            lut.ApplyPreset(name, True)
-            print("  (%s preset not found -- set PV_DSM_ROOT to the project "
-                  "root to get it; using built-in '%s')" % (preset_name, name))
-            return name
-        except RuntimeError:
-            continue
-    return None
-
-
-def _render_view():
-    """A render view to build the scene in (never a chart/spreadsheet view)."""
-    view = GetActiveView()
-    if view is not None and view.GetXMLName() == "RenderView":
-        return view
-    for candidate in GetViews():
-        if candidate.GetXMLName() == "RenderView":
-            SetActiveView(candidate)
-            return candidate
-    view = CreateRenderView()
-    SetActiveView(view)
-    return view
-
-
-def _auto_vapor_range(air_volume, timesteps):
+def _auto_vapor_range(air_volume, timesteps, array="VaporDensity"):
     """Percentile range of VaporDensity pooled over sampled timesteps.
 
     Sampled from the AIR IsoVolume, not the raw source: inside the ice the
@@ -214,12 +149,12 @@ def _auto_vapor_range(air_volume, timesteps):
         else:
             air_volume.UpdatePipeline(t)
         data = dsa.WrapDataObject(servermanager.Fetch(air_volume))
-        arr = data.PointData.GetArray("VaporDensity")
+        arr = data.PointData.GetArray(array)
         if arr is not None and len(arr):
             pooled.append(np.asarray(arr).ravel())
     if not pooled:
         raise RuntimeError(
-            "setup_movie_view: no VaporDensity values in the air region -- "
+            "setup_movie_view: no %s values in the air region -- " % array +
             "set VAPOR_RANGE explicitly at the top of the macro.")
     pooled = np.concatenate(pooled)
     lo, hi = np.percentile(pooled, list(VAPOR_PERCENTILE))
@@ -264,7 +199,7 @@ def main():
     src.UpdatePipeline()
     timesteps = list(getattr(src, "TimestepValues", []) or [])
 
-    view = _render_view()
+    view = pv_dsm.render_view()
     view.InteractionMode = "2D"
     view.OrientationAxesVisibility = 0
     view.UseColorPaletteForBackground = 0
@@ -278,59 +213,43 @@ def main():
     if INTERPOLATE and len(timesteps) > 1:
         pipeline_src = TemporalInterpolator(Input=src)
 
-    info = src.GetPointDataInformation()
-    present = [info.GetArray(i).GetName() for i in range(info.GetNumberOfArrays())]
-    pick = lambda c: next((n for n in c if n in present), None)  # noqa: E731
-    ice_name, sed_name, air_name = pick(ICE_CANDIDATES), pick(SED_CANDIDATES), pick(AIR_CANDIDATES)
-    if ice_name is None:
-        raise RuntimeError("setup_movie_view: no ice array (looked for %s); found %s"
-                           % (ICE_CANDIDATES, present))
-    dom = ProgrammableFilter(Input=pipeline_src)
-    dom.OutputDataSetType = "Same as Input"
-    dom.Script = "ICE = %r\nSED = %r\nAIR = %r\n" % (ice_name, sed_name, air_name) + DOMINANCE_BODY
-    RenameSource("phase dominance", dom)
+    dom, names, _ = pv_dsm.dominance_filter(pipeline_src, probe=src)
     ice_volume = IsoVolume(Input=dom, InputScalars=["POINTS", "IceDominance"], ThresholdRange=[0.0, 2.0])
     air_volume = IsoVolume(Input=dom, InputScalars=["POINTS", "AirDominance"], ThresholdRange=[0.0, 2.0])
     RenameSource("ice volume", ice_volume)
     RenameSource("air volume", air_volume)
     sed_volume = None
-    if sed_name:
+    if names["sed"]:
         sed_volume = IsoVolume(Input=dom, InputScalars=["POINTS", "SedDominance"], ThresholdRange=[0.0, 2.0])
         RenameSource("sediment volume", sed_volume)
-    print("Phases: ice '%s', air %s, sediment %s"
-          % (ice_name, "'%s'" % air_name if air_name else "1 - ice", "'%s'" % sed_name if sed_name else "none"))
 
+    air_array = AIR_COLOR_BY
+    if air_array == "Supersaturation" and not (names["temp"] and names["rhov"]):
+        print("setup_movie_view: no temperature/vapor arrays for Supersaturation; coloring air by vapor density")
+        air_array = "VaporDensity"
+    if air_array != "Supersaturation":
+        air_array = names["rhov"] or "VaporDensity"
     if VAPOR_RANGE is not None:
         vmin, vmax = VAPOR_RANGE
     else:
-        vmin, vmax = _auto_vapor_range(air_volume, timesteps)
-        print("Auto vapor range (%.0f-%.0f%%, air region, %d samples): "
-              "[%.4g, %.4g]" % (VAPOR_PERCENTILE[0], VAPOR_PERCENTILE[1],
-                                VAPOR_RANGE_SAMPLES, vmin, vmax))
+        vmin, vmax = _auto_vapor_range(air_volume, timesteps, air_array)
+        print("Auto %s range (%.0f-%.0f%%, air region, %d samples): [%.4g, %.4g]"
+              % (air_array, VAPOR_PERCENTILE[0], VAPOR_PERCENTILE[1], VAPOR_RANGE_SAMPLES, vmin, vmax))
 
+    # In-frame legends would eat into the tight crop and don't scale well baked into video; make_movie.py exports
+    # standalone SVG colorbars instead. So bar=False throughout.
     Hide(src, view)
     ice_display = Show(ice_volume, view)
-    ColorBy(ice_display, ("POINTS", ice_name))
-    ice_lut = GetColorTransferFunction(ice_name)
-    _apply_preset(ice_lut, "cmocean_ice", "cmocean_ice.json", ("Blues", "Cool to Warm"))
-    ice_lut.RescaleTransferFunction(0.0, 1.0)
-
+    pv_dsm.color(ice_display, view, names["ice"], pv_dsm.CMAP["ice"], rng=(0.0, 1.0), bar=False)
     air_display = Show(air_volume, view)
-    ColorBy(air_display, ("POINTS", "VaporDensity"))
-    vapor_lut = GetColorTransferFunction("VaporDensity")
-    _apply_preset(vapor_lut, "cmocean_balance", "cmocean_balance.json",
-                  ("Cool to Warm (Extended)", "Cool to Warm"))
-    vapor_lut.RescaleTransferFunction(vmin, vmax)
-
-    # In-frame legends would eat into the tight crop and don't scale well baked
-    # into video; make_movie.py exports standalone SVG colorbars instead.
-    ice_display.SetScalarBarVisibility(view, False)
-    air_display.SetScalarBarVisibility(view, False)
+    if air_array == "Supersaturation":
+        pv_dsm.color(air_display, view, air_array, pv_dsm.CMAP["supersaturation"], rng=(vmin, vmax),
+                     symmetric=True, bar=False)
+    else:
+        pv_dsm.color(air_display, view, air_array, pv_dsm.CMAP["vapor"], rng=(vmin, vmax), bar=False)
     if sed_volume is not None:
         sed_display = Show(sed_volume, view)
-        ColorBy(sed_display, None)
-        sed_display.AmbientColor = list(SED_RGB)
-        sed_display.DiffuseColor = list(SED_RGB)
+        pv_dsm.color(sed_display, view, names["sed"], pv_dsm.CMAP["sediment"], rng=(0.0, 1.0), bar=False)
 
     bounds = src.GetDataInformation().GetBounds()
     w, h = _frame_size(src, bounds)
