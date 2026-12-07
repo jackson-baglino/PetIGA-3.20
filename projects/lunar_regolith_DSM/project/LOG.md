@@ -29,7 +29,7 @@ Newest first. One entry per session: done, remaining, bottlenecks.
   - Then implement on `feat/ddm` per plan 23 §3 steps 1-7.
   - Lab Report 3, due Mon 16 Nov evening (one day late), with a demo.
   - Undecided housekeeping: commit `runs/literature-review/calib-dev..dev5`? `docs/planning/19-22` came from
-    other sessions: commit here, move to lunar_cryosuction, or leave?
+    other sessions: commit here, move to lunar_ice_harvesting, or leave?
   - Two idle foreman processes (pids 34671 from 4 Nov and 94246 from 13 Nov); left running, the user's to
     close.
   - Ask the TA whether the final paper is due 4 Dec or 9 Dec.
