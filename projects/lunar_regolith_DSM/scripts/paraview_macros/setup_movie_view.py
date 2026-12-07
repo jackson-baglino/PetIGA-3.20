@@ -14,10 +14,14 @@ saved image's aspect ratio differs from the domain's you get background bars.
 
 This macro reproduces the script's scene setup on whatever source is selected:
 
-  - ice IsoVolume, IcePhase in [0.5, 1.1], coloured by IcePhase (cmocean ice,
-    range 0..1)
-  - air IsoVolume, IcePhase in [-0.1, 0.5], coloured by VaporDensity
+  - ice IsoVolume where ice has the largest volume fraction, coloured by
+    IcePhase (cmocean ice, range 0..1)
+  - air IsoVolume where air has the largest fraction, coloured by VaporDensity
     (cmocean balance, fixed range -- see VAPOR_RANGE below)
+  - sediment IsoVolume where sediment has the largest fraction, in a solid
+    regolith color -- only when the run has a SedPhase array (2026-12-07: the
+    generated models' runs). In a run without sediment air = 1 - ice and the
+    split is exactly IcePhase = 0.5, as before.
   - scalar bars and orientation axes off, 2D interaction
   - parallel-projection camera locked to the data bounding box with ZERO margin
   - the layout resized to the domain's exact aspect ratio
@@ -74,13 +78,32 @@ from paraview.simple import (
     Render,
     SetActiveView,
     Show,
+    ProgrammableFilter,
     TemporalInterpolator,
 )
 from vtk.numpy_interface import dataset_adapter as dsa
 
 # --- scene ------------------------------------------------------------------
-ICE_RANGE = [0.5, 1.1]       # IsoVolume window for the ice region
-AIR_RANGE = [-0.1, 0.5]      # IsoVolume window for the air region
+# Phase arrays (first name present wins). Air falls back to 1 - ice - sediment.
+ICE_CANDIDATES = ["IcePhase", "phaseice", "phi", "Phase"]
+SED_CANDIDATES = ["SedPhase", "phasesed"]
+AIR_CANDIDATES = ["AirPhase", "phaseair"]
+SED_RGB = (0.62, 0.55, 0.45)  # solid regolith color for the sediment volume
+
+# Which phase dominates each point (same filter as split_phases.py; each macro
+# is copied alone into ParaView's Macros folder, so the few lines are repeated).
+DOMINANCE_BODY = r'''
+import numpy as np
+inp = inputs[0]
+output.ShallowCopy(inp.VTKObject)
+ice = np.asarray(inp.PointData[ICE], dtype=np.float64)
+sed = np.asarray(inp.PointData[SED], dtype=np.float64) if SED else np.zeros_like(ice)
+air = np.asarray(inp.PointData[AIR], dtype=np.float64) if AIR else 1.0 - ice - sed
+output.PointData.append(ice - np.maximum(air, sed), "IceDominance")
+output.PointData.append(air - np.maximum(ice, sed), "AirDominance")
+if SED:
+    output.PointData.append(sed - np.maximum(ice, air), "SedDominance")
+'''
 
 # Fixed [min, max] for the vapor-density colormap. None => auto-detect from
 # VAPOR_PERCENTILE over VAPOR_RANGE_SAMPLES timesteps, which costs one data
@@ -103,8 +126,8 @@ SUPERSAMPLE = 1.0
 MIN_HEIGHT = 1080            # 0 disables the HD floor
 MAX_WIDTH = 4096
 
-# Shows only where the domain excludes geometry (e.g. a sediment bump); the two
-# IsoVolumes cover everything else. make_movie.py composites a regolith texture
+# Shows only where the domain excludes geometry (e.g. a sediment bump in a run
+# without a SedPhase array); the IsoVolumes cover everything else. make_movie.py composites a regolith texture
 # there, which the GUI's Save Animation cannot do per frame.
 BACKGROUND_RGB = (0.0, 0.0, 0.0)
 
@@ -255,12 +278,27 @@ def main():
     if INTERPOLATE and len(timesteps) > 1:
         pipeline_src = TemporalInterpolator(Input=src)
 
-    ice_volume = IsoVolume(Input=pipeline_src, InputScalars=["POINTS", "IcePhase"],
-                           ThresholdRange=ICE_RANGE)
-    air_volume = IsoVolume(Input=pipeline_src, InputScalars=["POINTS", "IcePhase"],
-                           ThresholdRange=AIR_RANGE)
+    info = src.GetPointDataInformation()
+    present = [info.GetArray(i).GetName() for i in range(info.GetNumberOfArrays())]
+    pick = lambda c: next((n for n in c if n in present), None)  # noqa: E731
+    ice_name, sed_name, air_name = pick(ICE_CANDIDATES), pick(SED_CANDIDATES), pick(AIR_CANDIDATES)
+    if ice_name is None:
+        raise RuntimeError("setup_movie_view: no ice array (looked for %s); found %s"
+                           % (ICE_CANDIDATES, present))
+    dom = ProgrammableFilter(Input=pipeline_src)
+    dom.OutputDataSetType = "Same as Input"
+    dom.Script = "ICE = %r\nSED = %r\nAIR = %r\n" % (ice_name, sed_name, air_name) + DOMINANCE_BODY
+    RenameSource("phase dominance", dom)
+    ice_volume = IsoVolume(Input=dom, InputScalars=["POINTS", "IceDominance"], ThresholdRange=[0.0, 2.0])
+    air_volume = IsoVolume(Input=dom, InputScalars=["POINTS", "AirDominance"], ThresholdRange=[0.0, 2.0])
     RenameSource("ice volume", ice_volume)
     RenameSource("air volume", air_volume)
+    sed_volume = None
+    if sed_name:
+        sed_volume = IsoVolume(Input=dom, InputScalars=["POINTS", "SedDominance"], ThresholdRange=[0.0, 2.0])
+        RenameSource("sediment volume", sed_volume)
+    print("Phases: ice '%s', air %s, sediment %s"
+          % (ice_name, "'%s'" % air_name if air_name else "1 - ice", "'%s'" % sed_name if sed_name else "none"))
 
     if VAPOR_RANGE is not None:
         vmin, vmax = VAPOR_RANGE
@@ -272,8 +310,8 @@ def main():
 
     Hide(src, view)
     ice_display = Show(ice_volume, view)
-    ColorBy(ice_display, ("POINTS", "IcePhase"))
-    ice_lut = GetColorTransferFunction("IcePhase")
+    ColorBy(ice_display, ("POINTS", ice_name))
+    ice_lut = GetColorTransferFunction(ice_name)
     _apply_preset(ice_lut, "cmocean_ice", "cmocean_ice.json", ("Blues", "Cool to Warm"))
     ice_lut.RescaleTransferFunction(0.0, 1.0)
 
@@ -288,6 +326,11 @@ def main():
     # into video; make_movie.py exports standalone SVG colorbars instead.
     ice_display.SetScalarBarVisibility(view, False)
     air_display.SetScalarBarVisibility(view, False)
+    if sed_volume is not None:
+        sed_display = Show(sed_volume, view)
+        ColorBy(sed_display, None)
+        sed_display.AmbientColor = list(SED_RGB)
+        sed_display.DiffuseColor = list(SED_RGB)
 
     bounds = src.GetDataInformation().GetBounds()
     w, h = _frame_size(src, bounds)

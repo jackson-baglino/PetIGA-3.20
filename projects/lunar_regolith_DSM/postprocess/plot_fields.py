@@ -168,9 +168,10 @@ def _generated_info(run_dir: str):
 def _generated_fields(sol: np.ndarray, contract: np.ndarray, aux: np.ndarray, names, aux_names) -> dict:
     """VTK arrays of a generated model's snapshot (2026-12-06: the old DOF layout below mislabeled them, e.g.
     SedPhase showed T_K). From the output contract (the same four quantities for every generated model):
-    IcePhase = ice_fraction, AirPhase = gas_fraction, Temperature in K (contract T is in C), VaporDensity = rho_v;
+    IcePhase = ice_fraction, AirPhase = gas_fraction, Temperature in C (the contract's T, the same unit as the
+    hand-written model's DOF 1 and what the ParaView macros expect), VaporDensity = rho_v;
     SedPhase = 1 - the grain mask (aux pore_mask, or 1 - psi); and each model field under its own name, model_<name>."""
-    f = {"IcePhase": contract[..., 0], "AirPhase": contract[..., 1], "Temperature": contract[..., 2] + 273.15,
+    f = {"IcePhase": contract[..., 0], "AirPhase": contract[..., 1], "Temperature": contract[..., 2],
          "VaporDensity": contract[..., 3]}
     a = aux if aux.ndim > contract.ndim - 1 else aux[..., None]
     if "pore_mask" in aux_names:

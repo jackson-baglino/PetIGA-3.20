@@ -87,6 +87,26 @@ LOC_FLOOR. At the default 0.01 that keeps phi in [0.026, 0.974], about the
 visibly diffuse band. Outside it kappa = 0 makes RhoVS_I_GT fall back exactly
 to RhoVS_I, which is the right bulk limit.
 
+Runs of a generated model (with or without sediment)
+----------------------------------------------------
+When the data sits in a run folder with gen_info.txt (written by the solver for
+-residual_model generated), the macro switches three things and prints each
+(2026-12-07):
+
+* the saturation law and d0 are the model's own, with its constants from
+  gen_info.txt: rho_vs = m_w P_vs/(k_B T), d0 = gamma_iv m_w/(rho_i k_B T).
+  (The P_vs fit is the same; the solver's rho_air*bb*P_vs/(Patm - P_vs) is about
+  4 percent higher at -20 C.)
+* eps is W/sqrt 2, from W in gen_info.txt: the generated profile
+  (1 - tanh(x/(sqrt 2 W)))/2 has |grad phi| = sqrt 2 phi(1-phi)/W. A -eps left in
+  the run's geometry .opts is for the hand-written solver and is ignored.
+* the curvature is taken from the model's own phase field, model_phi, which is
+  continuous through the sediment, instead of IcePhase, which drops to 0 at every
+  sediment boundary and would read it as an ice surface.
+
+In any run with a SedPhase array, band points inside sediment (SedPhase >= 0.5)
+are left out of the curvature.
+
 Axisymmetric runs
 -----------------
 In an r–z run the grid is 2D but the surface is a surface of revolution, and
@@ -188,6 +208,12 @@ AXISYM = None
 TEMP_ARRAY_CANDIDATES = ("Temperature", "temp", "T")
 RHOV_ARRAY_CANDIDATES = ("VaporDensity", "rho_v", "rhov")
 PHASE_ARRAY_CANDIDATES = ("IcePhase", "phaseice", "phi", "Phase")
+SED_ARRAY_CANDIDATES = ("SedPhase", "phasesed")
+# A generated model's run (gen_info.txt beside the data): its own phase field,
+# continuous through the sediment, is the right field for the ice-gas normal.
+GEN_PHASE_CANDIDATES = ("model_phi",) + PHASE_ARRAY_CANDIDATES
+GEN_KEYS = ("W", "gamma_iv", "m_w", "k_B", "rho_i", "P_1", "T_1",
+            "k_p0", "k_p1", "k_p2", "k_p3", "k_p4", "k_p5")
 
 
 # The body below runs inside ParaView's Programmable Filter, so it must be
@@ -236,16 +262,28 @@ if temp_name is None:
 tem  = np.asarray(inp.PointData[temp_name], dtype=np.float64)   # deg Celsius
 temK = tem + 273.15
 
-Pvs = np.exp(K0 / temK + K1 + K2 * temK
-             + K3 * temK ** 2 + K4 * temK ** 3
-             + K5 * np.log(temK))
-
-# Pvs -> Patm only near the boiling point; guard so the macro never divides by
-# zero on a stray out-of-range temperature.
-denom = np.maximum(PATM - Pvs, 1.0e-12)
-
-rho_vs = RHO_AIR * BB * Pvs / denom
+if LAW == "ideal":
+    # A generated model's own law, constants from its gen_info.txt (2026-12-07):
+    # rho_vs = m_w P_vs / (k_B T), P_vs = P_1 exp(k_p0/T + ... + k_p5 ln(T/T_1)),
+    # and d0 = gamma_iv m_w / (rho_i k_B T). Same P_vs fit as below; only the
+    # step from P_vs to a density differs (about 4 percent at -20 C).
+    Pvs = GEN["P_1"] * np.exp(GEN["k_p0"] / temK + GEN["k_p1"] + GEN["k_p2"] * temK
+                              + GEN["k_p3"] * temK ** 2 + GEN["k_p4"] * temK ** 3
+                              + GEN["k_p5"] * np.log(temK / GEN["T_1"]))
+    rho_vs = GEN["m_w"] * Pvs / (GEN["k_B"] * temK)
+    D0_OF_T = GEN["gamma_iv"] * GEN["m_w"] / (GEN["rho_i"] * GEN["k_B"] * temK)
+else:
+    Pvs = np.exp(K0 / temK + K1 + K2 * temK
+                 + K3 * temK ** 2 + K4 * temK ** 3
+                 + K5 * np.log(temK))
+    # Pvs -> Patm only near the boiling point; guard so the macro never divides
+    # by zero on a stray out-of-range temperature.
+    denom = np.maximum(PATM - Pvs, 1.0e-12)
+    rho_vs = RHO_AIR * BB * Pvs / denom
+    D0_OF_T = GAMMA_VM_OVER_R / temK
 output.PointData.append(rho_vs, "RhoVS_I")
+print("plot_rhovsI: saturation law = %s" % ("the generated model's ideal gas, m_w P_vs/(k_B T)"
+      if LAW == "ideal" else "the hand-written solver's rho_air bb P_vs/(Patm - P_vs)"))
 
 # --- Gibbs-Thomson curvature correction -------------------------------------
 # kappa = -div(grad phi/|grad phi|) = -(L - n.H.n)/G, with the unit normal from
@@ -426,10 +464,17 @@ else:
     # to peak at 1.
     loc = 16.0 * (phi_np * (1.0 - phi_np)) ** 2
     band = loc >= LOC_FLOOR
+    # Inside sediment there is no ice-gas interface to measure (2026-12-07).
+    sed_name = pick(SED_CANDIDATES)
+    if sed_name is not None:
+        sed = np.asarray(inp.PointData[sed_name], dtype=np.float64)
+        n_sed = int((band & (sed >= 0.5)).sum())
+        band = band & (sed < 0.5)
+        print("plot_rhovsI: %d band points inside sediment ('%s' >= 0.5) left out" % (n_sed, sed_name))
     kappa = np.where(band, kappa, 0.0)
     output.PointData.append(kappa, "Curvature")
 
-    d0 = GAMMA_VM_OVER_R / temK                      # capillary length [m]
+    d0 = D0_OF_T                                     # capillary length [m]
     rho_vs_eff = rho_vs * (1.0 + d0 * kappa)
     output.PointData.append(rho_vs_eff, "RhoVS_I_GT")
 
@@ -488,7 +533,8 @@ else:
 '''
 
 
-def _filter_script(eps, axisym, eps_origin="given", denom=None, method=None):
+def _filter_script(eps, axisym, eps_origin="given", denom=None, method=None, gen=None,
+                   phase_candidates=None):
     """FILTER_BODY with a constants header prepended."""
     header = (
         "RHO_AIR         = %r\n"
@@ -502,10 +548,15 @@ def _filter_script(eps, axisym, eps_origin="given", denom=None, method=None):
         "TEMP_CANDIDATES = %r\n"
         "RHOV_CANDIDATES = %r\n"
         "PHASE_CANDIDATES = %r\n"
+        "SED_CANDIDATES  = %r\n"
+        "LAW             = %r\n"
+        "GEN             = %r\n"
     ) % (RHO_AIR, GAMMA_VM_OVER_R, LOC_FLOOR, eps, eps_origin,
          method if method is not None else METHOD,
          denom if denom is not None else DENOM, bool(axisym),
-         TEMP_ARRAY_CANDIDATES, RHOV_ARRAY_CANDIDATES, PHASE_ARRAY_CANDIDATES)
+         TEMP_ARRAY_CANDIDATES, RHOV_ARRAY_CANDIDATES,
+         tuple(phase_candidates) if phase_candidates else PHASE_ARRAY_CANDIDATES,
+         SED_ARRAY_CANDIDATES, "ideal" if gen else "solver", dict(gen or {}))
     return header + FILTER_BODY
 
 
@@ -579,6 +630,39 @@ def _scan_opts(src):
     return eps, axisym
 
 
+def _gen_info(src):
+    """The parameters of a generated model's run ({name: value} for GEN_KEYS), read
+    from the gen_info.txt the solver writes in the run folder, or None when the data
+    is not from a generated model (or a key is missing: then the solver's law is
+    used and the macro says so)."""
+    files = _source_files(src)
+    if not files:
+        return None
+    directory = os.path.dirname(os.path.abspath(files[0]))
+    for _ in range(4):
+        path = os.path.join(directory, "gen_info.txt")
+        if os.path.isfile(path):
+            vals = {}
+            with open(path) as handle:
+                for line in handle:
+                    parts = line.split()
+                    if len(parts) >= 3 and parts[0] == "param":
+                        try:
+                            vals[parts[1]] = float(parts[2])
+                        except ValueError:
+                            pass
+            missing = [k for k in GEN_KEYS if k not in vals]
+            if missing:
+                print("plot_rhovsI: %s lacks %s; using the hand-written solver's law" % (path, missing))
+                return None
+            return {k: vals[k] for k in GEN_KEYS}
+        parent = os.path.dirname(directory)
+        if parent == directory:
+            break
+        directory = parent
+    return None
+
+
 def _render_view():
     """Return a render view to display in.
 
@@ -625,10 +709,21 @@ def main():
         )
 
     opts_eps, opts_axisym = _scan_opts(src)
+    gen = _gen_info(src)
+    if gen is not None:
+        # A generated model's run: its geometry .opts may still carry a -eps for
+        # the hand-written solver, which this model never reads. Its width is W,
+        # with the profile (1 - tanh(x/(sqrt 2 W)))/2, whose equipartition length
+        # (|grad phi| = phi(1-phi)/eps) is eps = W/sqrt 2.
+        opts_eps = gen["W"] / 2.0 ** 0.5
+        print("plot_rhovsI: generated model run (gen_info.txt): constants and W = %.4g m from it"
+              % gen["W"])
     if "PV_EPS" in os.environ:
         eps, eps_origin = float(os.environ["PV_EPS"]), "the PV_EPS env var"
     elif EPS is not None:
         eps, eps_origin = float(EPS), "the EPS constant in the macro"
+    elif opts_eps is not None and gen is not None:
+        eps, eps_origin = opts_eps, "W/sqrt 2 from the run's gen_info.txt"
     elif opts_eps is not None:
         eps, eps_origin = opts_eps, "-eps in the run's staged .opts"
     else:
@@ -652,7 +747,8 @@ def main():
 
     pf = ProgrammableFilter(Input=src)
     pf.OutputDataSetType = "Same as Input"
-    pf.Script = _filter_script(eps, axisym, eps_origin)
+    pf.Script = _filter_script(eps, axisym, eps_origin, gen=gen,
+                               phase_candidates=GEN_PHASE_CANDIDATES if gen else None)
     pf.RequestInformationScript = ""
     pf.RequestUpdateExtentScript = ""
     RenameSource("RhoVS_I", pf)

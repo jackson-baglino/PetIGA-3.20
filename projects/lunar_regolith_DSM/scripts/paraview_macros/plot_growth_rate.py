@@ -68,6 +68,8 @@ Use
 
 Caveats
 -------
+* Runs of a generated model (a gen_info.txt in the run folder) are refused with
+  an explanation: this decomposition is the hand-written model's (2026-12-07).
 * v_n is an INTERFACE quantity. The band values are the same formula evaluated
   off-contour and are only approximately meaningful; read the contour.
 * The derivation assumes eps*kappa << 1 and an equilibrium profile. Check the
@@ -323,6 +325,26 @@ def main():
             "is nothing to build v_n from.\n  Run the plot_rhovsI macro first "
             "and select the filter it creates (named RhoVS_I).\n  Arrays here: "
             "%s" % (CURVATURE_ARRAY, present))
+
+    # A generated model's run (gen_info.txt beside the data) has no mob_sub or
+    # alph_sub and a different interface equation, so the two-term v_n above does
+    # not describe it (2026-12-07). Stop rather than print a number that means
+    # nothing. Its interface speed is (sigma - d0 kappa)/beta with the model's own
+    # tau_phi; plot_rhovsI's Supersaturation_GT already gives the driving force.
+    data_file = _walk_to_reader(src)
+    if data_file:
+        d = os.path.dirname(os.path.abspath(data_file))
+        for _ in range(4):
+            if os.path.isfile(os.path.join(d, "gen_info.txt")):
+                raise RuntimeError(
+                    "plot_growth_rate: this is a run of a generated model (%s). The v_n split here is "
+                    "derived from the hand-written model's ice equation (mob_sub, alph_sub), which this "
+                    "model does not have. Use plot_rhovsI's Supersaturation_GT for the driving force."
+                    % os.path.join(d, "gen_info.txt"))
+            parent = os.path.dirname(d)
+            if parent == d:
+                break
+            d = parent
 
     log = _scan_log(src)
     values, sources, missing = {}, {}, []
