@@ -10,8 +10,11 @@ sublimation) as
     w_b (phi_t + G_lim) = 3 M_0 [ eps div(S_g grad phi + k_phi) - (S_g/eps) phi(1-phi)(1-2phi)
                                   + cos(theta) phi(1-phi) |grad S_g| ] + alpha_sub S_g phi^2 (1-phi)^2 (rho_v - rho_vs)/rho_i
 with eps = W/sqrt 2, M_0 = 2 eps/(3 tau_phi), alpha_sub = 30 lam_c rho_i/(tau_phi rho_vs), k_phi = K_phi/W^2.
-The script takes every function from the model file, forms (model RHS)/tau_phi - (note RHS) for symbolic fields and
-gradients, and checks it simplifies to 0 (in 2D, with the regularized norm |grad S_g| of the model's F_wet). It then
+The script reads the phase-field equation from the model file (equations.phi: F0 and F1, every function substituted
+except tau_phi, lam_c, w_b, G_lim, S_g and rho_vs, in 3D) and checks that F0 and each component of F1 equal tau_phi times the
+corresponding parts of the note's Eq. (1), with the regularized |grad S_g|_delta of the model's F_wet. (Adopted
+2026-12-07 from the second fact-check, which showed that the first version rebuilt the model's terms from this
+docstring and passed a deliberately wrong model.) It then
 checks the parameter relations the note states:
     d_0 rho_vs/rho_i = 15 M_0/alpha_sub              (Moure & Fu: a_1 eps/lambda_sub with a_1 = 5)
     beta_sub rho_vs/rho_i = 5 Q/(alpha_sub eps) - sqrt2 a_e (1 - rho_vs/rho_i) eps/D_v,
@@ -39,29 +42,45 @@ def main(argv=None):
     Sg = S("S_g")
     ok = True
 
-    # local (non-divergence) terms of the model's RHS: - S_g f_dw + S_g lam_c g_tl U_s + F_wet, divided by tau_phi
-    sub2d = {S("grad_pore_mask_z"): 0, S("grad_phi_z"): 0}
-    f_dw, g_tl = sp.sympify(F["f_dw"]["expr"]), sp.sympify(F["g_tl"]["expr"]).subs(S("c_g"), 30)
-    U_s = rho_v / rho_vs - 1
-    F_wet = sp.sympify(F["F_wet"]["expr"]).xreplace({S("cos_theta"): sp.cos(theta)}).subs(sub2d)
-    model_local = (-Sg * f_dw + Sg * lam * g_tl * U_s + F_wet) / tau
+    # The phase-field equation as the model file states it: F0 and F1 of equations.phi, every function substituted
+    # (tau_phi, lam_c, w_b, G_lim, S_g and rho_vs kept as symbols: they are the note's named quantities), in 3D.
+    keep = {"tau_phi", "lam_c", "w_b", "G_lim", "S_g", "rho_vs"}
+    P = {p["name"]: p.get("value") for p in m["params"]}
 
+    def expand(e):
+        e = sp.sympify(e)
+        for _ in range(40):
+            sub = {S(n): sp.sympify(F[n]["expr"]) for n in F if S(n) in e.free_symbols and n not in keep}
+            if not sub:
+                return e
+            e = e.xreplace(sub)
+        raise RuntimeError("function substitution did not terminate")
+
+    eq = m["equations"]["phi"]
+    F0 = expand(eq["F0"]).subs({S("c_g"): P["c_g"]})
+    F1 = [expand(c) for c in eq["F1"]]
     eps = W / sp.sqrt(2)
     M0 = 2 * eps / (3 * tau)
     alpha_sub = 30 * lam * rho_i / (tau * rho_vs)
-    normS = sp.sqrt(gx ** 2 + gy ** 2 + Sg ** 2 * S("delta_a") ** 2 / W ** 2)     # the model's regularized |grad S_g|
-    note_local = 3 * M0 * (-(Sg / eps) * phi * (1 - phi) * (1 - 2 * phi) + sp.cos(theta) * phi * (1 - phi) * normS) \
-        + alpha_sub * Sg * phi ** 2 * (1 - phi) ** 2 * (rho_v - rho_vs) / rho_i
-    d = sp.simplify(model_local - note_local)
-    print("local terms: model/tau_phi - note =", d)
+    gx, gy, gz = S("grad_pore_mask_x"), S("grad_pore_mask_y"), S("grad_pore_mask_z")
+    normd = sp.sqrt(gx ** 2 + gy ** 2 + gz ** 2 + Sg ** 2 * S("delta_a") ** 2 / (2 * eps ** 2))   # |grad S_g|_delta
+    # note, Eq. (1): w_b(phi_t + G_lim) = 3 M_0 [eps div(S_g grad phi + k_phi) - (S_g/eps) phi(1-phi)(1-2phi)
+    #                + cos(theta) phi(1-phi) |grad S_g|_delta] + alpha_sub S_g phi^2 (1-phi)^2 (rho_v - rho_vs)/rho_i.
+    # The strong form F0 - div F1 = 0 equals tau_phi (LHS - RHS) = 0 exactly when F0 = tau_phi (w_b(phi_t + G_lim) - the
+    # local RHS terms) and F1 = tau_phi 3 M_0 eps (S_g grad phi + k_phi), with k_phi = K_phi/W^2.
+    note_F0 = tau * (S("w_b") * (S("phi_t") + S("G_lim"))
+                     - 3 * M0 * (-(Sg / eps) * phi * (1 - phi) * (1 - 2 * phi)
+                                 + sp.cos(theta) * phi * (1 - phi) * normd)
+                     - alpha_sub * Sg * phi ** 2 * (1 - phi) ** 2 * (rho_v - rho_vs) / rho_i)
+    d = sp.simplify(F0.subs(S("cos_theta"), sp.cos(theta)) - note_F0)
+    print("F0 (model) - tau_phi (note's Eq. 1 without the divergence) =", d)
     ok &= d == 0
-
-    # divergence terms: div(S_g W^2 grad phi + K_phi)/tau_phi = 3 M_0 eps div(S_g grad phi + K_phi/W^2): the factor
-    flux_factor = sp.simplify(W ** 2 / tau - 3 * M0 * eps)
-    print("flux prefactor: W^2/tau_phi - 3 M_0 eps =", flux_factor)
-    ok &= flux_factor == 0
+    for c, ax in zip(F1, "xyz"):
+        k = expand(F["Kphi_" + ax]["expr"]) / W ** 2
+        dc = sp.simplify(c - tau * 3 * M0 * eps * (Sg * S("grad_phi_" + ax) + k))
+        print(f"F1_{ax} (model) - tau_phi 3 M_0 eps (S_g grad phi + k_phi)_{ax} =", dc)
+        ok &= dc == 0
     K = sp.sympify(F["Kphi_x"]["expr"])
-    print("K_phi_x / W^2 =", sp.simplify(K / W ** 2), "(free of W: %s)" % (W not in (K / W ** 2).free_symbols))
     ok &= W not in sp.simplify(K / W ** 2).free_symbols
 
     # equilibrium profile: eps phi'' = phi(1-phi)(1-2phi)/eps has phi = (1 - tanh(x/(2 eps)))/2, i.e. tanh(x/(sqrt2 W))

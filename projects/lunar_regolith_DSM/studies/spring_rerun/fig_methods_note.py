@@ -38,6 +38,7 @@ plt.rcParams.update({"font.size": 7.5, "axes.titlesize": 7.5, "axes.labelsize": 
                      "ytick.labelsize": 7, "legend.fontsize": 7, "font.family": "serif"})
 SED_RGB, ICE_RGB = "#8a7a63", "#cfe8f5"
 Y_LINE = 43.75e-6
+FIG_H, HS_OUTER, HS_TOP, TOP = 4.15, 0.36, 0.62, 0.955  # figure height (in) and spacing; check_layout() judges them
 
 
 def contract_module(run, checkout):
@@ -77,7 +78,8 @@ def phases(f, mesh):
 
 
 def check_layout(fig, min_pt=7.0):
-    """Fail if any text is below min_pt, leaves the figure, or overlaps another text (the user's figure rule)."""
+    """Fail if any text is below min_pt, leaves the figure, overlaps another text or another panel, or a legend
+    covers a plotted line (the user's figure rule)."""
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
     W, H = fig.bbox.width, fig.bbox.height
@@ -92,11 +94,25 @@ def check_layout(fig, min_pt=7.0):
         if b.x0 < -0.5 or b.y0 < -0.5 or b.x1 > W + 0.5 or b.y1 > H + 0.5:
             raise SystemExit(f"text leaves the figure: {t.get_text()!r} {b}")
         boxes.append((t.get_text(), b))
+        for ax in fig.axes:                # text drawn over another panel (or the colorbar)
+            if ax is not t.axes and ax.get_visible() and b.overlaps(ax.get_window_extent(r)):
+                raise SystemExit(f"text {t.get_text()!r} overlaps another axes at {ax.get_window_extent(r)}")
     for i in range(len(boxes)):
         for j in range(i + 1, len(boxes)):
             if boxes[i][1].overlaps(boxes[j][1]):
                 raise SystemExit(f"overlap: {boxes[i][0]!r} and {boxes[j][0]!r}")
-    print(f"layout check: {len(boxes)} texts, all >= {min_pt} pt, inside the figure, no overlaps")
+    for ax in fig.axes:                    # a legend must not cover the data it explains
+        leg = ax.get_legend()
+        if leg is None:
+            continue
+        lb = leg.get_window_extent(r)
+        for ln in ax.get_lines():
+            xy = ax.transData.transform(np.column_stack(ln.get_data()))
+            inside = (xy[:, 0] > lb.x0) & (xy[:, 0] < lb.x1) & (xy[:, 1] > lb.y0) & (xy[:, 1] < lb.y1)
+            if inside.any():
+                raise SystemExit(f"legend covers the line {ln.get_label()!r}")
+    print(f"layout check: {len(boxes)} texts, all >= {min_pt} pt, inside the figure, no overlaps with text, "
+          "other panels or legends")
 
 
 def main(argv=None):
@@ -117,12 +133,14 @@ def main(argv=None):
     B = json.load(open(a.budget))
     tend_h = B["summary"]["t_end_s"] / 3600
 
-    fig = plt.figure(figsize=(3.4, 5.4))
-    gs = fig.add_gridspec(3, 2, height_ratios=[1.0, 0.045, 0.6], hspace=0.55, wspace=0.5,
-                          left=0.185, right=0.975, top=0.965, bottom=0.075)
-    top = [fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 1])]
-    cax = fig.add_subplot(gs[1, :])
-    axc, axd = fig.add_subplot(gs[2, 0]), fig.add_subplot(gs[2, 1])
+    fig = plt.figure(figsize=(3.4, FIG_H))
+    outer = fig.add_gridspec(2, 1, height_ratios=[1.0, 0.44], hspace=HS_OUTER,
+                             left=0.185, right=0.975, top=TOP, bottom=0.095)
+    gt = outer[0].subgridspec(2, 2, height_ratios=[1.0, 0.045], hspace=HS_TOP, wspace=0.5)
+    gb = outer[1].subgridspec(1, 2, wspace=0.5)
+    top = [fig.add_subplot(gt[0, 0]), fig.add_subplot(gt[0, 1])]
+    cax = fig.add_subplot(gt[1, :])
+    axc, axd = fig.add_subplot(gb[0, 0]), fig.add_subplot(gb[0, 1])
 
     data = [phases(f, mesh) for f in (first, last)]
     smax = max(np.abs(s[a_]).max() for _, _, a_, s in data)
@@ -181,11 +199,11 @@ def main(argv=None):
     heat_in = (-np.array([r["out_E"] for r in rows]) + L * np.array([r["out_M"] for r in rows])) / L * 1e9
     axd.plot(th, lost, "-", color="#1f77b4", lw=1.8, label=r"$-\Delta M$")
     axd.plot(th, out, "--", color="k", lw=0.9, label=r"out, walls")
-    axd.plot(th, heat_in, ":", color="#d62728", lw=1.3, label=r"heat in$/L_{sub}$")
+    axd.plot(th, heat_in, ":", color="#d62728", lw=1.3, label=r"heat in$/L$")
     axd.set_xlabel(r"$t$ (h)")
     axd.set_ylabel(r"water ($\mu$g m$^{-1}$)")
     axd.set_xlim(0, tend_h)
-    ytop = max(lost.max(), out.max()) * 1.3
+    ytop = max(lost.max(), out.max()) * 1.75
     axd.set_ylim(0, ytop)
     axd.set_yticks(np.arange(0, ytop, 20))
     axd.set_xticks([0, 12, 24])
