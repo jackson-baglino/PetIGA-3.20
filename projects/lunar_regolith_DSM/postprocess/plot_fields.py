@@ -68,6 +68,9 @@ _OUTP_ROW_RE    = re.compile(r"^\s*(\d+)\s*\|(.+)$")
 _DOMAIN_NFIELDS = 8  # TIME, DT, TOT_ICE, TOT_AIR, TEMP, TOT_RHOV, I-A INTERF, TOTAL_MASS
 
 
+_GEN_STEP_RE = re.compile(r"GEN step\s+(\d+)\s+t\s+(\S+)")
+
+
 def _load_time_map(outp_path: str) -> dict:
     """Return {step_index: simulation_time_s} from outp.txt."""
     time_map = {}
@@ -75,6 +78,10 @@ def _load_time_map(outp_path: str) -> dict:
         return time_map
     with open(outp_path) as fh:
         for line in fh:
+            g = _GEN_STEP_RE.match(line)          # a generated model's run: "GEN step N  t X ..." (2026-12-06)
+            if g:
+                time_map[int(g.group(1))] = float(g.group(2))
+                continue
             m = _OUTP_ROW_RE.match(line)
             if not m:
                 continue
@@ -143,7 +150,39 @@ def _vtk_coords(nrb) -> np.ndarray:
     return np.ascontiguousarray(coords.transpose(axes)).reshape(-1, 3)
 
 
-def _write_vts(outfile: str, nrb, sol: np.ndarray) -> None:
+def _generated_info(run_dir: str):
+    """(field names, aux names) of a run of a generated model (gen_info.txt), else None."""
+    path = os.path.join(run_dir, "gen_info.txt")
+    if not os.path.isfile(path):
+        return None
+    fields, aux = [], []
+    for line in open(path):
+        parts = line.split()
+        if parts and parts[0] == "fields":
+            fields = parts[1:]
+        elif parts and parts[0] == "aux":
+            aux = parts[1:]
+    return fields, aux
+
+
+def _generated_fields(sol: np.ndarray, contract: np.ndarray, aux: np.ndarray, names, aux_names) -> dict:
+    """VTK arrays of a generated model's snapshot (2026-12-06: the old DOF layout below mislabeled them, e.g.
+    SedPhase showed T_K). From the output contract (the same four quantities for every generated model):
+    IcePhase = ice_fraction, AirPhase = gas_fraction, Temperature in K (contract T is in C), VaporDensity = rho_v;
+    SedPhase = 1 - the grain mask (aux pore_mask, or 1 - psi); and each model field under its own name, model_<name>."""
+    f = {"IcePhase": contract[..., 0], "AirPhase": contract[..., 1], "Temperature": contract[..., 2] + 273.15,
+         "VaporDensity": contract[..., 3]}
+    a = aux if aux.ndim > contract.ndim - 1 else aux[..., None]
+    if "pore_mask" in aux_names:
+        f["SedPhase"] = 1.0 - np.clip(a[..., aux_names.index("pore_mask")], 0.0, 1.0)
+    elif "psi" in aux_names:
+        f["SedPhase"] = 1.0 - np.clip(a[..., aux_names.index("psi")], 0.0, 1.0)
+    for k, n in enumerate(names):
+        f[f"model_{n}"] = sol[..., k]
+    return f
+
+
+def _write_vts(outfile: str, nrb, sol: np.ndarray, fields: "dict | None" = None) -> None:
     """
     Write a VTK XML Structured Grid (.vts) file.
 
@@ -166,16 +205,17 @@ def _write_vts(outfile: str, nrb, sol: np.ndarray) -> None:
     coords_vtk = _vtk_coords(nrb)    # (N_total, 3) in VTK point order
 
     # --- Field scalars -------------------------------------------------------
-    fields = {}
-    if ndof >= 1:
-        fields["IcePhase"]     = sol[..., 0]
-    if ndof >= 2:
-        fields["Temperature"]  = sol[..., 1]
-    if ndof >= 3:
-        fields["VaporDensity"] = sol[..., 2]
-    if ndof >= 4:
-        fields["SedPhase"]     = sol[..., 3]
-        fields["AirPhase"]     = 1.0 - sol[..., 0] - sol[..., 3]
+    if fields is None:          # the hand-written model's DOF layout; a generated model's run passes its fields
+        fields = {}
+        if ndof >= 1:
+            fields["IcePhase"]     = sol[..., 0]
+        if ndof >= 2:
+            fields["Temperature"]  = sol[..., 1]
+        if ndof >= 3:
+            fields["VaporDensity"] = sol[..., 2]
+        if ndof >= 4:
+            fields["SedPhase"]     = sol[..., 3]
+            fields["AirPhase"]     = 1.0 - sol[..., 0] - sol[..., 3]
 
     # Reorder each scalar field to VTK point order
     fields_vtk = {name: _vtk_scalar(arr) for name, arr in fields.items()}
@@ -264,6 +304,10 @@ def convert(run_dir: str = ".", iga_file: str = "igasol.dat",
               "index as time proxy.")
 
     pvd_entries = []   # (time, relative_vts_path)
+    gen = _generated_info(run_dir)
+    if gen:
+        aux = PetIGA().read_vec(os.path.join(run_dir, "aux.dat"), nrb)
+        print(f"  generated model run: fields {gen[0]}, aux {gen[1]}; VTK from the output contract")
 
     for infile in sol_files:
         name    = os.path.splitext(os.path.basename(infile))[0]  # "sol_00042"
@@ -280,7 +324,11 @@ def convert(run_dir: str = ".", iga_file: str = "igasol.dat",
             continue
 
         sol = PetIGA().read_vec(infile, nrb)
-        _write_vts(outfile, nrb, sol)
+        if gen:
+            con = PetIGA().read_vec(infile.replace("sol_", "contract_"), nrb)
+            _write_vts(outfile, nrb, sol, _generated_fields(sol, con, aux, gen[0], gen[1]))
+        else:
+            _write_vts(outfile, nrb, sol)
         print(f"  Written: {outfile}")
 
     if pvd_entries:

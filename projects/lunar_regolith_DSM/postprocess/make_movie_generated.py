@@ -106,6 +106,10 @@ def main(argv=None):
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--size", default="1920x1080")
     ap.add_argument("--hold", type=float, default=1.0, help="seconds to hold the first and last frame")
+    ap.add_argument("--rho-vs-law", choices=("solver", "ideal"), default="solver",
+                    help="saturation law for the gas color: the hand-written solver's (default) or the ideal-gas law "
+                         "of run 3's generated models (studies/run3_tests/common3.rho_vs; 2026-12-06: the solver's "
+                         "law is 4 percent high against it, which showed run 3's gas as 4 percent supersaturated)")
     a = ap.parse_args(argv)
     W, H = (int(x) for x in a.size.split("x"))
     run = a.dir
@@ -128,8 +132,13 @@ def main(argv=None):
     reg = regolith_rgb(X, Y)
     fields = [F0] + [dense(p)[1] for p in snaps[1:]]
 
+    law = rho_vs
+    if a.rho_vs_law == "ideal":
+        sys.path.insert(0, os.path.join(HERE, "..", "studies", "run3_tests"))
+        from common3 import rho_vs as law  # noqa: E402
+
     def sigma_of(Fk):
-        rvs = rho_vs(Fk[..., 2])
+        rvs = law(Fk[..., 2])
         return (Fk[..., 3] - rvs) / rvs
     gas_pts = np.concatenate([sigma_of(Fk)[(Fk[..., 1] > 0.5)] for Fk in fields])
     slo, shi = (float(np.quantile(gas_pts, 0.005)), float(np.quantile(gas_pts, 0.995))) if gas_pts.size else (0.0, 1e-6)
