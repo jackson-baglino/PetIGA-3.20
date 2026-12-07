@@ -4,25 +4,26 @@ make_movie_generated.py — a minimal movie of a run of a GENERATED model (the f
 -residual_model generated), drawn with matplotlib and encoded with ffmpeg.
 
     venv_lunar/bin/python postprocess/make_movie_generated.py --dir <run folder> --out movie.mp4
-        [--sub 4] [--fps 30] [--dpi 150] [--rho-vs-law ideal|solver] [--ppm-max X]
+        [--sub 4] [--fps 30] [--px-per-point 1] [--pix-fmt yuv420p] [--rho-vs-law ideal|solver] [--ppm-max X]
 
 A generated model writes the model-independent output contract (contract_*.dat: ice_fraction, gas_fraction, T in C,
 rho_v) and the fixed grain field psi (aux.dat). Each snapshot is evaluated as the true B-spline field with igakit
-(igasol.dat) at the element breaks, not read off the control points.
+(igasol.dat) at the element breaks (the mesh nodes), not read off the control points, and drawn one screen pixel
+per node (--px-per-point): no downsampling or smoothing. The script checks this on the first frame.
 
 What a frame shows (nothing else: no title, no legend boxes):
 - Each point is a mix by volume fraction of three materials, so diffuse edges look as the model has them:
-  sediment grain (1 - psi), a fixed grainy texture through cmocean "gray", in its dark-to-mid range (lunar regolith is
-  medium-to-dark gray with a slight brown cast); ice (ice_fraction), cmocean "ice" by the local ice fraction
+  sediment grain (1 - psi), cmocean "turbid" by the sediment fraction 1 - psi (its dark end is the charcoal of
+  lunar soil); ice (ice_fraction), cmocean "ice" by the local ice fraction
   ice/psi; pore gas (gas_fraction), cmocean "balance" by the vapor supersaturation rho_v/rho_vs(T) - 1 in parts per
   million, on a scale symmetric about 0 (white = saturated).
-- Two color bars (ice fraction; vapor supersaturation), a 10 um scale bar, the time, the temperature in the
+- Three color bars (ice fraction; vapor supersaturation; sediment fraction), a 10 um scale bar, the time, the temperature in the
   domain (mean), and the boundary conditions read from the run's -gen_dirichlet flags in its job log.
 - --sub frames are interpolated linearly between consecutive snapshots (display only; the clock shows the
   interpolated time). Snapshots less than 1 s after the previous one are skipped.
 
 Checks it prints: the saturation law against the wall vapor value, when the walls hold rho_v at saturation.
-Encodes H.264 (yuv420p, CRF 18). Writes <out>, <out>_midframe.png and <out>_lastframe.png.
+Encodes H.264 (CRF 18; --pix-fmt). Writes <out>, <out>_midframe.png and <out>_lastframe.png.
 """
 import argparse
 import glob
@@ -39,7 +40,6 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from igakit.io import PetIGA  # noqa: E402
 from matplotlib.colors import Normalize  # noqa: E402
-from scipy.ndimage import gaussian_filter  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
@@ -47,9 +47,9 @@ ROOT = os.path.join(HERE, "..")
 # Ice: cmocean "ice", full range, bounds [0, 1] in ice fraction.
 ICE_CMAP = cmocean.cm.ice
 GAS_CMAP = cmocean.cm.balance
-# Sediment: cmocean "gray"; the texture values sit in [0.2, 0.7] of it, medium-to-dark gray as in Apollo soil
-# photographs.
-REGOLITH_CMAP = cmocean.cm.gray
+# Sediment: cmocean "turbid" (made for sediment), bounds [0, 1] in sediment fraction; its dark end (0.13, 0.12, 0.11)
+# is a near-neutral charcoal, close to the dark gray of lunar soil.
+SED_CMAP = cmocean.cm.turbid
 WALLS = {"x0": "left", "x1": "right", "y0": "bottom", "y1": "top"}
 
 
@@ -121,22 +121,18 @@ def bc_text(bc, rho_vs):
     return lines
 
 
-def regolith_texture(shape, seed=7):
-    """A fixed grainy field in [0, 1]: fine speckle plus coarser mottling, on the evaluation grid."""
-    rng = np.random.default_rng(seed)
-    n = rng.standard_normal(shape)
-    f = gaussian_filter(n, 1.0) + 0.6 * gaussian_filter(n, 3.0) * 3.0 + 0.4 * gaussian_filter(n, 8.0) * 8.0
-    f = (f - f.mean()) / f.std()
-    return np.clip(0.45 + 0.10 * f, 0.2, 0.7)
-
-
 def main(argv=None):
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--dir", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--sub", type=int, default=4, help="frames per snapshot interval (interpolated)")
     ap.add_argument("--fps", type=int, default=30)
-    ap.add_argument("--dpi", type=int, default=150)
+    ap.add_argument("--dpi", type=int, default=200, help="sets the text size only; the field is sized in pixels")
+    ap.add_argument("--px-per-point", type=int, default=1,
+                    help="screen pixels per evaluated point along each axis (integer; 1 = one pixel per mesh node)")
+    ap.add_argument("--pix-fmt", default="yuv420p",
+                    help="ffmpeg pixel format: yuv420p (default; plays everywhere, color stored at half "
+                         "resolution) or yuv444p (full color resolution; QuickTime and Keynote do not play it)")
     ap.add_argument("--hold", type=float, default=1.0, help="seconds to hold the first and last frame")
     ap.add_argument("--ppm-max", type=float, default=None,
                     help="half-range of the supersaturation scale in ppm (default: 99.5 %% quantile of |sigma| "
@@ -185,7 +181,6 @@ def main(argv=None):
     Lx, Ly = float(C[..., 0].max()) * 1e6, float(C[..., 1].max()) * 1e6
     first = evaluate(snaps[0])
     shape = first["ice"].shape
-    sed_rgb = REGOLITH_CMAP(regolith_texture(shape))[..., :3]
 
     # supersaturation scale: from the contract control values of every snapshot (cheap; same range to within the
     # spline's smoothing)
@@ -212,37 +207,58 @@ def main(argv=None):
             rel = np.where(psi > 1e-6, ice / psi, 0.0)
         ice_rgb = ICE_CMAP(np.clip(rel, 0, 1))[..., :3]
         gas_rgb = GAS_CMAP(gas_norm(F["sigma"] * 1e6))[..., :3]
+        sed_rgb = SED_CMAP(grain)[..., :3]
         tot = np.maximum(ice + gas + grain, 1e-9)[..., None]
         return np.clip((ice[..., None] * ice_rgb + gas[..., None] * gas_rgb + grain[..., None] * sed_rgb) / tot, 0, 1)
 
-    # figure: field on the left, two color bars on the right, text below; even pixel sizes for yuv420p
-    fw, fh = 5.6, 8.4
-    fig = plt.figure(figsize=(fw, fh), dpi=a.dpi, facecolor="white")
+    # Layout in pixels. The field gets exactly --px-per-point screen pixels per evaluated point (one per mesh node),
+    # so the movie shows every point the mesh has: no downsampling, no smoothing. Color bars with titles on the
+    # right, text below. Even pixel sizes for yuv420p.
+    ny, nx = shape
+    s_px = a.px_per_point
+    fw_px, fh_px = nx * s_px, ny * s_px
+    left, bottom, top, gap, bar_w, right = 100, 290, 120, 110, 45, 340
+    W_px = left + fw_px + gap + bar_w + right
+    H_px = bottom + fh_px + top
+    W_px, H_px = W_px + W_px % 2, H_px + H_px % 2
+    fig = plt.figure(figsize=(W_px / a.dpi, H_px / a.dpi), dpi=a.dpi, facecolor="white")
     plt.rcParams.update({"font.size": 10, "font.family": "DejaVu Sans"})
-    axh = 0.74
-    axw = axh * fh * (Lx / Ly) / fw
-    ax = fig.add_axes((0.08, 0.19, axw, axh))
-    im = ax.imshow(compose(first), origin="lower", extent=(0, Lx, 0, Ly), interpolation="bilinear")
+
+    def frac(x, y, w, h):
+        return (x / W_px, y / H_px, w / W_px, h / H_px)
+
+    ax = fig.add_axes(frac(left, bottom, fw_px, fh_px))
+    hx, hy = Lx / (nx - 1), Ly / (ny - 1)                  # one image pixel is centered on each node
+    ext = (-hx / 2, Lx + hx / 2, -hy / 2, Ly + hy / 2)
+    im = ax.imshow(compose(first), origin="lower", extent=ext, interpolation="nearest", resample=False)
+    ax.set_xlim(ext[0], ext[1])
+    ax.set_ylim(ext[2], ext[3])
     ax.set_xticks([])
     ax.set_yticks([])
-    for s in ax.spines.values():
-        s.set_linewidth(0.8)
+    for sp in ax.spines.values():
+        sp.set_linewidth(0.8)
     bar_x1, bar_y = 0.95 * Lx, 0.04 * Ly
-    ax.plot([bar_x1 - 10, bar_x1], [bar_y, bar_y], color="black", lw=3, solid_capstyle="butt")
-    ax.text(bar_x1 - 5, bar_y + 0.012 * Ly, "10 µm", ha="center", va="bottom", fontsize=10)
-    t_txt = fig.text(0.08, 0.96, "", fontsize=13, ha="left", va="center")
-    T_txt = fig.text(0.08, 0.15, "", fontsize=9, ha="left", va="center")
-    bc_txt = fig.text(0.08, 0.125, "Boundary conditions\n" + "\n".join(bc) if bc else "", fontsize=9, ha="left",
-                      va="top", linespacing=1.5)
-    cx = 0.08 + axw + 0.08
-    cax1 = fig.add_axes((cx, 0.59, 0.04, 0.34))
-    cb1 = fig.colorbar(plt.cm.ScalarMappable(Normalize(0, 1), ICE_CMAP), cax=cax1)
-    cb1.set_label("ice fraction in the pore, $\\phi$", fontsize=10)
-    cax2 = fig.add_axes((cx, 0.19, 0.04, 0.34))
-    cb2 = fig.colorbar(plt.cm.ScalarMappable(gas_norm, GAS_CMAP), cax=cax2)
-    cb2.set_label("vapor supersaturation, $\\rho_v/\\rho_{vs}(T) - 1$ (ppm)", fontsize=10)
-    for cb in (cb1, cb2):
+    bar_line, = ax.plot([bar_x1 - 10, bar_x1], [bar_y, bar_y], color="black", lw=3, solid_capstyle="butt")
+    bar_lbl = ax.text(bar_x1 - 5, bar_y + 0.012 * Ly, "10 µm", ha="center", va="bottom", fontsize=10)
+    t_txt = fig.text(left / W_px, (bottom + fh_px + top / 2) / H_px, "", fontsize=13, ha="left", va="center")
+    T_txt = fig.text(left / W_px, (bottom - 50) / H_px, "", fontsize=9, ha="left", va="center")
+    bc_txt = fig.text(left / W_px, (bottom - 90) / H_px, "Boundary conditions\n" + "\n".join(bc) if bc else "",
+                      fontsize=9, ha="left", va="top", linespacing=1.5)
+    bars = [("ice fraction in the pore\n$\\phi$", Normalize(0, 1), ICE_CMAP),
+            ("vapor supersaturation\n$\\rho_v/\\rho_{vs}(T) - 1$ (ppm)", gas_norm, GAS_CMAP),
+            ("sediment fraction\n$1 - \\psi$", Normalize(0, 1), SED_CMAP)]
+    block = fh_px / len(bars)
+    title_h = 110
+    caxes = []
+    for j, (label, norm, cmap) in enumerate(bars):
+        y_top = bottom + fh_px - j * block
+        bar_h = block - title_h - 40
+        cax = fig.add_axes(frac(left + fw_px + gap, y_top - title_h - bar_h, bar_w, bar_h))
+        cb = fig.colorbar(plt.cm.ScalarMappable(norm, cmap), cax=cax)
         cb.ax.tick_params(labelsize=9)
+        cax.text(0.0, 1.0 + 25 / bar_h, label, transform=cax.transAxes, ha="left", va="bottom", fontsize=10,
+                 linespacing=1.4)
+        caxes.append(cax)
 
     # layout check (smallest font is 9 pt): no two blocks overlap and all stay inside the frame, with the longest
     # texts the movie shows
@@ -251,7 +267,9 @@ def main(argv=None):
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
     boxes = {"time": t_txt.get_window_extent(r), "temperature": T_txt.get_window_extent(r),
-             "field": ax.get_window_extent(r), "ice bar": cax1.get_tightbbox(r), "vapor bar": cax2.get_tightbbox(r)}
+             "field": ax.get_window_extent(r)}
+    for j, cax in enumerate(caxes):
+        boxes[f"color bar {j + 1}"] = cax.get_tightbbox(r)
     if bc:
         boxes["boundary conditions"] = bc_txt.get_window_extent(r)
     frame = fig.bbox
@@ -265,12 +283,29 @@ def main(argv=None):
                 sys.exit(f"layout check: {n1} overlaps {n2}")
     print(f"layout check passed: {len(names)} blocks, no overlaps, all inside the frame")
 
-    W_px, H_px = int(round(fw * a.dpi)), int(round(fh * a.dpi))
-    W_px, H_px = W_px - W_px % 2, H_px - H_px % 2
+    # resolution check: the rendered field, pixel for pixel, equals the composed image (each point repeated
+    # s_px x s_px), away from the 2-pixel frame line; scale bar hidden for the check
+    bar_line.set_visible(False)
+    bar_lbl.set_visible(False)
+    fig.canvas.draw()
+    rendered = np.asarray(fig.canvas.buffer_rgba())[..., :3].astype(int)
+    fb = ax.get_window_extent(r)
+    x0, y0 = int(round(fb.x0)), int(round(H_px - fb.y1))
+    crop = rendered[y0:y0 + fh_px, x0:x0 + fw_px]
+    expect = np.round(np.repeat(np.repeat(compose(first)[::-1], s_px, 0), s_px, 1) * 255).astype(int)
+    diff = np.abs(crop - expect)[2:-2, 2:-2].max()
+    if (round(fb.width), round(fb.height)) != (fw_px, fh_px) or diff > 1:
+        sys.exit(f"resolution check failed: field {fb.width:.1f} x {fb.height:.1f} px for {nx} x {ny} points "
+                 f"x {s_px}; max color difference {diff}")
+    print(f"resolution check passed: field {fw_px} x {fh_px} px for {nx} x {ny} points (x {s_px}); "
+          f"rendered field equals the data to within {diff}/255")
+    bar_line.set_visible(True)
+    bar_lbl.set_visible(True)
+
     ffmpeg = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
     proc = subprocess.Popen([ffmpeg, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba",
-                             "-s", f"{int(round(fw * a.dpi))}x{int(round(fh * a.dpi))}", "-r", str(a.fps), "-i", "-",
-                             "-vf", f"crop={W_px}:{H_px}:0:0", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18",
+                             "-s", f"{W_px}x{H_px}", "-r", str(a.fps), "-i", "-",
+                             "-c:v", "libx264", "-pix_fmt", a.pix_fmt, "-crf", "18",
                              "-preset", "slow", "-movflags", "+faststart", a.out], stdin=subprocess.PIPE)
     stem = os.path.splitext(a.out)[0]
     n_frames = (len(snaps) - 1) * a.sub + 1
