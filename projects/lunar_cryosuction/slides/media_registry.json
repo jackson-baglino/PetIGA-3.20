@@ -178,7 +178,7 @@
       "placed_width_in": 7.6
     },
     "realistic_pore_C1_G20": {
-      "slide": 10,
+      "slide": 11,
       "kind": "domain_flux",
       "run": "realistic pore, configuration C1, 20 K/m, warm collector",
       "walls": [
@@ -189,23 +189,28 @@
         "left": "collector",
         "right": "dead end"
       },
-      "placed_width_in": 9.0,
+      "placed_width_in": 12.133,
       "frame_px": [
         1920,
-        1120
+        832
       ],
       "layout": {
         "regolith_band": 0.3,
         "below": 0.5,
         "top_strip": 0.7,
         "header": 0.45,
-        "face_labels": 0.38
+        "face_labels": 0.38,
+        "label_col": 1.75
       },
       "flux_panel": {
-        "height": 1.7
+        "height": 1.7,
+        "side_label": true
       },
       "end_labels": {
         "left": "collector ({role}): vapor held {vapor}"
+      },
+      "side_labels": {
+        "left": "collector\n({role}):\nvapor held\n{vapor}"
       }
     },
     "dogbones_theta60_G10_G50": {

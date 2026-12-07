@@ -89,6 +89,10 @@ held_humidity = "%d %% saturated"
 length = "%d µm"
 flux_y = '[µg m$^{-1}$ day$^{-1}$]'
 flux_title = "harvest rate: vapor flux into the collector (1-day mean)"
+flux_side = """harvest rate:
+vapor flux into
+the collector
+(1-day mean)"""   # left of the panel (side_label)
 harvested = "harvested: %.1f %% of the ice"
 time_axis = "time [days]"
 

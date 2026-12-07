@@ -44,8 +44,12 @@ class Movie(DomainMovie):
         # the harvested share sits inside the axes, upper right: the flux has fallen there by then
         self.fl_txt = fax.text(0.99, 0.94, "", transform=fax.transAxes, ha="right", va="top",
                                fontsize=sl.FONT["label"])
-        fax.set_title(sl.LABEL["flux_title"], loc="left", fontsize=sl.FONT["label"], color=sl.COLOR["muted"],
-                      pad=4)
+        if P.get("side_label"):              # in the column left of the panel, as the domain's own label
+            sl.text(self.fig, self.side_x / W, (P["axes_bottom"] + 0.5 * ax_h) / H, sl.LABEL["flux_side"],
+                    ha="right", va="center", multialignment="right")
+        else:
+            fax.set_title(sl.LABEL["flux_title"], loc="left", fontsize=sl.FONT["label"], color=sl.COLOR["muted"],
+                          pad=4)
         self.fax = fax
         self.flux_note = (f"flux panel: peak 1-day time-weighted mean {jmax:.4g} ug/m/day; harvested "
                           f"{100 * harv[np.searchsorted(t, t_end, side='right') - 1]:.2f} % by "

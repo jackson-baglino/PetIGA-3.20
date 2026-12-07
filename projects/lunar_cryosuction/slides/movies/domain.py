@@ -62,7 +62,8 @@ class Movie:
         band_in = L["regolith_band"]
         nw = len(walls)
         fixed_h = L["top_strip"] + L["header"] + L["face_labels"] + L["below"] + L["bottom_margin"] + panel_height
-        pw = W - L["margin_left"] - L["margin_right"]
+        lc = L.get("label_col", 0.0)          # a column left of the domain for side labels (registry "side_labels")
+        pw = W - lc - L["margin_left"] - L["margin_right"]
         ph = pw * Ly / Lx + band_in * nw
         if ph > H - fixed_h:                                      # too tall: shrink to the height
             ph = H - fixed_h
@@ -73,7 +74,7 @@ class Movie:
         # the header, face labels, domain and dimension arrow move as one block, centered in the space
         # under the top strip (and above a panel), so the header stays next to the domain it describes
         spare = H - fixed_h - ph
-        axl = xl + L["margin_left"] + 0.5 * (W - L["margin_left"] - L["margin_right"] - pw)
+        axl = xl + lc + L["margin_left"] + 0.5 * (W - lc - L["margin_left"] - L["margin_right"] - pw)
         axb = L["bottom_margin"] + panel_height + L["below"] + 0.5 * spare
         self.geom = dict(W=W, H=H, axl=axl, axb=axb, pw=pw, ph=ph)
         ax = fig.add_axes((axl / Wf, axb / H, pw / Wf, ph / H))
@@ -109,11 +110,20 @@ class Movie:
                         va="center", fontsize=sl.FONT["label"], color=sl.COLOR["ink"], zorder=5)
             t.set_gid("overlap_ok")                  # written on its own band on purpose
 
+        def own_label(f, own):
+            """A movie's own wording; {role} and {vapor} filled from the run."""
+            role = "" if cond["G"] == 0.0 else (sl.LABEL["warm"] if f == cond["warm"] else sl.LABEL["cold"])
+            return own.format(role=role, vapor=cond["vapor"].get(f, ""))
+
+        side = spec.get("side_labels", {})
+        self.side_x = xl + lc                # right edge of the side-label column [in]
+
         def end_label(f):
-            own = spec.get("end_labels", {}).get(f)      # a movie's own wording; {role} and {vapor} from the run
+            if f in side:                    # written beside the domain instead (user, 2026-12-07)
+                return ""
+            own = spec.get("end_labels", {}).get(f)
             if own:
-                role = "" if cond["G"] == 0.0 else (sl.LABEL["warm"] if f == cond["warm"] else sl.LABEL["cold"])
-                return own.format(role=role, vapor=cond["vapor"].get(f, ""))
+                return own_label(f, own)
             parts = []
             if names.get(f):
                 parts.append(names[f])
@@ -123,6 +133,9 @@ class Movie:
                 parts.append(cond["vapor"][f])
             return ", ".join(parts)
         yl = (axb + ph + 0.10) / H
+        if "left" in side:                   # the left end's label in the column left of the domain
+            sl.text(fig, self.side_x / Wf, (axb + 0.5 * ph) / H, own_label("left", side["left"]), ha="right",
+                    va="center", multialignment="right")
         sl.text(fig, axl / Wf, yl, end_label("left"), ha="left", va="bottom")
         sl.text(fig, (axl + pw) / Wf, yl, end_label("right"), ha="right", va="bottom")
         # "sealed_on_top": a closed box says so on its open top face, not in the header (narrow movies with their
