@@ -111,3 +111,6 @@ runs/literature-review/p1-dev/
 /runs/model-development/.run_lock
 # agents' scratch text dumps (some print claims with their quotes); their check scripts (*.py) stay tracked
 /runs/model-development/**/workspace/scratch/*.txt
+
+# Generated inputs of the model-line tests and the spring run (states, pore masks); rebuilt by the setup scripts
+/studies/full_run/data/
