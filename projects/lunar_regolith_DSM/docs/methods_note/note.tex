@@ -32,7 +32,7 @@ sublimates. The model resolves the ice--gas interface at the pore scale, recover
 attachment kinetics at that interface, and lets ice meet a grain at a prescribed contact angle without the spurious gas
 layer that our earlier three-phase model formed at ice--sediment contacts. In a phase-field model, the sharp ice--gas
 boundary is replaced by a continuous field $\phi$ that varies smoothly from 1 in ice to 0 in gas across a band of width
-of order $W$, and its evolution equation is built so that this band moves as the sharp interface would
+of order $\varepsilon$, and its evolution equation is built so that this band moves as the sharp interface would
 \citep{KarmaRappel1996,Karma2001,KaempferPlapp2009}. The grains are not meshed. A fixed indicator $S_g(\vx)$ (1 in
 the pore, 0 in a grain) marks them, and, as in the smoothed-boundary method \citep{YuChenThornton2012,Li2009}, the
 pore-space equations are weighted by $S_g$ while the conditions on the grain surface become volume terms localized
@@ -48,27 +48,27 @@ including inside grains, where it is extended from the pore side (below) and sto
 
 \section{Model equations}
 \subsection{Phase-field equation}
-The ice phase field evolves as
+In the variables of \citet{MoureFu2024} (their two-phase sublimation limit), the ice phase field evolves as
 \begin{multline}
-  w_b\,\tau_\phi\left(\partial_t\phi + G_{lim}\right) = \nabla\!\cdot\!\left(S_g W^2\nabla\phi + \mathbf K_\phi\right)\\
-  - S_g f'(\phi) + S_g\,\lambda\, g'(\phi)\, U + F_{wet},
+  w_b\left(\partial_t\phi + G_{lim}\right) = 3M_0\Big[\varepsilon\,\nabla\!\cdot\!\big(S_g\nabla\phi + \mathbf k_\phi\big)\\
+  - \frac{S_g}{\varepsilon}\,\phi(1-\phi)(1-2\phi) + \cos\theta\;\phi(1-\phi)\,|\nabla S_g|\Big]\\
+  + \alpha_{sub}\,S_g\,\phi^2(1-\phi)^2\,\frac{\rho_v-\rho_{vs}(T)}{\rho_i},
   \label{eq:phi}
 \end{multline}
-where $f'(\phi)=2\phi(1-\phi)(1-2\phi)$ is the derivative of the double-well potential, $g'(\phi)=30\phi^2(1-\phi)^2$
-the tilting function, and $U=\rho_v/\rho_{vs}(T)-1$ the supersaturation of the gas with respect to flat ice. $\tau_\phi$ is
-the relaxation time and $\lambda$ the coupling constant (Sec.~\ref{sec:closure}). The wetting term
-\begin{equation}
-  F_{wet} = \sqrt2\, W\cos\theta\;\phi(1-\phi)\,\big|\nabla S_g\big|
-  \label{eq:wet}
-\end{equation}
-imposes the contact angle $\theta$ of ice on the grain (Young's law) through the grain-surface density
-$|\nabla S_g|$ \citep{YuChenThornton2012,Kim2012,Zhang2016,Yang2023}. The remaining terms are numerical devices that
-act only inside grains or where the vapor is depleted: the weight $w_b$ equals 1 in the pore and $\delta_w=10^{-6}$
-inside grains, so that $\phi$ there follows the pore side quasi-statically (an instantaneous wall relaxation
-\citep{Sibley2013,Shahmardi2021}); $\mathbf K_\phi$ is a flux, nonzero only in the grain core, that extends $\phi$
-into the grain along the surface normal \citep{Shahmardi2021}, so that ice touching a grain sees ice up to the
-surface and no gas layer can open there; and $G_{lim}$, zero unless $\rho_v<10^{-3}\rho_{vs}$ while ice grows, stops
-growth where no vapor is left.
+where $M_0$ is the mobility, $\varepsilon$ the interface width parameter (a flat interface has the profile
+$\phi=[1-\tanh(x/2\varepsilon)]/2$, with $x$ the distance from the interface into the gas, so $\phi$ goes from 0.05 to
+0.95 over $2\ln19\,\varepsilon\approx5.9\varepsilon$), $\alpha_{sub}$ the sublimation rate coefficient, $\rho_i$ the
+ice density and $\rho_{vs}(T)$ the saturation vapor density over flat ice. The first two terms in brackets are the
+Allen--Cahn kinetics of \citet{MoureFu2024}, and the last term is their sublimation--deposition term; here both are
+weighted by $S_g$, so they act in the pore only. The third term in brackets imposes the contact angle $\theta$ of ice on
+the grain (Young's law) through the grain-surface density $|\nabla S_g|$
+\citep{YuChenThornton2012,Kim2012,Zhang2016,Yang2023}. The remaining terms are numerical devices that act only inside
+grains or where the vapor is depleted: the weight $w_b$ equals 1 in the pore and $\delta_w=10^{-6}$ inside grains, so
+that $\phi$ there follows the pore side quasi-statically (an instantaneous wall relaxation
+\citep{Sibley2013,Shahmardi2021}); $\mathbf k_\phi$ is a flux, nonzero only in the grain core, that extends $\phi$ into
+the grain along the surface normal \citep{Shahmardi2021}, so that ice touching a grain sees ice up to the surface and
+no gas layer can open there; and $G_{lim}$, zero unless $\rho_v<10^{-3}\rho_{vs}$ while ice grows, stops growth where
+no vapor is left.
 
 \subsection{Ice fraction}
 The ice volume fraction follows from $\phi$,
@@ -129,29 +129,40 @@ of a water molecule, $k_B$ Boltzmann's constant and $\ln P_{vs}=k_0/T+k_1+k_2T+k
 (\citet{MoureFu2024}, Eq.~8; within 0.09\% of \citet{MurphyKoop2005} from $-80$ to $0\,^\circ$C). The vapor
 diffusivity in air is $D_v=D_{v0}(T/T_{r})^{1.81}$ with $D_{v0}=\SI{2.178e-5}{m^2/s}$ at $T_r=\SI{273.15}{K}$
 (\citet{MoureFu2024}, Eq.~15, after \citet{Massman1998}; see also \citet{Fourteau2021}). The interface physics enters
-through the capillary length $d_0=\gamma\, m_w/(\rho_i k_B T)$, with $\gamma$ the ice--vapor surface energy, and the
-Hertz--Knudsen kinetic coefficient $\beta=\sqrt{2\pi m_w/(k_BT)}/\alpha_c$, with $\alpha_c$ the condensation
-coefficient \citep{KaempferPlapp2009}. A thin-interface analysis of Eqs.~\eqref{eq:phi} and \eqref{eq:water}
-\citep{KarmaRappel1996,Karma2001,Echebarria2004,Plapp2011} fixes
+through the Gibbs--Thomson condition in the form of \citet{MoureFu2024},
 \begin{equation}
-  \lambda=\frac{\sqrt2\,W}{6\,d_0},\quad
-  \tau_\phi=\frac{W^2\big[\rho_i\beta + a_e(\rho_i-\rho_{vs})W/D_v\big]}{\rho_{vs}\,d_0\,Q(\lambda U)},
+  \frac{\rho_v-\rho_{vs}}{\rho_{vs}} = d_{sub}\,\chi + \beta_{sub}\,v_n,
+  \label{eq:gt}
+\end{equation}
+at the interface, with $\chi$ its curvature (positive for convex ice), $v_n$ its normal velocity (positive for growth),
+the capillary length $d_{sub}=\gamma\,m_w/(\rho_i k_B T)$ ($\gamma$ the ice--vapor surface energy) and the kinetic
+coefficient $\beta_{sub}=(\rho_i/\rho_{vs})\,\beta_{HK}$, where $\beta_{HK}=\sqrt{2\pi m_w/(k_BT)}/\alpha_c$ is the
+Hertz--Knudsen coefficient and $\alpha_c$ the condensation coefficient \citep{KaempferPlapp2009}. A thin-interface
+analysis of Eqs.~\eqref{eq:phi} and \eqref{eq:water} \citep{KarmaRappel1996,Karma2001,Echebarria2004,Plapp2011}
+shows that the band recovers Eq.~\eqref{eq:gt} to first order in $\varepsilon$ when
+\begin{equation}
+  \frac{d_{sub}\rho_{vs}}{\rho_i} = \frac{15M_0}{\alpha_{sub}},\quad
+  \frac{\beta_{sub}\rho_{vs}}{\rho_i} = \frac{5\,Q}{\alpha_{sub}\varepsilon} - \sqrt2\,a_e\Big(1-\frac{\rho_{vs}}{\rho_i}\Big)\frac{\varepsilon}{D_v},
   \label{eq:tau}
 \end{equation}
-so that the band recovers, to first order in $W$, the interface condition
-$U = d_0\kappa + \beta v_n$, with $\kappa$ the interface curvature (positive for convex ice) and $v_n$ the normal
-velocity (positive for growth). $a_e\approx0.554$ is a constant of the stationary profile, and $Q$ is a fitted
-travelling-wave correction equal to 1 at small $\lambda U$. In the grains' surface band, the wall term
-\eqref{eq:wet} reproduces Young's law $\gamma_{gi}-\gamma_{gv}=-\gamma\cos\theta$ \citep{Kim2012,Wang2010}.
+which the model enforces by computing $M_0$ and $\alpha_{sub}$ from $d_{sub}$, $\beta_{HK}$ and $\varepsilon$ at the local
+temperature:
+$M_0=\rho_{vs}d_{sub}Q/\{3\varepsilon[\rho_i\beta_{HK}+\sqrt2a_e(\rho_i-\rho_{vs})\varepsilon/D_v]\}$ and
+$\alpha_{sub}=15M_0\rho_i/(d_{sub}\rho_{vs})$. These are the relations of \citet{MoureFu2024} with their $a_1=5$; the
+vapor-side correction $\sqrt2a_e\approx0.78$ ($a_e\approx0.554$, a constant of the stationary profile) matches their
+$a_1a_2\approx0.79$, and no thermal correction term appears. $Q$ is a fitted travelling-wave correction, equal to 1 at
+small supersaturation and evaluated at $\varepsilon U/(3d_{sub})$, with $U=\rho_v/\rho_{vs}-1$. In the grains' surface
+band, the wetting term of Eq.~\eqref{eq:phi} reproduces Young's law $\gamma_{gi}-\gamma_{gv}=-\gamma\cos\theta$
+\citep{Kim2012,Wang2010}.
 
 \section{Numerical implementation}
 The model file (SymPy) generates the residual and its exact Jacobian in C for PetIGA \citep{Dalcin2016}: quadratic
 $C^1$ B-splines on a uniform mesh, the generalized-$\alpha$ method in time \citep{ChungHulbert1993,Jansen2000}, and
 Newton's method with an absolute tolerance per field. The model's own resolution bounds give
-$W\le\SI{0.19}{\mu m}$; we use $W=\SI{0.15}{\mu m}$ on elements of $h=\SI{0.1}{\mu m}$, which puts 6.2 elements across
-the $0.05$--$0.95$ band of $\phi$ (width $4.16W$). Unlike our earlier model, no temporal scaling of the vapor or heat
+$\varepsilon\le\SI{0.13}{\mu m}$; we use $\varepsilon=\SI{0.106}{\mu m}$ on elements of $h=\SI{0.1}{\mu m}$, which puts
+6.2 elements across the $0.05$--$0.95$ band of $\phi$ (width $5.9\varepsilon=\SI{0.62}{\mu m}$). Unlike our earlier model, no temporal scaling of the vapor or heat
 equations is used: they are solved implicitly at their physical rates, and the time step grows by a factor
-$10^{1/8}$ per step from $\SI{e-5}{s}$, up to a cap of $2\tau_\phi$. The model passes 17 acceptance tests that fix the
+$10^{1/8}$ per step from $\SI{e-5}{s}$, up to a cap of $2\tau_\phi$, with $\tau_\phi=2\varepsilon/(3M_0)$ the interface relaxation time. The model passes 17 acceptance tests that fix the
 start, the check and its tolerance in advance: Gibbs--Thomson equilibrium of ice disks (\num{2.6e-5} relative error),
 static contact angles of $60^\circ$, $90^\circ$ and $120^\circ$, moving contact lines, no gas film at ice--grain
 contacts, water and energy conservation in a closed box, and steady diffusion through grains.
@@ -175,8 +186,9 @@ with the vapor equation slowed by a factor $10^{3}$. Per unknown and per step, t
 more expensive (220 against 55--69 core-seconds per million unknowns per step). It has four coupled fields and a
 larger generated residual and Jacobian, but it needs about 5 times fewer steps per simulated day. Per million unknowns
 and simulated day the two cost about the same (20 against 17--31 core-hours). The real price of the new model is
-resolution: its interface width ($W=\SI{0.15}{\mu m}$, band \SI{0.6}{\mu m}) is several times narrower than the earlier
-model's (band \SIrange{1.9}{5}{\mu m}), so a given sample needs several times more nodes in each direction.
+resolution: its interface width parameter $\varepsilon=\SI{0.106}{\mu m}$ is about 3 times smaller than in these two
+earlier runs (0.33 and \SI{0.39}{\mu m}, same definition), so a given sample needs about 3 times more nodes in each
+direction.
 
 \clearpage
 \onecolumn
