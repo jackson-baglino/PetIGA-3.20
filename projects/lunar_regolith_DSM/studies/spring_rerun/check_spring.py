@@ -39,15 +39,25 @@ from separation import check_start, run_W  # noqa: E402
 from stored_water import design  # noqa: E402
 
 
-def contract_module(run_folder):
-    hits = glob.glob(os.path.join(run_folder, "src", "generated", "gen_*_contract.py"))
-    model = None
+def contract_module(run_folder, checkout=None):
+    """The run's generated contract module: from <run>/src/generated, or (the HPC run script does not stage
+    src/generated) from --checkout, accepted only when that checkout's model file has the sha256 in gen_info.txt."""
+    model = sha = None
     for line in open(os.path.join(run_folder, "gen_info.txt")):
         if line.startswith("model "):
             model = line.split()[1]
-    path = next((h for h in hits if os.path.basename(h) == f"gen_{model}_contract.py"), None)
-    if path is None:
-        raise SystemExit(f"no contract module for model {model!r} in {run_folder}/src/generated")
+        if line.startswith("sha256 "):
+            sha = line.split()[1]
+    path = os.path.join(run_folder, "src", "generated", f"gen_{model}_contract.py")
+    if not os.path.isfile(path) and checkout:
+        import hashlib
+        mj = os.path.join(checkout, "scripts", "model_development", "codegen", "models", f"{model}.json")
+        got = hashlib.sha256(open(mj, "rb").read()).hexdigest()
+        if got != sha:
+            raise SystemExit(f"{mj}: sha256 {got[:12]} is not the run's model {sha[:12]}")
+        path = os.path.join(checkout, "src", "generated", f"gen_{model}_contract.py")
+    if not os.path.isfile(path):
+        raise SystemExit(f"no contract module for model {model!r} (give --checkout)")
     spec = importlib.util.spec_from_file_location("contract", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -72,6 +82,7 @@ def main(argv=None):
     ap.add_argument("--film-tol", type=float, default=0.05)
     ap.add_argument("--min-cover", type=float, default=1e-6)
     ap.add_argument("--separation-exempt", default=None, metavar="REASON")
+    ap.add_argument("--checkout", default=None, help="checkout whose model file matches the run's sha256 (gen_info.txt)")
     ap.add_argument("--every", type=int, default=1, help="check every k-th snapshot (the last is always checked)")
     a = ap.parse_args(argv)
     run = a.run_folder
@@ -80,7 +91,7 @@ def main(argv=None):
     W = run_W(run)
     Lx, Ly, Nx, Ny = float(opts["-Lx"]), float(opts["-Ly"]), int(opts["-Nx"]), int(opts["-Ny"])
     h = Lx / Nx
-    mod = contract_module(run)
+    mod = contract_module(run, a.checkout)
     par = run_params(run, mod)
     Bx, _, xq = design(Lx, Nx)
     By, _, yq = design(Ly, Ny)
