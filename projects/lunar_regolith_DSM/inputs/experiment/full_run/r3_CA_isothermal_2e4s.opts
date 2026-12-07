@@ -1,0 +1,11 @@
+# Run-3 moving contact line tests (2026-12-01): a 90 deg ice cap on a flat grain grows or shrinks at a vapor
+# saturation held on the top boundary (+-1e-3, set in tests_repair.json). Isothermal -20 C, alpha_c = 1e-3.
+# Kinetics with Gibbs-Thomson give a radius change of about +2.1 um (growth) and -3.4 um (shrinkage) in 2e4 s
+# (check_CA.py predicted_radius); tau_phi about 169 s, dtmax = 2 tau_phi.
+-temp -20.0
+-humidity 1.0
+-grad_temp0 0.0,0.0,0.0
+-t_final 2.0e4
+-dtmax 340.0
+-outp 0
+-n_out 21

@@ -1,0 +1,15 @@
+# Run-3 ice-grain contact tests: closed 24 x 14 um box, 240 x 140 quadratic elements, h = 0.1 um.
+# 242 x 142 nodes x 4 fields = 137456 unknowns on 2 ranks. A flat grain fills y < 4 um; ice on it from
+# setup_CA.py. Resolution (user, 2026-11-29): W = xi_g = 0.15 um gives 6.2 elements across the ice band
+# (0.05-0.95) and 6.9 across the wall band.
+-ic_type ice_slab
+-dim 2
+-Lx 2.4e-05
+-Ly 1.4e-05
+-Lz 0
+-Nx 240
+-Ny 140
+-Nz 1
+-periodic 0
+-eps 8.584e-7
+-delt_t 1.0e-5

@@ -1,0 +1,10 @@
+{
+ "comment": "Solver settings for the model that are not physics (codegen reads this next to the model file; the model file and its hash stay the agents'). newton_atol: per-field absolute Newton tolerances as residual DENSITIES; the driver multiplies each by sqrt(number of nodes) x element measure, so the same values serve 1D, 2D and 3D meshes (2026-12-01). They equal the 2026-11-29 absolute values (psi_s 1e-24, phi 1e-16, rho_v 1e-16, T_K 1e-11) on run 3's 2D water box, where sqrt(nodes) x measure = 3.0296e-12. A field also converges below 1e-5 of the first residual of a step (-gen_rtol_fields). Evidence: studies/run3_tests/results/R3W_conservation_2026-11-29.json; the 1D grain-vapor test RPD_atol. 2026-12-04: q_c (the field added by S200) gets phi's density, so it no longer falls back to the SNES defaults; rho_v (the water equation's row) 3.3e-07, 100 times tighter: on the rebuilt RP_W the default let the model's own stored water drift by 1.3 times the water that changed phase (6e-8 of the water), and only this tolerance removed it (stored water constant to 4e-22 kg/m; +10 % run time); studies/run3_tests/stored_water.py, drafts R3W_rtol, R3W_atolw.",
+ "newton_atol": {
+  "psi_s": 3.3e-13,
+  "phi": 3.3e-05,
+  "rho_v": 3.3e-07,
+  "T_K": 3.3,
+  "q_c": 3.3e-05
+ }
+}

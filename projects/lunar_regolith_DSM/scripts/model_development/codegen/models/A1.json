@@ -1,0 +1,88 @@
+{
+  "name": "A1",
+  "description": "The current two-phase model, Residual_A1 (src/assembly.c) with the laws of src/material_properties.c, written as data. The -decouple_phase_change switch, the wall, open-face and boundary terms are not included. T is in degrees Celsius.",
+  "compare_with": "A1",
+  "fields": [
+    {"name": "phi", "units": "1", "description": "ice phase field",
+     "test_range": [0.02, 0.98], "rate_scale": 1e-4,
+     "bounds": ["Max(phase_lo, 1 - phase_hi)", "Min(phase_hi, 1 - phase_lo)"]},
+    {"name": "T", "units": "K", "description": "temperature (degrees Celsius; differences in K)",
+     "test_range": ["temp0 - 1", "temp0 + 1"], "rate_scale": 1e-3},
+    {"name": "rho_v", "units": "kg/m^3", "description": "vapor density",
+     "test_range": ["0.9*rhovs0", "1.1*rhovs0"], "rate_scale": "1e-3*rhovs0"}
+  ],
+  "aux": [
+    {"name": "psi", "units": "1", "default": 1, "description": "grain indicator; A1 does not use it"}
+  ],
+  "params": [
+    {"name": "eps", "units": "m", "from": "eps"},
+    {"name": "mob_sub", "units": "m/s", "from": "mob_sub"},
+    {"name": "alph_sub", "units": "1/s", "from": "alph_sub"},
+    {"name": "rho_ice", "units": "kg/m^3", "from": "rho_ice"},
+    {"name": "rho_air", "units": "kg/m^3", "from": "rho_air"},
+    {"name": "cp_ice", "units": "J/(kg*K)", "from": "cp_ice"},
+    {"name": "cp_air", "units": "J/(kg*K)", "from": "cp_air"},
+    {"name": "thcond_ice", "units": "W/(m*K)", "from": "thcond_ice"},
+    {"name": "thcond_air", "units": "W/(m*K)", "from": "thcond_air"},
+    {"name": "lat_sub", "units": "J/kg", "from": "lat_sub"},
+    {"name": "dif_vap", "units": "m^2/s", "from": "dif_vap"},
+    {"name": "air_lim", "units": "1", "from": "air_lim"},
+    {"name": "xi_T", "units": "1", "from": "xi_T"},
+    {"name": "xi_v", "units": "1", "from": "xi_v"},
+    {"name": "phase_lo", "units": "1", "from": "phase_lo"},
+    {"name": "phase_hi", "units": "1", "from": "phase_hi"},
+    {"name": "temp0", "units": "K", "from": "temp0"},
+    {"name": "rhovs0", "units": "kg/m^3", "from": "rhovs0"},
+    {"name": "T_abs0", "units": "K", "value": 273.15, "description": "0 degC in K"},
+    {"name": "T_unit", "units": "K", "value": 1.0},
+    {"name": "P_unit", "units": "Pa", "value": 1.0},
+    {"name": "D_exp", "units": "1", "value": 1.81, "description": "VaporDiffus exponent"},
+    {"name": "P_atm", "units": "Pa", "value": 101325.0},
+    {"name": "b_vs", "units": "1", "value": 0.62},
+    {"name": "K0", "units": "K", "value": -5865.0},
+    {"name": "K1", "units": "1", "value": 22.24},
+    {"name": "K2", "units": "1/K", "value": 0.01375},
+    {"name": "K3", "units": "1/K^2", "value": -3.403e-5},
+    {"name": "K4", "units": "1/K^3", "value": 2.697e-8},
+    {"name": "K5", "units": "1", "value": 0.6918}
+  ],
+  "functions": [
+    {"name": "phi_c", "expr": "Min(Max(phi, 0), 1)", "description": "phi clamped to [0, 1]"},
+    {"name": "phi_ac", "expr": "Min(Max(1 - phi, 0), 1)", "description": "air fraction clamped to [0, 1]"},
+    {"name": "TK", "expr": "T + T_abs0"},
+    {"name": "k_th", "expr": "phi_c*thcond_ice + (1 - phi_c)*thcond_air", "description": "ThermalCond"},
+    {"name": "rho_cp", "expr": "(phi_c*rho_ice + (1 - phi_c)*rho_air)*(phi_c*cp_ice + (1 - phi_c)*cp_air)",
+     "description": "Density times HeatCap"},
+    {"name": "D_v", "expr": "dif_vap*(TK/T_abs0)**D_exp", "description": "VaporDiffus"},
+    {"name": "P_vs", "expr": "P_unit*exp(K0/TK + K1 + K2*TK + K3*TK**2 + K4*TK**3 + K5*log(TK/T_unit))",
+     "description": "saturation pressure over ice (RhoVS_I)"},
+    {"name": "rho_vs", "expr": "rho_air*b_vs*P_vs/(P_atm - P_vs)", "description": "RhoVS_I"},
+    {"name": "dwell", "expr": "phi_c*(1 - phi_c)*(1 - 2*phi_c)", "description": "DoubleWellDeriv"},
+    {"name": "phi_aef", "expr": "Max(phi_ac, air_lim)", "description": "air floor of the vapor row"}
+  ],
+  "equations": {
+    "phi": {
+      "F0": "phi_t + (3*mob_sub/eps)*dwell - (alph_sub/rho_ice)*phi_c**2*phi_ac**2*(rho_v - rho_vs)",
+      "F1": "3*mob_sub*eps*grad_phi_i"
+    },
+    "T": {
+      "F0": "rho_cp*T_t - xi_T*rho_ice*lat_sub*phi_t",
+      "F1": "xi_T*k_th*grad_T_i"
+    },
+    "rho_v": {
+      "F0": "phi_aef*rho_v_t + (xi_v*rho_ice - rho_v)*phi_t",
+      "F1": "xi_v*D_v*phi_aef*grad_rho_v_i"
+    }
+  },
+  "to_contract": {
+    "ice_fraction": "phi",
+    "gas_fraction": "1 - phi",
+    "T": "T",
+    "rho_v": "rho_v"
+  },
+  "from_contract": {
+    "phi": "ice_fraction",
+    "T": "T",
+    "rho_v": "rho_v"
+  }
+}

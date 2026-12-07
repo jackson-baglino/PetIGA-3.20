@@ -1,0 +1,265 @@
+{
+ "tests": [
+  {
+   "id": "G01",
+   "claim": "The generated A1 kernels equal Residual_A1 to round-off on a random state, and the generated Jacobian matches central finite differences in U, U_t and both.",
+   "runner": "solver",
+   "geometry": "sinterpair_2D_L120um_eps0.86um",
+   "experiment": "dtlad60_T-20_sealed_ac1e-3_dt2tau",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "A1",
+    "-test_generated",
+    "1"
+   ],
+   "ranks": 1,
+   "wall_minutes": 10,
+   "check": "check_selftest.py",
+   "check_args": [
+    "--residual-tol",
+    "1e-12",
+    "--jacobian-tol",
+    "1e-7"
+   ]
+  },
+  {
+   "id": "G02",
+   "claim": "The generated heat_psi Jacobian, with psi read from a file (2D, layered psi), matches central finite differences in U, U_t and both.",
+   "runner": "solver",
+   "geometry": "layers_2D_L10x100um_N4x2000",
+   "experiment": "steady_T-20_100s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "heat_psi",
+    "-psi_file",
+    "studies/codegen/tests/data/parallel_w0.5.dat",
+    "-test_generated",
+    "1"
+   ],
+   "ranks": 1,
+   "wall_minutes": 10,
+   "check": "check_selftest.py",
+   "check_args": [
+    "--jacobian-tol",
+    "1e-7"
+   ]
+  },
+  {
+   "id": "G04",
+   "claim": "A two-field test model unlike A1 and heat_psi (mixed form, grad psi, a coordinate, Min/Abs) runs through the same generic loop, and its Jacobian matches central finite differences in U, U_t and both.",
+   "runner": "solver",
+   "geometry": "layers_2D_L10x100um_N4x2000",
+   "experiment": "steady_T-20_100s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "check_two_field",
+    "-psi_file",
+    "studies/codegen/tests/data/parallel_w0.5.dat",
+    "-test_generated",
+    "1"
+   ],
+   "ranks": 1,
+   "wall_minutes": 10,
+   "check": "check_selftest.py",
+   "check_args": [
+    "--jacobian-tol",
+    "1e-7"
+   ]
+  },
+  {
+   "id": "G03",
+   "claim": "Regression: -test_derived 1 with the matched options still gives D1 = A1 to round-off and both Jacobians pass the finite-difference check (studies/derived_model/README.md).",
+   "runner": "solver",
+   "geometry": "sinterpair_2D_L120um_eps0.86um",
+   "experiment": "dtlad60_T-20_sealed_ac1e-3_dt2tau",
+   "flags": [
+    "-test_derived",
+    "1",
+    "-derived_cp_mix",
+    "0",
+    "-derived_frozen",
+    "1"
+   ],
+   "ranks": 1,
+   "wall_minutes": 10,
+   "check": "check_selftest.py",
+   "check_args": [
+    "--derived",
+    "--residual-tol",
+    "1e-12",
+    "--jacobian-tol",
+    "1e-7"
+   ]
+  },
+  {
+   "id": "L1",
+   "claim": "Series layers (1D), w = 1.0 um, started from a write_state.py state: k_eff from the flux equals the diffuse-psi harmonic mean to 1e-3; its error against the sharp series value is below 0.25 (independent quadrature predicts 0.220).",
+   "runner": "solver",
+   "geometry": "layers_1D_L100um_N2000",
+   "experiment": "steady_T-20_100s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "heat_psi",
+    "-psi_file",
+    "studies/codegen/tests/data/series_w1.0.dat",
+    "-gen_dirichlet",
+    "T:x0=-20.5,T:x1=-19.5",
+    "-initial_cond",
+    "studies/codegen/tests/data/state_series_linear.dat",
+    "-t_start",
+    "0",
+    "-dt_start",
+    "1e-4"
+   ],
+   "ranks": 1,
+   "wall_minutes": 10,
+   "check": "check_layered.py",
+   "check_args": [
+    "--case",
+    "series",
+    "--max-sharp-error",
+    "0.25"
+   ]
+  },
+  {
+   "id": "L2",
+   "claim": "Series layers (1D), w = 0.5 um: as L1; sharp error below 0.12 (quadrature predicts 0.099).",
+   "runner": "solver",
+   "geometry": "layers_1D_L100um_N2000",
+   "experiment": "steady_T-20_100s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "heat_psi",
+    "-psi_file",
+    "studies/codegen/tests/data/series_w0.5.dat",
+    "-gen_dirichlet",
+    "T:x0=-20.5,T:x1=-19.5"
+   ],
+   "ranks": 1,
+   "wall_minutes": 10,
+   "check": "check_layered.py",
+   "check_args": [
+    "--case",
+    "series",
+    "--max-sharp-error",
+    "0.12"
+   ]
+  },
+  {
+   "id": "L3",
+   "claim": "Parallel layers (2D), w = 1.0 um: k_eff equals the arithmetic mean to 1e-3 (quadrature predicts 5e-13).",
+   "runner": "solver",
+   "geometry": "layers_2D_L10x100um_N4x2000",
+   "experiment": "steady_T-20_100s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "heat_psi",
+    "-psi_file",
+    "studies/codegen/tests/data/parallel_w1.0.dat",
+    "-gen_dirichlet",
+    "T:x0=-20.5,T:x1=-19.5"
+   ],
+   "ranks": 1,
+   "wall_minutes": 10,
+   "check": "check_layered.py",
+   "check_args": [
+    "--case",
+    "parallel",
+    "--max-sharp-error",
+    "1e-3"
+   ]
+  },
+  {
+   "id": "L4",
+   "claim": "Parallel layers (2D), w = 0.5 um: as L3.",
+   "runner": "solver",
+   "geometry": "layers_2D_L10x100um_N4x2000",
+   "experiment": "steady_T-20_100s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "heat_psi",
+    "-psi_file",
+    "studies/codegen/tests/data/parallel_w0.5.dat",
+    "-gen_dirichlet",
+    "T:x0=-20.5,T:x1=-19.5"
+   ],
+   "ranks": 1,
+   "wall_minutes": 10,
+   "check": "check_layered.py",
+   "check_args": [
+    "--case",
+    "parallel",
+    "--max-sharp-error",
+    "1e-3"
+   ]
+  },
+  {
+   "id": "L5",
+   "claim": "Control: series case with the psi weighting removed (k_grain = k_pore = 0.02): misses the sharp and the psi-weighted series result by more than 10 %.",
+   "runner": "solver",
+   "geometry": "layers_1D_L100um_N2000",
+   "experiment": "steady_T-20_100s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "heat_psi",
+    "-psi_file",
+    "studies/codegen/tests/data/series_w1.0.dat",
+    "-gen_dirichlet",
+    "T:x0=-20.5,T:x1=-19.5",
+    "-gen_k_grain",
+    "0.02"
+   ],
+   "ranks": 1,
+   "wall_minutes": 10,
+   "check": "check_layered.py",
+   "check_args": [
+    "--case",
+    "series",
+    "--expect-fail"
+   ]
+  },
+  {
+   "id": "L6",
+   "claim": "Control: parallel case with the psi weighting removed (k_grain = k_pore = 0.02): misses the arithmetic mean by more than 10 %.",
+   "runner": "solver",
+   "geometry": "layers_2D_L10x100um_N4x2000",
+   "experiment": "steady_T-20_100s",
+   "flags": [
+    "-residual_model",
+    "generated",
+    "-generated_model",
+    "heat_psi",
+    "-psi_file",
+    "studies/codegen/tests/data/parallel_w1.0.dat",
+    "-gen_dirichlet",
+    "T:x0=-20.5,T:x1=-19.5",
+    "-gen_k_grain",
+    "0.02"
+   ],
+   "ranks": 1,
+   "wall_minutes": 10,
+   "check": "check_layered.py",
+   "check_args": [
+    "--case",
+    "parallel",
+    "--expect-fail"
+   ]
+  }
+ ]
+}

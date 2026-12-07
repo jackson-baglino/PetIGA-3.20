@@ -49,7 +49,8 @@ CFLAGS = $(OPT_FLAGS) $(WARN_FLAGS) $(INCLUDES) -MMD -MP
 ###############################################################################
 # Source and object files
 ###############################################################################
-SRCS := $(wildcard src/*.c)
+# src/generated/: models compiled from model.json by scripts/model_development/codegen/codegen.py
+SRCS := $(wildcard src/*.c) $(wildcard src/generated/*.c)
 OBJS := $(patsubst src/%.c, obj/%.o, $(SRCS))
 DEPS := $(OBJS:.o=.d)
 
@@ -57,7 +58,7 @@ DEPS := $(OBJS:.o=.d)
 # Build rules
 ###############################################################################
 obj/%.o: src/%.c
-	@mkdir -p obj
+	@mkdir -p $(dir $@)
 	$(PCC) $(CFLAGS) -c $< -o $@
 
 $(TARGETS): $(OBJS)

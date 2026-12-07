@@ -1,0 +1,27 @@
+{
+  "name": "check_two_field",
+  "description": "Not a physical model: a two-field Cahn-Hilliard-like system that exercises what A1 and heat_psi do not (two fields in a mixed form, grad psi, a coordinate, Min and Abs, F1 as a list, a param from the solver). Used only by -test_generated (studies/codegen/README.md).",
+  "fields": [
+    {"name": "c", "units": "1", "test_range": [0.1, 0.9], "rate_scale": 1e-3},
+    {"name": "w", "units": "J/m^3", "test_range": [-1.0, 1.0], "rate_scale": 0.0}
+  ],
+  "aux": [
+    {"name": "psi", "units": "1", "default": 1}
+  ],
+  "params": [
+    {"name": "M", "units": "m^5/(J*s)", "value": 1.0e-18},
+    {"name": "A", "units": "J/m^3", "value": 1.0e3},
+    {"name": "eps", "units": "m", "from": "eps"},
+    {"name": "beta", "units": "1/(m*s)", "value": 10.0},
+    {"name": "D_psi", "units": "m^2/s", "value": 1.0e-12}
+  ],
+  "functions": [
+    {"name": "mob", "expr": "M*Min(Abs(c), 1)*(1 + psi)"}
+  ],
+  "equations": {
+    "c": {"F0": "psi*c_t + beta*x*c*(1 - c)", "F1": ["mob*grad_w_x + D_psi*c*grad_psi_x", "mob*grad_w_y + D_psi*c*grad_psi_y"]},
+    "w": {"F0": "w - A*(c**3 - c)", "F1x": "-A*eps**2*grad_c_x", "F1y": "-A*eps**2*grad_c_y"}
+  },
+  "to_contract": {"ice_fraction": "psi*c", "gas_fraction": "psi*(1 - c)", "T": "0", "rho_v": "0"},
+  "from_contract": {"c": "ice_fraction/psi", "w": "0"}
+}

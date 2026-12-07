@@ -1,0 +1,10 @@
+# Run-3 Gibbs-Thomson test at -60 C: closed box, one ice disk, isothermal. rho_vs(-20 C)/rho_vs(-60 C) = 80.3
+# and the phase-field relaxation time scales with 1/(rho_vs d0) (S041), so the -20 C run's 2e4 s becomes
+# ~1.4e+06 s here; t_final and dtmax are scaled by 68.
+-temp -60.0
+-humidity 1.0
+-grad_temp0 0.0,0.0,0.0
+-t_final 1.353e+06
+-dtmax 6.765e+04
+-outp 0
+-n_out 11

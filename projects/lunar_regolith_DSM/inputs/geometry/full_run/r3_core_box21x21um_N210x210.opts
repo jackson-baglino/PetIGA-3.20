@@ -1,0 +1,14 @@
+# Run-3 single-core test (setup_cores.py --single): closed 21 x 21 um box, 210 x 210 quadratic elements, h = 0.1 um.
+# 212 x 212 nodes x 4 fields = 179776 unknowns on 4 ranks (44.9k per rank). One ice grain (radius 6.25 um) around one
+# sediment core (radius 3 um), centered. W = 0.15 um gives 6.2 elements across the ice band (0.05-0.95).
+-ic_type ice_slab
+-dim 2
+-Lx 2.1e-05
+-Ly 2.1e-05
+-Lz 0
+-Nx 210
+-Ny 210
+-Nz 1
+-periodic 0
+-eps 8.584e-7
+-delt_t 1.0e-5

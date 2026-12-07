@@ -1,0 +1,11 @@
+# Run-3 tests W and E: closed box, isothermal start at -20 C. The gas starts at 20 % of saturation and
+# reaches it by exchange with the ice in ~ (gas area / ice perimeter) beta_sub ~ 2e-4 s at alpha_c = 1e-3
+# (run 2's W1 estimate); 20 s leaves the ice shape nearly unchanged. alpha_c, theta and the resolution
+# lengths are set with -gen_ options in tests.json (run 3's model reads no solver value but temp0).
+-temp -20.0
+-humidity 1.0
+-grad_temp0 0.0,0.0,0.0
+-t_final 20.0
+-dtmax 2.0
+-outp 0
+-n_out 11
