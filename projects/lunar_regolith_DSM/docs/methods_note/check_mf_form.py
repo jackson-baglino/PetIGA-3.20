@@ -112,6 +112,49 @@ def main(argv=None):
           "; equals (1 - tanh(x/(sqrt2 W)))/2:", sp.simplify(prof - (1 - sp.tanh(x / (sp.sqrt(2) * W))) / 2) == 0)
     ok &= res == 0
 
+    # Free-energy form (added 2026-12-07): Eq. (2) writes the phi equation as -M_0 dF/dphi + 3 M_0 eps div k_phi + ...
+    # with F = int { S_g [3 f/eps + (3 eps/2)|grad phi|^2] + |grad S_g|_delta f_w } and f = phi^2(1-phi)^2/2,
+    # f_w = -(cos theta/2) phi^2 (3 - 2 phi). Its variational derivative (Euler-Lagrange, 2D; |grad S_g|_delta is fixed
+    # data) must give the bracket checked against the model above.
+    xx, yy = S("x"), S("y")
+    ph, Sgf, Gd = sp.Function("phi")(xx, yy), sp.Function("S_g")(xx, yy), sp.Function("G_d")(xx, yy)
+    fdw = ph ** 2 * (1 - ph) ** 2 / 2
+    fw = -sp.cos(theta) / 2 * ph ** 2 * (3 - 2 * ph)
+    dens = Sgf * (3 / eps * fdw + 3 * eps / 2 * (sp.diff(ph, xx) ** 2 + sp.diff(ph, yy) ** 2)) + Gd * fw
+    (el,) = sp.calculus.euler.euler_equations(dens, [ph], [xx, yy])
+    dF = el.lhs   # euler_equations returns dL/dphi - div(dL/dgrad phi) = 0
+    bracket = 3 * M0 * (eps * (sp.diff(Sgf * sp.diff(ph, xx), xx) + sp.diff(Sgf * sp.diff(ph, yy), yy))
+                        - Sgf / eps * ph * (1 - ph) * (1 - 2 * ph) + sp.cos(theta) * ph * (1 - ph) * Gd)
+    dfe = sp.simplify(sp.expand(-M0 * dF - bracket))
+    print("-M_0 dF/dphi - 3 M_0 [eps div(S_g grad phi) - (S_g/eps) phi(1-phi)(1-2phi) + cos th phi(1-phi)|grad S_g|_d] =",
+          dfe)
+    ok &= dfe == 0
+    # a flat interface carries F = 1/2 per unit area (so F is the free energy in units of 2 gamma)
+    pr = sp.Symbol("p")
+    e1 = sp.simplify(sp.integrate((3 / eps * pr ** 2 * (1 - pr) ** 2 / 2 + 3 * eps / 2 * (pr * (1 - pr) / eps) ** 2)
+                                  * eps / (pr * (1 - pr)), (pr, 0, 1)))
+    print("flat-interface free energy per unit area:", e1)
+    ok &= e1 == sp.Rational(1, 2)
+    # Young's law: f_w(1) - f_w(0) = -cos(theta)/2 = (gamma_gi - gamma_gv)/(2 gamma)
+    jump = sp.simplify(fw.subs(ph, 1) - fw.subs(ph, 0))
+    print("f_w(1) - f_w(0) =", jump)
+    ok &= sp.simplify(jump + sp.cos(theta) / 2) == 0
+    # previous model, wall faces: natural condition 3 eps dphi/dn + f_w'(phi) = 0  <=>  eps dphi/dn = cos th phi(1-phi)
+    q = sp.Symbol("q")
+    wall = sp.simplify(-sp.diff(fw.subs(ph, q), q) / 3 - sp.cos(theta) * q * (1 - q))
+    print("previous model wall condition, eps dphi/dn - cos th phi(1-phi) =", wall)
+    ok &= wall == 0
+    # previous model, vapor (xi_v = 1, no floor): (1-phi) rho_v_t = div((1-phi) D grad rho_v) - (rho_i - rho_v) phi_t
+    # equals d/dt[rho_i phi + rho_v (1-phi)] = div((1-phi) D grad rho_v)
+    tt = S("t")
+    pt, rv = sp.Function("phi")(tt), sp.Function("rho_v")(tt)
+    Dv = S("divflux")
+    old = (1 - pt) * sp.diff(rv, tt) - Dv + (rho_i - rv) * sp.diff(pt, tt)
+    new = sp.diff(rho_i * pt + rv * (1 - pt), tt) - Dv
+    dv = sp.simplify(old - new)
+    print("previous vapor equation - conservation form =", dv)
+    ok &= dv == 0
+
     # parameter relations, with the model's lam_c and tau_phi (Q kept as a symbol)
     d0, beta_hk, a_e, D_v, Q = S("d_0"), S("beta_sub"), S("a_e"), S("D_v"), S("Q_s")
     lam_model = sp.sympify(F["lam_c"]["expr"])

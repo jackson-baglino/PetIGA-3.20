@@ -38,7 +38,7 @@ plt.rcParams.update({"font.size": 7.5, "axes.titlesize": 7.5, "axes.labelsize": 
                      "ytick.labelsize": 7, "legend.fontsize": 7, "font.family": "serif"})
 SED_RGB, ICE_RGB = "#8a7a63", "#cfe8f5"
 Y_LINE = 43.75e-6
-FIG_H, HS_OUTER, HS_TOP, TOP = 4.15, 0.36, 0.62, 0.955  # figure height (in) and spacing; check_layout() judges them
+FIG_H, HS_OUTER, HS_TOP, TOP, RIGHT = 3.65, 0.42, 0.15, 0.955, 0.84  # figure size and spacing; check_layout() judges them
 
 
 def contract_module(run, checkout):
@@ -134,12 +134,13 @@ def main(argv=None):
     tend_h = B["summary"]["t_end_s"] / 3600
 
     fig = plt.figure(figsize=(3.4, FIG_H))
-    outer = fig.add_gridspec(2, 1, height_ratios=[1.0, 0.44], hspace=HS_OUTER,
-                             left=0.185, right=0.975, top=TOP, bottom=0.095)
-    gt = outer[0].subgridspec(2, 2, height_ratios=[1.0, 0.045], hspace=HS_TOP, wspace=0.5)
-    gb = outer[1].subgridspec(1, 2, wspace=0.5)
+    outer = fig.add_gridspec(2, 1, height_ratios=[1.0, 0.5], hspace=HS_OUTER,
+                             left=0.185, right=RIGHT, top=TOP, bottom=0.115)
+    # maps side by side with a vertical colorbar on the right (saves the height of a horizontal colorbar row)
+    gt = outer[0].subgridspec(1, 3, width_ratios=[1.0, 1.0, 0.07], wspace=HS_TOP)
+    gb = outer[1].subgridspec(1, 2, wspace=0.62)
     top = [fig.add_subplot(gt[0, 0]), fig.add_subplot(gt[0, 1])]
-    cax = fig.add_subplot(gt[1, :])
+    cax = fig.add_subplot(gt[0, 2])
     axc, axd = fig.add_subplot(gb[0, 0]), fig.add_subplot(gb[0, 1])
 
     data = [phases(f, mesh) for f in (first, last)]
@@ -159,10 +160,11 @@ def main(argv=None):
         ax.set_xlabel(r"$x$ ($\mu$m)")
         ax.set_title(f"{lab} $t$ = {t:.0f} h", loc="left")
     top[0].set_ylabel(r"$y$ ($\mu$m)")
-    cb = fig.colorbar(m, cax=cax, orientation="horizontal")
-    cb.set_label(r"gas supersaturation $\rho_v/\rho_{vs}-1$")
+    top[1].tick_params(labelleft=False)
+    cb = fig.colorbar(m, cax=cax, orientation="vertical")
+    cb.set_label(r"$U=\rho_v/\rho_{vs}-1$")
     cb.formatter.set_powerlimits((-2, 2))
-    cb.ax.xaxis.get_offset_text().set_fontsize(7)
+    cb.ax.yaxis.get_offset_text().set_fontsize(7)
 
     # (c) gas fraction along the line, from the B-spline fields and the run's contract map
     xs = np.linspace(0, Lx, 6251)
@@ -203,12 +205,12 @@ def main(argv=None):
     axd.set_xlabel(r"$t$ (h)")
     axd.set_ylabel(r"water ($\mu$g m$^{-1}$)")
     axd.set_xlim(0, tend_h)
-    ytop = max(lost.max(), out.max()) * 1.75
+    ytop = max(lost.max(), out.max()) * 2.2
     axd.set_ylim(0, ytop)
-    axd.set_yticks(np.arange(0, ytop, 20))
+    axd.set_yticks(np.arange(0, ytop, 40))
     axd.set_xticks([0, 12, 24])
     axd.set_title("(d)", loc="left")
-    axd.legend(loc="upper left", frameon=False, handlelength=1.5, fontsize=7, borderaxespad=0.2)
+    axd.legend(loc="upper left", frameon=False, handlelength=1.2, handletextpad=0.4, labelspacing=0.15, fontsize=7, borderaxespad=0.15)
     check_layout(fig)
     fig.savefig(a.out, dpi=400)
     fig.savefig(re.sub(r"\.pdf$", ".png", a.out), dpi=300)
