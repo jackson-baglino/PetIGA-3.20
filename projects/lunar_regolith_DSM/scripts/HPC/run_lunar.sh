@@ -442,6 +442,13 @@ copy_source_code() {
 
     [ -d "$PROJECT_ROOT/include" ] && cp -r "$PROJECT_ROOT/include" "$src_dest/" && found=1
 
+    # Generated model kernels (src/generated/, written by codegen.py from a model.json): a generated-model run cannot
+    # be rebuilt or post-processed from its folder without them. Same rule as scripts/Studio/run_lunar.sh.
+    if [ -d "$SRC_DIR/generated" ]; then
+        cp -r "$SRC_DIR/generated" "$src_dest/"
+        rm -rf "$src_dest/generated/__pycache__"
+    fi
+
     for mf in makefile Makefile; do
         if [ -f "$PROJECT_ROOT/$mf" ]; then
             cp "$PROJECT_ROOT/$mf" "$src_dest/"
