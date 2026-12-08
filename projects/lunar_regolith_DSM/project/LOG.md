@@ -2,6 +2,28 @@
 
 Newest first. One entry per session: done, remaining, bottlenecks.
 
+## 2026-12-07 to 2026-12-08: minimal movie of the spring run on run 3's model
+
+- Session: 4e213c41-54e2-4dea-843e-06ecb9998aa8
+- Done:
+  - Rewrote `postprocess/make_movie_generated.py` (commits c0d7a77d, 28364edf, 5545f076): a flat matplotlib
+    movie with no title or legend boxes. Ice in cmocean ice on [0, 1], vapor supersaturation in ppm in cmocean
+    balance (symmetric about saturation), sediment fraction $1 - \psi$ in cmocean turbid on [0, 1], three color
+    bars, a 10 µm scale bar, time, mean temperature, and the wall conditions read from the job log's
+    `-gen_dirichlet` flags.
+  - Fixed a wrong vapor color: the old default saturation law was the hand-written solver's, 4 % above the
+    ideal-gas law of run 3's generated models, so the old movie showed a flat 4.2 % supersaturation. The ideal
+    law is now the default and is checked against the saturated wall value (difference 1e-11).
+  - One screen pixel per mesh node (626 x 1251), no smoothing; a check on the first frame compares the drawn
+    field with the data pixel for pixel. A layout check stops the render on any overlap.
+  - Movie: `~/SimulationResults/lunar_regolith_DSM/batch_2026-12-06__15.51.13_spring_r3/r3_spring_cores_62.5x125um_N625x1250__r3_spring_dirichlet_24h/plots/spring_movie.mp4`
+    (the old `spring_rerun_lowres.mp4` is kept beside it).
+- Remaining:
+  - The user to look at the movie; open options: a yuv444p copy (`--pix-fmt yuv444p`, full color resolution,
+    not playable in QuickTime or Keynote), a wider vapor scale (`--ppm-max 30`) to resolve the early neck
+    (down to -31 ppm in the first hours), a thin ice outline if ice and saturated gas blend.
+- Bottlenecks: none.
+
 ## 2026-11-17 to 2026-11-19: beth-mathematician built; blind rederivation T04–T07; D1 residual; Lab Report 3 submitted
 
 - Session: 4f8c37ed-617a-4f5b-bc89-7897ae2cdf54
