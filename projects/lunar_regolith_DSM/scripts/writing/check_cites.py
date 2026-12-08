@@ -10,6 +10,8 @@ The ledger (YAML) has one entry per use of a citation:
       page: 7                           # PDF page of the quote
       quote: "verbatim words from that page"
       note: "why there is no quote"     # required when paper, page or quote is missing
+      abstract: "arxiv:2503.13657"      # instead of paper/page: the quote is in the published abstract
+                                        # (arxiv:<id> from the arXiv API, or doi:<doi> from Crossref)
 
 Fails (exit 1) on:
   - a \\cite key that is not in the .bib;
@@ -17,7 +19,9 @@ Fails (exit 1) on:
   - a ledger entry whose sentence is not found in the document (stale ledger);
   - a ledger quote not found on its page (library_search.quote_on_page, verbatim after case and
     whitespace normalization; no model call);
-  - a ledger entry with neither a full quote (paper, page, quote) nor a note;
+  - a ledger quote marked `abstract` that is not in that abstract (fetched from arXiv or Crossref; with
+    --no-network these are reported, not checked);
+  - a ledger entry with neither a full quote (paper, page, quote), an abstract quote, nor a note;
   - with --crossref: a DOI that Crossref does not know, or whose title or year differs from the .bib.
 Reports, without failing: .bib entries never cited, .bib entries without a DOI, ledger entries
 without a quote (their note is shown; a person checks them).
@@ -48,7 +52,8 @@ LEDGER_SCHEMA = {
     "items": {"type": "object", "required": ["key", "sentence"], "additionalProperties": False,
               "properties": {"key": {"type": "string"}, "sentence": {"type": "string"},
                              "paper": {"type": "string"}, "page": {"type": "integer"},
-                             "quote": {"type": "string"}, "note": {"type": "string"}}},
+                             "quote": {"type": "string"}, "note": {"type": "string"},
+                             "abstract": {"type": "string"}}},
 }
 
 
@@ -134,7 +139,21 @@ def fetch_crossref(doi):
         return json.load(r)["message"]
 
 
-def check(texts, bib, ledger, quote_fn=None, crossref_fn=None):
+def fetch_abstract(ref):
+    """Plain text of a published abstract: 'arxiv:<id>' (arXiv API) or 'doi:<doi>' (Crossref, JATS tags removed)."""
+    kind, _, ident = ref.partition(":")
+    if kind == "arxiv":
+        url = "https://export.arxiv.org/api/query?id_list=" + urllib.parse.quote(ident)
+        with urllib.request.urlopen(url, timeout=20) as r:
+            m = re.search(r"<summary>(.*?)</summary>", r.read().decode(), re.S)
+        return m.group(1) if m else ""
+    if kind == "doi":
+        m = fetch_crossref(ident)
+        return re.sub(r"<[^>]+>", " ", m.get("abstract") or "")
+    raise ValueError(f"abstract source {ref!r}: use arxiv:<id> or doi:<doi>")
+
+
+def check(texts, bib, ledger, quote_fn=None, crossref_fn=None, abstract_fn=None):
     """texts: {name: tex}. Returns {"fail": [...], "warn": [...], "counts": {...}}."""
     from agentlib import validate
     fail, warn = [], []
@@ -158,6 +177,12 @@ def check(texts, bib, ledger, quote_fn=None, crossref_fn=None):
         elif not any(norm(e["sentence"]) in s for s in all_sentences):
             fail.append(f"ledger {e['key']}: sentence {e['sentence']!r} is not in the document (stale entry)")
         full = all(e.get(k) not in (None, "") for k in ("paper", "page", "quote"))
+        if e.get("abstract") and e.get("quote"):
+            if abstract_fn is None:
+                warn.append(f"ledger {e['key']}: abstract quote not checked (no network)")
+            elif norm(e["quote"]) not in norm(abstract_fn(e["abstract"])):
+                fail.append(f"ledger {e['key']}: quote not found in the abstract {e['abstract']}")
+            continue
         if full and quote_fn is not None:
             if not quote_fn(e["quote"], e["paper"], e["page"]):
                 fail.append(f"ledger {e['key']}: quote not found on {e['paper']} page {e['page']}")
@@ -188,6 +213,7 @@ def main(argv=None):
     ap.add_argument("--index", default=str(DEFAULT_INDEX))
     ap.add_argument("--crossref", action="store_true", help="check DOIs on Crossref (network)")
     ap.add_argument("--no-quotes", action="store_true", help="skip the quote check (no library index)")
+    ap.add_argument("--no-network", action="store_true", help="do not fetch abstracts")
     a = ap.parse_args(argv)
     texts = {f: Path(f).read_text() for f in a.tex}
     bib = parse_bib(Path(a.bib).read_text())
@@ -202,7 +228,8 @@ def main(argv=None):
             return quote_on_page(index, text, paper, int(page))["found"]
     print(f"check_cites: tex {', '.join(a.tex)}; bib {a.bib}; ledger {a.ledger}; "
           f"quotes {'off' if a.no_quotes else a.index}; Crossref {'on' if a.crossref else 'off'}")
-    r = check(texts, bib, ledger, quote_fn, fetch_crossref if a.crossref else None)
+    r = check(texts, bib, ledger, quote_fn, fetch_crossref if a.crossref else None,
+              None if a.no_network else fetch_abstract)
     print(f"  {r['counts']}")
     for f in r["fail"]:
         print("  FAIL " + f)

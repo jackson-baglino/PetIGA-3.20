@@ -70,6 +70,37 @@ def mark_evidence(t, token=EVIDENCE_TOKEN):
     return t
 
 
+def _balanced(t, i):
+    """Index just past the brace group that opens at t[i] == '{' (nested braces allowed)."""
+    depth = 0
+    for j in range(i, len(t)):
+        depth += {"{": 1, "}": -1}.get(t[j], 0)
+        if depth == 0:
+            return j + 1
+    return len(t)
+
+
+def _blank_tabular_specs(t):
+    """Blank \\begin{tabular}{spec}, \\begin{tabular*}{width}{spec} and \\begin{tabularx}{width}{spec}, nested braces
+    included (p{0.2\\columnwidth})."""
+    out, pos = [], 0
+    for m in re.finditer(r"\\begin\{(tabular\*?|tabularx)\}", t):
+        if m.start() < pos:
+            continue
+        j = m.end()
+        groups = 2 if m.group(1) in ("tabular*", "tabularx") else 1
+        for _ in range(groups):
+            while j < len(t) and t[j] in " \n":
+                j += 1
+            if j < len(t) and t[j] == "{":
+                j = _balanced(t, j)
+        out.append(t[pos:m.start()])
+        out.append(re.sub(r"[^\n]", " ", t[m.start():j]))
+        pos = j
+    out.append(t[pos:])
+    return "".join(out)
+
+
 def prose(t):
     """Body text with non-prose blanked out (math, references, macros that carry checked values)."""
     t = blank_math(t)
@@ -79,7 +110,7 @@ def prose(t):
     t = re.sub(r"\\(?:eq|auto|page|c|C)?ref\{[^}]*\}", _blank, t)
     t = re.sub(r"\\(?:label|url|href|input|include|includegraphics|bibliographystyle)(?:\[[^\]]*\])?\{[^}]*\}",
                _blank, t)
-    t = re.sub(r"\\begin\{tabular\*?\}(?:\{[^}]*\})?\{[^}]*\}", _blank, t)
+    t = _blank_tabular_specs(t)
     t = re.sub(r"\\(?:begin|end)\{[^}]*\}(?:\[[^\]]*\])?", _blank, t)
     t = re.sub(r"\\(?:vspace|hspace|setlength|addtolength|resizebox)\*?(?:\{[^}]*\}){1,2}", _blank, t)
     t = re.sub(r"\[(?:width|height|scale|angle|trim)=[^\]]*\]", _blank, t)

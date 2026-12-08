@@ -47,6 +47,12 @@ class Texlib(unittest.TestCase):
         self.assertEqual(p.count("\n"), t.count("\n"))
         self.assertNotRegex(p, r"\d")
 
+    def test_tabular_spec_with_nested_braces(self):
+        t = "\\begin{tabular}{p{0.2\\columnwidth}p{0.4\\columnwidth}}\nA & 7 \\\\\n\\end{tabular}"
+        p = texlib.prose(t)
+        self.assertNotIn("0.2", p)
+        self.assertIn("7", p)               # numbers in cells are still prose
+
     def test_paragraph_tags(self):
         paras = texlib.paragraphs(DOC)
         self.assertEqual(set(paras), {"intro-problem", "intro-goal"})
@@ -176,6 +182,14 @@ class Cites(unittest.TestCase):
                                   "year={2009} }\n")
         self.assertEqual(b["x"], {"type": "article", "doi": "10.4310/a.b",
                                   "title": "Solving PDEs in complex geometries", "year": "2009"})
+
+    def test_abstract_quote(self):
+        led = self.ledger(paper=None, page=None, quote="dry snow metamorphism", abstract="arxiv:0000.00000")
+        ok = check_cites.check({"d.tex": DOC}, check_cites.parse_bib(BIB), led, None, None,
+                               lambda ref: "A model of Dry  Snow metamorphism.")
+        self.assertEqual(ok["fail"], [])
+        bad = check_cites.check({"d.tex": DOC}, check_cites.parse_bib(BIB), led, None, None, lambda ref: "other text")
+        self.assertTrue(any("not found in the abstract" in f for f in bad["fail"]))
 
     def test_crossref_mismatch(self):
         fake = {"title": ["Something else entirely"], "issued": {"date-parts": [[2011]]}}

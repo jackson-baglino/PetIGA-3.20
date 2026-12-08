@@ -117,3 +117,5 @@ runs/literature-review/p1-dev/
 
 # daphne-writer: the current work order and its stop counter (per session, not a record)
 .claude/agents/daphne-writer/current/
+# final-report drafts are course material (CLAUDE.local.md: never committed); keep the run folder local
+runs/daphne-writer/final-report/
