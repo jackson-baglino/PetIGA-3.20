@@ -2,6 +2,41 @@
 
 Newest first. One entry per session: done, remaining, bottlenecks.
 
+## 2026-12-07 to 2026-12-08: methods note for the advisor; new model merged into main; branch cleanup
+
+- Session: 27eb06f3-91f0-4977-9b48-9acf85c38731
+- Done:
+  - Methods note (`docs/methods_note/`): two pages plus a bibliography page, written in Moure and Fu's variables
+    ($M_0$, $\alpha_{sub}$, $\varepsilon$) as a free energy, with the previous two-phase model's equations beside each
+    new one. Checked three times by memoryless critics (two fact-checks, one against the generated C code that ran);
+    `check_mf_form.py` checks every equation against the model file and the free-energy form. PDF in the iCloud
+    research folder, `Notes/2026-12-07_methods_note.pdf`.
+  - Both run scripts copy `src/generated/` into each run folder (the spring run's folder lacked its kernel).
+  - The new model is on `main`: `fullrun/code` and `fullrun/spring` merged in a separate worktree, then `main`
+    fast-forwarded. Verified: build; codegen, preprocessing, flowchart, units and literature-review suites pass
+    (the agent-toolkit suite has the one failure `main` already had: an out-of-date `velma-mathematician`
+    README); the locked diffusion-in-series test passed; one 200 s run of the existing model with default options
+    finished. The existing model's code path is unchanged except two dispatch lines behind `-residual_model`.
+  - `studies/full_run/data/` (generated test and spring inputs, 130 MB) copied into the main checkout and ignored.
+  - All worktrees removed; 15 local branches deleted. Every tip is in `main` or an `archive/2026-12/<branch>` tag
+    (tags local only). The unfinished rename of `lunar_cryosuction` is kept in `archive/2026-12/worktree-rename-iceh`.
+  - Reorganization plan approved: `~/.claude/plans/quiet-prancing-aurora.md` (names `enceladus_keff`,
+    `lunar_ice_harvesting`, `lunar_ice_sediment`; code renames after December 9; finished batches to Seagate;
+    iCloud for documents only).
+- Remaining:
+  1. Push: `main` (53 commits ahead of `origin`), the tags `archive/2026-12/*` and `archive/2026-10-21/feat-diag-air-film`,
+     and delete `fullrun/code`, `fullrun/spring`, `feat/derived-residual` on `origin`. The user stopped this push on
+     2026-12-08; ask before running it.
+  2. Plan steps on results and Seagate (rename `~/SimulationResults` folders with old names as links; archive
+     finished batches): needs the user's list of finished November ice-harvesting batches; each move needs approval.
+  3. After December 9: code folder renames, iCloud reorganization (plan, Phase B).
+  4. The course mirror (`scripts/sync_course.sh`) was not run for these commits.
+  5. `studies/run3_tests/tests_repair.json`: the 60° and 120° test claims still say $\alpha_c = 1$ and 2e4 s (list is
+     locked; the user decides).
+  6. Twelve older tags were never pushed to `origin` (listed by `comm` of local and remote tags).
+- Bottlenecks: auto mode blocks folder removals and moves, so each needs the user's approval; another session
+  commits to `main` in the same checkout, so merges are done in a worktree and fast-forwarded.
+
 ## 2026-12-07 to 2026-12-08: minimal movie of the spring run on run 3's model
 
 - Session: 4e213c41-54e2-4dea-843e-06ecb9998aa8
