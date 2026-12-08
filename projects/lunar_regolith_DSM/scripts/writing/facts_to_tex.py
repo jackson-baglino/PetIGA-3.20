@@ -4,8 +4,10 @@
     facts_to_tex.py <facts.json> <facts.tex>
 
 facts.json maps key -> {"value": <as printed>, "source": <file and field>} (the
-pattern of the course lab reports' facts.py). Other top-level keys whose value is
-not such an object (for example "missing") are skipped and reported.
+pattern of the course lab reports' facts.py), either at the top level or under a
+"facts" key. Other top-level keys whose value is not such an object (for example
+"missing") are skipped and reported. An optional "tex" field gives the LaTeX form
+verbatim (for a value with math in it); otherwise the value is escaped.
 
 The output defines \\Fact{key}. An unknown key stops the LaTeX build with an error
 that names the key, so a typo cannot print an empty number. Each value is written
@@ -19,15 +21,22 @@ from pathlib import Path
 
 KEY = re.compile(r"^[A-Za-z0-9_]+$")
 ESC = {"%": r"\%", "&": r"\&", "#": r"\#", "_": r"\_"}
+UNICODE = {"\u2212": r"\ensuremath{-}", "\u00d7": r"\ensuremath{\times}", "\u2009": r"\,", "\u00b0": r"\ensuremath{^\circ}",
+           "\u00b5": r"\ensuremath{\mu}", "\u2013": "--", "\u2014": "---"}
 
 
 def escape(value):
-    return re.sub(r"(?<!\\)([%&#_])", lambda m: ESC[m.group(1)], str(value))
+    s = re.sub(r"(?<!\\)([%&#_])", lambda m: ESC[m.group(1)], str(value))
+    for u, tex in UNICODE.items():
+        s = s.replace(u, tex)
+    return s
 
 
 def load_facts(path):
     """{key: {"value", "source"}} from facts.json; raises ValueError on a malformed fact."""
     raw = json.loads(Path(path).read_text())
+    if isinstance(raw.get("facts"), dict):
+        raw = {**raw["facts"], **{k: v for k, v in raw.items() if k != "facts"}}
     facts, skipped = {}, []
     for k, v in raw.items():
         if not (isinstance(v, dict) and "value" in v):
@@ -50,7 +59,7 @@ def render(facts, src_name):
     for k in sorted(facts):
         src = " ".join(str(facts[k]["source"]).split())
         out.append(f"% {k}: {src}")
-        out.append(rf"\expandafter\def\csname fact@{k}\endcsname{{{escape(facts[k]['value'])}}}")
+        out.append(rf"\expandafter\def\csname fact@{k}\endcsname{{{facts[k].get('tex') or escape(facts[k]['value'])}}}")
     out.append(r"\makeatother")
     return "\n".join(out) + "\n"
 
