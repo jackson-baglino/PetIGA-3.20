@@ -5,6 +5,9 @@ Loaded only through the hooks in .claude/agents/daphne-writer.md's frontmatter, 
 agent runs. The main session writes the work order to WORK_ORDER (schema:
 .claude/agents/daphne-writer/schemas/work_order.schema.json) before it starts the agent.
 
+    The work order is $DAPHNE_WORK_ORDER when set (one per headless call, so calls can run in parallel), else
+    WORK_ORDER.
+
     writer_guard.py pre     PreToolUse: Write/Edit only to the work order's `output`; no Read, Grep or Glob of a
                             `deny_read` path (in review mode the outline is added, so the reverse outline is blind).
                             With no work order, every write is blocked.
@@ -25,8 +28,10 @@ from pathlib import Path
 
 ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path(__file__).resolve().parents[2])
 AGENT_DIR = ROOT / ".claude/agents/daphne-writer"
-WORK_ORDER = AGENT_DIR / "current/work_order.json"
-STATE = AGENT_DIR / "current/stop_blocks"
+# DAPHNE_WORK_ORDER (set by a headless launcher) lets several calls run at once, each with its own order and
+# stop counter; without it, the session's single work order is used.
+WORK_ORDER = Path(os.environ.get("DAPHNE_WORK_ORDER") or AGENT_DIR / "current/work_order.json")
+STATE = WORK_ORDER.with_name(WORK_ORDER.stem + ".stop_blocks")
 PY = str(ROOT / "venv_workflows/bin/python")
 W = ROOT / "scripts/writing"
 MAX_BLOCKS = 2
