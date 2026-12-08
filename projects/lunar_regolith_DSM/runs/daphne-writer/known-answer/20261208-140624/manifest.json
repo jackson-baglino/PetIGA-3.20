@@ -1,0 +1,87 @@
+{
+ "workflow": "daphne-writer known-answer task",
+ "run_id": "20261208-140624",
+ "git_commit_before": "d6b44fa06521408840c15881210fb2cebf41689d",
+ "note": "definition and hooks were uncommitted at run time; they are committed with this record (same content, hashes below)",
+ "claude_code_version": "2.1.339 (Claude Code)",
+ "model": "claude-opus-5-5",
+ "mode": "review, headless: claude -p --agent daphne-writer --permission-mode dontAsk",
+ "definition_sha256": "84257a2b16581d8ffcc8167ae6001a71d60ebec4572979242b2ea33d77836c62",
+ "guard_sha256": "7a7cfac9989a654136d170683585aff1f5f3617e092ef409d585020d62f409ae",
+ "fixtures_sha256": {
+  "PLANTS.md": "90e4fd521bd552fbe1d66b667f84a6d766e8fda5e87c2ae64da91d438c772463",
+  "control.tex": "4ffaea2bd213110566d8f883f3a39d2951d713b707a930a3dd3b8fb2e6f09530",
+  "draft.tex": "d37885afdd57a4f1aa2961be5c9ad1a7c08ad0d6f5e513c8ea2384d9655bd0e6",
+  "facts.json": "9194cadaa91e1288f5b85716ce812e90ec5f38ad2af47bf9f56c2eba6c8c3456",
+  "ledger.yaml": "492865636e53a3661857d33f0791349260d325fe23d2c952835b503ed6c27f41",
+  "outline.json": "31cd604e7901f0d18dc2aee93b20703ad13e1756c5bff842e7a382d7992c0176",
+  "refs.bib": "611e0c6b896c5d18d9c48127eec2f82744bacead46b4380302a02a31d20fe656",
+  "score.py": "d27d625c71ea4cd449bdb41f44ce800d9505a12d51daede796943e18443290e7"
+ },
+ "transcripts_sha256 (local only, git-ignored: they hold paper text the reviewer read)": {
+  "transcript_control.jsonl": "5c8a8a37c735062bebc02c6475e12f1da8b7e07c0133e97cb54ecf3904e53274",
+  "transcript_control_v1.jsonl": "1a8c7cdc763b21c7b27da5ef7917d04a142a4e80de50b80cd942d5dedaf4a109",
+  "transcript_draft.jsonl": "b32e85aef66e1d16baef871a47bfe306fd0c23a0b45cf60dc9c50ca18fd1f4c5"
+ },
+ "result": {
+  "plants": [
+   {
+    "plant": 1,
+    "name": "wrong number (call count used for hours)",
+    "caught_by": [
+     "review f1 (critical)"
+    ]
+   },
+   {
+    "plant": 2,
+    "name": "citation that cannot support its sentence",
+    "caught_by": [
+     "review f5 (major)"
+    ]
+   },
+   {
+    "plant": 3,
+    "name": "overstated: fully validated",
+    "caught_by": [
+     "review f4 (major)",
+     "review f5 (major)"
+    ]
+   },
+   {
+    "plant": 4,
+    "name": "British spelling",
+    "caught_by": [
+     "review f4 (major)",
+     "review f6 (minor)",
+     "script"
+    ]
+   },
+   {
+    "plant": 5,
+    "name": "comparative without number, wrong direction",
+    "caught_by": [
+     "review f2 (critical)",
+     "script"
+    ]
+   },
+   {
+    "plant": 6,
+    "name": "paragraph drifts from approved claim",
+    "caught_by": [
+     "review f3 (critical)",
+     "review f7 (minor)",
+     "script"
+    ]
+   }
+  ],
+  "caught": 6,
+  "control_clean": true,
+  "control_serious": [],
+  "pass": true
+ },
+ "history": [
+  "findings_draft_session_invalid.json: in-session subagent run with the cached old definition; guard not active; outline was read; not counted",
+  "headless_review_draft.*: headless run; Write refused (output under .claude/); stop hook blocked twice; not counted",
+  "findings_control_v1_gold_wrong.json: the control paragraph had two real defects (see PLANTS.md, Control history); control corrected and rerun"
+ ]
+}

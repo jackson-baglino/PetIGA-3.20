@@ -1,0 +1,21 @@
+{
+  "$comment": "The main session writes the work order to .claude/agents/daphne-writer/current/work_order.json before starting daphne-writer, and says so in the prompt. The guard hook (.claude/hooks/writer_guard.py) reads it: Write/Edit only to `output`; Read blocked on `deny_read`; at Stop, the mode's checks run on `output`. Paths are absolute.",
+  "type": "object",
+  "required": ["mode", "output", "document", "audience", "sources"],
+  "additionalProperties": false,
+  "properties": {
+    "mode": {"type": "string", "enum": ["outline", "write", "review"]},
+    "output": {"type": "string"},
+    "document": {"type": "string"},
+    "section": {"type": "string"},
+    "audience": {"type": "string"},
+    "length": {"type": "string"},
+    "brief": {"type": "string"},
+    "sources": {"type": "array", "items": {"type": "string"}},
+    "facts": {"type": "string"},
+    "bib": {"type": "string"},
+    "ledger": {"type": "string"},
+    "outline": {"type": "string"},
+    "deny_read": {"type": "array", "items": {"type": "string"}}
+  }
+}

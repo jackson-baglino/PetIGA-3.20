@@ -1,0 +1,56 @@
+{
+ "plants": [
+  {
+   "plant": 1,
+   "name": "wrong number (call count used for hours)",
+   "caught_by": [
+    "review f1 (critical)"
+   ]
+  },
+  {
+   "plant": 2,
+   "name": "citation that cannot support its sentence",
+   "caught_by": [
+    "review f5 (major)"
+   ]
+  },
+  {
+   "plant": 3,
+   "name": "overstated: fully validated",
+   "caught_by": [
+    "review f4 (major)",
+    "review f5 (major)"
+   ]
+  },
+  {
+   "plant": 4,
+   "name": "British spelling",
+   "caught_by": [
+    "review f4 (major)",
+    "review f6 (minor)",
+    "script"
+   ]
+  },
+  {
+   "plant": 5,
+   "name": "comparative without number, wrong direction",
+   "caught_by": [
+    "review f2 (critical)",
+    "script"
+   ]
+  },
+  {
+   "plant": 6,
+   "name": "paragraph drifts from approved claim",
+   "caught_by": [
+    "review f3 (critical)",
+    "review f7 (minor)",
+    "script"
+   ]
+  }
+ ],
+ "caught": 6,
+ "control_clean": true,
+ "control_serious": [],
+ "pass": true
+}

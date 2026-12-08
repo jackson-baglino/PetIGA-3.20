@@ -114,3 +114,6 @@ runs/literature-review/p1-dev/
 
 # Generated inputs of the model-line tests and the spring run (states, pore masks); rebuilt by the setup scripts
 /studies/full_run/data/
+
+# daphne-writer: the current work order and its stop counter (per session, not a record)
+.claude/agents/daphne-writer/current/

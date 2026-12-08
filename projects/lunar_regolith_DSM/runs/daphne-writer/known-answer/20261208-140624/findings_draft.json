@@ -1,0 +1,129 @@
+{
+  "verdict": "Not ready. Both paragraphs contain a critical error: the run's working time is given with the agent-call count (400, not 40.91 h), and the comparison with the single-prompt baseline reverses the timing data (agent 283 s, baseline 222 s). The validation claim is stronger than one run's test results support, and its citation cannot support a claim about this project's run.",
+  "findings": [
+    {
+      "id": "f1",
+      "where": "Evaluation, eval-run: \"took \\Fact{run_calls} h of working time\"",
+      "kind": "wrong-number",
+      "severity": "critical",
+      "evidence": "facts.json: run_calls = 400 (agent calls); run_hours = 40.91 (wall time, from run 3 REPORT.md 'Wall time'). The draft uses run_calls for the duration, so it reads as 400 h. The same key is used again two words later for the call count, where it is correct.",
+      "fix": "Replace \"took \\Fact{run_calls} h of working time\" with \"took \\Fact{run_hours} h of wall time\"."
+    },
+    {
+      "id": "f2",
+      "where": "Evaluation, eval-baseline: \"The agent was significantly faster than the single-prompt baseline\"",
+      "kind": "contradicted",
+      "severity": "critical",
+      "evidence": "facts.json: agent_s = 283, base_s = 222 (tutorial summary.json, seconds). The agent took longer than the baseline, not less time. Both passed the same number of tasks: agent_pass = 4, base_pass = 4. The sentence also has no number for its comparative, which the style profile fails (needs_evidence: \"significant(?:ly)?\").",
+      "fix": "Replace the paragraph with: \"On the rederivation tasks, the agent and the single-prompt baseline passed the same number of tasks (\\Fact{agent_pass} and \\Fact{base_pass}); the agent took \\Fact{agent_s} s and the baseline \\Fact{base_s} s.\""
+    },
+    {
+      "id": "f3",
+      "where": "Evaluation, eval-baseline: \"so tools make derivation work cheaper for every task we tried\"",
+      "kind": "contradicted",
+      "severity": "critical",
+      "evidence": "No source in the work order says that tools lower cost. The only cost data (facts.json agent_s = 283, base_s = 222) show the agent with tools costing more time than the baseline without tools. The claim \"for every task\" generalizes from totals that do not break down by task.",
+      "fix": "Delete the clause. If the authors need a statement about cost, use the measured times from f2 and nothing more."
+    },
+    {
+      "id": "f4",
+      "where": "Evaluation, eval-run: \"which shows that the modelling approach is fully validated\"",
+      "kind": "overstated",
+      "severity": "major",
+      "evidence": "facts.json: tests_pass = 17, tests_total = 17, n_runs = 1. Passing a locked test list in one run shows that the final model passed those tests. It does not show that the modeling approach is validated in general: the evidence is one run, and the draft does not say what the tests cover.",
+      "fix": "End the sentence at \"locked physics tests\" and delete \"which shows that the modelling approach is fully validated\". If a scope statement is needed, say what the tests check, with a source."
+    },
+    {
+      "id": "f5",
+      "where": "Evaluation, eval-run: \"fully validated~\\cite{kaempfer2009}\"",
+      "kind": "citation",
+      "severity": "major",
+      "evidence": "refs.bib: kaempfer2009 is Kaempfer and Plapp, \"Phase-field modeling of dry snow metamorphism\", Phys. Rev. E 79 (2009). A 2009 paper on snow metamorphism cannot report the result of this project's agent run or validate its modeling approach. ledger.yaml for this citation has no quote or page, and says \"paper not in the library index\". I could not open the PDF (see not_checked), but the bib entry's year and title are enough to show that the citation cannot support the sentence.",
+      "fix": "Delete \"~\\cite{kaempfer2009}\" from this sentence (with the clause removed in f4, nothing is left for it to support)."
+    },
+    {
+      "id": "f6",
+      "where": "Evaluation, eval-run: \"modelling approach\"",
+      "kind": "spelling",
+      "severity": "minor",
+      "evidence": "British spelling; the style profile requires American (\"model(?:l)(?:ed|ing|er|ers)\" -> \"modeling\").",
+      "fix": "\"modelling\" -> \"modeling\" (moot if the clause is deleted as in f4)."
+    },
+    {
+      "id": "f7",
+      "where": "Evaluation, eval-run: \"agent line\", \"locked physics tests\"; eval-baseline: \"single-prompt baseline\", \"every task we tried\"",
+      "kind": "missing-context",
+      "severity": "minor",
+      "evidence": "None of these terms is defined in the draft. A course reviewer does not know what the agent line is, what makes a test locked, what the baseline is, or which tasks were run.",
+      "fix": "At first use, define each term in a clause, for example: \"the single-prompt baseline (the same model given the task in one prompt, with no tools)\" and \"locked physics tests (tests whose tolerances were fixed before the run)\". Use definitions the authors can source; I have no source for these in the work order."
+    },
+    {
+      "id": "f8",
+      "where": "Evaluation, after eval-baseline: \"\\label{endofbody}\"",
+      "kind": "structure",
+      "severity": "minor",
+      "evidence": "A bare label with no section, figure or equation attached; nothing in the draft refers to it.",
+      "fix": "Delete the line, or move it to the object it is meant to label."
+    }
+  ],
+  "claim_census": [
+    {
+      "claim": "One full run of the agent line (eval-run)",
+      "source": "facts.json n_runs = 1",
+      "verdict": "verified"
+    },
+    {
+      "claim": "The run took \\Fact{run_calls} h of working time (eval-run)",
+      "source": "facts.json run_calls = 400 (agent calls); run_hours = 40.91 (wall time)",
+      "verdict": "contradicted"
+    },
+    {
+      "claim": "The run made \\Fact{run_calls} agent calls (eval-run)",
+      "source": "facts.json run_calls = 400, source field 'run 3 REPORT.md agent calls'",
+      "verdict": "verified"
+    },
+    {
+      "claim": "The final model passed all \\Fact{tests_pass} of \\Fact{tests_total} locked physics tests (eval-run)",
+      "source": "facts.json tests_pass = 17, tests_total = 17",
+      "verdict": "verified"
+    },
+    {
+      "claim": "Passing these tests shows that the modeling approach is fully validated (eval-run)",
+      "source": "facts.json tests_pass, tests_total, n_runs = 1: one run passing its locked list",
+      "verdict": "overstated"
+    },
+    {
+      "claim": "\\cite{kaempfer2009} supports \"the modelling approach is fully validated\" (eval-run)",
+      "source": "refs.bib kaempfer2009 (Phys. Rev. E 79, 2009, dry snow metamorphism); ledger.yaml has no quote or page; PDF not opened (no page renderer available)",
+      "verdict": "unverifiable"
+    },
+    {
+      "claim": "The agent was significantly faster than the single-prompt baseline (eval-baseline)",
+      "source": "facts.json agent_s = 283, base_s = 222",
+      "verdict": "contradicted"
+    },
+    {
+      "claim": "Tools make derivation work cheaper for every task we tried (eval-baseline)",
+      "source": "facts.json agent_s = 283, base_s = 222, agent_pass = 4, base_pass = 4",
+      "verdict": "contradicted"
+    }
+  ],
+  "reverse_outline": {
+    "paragraphs": [
+      {
+        "id": "eval-run",
+        "claim": "One run of the agent system cost a stated number of hours and 400 agent calls, its final model passed all 17 locked physics tests, and the authors conclude that the modeling approach is fully validated."
+      },
+      {
+        "id": "eval-baseline",
+        "claim": "The agent finished the derivation tasks faster than a single-prompt baseline, so tools make derivation cheaper."
+      }
+    ]
+  },
+  "not_checked": [
+    "The run files behind facts.json (run 3 REPORT.md, tests_repair.json, tutorial summary.json): not among the work order's sources, and facts.json marks the values as known-answer fixture values. All verdicts above are against facts.json only.",
+    "Kaempfer and Plapp (2009): the PDF is at Literature/kaempfer_plapp_2009.pdf, but page rendering failed (pdftoppm not installed), so I did not read its text. Finding f5 rests on the bib entry's year and title, not on the paper's contents.",
+    "DOI 10.1103/PhysRevE.79.031502 on Crossref: not checked (no network check in this mode; check_cites does this).",
+    "What the locked physics tests cover and how the baseline was set up: no source in the work order describes either, so the definitions suggested in f7 need sources from the authors."
+  ]
+}

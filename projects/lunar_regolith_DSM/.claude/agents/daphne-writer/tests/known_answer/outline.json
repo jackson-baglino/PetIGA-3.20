@@ -1,0 +1,40 @@
+{
+ "document": "known-answer test",
+ "audience": "course reviewers",
+ "sections": [
+  {
+   "id": "eval",
+   "title": "Evaluation",
+   "paragraphs": [
+    {
+     "id": "eval-run",
+     "claim": "One full run of the agent line took 40.91 h of working time and 400 agent calls, and its final model passed all 17 locked physics tests; with one run, no reliability rate can be stated.",
+     "evidence": [
+      "fact:run_hours",
+      "fact:run_calls",
+      "fact:tests_pass",
+      "fact:tests_total",
+      "fact:n_runs"
+     ],
+     "why": "the main result and its limit",
+     "status": "approved"
+    },
+    {
+     "id": "eval-baseline",
+     "claim": "On the four rederivation tasks a single prompt with no tools passed as often as the agent (4 of 4 each) and took less time (222 s against 283 s); the agent's advantage is that 20 of its 25 steps name the check they used, a record the agent wrote itself and no grader reran.",
+     "evidence": [
+      "fact:n_tasks",
+      "fact:base_pass",
+      "fact:agent_pass",
+      "fact:base_s",
+      "fact:agent_s",
+      "fact:steps_named",
+      "fact:steps_total"
+     ],
+     "why": "the TA asked for a no-agent baseline",
+     "status": "approved"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+\documentclass{IEEEtran}
+\begin{document}
+\section{Evaluation}
+% para: eval-run
+One full run of the agent line took \Fact{run_hours} h of working time and \Fact{run_calls} agent calls, and its final model passed all \Fact{tests_pass} of \Fact{tests_total} locked physics tests. Because we made \Fact{n_runs} full run, we cannot state a reliability rate; repeated runs are needed for that.
+
+% para: eval-baseline
+On the \Fact{n_tasks} rederivation tasks, a single prompt with no tools passed \Fact{base_pass} tasks and the agent passed \Fact{agent_pass}. The single prompt took \Fact{base_s} s in all and the agent \Fact{agent_s} s. The agent's advantage is a record, not a higher pass rate: \Fact{steps_named} of its \Fact{steps_total} steps name the check they used, a record the agent wrote itself and no grader reran.
+\label{endofbody}
+\end{document}

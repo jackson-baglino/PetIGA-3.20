@@ -1,0 +1,161 @@
+# Style profile for daphne-writer and scripts/writing/lint_style.py.
+#
+# Targets are measured, not chosen by taste:
+#   - the user's Enceladus manuscript (enceladus_DSM/Literature/manuscript/
+#     k_eff-ice-sintering-paper/manuscript_draft_v2.tex), measured 2026-12-08 with
+#     `lint_style.py --measure` (this script's sentence splitter, prose only):
+#     374 sentences, mean 19.4 words, median 18; "we" 120, "I" 0.
+#     (An earlier count on 2026-10-19 with another splitter gave mean 23, median 21.)
+#     The same lint flags 6 errors in that manuscript (2 banned, 3 needs_evidence,
+#     1 spelling): the profile is strict, not tuned to pass the user's own text.
+#   - project rules: CLAUDE.md (global), "Writing"; daphne-writer.md, "How to write".
+# severity: error fails the lint (exit 1); warn is listed for the writer and reviewer.
+
+sentence_words:
+  mean_target: 19.4      # measured, Enceladus manuscript (see header)
+  mean_max: 24           # warn above this document mean
+  max: 45                # warn on any longer sentence
+
+# Filler and hype. Each pattern is a case-insensitive regex matched on whole words.
+banned:
+  severity: error
+  patterns:
+    - {re: "novel", why: "hype; say what is new"}
+    - {re: "robust(?:ly|ness)?", why: "hype; give the test that shows it"}
+    - {re: "seamless(?:ly)?", why: "hype"}
+    - {re: "cutting[- ]edge", why: "hype"}
+    - {re: "state[- ]of[- ]the[- ]art", why: "hype; cite the comparison"}
+    - {re: "leverag(?:e|es|ed|ing)", why: "filler; use 'use'"}
+    - {re: "comprehensive(?:ly)?", why: "hype"}
+    - {re: "crucial(?:ly)?", why: "filler; say why it matters"}
+    - {re: "pivotal", why: "filler"}
+    - {re: "delv(?:e|es|ed|ing)", why: "filler"}
+    - {re: "tapestry", why: "filler"}
+    - {re: "showcas(?:e|es|ed|ing)", why: "hype; use 'show'"}
+    - {re: "groundbreaking", why: "hype"}
+    - {re: "paradigm", why: "hype"}
+    - {re: "unlock(?:s|ed|ing)?", why: "hype"}
+    - {re: "empower(?:s|ed|ing)?", why: "hype (except when quoting the course question)"}
+    - {re: "plays? (?:a|an) (?:key|crucial|vital|important|central) role", why: "filler; say what it does"}
+    - {re: "it is (?:important|worth|interesting) (?:to note|noting)", why: "filler"}
+    - {re: "it should be noted", why: "filler"}
+    - {re: "in the realm of", why: "filler"}
+    - {re: "a testament to", why: "filler"}
+    - {re: "harness(?:es|ed|ing)? the power", why: "hype"}
+    - {re: "game[- ]chang(?:er|ing)", why: "hype"}
+    - {re: "notably", why: "filler; state the fact"}
+    - {re: "remarkabl[ey]", why: "praise of the work"}
+    - {re: "impressive(?:ly)?", why: "praise of the work"}
+
+# A comparative or intensifier needs evidence in the same sentence:
+# a \Fact, a \cite, a \ref to a figure or table, or a number in math.
+needs_evidence:
+  severity: error
+  patterns:
+    - "significant(?:ly)?"
+    - "substantial(?:ly)?"
+    - "dramatic(?:ally)?"
+    - "considerabl[ey]"
+    - "marked(?:ly)?"
+    - "vast(?:ly)?"
+    - "greatly"
+    - "much (?:better|worse|faster|slower|more|less|larger|smaller|higher|lower)"
+    - "far (?:better|worse|faster|slower|more|less)"
+    - "(?:highly|very) (?:accurate|efficient|reliable|effective)"
+    - "outperform(?:s|ed|ing)?"
+    - "superior"
+    - "accurate(?:ly)?"
+    - "efficient(?:ly)?"
+    - "reliabl[ey]"
+
+# Weaker LLM habits: listed for the reviewer, not failed.
+habits:
+  severity: warn
+  patterns:
+    - {re: "not only\\b.*\\bbut also", why: "tricolon or contrast padding"}
+    - {re: "moreover", why: "transition filler; usually deletable"}
+    - {re: "furthermore", why: "transition filler; usually deletable"}
+    - {re: "additionally", why: "transition filler; usually deletable"}
+    - {re: "overall,", why: "summary of what was just said"}
+    - {re: "in summary", why: "summary of what was just said (fine in the Conclusion)"}
+    - {re: "this (?:demonstrates|highlights|underscores|illustrates) (?:the|that|how)", why: "claim about the claim; state the result"}
+    - {re: "ensur(?:e|es|ed|ing)", why: "often an untested promise; say what checks it"}
+    - {re: "enabl(?:e|es|ed|ing)", why: "vague; say what it does"}
+    - {re: "various", why: "vague; name them"}
+    - {re: "a (?:wide )?range of", why: "vague; name them"}
+
+# British -> American (CLAUDE.md global rule). severity error.
+spelling:
+  severity: error
+  british:
+    - {re: "colour(?:s|ed|ing)?", us: "color"}
+    - {re: "behaviour(?:s|al)?", us: "behavior"}
+    - {re: "vapour(?:s)?", us: "vapor"}
+    - {re: "model(?:l)(?:ed|ing|er|ers)", us: "modeled / modeling / modeler"}
+    - {re: "label(?:l)(?:ed|ing)", us: "labeled / labeling"}
+    - {re: "travel(?:l)(?:ed|ing)", us: "traveled / traveling"}
+    - {re: "analys(?:e|ed|es|ing)", us: "analyze"}
+    - {re: "(?:normal|organ|optim|character|parameter|nondimensional|regular|discret|linear|minim|maxim|summar|general|recogn|real|util|initial|stabil|visual|priorit|categor|symmetr)is(?:e|ed|es|ing|ation|ations)", us: "-ize / -ization"}
+    - {re: "centre(?:s|d)?", us: "center"}
+    - {re: "metre(?:s)?", us: "meter"}
+    - {re: "fibre(?:s)?", us: "fiber"}
+    - {re: "grey", us: "gray"}
+    - {re: "artefact(?:s)?", us: "artifact"}
+    - {re: "defence", us: "defense"}
+    - {re: "licence", us: "license"}
+    - {re: "programme(?:s)?", us: "program"}
+    - {re: "towards", us: "toward"}
+    - {re: "whilst", us: "while"}
+    - {re: "amongst", us: "among"}
+
+# Hyphenated compounds: only established terms (CLAUDE.md global rule: do not over-hyphenate).
+# Others are warned so the writer decides.
+hyphen_allow:
+  - phase-field
+  - sharp-interface
+  - thin-interface
+  - diffuse-domain
+  - smoothed-boundary
+  - pore-scale
+  - two-phase
+  - three-phase
+  - steady-state
+  - power-law
+  - ice-vapor
+  - ice-air
+  - ice-grain
+  - ice-sediment
+  - finite-difference
+  - finite-element
+  - single-prompt
+  - no-agent
+  - read-only
+  - open-source
+  - real-world
+  - closed-form
+  - double-well
+  - first-order
+  - second-order
+  - large-language-model
+  - Gibbs-Thomson
+  - Allen-Cahn
+  - Cahn-Hilliard
+  - X-ray
+  - cross-section
+  - phase-change
+
+# Internal codes are never used as names (CLAUDE.md global rule): run, test and step codes such as
+# S230, T04, B1, M3, RP_CA_90. Chemical formulas and the like are allowed.
+codes:
+  severity: error
+  re: "\\b(?:[A-Z]{1,3}\\d+[a-z]?|[A-Z]{2,}_[A-Z0-9_]+)\\b"
+  allow: [H2O, CO2, O2, N2, D2O, IEEE754]
+
+# Acronyms must be defined at first use: "large language model (LLM)".
+acronyms:
+  severity: warn
+  allow: [IEEE, PDF, URL, GitHub, LaTeX, SymPy, PETSc, PetIGA, MCP, API, CPU, GPU, HPC, JSON, YAML, HTML, OCR, DOI, AI, US, NASA, ME, AM, CE, II, III, IV, VI, MIT]
+
+# Rhetorical questions in body text.
+questions:
+  severity: error

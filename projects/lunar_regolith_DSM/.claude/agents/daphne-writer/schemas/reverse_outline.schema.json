@@ -1,0 +1,21 @@
+{
+  "$comment": "daphne-writer review mode, reverse outline: written from the prose alone, without seeing outline.json. For each tagged paragraph, the one claim a reader takes away, in the reviewer's words.",
+  "type": "object",
+  "required": ["paragraphs"],
+  "additionalProperties": false,
+  "properties": {
+    "paragraphs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "claim"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "claim": {"type": "string"},
+          "unclear": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$comment": "daphne-writer outline mode output. One claim per paragraph; prose is written only from an approved outline. Evidence items: fact:<key> (facts.json), cite:<bib key>, fig:<label>, tab:<label>, eq:<label>, src:<path[:line]> (a project file the claim rests on).",
+  "type": "object",
+  "required": ["document", "audience", "sections"],
+  "additionalProperties": false,
+  "properties": {
+    "document": {"type": "string"},
+    "audience": {"type": "string"},
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "paragraphs"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "title": {"type": "string"},
+          "paragraphs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "claim", "evidence", "why"],
+              "additionalProperties": false,
+              "properties": {
+                "id": {"type": "string"},
+                "claim": {"type": "string"},
+                "evidence": {"type": "array", "items": {"type": "string"}},
+                "why": {"type": "string"},
+                "status": {"type": "string", "enum": ["proposed", "approved", "changed_by_user"]}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

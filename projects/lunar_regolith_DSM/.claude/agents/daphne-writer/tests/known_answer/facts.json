@@ -1,0 +1,52 @@
+{
+ "facts": {
+  "run_hours": {
+   "value": "40.91",
+   "source": "known-answer fixture (from run 3 REPORT.md 'Wall time')"
+  },
+  "run_calls": {
+   "value": "400",
+   "source": "known-answer fixture (from run 3 REPORT.md 'agent calls')"
+  },
+  "tests_pass": {
+   "value": "17",
+   "source": "known-answer fixture (from run 3 REPORT.md)"
+  },
+  "tests_total": {
+   "value": "17",
+   "source": "known-answer fixture (tests_repair.json)"
+  },
+  "n_runs": {
+   "value": "1",
+   "source": "known-answer fixture (one full run of the final model)"
+  },
+  "base_pass": {
+   "value": "4",
+   "source": "known-answer fixture (tutorial summary.json, baseline passes)"
+  },
+  "agent_pass": {
+   "value": "4",
+   "source": "known-answer fixture (tutorial summary.json, agent passes)"
+  },
+  "base_s": {
+   "value": "222",
+   "source": "known-answer fixture (tutorial summary.json, baseline seconds)"
+  },
+  "agent_s": {
+   "value": "283",
+   "source": "known-answer fixture (tutorial summary.json, agent seconds)"
+  },
+  "steps_named": {
+   "value": "20",
+   "source": "known-answer fixture (tutorial answer.json: steps that name a check function, the agent's own record)"
+  },
+  "steps_total": {
+   "value": "25",
+   "source": "known-answer fixture (tutorial answer.json: agent steps)"
+  },
+  "n_tasks": {
+   "value": "4",
+   "source": "known-answer fixture (tutorial summary.json: tasks T04-T07)"
+  }
+ }
+}

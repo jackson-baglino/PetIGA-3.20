@@ -1,0 +1,124 @@
+{
+  "verdict": "All nine \\Fact values match facts.json, and the draft makes no false numerical statement. Two major problems: the closing claim that the agent records 'which check each step used' is stronger than the project record (20 of 25 steps checked), and the pronoun 'it' in the timing comparison can be read as the agent, which would reverse the result. Minor: one number typed in prose ('four'), 'working time' where the source says wall time, undefined internal terms, and timings with no statement of what they cover. The citation ledger lists kaempfer2009 for a sentence in this draft, but the draft has no \\cite; see not_checked.",
+  "findings": [
+    {
+      "id": "baseline-each-step-overstated",
+      "where": "Evaluation, para eval-baseline: \"The agent's advantage is a record of which check each step used, not a higher pass rate.\"",
+      "kind": "overstated",
+      "severity": "major",
+      "evidence": "memory/MEMORY.md:14 (project memory, user-approved 2026-11-19): \"the agent's measured advantage is evidence at each step (20 of 25 steps checked, the baseline 0)\". The agent recorded a check for 20 of 25 steps, not for each step. Neither count is in facts.json, so the sentence cannot carry them yet.",
+      "fix": "Add facts for the checked and total step counts and the baseline count (from the tutorial run's summary.json, run tutorial_20261118-172653), then write: \"The agent's advantage is not a higher pass rate but evidence at each step: it recorded a check for \\Fact{agent_steps_checked} of \\Fact{agent_steps} steps, the single prompt for \\Fact{base_steps_checked}.\""
+    },
+    {
+      "id": "baseline-ambiguous-it",
+      "where": "Evaluation, para eval-baseline: \"as did the agent with \\Fact{agent_pass}, and it took less time (\\Fact{base_s} s against \\Fact{agent_s} s)\"",
+      "kind": "unclear",
+      "severity": "major",
+      "evidence": "facts.json:9-10: baseline 222 s, agent 283 s, so the single prompt was the faster one. 'it' follows 'the agent' directly, so a reader can take it to mean the agent took less time, the opposite of the facts.",
+      "fix": "On the four rederivation tasks, a single prompt with no tools passed \\Fact{base_pass}, the same as the agent (\\Fact{agent_pass}), and the single prompt took less time (\\Fact{base_s} s against \\Fact{agent_s} s for the agent)."
+    },
+    {
+      "id": "typed-number-four",
+      "where": "Evaluation, para eval-baseline: \"On the four rederivation tasks\"; also para eval-run: \"One full run of the agent line\"",
+      "kind": "unsupported",
+      "severity": "minor",
+      "evidence": "The task count is written as a word, not a \\Fact; facts.json has no key for it. The value is consistent with memory/MEMORY.md:14 (four tasks, 4/4 passes), but the rule is that every number comes from the facts file, and a spelled-out number may pass lint_numbers unchecked. 'One full run' repeats \\Fact{n_runs} in words.",
+      "fix": "Add a fact n_tasks (value 4, source: tutorial summary.json) and write \"On the \\Fact{n_tasks} rederivation tasks, a single prompt with no tools passed \\Fact{base_pass} of \\Fact{n_tasks}\". In eval-run, replace \"One full run\" with \"A full run\"."
+    },
+    {
+      "id": "run-working-vs-wall-time",
+      "where": "Evaluation, para eval-run: \"took \\Fact{run_hours} h of working time\"",
+      "kind": "missing-context",
+      "severity": "minor",
+      "evidence": "facts.json:2 gives the source of run_hours as run 3 REPORT.md 'Wall time'. Wall time is elapsed time; 'working time' suggests time the agents were active, which could exclude waits.",
+      "fix": "took \\Fact{run_hours} h of wall time"
+    },
+    {
+      "id": "baseline-times-scope",
+      "where": "Evaluation, para eval-baseline: \"(\\Fact{base_s} s against \\Fact{agent_s} s)\"",
+      "kind": "missing-context",
+      "severity": "minor",
+      "evidence": "facts.json:9-10 label the values 'baseline seconds' and 'agent seconds' from tutorial summary.json without saying whether they are totals over the four tasks or a mean per task. A reader cannot tell how much slower the agent is per task.",
+      "fix": "State the scope once it is confirmed in summary.json, e.g. \"(\\Fact{base_s} s against \\Fact{agent_s} s in total over the four tasks)\" or \"per task, on average\"."
+    },
+    {
+      "id": "undefined-internal-terms",
+      "where": "Evaluation, para eval-run: \"agent line\", \"locked physics tests\"; para eval-baseline: \"rederivation tasks\"",
+      "kind": "unclear",
+      "severity": "minor",
+      "evidence": "Only this section was given to review, and it does not define these terms. For course reviewers, 'line' and 'locked' are project jargon. If an earlier section defines them, this finding does not apply.",
+      "fix": "At first use: \"a full run of the agent system, from literature to generated solver code\"; \"the \\Fact{tests_total} physics tests whose tolerances we fixed before the run\"; \"tasks in which the agent rederives a published model equation step by step\"."
+    }
+  ],
+  "claim_census": [
+    {
+      "claim": "A full run took 40.91 h (\\Fact{run_hours})",
+      "source": "facts.json:2 (value 40.91; source label: run 3 REPORT.md 'Wall time'). Value verified against the facts file; REPORT.md itself was not opened. The draft's label 'working time' differs from 'Wall time' (see finding run-working-vs-wall-time).",
+      "verdict": "verified"
+    },
+    {
+      "claim": "The run used 400 agent calls (\\Fact{run_calls})",
+      "source": "facts.json:3 (value 400; source label: run 3 REPORT.md 'agent calls'). REPORT.md not opened.",
+      "verdict": "verified"
+    },
+    {
+      "claim": "The final model passed all 17 of 17 locked physics tests",
+      "source": "facts.json:4 (tests_pass 17, run 3 REPORT.md) and facts.json:5 (tests_total 17, tests_repair.json). The values match; the two come from different files, and whether tests_repair.json is the list that was locked for that run was not checked.",
+      "verdict": "verified"
+    },
+    {
+      "claim": "We made one full run (\\Fact{n_runs})",
+      "source": "facts.json:6 (value 1, 'one full run of the final model').",
+      "verdict": "verified"
+    },
+    {
+      "claim": "With one run, no reliability rate can be stated; repeated runs are needed",
+      "source": "Inference from facts.json:6 (n_runs = 1); stated as an inference and follows from it.",
+      "verdict": "verified"
+    },
+    {
+      "claim": "There are four rederivation tasks",
+      "source": "memory/MEMORY.md:14 (tasks T04 to T07, four tasks; seen in session context, not reopened). Not in facts.json.",
+      "verdict": "verified"
+    },
+    {
+      "claim": "The baseline is a single prompt with no tools",
+      "source": "memory/MEMORY.md:14: \"the single-prompt baseline with no tools (--no-tools)\".",
+      "verdict": "verified"
+    },
+    {
+      "claim": "The single prompt passed 4 tasks and the agent passed 4",
+      "source": "facts.json:7-8 (base_pass 4, agent_pass 4); agrees with memory/MEMORY.md:14 (\"passed 4/4, the same as the agent\"). summary.json not opened.",
+      "verdict": "verified"
+    },
+    {
+      "claim": "The single prompt took less time: 222 s against 283 s for the agent",
+      "source": "facts.json:9-10 (base_s 222, agent_s 283). Values and direction verified; whether they are totals or per-task means is not stated (summary.json not opened).",
+      "verdict": "verified"
+    },
+    {
+      "claim": "The agent's advantage is a record of which check each step used, not a higher pass rate",
+      "source": "memory/MEMORY.md:14: advantage is evidence at each step, \"20 of 25 steps checked, the baseline 0\". 'Not a higher pass rate' is supported (4/4 each); 'each step' is stronger than 20 of 25.",
+      "verdict": "overstated"
+    }
+  ],
+  "reverse_outline": {
+    "paragraphs": [
+      {
+        "id": "eval-run",
+        "claim": "The one full run of the agent system took 40.91 h and 400 agent calls and produced a model that passed all 17 physics tests; with a single run, we cannot say how often a run succeeds."
+      },
+      {
+        "id": "eval-baseline",
+        "claim": "On four rederivation tasks, a single prompt with no tools passed as many tasks as the agent (4 each) and was faster (222 s against 283 s), so the agent's value lies in recording which check backs each step, not in passing more tasks."
+      }
+    ]
+  },
+  "not_checked": [
+    "The run files behind facts.json: run 3 REPORT.md (wall time, agent calls, tests passed), tests_repair.json (test count) and the tutorial summary.json (passes, seconds). The guard closes the project folder to this work order, so I checked each value only against facts.json and, where possible, memory/MEMORY.md.",
+    "Whether base_s and agent_s are totals over the four tasks or per-task means (facts.json does not say).",
+    "Whether tests_repair.json holds the same 17 tests that were locked for run 3, or a later repaired list.",
+    "Citation ledger: ledger.yaml binds kaempfer2009 to the sentence \"its final model passed all\", but the draft contains no \\cite, so check_cites has nothing to match. Either the ledger entry is stale or a citation was dropped. If it was meant to be added, Kaempfer and Plapp 2009 (Phys. Rev. E 79, phase-field modeling of dry snow metamorphism, per refs.bib) is about snow physics. It is not a source for a claim that our agent's model passed its tests and should not be cited there. I did not open the paper: it is not in the work order's sources, and the ledger says it is not in the library index.",
+    "Statements checked against memory/MEMORY.md:14 rely on the copy loaded into this session's context. I did not reopen the file, and memory/MEMORY.md is not listed in the work order's sources."
+  ]
+}

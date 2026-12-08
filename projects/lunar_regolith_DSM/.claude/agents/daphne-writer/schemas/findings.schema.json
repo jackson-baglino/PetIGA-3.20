@@ -1,0 +1,55 @@
+{
+  "$comment": "daphne-writer review mode output. The reviewer never sees outline.json (the write guard blocks reading it in review mode), so reverse_outline is written from the prose alone.",
+  "type": "object",
+  "required": ["verdict", "findings", "claim_census", "reverse_outline", "not_checked"],
+  "additionalProperties": false,
+  "properties": {
+    "verdict": {"type": "string"},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "where", "kind", "severity", "evidence", "fix"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "where": {"type": "string"},
+          "kind": {"type": "string", "enum": ["wrong-number", "unsupported", "overstated", "contradicted", "citation", "missing-context", "unclear", "says-nothing", "structure", "style", "spelling"]},
+          "severity": {"type": "string", "enum": ["critical", "major", "minor"]},
+          "evidence": {"type": "string"},
+          "fix": {"type": "string"}
+        }
+      }
+    },
+    "claim_census": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "source", "verdict"],
+        "additionalProperties": false,
+        "properties": {
+          "claim": {"type": "string"},
+          "source": {"type": "string"},
+          "verdict": {"type": "string", "enum": ["verified", "overstated", "contradicted", "unverifiable"]}
+        }
+      }
+    },
+    "reverse_outline": {
+      "type": "object",
+      "required": ["paragraphs"],
+      "additionalProperties": false,
+      "properties": {
+        "paragraphs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "claim"],
+            "additionalProperties": false,
+            "properties": {"id": {"type": "string"}, "claim": {"type": "string"}, "unclear": {"type": "boolean"}}
+          }
+        }
+      }
+    },
+    "not_checked": {"type": "array", "items": {"type": "string"}}
+  }
+}
