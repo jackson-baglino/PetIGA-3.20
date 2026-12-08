@@ -2,6 +2,25 @@
 
 Newest first. One entry per session: done, remaining, bottlenecks.
 
+## 2026-12-08: pushes after the branch cleanup
+
+- Session: 27eb06f3-91f0-4977-9b48-9acf85c38731
+- Done:
+  - Pushed `main` to `origin` (55 commits, now `1aae2394` on both) and the ten archive tags (`archive/2026-12/*`
+    and `archive/2026-10-21/feat-diag-air-film`), each checked on `origin` by name.
+  - Deleted `fullrun/code`, `fullrun/spring` and `feat/derived-residual` on `origin` after checking each tip is in
+    `origin/main`; `origin` now has only `main`.
+  - Course mirror (`scripts/sync_course.sh`): `course/main` fast-forwarded `d35b0010..98301263`. The course
+    repository's old `fullrun/code` and `feat/*` branches are left until the course ends.
+- Remaining (supersedes items 1 and 4 of the previous entry):
+  1. Results and Seagate reorganization (plan `~/.claude/plans/quiet-prancing-aurora.md`, steps A3 and A4): needs
+     the user's list of finished November ice-harvesting batches; each move needs approval.
+  2. After December 9: code folder renames and the iCloud reorganization (plan, Phase B); then remove the course
+     repository's old branches.
+  3. `studies/run3_tests/tests_repair.json`: the 60° and 120° claims still say $\alpha_c = 1$ and 2e4 s (locked).
+  4. Twelve older tags (2026-10 and earlier archives, `lr-b1-v2`, `v2.0-research-baseline`) are not on `origin`.
+- Bottlenecks: none new.
+
 ## 2026-12-07 to 2026-12-08: methods note for the advisor; new model merged into main; branch cleanup
 
 - Session: 27eb06f3-91f0-4977-9b48-9acf85c38731
