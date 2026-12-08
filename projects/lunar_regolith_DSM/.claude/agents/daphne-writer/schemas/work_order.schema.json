@@ -10,6 +10,7 @@
     "section": {"type": "string"},
     "audience": {"type": "string"},
     "length": {"type": "string"},
+    "max_words": {"type": "integer"},
     "brief": {"type": "string"},
     "sources": {"type": "array", "items": {"type": "string"}},
     "facts": {"type": "string"},

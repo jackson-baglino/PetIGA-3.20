@@ -53,6 +53,10 @@ class Texlib(unittest.TestCase):
         self.assertNotIn("0.2", p)
         self.assertIn("7", p)               # numbers in cells are still prose
 
+    def test_prose_words_excludes_floats_and_math(self):
+        t = "One two $x=3$ \\Fact{a}.\n\\begin{table}\nfour five six\n\\end{table}\n% seven\n"
+        self.assertEqual(texlib.prose_words(t), 2)
+
     def test_paragraph_tags(self):
         paras = texlib.paragraphs(DOC)
         self.assertEqual(set(paras), {"intro-problem", "intro-goal"})

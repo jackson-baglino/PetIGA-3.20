@@ -87,13 +87,24 @@ class Guard(unittest.TestCase):
         self.assertEqual(rc, 2)
         self.assertIn("bare number", err)
         self.assertEqual(self.guard("stop", {})[0], 2)
-        self.assertEqual(self.guard("stop", {})[0], 0)      # after two blocks the stop is allowed
+        self.assertEqual(self.guard("stop", {})[0], 2)
+        self.assertEqual(self.guard("stop", {})[0], 0)      # after three blocks the stop is allowed
 
     def test_stop_passes_clean_section(self):
         self.order()
         self.out.write_text("\\begin{document}\nWe made \\Fact{run_calls} calls.\n\\end{document}\n")
         rc, err = self.guard("stop", {})
         self.assertEqual(rc, 0, err)
+
+    def test_stop_word_limit(self):
+        self.order(max_words=5)
+        self.out.write_text("We made \\Fact{run_calls} calls in one long run of the line.\n")
+        rc, err = self.guard("stop", {})
+        self.assertEqual(rc, 2)
+        self.assertIn("words of prose", err)
+        self.order(max_words=50)
+        (self.d / "work_order.stop_blocks").unlink(missing_ok=True)
+        self.assertEqual(self.guard("stop", {})[0], 0)
 
     def test_stop_review_schema(self):
         self.order(mode="review", output=str(self.d / "findings.json"))

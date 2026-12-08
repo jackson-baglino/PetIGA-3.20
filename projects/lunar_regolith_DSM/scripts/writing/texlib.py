@@ -182,3 +182,10 @@ def paragraphs(tex):
             i += 1
         out[tag] = "\n".join(buf)
     return out
+
+
+def prose_words(tex):
+    """Words of prose in a section, floats (table, figure) and comments excluded: the count a length limit means."""
+    t = strip_comments(tex)
+    t = re.sub(r"\\begin\{(table\*?|figure\*?)\}.*?\\end\{\1\}", " ", t, flags=re.S)
+    return len(re.findall(r"[A-Za-z]+", plain(prose(mark_evidence(t, "")))))

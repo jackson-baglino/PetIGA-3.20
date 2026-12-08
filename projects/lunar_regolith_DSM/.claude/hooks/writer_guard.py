@@ -34,7 +34,7 @@ WORK_ORDER = Path(os.environ.get("DAPHNE_WORK_ORDER") or AGENT_DIR / "current/wo
 STATE = WORK_ORDER.with_name(WORK_ORDER.stem + ".stop_blocks")
 PY = str(ROOT / "venv_workflows/bin/python")
 W = ROOT / "scripts/writing"
-MAX_BLOCKS = 2
+MAX_BLOCKS = 3
 
 
 def block(msg):
@@ -124,6 +124,13 @@ def checks(order):
             res.append(("lint_numbers", rc == 0, txt))
         rc, txt = run([str(W / "lint_style.py"), out])
         res.append(("lint_style", rc == 0, txt))
+        if order.get("max_words"):
+            sys.path.insert(0, str(W))
+            import texlib
+            n = texlib.prose_words(Path(out).read_text())
+            res.append(("word limit", n <= order["max_words"],
+                        f"FAIL {n} words of prose (floats excluded) against a limit of {order['max_words']}: "
+                        f"cut {n - order['max_words']} or more, repetition first"))
         if order.get("outline") and order.get("section"):
             rc, txt = run([str(W / "check_outline.py"), out, "--outline", order["outline"],
                            "--section", order["section"]])
