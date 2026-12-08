@@ -21,7 +21,7 @@ g = runpy.run_path({guard!r}, run_name="writer_guard")
 d = pathlib.Path({tmp!r})
 g["WORK_ORDER"] = d / "work_order.json"
 g["STATE"] = d / "stop_blocks"
-for name in ("load_order", "stop"):
+for name in ("load_order", "stop", "pre"):
     g[name].__globals__["WORK_ORDER"] = d / "work_order.json"
     g[name].__globals__["STATE"] = d / "stop_blocks"
 sys.argv = ["writer_guard.py", {mode!r}]
@@ -72,6 +72,13 @@ class Guard(unittest.TestCase):
                                             "tool_input": {"file_path": str(self.d / "facts.json")}})[0], 0)
         self.order(mode="write", outline=str(outline))
         self.assertEqual(self.guard("pre", {"tool_name": "Read", "tool_input": {"file_path": str(outline)}})[0], 0)
+
+    def test_own_work_order_always_readable(self):
+        self.order(deny_read=[str(self.d)])
+        wo = str(self.d / "work_order.json")
+        self.assertEqual(self.guard("pre", {"tool_name": "Read", "tool_input": {"file_path": wo}})[0], 0)
+        self.assertEqual(self.guard("pre", {"tool_name": "Read",
+                                            "tool_input": {"file_path": str(self.d / "facts.json")}})[0], 2)
 
     def test_stop_blocks_bare_number_then_gives_up(self):
         self.order()

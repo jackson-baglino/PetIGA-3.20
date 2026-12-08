@@ -73,6 +73,8 @@ def pre(data):
         if order["mode"] == "review" and order.get("outline"):
             deny.append(order["outline"])
         target = path or data.get("cwd") or os.getcwd()
+        if path and real(path) == real(WORK_ORDER):
+            return 0                              # the agent may always read its own work order
         for d in deny:
             # a search over a folder that holds a closed file would read it too
             if under(target, d) or (tool in ("Grep", "Glob") and under(d, target)):
