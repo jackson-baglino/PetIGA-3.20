@@ -183,6 +183,10 @@ class Cites(unittest.TestCase):
         self.assertTrue(any("Crossref" in f and "year" in f for f in r["fail"]))
         ok = {"title": ["Phase-field modeling of dry snow metamorphism"], "issued": {"date-parts": [[2009]]}}
         self.assertEqual(self.run_check(self.ledger(), crossref=lambda doi: ok)["fail"], [])
+        short = {"title": ["Phase-field"], "issued": {"date-parts": [[2009]]}}
+        self.assertTrue(self.run_check(self.ledger(), crossref=lambda doi: short)["fail"])   # 2 words: not enough
+        sub = {"title": ["Phase-field modeling of dry"], "issued": {"date-parts": [[2009]]}}
+        self.assertEqual(self.run_check(self.ledger(), crossref=lambda doi: sub)["fail"], [])
 
 
 OUTLINE = {"document": "t", "audience": "course", "sections": [{"id": "intro", "title": "Introduction", "paragraphs": [

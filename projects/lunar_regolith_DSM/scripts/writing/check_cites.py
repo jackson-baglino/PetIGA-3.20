@@ -114,9 +114,13 @@ def crossref_check(entry, key, fetch):
         return f"{key}: Crossref lookup of {entry['doi']} failed ({type(e).__name__}: {e})"
     title = (m.get("title") or [""])[0]
     year = str(((m.get("issued") or {}).get("date-parts") or [[None]])[0][0])
-    ratio = difflib.SequenceMatcher(None, norm(title), norm(entry["title"] or "")).ratio()
+    a, b = norm(title), norm(entry["title"] or "")
+    ratio = difflib.SequenceMatcher(None, a, b).ratio()
+    # Crossref sometimes drops a subtitle ("Solving PDEs in complex geometries" for "...: a diffuse domain
+    # approach"); a title that is the other's leading words, at least 3 of them, is the same title
+    subtitle_only = min(len(a.split()), len(b.split())) >= 3 and (a.startswith(b) or b.startswith(a))
     probs = []
-    if ratio < 0.9:
+    if ratio < 0.9 and not subtitle_only:
         probs.append(f"title differs (similarity {ratio:.2f})")
     if entry["year"] and year != "None" and entry["year"] != year:
         probs.append(f"year .bib {entry['year']} vs Crossref {year}")
