@@ -171,6 +171,12 @@ class Cites(unittest.TestCase):
         r = self.run_check(self.ledger(paper=None, page=None, quote=None, note="software"))
         self.assertEqual(r["fail"], [])
 
+    def test_one_line_entry_with_nested_braces(self):
+        b = check_cites.parse_bib("@article{x, title={Solving {PDEs} in complex geometries}, DOI={10.4310/a.b}, "
+                                  "year={2009} }\n")
+        self.assertEqual(b["x"], {"type": "article", "doi": "10.4310/a.b",
+                                  "title": "Solving PDEs in complex geometries", "year": "2009"})
+
     def test_crossref_mismatch(self):
         fake = {"title": ["Something else entirely"], "issued": {"date-parts": [[2011]]}}
         r = self.run_check(self.ledger(), crossref=lambda doi: fake)

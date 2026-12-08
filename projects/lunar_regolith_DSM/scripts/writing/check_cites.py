@@ -58,8 +58,25 @@ def norm(s):
 
 
 def field(body, name):
-    m = re.search(r"\b" + name + r"\s*=\s*[{\"](.*?)[}\"]\s*,?\s*\n", body, re.S | re.I)
-    return " ".join(m.group(1).replace("{", "").replace("}", "").split()) if m else None
+    """The value of a .bib field, braces balanced, one-line or multi-line entries alike."""
+    m = re.search(r"(?<![\w])" + name + r"\s*=\s*", body, re.I)
+    if not m:
+        return None
+    s, i = body, m.end()
+    if i < len(s) and s[i] == "{":
+        depth, j = 0, i
+        while j < len(s):
+            depth += {"{": 1, "}": -1}.get(s[j], 0)
+            if depth == 0:
+                break
+            j += 1
+        val = s[i + 1:j]
+    elif i < len(s) and s[i] == '"':
+        j = s.index('"', i + 1)
+        val = s[i + 1:j]
+    else:
+        val = re.match(r"[^,}\s]*", s[i:]).group(0)
+    return " ".join(val.replace("{", "").replace("}", "").split())
 
 
 def parse_bib(text):

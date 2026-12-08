@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that a LaTeX draft says what its approved outline says, paragraph by paragraph.
 
-    check_outline.py --outline outline.json <file.tex> [...] [--reverse reverse.json --out side_by_side.md]
+    check_outline.py --outline outline.json <file.tex> [...] [--section ID] [--reverse reverse.json --out side.md]
 
 Each paragraph in the .tex carries a tag comment on the line before it:  % para: intro-problem
 The outline (schema: .claude/agents/daphne-writer/schemas/outline.schema.json) gives, for each
@@ -18,7 +18,9 @@ With --reverse (a reverse outline written from the prose alone by a reviewer who
 outline; schema reverse_outline.schema.json) it writes a side-by-side table of approved claim and
 reverse claim to --out, with a word-overlap score. The score is a lexical heuristic, not a verdict:
 whether the two claims agree is for a person (or a flagging reviewer) to judge. Paragraphs the
-reviewer marked unclear are failures.
+reviewer marked unclear are failures. --reverse also accepts a review findings file (findings.schema.json)
+and reads its "reverse_outline" field. --section limits the check to one outline section (a draft of one
+section at a time).
 """
 import argparse
 import json
@@ -52,7 +54,7 @@ def used(text):
     return facts, cites, refs
 
 
-def check(outline, texts, reverse=None):
+def check(outline, texts, reverse=None, section=None):
     from agentlib import validate
     errs = validate(outline, json.loads((SCHEMAS / "outline.schema.json").read_text()), "outline")
     if errs:
@@ -64,7 +66,10 @@ def check(outline, texts, reverse=None):
             if tag in paras:
                 fail.append(f"{name}: paragraph tag {tag!r} used twice")
             paras[tag] = text
-    planned = {p["id"]: p for s in outline["sections"] for p in s["paragraphs"]}
+    secs = [s for s in outline["sections"] if section is None or s["id"] == section]
+    if section is not None and not secs:
+        return {"fail": [f"outline has no section {section!r}"], "warn": [], "rows": []}
+    planned = {p["id"]: p for s in secs for p in s["paragraphs"]}
     for pid in planned:
         if pid not in paras:
             fail.append(f"outline paragraph {pid!r} has no '% para: {pid}' paragraph in the draft")
@@ -94,6 +99,8 @@ def check(outline, texts, reverse=None):
             warn.append(f"{pid}: uses \\Fact{{{k}}}, not listed in the outline")
         for k in sorted(cites - listed["cite"]):
             warn.append(f"{pid}: cites {k}, not listed in the outline")
+    if reverse is not None and "reverse_outline" in reverse:
+        reverse = reverse["reverse_outline"]
     if reverse is not None:
         rerrs = validate(reverse, json.loads((SCHEMAS / "reverse_outline.schema.json").read_text()), "reverse")
         if rerrs:
@@ -123,10 +130,11 @@ def main(argv=None):
     ap.add_argument("--outline", required=True)
     ap.add_argument("--reverse")
     ap.add_argument("--out")
+    ap.add_argument("--section")
     a = ap.parse_args(argv)
     outline = json.loads(Path(a.outline).read_text())
     reverse = json.loads(Path(a.reverse).read_text()) if a.reverse else None
-    r = check(outline, {f: Path(f).read_text() for f in a.tex}, reverse)
+    r = check(outline, {f: Path(f).read_text() for f in a.tex}, reverse, a.section)
     print(f"check_outline: outline {a.outline}; tex {', '.join(a.tex)}"
           + (f"; reverse {a.reverse}" if a.reverse else ""))
     for f in r["fail"]:
