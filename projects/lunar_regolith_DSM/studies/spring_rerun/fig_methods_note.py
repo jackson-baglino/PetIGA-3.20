@@ -88,6 +88,8 @@ def check_layout(fig, min_pt=7.0):
     for t in texts:
         if t.get_fontsize() < min_pt - 1e-9:
             raise SystemExit(f"font {t.get_fontsize()} pt < {min_pt}: {t.get_text()!r}")
+        if re.search(r"\$[^$]*[\^_][^$]*\$", t.get_text()):   # mathtext sets sub/superscripts at 0.7x the size
+            raise SystemExit(f"math sub- or superscript prints below {min_pt} pt: {t.get_text()!r}")
         b = t.get_window_extent(r)
         if not np.all(np.isfinite([b.x0, b.y0, b.x1, b.y1])):
             continue                       # not drawn (an unused offset or tick text)
@@ -144,6 +146,7 @@ def main(argv=None):
     axc, axd = fig.add_subplot(gb[0, 0]), fig.add_subplot(gb[0, 1])
 
     data = [phases(f, mesh) for f in (first, last)]
+    data = [(g, i, a_, s * 1e6) for g, i, a_, s in data]          # supersaturation in parts per million
     smax = max(np.abs(s[a_]).max() for _, _, a_, s in data)
     norm = TwoSlopeNorm(0.0, -smax, smax)
     for ax, (grain, icem, air, sigma), lab, t in zip(top, data, ("(a)", "(b)"), (0.0, tend_h)):
@@ -162,9 +165,7 @@ def main(argv=None):
     top[0].set_ylabel(r"$y$ ($\mu$m)")
     top[1].tick_params(labelleft=False)
     cb = fig.colorbar(m, cax=cax, orientation="vertical")
-    cb.set_label(r"$U=\rho_v/\rho_{vs}-1$")
-    cb.formatter.set_powerlimits((-2, 2))
-    cb.ax.yaxis.get_offset_text().set_fontsize(7)
+    cb.set_label("supersaturation (ppm)")
 
     # (c) gas fraction along the line, from the B-spline fields and the run's contract map
     xs = np.linspace(0, Lx, 6251)
@@ -188,6 +189,7 @@ def main(argv=None):
     axc.set_xlim(0, Lx * 1e6)
     axc.set_xticks([0, 20, 40, 60])
     axc.set_yticks([1e-16, 1e-11, 1e-6, 1])
+    axc.set_yticklabels(["1e-16", "1e-11", "1e-6", "1"])     # plain text: mathtext exponents print at 0.7x
     axc.set_xlabel(r"$x$ ($\mu$m)")
     axc.set_ylabel("gas fraction")
     axc.set_title("(c)", loc="left")
@@ -203,7 +205,7 @@ def main(argv=None):
     axd.plot(th, out, "--", color="k", lw=0.9, label=r"out, walls")
     axd.plot(th, heat_in, ":", color="#d62728", lw=1.3, label=r"heat in$/L$")
     axd.set_xlabel(r"$t$ (h)")
-    axd.set_ylabel(r"water ($\mu$g m$^{-1}$)")
+    axd.set_ylabel("water (\u00b5g/m)")
     axd.set_xlim(0, tend_h)
     ytop = max(lost.max(), out.max()) * 2.2
     axd.set_ylim(0, ytop)
