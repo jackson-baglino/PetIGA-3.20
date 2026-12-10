@@ -7,6 +7,8 @@ Variants (figure_registry.json):
   6B        user's: (b) k/k_0 vs t, (c) k/k_0 vs SSA/SSA_0, (d) SSA/SSA_0 vs theta
   6D        the original design (theta_r = 30) with SSA/SSA_r vs t added:
             (b) k vs t, (c) SSA vs t, (d) k vs SSA, (e) SSA vs theta
+  6D_swapped  6D with the last two panels swapped:
+            (b) k vs t, (c) SSA vs t, (d) SSA vs theta, (e) k vs SSA
   6C        merged: (b) SSA/SSA_0 vs t, (c) SSA/SSA_0 and k/k_0 vs theta,
             (d) k/k_0 vs SSA/SSA_0
 Panel (a) is the same in every variant: the four stored snapshots of the
@@ -198,11 +200,13 @@ def v6C(snap_run, temperatures, campaign, theta_lo=1e-2):
     return fig, _values(runs, 0, frames, data.load_runs(campaign))
 
 
-def v6D(snap_run, temperatures, campaign, theta_r=30.0, theta_lo=1.0):
+def v6D(snap_run, temperatures, campaign, theta_r=30.0, theta_lo=1.0, swap_last=False):
     """The original design, normalized at theta_r, with a panel of SSA/SSA_r
-    against time added after (b)."""
+    against time added after (b). swap_last: SSA vs theta before k vs SSA."""
     fig, ax, frames, runs, col = _setup(snap_run, temperatures, n_curves=4)
     b, c, d, e = ax["curves"]
+    if swap_last:
+        d, e = e, d
     sub = style.ref_sub(theta_r)
     for T, r in sorted(runs.items()):
         n = analysis.normalized(r, theta_r)

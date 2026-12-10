@@ -1541,7 +1541,7 @@
   },
   "Figure6": {
    "about": "One packing (phi 0.325, seed 1702) at five temperatures; snapshots of the -20 C run.",
-   "manuscript": null,
+   "manuscript": "6D_swapped",
    "frozen": false,
    "variants": {
     "baseline": {
@@ -1643,12 +1643,33 @@
       "keff_campaign"
      ],
      "caption": "captions/Figure6_6D.txt"
+    },
+    "6D_swapped": {
+     "module": "figs.fig6:v6D",
+     "args": {
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "temperatures": [
+       -40,
+       -30,
+       -20,
+       -10,
+       -5
+      ],
+      "campaign": [
+       "keff_campaign"
+      ],
+      "swap_last": true
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure6_6D_swapped.txt"
     }
    }
   },
   "Figure7": {
    "about": "SSA as a state variable for k_eff across porosity and temperature.",
-   "manuscript": "7B_t30",
+   "manuscript": "7B_t0_fit30",
    "frozen": false,
    "variants": {
     "baseline": {
@@ -1780,6 +1801,22 @@
       "keff_campaign"
      ],
      "caption": "captions/Figure7_diagnostic.txt"
+    },
+    "7B_t0_fit30": {
+     "module": "figs.fig7:v7B",
+     "args": {
+      "campaign": [
+       "keff_campaign"
+      ],
+      "snap_run": "keff_phi0.325_T-20_s1702",
+      "theta_r": 0.0,
+      "theta_fit": 30.0,
+      "number_instants": false
+     },
+     "runs": [
+      "keff_campaign"
+     ],
+     "caption": "captions/Figure7_7B_fit30.txt"
     }
    }
   }

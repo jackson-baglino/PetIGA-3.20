@@ -11,6 +11,10 @@ PASS  exact power law recovered, theta_r=30, raw   (p_ref=-0.800000 p_free=-0.80
 PASS  exact power law recovered, theta_r=30, resampled   (p_ref=-0.800000 p_free=-0.800000)
 PASS  run ending at theta 43 is kept at theta_r = 30
 PASS  legacy cutoff (1.5 theta_r = 45) drops it
+PASS  fit window theta >= 30 skips an early transient (p = -0.8 to 1e-3)   (window -0.79970, whole record -0.68327)
+PASS  fit window keeps every sample for plotting
+PASS  fit window holds only samples with theta >= 30
+PASS  fit slope does not depend on the normalization   (-0.799695 vs -0.799695)
 PASS  resampled grid is uniform in log SSA
 PASS  resampling stays inside the measured range
 PASS  with a transient, raw and resampled fits differ (cadence weighting)   (raw -0.2836 resampled -0.6833)

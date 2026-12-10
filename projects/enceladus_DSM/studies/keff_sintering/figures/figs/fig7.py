@@ -7,6 +7,9 @@ Variants (figure_registry.json):
                temperatures (the old Fig 6(b)), (c) the state law, (d) exponent
   7B_t*        user's: (a) k_eff(t) by porosity, (b) the state law, (c) the
                level vs porosity, (d) exponent
+  7B_t0_fit30  7B normalized at the opening frame, every sample shown, the
+               law fitted only where theta >= 30 (where the neck curvature
+               is resolved by the mesh); free intercept
   diagnostic   local exponent d ln k / d ln SSA against theta, every run
 The suffix is theta_r: t0 (opening frame), t2.8, t30.
 """
@@ -63,8 +66,8 @@ def _panel_k_time(a, groups, phis, col, T, legacy, snap_days, number_instants=Tr
 BASELINE_MARKS = (0.0, 10.0, 19.0, 30.0)
 
 
-def _state_law(runs, theta_r, legacy, method):
-    law = analysis.state_law(runs, theta_r, legacy=legacy, method=method)
+def _state_law(runs, theta_r, legacy, method, theta_fit=None):
+    law = analysis.state_law(runs, theta_r, legacy=legacy, method=method, theta_fit=theta_fit)
     phis = sorted({k[0] for k in law})
     good = [p for p in phis if p <= PHI_MAX]
     p0 = float(np.mean([v["p_ref"] for k, v in law.items() if k[0] in good]))
@@ -72,10 +75,14 @@ def _state_law(runs, theta_r, legacy, method):
     return law, phis, good, p0, p0_free
 
 
-def _panel_law(a, law, good, p0, col, theta_r, dots=True):
+def _panel_law(a, law, good, p0, col, theta_r, dots=True, theta_fit=None):
     """The state law: each run's measured samples (dots) in the fitting
     window, packings farthest from the common exponent drawn first; the
-    common power law over the measured range only; a time arrow."""
+    common power law over the measured range only; a time arrow.
+
+    theta_fit: the dots cover the whole record from theta_r on, and the
+    common law (mean slope and intercept of the packings) is drawn only over
+    the SSA range of the samples with theta >= theta_fit."""
     sub = style.ref_sub(theta_r)
     shown = [k for k in law if k[0] in good]
     xmin = min(float(np.min(X)) for k in shown for X in law[k]["X"])
@@ -83,9 +90,17 @@ def _panel_law(a, law, good, p0, col, theta_r, dots=True):
         for X, Y in zip(law[k]["X"], law[k]["Y"]):
             j = analysis.thin_even(X) if dots else np.arange(len(X))
             style.dots(a, 10 ** X[j], 10 ** Y[j], col[k[0]], z=2 + 0.01 * z)
-    xx = 10 ** np.linspace(xmin, 0.0, 40)
-    style.reference_line(a, xx, xx ** p0, zorder=5,
-                         label=rf"$(\mathrm{{SSA}}/\mathrm{{SSA}}_{{{sub}}})^{{{p0:.2f}}}$")
+    if theta_fit is None:
+        xx = 10 ** np.linspace(xmin, 0.0, 40)
+        style.reference_line(a, xx, xx ** p0, zorder=5,
+                             label=rf"$(\mathrm{{SSA}}/\mathrm{{SSA}}_{{{sub}}})^{{{p0:.2f}}}$")
+    else:
+        c0 = float(np.mean([law[k]["c_free"] for k in shown]))
+        xf = [X for k in shown for X in law[k]["X_fit"] if len(X)]
+        xx = 10 ** np.linspace(min(float(np.min(X)) for X in xf), max(float(np.max(X)) for X in xf), 40)
+        style.reference_line(a, xx, 10 ** c0 * xx ** p0, zorder=5,
+                             label=rf"$\propto(\mathrm{{SSA}}/\mathrm{{SSA}}_{{{sub}}})^{{{p0:.2f}}}$, "
+                                   rf"$\theta \geq {theta_fit:g}$")
     style.legend(a, loc="upper right", handlelength=2.2, borderaxespad=0.6)
     a.set(xscale="log", yscale="log", xlabel=style.label("ssa_rel", sub), ylabel=style.label("k_rel", sub))
     lo = 10 ** xmin
@@ -145,7 +160,7 @@ def _panel_temperature(a, snap_run, temperatures, theta_r):
     style.legend(a, loc="lower right")
 
 
-def _values(law, phis, good, p0, p0_free, theta_r, method, runs, level_fit=None):
+def _values(law, phis, good, p0, p0_free, theta_r, method, runs, level_fit=None, theta_fit=None):
     per_phi = {}
     for p in phis:
         ks = sorted(k for k in law if k[0] == p)
@@ -164,6 +179,14 @@ def _values(law, phis, good, p0, p0_free, theta_r, method, runs, level_fit=None)
          "per_phi": per_phi}
     if level_fit:
         v["level_fit_slope_per_unit_phi"] = round(level_fit[0], 3)
+    if theta_fit is not None:
+        v["theta_fit"] = theta_fit
+        good_keys = [k for k in law if k[0] in good]
+        v["c_common"] = round(float(np.mean([law[k]["c_free"] for k in good_keys])), 4)
+        ssa_lo = [float(10 ** np.min(X)) for k in good_keys for X in law[k]["X_fit"] if len(X)]
+        ssa_hi = [float(10 ** np.max(X)) for k in good_keys for X in law[k]["X_fit"] if len(X)]
+        v["fit_ssa_range"] = [round(min(ssa_lo), 3), round(max(ssa_hi), 3)]
+        v["fit_samples_per_run_min"] = int(min(len(X) for k in law for X in law[k]["X_fit"]))
     return v
 
 
@@ -206,23 +229,24 @@ def v7A(campaign, snap_run, temperatures, theta_r, T=-20):
     return fig, _values(law, phis, good, p0, p0f, theta_r, method, runs)
 
 
-def v7B(campaign, snap_run, theta_r, T=-20, number_instants=True):
-    """User's: (a) k(t) by porosity, (b) the state law, (c) level, (d) exponent."""
+def v7B(campaign, snap_run, theta_r, T=-20, number_instants=True, theta_fit=None):
+    """User's: (a) k(t) by porosity, (b) the state law, (c) level, (d) exponent.
+    theta_fit: fit the law only where theta >= theta_fit (see _panel_law)."""
     runs = data.load_runs(campaign)
     groups = _by_group(runs)
     fig, ax = layouts.grid2x2()
     a, b, c, d = ax["panels"]
     method = style.FIT["default_method"]
-    law, phis, good, p0, p0f = _state_law(runs, theta_r, legacy=False, method=method)
+    law, phis, good, p0, p0f = _state_law(runs, theta_r, legacy=False, method=method, theta_fit=theta_fit)
     col = style.colors_porosity(sorted({r["phi"] for r in runs}))
     snap_days = [t / style.DAY for t in data.snapshot_times(snap_run)]
     _panel_k_time(a, groups, sorted(col), col, T, False, snap_days, number_instants)
-    _panel_law(b, law, good, p0, col, theta_r)
+    _panel_law(b, law, good, p0, col, theta_r, theta_fit=theta_fit)
     lf = _panel_level(c, law, phis, good, col, theta_r)
     _panel_exponent(d, law, phis, col, p0)
     for x, s in zip(ax["panels"], "abcd"):
         style.panel_label(x, s, ax["panel_dx"], ax["panel_dy"])
-    return fig, _values(law, phis, good, p0, p0f, theta_r, method, runs, lf)
+    return fig, _values(law, phis, good, p0, p0f, theta_r, method, runs, lf, theta_fit)
 
 
 def diagnostic(campaign):

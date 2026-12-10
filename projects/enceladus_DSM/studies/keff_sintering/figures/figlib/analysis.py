@@ -107,7 +107,8 @@ def rms(X, Y, p, c=0.0) -> float:
     return float(np.sqrt(np.mean((Y - (p * X + c)) ** 2)))
 
 
-def state_law(runs, theta_r: float, legacy: bool = False, method: str | None = None) -> dict:
+def state_law(runs, theta_r: float, legacy: bool = False, method: str | None = None,
+              theta_fit: float | None = None) -> dict:
     """Per packing (phi, seed): the state-law fit pooled over its temperatures.
 
     method "resampled" (rules default) fits each run on a uniform log-SSA
@@ -115,27 +116,44 @@ def state_law(runs, theta_r: float, legacy: bool = False, method: str | None = N
     legacy forces "raw". Returns {(phi, seed): {...}} with p_ref (through the
     reference point), p_free and c_free (free intercept), rms of each, the
     level k_r (mean over the packing's temperatures), the samples used, and
-    the temperatures included."""
+    the temperatures included.
+
+    theta_fit: fit only the samples with theta >= theta_fit, still normalized
+    at theta_r, while X and Y keep every sample from theta_r on (for
+    plotting the whole record). A fitting window that starts after the
+    reference cannot pass through the reference point, so p_ref is then the
+    free-intercept slope p_free. X_fit and Y_fit hold the windowed samples."""
     method = "raw" if legacy else (method or FIT["default_method"])
+    window = theta_fit is not None and theta_fit > theta_r
     per: dict = {}
     for r in runs:
-        if not reaches(r, theta_r, legacy):
+        if not reaches(r, theta_fit if window else theta_r, legacy):
             continue
         X, Y = law_samples(r, theta_r, legacy)
-        Xf, Yf = (X, Y) if method == "raw" else resample_log_ssa(X, Y)
+        if window:
+            th = r["th"] if legacy else r["th"][r["i_open"]:]
+            w = th[th >= theta_r] >= theta_fit
+            Xw, Yw = X[w], Y[w]
+        else:
+            Xw, Yw = X, Y
+        Xf, Yf = (Xw, Yw) if method == "raw" else resample_log_ssa(Xw, Yw)
         k_r, _ = reference(r, theta_r, legacy)
-        d = per.setdefault((r["phi"], r["seed"]), {"X": [], "Y": [], "Xf": [], "Yf": [], "k_r": [], "T": []})
-        d["X"].append(X); d["Y"].append(Y); d["Xf"].append(Xf); d["Yf"].append(Yf)
+        d = per.setdefault((r["phi"], r["seed"]), {"X": [], "Y": [], "Xw": [], "Yw": [], "Xf": [], "Yf": [],
+                                                   "k_r": [], "T": []})
+        d["X"].append(X); d["Y"].append(Y); d["Xw"].append(Xw); d["Yw"].append(Yw)
+        d["Xf"].append(Xf); d["Yf"].append(Yf)
         d["k_r"].append(k_r); d["T"].append(r["T"])
     out = {}
     for key, d in per.items():
         Xf, Yf = np.concatenate(d["Xf"]), np.concatenate(d["Yf"])
-        p_ref = fit_through_ref(Xf, Yf)
         p_free, c_free = fit_free(Xf, Yf)
+        p_ref = p_free if window else fit_through_ref(Xf, Yf)
         out[key] = {"p_ref": p_ref, "p_free": p_free, "c_free": c_free,
-                    "rms_ref": rms(Xf, Yf, p_ref), "rms_free": rms(Xf, Yf, p_free, c_free),
+                    "rms_ref": rms(Xf, Yf, p_free, c_free) if window else rms(Xf, Yf, p_ref),
+                    "rms_free": rms(Xf, Yf, p_free, c_free),
                     "k_r": float(np.mean(d["k_r"])), "T": sorted(d["T"]),
-                    "X": d["X"], "Y": d["Y"], "method": method}
+                    "X": d["X"], "Y": d["Y"], "X_fit": d["Xw"], "Y_fit": d["Yw"],
+                    "theta_fit": theta_fit if window else theta_r, "method": method}
     return out
 
 

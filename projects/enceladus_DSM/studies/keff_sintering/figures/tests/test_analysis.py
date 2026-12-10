@@ -58,6 +58,22 @@ def main():
     short = run(t_end=4300.0)                 # ends at theta = 43, like the -40 C runs
     check("run ending at theta 43 is kept at theta_r = 30", A.reaches(short, 30))
     check("legacy cutoff (1.5 theta_r = 45) drops it", not A.reaches(short, 30, legacy=True))
+    # a fitting window after the reference: normalized at the opening frame,
+    # fitted on theta >= 30 only, so an early transient does not enter
+    bt = run(bend=0.3)
+    win = A.state_law([bt], 0, theta_fit=30)[(0.325, 1)]
+    whole = A.state_law([bt], 0)[(0.325, 1)]
+    check("fit window theta >= 30 skips an early transient (p = -0.8 to 1e-3)",
+          abs(win["p_ref"] + 0.8) < 1e-3 and abs(whole["p_free"] + 0.8) > 1e-2,
+          f"window {win['p_ref']:.5f}, whole record {whole['p_free']:.5f}")
+    X0, _ = A.law_samples(bt, 0)
+    check("fit window keeps every sample for plotting", len(win["X"][0]) == len(X0))
+    th_open = bt["th"][bt["i_open"]:]
+    check("fit window holds only samples with theta >= 30",
+          len(win["X_fit"][0]) == int(np.sum(th_open >= 30)))
+    win30 = A.state_law([bt], 30, theta_fit=30)[(0.325, 1)]
+    check("fit slope does not depend on the normalization", abs(win["p_ref"] - win30["p_free"]) < 1e-9,
+          f"{win['p_ref']:.6f} vs {win30['p_free']:.6f}")
     # resampling removes cadence weighting
     b = run(bend=0.3)                         # early transient: k above the law at small theta
     raw = A.state_law([b], 0, method="raw")[(0.325, 1)]["p_free"]
