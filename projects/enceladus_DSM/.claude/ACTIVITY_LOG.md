@@ -1,3 +1,15 @@
+## 2026-12-04 — Figure 6 option D, Figure 7 chosen, slide deck of all options
+
+- Session: 2e666bbf-be4e-4f06-a37e-2b7d34f49075
+- Done: added Figure 6 option D (current design plus an SSA/SSA_r vs time panel, figs/fig6.py) and made the theta_r = 30 porosity arrangement the manuscript Figure 7 without instant numbers (commit 555e670c). Batch 3 at /Volumes/Seagate/enceladus_DSM/EnceladusDSMFigures_2026-12-03_3/.
+- Done: fixed the over-rebuild found in batch 3; the registry and rules files are no longer recorded as whole-file inputs, so each figure depends only on its own registry entry (commit 0dae1ffe, self-test 14/14).
+- Done: weekly-update deck with every Figure 6 and 7 option on the Slate template, iCloud Research/Updates/WeeklyUpdates/2026-12-04/BaglinoJackson_Update_2026-12-04.pptx (19 slides, built by source/build_deck.py there; text fit checked, all slides viewed).
+- Remaining: user picks the Figure 6 option (A, B, C or D), then plan Stage 3 (registry manuscript variant for Figure6, freeze Figures 6 and 7, port Figures 1-4, update MANUSCRIPT_PLAN.md and figures/README.md, retire collect_manuscript_figures.py). Plan in ~/.claude/plans/pasted-content-id-3396-there-are-flickering-sky.md.
+- Remaining: optional neck-curvature check (smallest radius of curvature on the phi = 0.5 contour of stored frames bracketing theta about 30) before the theta = 30 interface-width argument goes into the manuscript. Send the movie agent the figure-system file list if the user names it. The next batch rebuilds everything once because runner.py changed.
+- Bottlenecks: cp/mv aliased to -i hung two shell calls (use command cp -f); python-pptx is not in venv_enceladus (use uv run --with python-pptx).
+
+---
+
 ## 2026-12-03 — Figure build system; Figure 6 and 7 candidates
 
 - Planned with the user and a three-round critic review (plan in ~/.claude/plans/pasted-content-id-3396-there-are-flickering-sky.md): one rules file, a registry of runs per figure (local and HPC dirs), a shared library, thin per-figure modules, and a batch builder that copies unchanged figures by content fingerprint.
