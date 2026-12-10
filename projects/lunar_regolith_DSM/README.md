@@ -18,19 +18,23 @@ One project per thesis paper, as siblings under `projects/`:
 |---|---|---|
 | 1 | `enceladus_DSM` | dry snow on Enceladus |
 | 2 | `lunar_cryosuction` | science on the current two-phase model, frozen at tag `lunar_cryosuction/model-freeze-v1` (2026-11-04): ice aggregation in regolith pore channels, cryosuction-like setups |
-| 3 | `lunar_regolith_DSM` (this one) | literature review and the new model (most likely diffuse domain) |
+| 3 | `lunar_regolith_DSM` (this one) | the new model (smoothed-boundary phase field with fixed grains, on `main` since 2026-12-07), derived by an agent line |
 
 Solver changes made here stay here; paper 2 keeps the frozen copy.
 
 This folder is also the AM/ME/CE 295 course project (AI agents for scientific
-discovery): agentic workflows that read and check the literature, and will
-derive, implement and test a new coupling between the fixed regolith grains and
-the evolving ice (see "Agentic workflows" below).
+discovery): an agent line that read the literature, chose a method, derived a
+new model of ice, vapor and heat with fixed regolith grains, and generated its
+solver code, checked by scripts and locked physics tests. The final report's
+claims and how to check them are in "Reproduce the final report" below.
 
-Agent names follow the model that runs them: `rick-*` Claude Fable, `beth-*`
-Claude Opus, `morty-*` Claude Sonnet, `jerry-*` Claude Haiku. The exact model
-ID is pinned in each agent's file: `workflows/<workflow>/agents/` for the
-agents of a workflow, `.claude/agents/` for general helpers.
+Agent names follow the Scooby-Doo gang by role (since 2026-11-25): `fred-*`
+leads and plans, `velma-*` derives and checks, `shaggy-*` reads and writes
+tests, `daphne-*` writes, `scrappy-*` critiques. The model is not in the name:
+it is pinned by full ID (`claude-opus-5-5`, `claude-sonnet-5-5`) in each
+agent's file, `workflows/<workflow>/agents/` for the agents of a workflow and
+`.claude/agents/` for general helpers. Run records before 2026-11-25 use the
+earlier names (`beth-*` Opus, `morty-*` Sonnet).
 
 ## Physics (two-phase)
 
@@ -41,6 +45,14 @@ temperature equation, and a vapor-transport equation with Moure & Fu 2024
 temporal scaling (ξ_v applied to diffusion *and* source together; ξ_T = 1).
 Optional axisymmetric r–z mode, phase-field bounds enforcement, and an
 interface-CFL adaptive timestep. (Gibbs–Thomson curvature was removed 2026-07-21.)
+
+**The new model** (`-residual_model generated -generated_model candidate`) adds
+regolith grains inside the domain as a fixed smoothed indicator, a wetting term
+for the contact angle, conservative water and energy balances, and coefficients
+from thin-interface relations at the local temperature. It is written as data
+(`scripts/model_development/codegen/models/candidate.json`); `codegen.py` turns
+it into C with an exact Jacobian (`studies/codegen/README.md`). Its equations,
+next to the two-phase model's, are in `docs/methods_note/note.tex`.
 
 ## Layout
 
@@ -59,7 +71,11 @@ lunar_regolith_DSM/
 │                    #   build_geometry_*.py
 ├─ postprocess/      # plot_mass.py, make_movie.py, neck_width.py, ...
 ├─ scripts/
-│  ├─ literature_review/   # the B1 line: run_b1.py, foreman.py, stations, tests/
+│  ├─ agentkit/      # the model line's runner (run_line.py), launcher, hooks, provenance, tests/
+│  ├─ model_development/   # library search and quote check, run_test.sh (locked tests),
+│  │                 #   codegen/ (model.json -> C), tests/
+│  ├─ writing/       # writing checks: facts -> LaTeX, numbers, citations, style, pages, outline; tests/
+│  ├─ literature_review/   # the literature-review line (closed 2026-11-16): run_b1.py, stations, tests/
 │  ├─ units_verification/  # the units-verification workflow, tests/
 │  ├─ agentlib.py    # shared runner for headless agents (schema, transcript audit, retry, ledger)
 │  ├─ flowchart/     # render_flowchart.py: workflow flowcharts from flowchart.json
@@ -116,12 +132,14 @@ at gates.
 
 | Workflow | Status | Entry point |
 |---|---|---|
+| `workflows/model-development/` (read, choose, derive, model file, code, physics tests with repair) | run 3 (`runs/model-development/full-run/20261125-201254/`) finished 2026-12-06: 17 of 17 locked tests pass | `scripts/agentkit/run_line.py` |
 | `workflows/units-verification/` | run 2026-10-22; `memory/semantic/units.md` verified | `scripts/units_verification/` |
-| `workflows/literature-review/` (branch B1: nine fixed papers on coupling stationary grains with an evolving interface) | development phase; run contract `B1_CONTRACT.md` | `scripts/literature_review/run_b1.py` |
+| `workflows/literature-review/` (nine fixed papers on coupling stationary grains with an evolving interface) | closed 2026-11-16; why: `B1_CONTRACT.md` and the final report's supplement | `scripts/literature_review/run_b1.py` |
+| `.claude/agents/daphne-writer.md` (scientific writing: outline, write, review) | first version 2026-12-08; known-answer test 6 of 6 caught (`runs/daphne-writer/known-answer/`) | started by the main session with a work order |
 
 ```bash
 venv_workflows/bin/python scripts/literature_review/run_b1.py status      # where the line stands
-venv_workflows/bin/python scripts/literature_review/foreman.py            # foreman session (beth-foreman)
+venv_workflows/bin/python scripts/literature_review/foreman.py            # foreman session (fred-lit-foreman)
 venv_workflows/bin/python scripts/literature_review/lr_status.py --brief  # one-line status
 ```
 
@@ -140,9 +158,36 @@ venv_workflows/bin/python scripts/literature_review/lr_status.py --brief  # one-
 - **History.** `project/LOG.md` (running log), `project/RETROSPECTIVE.md`
   (pivots and lessons), `project/PILLARS.md` (project plan).
 
+## Reproduce the final report
+
+The AM/ME/CE 295 final report (IEEE format) makes the claims below. Each line
+gives the record or the command that checks it. Python commands use
+`venv_workflows` (see "Workflow tools"); simulations need the solver build.
+
+| Claim | Record or command |
+|---|---|
+| Run 3 of the model line: steps, calls, decisions, the 17 locked tests passing | `runs/model-development/full-run/20261125-201254/REPORT.md`; the hash-chained `ledger.jsonl` is checked by `scripts/agentkit/run_line.py status --run <that folder>` |
+| The line can be rerun from the same goal | `venv_workflows/bin/python scripts/agentkit/run_line.py start --goal workflows/model-development/goal/goal_v3r5.json` (needs a logged-in Claude Code; run 3 took 40.9 h of working time) |
+| Each locked physics test passes on the final model | `scripts/model_development/run_test.sh --tests studies/run3_tests/tests_repair.json --id <test id> --project $PWD --out <dir>` (one test at a time; the lock file pins the list and the check scripts) |
+| The generated code of the previous model equals its hand-written residual | `studies/codegen/README.md` (A1 written as data, `codegen.py --check`) |
+| With no grain, the new model reduces to the previous one up to named differences | `venv_workflows/bin/python docs/methods_note/check_reduction.py` (exit 0; `--plant-sign-flip` shows it can fail) |
+| Agent against a single prompt with no tools (four rederivation tasks) | `bash workflows/model-development/agents/velma-mathematician/tutorial/run_tutorial.sh --replay` (no model calls) or without `--replay` (live) |
+| Claim checker against scripts alone (literature review, held out) | `runs/literature-review/b1/20261105-pilot2/` (`calibration_heldout.json`, `baseline_heldout/`) |
+| The writing agent catches planted errors in a draft | `venv_workflows/bin/python .claude/agents/daphne-writer/tests/known_answer/score.py runs/daphne-writer/known-answer/20261208-140624` |
+
+Every number in the report was filled in by a script that records its source
+(a file and field, a run folder, or a git commit), and the report's citations
+were checked against the papers' pages or published abstracts
+(`scripts/writing/check_cites.py`). The report's LaTeX sources are course
+material and are not in this repository.
+
 ## Tests
 
 ```bash
+venv_workflows/bin/python -m unittest discover -s scripts/agentkit/tests
+venv_workflows/bin/python -m unittest discover -s scripts/model_development/tests -t .
+venv_workflows/bin/python -m unittest discover -s scripts/writing/tests
+venv_workflows/bin/python -m unittest discover -s .claude/agents/daphne-writer/tests -t .claude/agents/daphne-writer/tests
 venv_workflows/bin/python -m unittest discover -s scripts/literature_review/tests
 venv_workflows/bin/python -m unittest discover -s scripts/units_verification/tests
 venv_lunar/bin/python -m unittest discover -s preprocess/tests -t .
