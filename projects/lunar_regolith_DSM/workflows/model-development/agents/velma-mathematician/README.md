@@ -124,11 +124,17 @@ This agent:
 - `workflows/model-development/agents/velma-mathematician/tasks/_shared/blind.py`
 - `workflows/model-development/agents/velma-mathematician/tasks/_templates/choose/grade.py`
 - `workflows/model-development/agents/velma-mathematician/tasks/_templates/choose/task.json`
+- `workflows/model-development/agents/velma-mathematician/tasks/_templates/choose_v3/grade.py`
+- `workflows/model-development/agents/velma-mathematician/tasks/_templates/choose_v3/task.json`
 - `workflows/model-development/agents/velma-mathematician/tasks/_templates/common.py`
 - `workflows/model-development/agents/velma-mathematician/tasks/_templates/derive/grade.py`
 - `workflows/model-development/agents/velma-mathematician/tasks/_templates/derive/task.json`
+- `workflows/model-development/agents/velma-mathematician/tasks/_templates/derive_v3/grade.py`
+- `workflows/model-development/agents/velma-mathematician/tasks/_templates/derive_v3/task.json`
 - `workflows/model-development/agents/velma-mathematician/tasks/_templates/model/grade.py`
 - `workflows/model-development/agents/velma-mathematician/tasks/_templates/model/task.json`
+- `workflows/model-development/agents/velma-mathematician/tasks/_templates/model_v3/grade.py`
+- `workflows/model-development/agents/velma-mathematician/tasks/_templates/model_v3/task.json`
 - `workflows/model-development/agents/velma-mathematician/tests/enforcers.json`
 - `workflows/model-development/agents/velma-mathematician/tests/test_definition.py`
 - `workflows/model-development/agents/velma-mathematician/tests/test_grade_T01.py`
@@ -138,6 +144,7 @@ This agent:
 - `workflows/model-development/agents/velma-mathematician/tests/test_grade_T05.py`
 - `workflows/model-development/agents/velma-mathematician/tests/test_grade_T06.py`
 - `workflows/model-development/agents/velma-mathematician/tests/test_grade_T07.py`
+- `workflows/model-development/agents/velma-mathematician/tests/test_grade_model_v3.py`
 - `workflows/model-development/agents/velma-mathematician/tests/test_key_checks.py`
 - `workflows/model-development/agents/velma-mathematician/tutorial/run_tutorial.sh`
 - `workflows/model-development/agents/velma-mathematician/tutorial/runs.txt`

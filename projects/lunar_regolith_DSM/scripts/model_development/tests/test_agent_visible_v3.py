@@ -24,6 +24,16 @@ BANNED = [r"\bpsi\b", r"\bphi\b", r"\beps\b", r"\bepsilon\b", r"phase[- ]field",
 ALLOWED = {r"\btanh\b": ("goal_v3.md", "model.schema.agents.json"), r"\bA1\b": ("velma-mathematician.md",)}
 
 
+# goal_v3.json (a run record; not edited) points the model step's inputs into the fullrun-code worktree, which was
+# merged into main and removed on 2026-12-07. Read those files from this checkout instead.
+WORKTREE = "/.claude/worktrees/fullrun-code/projects/lunar_regolith_DSM/"
+
+
+def _here(path):
+    s = str(path)
+    return ROOT / s.split(WORKTREE, 1)[1] if WORKTREE in s else path
+
+
 def visible_files():
     g = json.loads(GOAL.read_text())
     files = [ROOT / g["brief"], ROOT / g["parameters"], ROOT / g["foreman"],
@@ -32,7 +42,7 @@ def visible_files():
         if spec.get("template_task"):
             files.append(ROOT / spec["template_task"])
         for rel in (spec.get("extra_inputs") or {}).values():
-            files.append((ROOT / rel).resolve())
+            files.append(_here((ROOT / rel).resolve()))
     return files
 
 
