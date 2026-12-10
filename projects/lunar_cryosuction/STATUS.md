@@ -150,6 +150,8 @@ Hypotheses: the user writes them; none recorded yet.
   pair in the shakedown. The enceladus 200k optimum is for 24 M DoF meshes.
 
 ## Done recently
+- 2026-12-10 (session 6475a664): analyze_type1.py (single droplet drift and loss rate); run_health survey of all
+  batches. Next for paper 2: the run catalog (postprocess/run_catalog.py, plan in LOG.md 2026-12-10), awaiting go-ahead.
 - 2026-12-07 (session 78e1f097): final AGU deck (2026-AGU/BaglinoJackson_AGU2026_final.pptx, from the user's v10;
   scratch/patch_deck_final.py); drafts v3-v10 moved to 2026-AGU/previous_versions/. Titles 0.12 in lower (top anchor),
   no final periods; zoom-slide sketch matches the Gibbs-Thomson slide; harvest movie with left side labels

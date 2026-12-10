@@ -1,5 +1,23 @@
 # LOG.md — running session log (newest first)
 
+## 2026-12-10 — results survey, droplet analysis script, droplet-pair rerun built
+- Session: 6475a664-09d3-483d-99b8-845ac7c8f19e (worked 2026-11-20/23, wrapped 2026-12-10)
+- Done: type 7 v5 C1 warm dead-end resume postprocessed (ice gone 49.7 d, RUNS.md); run_health.py over all
+  8 batches (type 7 v5 Pi > 0.5 in 6-33 % of steps, 7S 2-16 %); new studies/cryosuction/scripts/analyze_type1.py
+  (single droplet: drift, contact-line speeds, loss rate vs a 1D attachment + diffusion estimate); closed box
+  drifts cold-ward at 0.0038 um/d per K/m, the estimate is 1.3-2.6x faster than measured. CLAIMS.md created
+  then removed at the user's request (no new .md files; memory updated). Droplet-pair rerun (R 150/50 um,
+  60 deg, isothermal closed and saturated + G ladder) built in make_type125_inputs.py, pushed, since run
+  (see 2026-12-03 entry).
+- Remaining: (1) run catalog, plan agreed in chat but not built: postprocess/run_catalog.py auto-discovers
+  run folders (Mac results root and Seagate), reads opts (pplib.read_opts), health (run_health.health) and
+  outcomes (type_summary.summarize), caches per run by mtime, writes run_catalog.csv in the results root,
+  --flag lists incomplete / under-resolved / poor-closure runs; unit tests in postprocess/tests. Awaiting
+  the user's go-ahead. (2) Then interface-level extractor (v_n, chi, sigma per interface point), literature
+  search for analysis methods, results review type by type, choice of talk/paper cases. (3) User has not
+  reviewed the single-droplet results (analyze_type1.py output).
+- Bottlenecks: none.
+
 ## 2026-12-10 — AGU deck finalized (v9, v10, final)
 - Session: 78e1f097-0767-4ebb-8d8d-911450088953
 - Done: deck v9 (advisor notes, top-anchored titles), v10 (slide 2 photo now Mellon et al. 2009 Fig. 2a), and
