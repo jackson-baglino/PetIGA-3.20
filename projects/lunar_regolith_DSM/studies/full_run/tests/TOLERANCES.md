@@ -10,9 +10,9 @@ session set the tolerances on 2026-11-23. They are listed here for the user's re
 **What you need to know first.**
 - **The model under test** is `candidate`, the model the run will write. Every test reads only the output
   contract (ice fraction, gas fraction, $T$, $\rho_v$), so it does not depend on the model's equations.
-- **Who wrote what.** The tests were written by `beth-tester`, which never saw a model's equations (run
+- **Who wrote what.** The tests were written by `shaggy-tester`, which never saw a model's equations (run
   20261123-213209). The main session added JAC and E1, and changed F1, GT1 and the checks after a blind review
-  by `beth-critic`.
+  by `scrappy-critic`.
 - **Where the calibration records are:** `runs/model-development/calibration/` (runs 20261123-215750, -221606,
   -221813, -223146).
 

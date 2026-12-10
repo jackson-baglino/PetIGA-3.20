@@ -78,11 +78,11 @@ Newest first. One entry per session: done, remaining, bottlenecks.
     (down to -31 ppm in the first hours), a thin ice outline if ice and saturated gas blend.
 - Bottlenecks: none.
 
-## 2026-11-17 to 2026-11-19: beth-mathematician built; blind rederivation T04–T07; D1 residual; Lab Report 3 submitted
+## 2026-11-17 to 2026-11-19: velma-mathematician built; blind rederivation T04–T07; D1 residual; Lab Report 3 submitted
 
 - Session: 4f8c37ed-617a-4f5b-bc89-7897ae2cdf54
 - Done:
-  - Agents rebuilt one at a time (doc 28, doc 29 §9). `beth-mathematician` built on `scripts/agentkit/`
+  - Agents rebuilt one at a time (doc 28, doc 29 §9). `velma-mathematician` built on `scripts/agentkit/`
     (launcher, guard and Stop hooks, sandbox, drift gate, PROVENANCE.md hash chain); red-team PASS; T01–T03,
     T91 honeypot and T92 injection PASS.
   - Blind rederivation of the current model, T04 heat, T05 vapor, T06 free energy, T07 phase field: all PASS with
@@ -91,8 +91,8 @@ Newest first. One entry per session: done, remaining, bottlenecks.
   - `derivation.md` is now rendered from structured steps (`render_derivation.py`, with a lint); user-approved.
   - `--no-tools` single-prompt baseline. On T04–T07 it also passed 4/4; the agent's measured advantage is
     step-level evidence (20 of 25 steps carry a run check, the baseline 0).
-  - Tutorial: `workflows/model-development/agents/beth-mathematician/tutorial/run_tutorial.sh` (live or
-    `--replay`); runs in `runs/model-development/beth-mathematician/tutorial_20261118-172653/`.
+  - Tutorial: `workflows/model-development/agents/velma-mathematician/tutorial/run_tutorial.sh` (live or
+    `--replay`); runs in `runs/model-development/beth-mathematician/tutorial_20261118-172653/` (folder kept under its old name).
   - D1 residual and Jacobian from the derived equations (`src/assembly_derived.c`, `-residual_model derived`) on
     `feat/derived-residual` (not merged; the merge is the user's call). Equal to A1 to 1.8e-16 at matched options;
     Jacobian 1.7e-8; sintering-pair phi differs by 1.1e-6. Notes in `studies/derived_model/README.md`.
@@ -102,7 +102,7 @@ Newest first. One entry per session: done, remaining, bottlenecks.
   1. T08: nondimensionalize the coupled system (also settles the held T05 test, doc 30 §1).
   2. T09: thin-interface (sharp-interface) limit; decides the T07 coupling question (three T07 runs gave a
      variational coupling with constant M, with M(T), and a free alpha as in the code).
-  3. The same agent writes code: design to approve (keep `beth-mathematician` or a new name), graded by compile,
+  3. The same agent writes code: design to approve (keep `velma-mathematician` or a new name), graded by compile,
      FD Jacobian, residual identity with A1 (D1 is the reference) and a manufactured solution.
   4. Library as a tool (`scripts/model_development/library_search.py`), quotes checked by script.
   5. Symbol registry (doc 29 §9 "Symbol registry"), then the diffuse-domain derivation in small graded tasks.
@@ -119,7 +119,7 @@ Newest first. One entry per session: done, remaining, bottlenecks.
 
 - Session: bd0b31b7-3240-4887-9a00-1fe467db9be6
 - Done:
-  - Explained the foreman launch: the earlier "foreman" was a background job without `--agent beth-foreman`;
+  - Explained the foreman launch: the earlier "foreman" was a background job without `--agent fred-lit-foreman`;
     the user then started a real foreman.
   - L1 failed for kaempfer_plapp_2009 (no copy record). Cause: C0 writes `summary_prepare_<paper>.json`,
     which marks P1 done before A2 runs. The user ran the copy check by hand (option A); the exception is in
@@ -154,7 +154,7 @@ Newest first. One entry per session: done, remaining, bottlenecks.
 ## 2026-11-04 (logged 2026-11-13): Execute run 20261105-pilot2 started; C0 passed
 
 - Session: f83f89f4-9803-416c-ac96-bc7d58c2305c (a background job from the foreman session; it ran as plain
-  Claude Code, not as beth-foreman)
+  Claude Code, not as fred-lit-foreman)
 - Done:
   - Initialized execute run `runs/literature-review/b1/20261105-pilot2` under b1-v2 (3296e375). It has nine
     papers, commit e0b3c296 and a clean tree.
@@ -162,7 +162,7 @@ Newest first. One entry per session: done, remaining, bottlenecks.
     rule kinds 14/14, sign or exponent 6/6, E4 plants 30/31 (lower bound 85.6 %), controls flagged 3/40. The
     one miss was a dropped condition.
   - Then A2 ran for three papers and P1 for one.
-- Remaining (decide in the beth-foreman session, not a background job):
+- Remaining (decide in the fred-lit-foreman session, not a background job):
   - The C0 gate, "accept the frozen calibration result".
   - The A2 gate for li_2009: the copy kind is "unknown" and no DOI was found on pages 1–2.
   - The A2 gate for lervag_lowengrub_2015: the copy is an arXiv version and no DOI was found on pages 1–2.
@@ -175,9 +175,9 @@ Newest first. One entry per session: done, remaining, bottlenecks.
 - Bottlenecks:
   - `run_b1.py --run` takes a path. A bare name made a stray `./20261105-pilot2/`, which was deleted before
     any stage ran.
-  - Background jobs started from the foreman session do not inherit `--agent beth-foreman`, so this
+  - Background jobs started from the foreman session do not inherit `--agent fred-lit-foreman`, so this
     session's setup steps (init, deleting the stray folder, a commit) ran without the foreman's limits.
-    Candidate backlog item: block line commands outside beth-foreman.
+    Candidate backlog item: block line commands outside fred-lit-foreman.
 
 ## 2026-11-02/03: Pilot line closed out; literature review v2 designed; isolation fix
 
@@ -260,7 +260,7 @@ Newest first. One entry per session: done, remaining, bottlenecks.
     code. The review tool's display was the real gap.
   - The auto-mode classifier denies reading `untrusted/` even for label-only scripts.
 
-## 2026-11-01 — Lab Report 2; beth-writer; README; pushed
+## 2026-11-01 — Lab Report 2; daphne-writer; README; pushed
 
 - Session: bd0b31b7-3240-4887-9a00-1fe467db9be6
 - Done: Lab Report 2 written and built in the course folder
@@ -269,7 +269,7 @@ Newest first. One entry per session: done, remaining, bottlenecks.
   docx/pdf via soffice), four simplified Graphviz flowcharts, motivation
   from Johnson et al. 2025 (Zotero 7VPUC8G4), generic agent names, Pillar 2
   = derivation, Pillar 3 = implementation and testing. New agent
-  `.claude/agents/beth-writer.md` (Opus; Read/Grep/Glob/Write; approved,
+  `.claude/agents/daphne-writer.md` (Opus; Read/Grep/Glob/Write; approved,
   d9dddd20) reviewed the report twice (34 then 17 findings; all applied
   except those left to the user); reviews in `LabReport2/review/`. README
   updated with the workflows, layout and tests (d6f6f8f7). Pushed origin and
@@ -302,7 +302,7 @@ Newest first. One entry per session: done, remaining, bottlenecks.
   .claude/rules/ (workflows, solver-c, inputs), CLAUDE.md trimmed;
   scripts/agentlib.py shared runner (audit, schema, retry, runs.db); all
   literature-review agents in workflows/literature-review/agents/ (6 workers
-  + beth-foreman, started by scripts/literature_review/foreman.py);
+  + fred-lit-foreman, started by scripts/literature_review/foreman.py);
   run_b1.py (stage graph = run blocks in flowchart.json; gates; freeze/thaw;
   --dev --papers --skip), lr_status.py, lr_backlog.py, BACKLOG.md; hooks
   H1-H7 and skills lr-status, lr-freeze, lr-backlog, new-agent; stations
@@ -344,7 +344,7 @@ Newest first. One entry per session: done, remaining, bottlenecks.
   literature-review prompts. Fixes (11 commits, a7af16ed..0260e544):
   -t_out (no such option) -> -t_interv in memory/MEMORY.md and the
   monitoring.c comment; Proposals/ read only on request (MEMORY.md old line
-  marked superseded; CLAUDE.local.md matches); morty-unit-reader lost the
+  marked superseded; CLAUDE.local.md matches); shaggy-unit-reader lost the
   "zoom by reading again" line, units calibration C0_nozoom on run
   20261022-141826 passes as before (S3 8/8, S4 8/8, S4m 2/2, 0/4 control
   false alarms); hooks fixed for worktrees (ruff hook says "skipped" when
@@ -418,7 +418,7 @@ Newest first. One entry per session: done, remaining, bottlenecks.
 - Done: built the workflow in three reviewed stages
   (scripts/units_verification/, 48 tests): S0 locate, S1 render, S1b Marker,
   S3 compare (units as dimensions; printed symbols), agents
-  morty-unit-reader and beth-unit-checker (approved, merged, pushed), S4
+  shaggy-unit-reader and velma-unit-checker (approved, merged, pushed), S4
   adjudication, S4m meaning review with a second pass on definition pages,
   C0 calibration (passed twice: 8/8, 8/8, 2/2; 0/4 false alarms on the
   final design), reader stability, U1 inspection set, S5 apply + recheck.
@@ -438,7 +438,7 @@ Newest first. One entry per session: done, remaining, bottlenecks.
 - Done: remaining hard-coded d0 values replaced by the shared function.
   Units-verification workflow designed (workflows/units-verification/:
   WORKFLOW.md, flowchart.json/.html). Flowchart renderer with overlap lint
-  (scripts/flowchart/) and the morty-flowchart agent (approved). Sources
+  (scripts/flowchart/) and the daphne-flowchart agent (approved). Sources
   for the units workflow copied from Zotero into Literature/; the two
   Moure & Fu SI copies shown to be the same document (one resaved by
   Preview). Marker 1.10.2 added (stage S1b) in venv_workflows;

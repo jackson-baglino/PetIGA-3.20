@@ -29,7 +29,7 @@ inputs, output schema, tools, who sends it work and who checks it. The layout an
    it), `tools` (the minimum; empty for none), `disallowedTools`, `model` (a full pinned ID such as
    `claude-opus-5-5`, never an alias), `permissionMode: dontAsk` for workers, `maxTurns`. No `memory` for
    workers (a fresh checker must be fresh) and no `effort` (workflow agents keep the default).
-4. **Body** (the system prompt), following `workflows/literature-review/agents/beth-checker.md`:
+4. **Body** (the system prompt), following `workflows/literature-review/agents/velma-checker.md`:
    - one paragraph on the role;
    - `## Your place in the line`: who sends you work, what you return, who checks your work next, never;
    - `## When invoked`: numbered steps;
