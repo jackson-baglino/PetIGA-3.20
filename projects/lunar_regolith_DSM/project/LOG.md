@@ -2,6 +2,36 @@
 
 Newest first. One entry per session: done, remaining, bottlenecks.
 
+## 2026-12-08 to 2026-12-09: final report written with daphne-writer v2; course repository public
+
+- Session: 11dbaa20-4dd7-4cbe-9d6e-04f9047ed93d (after /clear; same background job as 27eb06f3)
+- Done:
+  - Writing kit, `scripts/writing/` (a723ed79 and later): facts to LaTeX macros, bare-number lint, citation check
+    (ledger quotes on their page via `library_search.quote_on_page`, Crossref, published abstracts), style lint
+    against a profile measured from the Enceladus manuscript, page count, outline check; 27 tests.
+  - daphne-writer v2 (db2063a1; user-approved plan): outline, write and review modes from a work order; guard
+    hook (one output path, outline closed in review mode, scripted word limit at stop). Known-answer task 6 of 6
+    caught, control clean (`runs/daphne-writer/known-answer/20261208-140624/`).
+  - SymPy reduction check `docs/methods_note/check_reduction.py` (810ba023): with no grain the new model equals the
+    previous one up to named differences; a planted sign flip fails it.
+  - Final report (course folder `ME295/Lab_Reports/FinalReport/`, not committed): outline approved by the user,
+    sections drafted headless in parallel, two fresh-context reviews, 4 pages plus disclosure and a supplement on
+    the literature review. Submitted by the user 2026-12-09.
+  - Spring figure script: no math sub- or superscripts below 7 pt (849bbd88).
+  - README: model line, new model, "Reproduce the final report" table, all test suites (a8fa5847). Committed the
+    earlier agent renames (f6749495); fixed the tutorial replay paths (4e3d3663) and two stale tests (91eeaed3).
+  - Pushed `origin`, synced the course repository; the course repository is now public (user, 2026-12-09).
+- Remaining:
+  - `library/events.jsonl` has uncommitted changes this session cannot read (library is closed); the user
+    commits or discards it.
+  - The literature-review line stays closed; reasons are in the report's supplement.
+- Bottlenecks:
+  - An in-session subagent keeps the definition loaded at session start: new agent definitions were tested
+    headless (`claude -p --agent`). Files under `.claude/` cannot be written by headless agents in dontAsk mode.
+  - Writers misjudged their own word counts by up to 30 %; fixed by a scripted word limit in the stop check.
+  - The main session twice overruled a correct writer (the held-back papers claim) and set a work-order folder
+    on the writers' closed list; both caught and fixed the same day.
+
 ## 2026-12-08: pushes after the branch cleanup
 
 - Session: 27eb06f3-91f0-4977-9b48-9acf85c38731
