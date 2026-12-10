@@ -19,6 +19,9 @@
 - Project names, used for code, results, the Seagate archive and iCloud: `enceladus_keff` (paper 1), `lunar_ice_harvesting` (paper 2), `lunar_ice_sediment` (paper 3, this project). Code folders are renamed after 2026-12-09; plan in `~/.claude/plans/quiet-prancing-aurora.md`.  (2026-12-07 · user)
 - The generated-model path (`scripts/model_development/codegen/`, `-residual_model generated`, run 3's model S230) is on `main` since 2026-12-07; the model and feature branches are kept as `archive/2026-12/*` tags.  (2026-12-07 · merge 6ad20fc4; user-approved)
 
+- For documents, daphne-writer v2 works from a work order in three modes (outline, write, review), with `scripts/writing/` checking numbers, citations, style, pages and outline; known-answer task 6 of 6 caught (`runs/daphne-writer/known-answer/20261208-140624`). New agent definitions are tested headless (`claude -p --agent`); an in-session subagent keeps the definition loaded at session start.  (2026-12-09 · session; user-approved)
+- The course repository (citgitfr/BaglinoJackson_IceSedimentInteractions) is public since 2026-12-09; everything synced there is published.  (2026-12-09 · user)
+
 ## Solver
 
 - d0 = γ·a³/(k_B·T) (Kaempfer and Plapp 2009, Eq. 13) is computed once at start-up from temp0 and used for the whole run, including monitoring.c; it is not an input (`-d0_sub0` removed).  (2026-10-22 · user; b927b982)
