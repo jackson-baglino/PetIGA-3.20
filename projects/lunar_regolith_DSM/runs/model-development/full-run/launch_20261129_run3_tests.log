@@ -16,3 +16,5 @@ Ruh-roh: config: launcher refused step S154: refusing a real model call without 
   the latest red-team PASS (20261130-003753_redteam) was on other barriers; changed since: scripts/agentkit/run_line.py
 run folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254
 Scooby-Doo, where are you? milestone: milestone tests used its 60 steps
+run folder: /Users/jacksonbaglino/PetIGA-3.20/projects/lunar_regolith_DSM/runs/model-development/full-run/20261125-201254
+Scooby-Doo, where are you? milestone: milestone tests used its 80 steps
