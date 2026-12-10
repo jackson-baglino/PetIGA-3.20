@@ -1,5 +1,18 @@
 # LOG.md — running session log (newest first)
 
+## 2026-12-10 — AGU deck finalized (v9, v10, final)
+- Session: 78e1f097-0767-4ebb-8d8d-911450088953
+- Done: deck v9 (advisor notes, top-anchored titles), v10 (slide 2 photo now Mellon et al. 2009 Fig. 2a), and
+  the final deck 2026-AGU/BaglinoJackson_AGU2026_final.pptx (scratch/patch_deck_final.py): titles 0.12 in lower,
+  no final periods, zoom sketch matches the Gibbs-Thomson slide, harvest movie with left side labels
+  (slides/ label_col, side_labels; movies/2026-12-07_final), Conclusions card replaced by a thin rule, w(t) bar
+  along the tilted neck, Mullins-Sekerka split argument in the dogbone notes (estimate, not checked against the
+  runs). Drafts v3-v10 moved to 2026-AGU/previous_versions/. Last patch on the user's own save: slide 4 zoom
+  lines to the moved box, Conclusions rule 1.70-6.15 in.
+- Remaining: user's call: slide 10 section outline says "Motivation"; Conclusions typos; harvest movie opening
+  frame shows "harvested 0.4 %"; heavier Conclusions rule if wanted. Type 2 v2 analysis still open.
+- Bottlenecks: iCloud folder listings can hang; copy files to the scratchpad first.
+
 ## 2026-12-03 — type 2 v2 droplet reruns downloaded and postprocessed
 - Session: 7773c314-12da-4ec7-9c31-a3cb8e3f9ee2
 - Done: batch_2026-11-30__11.50.32_type2v2 (9 runs, R 150/50 um at 60 deg) downloaded by the user with
