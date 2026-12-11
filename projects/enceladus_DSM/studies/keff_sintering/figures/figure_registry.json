@@ -1658,7 +1658,9 @@
       "campaign": [
        "keff_campaign"
       ],
-      "swap_last": true
+      "swap_last": true,
+      "theta_r": 0.0,
+      "theta_lo": 0.01
      },
      "runs": [
       "keff_campaign"

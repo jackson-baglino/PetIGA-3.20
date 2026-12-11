@@ -7,7 +7,8 @@ Variants (figure_registry.json):
   6B        user's: (b) k/k_0 vs t, (c) k/k_0 vs SSA/SSA_0, (d) SSA/SSA_0 vs theta
   6D        the original design (theta_r = 30) with SSA/SSA_r vs t added:
             (b) k vs t, (c) SSA vs t, (d) k vs SSA, (e) SSA vs theta
-  6D_swapped  6D with the last two panels swapped:
+  6D_swapped  6D with the last two panels swapped and normalized at the
+            opening frame (theta_r = 0):
             (b) k vs t, (c) SSA vs t, (d) SSA vs theta, (e) k vs SSA
   6C        merged: (b) SSA/SSA_0 vs t, (c) SSA/SSA_0 and k/k_0 vs theta,
             (d) k/k_0 vs SSA/SSA_0
@@ -202,7 +203,8 @@ def v6C(snap_run, temperatures, campaign, theta_lo=1e-2):
 
 def v6D(snap_run, temperatures, campaign, theta_r=30.0, theta_lo=1.0, swap_last=False):
     """The original design, normalized at theta_r, with a panel of SSA/SSA_r
-    against time added after (b). swap_last: SSA vs theta before k vs SSA."""
+    against time added after (b). swap_last: SSA vs theta before k vs SSA.
+    theta_r = 0 normalizes at the opening frame (the manuscript choice)."""
     fig, ax, frames, runs, col = _setup(snap_run, temperatures, n_curves=4)
     b, c, d, e = ax["curves"]
     if swap_last:
@@ -222,8 +224,10 @@ def v6D(snap_run, temperatures, campaign, theta_r=30.0, theta_lo=1.0, swap_last=
     d.set(xlabel=style.label("ssa_rel", sub), ylabel=style.label("k_rel", sub))
     e.set(ylabel=style.label("ssa_rel", sub))
     _theta_axis(e, theta_lo)
-    for a, x in ((d, 1.0), (e, theta_r)):
-        style.guide_v(a, x)
-        style.text(a, x, 1.0, r"$\theta_\mathrm{r}$", transform=a.get_xaxis_transform(), ha="center", va="bottom")
+    if theta_r > 0:                    # theta_r = 0: the opening frame, no guide to draw
+        for a, x in ((d, 1.0), (e, theta_r)):
+            style.guide_v(a, x)
+            style.text(a, x, 1.0, r"$\theta_\mathrm{r}$", transform=a.get_xaxis_transform(), ha="center",
+                       va="bottom")
     _finish(ax, b, "lower right")
     return fig, _values(runs, theta_r, frames, data.load_runs(campaign))
