@@ -3,6 +3,7 @@
 - Figure 6 for the manuscript: option D with the last two panels swapped (SSA against theta, then k_eff against SSA); new registry variant `6D_swapped`.
 - Figure 7 for the manuscript: the user's arrangement at theta_r = 0, every sample shown, power law fitted only for theta >= 30 (neck curvature resolved), free intercept; `figlib.analysis.state_law` gained `theta_fit`, with four new tests (all pass). Common exponent -0.788.
 - Batch at /Volumes/Seagate/enceladus_DSM/EnceladusDSMFigures_2026-12-10/; earlier variants' values unchanged. Commit 371576c8.
+- Later the same day: Figure 6 normalized at the opening frame (the user dropped theta_r = 30 everywhere; Figures 1-4 never used it). Independent exponent check from raw files (tests/crosscheck_exponent.py) and a separate code review found no numerical errors; fixed the panel (c) level line drawn past the fitted porosities and the caption's run count. Batch EnceladusDSMFigures_2026-12-10_2.
 - Remaining: freeze Figures 6 and 7 once the user approves; port Figures 1-4 (plan Stage 3).
 
 ---
