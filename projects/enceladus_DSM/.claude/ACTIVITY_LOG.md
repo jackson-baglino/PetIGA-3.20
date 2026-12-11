@@ -1,3 +1,12 @@
+## 2026-12-10 — Figures 6 and 7 chosen; fit window for the state law
+
+- Figure 6 for the manuscript: option D with the last two panels swapped (SSA against theta, then k_eff against SSA); new registry variant `6D_swapped`.
+- Figure 7 for the manuscript: the user's arrangement at theta_r = 0, every sample shown, power law fitted only for theta >= 30 (neck curvature resolved), free intercept; `figlib.analysis.state_law` gained `theta_fit`, with four new tests (all pass). Common exponent -0.788.
+- Batch at /Volumes/Seagate/enceladus_DSM/EnceladusDSMFigures_2026-12-10/; earlier variants' values unchanged. Commit 371576c8.
+- Remaining: freeze Figures 6 and 7 once the user approves; port Figures 1-4 (plan Stage 3).
+
+---
+
 ## 2026-12-04 — Figure 6 option D, Figure 7 chosen, slide deck of all options
 
 - Session: 2e666bbf-be4e-4f06-a37e-2b7d34f49075
