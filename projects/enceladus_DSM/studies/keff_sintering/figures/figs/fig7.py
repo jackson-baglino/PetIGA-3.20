@@ -136,7 +136,7 @@ def _panel_level(a, law, phis, good, col, theta_r):
     lv = {k: v["k_r"] / K_ICE for k, v in law.items()}
     pts = [(k[0], lv[k]) for k in lv if k[0] in good]
     pf, cf = analysis.fit_free(np.array([p for p, _ in pts]), np.log([v for _, v in pts]))
-    pp = np.linspace(min(phis) - 0.025, max(phis) + 0.025, 40)
+    pp = np.linspace(min(good), max(good), 40)        # the fitted porosities only
     for k in law:
         law[k]["level"] = lv[k]
     _panel_per_phi(a, law, phis, col, "level", style.label("level", style.ref_sub(theta_r)),
@@ -176,6 +176,8 @@ def _values(law, phis, good, p0, p0_free, theta_r, method, runs, level_fit=None,
     v = {"theta_r": theta_r, "method": method, "p_common": round(p0, 3), "p_common_free": round(p0_free, 3),
          "phi_max_fitted": PHI_MAX, "runs_in_fits": n_runs, "runs_available": len(runs),
          "minus40_runs_in_fits": sum(1 for k in law for T in law[k]["T"] if T == -40),
+         "runs_in_common_fit": sum(len(law[k]["X"]) for k in law if k[0] in good),
+         "minus40_runs_in_common_fit": sum(1 for k in law if k[0] in good for T in law[k]["T"] if T == -40),
          "per_phi": per_phi}
     if level_fit:
         v["level_fit_slope_per_unit_phi"] = round(level_fit[0], 3)
