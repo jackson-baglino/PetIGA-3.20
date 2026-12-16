@@ -1,3 +1,10 @@
+## 2026-12-16 — Final figure folder in iCloud
+
+- New `studies/keff_sintering/figures/sync_final_figures.py`: copies all seven main-text figures to iCloud `Research/Projects/Enceladus_DSM/Manuscript/FinalFigures/` (`pdf/`, `png/`, `captions/`, NOTES.txt with sources). Figures 5-7 from the newest batch, Figures 1-4 from ManuscriptFigures/v6_2026-10-20 until ported. Only files it wrote before are replaced or removed.
+- `build_batch.py` runs it after every real batch (not the self-test; `--no-sync` to skip). Self-test passes; every copied PDF matches its source byte for byte.
+
+---
+
 ## 2026-12-10 — Figures 6 and 7 chosen; fit window for the state law
 
 - Figure 6 for the manuscript: option D with the last two panels swapped (SSA against theta, then k_eff against SSA); new registry variant `6D_swapped`.

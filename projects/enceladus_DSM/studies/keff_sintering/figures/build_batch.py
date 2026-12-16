@@ -137,6 +137,8 @@ def main():
     ap.add_argument("--batch-root", type=Path, default=BATCH_ROOT)
     ap.add_argument("--allow-dirty", action="store_true",
                     help="build on uncommitted code (the self-test only; recorded as dirty)")
+    ap.add_argument("--no-sync", action="store_true",
+                    help="do not refresh the manuscript's final figure folder in iCloud")
     a = ap.parse_args()
 
     dirty = dirty_paths()
@@ -248,6 +250,13 @@ def main():
         sys.exit(1)
     work.rename(final)
     print(f"\nwrote {final}")
+    # Refresh the manuscript's final figure folder in iCloud from this batch.
+    # A failure here does not undo the batch; rerun sync_final_figures.py.
+    # Only real batches: not the self-test (other batch root, dirty tree).
+    if not a.no_sync and a.batch_root == BATCH_ROOT and not dirty:
+        r = subprocess.run([sys.executable, str(FIG_DIR / "sync_final_figures.py")], capture_output=True, text=True)
+        print((r.stdout or r.stderr).strip() if r.returncode == 0 else
+              f"final figure folder NOT refreshed:\n{r.stdout}{r.stderr}")
 
 
 if __name__ == "__main__":

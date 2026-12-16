@@ -40,6 +40,7 @@ A batch goes to `/Volumes/Seagate/enceladus_DSM/EnceladusDSMFigures_<date>[_N]/`
 - Each folder holds the PDF and PNG, `caption.txt`, `values.json`, `deps.json` and `build_manifest.json`.
 - The top of the batch holds `BATCH_NOTES.txt`, which says what was rebuilt or copied and why, and lists every number that changed. It also holds `contact_sheet.png` and `batch_index.json`.
 - A batch that fails stays as `<name>.partial` and is never used as the previous batch.
+- After a successful batch, `sync_final_figures.py` refreshes the manuscript's final figure folder in iCloud, `Research/Projects/Enceladus_DSM/Manuscript/FinalFigures/`. It holds every main-text figure under its canonical name in `pdf/` and `png/`, with captions in `captions/` and a `NOTES.txt` naming each file's source. Figures 1-4 come from the live `ManuscriptFigures` round until they are ported. Run the script by hand after any change outside a batch; `--no-sync` skips it.
 
 ## How "unchanged" is decided
 
