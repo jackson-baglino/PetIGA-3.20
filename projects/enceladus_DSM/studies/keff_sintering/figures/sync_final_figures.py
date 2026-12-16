@@ -12,6 +12,10 @@ holds the current manuscript version of each figure. Sources:
       the live ManuscriptFigures round (LEGACY_ROUND below), until they are
       ported; then they come from the batch like the rest
 
+Supporting-information figures come from ManuscriptFigures/supplement/
+(filled by collect_manuscript_figures.py from their study folders) and go to
+supplement/pdf/ and supplement/png/ under their own names.
+
 Each figure is copied under its canonical name (the names the Overleaf
 project uses): PDFs into pdf/, PNGs into png/, and the caption, when it has
 one, into captions/. NOTES.txt says
@@ -32,6 +36,7 @@ FINAL = (Path.home() / "Library/Mobile Documents/com~apple~CloudDocs/Documents/R
          / "Enceladus_DSM/Manuscript/FinalFigures")
 BATCH_ROOT = Path("/Volumes/Seagate/enceladus_DSM")
 LEGACY_ROUND = BATCH_ROOT / "ManuscriptFigures/v6_2026-10-20"   # live round of collect_manuscript_figures.py
+SUPPLEMENT = BATCH_ROOT / "ManuscriptFigures/supplement"
 
 # Figure number -> canonical file stem (as in collect_manuscript_figures.CANON).
 CANON = {
@@ -78,6 +83,9 @@ def plan():
             note = f"ManuscriptFigures/{LEGACY_ROUND.name} (old script, not ported yet)"
             for ext in ("pdf", "png"):
                 items.append((LEGACY_ROUND / f"{stem}.{ext}", f"{ext}/{stem}.{ext}", note))
+    for f in sorted(SUPPLEMENT.glob("*")):
+        if f.suffix in (".pdf", ".png"):
+            items.append((f, f"supplement/{f.suffix[1:]}/{f.name}", "ManuscriptFigures/supplement (supporting information)"))
     return batch, items
 
 
@@ -107,7 +115,7 @@ def main():
              f"newest batch: {batch.name if batch else 'none'}", ""]
     seen = set()
     for _, d, note in items:
-        stem = Path(d).stem.removesuffix("_caption")
+        stem = ("supplement: " if d.startswith("supplement/") else "") + Path(d).stem.removesuffix("_caption")
         if stem not in seen:
             seen.add(stem)
             lines.append(f"{stem:32s} {note}")

@@ -1,6 +1,7 @@
 ## 2026-12-16 — Final figure folder in iCloud
 
 - New `studies/keff_sintering/figures/sync_final_figures.py`: copies all seven main-text figures to iCloud `Research/Projects/Enceladus_DSM/Manuscript/FinalFigures/` (`pdf/`, `png/`, `captions/`, NOTES.txt with sources). Figures 5-7 from the newest batch, Figures 1-4 from ManuscriptFigures/v6_2026-10-20 until ported. Only files it wrote before are replaced or removed.
+- Supporting-information figures (14 files from ManuscriptFigures/supplement, identical to their study-folder sources) added under supplement/pdf and supplement/png. master_curve still normalizes at theta_r = 30; collapse_check and dtmax_check use the old after-11-tau_sub window; not regenerated.
 - `build_batch.py` runs it after every real batch (not the self-test; `--no-sync` to skip). Self-test passes; every copied PDF matches its source byte for byte.
 
 ---
