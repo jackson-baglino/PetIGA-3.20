@@ -1,0 +1,7 @@
+Main points
+- Same packings, same 30 days, two temperatures: the warm ones have sintered much further (sintering age about {theta_30d[-5]} against {theta_30d[-40]} tau_sub).
+- One supersaturation scale for every panel (limit {sigma_limit_e4[-5]} x 1e-4).
+- Not labelled on the plot: SSA after 30 d is {ssa_30d_over_0[-5]} (warm) and {ssa_30d_over_0[-40]} (cold) of its initial value.
+
+Caption
+Temperature speeds up sintering. Five packings of porosity {porosity} (columns) in their initial state (top row) and after 30 days at {warm_C} C (middle row) and at {cold_C} C (bottom row). Each packing starts from the same microstructure at both temperatures; the top row is drawn from the {warm_C} C run. Ice is shown in solid color and the pore is colored by the vapor supersaturation, blue where ice sublimates and red where vapor desublimates. In the same 30 days the warm packings coarsen and round far more than the cold ones, because the sublimation time scale is about {tau_sub_ratio_cold_over_warm} times longer at {cold_C} C. One supersaturation scale applies to every panel.

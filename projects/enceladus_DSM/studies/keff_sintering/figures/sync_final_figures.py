@@ -13,8 +13,9 @@ holds the current manuscript version of each figure. Sources:
       ported; then they come from the batch like the rest
 
 Supporting-information figures come from ManuscriptFigures/supplement/
-(filled by collect_manuscript_figures.py from their study folders) and go to
-supplement/pdf/ and supplement/png/ under their own names.
+(filled by collect_manuscript_figures.py from their study folders) and from
+the figure system (registry entries marked "supplement": true, once their
+"manuscript" variant is set), and go to supplement/pdf/ and supplement/png/.
 
 Each figure is copied under its canonical name (the names the Overleaf
 project uses): PDFs into pdf/, PNGs into png/, and the caption, when it has
@@ -83,6 +84,18 @@ def plan():
             note = f"ManuscriptFigures/{LEGACY_ROUND.name} (old script, not ported yet)"
             for ext in ("pdf", "png"):
                 items.append((LEGACY_ROUND / f"{stem}.{ext}", f"{ext}/{stem}.{ext}", note))
+    # Supplementary figures on the figure system ("supplement": true), once a
+    # version is chosen (its "manuscript" variant): supplement/pdf and png.
+    for fig, fentry in reg.items():
+        var = fentry.get("manuscript")
+        folder = index.get(f"{fig}:{var}") if (fentry.get("supplement") and var) else None
+        if folder and batch:
+            src = batch / folder
+            note = f"{batch.name}/{folder} (figure build system, supporting information)"
+            for ext in ("pdf", "png"):
+                items.append((src / f"{fig}.{ext}", f"supplement/{ext}/{fig}.{ext}", note))
+            if (src / "caption.txt").exists():
+                items.append((src / "caption.txt", f"supplement/captions/{fig}_caption.txt", note))
     for f in sorted(SUPPLEMENT.glob("*")):
         if f.suffix in (".pdf", ".png"):
             items.append((f, f"supplement/{f.suffix[1:]}/{f.name}", "ManuscriptFigures/supplement (supporting information)"))

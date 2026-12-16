@@ -342,11 +342,12 @@ def ice_swatch(fig, rect):
     return cax
 
 
-def sigma_colorbar(fig, cax, norm, vapcm, extend):
-    """Horizontal supersaturation bar, labelled on its left, 0 always a tick."""
+def sigma_colorbar(fig, cax, norm, vapcm, extend, label=None):
+    """Horizontal supersaturation bar, labelled on its left (default: the
+    rules' sigma label), 0 always a tick."""
     cb = fig.colorbar(ScalarMappable(cmap=vapcm, norm=norm), cax=cax, orientation="horizontal",
                       extend=extend, extendfrac=0.04, ticks=sigma_ticks(norm))
-    _bar_label(cax, LABEL["sigma"])
+    _bar_label(cax, LABEL["sigma"] if label is None else label)
     cb.ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _pos: f"${v:.2g}$"))
     cb.ax.tick_params(labelsize=FONT["tick_label"], width=0.5, length=2, pad=1.5)
     cb.outline.set_linewidth(0.5)

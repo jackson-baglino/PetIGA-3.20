@@ -1821,6 +1821,70 @@
      "caption": "captions/Figure7_7B_fit30.txt"
     }
    }
+  },
+  "FigureS_temperature": {
+   "about": "Supplement (advisor's sketch, 2026-12-01; may replace Figure 5): five packings of porosity 0.275, initial state and 30 d at -5 C and -40 C.",
+   "manuscript": null,
+   "frozen": false,
+   "supplement": true,
+   "variants": {
+    "shared_bar": {
+     "module": "figs.figS_temperature:shared_bar",
+     "args": {
+      "phi": 0.275,
+      "seeds": [
+       1601,
+       1602,
+       1603,
+       1604,
+       1605
+      ],
+      "warm": -5,
+      "cold": -40
+     },
+     "runs": [
+      "keff_phi0.275_T-5_s1601",
+      "keff_phi0.275_T-5_s1602",
+      "keff_phi0.275_T-5_s1603",
+      "keff_phi0.275_T-5_s1604",
+      "keff_phi0.275_T-5_s1605",
+      "keff_phi0.275_T-40_s1601",
+      "keff_phi0.275_T-40_s1602",
+      "keff_phi0.275_T-40_s1603",
+      "keff_phi0.275_T-40_s1604",
+      "keff_phi0.275_T-40_s1605"
+     ],
+     "caption": "captions/FigureS_temperature_shared_bar.txt"
+    },
+    "per_T_bars": {
+     "module": "figs.figS_temperature:per_T_bars",
+     "args": {
+      "phi": 0.275,
+      "seeds": [
+       1601,
+       1602,
+       1603,
+       1604,
+       1605
+      ],
+      "warm": -5,
+      "cold": -40
+     },
+     "runs": [
+      "keff_phi0.275_T-5_s1601",
+      "keff_phi0.275_T-5_s1602",
+      "keff_phi0.275_T-5_s1603",
+      "keff_phi0.275_T-5_s1604",
+      "keff_phi0.275_T-5_s1605",
+      "keff_phi0.275_T-40_s1601",
+      "keff_phi0.275_T-40_s1602",
+      "keff_phi0.275_T-40_s1603",
+      "keff_phi0.275_T-40_s1604",
+      "keff_phi0.275_T-40_s1605"
+     ],
+     "caption": "captions/FigureS_temperature_per_T_bars.txt"
+    }
+   }
   }
  }
 }

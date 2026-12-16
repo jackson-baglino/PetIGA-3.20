@@ -147,6 +147,20 @@ bottom = 17.0
 colorbar_y = 10.0
 colorbar_height = 2.2
 
+[layout.temperature_grid]
+# Supplement: packings in columns; the initial state and 30 d at two
+# temperatures in rows; a porosity label and row labels on the left; one or
+# two supersaturation bars along the bottom.
+left = 24.0
+right = 1.0
+gap = 1.2
+top = 5.5
+bottom = 13.0
+colorbar_y = 5.5
+colorbar_height = 2.2
+row_label_x = 11.0        # mm from the left edge: centre of the row labels
+group_label_x = 3.5       # mm from the left edge: the rotated porosity label
+
 [layout.single]
 # One curve panel (diagnostics).
 height = 70.0

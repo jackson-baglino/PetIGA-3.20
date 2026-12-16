@@ -68,6 +68,30 @@ def gallery(n_cols: int, n_rows: int):
                  "sigma_bar_rect": [(L["left"] + 70) / W, y, 70 / W, h]}
 
 
+def temperature_grid(n_cols: int, n_rows: int, n_bars: int):
+    """Snapshots in a grid (columns by rows) with room on the left for row
+    labels and a rotated group label, and n_bars supersaturation bars side by
+    side along the bottom. Returns (fig, ax) with ax["cells"][row][col],
+    ax["ice_key"], ax["bar_rects"] (figure-fraction rects) and
+    ax["row_label_x"], ax["group_label_x"] (figure fractions)."""
+    L = LAYOUT["temperature_grid"]
+    W = PAGE["width_mm"]
+    cell = (W - L["left"] - L["right"] - (n_cols - 1) * L["gap"]) / n_cols
+    H = L["top"] + n_rows * cell + (n_rows - 1) * L["gap"] + L["bottom"]
+    fig = figure(H)
+    cells = [[fig.add_axes([(L["left"] + j * (cell + L["gap"])) / W,
+                            (L["bottom"] + (n_rows - 1 - i) * (cell + L["gap"])) / H, cell / W, cell / H])
+              for j in range(n_cols)] for i in range(n_rows)]
+    y, h = L["colorbar_y"] / H, L["colorbar_height"] / H
+    x0 = L["left"] + 40.0                       # after the ice swatch and its label
+    span = W - x0 - L["right"] - 4.0
+    gap = 30.0 if n_bars > 1 else 0.0           # room for the second bar's left label
+    bw = (span - (n_bars - 1) * gap) / n_bars
+    bars = [[(x0 + k * (bw + gap)) / W, y, bw / W, h] for k in range(n_bars)]
+    return fig, {"cells": cells, "ice_key": [(L["left"] + 2) / W, y, 30 / W, h], "bar_rects": bars,
+                 "row_label_x": L["row_label_x"] / W, "group_label_x": L["group_label_x"] / W}
+
+
 def single():
     """One curve panel."""
     L = LAYOUT["single"]
