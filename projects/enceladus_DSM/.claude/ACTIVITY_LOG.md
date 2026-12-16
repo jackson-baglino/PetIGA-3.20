@@ -1,3 +1,14 @@
+## 2026-12-16 — Public snow CT data; Bouvet et al. 2022 sample history
+
+- Session: 2db79d02-9300-4c6f-b88b-ec4784f04fac
+- Done: Q&A only, no code changes. Krol & Loewe 2016 (J. Glaciol.) has no public data release found. Public time-lapse CT of dry snow metamorphism: Dick et al. 2026 ESSD, PANGAEA doi:10.1594/PANGAEA.992556 (20 runs, -3 to -17 C, 0-100 K/m, 8.5 um, 7 d); Hagenmuller et al. PANGAEA doi:10.1594/PANGAEA.904568 (dust-laden snow). Not downloaded.
+- Done: Read Bouvet et al. 2022 (JAMES, doi:10.1029/2022MS002998) in full from Zotero. It is a mean-curvature-flow simulation at -2 C (no settling, no vapor diffusion) run on four existing CT images; k_eff was computed on simulated images and rose 0.078->0.081 (recent snow) and 0.37->0.42 W/m/K (dense depth hoar). Source snows were already aged: Dumont et al. 2021 "recent" snow stored 3 wk at -20 C + 3 d at -10 C; others had 8-21 d of gradient metamorphism; Calonne 2014 snow collected 22 Feb 2011, 2 wk at -20 C, 24 h re-sintering. No source gives time since snowfall.
+- Done: Discussed the user's explanation (early neck growth not captured). Refinement offered: k_eff is scale invariant, so self-similar coarsening leaves it unchanged; the rise comes from neck/grain ratio growth early on. Missing settling is a second confound in Bouvet's setup.
+- Remaining: Optional test the user may pick: in one tangent-start k_eff run, split the k_eff rise before/after the time when normalized SSA matches Bouvet's starting images. Coleou 2001 / Calonne 2012 (dense depth-hoar source) not read.
+- Bottlenecks: no pdftotext/poppler on this machine; Zotero .zotero-ft-cache files used instead.
+
+---
+
 ## 2026-12-16 — Final figure folder in iCloud
 
 - New `studies/keff_sintering/figures/sync_final_figures.py`: copies all seven main-text figures to iCloud `Research/Projects/Enceladus_DSM/Manuscript/FinalFigures/` (`pdf/`, `png/`, `captions/`, NOTES.txt with sources). Figures 5-7 from the newest batch, Figures 1-4 from ManuscriptFigures/v6_2026-10-20 until ported. Only files it wrote before are replaced or removed.
