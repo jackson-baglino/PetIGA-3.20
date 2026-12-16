@@ -3,6 +3,7 @@
 - New `studies/keff_sintering/figures/sync_final_figures.py`: copies all seven main-text figures to iCloud `Research/Projects/Enceladus_DSM/Manuscript/FinalFigures/` (`pdf/`, `png/`, `captions/`, NOTES.txt with sources). Figures 5-7 from the newest batch, Figures 1-4 from ManuscriptFigures/v6_2026-10-20 until ported. Only files it wrote before are replaced or removed.
 - Supporting-information figures (14 files from ManuscriptFigures/supplement, identical to their study-folder sources) added under supplement/pdf and supplement/png. master_curve still normalizes at theta_r = 30; collapse_check and dtmax_check use the old after-11-tau_sub window; not regenerated.
 - New supplementary figure from the advisor's sketch (figs/figS_temperature.py): five 0.275 packings, initial and 30 d at -5 C and -40 C, in two versions (shared or per-temperature supersaturation scale). Batch EnceladusDSMFigures_2026-12-16; the sync copies it to supplement/ once the user picks a version. Answered why Figure 6(d) now shows a plateau (axis range, not normalization) and why the exponent is -0.788 not -0.80 (free intercept, plus pooling offsets).
+- User chose the shared color bar version of the temperature supplement figure; it is now in FinalFigures/supplement (pdf, png, caption), batch EnceladusDSMFigures_2026-12-16_2.
 - `build_batch.py` runs it after every real batch (not the self-test; `--no-sync` to skip). Self-test passes; every copied PDF matches its source byte for byte.
 
 ---
