@@ -1824,7 +1824,7 @@
   },
   "FigureS_temperature": {
    "about": "Supplement (advisor's sketch, 2026-12-01; may replace Figure 5): five packings of porosity 0.275, initial state and 30 d at -5 C and -40 C.",
-   "manuscript": null,
+   "manuscript": "shared_bar",
    "frozen": false,
    "supplement": true,
    "variants": {
