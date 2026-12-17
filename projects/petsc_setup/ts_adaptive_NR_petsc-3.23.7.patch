@@ -1,0 +1,235 @@
+From 9f8f3f3e9eddec4d4026294b9fd80d92dbaf49cf Mon Sep 17 00:00:00 2001
+From: Jackson Baglino <jbaglino@caltech.edu>
+Date: Wed, 16 Dec 2026 16:43:28 -0800
+Subject: [PATCH 1/2] TSALPHA1: Newton-iteration adaptive time step (group
+ patch)
+
+From /Volumes/Seagate/macos_update_2026-12-16/petsc_alpha_patch/ts_adaptive_NR.patch,
+made against PETSc 3.20.1; applies cleanly to 3.23.7.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ include/petsc/private/tsimpl.h       |  7 +++
+ src/ts/impls/implicit/alpha/alpha1.c | 80 ++++++++++++++++++++++++++--
+ src/ts/interface/tscreate.c          | 10 ++++
+ 3 files changed, 92 insertions(+), 5 deletions(-)
+
+diff --git a/include/petsc/private/tsimpl.h b/include/petsc/private/tsimpl.h
+index d468bb4..9970f29 100644
+--- a/include/petsc/private/tsimpl.h
++++ b/include/petsc/private/tsimpl.h
+@@ -284,6 +284,13 @@ struct _p_TS {
+   PetscInt  num_snes_failures;
+   PetscInt  max_snes_failures;
+ 
++  //Adaptive time stepping scheme  //AM
++  PetscInt adap;
++  PetscInt NRmin,NRmax;
++  PetscReal factor;
++  PetscReal dtmax,dtmin;
++  PetscInt maxdt_dyn;
++
+   /* --- Logging --- */
+   PetscInt ifuncs, rhsfuncs, ijacs, rhsjacs;
+ 
+diff --git a/src/ts/impls/implicit/alpha/alpha1.c b/src/ts/impls/implicit/alpha/alpha1.c
+index 9d068c5..23ac28c 100644
+--- a/src/ts/impls/implicit/alpha/alpha1.c
++++ b/src/ts/impls/implicit/alpha/alpha1.c
+@@ -3,6 +3,7 @@
+   for first order systems.
+ */
+ #include <petsc/private/tsimpl.h> /*I   "petscts.h"   I*/
++#include <petsc/private/snesimpl.h>  //AM
+ 
+ static PetscBool  cited      = PETSC_FALSE;
+ static const char citation[] = "@article{Jansen2000,\n"
+@@ -179,13 +180,16 @@ finally:
+ static PetscErrorCode TSStep_Alpha(TS ts)
+ {
+   TS_Alpha *th         = (TS_Alpha *)ts->data;
+-  PetscInt  rejections = 0;
++  PetscInt  rejections = 0; 
+   PetscBool stageok, accept = PETSC_TRUE;
+-  PetscReal next_time_step = ts->time_step;
++  PetscReal next_time_step = ts->time_step; 
+ 
+   PetscFunctionBegin;
+   PetscCall(PetscCitationsRegister(citation, &cited));
+ 
++  PetscInt it0 = 0, NR = 0, rep_ts=0, snes_it0 = 0;  //AM
++  PetscReal dt_init; //AM
++
+   if (!ts->steprollback) {
+     if (th->vec_sol_prev) PetscCall(VecCopy(th->X0, th->vec_sol_prev));
+     PetscCall(VecCopy(ts->vec_sol, th->X0));
+@@ -194,9 +198,27 @@ static PetscErrorCode TSStep_Alpha(TS ts)
+ 
+   th->status = TS_STEP_INCOMPLETE;
+   while (!ts->reason && th->status != TS_STEP_COMPLETE) {
++
++    next_time_step = ts->time_step; //AM
++    dt_init = ts->time_step; //AM
++    snes_it0 = ts->snes_its;    //AM
++    it0 = 0;        //AM
++
+     if (ts->steprestart) {
++      it0 = 1;        //AM
+       PetscCall(TSAlpha_Restart(ts, &stageok));
+-      if (!stageok) goto reject_step;
++      if (!stageok) {
++        if(ts->adap) {  //AM
++          ts->time_step = next_time_step/ts->factor; //AM
++          if(ts->time_step<ts->dtmin) { //AM
++            ts->time_step = next_time_step; //AM
++            PetscPrintf(PETSC_COMM_WORLD,"Min dt! can not ");  //AM
++          }  //AM
++          PetscPrintf(PETSC_COMM_WORLD,"Reduce time step: %.3e -> %.3e (rtol*=10 next TS-iteration)\n",next_time_step,ts->time_step); //AM
++        } //AM
++        goto reject_step;
++      }
++      NR = 1 + (ts->snes_its - snes_it0)/3; //AM
+     }
+ 
+     PetscCall(TSAlpha_StageTime(ts));
+@@ -205,7 +227,19 @@ static PetscErrorCode TSStep_Alpha(TS ts)
+     PetscCall(TSAlpha_SNESSolve(ts, NULL, th->X1));
+     PetscCall(TSPostStage(ts, th->stage_time, 0, &th->Xa));
+     PetscCall(TSAdaptCheckStage(ts->adapt, ts, th->stage_time, th->Xa, &stageok));
+-    if (!stageok) goto reject_step;
++    if (!stageok) {
++      if(ts->adap) {                //AM
++        ts->time_step = next_time_step/ts->factor;      //AM
++        if(ts->time_step<ts->dtmin) { //AM
++          ts->time_step = next_time_step; //AM
++          PetscPrintf(PETSC_COMM_WORLD,"Min dt! can not ");  //AM
++        }  //AM
++        PetscPrintf(PETSC_COMM_WORLD,"Reduce time step: %.3e --> %.3e (rtol*=10 next time iteration)\n",next_time_step,ts->time_step); //AM
++      } 
++      goto reject_step;
++    }
++
++    if(it0==0) NR = ts->snes_its - snes_it0;        //AM
+ 
+     th->status = TS_STEP_PENDING;
+     PetscCall(VecCopy(th->X1, ts->vec_sol));
+@@ -217,13 +251,49 @@ static PetscErrorCode TSStep_Alpha(TS ts)
+       goto reject_step;
+     }
+ 
++    if(NR >= ts->NRmax && ts->adap) {           //AM
++      ts->ptime += ts->time_step;                     //AM
++      ts->time_step = next_time_step/ts->factor;      //AM
++      if(ts->time_step<ts->dtmin) {  //AM
++        ts->time_step = next_time_step; //AM
++        PetscPrintf(PETSC_COMM_WORLD,"Min dt! can not "); //AM
++      }  //AM
++      PetscPrintf(PETSC_COMM_WORLD,"Reduce time step: %.3e ---> %.3e (rtol*=10 next time iteration)\n",next_time_step,ts->time_step);  //AM
++      goto reject_step;             //AM
++    }                 //AM
++
+     ts->ptime += ts->time_step;
+     ts->time_step = next_time_step;
++
++//-------------------------------------- max dt dynamic (changes with time)
++    if(ts->maxdt_dyn==1){  //AM
++      if(ts->time_step > ts->dtmax && ts->adap ) {   //AM
++        ts->time_step = next_time_step/ts->factor;   //AM
++        PetscPrintf(PETSC_COMM_WORLD,"Max dt! ");  //AM
++        PetscPrintf(PETSC_COMM_WORLD,"Decrease time step: %.3e -> %.3e \n",next_time_step,ts->time_step);  //AM
++        if(ts->time_step < dt_init) ts->snes->prev_dt_red = 1; else ts->snes->prev_dt_red = 0;  //AM
++        break;  //AM
++      }  //AM
++    }  //AM
++//--------------------------------------
++
++    if(NR <= ts->NRmin && ts->adap && rep_ts==0) {  //AM
++      ts->time_step = next_time_step*ts->factor;  //AM
++      if(ts->time_step>ts->dtmax) {  //AM
++        ts->time_step = next_time_step; //AM
++        PetscPrintf(PETSC_COMM_WORLD,"Max dt! can not ");  //AM
++      }  //AM
++      PetscPrintf(PETSC_COMM_WORLD,"Increase time step: %.3e -> %.3e \n",next_time_step,ts->time_step);  //AM
++    }      //AM
++    if(ts->time_step < dt_init) ts->snes->prev_dt_red = 1; else ts->snes->prev_dt_red = 0;  //AM
++
+     break;
+ 
+-  reject_step:
++    reject_step:
+     ts->reject++;
+     accept = PETSC_FALSE;
++    rep_ts =1;  //AM
++    if(ts->time_step < dt_init) ts->snes->prev_dt_red = 1; else ts->snes->prev_dt_red = 0; //AM
+     if (!ts->reason && ++rejections > ts->max_reject && ts->max_reject >= 0) {
+       ts->reason = TS_DIVERGED_STEP_REJECTED;
+       PetscCall(PetscInfo(ts, "Step=%" PetscInt_FMT ", step rejections %" PetscInt_FMT " greater than current TS allowed, stopping solve\n", ts->steps, rejections));
+diff --git a/src/ts/interface/tscreate.c b/src/ts/interface/tscreate.c
+index 58b318b..4384098 100644
+--- a/src/ts/interface/tscreate.c
++++ b/src/ts/interface/tscreate.c
+@@ -67,6 +67,16 @@ PetscErrorCode TSCreate(MPI_Comm comm, TS *ts)
+   t->num_rhs_splits = 0;
+ 
+   t->axpy_pattern = UNKNOWN_NONZERO_PATTERN;
++
++  //AM
++  t->adap   = 0;
++  t->NRmin  = 1;
++  t->NRmax  = 10;
++  t->factor = 1.1;
++  t->dtmax  = 1.0e30;
++  t->dtmin  = 1.0e-30;
++  t->maxdt_dyn  = 0;
++
+   *ts             = t;
+   PetscFunctionReturn(PETSC_SUCCESS);
+ }
+-- 
+2.56.1
+
+
+From 39f27a0d776b59d9a8f1afd6ba8a43e6d94e3e5e Mon Sep 17 00:00:00 2001
+From: Jackson Baglino <jbaglino@caltech.edu>
+Date: Wed, 16 Dec 2026 17:16:34 -0800
+Subject: [PATCH 2/2] SNES: prev_dt_red field used by TSALPHA1 adaptive step
+ (group patch)
+
+The saved patch missed these two files; they are marked //AM in ~/Petsc-3.20.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ include/petsc/private/snesimpl.h | 2 ++
+ src/snes/interface/snes.c        | 3 +++
+ 2 files changed, 5 insertions(+)
+
+diff --git a/include/petsc/private/snesimpl.h b/include/petsc/private/snesimpl.h
+index 8447c30..f5813bc 100644
+--- a/include/petsc/private/snesimpl.h
++++ b/include/petsc/private/snesimpl.h
+@@ -121,6 +121,8 @@ struct _p_SNES {
+   SNESNormSchedule normschedule; /* Norm computation type for SNES instance */
+   SNESFunctionType functype;     /* Function type for the SNES instance */
+ 
++  PetscInt prev_dt_red; //AM
++
+   /* ------------------------ Default work-area management ---------------------- */
+ 
+   PetscInt nwork;
+diff --git a/src/snes/interface/snes.c b/src/snes/interface/snes.c
+index 79d2184..6dacd32 100644
+--- a/src/snes/interface/snes.c
++++ b/src/snes/interface/snes.c
+@@ -1932,6 +1932,9 @@ PetscErrorCode SNESCreate(MPI_Comm comm, SNES *outsnes)
+   kctx->v4_m3       = 0.1;
+   kctx->v4_m4       = 0.5;
+ 
++  //AM
++  snes->prev_dt_red = 0;
++
+   PetscCall(SNESParametersInitialize(snes));
+   *outsnes = snes;
+   PetscFunctionReturn(PETSC_SUCCESS);
+-- 
+2.56.1
+
