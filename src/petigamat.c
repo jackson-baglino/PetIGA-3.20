@@ -21,6 +21,10 @@
 #define MATOP_CREATE_VECS MATOP_GET_VECS
 #endif
 
+#if PETSC_VERSION_LT(3,21,0)
+#define MatISSetAllowRepeated(A,b) 0
+#endif
+
 static PetscErrorCode MatView_MPI_IGA(Mat,PetscViewer);
 static PetscErrorCode MatLoad_MPI_IGA(Mat,PetscViewer);
 static PetscErrorCode MatCreateVecs_IGA(Mat,Vec*,Vec*);
@@ -159,7 +163,7 @@ static PetscErrorCode MatDuplicate_IGA(Mat A,MatDuplicateOption op,Mat *B)
 
   PetscFunctionBegin;
   PetscValidHeaderSpecific(A,MAT_CLASSID,1);
-  PetscValidPointer(B,3);
+  PetscAssertPointer(B,3);
   ierr = PetscObjectQuery((PetscObject)A,"IGA",(PetscObject*)&iga);CHKERRQ(ierr);
   if (!iga) SETERRQ(PetscObjectComm((PetscObject)A),PETSC_ERR_ARG_WRONG,"Matrix not generated from IGA");
   PetscValidHeaderSpecific(iga,IGA_CLASSID,0);
@@ -355,7 +359,7 @@ PetscErrorCode IGACreateMat(IGA iga,Mat *mat)
   PetscErrorCode ierr;
   PetscFunctionBegin;
   PetscValidHeaderSpecific(iga,IGA_CLASSID,1);
-  PetscValidPointer(mat,2);
+  PetscAssertPointer(mat,2);
   IGACheckSetUpStage2(iga,1);
   ierr = IGAGetComm(iga,&comm);CHKERRQ(ierr);
   ierr = IGAGetDim(iga,&dim);CHKERRQ(ierr);
@@ -366,6 +370,7 @@ PetscErrorCode IGACreateMat(IGA iga,Mat *mat)
   ierr = MatSetSizes(A,rmap->n,cmap->n,rmap->N,cmap->N);CHKERRQ(ierr);
   ierr = MatSetBlockSizes(A,rmap->bs,cmap->bs);CHKERRQ(ierr);
   ierr = MatSetType(A,iga->mattype);CHKERRQ(ierr);
+  ierr = MatISSetAllowRepeated(A,PETSC_TRUE);CHKERRQ(ierr);
   ierr = MatSetFromOptions(A);CHKERRQ(ierr);
   ierr = PetscObjectCompose((PetscObject)A,"IGA",(PetscObject)iga);CHKERRQ(ierr);
   *mat = A;
