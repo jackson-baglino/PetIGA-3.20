@@ -115,3 +115,6 @@ HPC_Petsc-3.20
 # Claude Code worktrees (claude -w <name>)
 .claude/worktrees/
 projects/lunar_cryosuction/output_files/*
+
+# HPC survey output (has account details; stays local)
+projects/petsc_setup/hpc_survey_*.txt
