@@ -54,17 +54,27 @@ Mark steps done here as they finish.
    - Parent folder `~/ice-research` (Mac) and `$WORK/ice-research` (HPC),
      itself a small private repository `ice-research`: `petsc_setup/`, this
      plan, `LOG.md`, a README listing the projects. It ignores the project
-     folders inside it. Projects stay siblings, so the few scripts that use
-     `../lunar_regolith_DSM` style paths keep working.
-   - Project repositories (private), history from `git filter-repo`:
-     - `lunar_regolith_DSM`: 1,502 commits from 2025-05-07, following its
+     folders inside it. Projects stay siblings.
+   - Three project repositories (private), history from `git filter-repo`.
+     New names proposed 2026-12-17, awaiting Jackson's choice (folder and
+     repository names change; source files, binaries and old records keep
+     their names; cross-project paths such as `../lunar_regolith_DSM` are
+     updated):
+     - Paper 1, `enceladus_DSM` -> `enceladus-snow-metamorphism`: 740
+       commits from 2025-04-04, with its predecessor
+       `dry_snow_metamorphism`. `effective_thermal_cond` (92 commits; its
+       method was merged into `enceladus_DSM` on 2026-07-31 and the folder
+       marked superseded) comes along with its history under
+       `archive/effective_thermal_cond/`.
+     - Paper 2, `lunar_cryosuction` -> `lunar-pore-channel-ice`: the
+       two-phase model shared with Enceladus plus a contact-angle condition
+       at the regolith wall; frozen since 2026-11-04. 233 commits from
+       2026-11-04 (begun as a copy of the lunar solver; the README names the
+       source commit).
+     - Paper 3, `lunar_regolith_DSM` -> `lunar-regolith-smoothed-boundary`:
+       the course project, a smoothed-boundary model with regolith grains
+       embedded in the domain. 1,502 commits from 2025-05-07, following its
        earlier names `permafrost` and `sublimation_pf`.
-     - `enceladus_DSM`: 740 commits from 2025-04-04, including its
-       predecessor `dry_snow_metamorphism`.
-     - `lunar_cryosuction`: 233 commits from 2026-11-04 (it began as a copy
-       of the lunar solver; the README will name the source commit).
-     - `effective_thermal_cond`: 92 commits from 2025-03-25 (Jackson to
-       confirm it gets its own repository).
    - Original source: a plain clone of `dalcinl/PetIGA` at
      `~/ice-research/PetIGA`, never edited.
    - Outdated group version: `jackson-baglino/PetIGA-3.20` gets a README
@@ -79,17 +89,37 @@ Mark steps done here as they finish.
    aliases at the new folders; fix active scripts that name
    `$PETIGA_DIR/projects` (logs stay as written); rerun the Enceladus
    baseline and the two lunar cases and compare with the 2026-12-16 runs.
-4. **Update the HPC once, in the final layout.**
-   *Why:* one setup instead of two. Adjust `hpc_update_petsc.sh` to the
-   survey: the Spack module names, PETSc in `$WORK/Petsc-3.23`, the cluster's
-   OpenMPI (fall back to downloaded MPICH if `srun` cannot start it; the
-   2-node comparison also times it against today's build), and cloning the
-   new repositories instead of pulling the old one. Run before/after on the
-   Enceladus baseline, update `~/.bashrc` (including the ~20 project paths),
-   keep the old folders until real jobs have run well.
-5. **Clean up.**
-   *Why:* remove leftovers that could be picked up by mistake. Remove
-   `~/PetIGA-3.23` and scratch files; `~/Petsc-3.20` after a few weeks; unpin
-   Homebrew `gcc@12`, `mpich`, `python@3.11`; update memory notes. Optional:
-   make the solver makefiles' CPU flag one setting (default `-march=native`
-   on the Mac) so HPC builds need no override.
+4. **Second HPC survey (read-only), in parallel with steps 2 and 3.**
+   *Why:* decide the node constraint and the cleanup from evidence. Collect:
+   the CPU of an AMD EPYC node in `expansion` (does it have AVX-512?); past
+   jobs (`sacct`: state, run time, node list) and their error files and
+   watchdog `STALLED_*` files, to see whether the jobs that held cores
+   without progress share a node type or an "Illegal instruction"; storage
+   used by each folder in `$WORK` and scratch.
+5. **Build and validate the new HPC software, newest that works.**
+   *Why:* one setup instead of two, and an update rather than a like-for-like
+   copy. GCC 15.1.0 (newest module) with PETSc 3.23.7 (newest that PetIGA
+   and the solvers support) and PETSc-downloaded MPICH built by the same
+   compiler (the cluster's OpenMPI builds use GCC 11 or 13, whose Fortran
+   modules do not mix with GCC 15). Fall back to GCC 13.2.0 if a package
+   does not build with GCC 15. PETSc in `$WORK/Petsc-3.23`. Clone the new
+   repositories into `$WORK/ice-research`. Run before/after on the
+   Enceladus baseline, then the same case on each node type (Skylake,
+   Cascade Lake, Ice Lake, EPYC) and at 1 x 64 versus 2 x 32 processes.
+6. **Set the job scripts from the results.**
+   *Why:* use more of the cluster and stop jobs that hold cores without
+   progress. Drop or widen `--constraint` if every node type passes (build
+   for a CPU level all of them support); add `--kill-on-bad-exit=1` so a
+   rank that dies ends the job instead of leaving the others waiting; set
+   processes per node from the timing. Update `~/.bashrc` (including the
+   ~20 project paths).
+7. **Clean up, HPC and Mac.**
+   *Why:* storage on the HPC is paid for, and leftovers can be picked up by
+   mistake. HPC: after real jobs run well on the new setup, remove
+   `$WORK/Petsc-3.20` and `$WORK/PetIGA-3.20`, once its untracked outputs
+   are moved or confirmed unneeded; the list of folders and sizes goes to
+   Jackson for approval before anything is deleted. Mac: remove
+   `~/PetIGA-3.23` and scratch files; `~/Petsc-3.20` after a few weeks;
+   unpin Homebrew `gcc@12`, `mpich`, `python@3.11`; update memory notes.
+   Optional: make the solver makefiles' CPU flag one setting (default
+   `-march=native` on the Mac).
